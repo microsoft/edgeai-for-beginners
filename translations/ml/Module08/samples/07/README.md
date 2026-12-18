@@ -1,6 +1,6 @@
 # ഫൗണ്ട്രി ലോക്കൽ എഎപി സാമ്പിൾ
 
-OpenAI SDK-യിൽ ആശ്രയിക്കാതെ Microsoft Foundry Local-നെ REST API സേവനമായി എങ്ങനെ ഉപയോഗിക്കാമെന്ന് ഈ സാമ്പിൾ കാണിക്കുന്നു. പരമാവധി നിയന്ത്രണത്തിനും ഇഷ്ടാനുസൃതീകരണത്തിനും നേരിട്ട് HTTP ഇന്റഗ്രേഷൻ മാതൃകകൾ ഇത് പ്രദർശിപ്പിക്കുന്നു.
+ഈ ഉദാഹരണം കാറ്റലോഗ് മോഡലുകൾ ലോഡ് ചെയ്യാനും അതിന്റെ ഐച്ഛിക HTTP സേവനം ആരംഭിക്കാനും Foundry Local v2 Python SDK ഉപയോഗിക്കുന്നു; തുടർന്ന് നേരിട്ടുള്ള HTTP സംയോജന രീതികൾ കാണിക്കുന്നു.
 
 ## അവലോകനം
 
@@ -13,16 +13,17 @@ Microsoft-ന്റെ ഔദ്യോഗിക Foundry Local മാതൃകക
 
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
-1. **Foundry Local ഇൻസ്റ്റലേഷൻ**
+1. **Foundry Local ഇൻസ്റ്റാളേഷൻ**
    ```powershell
-   # GitHub റിലീസുകളിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക
+   # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
 2. **Python ആശ്രിതങ്ങൾ**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   പങ്കിട്ട Module08 ആവശ്യകതകൾക്കൊപ്പം Python 3.11–3.13 ഉപയോഗിക്കുക.
 
 ## ആർക്കിടെക്ചർ
 
@@ -62,28 +63,27 @@ Microsoft-ന്റെ ഔദ്യോഗിക Foundry Local മാതൃകക
 
 ### അടിസ്ഥാന API ഇന്റഗ്രേഷൻ
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# API ക്ലയന്റ് ആരംഭിക്കുക
-client = FoundryAPIClient()
-
-# ലളിതമായ പൂർത്തീകരണം
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### സ്ട്രീമിംഗ് ഇന്റഗ്രേഷൻ
 ```python
-# റിയൽ-ടൈം ആപ്ലിക്കേഷനുകൾക്കായി സ്ട്രീം പ്രതികരണങ്ങൾ
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+# Stream responses for real-time applications
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### ആരോഗ്യ നിരീക്ഷണം
@@ -115,13 +115,13 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Microsoft Foundry Local ഇന്റഗ്രേഷൻ
 
-ഈ സാമ്പിൾ Microsoft-ന്റെ ഔദ്യോഗിക മാതൃകകൾ പിന്തുടരുന്നു:
+ഈ ഉദാഹരണം Foundry Local v2.5.0 Python SDK മാതൃക പിന്തുടരുന്നു:
 
-1. **SDK ഇന്റഗ്രേഷൻ**: സേവന മാനേജ്മെന്റിനായി `FoundryLocalManager` ഉപയോഗിക്കുന്നു
-2. **REST എന്റ്പോയിന്റുകൾ**: `/v1/chat/completions` ഉൾപ്പെടെ നേരിട്ട് കോൾസ്
-3. **ഓതന്റിക്കേഷൻ**: ലോക്കൽ സേവനങ്ങൾക്ക് ശരിയായ API കീ കൈകാര്യം
-4. **മോഡൽ മാനേജ്മെന്റ്**: കാറ്റലോഗ് ലിസ്റ്റിംഗ്, ഡൗൺലോഡിംഗ്, ലോഡിംഗ് മാതൃകകൾ
-5. **പിശക് കൈകാര്യം**: Microsoft ശുപാർശ ചെയ്ത പിശക് കോഡുകളും പ്രതികരണങ്ങളും
+1. **SDK സംയോജനം**: ആരംഭിക്കുന്നു `Configuration` കൂടാതെ `FoundryLocalManager` എന്ന സിംഗിൾട്ടൺ ഉപയോഗിക്കുന്നു
+2. **REST എൻഡ്‌പോയിന്റുകൾ**: നേരിട്ടുള്ള വിളികൾ `/v1/chat/completions` ലേക്കും മറ്റ് എൻഡ്‌പോയിന്റുകളിലേക്കും
+3. **പ്രാമാണീകരണം**: പ്രാദേശിക സേവന API കീയുടെ മൂല്യം ഉപയോഗിക്കുന്നു `none`
+4. **മോഡൽ മാനേജ്മെന്റ്**: മോഡൽ ഹാൻഡിലുകളിലൂടെ കാറ്റലോഗ് തിരയൽ, ഡൗൺലോഡ്, ലോഡ്, അൺലോഡ് എന്നിവ
+5. **പിശക് കൈകാര്യം ചെയ്യൽ**: Microsoft ശുപാർശ ചെയ്യുന്ന പിശക് കോഡുകളും പ്രതികരണങ്ങളും
 
 ## ആരംഭിക്കൽ
 
@@ -148,10 +148,10 @@ print(f"Memory Usage: {health.memory_usage}")
 ## കോൺഫിഗറേഷൻ
 
 ഇഷ്ടാനുസൃതീകരണത്തിനുള്ള പരിസ്ഥിതി വ്യത്യാസങ്ങൾ:
-- `FOUNDRY_MODEL`: ഉപയോഗിക്കാനുള്ള ഡിഫോൾട്ട് മോഡൽ (ഡിഫോൾട്ട്: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: അഭ്യർത്ഥന ടൈംഔട്ട് സെക്കൻഡുകളിൽ (ഡിഫോൾട്ട്: 30)
-- `FOUNDRY_RETRIES`: റിട്രൈ ശ്രമങ്ങളുടെ എണ്ണം (ഡിഫോൾട്ട്: 3)
-- `FOUNDRY_LOG_LEVEL`: ലോഗിംഗ് ലെവൽ (ഡിഫോൾട്ട്: "INFO")
+- `FOUNDRY_MODEL`: ഉപയോഗിക്കേണ്ട ഡിഫോൾട്ട് മോഡൽ (ഡിഫോൾട്ട്: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: അഭ്യർത്ഥനയുടെ സമയപരിധി, സെക്കൻഡുകളിൽ (ഡിഫോൾട്ട്: 30)
+- `FOUNDRY_RETRIES`: വീണ്ടും ശ്രമിക്കേണ്ട തവണകളുടെ എണ്ണം (ഡിഫോൾട്ട്: 3)
+- `FOUNDRY_LOG_LEVEL`: ലോഗിംഗ് നില (ഡിഫോൾട്ട്: "INFO")
 
 ## മികച്ച പ്രാക്ടീസുകൾ
 
@@ -165,28 +165,20 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ### സാധാരണ പ്രശ്നങ്ങൾ
 
-**സേവനം പ്രവർത്തിക്കുന്നില്ല**
+**സേവനം പ്രതികരിക്കുന്നില്ല**
 ```bash
-# ഫൗണ്ട്രി ലോക്കൽ നില പരിശോധിക്കുക
-foundry status
-
-# ആവശ്യമെങ്കിൽ ആരംഭിക്കുക
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **മോഡൽ ലോഡിംഗ് പ്രശ്നങ്ങൾ**
 ```bash
-# ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model list
-
-# പ്രത്യേക മോഡൽ ഡൗൺലോഡ് ചെയ്യുക
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **കണക്ഷൻ പിശകുകൾ**
-- Foundry Local ശരിയായ പോർട്ടിൽ പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
+- തിരഞ്ഞെടുത്ത മോഡൽ അല്യാസ് SDK കാറ്റലോഗിൽ നിലവിലുണ്ടെന്ന് പരിശോധിക്കുക
 - ഫയർവാൾ ക്രമീകരണങ്ങൾ പരിശോധിക്കുക
-- ശരിയായ ഓതന്റിക്കേഷൻ ഹെഡറുകൾ ഉറപ്പാക്കുക
+- ശരിയായ പ്രാമാണീകരണ ഹെഡറുകൾ ഉറപ്പാക്കുക
 
 ## പ്രകടന മെച്ചപ്പെടുത്തൽ
 
@@ -213,6 +205,6 @@ foundry model download phi-4-mini
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

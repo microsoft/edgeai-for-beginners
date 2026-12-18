@@ -1,10 +1,10 @@
-# 多代理協作系統 - Foundry Local
+# 多代理協調系統 - Foundry Local
 
-由 Microsoft Foundry Local 驅動的高級多代理系統，展示了智能代理協調、專業任務分配以及協作問題解決模式。
+由 Microsoft Foundry Local 驅動的進階多代理系統，展示智能代理協調、專門任務委派及協作解決問題模式。
 
-## 概述
+## 概覽
 
-此範例展示如何使用 Foundry Local 構建複雜的 AI 代理系統，實現 Microsoft 官方的函數調用、代理協作以及協作式 AI 工作流程模式。
+此範例展示如何使用 Foundry Local 建構複雜的 AI 代理系統，並實作 Microsoft 官方的函數呼叫、代理協調及協作式 AI 工作流程模式。
 
 ## 架構
 
@@ -33,58 +33,55 @@
 
 ## 主要功能
 
-### 🤖 **智能代理協調**
-- 動態任務分析與代理選擇
-- 自動工作負載分配
-- 結果匯總與綜合
-- 跨代理通信協議
+### 🤖 <strong>智能代理協調</strong>
+- 動態任務分析及代理選擇
+- 自動工作量分配
+- 結果彙總及整合
+- 跨代理通訊協定
 
-### 🔧 **專業代理類型**
-- **程式碼專家**：程式設計、除錯、程式碼審查
-- **數據分析師**：數據處理、可視化、洞察分析
-- **研究助理**：信息收集、摘要整理
-- **寫作專家**：內容創作、編輯、文檔撰寫
-- **問題解決者**：複雜推理、決策制定
+### 🔧 <strong>專門代理類型</strong>
+- <strong>程式碼專家</strong>: 程式設計、偵錯、程式碼審查
+- <strong>數據分析員</strong>: 數據處理、視覺化、洞察
+- <strong>研究助理</strong>: 資訊蒐集、摘要
+- <strong>寫作專家</strong>: 內容創作、編輯、文件編寫
+- <strong>問題解決者</strong>: 複雜推理、決策
 
-### ⚡ **高級函數調用**
-- Microsoft Foundry Local 的函數調用模式
-- 類型安全的工具定義
+### ⚡ <strong>進階函數呼叫</strong>
+- Microsoft Foundry Local 函數呼叫模式
+- 具型別安全的工具定義
 - 自動參數驗證
-- 錯誤處理與恢復
-- 工具鏈接與組合
+- 錯誤處理及復原
+- 工具串接及組合
 
-### 🎯 **智能任務路由**
-- 意圖分類與分析
-- 代理能力匹配
-- 負載平衡與優化
-- 回退與冗餘處理
+### 🎯 <strong>智能任務路由</strong>
+- 意圖分類及分析
+- 代理能力配對
+- 負載平衡及最佳化
+- 後備及備援處理
 
 ## 先決條件
 
-### 系統需求
-- **Python**：3.9+，支持 asyncio
-- **記憶體**：建議 16GB+ 用於多代理
-- **存儲**：15GB+ 用於多模型
-- **CPU/GPU**：多核心處理器，建議使用 GPU
+### 系統要求
+- **Python**: 3.11–3.13，支援 asyncio
+- <strong>記憶體</strong>: 建議使用 16GB 或以上，以支援多個代理
+- <strong>儲存空間</strong>: 多個模型需 15GB 或以上
+- **CPU/GPU**: 多核心處理器，建議使用 GPU
 
-### 依賴項
+### 相依項目
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local 設置
+### Foundry Local 設定
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## 快速開始
+## 快速入門
 
 ### 1. 基本多代理工作流程
 ```python
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. 自定義代理創建
+### 2. 建立自訂代理
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. 函數調用集成
+### 3. 函數呼叫整合
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## 項目結構
+## 專案結構
 
 ```
 09/
@@ -208,7 +205,7 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## 代理類型深入解析
+## 深入了解代理類型
 
 ### 1. 程式碼專家代理
 ```python
@@ -279,7 +276,7 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## 協作模式
+## 協調模式
 
 ### 1. 順序工作流程
 ```python
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. 並行執行
+### 2. 平行執行
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## 函數調用集成
+## 函數呼叫整合
 
 ### Microsoft Foundry Local 模式
 ```python
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## 高級協作功能
+## 進階協調功能
 
 ### 1. 上下文管理
 ```python
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. 結果綜合
+### 2. 結果整合
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. 質量保證
+### 3. 品質保證
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## 性能優化
+## 效能最佳化
 
 ### 1. 模型負載平衡
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. 緩存與記憶體
+### 2. 快取及記憶體
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. 並發執行
+### 3. 並行執行
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### 範例 2：研究與分析
+### 範例 2：研究及分析
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### 範例 3：問題解決會議
+### 範例 3：問題解決環節
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## 配置與自定義
+## 設定及自訂
 
-### 代理配置
+### 代理設定
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### 工作流程自定義
+### 工作流程自訂
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## 監控與分析
+## 監察及分析
 
-### 性能追蹤
+### 效能追蹤
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### 質量指標
+### 品質指標
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## 學習成果
 
-完成此範例後，您將了解：
+完成此範例後，你將了解：
 
-1. **多代理系統架構**
-   - 代理協作模式
+1. <strong>多代理系統架構</strong>
+   - 代理協調模式
    - 任務分配策略
-   - 結果綜合技術
+   - 結果整合技巧
    - 跨代理上下文管理
 
-2. **Microsoft Foundry Local 集成**
-   - 函數調用實現
-   - 工具集成模式
-   - 多模型協作
-   - 性能優化
+2. **Microsoft Foundry Local 整合**
+   - 函數呼叫實作
+   - 工具整合模式
+   - 多模型協調
+   - 效能最佳化
 
-3. **高級 AI 協作**
-   - 工作流程設計與執行
-   - 質量保證機制
-   - 錯誤處理與恢復
+3. **進階 AI 協調**
+   - 工作流程設計及執行
+   - 品質保證機制
+   - 錯誤處理及復原
    - 可擴展性考量
 
-4. **生產系統設計**
-   - 監控與分析
-   - 配置管理
-   - 安全最佳實踐
-   - 性能調整
+4. <strong>生產系統設計</strong>
+   - 監察及分析
+   - 設定管理
+   - 安全最佳實務
+   - 效能調校
 
-## 下一步
+## 後續步驟
 
-- **範例 10**：Foundry Local 作為工具集成
-- **高級主題**：自定義代理開發
-- **擴展**：分佈式代理系統
-- **集成**：企業工作流程集成
+- **範例 10**: 將 Foundry Local 整合為工具
+- <strong>進階主題</strong>: 自訂代理開發
+- <strong>擴展</strong>: 分散式代理系統
+- <strong>整合</strong>: 企業工作流程整合
 
-## 貢獻
+## 參與貢獻
 
-請參閱主倉庫指南以了解貢獻說明。
+有關貢獻指引，請參閱主要存放庫的指南。
 
 ## 授權
 
-此範例遵循 Microsoft Foundry Local 項目的相同授權條款。
+此範例採用與 Microsoft Foundry Local 專案相同的授權。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

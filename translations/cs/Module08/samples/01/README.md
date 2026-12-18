@@ -1,39 +1,36 @@
 # Ukázka 01: Rychlý chat přes OpenAI SDK
 
-Jednoduchý příklad chatu, který ukazuje, jak používat OpenAI SDK s Microsoft Foundry Local pro lokální AI inferenci.
+Jednoduchý příklad chatu ukazuje, jak používat OpenAI SDK s Microsoft Foundry Local pro místní odvozování pomocí AI.
 
 ## Přehled
 
-Tato ukázka demonstruje, jak:
-- Používat OpenAI Python SDK s Foundry Local
-- Pracovat s konfiguracemi Azure OpenAI i lokální Foundry
-- Implementovat správné zpracování chyb a strategie záložního řešení
-- Používat FoundryLocalManager pro správu služeb
+Tato ukázka ukazuje, jak:
+- používat OpenAI Python SDK s Foundry Local
+- zpracovat konfigurace Azure OpenAI i místního Foundry
+- implementovat správné zpracování chyb a záložní strategie
+- používat FoundryLocalManager ke správě služby
 
 ## Předpoklady
 
-- **Foundry Local**: Nainstalováno a dostupné v PATH
-- **Python**: Verze 3.8 nebo novější
-- **Model**: Model načtený ve Foundry Local (např. `phi-4-mini`)
+- **Foundry Local**: Je nainstalováno a dostupné v PATH
+- **Python**: 3.11–3.13 (sdílené požadavky Module08)
+- **Model**: Alias modelu dostupný ve Foundry Local (výchozí: `qwen3-0.6b`)
 
 ## Instalace
 
-1. **Nastavení Python prostředí:**
+1. **Nastavte prostředí Python:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **Instalace závislostí:**
+2. **Nainstalujte závislosti:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Spuštění služby Foundry Local a načtení modelu:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Vyberte model (volitelné):** nastavte `MODEL` na alias katalogu Foundry Local. SDK jej stáhne a načte.
 
 ## Použití
 
@@ -43,97 +40,85 @@ Tato ukázka demonstruje, jak:
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+Cloudová cesta používá obecně dostupné API Microsoft Foundry Models v1 na adrese
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; nastavení verze API s konkrétním datem není potřeba.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
 
-## Vlastnosti kódu
+## Funkce kódu
 
-### Integrace FoundryLocalManager
+### Integrace s FoundryLocalManager
 
-Ukázka využívá oficiální Foundry Local SDK pro správnou správu služeb:
+Ukázka používá oficiální SDK Foundry Local pro správnou správu služby:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### Zpracování chyb
 
-Robustní zpracování chyb s možností záložního manuálního nastavení:
-- Automatické vyhledávání služeb
-- Plynulé přepnutí v případě nedostupnosti SDK
-- Jasné chybové zprávy pro snadné řešení problémů
+Ukázka hlásí chyby při načítání modelu a při požadavcích. Azure OpenAI zůstává dostupné, pokud jsou nakonfigurované jeho koncový bod a klíč.
 
 ## Proměnné prostředí
 
 | Proměnná | Popis | Výchozí | Povinné |
-|----------|-------|---------|---------|
-| `MODEL` | Alias nebo název modelu | `phi-4-mini` | Ne |
-| `BASE_URL` | Základní URL Foundry Local | `http://localhost:8000` | Ne |
-| `API_KEY` | API klíč (obvykle není potřeba pro lokální použití) | `""` | Ne |
-| `AZURE_OPENAI_ENDPOINT` | Endpoint Azure OpenAI | - | Pro Azure |
-| `AZURE_OPENAI_API_KEY` | API klíč Azure OpenAI | - | Pro Azure |
-| `AZURE_OPENAI_API_VERSION` | Verze API Azure | `2024-08-01-preview` | Ne |
+|----------|-------------|---------|----------|
+| `MODEL` | Alias Foundry Local nebo název nasazení Azure | `qwen3-0.6b` | Ne |
+| `AZURE_OPENAI_ENDPOINT` | Koncový bod prostředku Azure OpenAI, bez `/openai/v1/` | - | Pro Azure |
+| `AZURE_OPENAI_API_KEY` | Klíč rozhraní API Azure OpenAI | - | Pro Azure |
 
-## Řešení problémů
+## Řešení potíží
 
 ### Běžné problémy
 
-1. **Varování "Nelze použít Foundry SDK":**
-   - Nainstalujte foundry-local-sdk: `pip install foundry-local-sdk`
-   - Nebo nastavte proměnné prostředí pro manuální konfiguraci
+1. **Chyba při importu SDK:** Nainstalujte připnuté požadavky Module08.
 
-2. **Odmítnutí připojení:**
-   - Ujistěte se, že Foundry Local běží: `foundry service status`
-   - Zkontrolujte, zda je načten model: `foundry service ps`
+2. **Připojení odmítnuto:**
+   - Ověřte, že je vybraný alias katalogu dostupný a místní běhové prostředí je nainstalované.
 
 3. **Model nebyl nalezen:**
-   - Zobrazte dostupné modely: `foundry model list`
-   - Načtěte model: `foundry model run phi-4-mini`
+   - Zobrazte dostupné modely: `foundry model ls`
+   - Ověřte alias pomocí `manager.catalog.list_models()` a zkuste stahování znovu.
 
 ### Ověření
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## Odkazy
 
-- [Dokumentace Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Dokumentace k Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Foundry Local GitHub](https://github.com/microsoft/Foundry-Local)
-- [Referenční API kompatibilní s OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
+- [GitHub Foundry Local](https://github.com/microsoft/Foundry-Local)
+- [Referenční příručka k rozhraní API kompatibilnímu s OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

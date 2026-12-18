@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Kapag nagbe-benchmark mula sa macOS laban sa Windows host service, itakda:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Flow (30 minuto)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Pagpatakbo at Mabilis na Pagsusuri (5 minuto)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Benchmark Script (8 minuto)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Patakbuhin:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Paghahambing ng Performance (5 minuto)
 
 Talakayin ang trade-offs: oras ng pag-load, memory footprint (obserbahan ang Task Manager / `nvidia-smi` / OS resource monitor), kalidad ng output laban sa bilis. Gamitin ang Python benchmark script (Session 3) para sa latency at throughput; ulitin pagkatapos i-enable ang GPU acceleration.
@@ -166,8 +162,8 @@ Pagandahin ang umiiral na sample sa pamamagitan ng:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Lahat ng target na modelo ay dapat lumitaw at tumugon sa isang probe chat request.
@@ -179,11 +175,9 @@ Lahat ng target na modelo ay dapat lumitaw at tumugon sa isang probe chat reques
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Edge platform team na pumipili ng default na SLM para sa embedded summarizer | Gumawa ng latency + p95 + tokens/sec na paghahambing sa mga kandidato na modelo | Inline `PROMPT` var + environment `BENCH_MODELS` list |
 
 ### Narrative ng Scenario
-
 Ang product engineering ay kailangang pumili ng default na lightweight summarization model para sa offline na feature ng meeting-notes. Gumagawa sila ng kontroladong deterministic benchmarks (temperature=0) sa isang fixed prompt set (tingnan ang halimbawa sa ibaba) at nangongolekta ng latency + throughput metrics na may at walang GPU acceleration.
 
 ### Halimbawa ng Prompt Set JSON (maaaring palawakin)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Pag-aayos ng Problema
 
 | Isyu | Sanhi | Solusyon |
-|------|-------|----------|
-| OOM sa mistral-7b | Hindi sapat na RAM/GPU | Itigil ang ibang mga modelo; subukan ang mas maliit na variant |
-| Mabagal na unang tugon | Cold load | Panatilihing mainit gamit ang periodic na magaan na prompt |
-| Pagkaantala sa pag-download | Kawalan ng katatagan sa network | Subukang muli; mag-prefetch sa oras na hindi abala |
+|-------|-------|-----|
+| OOM sa mistral-7b-v0.2 | Hindi sapat na RAM/GPU | Ihinto ang ibang mga modelo; subukan ang mas maliit na bersyon |
+| Mabagal ang unang tugon | Cold load | Panatilihing handa sa pamamagitan ng pana-panahong magaan na prompt |
+| Humihinto ang pag-download | Hindi matatag na network | Subukang muli; mag-prefetch kapag hindi matao ang network |
 
 ## Mga Sanggunian
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Halimbawa ng Deterministic Prompt Set
 
 ```json
@@ -280,6 +273,6 @@ I-loop ang static na listahan sa halip na random na mga prompt para sa maihahamb
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

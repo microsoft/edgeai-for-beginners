@@ -1,113 +1,115 @@
-# Hoofdstuk 02: Basisprincipes van Kleine Taalmodellen
+# Hoofdstuk 02: Grondbeginselen van kleine taalmodellen 
 
-Dit uitgebreide hoofdstuk biedt een essentiële verkenning van Kleine Taalmodellen (SLMs), met aandacht voor theoretische principes, praktische implementatiestrategieën en oplossingen voor productieklare implementatie. Het hoofdstuk legt de kritische kennisbasis voor het begrijpen van moderne, efficiënte AI-architecturen en hun strategische inzet in diverse computatieve omgevingen.
+Dit uitgebreide inleidende hoofdstuk biedt een essentiële verkenning van kleine taalmodellen (SLM's), met aandacht voor theoretische principes, praktische implementatiestrategieën en oplossingen voor implementatie in productieomgevingen. Het hoofdstuk legt de essentiële kennisbasis voor het begrijpen van moderne, efficiënte AI-architecturen en hun strategische inzet in uiteenlopende computeromgevingen.
 
-## Hoofdstukstructuur en Progressief Leerframework
+## Hoofdstukopbouw en stapsgewijs leerraamwerk
 
-### **[Sectie 1: Basisprincipes van de Microsoft Phi Model Familie](./01.PhiFamily.md)**
-De openingssectie introduceert Microsoft's baanbrekende Phi-model familie en laat zien hoe compacte, efficiënte modellen opmerkelijke prestaties leveren met aanzienlijk gereduceerde computatieve vereisten. Deze fundamentele sectie behandelt:
+### **[Sectie 1: Grondbeginselen van de Microsoft Phi-modelfamilie](./01.PhiFamily.md)**
+De openingssectie introduceert Microsofts baanbrekende Phi-modelfamilie en laat zien hoe compacte, efficiënte modellen opmerkelijke prestaties behalen met aanzienlijk lagere rekenvereisten. Deze inleidende sectie behandelt:
 
-- **Evolutie van Ontwerpfilosofie**: Uitgebreide verkenning van de ontwikkeling van Microsoft's Phi-familie, van Phi-1 tot Phi-4, met nadruk op de revolutionaire "textbook quality" trainingsmethodologie en schaalbaarheid tijdens inferentie
-- **Efficiëntiegerichte Architectuur**: Gedetailleerde analyse van parameteroptimalisatie, multimodale integratiemogelijkheden en hardware-specifieke optimalisaties voor CPU, GPU en edge-apparaten
-- **Gespecialiseerde Capaciteiten**: Diepgaande dekking van domeinspecifieke varianten zoals Phi-4-mini-reasoning voor wiskundige taken, Phi-4-multimodal voor visuele-taalverwerking en Phi-3-Silica voor ingebouwde implementatie in Windows 11
+- **Evolutie van de ontwerpfilosofie**: Een uitgebreide verkenning van de ontwikkeling van Microsofts Phi-familie, van Phi-1 tot en met Phi-4, met nadruk op de revolutionaire trainingsmethode met 'leerboekkwaliteit' en schaling tijdens inferentie
+- **Architectuur gericht op efficiëntie**: Een gedetailleerde analyse van optimalisatie van parameterefficiëntie, mogelijkheden voor multimodale integratie en hardwaregerichte optimalisaties voor CPU's, GPU's en edge-apparaten
+- **Gespecialiseerde mogelijkheden**: Een diepgaande behandeling van Phi-modelvarianten, plus een afzonderlijke introductie van Phi Silica en de ondersteunde Windows-API
 
-Deze sectie legt het fundamentele principe vast dat model efficiëntie en capaciteit kunnen samengaan door innovatieve trainingsmethodologieën en architectonische optimalisatie.
+Deze sectie introduceert het basisprincipe dat modelefficiëntie en -mogelijkheden naast elkaar kunnen bestaan dankzij innovatieve trainingsmethoden en architectuuroptimalisatie.
 
-### **[Sectie 2: Basisprincipes van de Qwen Familie](./02.QwenFamily.md)**
-De tweede sectie richt zich op Alibaba's uitgebreide open-source aanpak, die laat zien hoe transparante, toegankelijke modellen competitieve prestaties kunnen leveren met behoud van flexibiliteit in implementatie. Belangrijke aandachtspunten zijn:
+### **[Sectie 2: Grondbeginselen van de Qwen-familie](./02.QwenFamily.md)**
+De tweede sectie introduceert Alibaba's Qwen-modelfamilie en het aanbod aan beschikbare gewichten. Controleer de licentie van de specifieke modelvariant voordat je deze gebruikt of opnieuw verspreidt. De belangrijkste aandachtspunten zijn:
 
-- **Uitmuntendheid in Open Source**: Uitgebreide verkenning van de evolutie van Qwen, van Qwen 1.0 tot Qwen3, met nadruk op grootschalige training (36 biljoen tokens) en meertalige capaciteiten in 119 talen
-- **Geavanceerde Redeneerarchitectuur**: Gedetailleerde dekking van Qwen3's innovatieve "thinking mode" capaciteiten, mixture-of-experts implementaties en gespecialiseerde varianten voor codering (Qwen-Coder) en wiskunde (Qwen-Math)
-- **Schaalbare Implementatieopties**: Diepgaande analyse van parameterranges van 0.5B tot 235B parameters, waardoor implementatiescenario's mogelijk zijn van mobiele apparaten tot bedrijfsclusters
+- **Overzicht van de modelfamilie**: Een introductie tot geselecteerde Qwen-generaties en hun gedocumenteerde mogelijkheden
+- **Geavanceerde redeneerarchitectuur**: Een gedetailleerde behandeling van de innovatieve mogelijkheden van de 'denkmodus' van Qwen3, implementaties met een mixture of experts en gespecialiseerde varianten voor programmeren (Qwen-Coder) en wiskunde (Qwen-Math)
+- **Schaalbare implementatiemogelijkheden**: Een diepgaande analyse van parameteraantallen van 0,5B tot 235B, voor implementaties van mobiele apparaten tot enterpriseclusters
 
-Deze sectie benadrukt de democratisering van AI-technologie door open-source toegankelijkheid met behoud van competitieve prestatiekenmerken.
+Deze sectie benadrukt modelkeuze en implementatiemogelijkheden, evenals het belang van het controleren van de modelkaart en licentie van elke variant.
 
-### **[Sectie 3: Basisprincipes van de Gemma Familie](./03.GemmaFamily.md)**
-De derde sectie onderzoekt Google's uitgebreide aanpak van open-source multimodale AI, en laat zien hoe onderzoeksgedreven ontwikkeling toegankelijke maar krachtige AI-capaciteiten kan leveren. Deze sectie behandelt:
+### **[Sectie 3: Grondbeginselen van de Gemma-familie](./03.GemmaFamily.md)**
+De derde sectie introduceert Googles Gemma-modellen met open gewichten, die beschikbaar zijn onder de Gemma-voorwaarden van Google. Deze sectie behandelt:
 
-- **Onderzoeksgedreven Innovatie**: Uitgebreide dekking van Gemma 3 en Gemma 3n architecturen, met baanbrekende Per-Layer Embeddings (PLE) technologie en optimalisatiestrategieën voor mobiele apparaten
-- **Multimodale Uitmuntendheid**: Gedetailleerde verkenning van visuele-taal integratie, audioprocessing capaciteiten en functie-aanroep functies die uitgebreide AI-ervaringen mogelijk maken
-- **Mobielgerichte Architectuur**: Diepgaande analyse van Gemma 3n's revolutionaire efficiëntieprestaties, met effectieve 2B-4B parameter prestaties en geheugenvereisten van slechts 2-3GB
+- **Innovatie gedreven door onderzoek**: Een uitgebreide behandeling van de architecturen van Gemma 3 en Gemma 3n, met de baanbrekende Per-Layer Embeddings (PLE) -technologie en optimalisaties gericht op mobiele apparaten
+- **Multimodale uitmuntendheid**: Een gedetailleerde verkenning van visie-taalintegratie, mogelijkheden voor audioverwerking en functies voor het aanroepen van functies, die samen uitgebreide AI-ervaringen mogelijk maken
+- **Modellen gericht op mobiele apparaten**: Een overzicht van Gemma 3n-varianten en een herinnering om de geheug vereisten van de specifieke runtime te controleren
 
-Deze sectie laat zien hoe cutting-edge onderzoek kan worden vertaald naar praktische, toegankelijke AI-oplossingen die nieuwe categorieën van toepassingen mogelijk maken.
+Deze sectie laat zien hoe baanbrekend onderzoek kan worden vertaald naar praktische, toegankelijke AI-oplossingen die nieuwe toepassingscategorieën mogelijk maken.
 
-### **[Sectie 4: Basisprincipes van de BitNET Familie](./04.BitNETFamily.md)**
-De vierde sectie presenteert Microsoft's revolutionaire aanpak van 1-bit quantisatie, die de grens van ultra-efficiënte AI-implementatie vertegenwoordigt. Deze geavanceerde sectie behandelt:
+### **[Sectie 4: Grondbeginselen van de BitNET-familie](./04.BitNETFamily.md)**
+De vierde sectie presenteert Microsofts revolutionaire benadering van 1-bits kwantisatie, een voorhoede op het gebied van uiterst efficiënte AI-implementatie. Deze geavanceerde sectie behandelt:
 
-- **Revolutionaire Quantisatie**: Uitgebreide verkenning van 1.58-bit quantisatie met behulp van ternary gewichten {-1, 0, +1}, die snelheidsverbeteringen van 1.37x tot 6.17x bereiken met 55-82% energiereductie
-- **Geoptimaliseerd Inferentie Framework**: Gedetailleerde dekking van bitnet.cpp implementatie van [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), gespecialiseerde kernels en cross-platform optimalisaties die ongekende efficiëntieverbeteringen leveren
-- **Duurzaam AI Leiderschap**: Diepgaande analyse van milieuvoordelen, gedemocratiseerde implementatiemogelijkheden en nieuwe toepassingsscenario's mogelijk gemaakt door extreme efficiëntie
+- **Revolutionaire kwantisatie**: Een uitgebreide verkenning van 1,58-bits kwantisatie met ternaire gewichten {-1, 0, +1}, met snelheidsverbeteringen van 1,37 tot 6,17 keer en een energiereductie van 55-82%
+- **Geoptimaliseerd inferentieraamwerk**: Een gedetailleerde behandeling van de implementatie van bitnet.cpp vanaf [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), gespecialiseerde kernels en platformoverschrijdende optimalisaties die ongekende efficiëntiewinst opleveren
+- **Leiderschap op het gebied van duurzame AI**: Een diepgaande analyse van milieuvoordelen, mogelijkheden voor gedemocratiseerde implementatie en nieuwe toepassingsscenario's die extreme efficiëntie mogelijk maakt
 
-Deze sectie laat zien hoe revolutionaire quantisatietechnieken AI-efficiëntie drastisch kunnen verbeteren met behoud van competitieve prestaties.
+Deze sectie laat zien hoe revolutionaire kwantisatietechnieken de AI-efficiëntie aanzienlijk kunnen verbeteren met behoud van concurrerende prestaties.
 
-### **[Sectie 5: Basisprincipes van het Microsoft Mu Model](./05.mumodel.md)**
-De vijfde sectie onderzoekt Microsoft's baanbrekende Mu-model, specifiek ontworpen voor implementatie op apparaten met Windows. Deze gespecialiseerde sectie behandelt:
+### **[Sectie 5: Grondbeginselen van het Microsoft Mu-model](./05.mumodel.md)**
+De vijfde sectie verkent Microsofts baanbrekende Mu-model, dat speciaal is ontworpen voor implementatie op apparaten met Windows. Deze gespecialiseerde sectie behandelt:
 
-- **Apparaatgerichte Architectuur**: Uitgebreide verkenning van Microsoft's gespecialiseerde on-device model ingebouwd in Windows 11 apparaten
-- **Systeemintegratie**: Gedetailleerde analyse van diepe Windows 11 integratie, die laat zien hoe AI systeemfunctionaliteit kan verbeteren door native implementatie
-- **Privacygerichte Ontwerp**: Diepgaande dekking van offline werking, lokale verwerking en privacygerichte architectuur die gebruikersgegevens op het apparaat houdt
+- **Architectuur gericht op apparaten**: Een uitgebreide verkenning van Microsofts gespecialiseerde model op het apparaat, ingebouwd in Windows 11-apparaten
+- **Systeemintegratie**: Een gedetailleerde analyse van de verregaande integratie met Windows 11, die laat zien hoe AI de systeemfunctionaliteit kan verbeteren via een native implementatie
+- **Privacybeschermend ontwerp**: Een diepgaande behandeling van offline werking, lokale verwerking en een privacygerichte architectuur die gebruikersgegevens op het apparaat houdt
 
-Deze sectie laat zien hoe gespecialiseerde modellen de functionaliteit van het Windows 11 besturingssysteem kunnen verbeteren met behoud van privacy en prestaties.
+Deze sectie introduceert Phi Silica voor Windows-ontwikkeling. Beschikbaarheid en versnelling zijn afhankelijk van de ondersteunde Windows-versie en het apparaat; raadpleeg de officiële documentatie voordat je een implementatiedoel kiest.
 
-### **[Sectie 6: Basisprincipes van Phi-Silica](./06.phisilica.md)**
-De afsluitende sectie onderzoekt Microsoft's Phi-Silica, een ultra-efficiënt taalmodel ingebouwd in Windows 11 voor Copilot+ PC's met NPU-hardware. Deze geavanceerde sectie behandelt:
+### **[Sectie 6: Grondbeginselen van Phi Silica](./06.phisilica.md)**
+De afsluitende sectie introduceert Microsofts Phi Silica, een model op het apparaat dat via Windows AI-API's beschikbaar is op ondersteunde apparaten. Deze sectie behandelt:
 
-- **Uitzonderlijke Efficiëntiemetingen**: Uitgebreide analyse van Phi-Silica's opmerkelijke prestatiecapaciteiten, met 650 tokens per seconde en slechts 1.5 watt stroomverbruik
-- **NPU Optimalisatie**: Gedetailleerde verkenning van gespecialiseerde architectuur ontworpen voor Neural Processing Units in Windows 11 Copilot+ PC's
-- **Ontwikkelaarsintegratie**: Diepgaande dekking van Windows App SDK integratie, prompt engineering technieken en best practices voor het implementeren van Phi-Silica in Windows 11 applicaties
+- **Ondersteuning voor apparaten**: Hoe je de huidige Windows- en hardwarevereisten controleert
+- **Prestaties**: Waarom metingen afhangen van het apparaat, de werklast en het gebruik van een NPU of GPU voor inferentie
+- **Integratie voor ontwikkelaars**: Links naar de ondersteunde Windows AI-API en de actuele voorbeelden ervan
 
-Deze sectie vertegenwoordigt de voorhoede van hardware-geoptimaliseerde on-device taalmodellen, en laat zien hoe gespecialiseerde modelarchitecturen gecombineerd met dedicated neurale hardware uitzonderlijke AI-prestaties kunnen leveren op Windows 11 consumentenapparaten.
+Deze sectie verwijst naar de actuele Windows-documentatie en gaat niet uit van een vaste snelheid, een vast stroomverbruik of een vaste API-oppervlakte.
 
-## Uitgebreide Leerresultaten
+## Uitgebreide leerresultaten
 
-Na het voltooien van dit fundamentele hoofdstuk zullen lezers meesterschap bereiken in:
+Na het afronden van dit inleidende hoofdstuk beheersen lezers:
 
-1. **Architectonisch Begrip**: Diepgaande kennis van verschillende SLM ontwerpfilosofieën en hun implicaties voor implementatiescenario's
-2. **Balans tussen Prestaties en Efficiëntie**: Strategische besluitvormingsvaardigheden voor het selecteren van geschikte modelarchitecturen op basis van computatieve beperkingen en prestatievereisten
-3. **Flexibiliteit in Implementatie**: Begrip van de afwegingen tussen propriëtaire optimalisatie (Phi), open-source toegankelijkheid (Qwen), onderzoeksgedreven innovatie (Gemma) en revolutionaire efficiëntie (BitNET)
-4. **Toekomstgerichte Perspectieven**: Inzichten in opkomende trends in efficiënte AI-architectuur en hun implicaties voor implementatiestrategieën van de volgende generatie
+1. **Inzicht in architecturen**: Een grondig begrip van verschillende ontwerpfilosofieën voor SLM's en de gevolgen daarvan voor implementatiescenario's
+2. **Balans tussen prestaties en efficiëntie**: Strategische besluitvormingsvaardigheden om geschikte modelarchitecturen te kiezen op basis van rekenbeperkingen en prestatievereisten
+3. **Flexibele implementatie**: Vergelijk modelmogelijkheden, hardwarevereisten en licentievoorwaarden van de Phi-, Qwen-, Gemma-, BitNet- en μModel-families
+4. **Voorbereid op de toekomst**: Inzicht in opkomende trends in efficiënte AI-architecturen en de gevolgen daarvan voor implementatiestrategieën van de volgende generatie
 
-## Focus op Praktische Implementatie
+## Focus op praktische implementatie
 
-Het hoofdstuk behoudt een sterke praktische oriëntatie, met:
+Het hoofdstuk is doorlopend sterk praktijkgericht en bevat:
 
-- **Volledige Codevoorbeelden**: Productieklare implementatievoorbeelden voor elke modelfamilie, inclusief fine-tuning procedures, optimalisatiestrategieën en implementatieconfiguraties
-- **Uitgebreide Benchmarking**: Gedetailleerde prestatievergelijkingen tussen verschillende modelarchitecturen, inclusief efficiëntiemetingen, capaciteitsbeoordelingen en optimalisatie voor gebruiksscenario's
-- **Enterprise Beveiliging**: Productieklare beveiligingsimplementaties, monitoringstrategieën en best practices voor betrouwbare implementatie
-- **Framework Integratie**: Praktische richtlijnen voor integratie met populaire frameworks zoals Hugging Face Transformers, vLLM, ONNX Runtime en gespecialiseerde optimalisatietools
+- **Volledige codevoorbeelden**: Implementatievoorbeelden voor elke modelfamilie die klaar zijn voor productie, met onder meer procedures voor fine-tuning, optimalisatiestrategieën en implementatieconfiguraties
+- **Uitgebreide benchmarking**: Gedetailleerde prestatievergelijkingen tussen verschillende modelarchitecturen, met efficiëntiemaatstaven, beoordelingen van mogelijkheden en optimalisatie voor toepassingsscenario's
+- **Beveiliging voor bedrijven**: Beveiligingsimplementaties op productieniveau, bewakingsstrategieën en aanbevolen werkwijzen voor betrouwbare implementatie
+- **Integratie met frameworks**: Praktische richtlijnen voor integratie met populaire frameworks, waaronder Hugging Face Transformers, vLLM, ONNX Runtime en gespecialiseerde optimalisatietools
 
-## Strategische Technologische Routekaart
+## Strategische technologische routekaart
 
-Het hoofdstuk sluit af met een vooruitziende analyse van:
+Het hoofdstuk sluit af met een vooruitblik op:
 
-- **Evolutie van Architectuur**: Opkomende trends in efficiënt modelontwerp en optimalisatie
-- **Hardware Integratie**: Vooruitgang in gespecialiseerde AI-versnellers en hun impact op implementatiestrategieën
-- **Ecosysteemontwikkeling**: Standaardisatie-inspanningen en interoperabiliteitsverbeteringen tussen verschillende modelfamilies
-- **Enterprise Adoptie**: Strategische overwegingen voor organisatorische AI-implementatieplanning
+- **Architectuurevolutie**: Opkomende trends in efficiënt modelontwerp en optimalisatie
+- **Hardware-integratie**: Vooruitgang op het gebied van gespecialiseerde AI-versnellers en de invloed daarvan op implementatiestrategieën
+- **Ontwikkeling van het ecosysteem**: Standaardisatie-inspanningen en verbeteringen van de interoperabiliteit tussen verschillende modelfamilies
+- **Adoptie door bedrijven**: Strategische overwegingen voor de planning van AI-implementatie binnen organisaties
 
-## Toepassingsscenario's in de Praktijk
+## Praktijkscenario's
 
-Elke sectie biedt uitgebreide dekking van praktische toepassingen:
+Elke sectie behandelt praktische toepassingen uitvoerig:
 
-- **Mobiele en Edge Computing**: Geoptimaliseerde implementatiestrategieën voor omgevingen met beperkte middelen
-- **Enterprise Applicaties**: Schaalbare oplossingen voor bedrijfsintelligentie, automatisering en klantenservice
-- **Educatieve Technologie**: Toegankelijke AI voor gepersonaliseerd leren en contentgeneratie
-- **Wereldwijde Implementatie**: Meertalige en cross-culturele AI-toepassingen
+- **Mobiele en edge computing**: Geoptimaliseerde implementatiestrategieën voor omgevingen met beperkte middelen
+- **Bedrijfstoepassingen**: Schaalbare oplossingen voor bedrijfsinformatie, automatisering en klantenservice
+- **Educatieve technologie**: Toegankelijke AI voor gepersonaliseerd leren en het genereren van content
+- **Wereldwijde implementatie**: Meertalige en interculturele AI-toepassingen
 
-## Technische Uitmuntendheidsnormen
+## Normen voor technische uitmuntendheid
 
-Het hoofdstuk benadrukt productieklare implementatie door:
+Het hoofdstuk benadrukt implementatie die klaar is voor productie door middel van:
 
-- **Beheersing van Optimalisatie**: Geavanceerde quantisatietechnieken, inferentieoptimalisatie en resourcebeheer
-- **Prestatiemonitoring**: Uitgebreide verzameling van statistieken, waarschuwingssystemen en prestatieanalyses
-- **Beveiligingsimplementatie**: Beveiligingsmaatregelen van ondernemingsniveau, privacybescherming en nalevingskaders
-- **Schaalbaarheidsplanning**: Horizontale en verticale schaalstrategieën voor groeiende computatieve eisen
+- **Beheersing van optimalisatie**: Geavanceerde kwantisatietechnieken, optimalisatie van inferentie en beheer van resources
+- **Prestatiebewaking**: Uitgebreide verzameling van meetgegevens, waarschuwingssystemen en prestatieanalyses
+- **Beveiligingsimplementatie**: Beveiligingsmaatregelen op enterpriseniveau, privacybescherming en nalevingsraamwerken
+- **Schaalbaarheidsplanning**: Horizontale en verticale schaalstrategieën voor toenemende rekenbehoeften
 
-Dit fundamentele hoofdstuk dient als de essentiële voorwaarde voor geavanceerde SLM-implementatiestrategieën, en biedt zowel theoretisch begrip als praktische vaardigheden die nodig zijn voor succesvolle implementatie. De uitgebreide dekking zorgt ervoor dat lezers goed uitgerust zijn om weloverwogen architectonische beslissingen te nemen en robuuste, efficiënte AI-oplossingen te implementeren die voldoen aan hun specifieke organisatorische vereisten, terwijl ze zich voorbereiden op toekomstige technologische ontwikkelingen.
+Dit inleidende hoofdstuk is de essentiële voorbereiding op geavanceerde strategieën voor de implementatie van SLM's. Het biedt zowel theoretisch inzicht als de praktische vaardigheden die nodig zijn voor een succesvolle implementatie. Dankzij de uitgebreide behandeling zijn lezers goed toegerust om weloverwogen architectuurbeslissingen te nemen en robuuste, efficiënte AI-oplossingen te implementeren die aan de specifieke vereisten van hun organisatie voldoen en hen tegelijkertijd voorbereiden op toekomstige technologische ontwikkelingen.
 
-Het hoofdstuk overbrugt de kloof tussen cutting-edge AI-onderzoek en praktische implementatierealiteiten, en benadrukt dat moderne SLM-architecturen uitzonderlijke prestaties kunnen leveren met behoud van operationele efficiëntie, kosteneffectiviteit en milieuduurzaamheid.
+Het hoofdstuk slaat een brug tussen baanbrekend AI-onderzoek en de realiteit van praktische implementatie. Het benadrukt dat moderne SLM-architecturen uitzonderlijke prestaties kunnen leveren en tegelijkertijd operationeel efficiënt, kosteneffectief en milieuvriendelijk kunnen zijn.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

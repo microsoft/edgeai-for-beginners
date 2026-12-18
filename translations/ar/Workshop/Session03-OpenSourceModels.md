@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 عند القياس من macOS مقابل خدمة مضيفة على Windows، قم بتعيين:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## تدفق العرض التوضيحي (30 دقيقة)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. التشغيل والفحص السريع (5 دقائق)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. نص القياس (8 دقائق)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. مقارنة الأداء (5 دقائق)
 
 ناقش الموازنة: وقت التحميل، استهلاك الذاكرة (راقب Task Manager / `nvidia-smi` / مراقب موارد النظام)، جودة المخرجات مقابل السرعة. استخدم نص القياس في Python (الجلسة 3) للكمون ومعدل المعالجة؛ كرر بعد تمكين تسريع GPU.
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 يجب أن تظهر جميع النماذج المستهدفة وتستجيب لطلب دردشة الفحص.
@@ -223,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## استكشاف الأخطاء وإصلاحها
 
 | المشكلة | السبب | الحل |
-|---------|-------|------|
-| نفاد الذاكرة مع mistral-7b | ذاكرة RAM/GPU غير كافية | إيقاف النماذج الأخرى؛ جرب إصدار أصغر |
-| استجابة أولى بطيئة | تحميل بارد | حافظ على النشاط باستخدام تعليمات خفيفة دورية |
-| توقف التنزيل | عدم استقرار الشبكة | إعادة المحاولة؛ التحميل المسبق خلال أوقات الذروة المنخفضة |
+|-------|-------|-----|
+| نفاد الذاكرة (OOM) عند استخدام mistral-7b-v0.2 | عدم كفاية ذاكرة RAM/GPU | أوقف النماذج الأخرى؛ وجرّب إصدارًا أصغر |
+| بطء الاستجابة الأولى | تحميل بارد | حافظ على جاهزية النموذج بإرسال مطالبة خفيفة دوريًا |
+| توقف التنزيل | عدم استقرار الشبكة | أعِد المحاولة؛ ونزّل مسبقًا خارج أوقات الذروة |
 
 ## المراجع
 
@@ -262,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### مثال مجموعة تعليمات حتمية
 
 ```json
@@ -278,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الموثوق. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

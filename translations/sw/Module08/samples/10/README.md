@@ -1,40 +1,40 @@
 # Foundry Local kama Ujumuishaji wa Zana
 
-Mfumo wa kina wa kuunganisha Microsoft Foundry Local kama zana zinazoweza kuitwa ndani ya programu kubwa, kufuata mifumo rasmi ya Microsoft kwa ujumuishaji wa AI unaotegemea zana.
+Mfumo kamili wa kuunganisha Microsoft Foundry Local kama zana zinazoweza kuitwa ndani ya programu kubwa zaidi, ukifuata mifumo rasmi ya Microsoft ya ujumuishaji wa AI unaotegemea zana.
 
 ## Muhtasari
 
-Mfano huu unaonyesha jinsi ya kufichua mifano ya Foundry Local kama zana zinazoweza kutumika tena ambazo zinaweza kuunganishwa katika programu zilizopo, mtiririko wa kazi, na mazingira ya maendeleo. Unatoa mifumo inayopendekezwa na Microsoft kwa ujumuishaji wa zana na kupiga kazi.
+Sampuli hii inaonyesha jinsi ya kufichua modeli za Foundry Local kama zana zinazoweza kutumika tena na kuunganishwa katika programu, mtiririko wa kazi na mazingira ya uendelezaji yaliyopo. Inaonyesha mifumo inayopendekezwa na Microsoft ya ujumuishaji wa zana na mwito wa chaguo za kukokotoa.
 
 ## Dhana Muhimu
 
-### 🔧 **Muundo wa Zana Kwanza**
-- Mifano ya Foundry Local kama kazi zinazoweza kuitwa
-- Viunganishi vya zana vilivyowekwa viwango na schemas
-- Ujumuishaji usio na mshono na misimbo iliyopo
-- Ufafanuzi wa zana salama kwa aina na uthibitishaji
+### 🔧 **Usanifu Unaotanguliza Zana**
+- Modeli za Foundry Local kama chaguo za kukokotoa zinazoweza kuitwa
+- Miingiliano na miundo sanifu ya zana
+- Ujumuishaji rahisi na misingi ya msimbo iliyopo
+- Ufafanuzi na uthibitishaji wa zana zenye usalama wa aina
 
-### ⚡ **Mifumo ya Kupiga Kazi**
-- Utekelezaji wa kupiga kazi wa Microsoft Foundry Local
-- Ufafanuzi wa zana zinazolingana na OpenAI
-- Uthibitishaji wa vigezo kiotomatiki na ubadilishaji
-- Kushughulikia makosa na muundo wa majibu
+### ⚡ **Mifumo ya Mwito wa Chaguo za Kukokotoa**
+- Utekelezaji wa mwito wa chaguo za kukokotoa wa Microsoft Foundry Local
+- Ufafanuzi wa zana unaooana na OpenAI
+- Uthibitishaji na ubadilishaji wa kiotomatiki wa vigezo
+- Ushughulikiaji wa hitilafu na uumbizaji wa majibu
 
-### 🔌 **Mifumo ya Ujumuishaji**
-- **Ujumuishaji wa LangChain**: Msaada wa zana asilia wa LangChain
-- **Semantic Kernel**: Kazi za Microsoft Semantic Kernel
-- **REST API**: Viunganishi vya zana vinavyotegemea HTTP
+### 🔌 **Miundo ya Ujumuishaji**
+- **Ujumuishaji wa LangChain**: Usaidizi asilia wa zana za LangChain
+- **Semantic Kernel**: Chaguo za kukokotoa za Microsoft Semantic Kernel
+- **REST API**: Miisho ya zana inayotumia HTTP
 - **Zana za CLI**: Ujumuishaji wa kiolesura cha mstari wa amri
-- **Jupyter Notebooks**: Zana za maendeleo shirikishi
+- **Daftari za Jupyter**: Zana za uendelezaji shirikishi
 
 ### 🎯 **Mifumo ya Matumizi**
-- Zana za uchambuzi wa misimbo na kizazi
-- Usindikaji wa maudhui na muhtasari
-- Uchambuzi wa data na uwasilishaji
-- Utafiti na upatikanaji wa taarifa
-- Mifumo ya msaada wa maamuzi
+- Zana za uchanganuzi na uzalishaji wa msimbo
+- Uchakataji na ufupishaji wa maudhui
+- Uchanganuzi na taswira ya data
+- Utafiti na urejeshaji wa taarifa
+- Mifumo ya kusaidia kufanya maamuzi
 
-## Muundo
+## Usanifu
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -69,20 +69,20 @@ Mfano huu unaonyesha jinsi ya kufichua mifano ya Foundry Local kama zana zinazow
 ## Mahitaji ya Awali
 
 ### Mahitaji ya Mfumo
-- **Python**: 3.9+ na msaada wa asyncio
-- **Node.js**: v18+ (kwa ujumuishaji wa JavaScript)
-- **Kumbukumbu**: 12GB+ inapendekezwa
-- **Hifadhi**: 10GB+ kwa mifano na zana
+- **Python**: 3.11–3.13 zenye usaidizi wa asyncio
+- **Node.js**: v18+ (kwa miunganisho ya JavaScript)
+- **Kumbukumbu**: Inapendekezwa 12GB au zaidi
+- **Hifadhi**: 10GB au zaidi kwa modeli na zana
 
-### Vitegemezi Muhimu
+### Vitegemezi vya Msingi
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Vitegemezi Maalum vya Mfumo
+### Vitegemezi Mahususi kwa Mfumo
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,9 +94,9 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## Kuanza Haraka
+## Anza Haraka
 
-### 1. Utengenezaji wa Zana za Msingi
+### 1. Kuunda Zana ya Msingi
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. Ujumuishaji wa REST API
@@ -224,9 +228,9 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Mifumo ya Zana Muhimu
+## Mifumo ya Msingi ya Zana
 
-### 1. Zana Zinazotegemea Kazi
+### 1. Zana Zinazotegemea Chaguo za Kukokotoa
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Zana za Kutiririsha
+### 3. Zana za Utiririshaji
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### Ujumuishaji wa LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Ujumuishaji wa Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -561,9 +556,9 @@ if __name__ == "__main__":
     app()
 ```
 
-## Mifumo ya Juu
+## Mifumo ya Kina
 
-### 1. Muundo wa Zana
+### 1. Uundaji wa Zana Mchanganyiko
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Zana Zinazojua Muktadha
+### 2. Zana Zinazozingatia Muktadha
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Mnyororo wa Zana
+### 3. Uunganishaji wa Zana kwa Mfuatano
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -632,7 +627,7 @@ result = await doc_processing_chain.execute({
 
 ## Uboreshaji wa Utendaji
 
-### 1. Mikakati ya Kuhifadhi
+### 1. Mikakati ya Kuhifadhi Akiba
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Usimamizi wa Bwawa la Mifano
+### 2. Usimamizi wa Bwawa la Modeli
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Usindikaji wa Kundi
+### 3. Uchakataji wa Kundi
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Ufuatiliaji wa Afya
+### 2. Ufuatiliaji wa Hali
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. Uchambuzi wa Matumizi
+### 3. Uchanganuzi wa Matumizi
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -737,38 +732,38 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 ## Matokeo ya Kujifunza
 
-Baada ya kukamilisha mfano huu, utaelewa:
+Baada ya kukamilisha sampuli hii, utaelewa:
 
 1. **Mifumo ya Ujumuishaji wa Zana**
-   - Muundo wa zana zinazotegemea kazi na darasa
+   - Muundo wa zana unaotegemea chaguo za kukokotoa na unaotegemea darasa
    - Mifumo ya ujumuishaji wa Microsoft Foundry Local
-   - Uthibitishaji wa schema na usalama wa aina
-   - Kushughulikia makosa na urejeshaji
+   - Uthibitishaji wa skima na usalama wa aina
+   - Ushughulikiaji na urejeshaji wa hitilafu
 
 2. **Ujumuishaji wa Mfumo**
-   - Maendeleo ya zana za LangChain
-   - Ujumuishaji wa kazi za Semantic Kernel
+   - Uendelezaji wa zana za LangChain
+   - Ujumuishaji wa chaguo za kukokotoa za Semantic Kernel
    - Ujumuishaji wa mfumo wa REST API
-   - Maendeleo ya programu za CLI
+   - Uendelezaji wa programu za CLI
 
-3. **Masuala ya Uzalishaji**
+3. **Mazingatio ya Uzalishaji**
    - Mikakati ya uboreshaji wa utendaji
-   - Usimamizi wa hifadhi na rasilimali
+   - Usimamizi wa akiba na rasilimali
    - Ufuatiliaji na uangalizi
    - Usalama na uthibitishaji
 
-4. **Mifumo ya Juu ya Zana**
-   - Muundo wa zana na mnyororo
-   - Usindikaji unaojua muktadha
-   - Operesheni za kundi na kutiririsha
-   - Maendeleo ya ujumuishaji maalum
+4. **Mifumo ya Kina ya Zana**
+   - Uundaji wa zana mchanganyiko na uunganishaji wake kwa mfuatano
+   - Uchakataji unaozingatia muktadha
+   - Shughuli za kundi na utiririshaji
+   - Uendelezaji wa miunganisho maalum
 
-## Hatua Zifuatazo
+## Hatua Zinazofuata
 
-- **Miradi ya Ujumuishaji**: Tengeneza ujumuishaji maalum na mifumo unayopendelea
-- **Maendeleo ya Zana**: Unda zana maalum kwa uwanja wako
-- **Urekebishaji wa Utendaji**: Boresha kwa matumizi yako maalum
-- **Utekelezaji wa Uzalishaji**: Pima zana kwa matumizi ya biashara
+- **Miradi ya Ujumuishaji**: Jenga miunganisho maalum kwa mifumo unayopendelea
+- **Uendelezaji wa Zana**: Unda zana maalum kwa ajili ya eneo lako
+- **Urekebishaji wa Utendaji**: Boresha kulingana na hali zako mahususi za matumizi
+- **Utoaji wa Mfumo wa Uzalishaji**: Panua zana ili zitumike katika biashara
 
 ## Kuchangia
 
@@ -776,7 +771,11 @@ Tazama miongozo ya hazina kuu kwa maelekezo ya kuchangia.
 
 ## Leseni
 
-Mfano huu unafuata leseni sawa na mradi wa Microsoft Foundry Local.
+Sampuli hii inafuata leseni ileile ya mradi wa Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

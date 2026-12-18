@@ -1,10 +1,13 @@
-# Foundry Local SDK - Greita nuoroda
+# Foundry Local SDK – trumpasis žinynas
 
-## Įdiegimas
+Pavyzdžiai skirti Foundry Local Python SDK 2.5.0. Produktas jau pasiekė bendrojo prieinamumo (GA) etapą, tačiau PyPI
+šį Python paketą priskiria alfa versijai; Foundry Local CLI yra peržiūros versija.
+
+## Diegimas
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Paslaugų valdymas
+## Paslaugos valdymas
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Pagrindinis naudojimo modelis
+## Pagrindinis naudojimo šablonas
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Srautinė reakcija
+## Srautinio perdavimo atsakymas
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Utils (Supaprastinta)
+## Dirbtuvių priemonės (supaprastinta)
 
 ```python
 from workshop_utils import chat_once
@@ -110,33 +120,37 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Dažniausiai naudojami modelių pseudonimai
+## Dažniausiai naudojami modelių slapyvardžiai
 
-| Pseudonimas | Dydis | Geriausiai tinka |
-|-------------|-------|------------------|
-| `phi-4-mini` | ~4B | Bendras naudojimas, santrauka |
-| `phi-3.5-mini` | ~3.5B | Kodas, perrašymas |
-| `qwen2.5-0.5b` | ~0.5B | Greita klasifikacija |
-| `qwen2.5-coder-0.5b` | ~0.5B | Kodo generavimas |
-| `gemma-2b` | ~2B | Kūrybinis rašymas |
+| Slapyvardis | Dydis | Tinkamiausia naudoti |
+|-------|------|----------|
+| `qwen3-0.6b` | 0,6B | Mažas pokalbių modelis, galintis veikti CPU |
+| `phi-4-mini` | ~4B | Bendrosios paskirties užduotys, apibendrinimas |
+| `phi-3.5-mini` | ~3,5B | Kodas, refaktorizavimas |
+| `qwen2.5-0.5b` | ~0,5B | Greita klasifikacija |
+| `qwen2.5-coder-0.5b` | ~0,5B | Kodo generavimas |
+| `qwen3-1.7b` | 1,7B | Kūrybinis rašymas |
 
-## Klaidų tvarkymas
+## Klaidų apdorojimas
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,33 +160,33 @@ except Exception as e:
 ### Ryšio klaida
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Modelis nerastas
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Importavimo klaida
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Pažengusiems: Keli modeliai
+## Išplėstinis naudojimas: keli modeliai
 
 ```python
 from workshop_utils import get_client
@@ -197,11 +211,11 @@ for alias, (client, model_id) in clients.items():
 
 ## Našumo patarimai
 
-1. **Kešuokite klientus**: Naudokite `FoundryLocalManager` egzempliorius pakartotinai
-2. **Grupuokite užklausas**: Apdorokite kelis užklausų tekstus iš eilės
-3. **Reguliuokite max_tokens**: Mažesnė reikšmė = greitesnės reakcijos
-4. **Iš anksto įkelkite modelius**: Atsisiųskite prieš pradedant naudoti gamyboje
-5. **Stebėkite naudojimą**: Sekite tokenus su `SHOW_USAGE=1`
+1. **Talpykloje laikykite klientus**: Pakartotinai naudokite `FoundryLocalManager` egzempliorius
+2. **Grupuokite užklausas**: Nuosekliai apdorokite kelis raginimus
+3. **Koreguokite max_tokens**: Mažesnė reikšmė = greitesni atsakymai
+4. **Iš anksto įkelkite modelius**: Atsisiųskite prieš naudodami gamybinėje aplinkoje
+5. **Stebėkite naudojimą**: Sekite žetonus naudodami `SHOW_USAGE=1`
 
 ## Ištekliai
 
@@ -212,20 +226,19 @@ for alias, (client, model_id) in clients.items():
 
 ---
 
-**Greitas startas:**
+**Greitasis paleidimas:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

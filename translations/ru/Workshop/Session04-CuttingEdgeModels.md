@@ -14,18 +14,18 @@
 
 ## Предварительные требования
 
-- Завершены сессии 1–3
-- Установлен `chainlit` (уже включен в `requirements.txt` для Module08)
-- Браузер с поддержкой WebGPU (последние версии Edge / Chrome на Windows 11)
-- Запущен Foundry Local (`foundry service status`)
+- Сеансы 1–3 завершены
+- `chainlit` установлено (уже в `requirements.txt` для Module08)
+- Браузер с поддержкой WebGPU (Edge / Последняя версия Chrome в Windows 11)
+- Foundry Local запущен (`foundry server status`)
 
 ### Заметки о кроссплатформенности
 
 Windows остается основной целевой средой. Для разработчиков на macOS, ожидающих появления нативных бинарных файлов:
-1. Запустите Foundry Local в виртуальной машине Windows 11 (Parallels / UTM) ИЛИ на удаленной рабочей станции Windows.
-2. Откройте доступ к сервису (порт по умолчанию 5273) и настройте на macOS:
+1. Запустите Foundry Local в виртуальной машине Windows 11 (Parallels / UTM) ИЛИ на удалённой рабочей станции Windows.
+2. Откройте доступ к службе только в доверенной сети, используйте URL-адрес, указанный в `foundry server status`, и задайте конечную точку в macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. Используйте те же шаги для виртуальной среды Python, что и в предыдущих сессиях.
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### 1. Сравнение Phi (SLM) и GPT-OSS-20B (LLM) (6 мин)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Отслеживайте: глубину ответа, точность фактов, богатство стиля, задержку.
@@ -79,10 +79,10 @@ foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -108,6 +108,7 @@ foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -202,7 +219,6 @@ foundry model list
 | `webgpu_demo.html` | Превью выполнения в браузере на устройстве | Демонстрация локального обмена данными с низкой задержкой + UX | Только живой пользовательский запрос |
 
 ### Сценарий
-
 Продуктовая команда хочет создать генератор кратких отчетов для руководства. Легкая SLM (phi‑4‑mini) создает черновики, а большая LLM (gpt‑oss‑20b) может дорабатывать только отчеты высокой важности. Скрипты сессии фиксируют эмпирические метрики задержки и токенов для обоснования гибридного дизайна, а демонстрация Chainlit иллюстрирует, как основанный на поиске подход помогает малой модели давать точные ответы. Концептуальная страница WebGPU предоставляет путь к полностью клиентскому выполнению, когда ускорение браузера станет более зрелым.
 
 ### Минимальный контекст RAG (Chainlit)
@@ -263,6 +279,6 @@ print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Отказ от ответственности**:  
-Этот документ был переведен с использованием сервиса автоматического перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Хотя мы стремимся к точности, пожалуйста, учитывайте, что автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на его родном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется профессиональный перевод человеком. Мы не несем ответственности за любые недоразумения или неправильные интерпретации, возникающие в результате использования данного перевода.
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

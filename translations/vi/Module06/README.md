@@ -1,57 +1,57 @@
-# Chương 06: Hệ Thống Đại Diện SLM: Tổng Quan Toàn Diện
+# Chương 06: Hệ thống tác nhân SLM: Tổng quan toàn diện
 
-Cảnh quan trí tuệ nhân tạo đang trải qua một sự chuyển đổi cơ bản khi chúng ta tiến từ các chatbot đơn giản đến các đại diện AI phức tạp được hỗ trợ bởi Mô Hình Ngôn Ngữ Nhỏ (SLM). Hướng dẫn toàn diện này khám phá ba khía cạnh quan trọng của các hệ thống đại diện SLM hiện đại: các khái niệm nền tảng và chiến lược triển khai, khả năng gọi hàm, và tích hợp giao thức ngữ cảnh mô hình (MCP) mang tính cách mạng.
+Chương này giới thiệu các tác nhân AI và Mô hình Ngôn ngữ Nhỏ (SLM) qua ba bài học: khái niệm về tác nhân và một tích hợp cục bộ có tài liệu hướng dẫn, gọi hàm và Giao thức Ngữ cảnh Mô hình (MCP). Các ví dụ phân biệt mã Python có thể chạy với những so sánh mang tính khái niệm để bạn có thể đối chiếu từng API với tài liệu hiện hành.
 
-## [Phần 1: Nền Tảng Đại Diện AI và Mô Hình Ngôn Ngữ Nhỏ](./01.IntroduceAgent.md)
+## [Phần 1: Nền tảng về tác nhân AI và Mô hình Ngôn ngữ Nhỏ](./01.IntroduceAgent.md)
 
-Phần đầu tiên thiết lập sự hiểu biết nền tảng về các đại diện AI và Mô Hình Ngôn Ngữ Nhỏ, định vị năm 2025 là năm của các đại diện AI sau kỷ nguyên chatbot năm 2023 và sự bùng nổ của copilot năm 2024. Phần này giới thiệu **hệ thống AI đại diện** có khả năng suy nghĩ, lý luận, lập kế hoạch, sử dụng công cụ, và thực hiện nhiệm vụ với sự can thiệp tối thiểu từ con người.
+Phần đầu tiên giới thiệu các khái niệm về tác nhân, mô hình nhỏ và những đánh đổi khi triển khai trên thiết bị biên. Phần này bao gồm một ví dụ Python có tài liệu hướng dẫn, sử dụng Microsoft Agent Framework với Foundry Local. Các so sánh với những môi trường chạy khác chỉ mang tính khái niệm, không phải hướng dẫn cài đặt hay ví dụ API đã được xác minh.
 
-### Các Khái Niệm Chính Được Đề Cập:
-- **Khung Phân Loại Đại Diện**: Từ các đại diện phản xạ đơn giản đến các đại diện học tập, cung cấp một phân loại toàn diện cho các kịch bản tính toán khác nhau
-- **Nền Tảng SLM**: Định nghĩa Mô Hình Ngôn Ngữ Nhỏ là các mô hình có ít hơn 10 tỷ tham số, có khả năng thực hiện suy luận thực tế trên các thiết bị tiêu dùng
-- **Chiến Lược Tối Ưu Hóa Nâng Cao**: Bao gồm triển khai định dạng GGUF, các kỹ thuật lượng hóa (Q4_K_M, Q5_K_S, Q8_0), và các khung tối ưu hóa cho thiết bị biên như Llama.cpp và Apple MLX
-- **So Sánh SLM và LLM**: Chứng minh giảm chi phí từ 10-30 lần với SLM trong khi vẫn duy trì hiệu quả cho 70-80% các nhiệm vụ đại diện thông thường
+### Các khái niệm chính được đề cập:
+- **Khái niệm về tác nhân**: Cách mô hình, công cụ và ứng dụng phối hợp với nhau
+- **Kiến thức nền tảng về SLM**: Kích thước và năng lực của mô hình cục bộ ảnh hưởng như thế nào đến yêu cầu thiết bị
+- **Những đánh đổi khi triển khai trên thiết bị biên**: Các yếu tố cần cân nhắc về định dạng mô hình, phần cứng và suy luận cục bộ
+- **Tích hợp có tài liệu hướng dẫn**: Ví dụ Python kết nối một tác nhân với Foundry Local
 
-Phần này kết thúc với các chiến lược triển khai thực tế sử dụng Ollama, VLLM, và các giải pháp biên của Microsoft, khẳng định SLM là tương lai của triển khai AI đại diện tiết kiệm chi phí và bảo vệ quyền riêng tư.
+Bài học mô tả các cách tiếp cận môi trường chạy khác ở cấp độ khái niệm. Bài học không khẳng định rằng chỉ riêng xử lý cục bộ đã đảm bảo quyền riêng tư, bảo mật hoặc khả năng hoạt động ngoại tuyến.
 
-## [Phần 2: Gọi Hàm Trong Mô Hình Ngôn Ngữ Nhỏ](./02.FunctionCalling.md)
+## [Phần 2: Gọi hàm trong Mô hình Ngôn ngữ Nhỏ](./02.FunctionCalling.md)
 
-Phần thứ hai đi sâu vào **khả năng gọi hàm**, cơ chế biến các mô hình ngôn ngữ tĩnh thành các đại diện AI động có khả năng tương tác với thế giới thực. Phân tích kỹ thuật này bao gồm toàn bộ quy trình từ phát hiện ý định đến tích hợp phản hồi.
+Phần thứ hai đi sâu vào **khả năng gọi hàm**, cơ chế biến các mô hình ngôn ngữ tĩnh thành tác nhân AI năng động có thể tương tác với thế giới thực. Phần tìm hiểu chuyên sâu về kỹ thuật này bao quát toàn bộ quy trình, từ phát hiện ý định đến tích hợp phản hồi.
 
-### Các Lĩnh Vực Triển Khai Cốt Lõi:
-- **Quy Trình Hệ Thống**: Khám phá chi tiết việc tích hợp công cụ, định nghĩa hàm, phát hiện ý định, tạo đầu ra JSON, và thực thi bên ngoài
-- **Triển Khai Theo Nền Tảng**: Hướng dẫn toàn diện cho Phi-4-mini với Ollama, gọi hàm Qwen3, và tích hợp Microsoft Foundry Local
-- **Ví Dụ Nâng Cao**: Hệ thống hợp tác đa đại diện, lựa chọn công cụ động, và các mẫu tích hợp doanh nghiệp với xử lý lỗi toàn diện
-- **Cân Nhắc Sản Xuất**: Giới hạn tốc độ, ghi nhật ký kiểm toán, các biện pháp bảo mật, và chiến lược tối ưu hóa hiệu suất
+### Các lĩnh vực triển khai cốt lõi:
+- **Quy trình có hệ thống**: Tìm hiểu chi tiết về tích hợp công cụ, định nghĩa hàm, phát hiện ý định, tạo đầu ra JSON và thực thi bên ngoài
+- **Tích hợp Foundry Local**: Ví dụ Python sử dụng SDK hiện hành và định dạng yêu cầu gọi công cụ tương thích với OpenAI
+- **Các mẫu hình khái niệm**: Ví dụ về công cụ tùy chỉnh, quy trình nhiều bước và xác thực ở phía ứng dụng
+- **Các yếu tố cần cân nhắc trong môi trường sản xuất**: Giới hạn tốc độ, ghi nhật ký kiểm tra, biện pháp bảo mật và chiến lược tối ưu hóa hiệu năng
 
-Phần này cung cấp cả sự hiểu biết lý thuyết và các mẫu triển khai thực tế, giúp các nhà phát triển xây dựng hệ thống gọi hàm mạnh mẽ có thể xử lý mọi thứ từ các cuộc gọi API đơn giản đến các quy trình doanh nghiệp phức tạp nhiều bước.
+Bài học phân biệt ví dụ Foundry Local có thể chạy với các tích hợp mang tính khái niệm hoặc được lưu trữ bên ngoài, vốn cần thiết lập gói và dịch vụ hiện hành riêng.
 
-## [Phần 3: Tích Hợp Giao Thức Ngữ Cảnh Mô Hình (MCP)](./03.IntroduceMCP.md)
+## [Phần 3: Giao thức Ngữ cảnh Mô hình (MCP) tích hợp](./03.IntroduceMCP.md)
 
-Phần cuối cùng giới thiệu **Giao Thức Ngữ Cảnh Mô Hình (MCP)**, một khung làm việc mang tính cách mạng chuẩn hóa cách các mô hình ngôn ngữ tương tác với các công cụ và hệ thống bên ngoài. Phần này minh họa cách MCP tạo cầu nối giữa các mô hình AI và thế giới thực thông qua các giao thức được định nghĩa rõ ràng.
+Phần cuối cùng giới thiệu **Giao thức Ngữ cảnh Mô hình (MCP)**, một tiêu chuẩn mở để kết nối các ứng dụng AI với công cụ và dữ liệu. Các ví dụ sử dụng SDK Python chính thức `mcp` phiên bản 2.3.0 và đề cập đến stdio cùng phương thức truyền tải Streamable HTTP hiện hành.
 
-### Điểm Nổi Bật Về Tích Hợp:
-- **Kiến Trúc Giao Thức**: Thiết kế hệ thống phân lớp bao gồm lớp ứng dụng, lớp khách hàng LLM, lớp khách hàng MCP, và lớp xử lý công cụ
-- **Hỗ Trợ Nhiều Backend**: Triển khai linh hoạt hỗ trợ cả Ollama (phát triển cục bộ) và vLLM (sản xuất)
-- **Giao Thức Kết Nối**: Chế độ STDIO cho giao tiếp trực tiếp giữa các quy trình và chế độ SSE cho streaming dựa trên HTTP
-- **Ứng Dụng Thực Tế**: Tự động hóa web, xử lý dữ liệu, và các ví dụ tích hợp API với xử lý lỗi toàn diện
+### Điểm nổi bật về tích hợp:
+- **Kiến trúc giao thức**: Máy chủ chủ, máy khách, máy chủ và các công cụ, tài nguyên, lời nhắc mà chúng cung cấp
+- **Luồng giao thức hiện hành**: Siêu dữ liệu khám phá, yêu cầu HTTP POST không trạng thái và phản hồi trong phạm vi yêu cầu
+- **Phương thức truyền tải**: stdio cho các tiến trình con cục bộ và Streamable HTTP để truy cập qua mạng; luồng GET cũ là phương thức kế thừa
+- **Bảo mật**: Xác thực Origin, ràng buộc cục bộ, xác thực danh tính, đầu ra công cụ không đáng tin cậy và sandbox
 
-Tích hợp MCP minh họa cách SLM có thể được tăng cường với các khả năng bên ngoài, bù đắp cho số lượng tham số nhỏ hơn thông qua chức năng nâng cao trong khi vẫn duy trì lợi ích của triển khai cục bộ và hiệu quả tài nguyên.
+MCP không phụ thuộc vào kích thước hay nhà cung cấp mô hình. Việc kết nối một máy chủ không tự động khiến các công cụ của máy chủ đó trở nên an toàn; ứng dụng máy chủ phải xác thực đầu ra và kiểm soát quyền.
 
-## Ý Nghĩa Chiến Lược
+## Ý nghĩa chiến lược
 
-Cả ba phần này cùng nhau trình bày một khung làm việc toàn diện để hiểu và triển khai các hệ thống đại diện SLM. Sự tiến hóa từ các khái niệm nền tảng qua gọi hàm đến tích hợp MCP thể hiện một lộ trình rõ ràng hướng tới triển khai AI được dân chủ hóa, nơi:
+Kết hợp lại, ba phần này xây dựng kiến thức từ nền tảng về tác nhân, qua gọi hàm, đến khả năng tương tác MCP:
 
-- **Hiệu quả kết hợp khả năng** thông qua các mô hình nhỏ được tối ưu hóa
-- **Tiết kiệm chi phí** thúc đẩy sự phổ biến rộng rãi
-- **Các giao thức chuẩn hóa** đảm bảo khả năng tương tác
-- **Triển khai cục bộ** bảo vệ quyền riêng tư và giảm độ trễ
+- **Lựa chọn mô hình** cân bằng chất lượng thực hiện tác vụ với các giới hạn của thiết bị
+- **Công cụ do ứng dụng kiểm soát** có thể mở rộng năng lực của mô hình
+- **MCP** cung cấp một giao thức chung để kết nối máy khách và máy chủ
+- **Các biện pháp kiểm soát bảo mật** vẫn thuộc trách nhiệm của ứng dụng và máy chủ
 
-Sự tiến triển này không chỉ đại diện cho một bước tiến công nghệ mà còn là một sự thay đổi mô hình hướng tới các hệ thống AI dễ tiếp cận hơn, hiệu quả hơn, và thực tế hơn, có thể hoạt động hiệu quả trong các môi trường hạn chế tài nguyên trong khi cung cấp các khả năng đại diện phức tạp.
-
-Sự kết hợp giữa SLM với các chiến lược triển khai tiên tiến, khả năng gọi hàm mạnh mẽ, và các giao thức tích hợp công cụ chuẩn hóa định vị các hệ thống này là nền tảng cho thế hệ tiếp theo của các đại diện AI, sẽ thay đổi cách chúng ta tương tác và hưởng lợi từ trí tuệ nhân tạo trong các ngành công nghiệp và ứng dụng khác nhau.
+Các bài học sử dụng tích hợp cục bộ có tài liệu hướng dẫn khi có thể, đồng thời ghi rõ các mẫu mã chưa được xác minh chỉ mang tính khái niệm. Hãy xác nhận phiên bản gói, năng lực mô hình và hành vi bảo mật trước khi điều chỉnh ví dụ cho ứng dụng.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

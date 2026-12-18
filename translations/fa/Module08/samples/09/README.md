@@ -1,10 +1,10 @@
-# سیستم هماهنگی چندعاملی - Foundry Local
+# سامانه ارکستراسیون چندعاملی - Foundry Local
 
-یک سیستم پیشرفته چندعاملی که توسط Microsoft Foundry Local طراحی شده و هماهنگی هوشمند عوامل، واگذاری وظایف تخصصی و الگوهای حل مسئله مشارکتی را به نمایش می‌گذارد.
+سامانه‌ای پیشرفته و چندعاملی که با Microsoft Foundry Local کار می‌کند و هماهنگی هوشمند عامل‌ها، واگذاری تخصصی وظایف و الگوهای حل مسئله مشارکتی را به نمایش می‌گذارد.
 
-## نمای کلی
+## مرور کلی
 
-این نمونه نشان می‌دهد که چگونه می‌توان سیستم‌های پیچیده عوامل هوش مصنوعی را با استفاده از Foundry Local ساخت و الگوهای رسمی مایکروسافت برای فراخوانی توابع، هماهنگی عوامل و جریان‌های کاری هوش مصنوعی مشارکتی را پیاده‌سازی کرد.
+این نمونه نشان می‌دهد چگونه با استفاده از Foundry Local سامانه‌های پیچیده عامل‌های هوش مصنوعی بسازید و الگوهای رسمی Microsoft را برای فراخوانی تابع، ارکستراسیون عامل‌ها و گردش‌کارهای مشارکتی هوش مصنوعی پیاده‌سازی کنید.
 
 ## معماری
 
@@ -33,60 +33,57 @@
 
 ## ویژگی‌های کلیدی
 
-### 🤖 **هماهنگی هوشمند عوامل**
-- تحلیل پویا وظایف و انتخاب عامل
+### 🤖 **هماهنگی هوشمند عامل‌ها**
+- تحلیل پویای وظایف و انتخاب عامل
 - توزیع خودکار بار کاری
 - تجمیع و ترکیب نتایج
-- پروتکل‌های ارتباطی بین عوامل
+- پروتکل‌های ارتباط میان عامل‌ها
 
-### 🔧 **انواع عوامل تخصصی**
-- **متخصص کدنویسی**: برنامه‌نویسی، رفع اشکال، بررسی کد
-- **تحلیلگر داده**: پردازش داده، مصورسازی، ارائه بینش
-- **دستیار تحقیق**: جمع‌آوری اطلاعات، خلاصه‌سازی
-- **متخصص نگارش**: تولید محتوا، ویرایش، مستندسازی
-- **حل‌کننده مسائل**: استدلال پیچیده، تصمیم‌گیری
+### 🔧 **انواع عامل‌های تخصصی**
+- **متخصص کدنویسی**: برنامه‌نویسی، اشکال‌زدایی و بازبینی کد
+- **تحلیل‌گر داده**: پردازش داده، مصورسازی و استخراج بینش
+- **دستیار پژوهشی**: گردآوری اطلاعات و خلاصه‌سازی
+- **متخصص نگارش**: تولید محتوا، ویرایش و مستندسازی
+- **حل‌کننده مسئله**: استدلال پیچیده و تصمیم‌گیری
 
-### ⚡ **فراخوانی پیشرفته توابع**
-- الگوهای فراخوانی توابع Foundry Local مایکروسافت
-- تعریف ابزارهای ایمن از نظر نوع داده
+### ⚡ **فراخوانی پیشرفته تابع**
+- الگوهای فراخوانی تابع در Microsoft Foundry Local
+- تعریف ابزارهای ایمن از نظر نوع
 - اعتبارسنجی خودکار پارامترها
 - مدیریت خطا و بازیابی
 - زنجیره‌سازی و ترکیب ابزارها
 
-### 🎯 **مسیر‌یابی هوشمند وظایف**
+### 🎯 **مسیریابی هوشمند وظایف**
 - طبقه‌بندی و تحلیل قصد
-- تطبیق قابلیت‌های عامل
-- تعادل بار و بهینه‌سازی
-- مدیریت پشتیبان و افزونگی
+- تطبیق با قابلیت‌های عامل‌ها
+- توازن بار و بهینه‌سازی
+- مدیریت جایگزین‌ها و افزونگی
 
 ## پیش‌نیازها
 
-### الزامات سیستم
-- **پایتون**: نسخه 3.9+ با پشتیبانی از asyncio
-- **حافظه**: حداقل 16 گیگابایت برای عوامل متعدد توصیه می‌شود
-- **فضای ذخیره‌سازی**: حداقل 15 گیگابایت برای مدل‌های متعدد
-- **پردازنده/واحد پردازش گرافیکی**: پردازنده چند هسته‌ای، GPU توصیه می‌شود
+### نیازمندی‌های سیستم
+- **Python**: نسخه‌های 3.11 تا 3.13 با پشتیبانی از asyncio
+- **حافظه**: برای چندین عامل، 16GB یا بیشتر توصیه می‌شود
+- **فضای ذخیره‌سازی**: برای چندین مدل، 15GB یا بیشتر
+- **CPU/GPU**: پردازنده چندهسته‌ای؛ استفاده از GPU توصیه می‌شود
 
 ### وابستگی‌ها
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### تنظیمات Foundry Local
+### راه‌اندازی Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## شروع سریع
 
-### 1. جریان کاری پایه چندعاملی
+### ۱. گردش‌کار پایه چندعاملی
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. ایجاد عامل سفارشی
+### ۲. ایجاد عامل سفارشی
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. یکپارچه‌سازی فراخوانی توابع
+### ۳. یکپارچه‌سازی فراخوانی تابع
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## بررسی عمیق انواع عوامل
+## نگاهی عمیق به انواع عامل‌ها
 
-### 1. عامل متخصص کدنویسی
+### ۱. عامل متخصص کدنویسی
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. عامل دستیار تحقیق
+### ۲. عامل دستیار پژوهشی
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. عامل تحلیل داده
+### ۳. عامل تحلیل داده
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## الگوهای هماهنگی
+## الگوهای ارکستراسیون
 
-### 1. جریان کاری ترتیبی
+### ۱. گردش‌کار ترتیبی
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. اجرای موازی
+### ۲. اجرای موازی
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. انتخاب پویا عامل
+### ۳. انتخاب پویای عامل
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## یکپارچه‌سازی فراخوانی توابع
+## یکپارچه‌سازی فراخوانی تابع
 
-### الگوهای Foundry Local مایکروسافت
+### الگوهای Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,29 +352,41 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## ویژگی‌های پیشرفته هماهنگی
+## قابلیت‌های پیشرفته هماهنگی
 
-### 1. مدیریت زمینه
+### ۱. مدیریت زمینه
 ```python
 class ContextManager:
     """Manages shared context across agents."""
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. ترکیب نتایج
+### ۲. ترکیب نتایج
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. تضمین کیفیت
+### ۳. تضمین کیفیت
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -424,20 +433,20 @@ class QualityController:
 
 ## بهینه‌سازی عملکرد
 
-### 1. تعادل بار مدل
+### ۱. متوازن‌سازی بار مدل
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. کش و حافظه
+### ۲. ذخیره‌سازی موقت و حافظه
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. اجرای همزمان
+### ۳. اجرای هم‌زمان
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## مثال‌های کاربردی
+## نمونه‌های استفاده
 
-### مثال 1: جریان کاری توسعه نرم‌افزار
+### نمونه ۱: گردش‌کار توسعه نرم‌افزار
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### مثال 2: تحقیق و تحلیل
+### نمونه ۲: پژوهش و تحلیل
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### مثال 3: جلسه حل مسئله
+### نمونه ۳: جلسه حل مسئله
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### سفارشی‌سازی جریان کاری
+### سفارشی‌سازی گردش‌کار
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## نظارت و تحلیل
+## پایش و تحلیل
 
 ### ردیابی عملکرد
 ```python
@@ -622,44 +631,44 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## نتایج یادگیری
+## دستاوردهای یادگیری
 
-پس از تکمیل این نمونه، شما موارد زیر را درک خواهید کرد:
+پس از تکمیل این نمونه، با موارد زیر آشنا خواهید شد:
 
-1. **معماری سیستم چندعاملی**
-   - الگوهای هماهنگی عوامل
-   - استراتژی‌های توزیع وظایف
+1. **معماری سامانه چندعاملی**
+   - الگوهای هماهنگی عامل‌ها
+   - راهبردهای توزیع وظایف
    - تکنیک‌های ترکیب نتایج
-   - مدیریت زمینه بین عوامل
+   - مدیریت زمینه میان عامل‌ها
 
-2. **یکپارچه‌سازی Foundry Local مایکروسافت**
-   - پیاده‌سازی فراخوانی توابع
+2. **یکپارچه‌سازی Microsoft Foundry Local**
+   - پیاده‌سازی فراخوانی تابع
    - الگوهای یکپارچه‌سازی ابزارها
-   - هماهنگی چندمدلی
+   - ارکستراسیون چندمدلی
    - بهینه‌سازی عملکرد
 
-3. **هماهنگی پیشرفته هوش مصنوعی**
-   - طراحی و اجرای جریان کاری
-   - مکانیزم‌های تضمین کیفیت
+3. **ارکستراسیون پیشرفته هوش مصنوعی**
+   - طراحی و اجرای گردش‌کار
+   - سازوکارهای تضمین کیفیت
    - مدیریت خطا و بازیابی
    - ملاحظات مقیاس‌پذیری
 
-4. **طراحی سیستم تولیدی**
-   - نظارت و تحلیل
+4. **طراحی سامانه آماده تولید**
+   - پایش و تحلیل
    - مدیریت پیکربندی
    - بهترین شیوه‌های امنیتی
    - تنظیم عملکرد
 
-## مراحل بعدی
+## گام‌های بعدی
 
-- **نمونه 10**: Foundry Local به عنوان یکپارچه‌سازی ابزارها
+- **نمونه ۱۰**: یکپارچه‌سازی Foundry Local به‌عنوان ابزار
 - **موضوعات پیشرفته**: توسعه عامل سفارشی
-- **مقیاس‌پذیری**: سیستم‌های عامل توزیع‌شده
-- **یکپارچه‌سازی**: یکپارچه‌سازی جریان کاری سازمانی
+- **مقیاس‌پذیری**: سامانه‌های عامل توزیع‌شده
+- **یکپارچه‌سازی**: یکپارچه‌سازی گردش‌کار سازمانی
 
 ## مشارکت
 
-راهنمای اصلی مخزن را برای دستورالعمل‌های مشارکت مشاهده کنید.
+برای راهنمای مشارکت، به دستورالعمل‌های مخزن اصلی مراجعه کنید.
 
 ## مجوز
 
@@ -667,3 +676,7 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

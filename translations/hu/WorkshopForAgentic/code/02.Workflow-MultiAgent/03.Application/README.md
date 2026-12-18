@@ -12,20 +12,19 @@ python podcast_app.py
 
 1. **Üdvözlés** - Az alkalmazás üdvözli a felhasználót
 2. **Téma megadása** - A felhasználó megadja a podcast témáját
-3. **Kereső ügynök** - Megkeresi a releváns információkat
-4. **Forgatókönyv generáló ügynök** - Létrehozza a podcast forgatókönyvet
-5. **Áttekintés** - A felhasználó átnézi és jóváhagyja/elutasítja a forgatókönyvet
-6. **Mentés** - A jóváhagyott forgatókönyvet a `podcast.md` fájlba menti
+3. **Keresőügynök** - Releváns információkat keres
+4. **Forgatókönyv-generáló ügynök** - Podcast-forgatókönyvet készít
+5. **Ellenőrzés** - A felhasználó ellenőrzi és jóváhagyja/elutasítja a forgatókönyvet
+6. **Mentés** - A jóváhagyott forgatókönyv mentése ide: `podcast.txt`
 
 ## Követelmények
 
-- Python 3.12+
-- agent_framework
-- Az összes függőség a 02.WorkflowDevUI-ból
+- Python 3.11+ és a `code/Installations/requirements.txt`
+- A workshop README-fájljában ismertetett Ollama-modell és környezeti konfiguráció
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár igyekszünk pontos fordítást biztosítani, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hivatalos forrásnak. Fontos információk esetén szakmai humán fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

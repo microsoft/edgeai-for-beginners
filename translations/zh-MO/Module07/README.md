@@ -1,171 +1,175 @@
-# 第七章：EdgeAI 範例
+# 第 07 章：EdgeAI 範例
 
-Edge AI 是人工智慧與邊緣運算的結合，能夠直接在設備上進行智能處理，而不依賴雲端連接。本章探討了五種不同平台和框架上的 EdgeAI 實現，展示了在邊緣運行 AI 模型的多樣性和強大功能。
+邊緣 AI 是人工智能與邊緣運算的融合，讓裝置無需依賴雲端連線，便能直接進行智能處理。本章探討在不同平台和框架上實現的五種 EdgeAI 方案，展示在邊緣端執行 AI 模型的靈活性與強大效能。
 
-## 1. NVIDIA Jetson Orin Nano 的 EdgeAI
+## 1. NVIDIA Jetson Orin Nano 上的 EdgeAI
 
-NVIDIA Jetson Orin Nano 是一項突破性的邊緣 AI 計算平台，提供高達 67 TOPS 的 AI 性能，並採用信用卡大小的緊湊設計。這個強大的邊緣 AI 平台使生成式 AI 的開發變得更加普及，適合愛好者、學生和專業開發者。
+NVIDIA Jetson Orin Nano 是普及邊緣 AI 運算的一項重大突破，以信用卡般大小的精巧外形，提供高達 67 TOPS 的 AI 效能。這個強大的邊緣 AI 平台，讓業餘愛好者、學生和專業開發者都能更容易開展生成式 AI 開發。
 
 ### 主要特點
-- 提供高達 67 TOPS 的 AI 性能，比前代提升 1.7 倍
-- 配備 1024 CUDA 核心和最多 32 個 Tensor 核心進行 AI 處理
-- 6 核 Arm Cortex-A78AE v8.2 64 位 CPU，最高頻率達 1.5 GHz
-- 價格僅 $249，為開發者、學生和創客提供最實惠且易於使用的平台
+- 提供高達 67 TOPS 的 AI 效能，較上一代提升 1.7 倍
+- 配備 1024 個 CUDA 核心和多達 32 個 Tensor 核心，用於 AI 處理
+- 6 核心 Arm Cortex-A78AE v8.2 64 位元 CPU，最高頻率為 1.5 GHz
+- 售價僅為 $249，為開發者、學生和創客提供最經濟實惠且易於使用的平台
 
 ### 應用場景
-Jetson Orin Nano 擅長運行現代生成式 AI 模型，包括視覺變換器、大型語言模型和視覺語言模型。它專為生成式 AI 用例設計，現在可以在掌上設備上運行多種 LLM。常見應用包括 AI 驅動的機器人、智能無人機、智能攝像頭和自主邊緣設備。
+Jetson Orin Nano 擅長執行現代生成式 AI 模型，包括視覺 Transformer、大型語言模型和視覺語言模型。它專為 GenAI 使用場景而設，現在更可在掌上型裝置執行多個 LLM。常見用途包括 AI 驅動的機械人、智能無人機、智能攝影機和自主邊緣裝置。
 
-**了解更多**：[NVIDIA 的 Jetson Orin Nano 超級計算機：邊緣 AI 的下一個大事件](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+<strong>了解更多</strong>: [NVIDIA Jetson Orin Nano SuperComputer：EdgeAI 的下一個重大突破](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. 使用 .NET MAUI 和 ONNX Runtime GenAI 的移動應用 EdgeAI
+## 2. 使用 .NET MAUI 和 ONNX Runtime GenAI 開發流動應用程式中的 EdgeAI
 
-此解決方案展示了如何使用 .NET MAUI（多平台應用 UI）和 ONNX Runtime GenAI 將生成式 AI 和大型語言模型（LLMs）集成到跨平台移動應用中。此方法使 .NET 開發者能夠構建在 Android 和 iOS 設備上原生運行的高級 AI 驅動移動應用。
+此方案示範如何將生成式 AI 和大型語言模型 (（LLM）) 整合至跨平台流動應用程式，使用的技術包括 .NET MAUI (（Multi-platform App UI）) 和 ONNX Runtime GenAI。此方法讓 .NET 開發者能夠建置複雜的 AI 驅動流動應用程式，並在 Android 和 iOS 裝置上原生執行。
 
 ### 主要特點
-- 基於 .NET MAUI 框架，提供 Android 和 iOS 應用的單一代碼基
-- ONNX Runtime GenAI 集成使生成式 AI 模型能直接在移動設備上運行
-- 支援多種針對移動設備的硬體加速器，包括 CPU、GPU 和專用移動 AI 處理器
-- 平台特定優化，例如 iOS 的 CoreML 和 Android 的 NNAPI，通過 ONNX Runtime 實現
-- 實現完整的生成式 AI 流程，包括前後處理、推理、logits 處理、搜索和採樣，以及 KV 緩存管理
+- 以 .NET MAUI 框架為基礎，使用單一程式碼庫開發 Android 和 iOS 應用程式
+- 整合 ONNX Runtime GenAI，讓生成式 AI 模型可直接在流動裝置上執行
+- 支援多種針對流動裝置而設的硬件加速器，包括 CPU、GPU 和專用流動 AI 處理器
+- 透過 ONNX Runtime 支援平台專屬最佳化，例如 iOS 的 CoreML 和 Android 的 NNAPI
+- 實作完整的生成式 AI 流程，包括前處理和後處理、推論、logits 處理、搜尋與取樣，以及 KV 快取管理
 
 ### 開發優勢
-使用 .NET MAUI 方法，開發者可以利用現有的 C# 和 .NET 技能，同時構建跨平台 AI 應用。ONNX Runtime GenAI 框架支援多種模型架構，包括 Llama、Mistral、Phi、Gemma 等。優化的 ARM64 核心加速 INT4 量化矩陣乘法，確保在移動硬體上高效運行，同時保持熟悉的 .NET 開發體驗。
+.NET MAUI 方案讓開發者能運用現有的 C# 和 .NET 技能建置跨平台 AI 應用程式。ONNX Runtime GenAI 框架支援多種模型架構，包括 Llama、Mistral、Phi、Gemma 等。經最佳化的 ARM64 核心可加速 INT4 量化矩陣乘法，確保在流動硬件上高效執行，同時保留熟悉的 .NET 開發體驗。
 
 ### 使用場景
-此解決方案非常適合希望使用 .NET 技術構建 AI 驅動移動應用的開發者，包括智能聊天機器人、圖像識別應用、語言翻譯工具和個性化推薦系統，這些應用完全在設備上運行，提供更高的隱私性和離線能力。
+此方案適合希望使用 .NET 技術建置 AI 驅動流動應用程式的開發者，包括智能聊天機械人、圖像識別應用程式、語言翻譯工具和個人化推薦系統；這些應用程式可完全在裝置上執行，提升私隱保障並支援離線使用。
 
-**了解更多**：[.NET MAUI ONNX Runtime GenAI 範例](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
+<strong>了解更多</strong>: [.NET MAUI ONNX Runtime GenAI 範例](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. 使用 Azure 的小型語言模型引擎進行 EdgeAI
+## 3. 使用 Small Language Models Engine 在 Azure 上實現 EdgeAI
 
-Microsoft 的基於 Azure 的 EdgeAI 解決方案專注於在雲邊緣混合環境中高效部署小型語言模型（SLMs）。此方法彌合了雲端規模 AI 服務與邊緣部署需求之間的差距。
+Microsoft 的 Azure EdgeAI 方案專注於在雲端與邊緣混合環境中高效部署小型語言模型 (（SLM）) 。此方法連接雲端級 AI 服務與邊緣部署需求，彌合兩者之間的差距。
 
 ### 架構優勢
-- 與 Azure AI 服務無縫集成
-- 使用 ONNX Runtime 在設備和雲端運行 SLMs/LLMs 和多模態模型
-- 為企業級部署進行優化
-- 支援持續的模型更新和管理
+- 與 Azure AI 服務無縫整合
+- 在裝置上和雲端執行 SLM/、LLM 和多模態模型，並使用 ONNX Runtime
+- 針對企業級部署進行最佳化
+- 支援持續更新和管理模型
 
 ### 使用場景
-Azure EdgeAI 實現在需要企業級 AI 部署和雲端管理能力的場景中表現出色，包括智能文檔處理、實時分析和利用雲邊緣計算資源的混合 AI 工作流。
+Azure EdgeAI 實作特別適合需要企業級 AI 部署及雲端管理功能的情境，包括智能文件處理、即時分析，以及同時運用雲端和邊緣運算資源的混合式 AI 工作流程。
 
-**了解更多**：[Azure EdgeAI SLM 引擎](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
+<strong>了解更多</strong>: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
-## [4. 使用 Windows ML 的 EdgeAI](./windowdeveloper.md)
+## [4. 使用 Windows ML 實現 EdgeAI](./windowdeveloper.md)
 
-Windows ML 是 Microsoft 的尖端運行時，專為高效的設備端模型推理和簡化部署而優化，並作為 Windows AI Foundry 的基礎。此平台使開發者能夠創建利用 PC 硬體的 AI 驅動 Windows 應用。
+Windows ML 是 Microsoft 推出的尖端執行階段，專為高效能的裝置端模型推論和簡化部署而最佳化，並構成 Windows AI Foundry 的基礎。此平台讓開發者能夠建立 AI 驅動的 Windows 應用程式，充分運用各種 PC 硬件。
 
-### 平台能力
-- 適用於所有運行版本 24H2（build 26100）或更高版本的 Windows 11 PC
-- 適用於所有 x64 和 ARM64 PC 硬體，即使是沒有 NPU 或 GPU 的 PC
-- 允許開發者使用自己的模型並高效部署到包括 AMD、Intel、NVIDIA 和 Qualcomm 在內的矽合作夥伴生態系統，涵蓋 CPU、GPU、NPU
-- 利用基礎設施 API，開發者不再需要為不同矽目標創建多個應用版本
+### 平台功能
+- 適用於執行版本 24H2 的所有 Windows 11 PC (組建版本 26100) 或更新版本
+- 適用於所有 x64 和 ARM64 PC 硬件，即使 PC 沒有 NPU 或 GPU 亦可使用
+- 讓開發者可自行選用模型，並在包括 AMD、Intel、NVIDIA 和 Qualcomm 在內的晶片合作夥伴生態系統中，針對 CPU、GPU 和 NPU 高效部署
+- 透過運用基礎架構 API，開發者無需為不同晶片目標建立多個應用程式版本
 
 ### 開發者優勢
-Windows ML 抽象了硬體和執行提供者，因此您可以專注於編寫代碼。此外，Windows ML 會自動更新以支援最新的 NPU、GPU 和 CPU。該平台為多樣化的 Windows 硬體生態系統提供了統一的 AI 開發框架。
+Windows ML 抽象化處理硬件和執行提供者，讓你專注於編寫程式碼。此外，Windows ML 會自動更新，以支援最新推出的 NPU、GPU 和 CPU。此平台為多元化的 Windows 硬件生態系統提供統一的 AI 開發框架。
 
-**了解更多**：
-- [Windows ML 概述](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI 開發指南](./windowdeveloper.md) - Windows Edge AI 開發的全面指南
+<strong>了解更多</strong>: 
+- [Windows ML 概覽](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
+- [Windows EdgeAI 開發指南](./windowdeveloper.md) - Windows Edge AI 開發的完整指南
 
-## [5. 使用 Foundry Local 應用的 EdgeAI](./foundrylocal.md)
+## [5. 使用 Foundry Local 應用程式實現 EdgeAI](./foundrylocal.md)
 
-Foundry Local 使 Windows 和 Mac 開發者能夠使用本地資源在 .NET 中構建檢索增強生成（RAG）應用，結合本地語言模型和語義搜索功能。此方法提供完全基於本地基礎設施運行的隱私保護 AI 解決方案。
+Foundry Local 讓 Windows 和 Mac 開發者能夠使用本機資源，在 .NET 中建置檢索增強生成 (（RAG）) 應用程式，將本機語言模型與語義搜尋功能結合。此方法提供注重私隱的 AI 方案，並可完全在本機基礎架構上運作。
 
 ### 技術架構
-- 結合 Phi 語言模型、本地嵌入和語義核心以創建 RAG 場景
-- 使用嵌入作為浮點值數組（向量），表示內容及其語義含義
-- 語義核心作為主要協調器，集成 Phi 和智能元件以創建無縫的 RAG 管道
-- 支援本地向量數據庫，包括 SQLite 和 Qdrant
+- 結合 Phi 語言模型、本機嵌入和 Semantic Kernel，建立 RAG 情境
+- 使用嵌入作為向量 (陣列) ，其浮點值代表內容及其語義
+- Semantic Kernel 擔任主要協調器，整合 Phi 和 Smart Components，建立流暢的 RAG 流程
+- 支援 SQLite 和 Qdrant 等本機向量資料庫
 
-### 實現優勢
-RAG，即檢索增強生成，是一種「查找一些內容並將其放入提示」的方式。此本地實現確保數據隱私，同時提供基於自定義知識庫的智能回應。此方法對於需要數據主權和離線操作能力的企業場景特別有價值。
+### 實作優勢
+RAG，即檢索增強生成，簡單來說就是「查找一些資料，再將其放入提示中」。此本機實作在提供以自訂知識庫為依據的智能回應之餘，亦確保資料私隱。這種方法特別適合需要資料自主權及離線運作能力的企業情境。
 
-**了解更多**：
+<strong>了解更多</strong>: 
 - [Foundry Local](./foundrylocal.md)
 - [Foundry Local RAG 範例](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local 提供了一個由 ONNX Runtime 驅動的 OpenAI 兼容 REST 伺服器，用於在 Windows 上本地運行模型。以下是快速驗證的摘要；完整細節請參閱官方文檔。
+Microsoft Foundry Local 提供由 ONNX Runtime 驅動、相容 OpenAI 的 REST 伺服器，可在 Windows 本機執行模型。以下是經驗證的簡要摘要；完整詳情請參閱官方文件。
 
-- 開始使用：https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
-- 架構：https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI 參考：https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- 此存儲庫中的完整 Windows 指南：[foundrylocal.md](./foundrylocal.md)
+- 開始使用： https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- 架構： https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
+- CLI 參考： https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- 本儲存庫中的完整 Windows 指南： [foundrylocal.md](./foundrylocal.md)
 
-在 Windows 上安裝或升級（cmd.exe）：
+在 Windows 上安裝或升級 (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-探索 CLI 類別：
+瀏覽 CLI 分類：
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-運行模型並發現動態端點：
+執行模型並查看動態端點：
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-快速 REST 檢查列出模型（替換狀態中的 PORT）：
+以 Windows Foundry Local v2.5.0 為例， `qwen3-0.6b` 是 CLI 別名。模型和變體的可用性可能視目標裝置而異；請參閱 [Foundry Local 指南](./foundrylocal.md) 以了解目錄詳情。
+
+快速 REST 檢查以列出模型 (將 PORT 替換為狀態中顯示的值):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 提示：
-- SDK 集成：https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- 使用自己的模型（編譯）：https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- SDK 整合： https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- 自備模型 (編譯): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
 ## Windows EdgeAI 開發資源
 
-針對專門面向 Windows 平台的開發者，我們創建了一份全面指南，涵蓋完整的 Windows EdgeAI 生態系統。此資源提供有關 Windows AI Foundry 的詳細信息，包括 API、工具和 Windows 上 EdgeAI 開發的最佳實踐。
+我們為專門針對 Windows 平台開發的開發者編寫了全面指南，涵蓋完整的 Windows EdgeAI 生態系統。此資源提供 Windows AI Foundry 的詳細資訊，包括 API、工具，以及在 Windows 上開發 EdgeAI 的最佳做法。
 
 ### Windows AI Foundry 平台
-Windows AI Foundry 平台提供了一套專門設計的工具和 API，專為 Windows 設備上的 Edge AI 開發而設計。包括對 NPU 加速硬體的專門支援、Windows ML 集成以及平台特定的優化技術。
+Windows AI Foundry 平台提供一套全面的工具和 API，專為在 Windows 裝置上開發 Edge AI 而設。當中包括對 NPU 加速硬件的專項支援、Windows ML 整合，以及平台專屬的最佳化技術。
 
-**全面指南**：[Windows EdgeAI 開發指南](../windowdeveloper.md)
+<strong>完整指南</strong>: [Windows EdgeAI 開發指南](./windowdeveloper.md)
 
-此指南涵蓋：
-- Windows AI Foundry 平台概述及組件
-- Phi Silica API 用於 NPU 硬體上的高效推理
-- 計算機視覺 API 用於圖像處理和 OCR
-- Windows ML 運行時集成及優化
-- Foundry Local CLI 用於本地開發和測試
-- Windows 設備的硬體優化策略
-- 實際實現範例及最佳實踐
+本指南涵蓋：
+- Windows AI Foundry 平台概覽及其組件
+- 適用於 NPU 硬件高效推論的 Phi Silica API
+- 用於圖像處理和 OCR 的電腦視覺 API
+- Windows ML 執行階段整合和最佳化
+- 用於本機開發和測試的 Foundry Local CLI
+- Windows 裝置的硬件最佳化策略
+- 實際實作範例和最佳做法
 
-### [Edge AI 開發的 AI 工具包](./aitoolkit.md)
-對於使用 Visual Studio Code 的開發者，AI 工具包擴展提供了一個專門設計的開發環境，用於構建、測試和部署 Edge AI 應用。此工具包簡化了 VS Code 中的整個 Edge AI 開發工作流程。
+### [用於 Edge AI 開發的 AI Toolkit](./aitoolkit.md)
+對於使用 Visual Studio Code 的開發者，AI Toolkit 擴充功能提供全面的開發環境，專為建置、測試和部署 Edge AI 應用程式而設。此工具組可在 VS Code 中簡化整個 Edge AI 開發流程。
 
-**開發指南**：[Edge AI 開發的 AI 工具包](./aitoolkit.md)
+<strong>開發指南</strong>: [用於 Edge AI 開發的 AI Toolkit](./aitoolkit.md)
 
-AI 工具包指南涵蓋：
-- 邊緣部署的模型發現和選擇
-- 本地測試和優化工作流程
-- ONNX 和 Ollama 集成用於邊緣模型
+AI Toolkit 指南涵蓋：
+- 探索並選擇適合邊緣部署的模型
+- 本機測試和最佳化工作流程
+- ONNX 和 Ollama 與邊緣模型的整合
 - 模型轉換和量化技術
-- 邊緣場景的代理開發
-- 性能評估和監控
-- 部署準備及最佳實踐
+- 邊緣情境的代理程式開發
+- 效能評估和監察
+- 部署準備和最佳做法
 
-## 結論
+## 結語
 
-這五種 EdgeAI 實現展示了當今邊緣 AI 解決方案的成熟度和多樣性。從像 Jetson Orin Nano 這樣的硬體加速邊緣設備到像 ONNX Runtime GenAI 和 Windows ML 這樣的軟體框架，開發者擁有前所未有的選擇來在邊緣部署智能應用。
+這五種 EdgeAI 實作展示了現今邊緣 AI 方案的成熟度和多樣性。從 Jetson Orin Nano 等硬件加速邊緣裝置，到 ONNX Runtime GenAI 和 Windows ML 等軟件框架，開發者如今有前所未有的多種選擇，可在邊緣部署智能應用程式。 
 
-所有這些平台的共同點是 AI 能力的普及化，使得不同技能水平和使用場景的開發者都能接觸到高級機器學習。無論是構建移動應用、桌面軟體還是嵌入式系統，這些 EdgeAI 解決方案都為下一代高效且隱私的邊緣智能應用奠定了基礎。
+這些平台的共同之處，是讓 AI 功能普及化，令不同技能水平和使用場景的開發者都能使用先進的機器學習。無論是建置流動應用程式、桌面軟件還是嵌入式系統，這些 EdgeAI 方案都為新一代智能應用程式奠定基礎，讓應用程式能在邊緣高效且私密地運作。
 
-每個平台都提供了獨特的優勢：Jetson Orin Nano 用於硬體加速邊緣計算，ONNX Runtime GenAI 用於跨平台移動開發，Azure EdgeAI 用於企業雲邊緣集成，Windows ML 用於 Windows 原生應用，以及 Foundry Local 用於隱私保護的 RAG 實現。它們共同構成了一個全面的 EdgeAI 開發生態系統。
+各平台各有優勢：Jetson Orin Nano 適用於硬件加速邊緣運算，ONNX Runtime GenAI 適用於跨平台流動開發，Azure EdgeAI 適用於企業雲端與邊緣整合，Windows ML 適用於原生 Windows 應用程式，而 Foundry Local 則適用於注重私隱的 RAG 實作。它們共同構成全面的 EdgeAI 開發生態系統。
 
-[下一步 AI 工具包](aitoolkit.md)
+[下一步：AI Toolkit](aitoolkit.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

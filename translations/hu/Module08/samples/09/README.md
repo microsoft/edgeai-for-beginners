@@ -1,10 +1,10 @@
-# Többügynökös Orkesztrációs Rendszer - Foundry Local
+# Többügynökös vezénylőrendszer – Foundry Local
 
-Egy fejlett többügynökös rendszer, amelyet a Microsoft Foundry Local működtet, és bemutatja az intelligens ügynökök koordinációját, a specializált feladatok delegálását, valamint az együttműködő problémamegoldási mintákat.
+A Microsoft Foundry Local által működtetett fejlett többügynökös rendszer, amely bemutatja az intelligens ügynökkoordinációt, a feladatok specializált delegálását és az együttműködésen alapuló problémamegoldási mintákat.
 
 ## Áttekintés
 
-Ez a példa bemutatja, hogyan lehet kifinomult AI ügynökrendszereket építeni a Foundry Local segítségével, a Microsoft hivatalos mintáinak alkalmazásával a funkcióhívásokhoz, ügynökök orkesztrációjához és együttműködő AI munkafolyamatokhoz.
+Ez a példa bemutatja, hogyan építhetők kifinomult AI-ügynökrendszerek a Foundry Local használatával, megvalósítva a Microsoft hivatalos mintáit a függvényhívásokhoz, az ügynökök vezényléséhez és az együttműködésen alapuló AI-munkafolyamatokhoz.
 
 ## Architektúra
 
@@ -31,60 +31,57 @@ Ez a példa bemutatja, hogyan lehet kifinomult AI ügynökrendszereket építeni
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Főbb jellemzők
+## Főbb funkciók
 
-### 🤖 **Intelligens ügynökök koordinációja**
-- Dinamikus feladatelemzés és ügynökválasztás
-- Automatikus munkaterhelés-elosztás
-- Eredmények összesítése és szintézise
+### 🤖 **Intelligens ügynökkoordináció**
+- A feladatok dinamikus elemzése és az ügynök kiválasztása
+- A munkaterhelés automatikus elosztása
+- Az eredmények összesítése és szintetizálása
 - Ügynökök közötti kommunikációs protokollok
 
 ### 🔧 **Specializált ügynöktípusok**
-- **Kód Szakértő**: Programozás, hibakeresés, kódellenőrzés
-- **Adatelemző**: Adatfeldolgozás, vizualizáció, betekintések
-- **Kutatási Asszisztens**: Információgyűjtés, összegzés
-- **Írás Szakértő**: Tartalomkészítés, szerkesztés, dokumentáció
-- **Problémamegoldó**: Összetett érvelés, döntéshozatal
+- **Kódolási szakértő**: Programozás, hibakeresés, kódellenőrzés
+- **Adatelemző**: Adatfeldolgozás, vizualizáció, következtetések
+- **Kutatási asszisztens**: Információgyűjtés, összefoglalás
+- **Írási szakértő**: Tartalomkészítés, szerkesztés, dokumentáció
+- **Problémamegoldó**: Összetett következtetés, döntéshozatal
 
-### ⚡ **Fejlett funkcióhívások**
-- Microsoft Foundry Local funkcióhívási minták
+### ⚡ **Fejlett függvényhívás**
+- A Microsoft Foundry Local függvényhívási mintái
 - Típusbiztos eszközdefiníciók
-- Automatikus paraméterellenőrzés
+- Automatikus paraméter-ellenőrzés
 - Hibakezelés és helyreállítás
-- Eszközláncolás és kompozíció
+- Eszközök láncolása és összeállítása
 
-### 🎯 **Okos feladatirányítás**
-- Szándékosztályozás és elemzés
-- Ügynöki képességekhez való illesztés
-- Terheléskiegyenlítés és optimalizálás
-- Tartalék és redundancia kezelése
+### 🎯 **Intelligens feladatirányítás**
+- Szándékok osztályozása és elemzése
+- Az ügynökök képességeinek összehangolása
+- Terheléselosztás és optimalizálás
+- Tartalékmegoldások és redundancia kezelése
 
 ## Előfeltételek
 
 ### Rendszerkövetelmények
-- **Python**: 3.9+ asyncio támogatással
-- **Memória**: Legalább 16GB ajánlott több ügynökhöz
-- **Tárhely**: Legalább 15GB több modellhez
-- **CPU/GPU**: Többmagos processzor, GPU ajánlott
+- **Python**: 3.11–3.13, asyncio-támogatással
+- **Memória**: Több ügynök használatához legalább 16 GB ajánlott
+- **Tárhely**: Több modellhez legalább 15 GB
+- **CPU/GPU**: Többmagos processzor, GPU használata ajánlott
 
 ### Függőségek
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local telepítése
+### A Foundry Local beállítása
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Gyors kezdés
+## Első lépések
 
 ### 1. Alapvető többügynökös munkafolyamat
 ```python
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Egyedi ügynök létrehozása
+### 2. Egyéni ügynök létrehozása
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Funkcióhívás integrációja
+### 3. Függvényhívás integrálása
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## Projektstruktúra
+## A projekt felépítése
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Ügynöktípusok részletes bemutatása
+## Az ügynöktípusok részletesen
 
-### 1. Kód Szakértő Ügynök
+### 1. Kódolási szakértő ügynök
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Kutatási Asszisztens Ügynök
+### 2. Kutatási asszisztens ügynök
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Adatelemző Ügynök
+### 3. Adatelemző ügynök
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,7 +276,7 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Orkesztrációs minták
+## Vezénylési minták
 
 ### 1. Szekvenciális munkafolyamat
 ```python
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Funkcióhívás integrációja
+## Függvényhívás integrálása
 
-### Microsoft Foundry Local minták
+### A Microsoft Foundry Local mintái
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## Fejlett koordinációs funkciók
@@ -424,14 +433,14 @@ class QualityController:
 
 ## Teljesítményoptimalizálás
 
-### 1. Modellterhelés kiegyensúlyozása
+### 1. A modellek terheléselosztása
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Egyidejű végrehajtás
+### 3. Párhuzamos végrehajtás
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Használati példák
 
-### Példa 1: Szoftverfejlesztési munkafolyamat
+### 1. példa: Szoftverfejlesztési munkafolyamat
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Példa 2: Kutatás és elemzés
+### 2. példa: Kutatás és elemzés
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Példa 3: Problémamegoldó ülés
+### 3. példa: Problémamegoldási munkamenet
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Konfiguráció és testreszabás
+## Konfigurálás és testreszabás
 
-### Ügynökkonfiguráció
+### Ügynök konfigurálása
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -603,7 +612,7 @@ orchestrator.register_workflows(custom_workflows)
 
 ## Felügyelet és analitika
 
-### Teljesítménykövetés
+### Teljesítmény nyomon követése
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Tanulási eredmények
 
-A minta befejezése után megérted:
+A példa elvégzése után meg fogja érteni a következőket:
 
-1. **Többügynökös rendszer architektúrája**
-   - Ügynökök koordinációs mintái
+1. **A többügynökös rendszer architektúrája**
+   - Ügynökkoordinációs minták
    - Feladatelosztási stratégiák
-   - Eredményszintézis technikák
-   - Kontextuskezelés ügynökök között
+   - Eredményszintézis-technikák
+   - Kontextuskezelés az ügynökök között
 
-2. **Microsoft Foundry Local integráció**
-   - Funkcióhívás megvalósítása
+2. **Microsoft Foundry Local-integráció**
+   - Függvényhívás megvalósítása
    - Eszközintegrációs minták
-   - Többmodell orkesztráció
+   - Többmodellű vezénylés
    - Teljesítményoptimalizálás
 
-3. **Fejlett AI orkesztráció**
-   - Munkafolyamat tervezés és végrehajtás
+3. **Fejlett AI-vezénylés**
+   - Munkafolyamatok tervezése és végrehajtása
    - Minőségbiztosítási mechanizmusok
    - Hibakezelés és helyreállítás
    - Skálázhatósági szempontok
 
-4. **Termelési rendszer tervezése**
+4. **Éles rendszerek tervezése**
    - Felügyelet és analitika
    - Konfigurációkezelés
-   - Biztonsági legjobb gyakorlatok
+   - Biztonsági ajánlott eljárások
    - Teljesítményhangolás
 
 ## Következő lépések
 
-- **Minta 10**: Foundry Local mint eszközintegráció
-- **Fejlett témák**: Egyedi ügynökfejlesztés
+- **10. példa**: A Foundry Local integrálása eszközként
+- **Haladó témák**: Egyéni ügynökök fejlesztése
 - **Skálázás**: Elosztott ügynökrendszerek
-- **Integráció**: Vállalati munkafolyamat integráció
+- **Integráció**: Vállalati munkafolyamatok integrációja
 
-## Hozzájárulás
+## Közreműködés
 
-Lásd a fő repozitórium irányelveit a hozzájárulási utasításokért.
+A közreműködésre vonatkozó útmutatásért tekintse meg a fő adattár irányelveit.
 
 ## Licenc
 
-Ez a minta a Microsoft Foundry Local projekt licencével megegyező licencet követ.
+Erre a példára a Microsoft Foundry Local projektével megegyező licenc vonatkozik.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

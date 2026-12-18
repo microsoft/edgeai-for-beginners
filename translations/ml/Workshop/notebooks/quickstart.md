@@ -1,20 +1,20 @@
-# വർക്‌ഷോപ്പ് നോട്ട്‌ബുക്കുകൾ - ക്വിക്ക് സ്റ്റാർട്ട് ഗൈഡ്
+# വർക്ക്‌ഷോപ്പ് നോട്ട്ബുക്കുകൾ - ദ്രുതാരംഭ ഗൈഡ്
 
-## ഉള്ളടക്ക പട്ടിക
+## ഉള്ളടക്കപ്പട്ടിക
 
-- [ആവശ്യമായ മുൻ‌പരിചയങ്ങൾ](../../../../Workshop/notebooks)
-- [ആദ്യ ക്രമീകരണം](../../../../Workshop/notebooks)
-- [സെഷൻ 04: മോഡൽ താരതമ്യം](../../../../Workshop/notebooks)
-- [സെഷൻ 05: മൾട്ടി-ഏജന്റ് ഓർക്കസ്ട്രേറ്റർ](../../../../Workshop/notebooks)
-- [സെഷൻ 06: ഉദ്ദേശ്യ അടിസ്ഥാന മോഡൽ റൂട്ടിംഗ്](../../../../Workshop/notebooks)
-- [പരിസ്ഥിതി വേരിയബിളുകൾ](../../../../Workshop/notebooks)
-- [സാധാരണ കമാൻഡുകൾ](../../../../Workshop/notebooks)
+- [മുൻവ്യവസ്ഥകൾ](#prerequisites)
+- [പ്രാരംഭ സജ്ജീകരണം](#initial-setup)
+- [സെഷൻ 04: മോഡൽ താരതമ്യം](#session-04-model-comparison)
+- [സെഷൻ 05: മൾട്ടി-ഏജന്റ് ഓർക്കസ്ട്രേറ്റർ](#session-05-multi-agent-orchestrator)
+- [സെഷൻ 06: ഉദ്ദേശ്യാധിഷ്ഠിത മോഡൽ റൂട്ടിംഗ്](#session-06-intent-based-model-routing)
+- [പരിസ്ഥിതി വേരിയബിളുകൾ](#environment-variables)
+- [സാധാരണ കമാൻഡുകൾ](#common-commands)
 
 ---
 
-## ആവശ്യമായ മുൻ‌പരിചയങ്ങൾ
+## മുൻവ്യവസ്ഥകൾ
 
-### 1. ഫൗണ്ട്രി ലോക്കൽ ഇൻസ്റ്റാൾ ചെയ്യുക
+### 1. Foundry Local ഇൻസ്റ്റാൾ ചെയ്യുക
 
 **Windows:**
 ```bash
@@ -27,120 +27,120 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**ഇൻസ്റ്റലേഷൻ സ്ഥിരീകരിക്കുക:**
+**ഇൻസ്റ്റാളേഷൻ പരിശോധിക്കുക:**
 ```bash
 foundry --version
 ```
 
-### 2. പൈത്തൺ ഡിപ്പെൻഡൻസികൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+### 2. Python ആശ്രിത പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-അല്ലെങ്കിൽ വ്യക്തിഗതമായി ഇൻസ്റ്റാൾ ചെയ്യുക:
+അല്ലെങ്കിൽ ഓരോന്നായി ഇൻസ്റ്റാൾ ചെയ്യുക:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## ആദ്യ ക്രമീകരണം
+## പ്രാരംഭ സജ്ജീകരണം
 
-### ഫൗണ്ട്രി ലോക്കൽ സർവീസ് ആരംഭിക്കുക
+### Foundry Local സേവനം ആരംഭിക്കുക
 
-**ഏതെങ്കിലും നോട്ട്‌ബുക്ക് പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് ആവശ്യമാണ്:**
+**ഏതെങ്കിലും നോട്ട്ബുക്ക് പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് ഇത് ആവശ്യമാണ്:**
 
 ```bash
-# സേവനം ആരംഭിക്കുക
-foundry service start
+# Start the service
+foundry server start
 
-# അത് പ്രവർത്തിക്കുന്നുണ്ടെന്ന് സ്ഥിരീകരിക്കുക
-foundry service status
+# Verify it's running
+foundry server status
 ```
 
-പ്രതീക്ഷിച്ച ഔട്ട്പുട്ട്:
+പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ട്:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
 ### മോഡലുകൾ ഡൗൺലോഡ് ചെയ്ത് ലോഡ് ചെയ്യുക
 
-നോട്ട്‌ബുക്കുകൾ ഡിഫോൾട്ട് ആയി ഈ മോഡലുകൾ ഉപയോഗിക്കുന്നു:
+നോട്ട്ബുക്കുകൾ സ്ഥിരസ്ഥിതിയായി ഈ മോഡലുകൾ ഉപയോഗിക്കുന്നു:
 
 ```bash
-# മോഡലുകൾ ഡൗൺലോഡ് ചെയ്യുക (ആദ്യമായിരിക്കും - ചില മിനിറ്റുകൾ എടുക്കാം)
+# Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
-# മോഡലുകൾ മെമ്മറിയിലേക്ക് ലോഡ് ചെയ്യുക
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+# Load models into memory
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### ക്രമീകരണം സ്ഥിരീകരിക്കുക
+### സജ്ജീകരണം പരിശോധിക്കുക
 
 ```bash
-# ലോഡ് ചെയ്ത മോഡലുകളുടെ പട്ടിക
-foundry model ls
+# List loaded models
+foundry model list
 
-# സേവനാരോഗ്യം പരിശോധിക്കുക
-curl http://localhost:59959/v1/models
+# Check service health
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
 ## സെഷൻ 04: മോഡൽ താരതമ്യം
 
-### ഉദ്ദേശ്യം
-ചെറിയ ഭാഷാ മോഡലുകൾ (SLM) ഉം വലിയ ഭാഷാ മോഡലുകൾ (LLM) ഉം തമ്മിലുള്ള പ്രകടനം താരതമ്യം ചെയ്യുക.
+### ലക്ഷ്യം
+ചെറു ഭാഷാ മോഡലുകളുടെ (SLM) യും വലിയ ഭാഷാ മോഡലുകളുടെ (LLM).
 
-### ക്വിക്ക് ക്രമീകരണം
+### യും പ്രകടനം താരതമ്യം ചെയ്യുക
 
 ```bash
-# സേവനം ആരംഭിക്കുക (ഇതിനകം പ്രവർത്തനത്തിൽ ഇല്ലെങ്കിൽ)
-foundry service start
+# Start service (if not already running)
+foundry server start
 
-# ആവശ്യമായ മോഡലുകൾ ലോഡ് ചെയ്യുക
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load required models
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### നോട്ട്‌ബുക്ക് പ്രവർത്തിപ്പിക്കൽ
+### ദ്രുത സജ്ജീകരണം
 
-1. **തുറക്കുക** `session04_model_compare.ipynb` VS കോഡ് അല്ലെങ്കിൽ ജൂപ്പിറ്ററിൽ
-2. **കേർണൽ പുനരാരംഭിക്കുക** (Kernel → Restart Kernel)
-3. **എല്ലാ സെല്ലുകളും** ക്രമത്തിൽ പ്രവർത്തിപ്പിക്കുക
+1. **നോട്ട്ബുക്ക് പ്രവർത്തിപ്പിക്കൽ** `session04_model_compare.ipynb` VS Code അല്ലെങ്കിൽ Jupyter-ൽ തുറക്കുക
+2. **കർണൽ പുനരാരംഭിക്കുക** (Kernel → Restart Kernel)
+3. **എല്ലാ സെല്ലുകളും പ്രവർത്തിപ്പിക്കുക** ക്രമത്തിൽ
 
-### പ്രധാന ക്രമീകരണം
+### പ്രധാന കോൺഫിഗറേഷൻ
 
-**ഡിഫോൾട്ട് മോഡലുകൾ:**
-- **SLM:** `phi-4-mini` (~4GB RAM, വേഗത്തിൽ)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, മെമ്മറി-ഓപ്റ്റിമൈസ്ഡ്)
+**സ്ഥിരസ്ഥിതി മോഡലുകൾ:**
+- **SLM:** `phi-4-mini` (~4GB RAM, വേഗതയേറിയത്)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, മെമ്മറി-ഒപ്റ്റിമൈസ് ചെയ്തത്)
 
 **പരിസ്ഥിതി വേരിയബിളുകൾ (ഐച്ഛികം):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### പ്രതീക്ഷിച്ച ഔട്ട്പുട്ട്
+### പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ട്
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -159,56 +159,56 @@ os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### പരിശോധനാ ചെക്ക്ലിസ്റ്റ്
+### പരിശോധനാ ചെക്ക്‌ലിസ്റ്റ്
 
-- [ ] സെൽ 12 ശരിയായ മോഡലുകൾ കാണിക്കുന്നു (phi-4-mini, qwen2.5-3b)
-- [ ] സെൽ 12 ശരിയായ എന്റ്പോയിന്റ് കാണിക്കുന്നു (പോർട്ട് 59959)
-- [ ] സെൽ 16 ഡയഗ്നോസ്റ്റിക് പാസ്സ് (✅ സർവീസ് പ്രവർത്തിക്കുന്നു)
-- [ ] സെൽ 20 പ്രീ-ഫ്ലൈറ്റ് ചെക്ക് പാസ്സ് (രണ്ടു മോഡലുകളും ശരിയാണ്)
-- [ ] സെൽ 22 താരതമ്യം ലാറ്റൻസി മൂല്യങ്ങളോടെ പൂർത്തിയാക്കുന്നു
-- [ ] സെൽ 24 പരിശോധനയിൽ 🎉 എല്ലാ പരിശോധനകളും വിജയിച്ചു!
+- [ ] സെൽ 12 ശരിയായ മോഡലുകൾ കാണിക്കുന്നു (phi-4-mini, qwen2.5-1.5b)
+- [ ] സെൽ 12 ശരിയായ എൻഡ്‌പോയിന്റ് കാണിക്കുന്നു (പോർട്ട് <port>)
+- [ ] സെൽ 16-ലെ ഡയഗ്നോസ്റ്റിക് വിജയിക്കുന്നു (✅ സേവനം പ്രവർത്തിക്കുന്നു)
+- [ ] സെൽ 20-ലെ പ്രീ-ഫ്ലൈറ്റ് പരിശോധന വിജയിക്കുന്നു (രണ്ട് മോഡലുകളും ശരിയാണ്)
+- [ ] സെൽ 22-ലെ താരതമ്യം ലാറ്റൻസി മൂല്യങ്ങളോടെ പൂർത്തിയാകുന്നു
+- [ ] സെൽ 24-ലെ പരിശോധന 🎉 എല്ലാ പരിശോധനകളും വിജയിച്ചു എന്ന് കാണിക്കുന്നു!
 
-### സമയം കണക്കുകൂട്ടൽ
+### സമയം കണക്കാക്കൽ
 - **ആദ്യ പ്രവർത്തനം:** 5-10 മിനിറ്റ് (മോഡൽ ഡൗൺലോഡുകൾ ഉൾപ്പെടെ)
-- **അടുത്ത പ്രവർത്തനങ്ങൾ:** 1-2 മിനിറ്റ്
+- **തുടർന്നുള്ള പ്രവർത്തനങ്ങൾ:** 1-2 മിനിറ്റ്
 
 ---
 
 ## സെഷൻ 05: മൾട്ടി-ഏജന്റ് ഓർക്കസ്ട്രേറ്റർ
 
-### ഉദ്ദേശ്യം
-ഫൗണ്ട്രി ലോക്കൽ SDK ഉപയോഗിച്ച് മൾട്ടി-ഏജന്റ് സഹകരണത്തെ പ്രദർശിപ്പിക്കുക - ഏജന്റുകൾ ചേർന്ന് മെച്ചപ്പെട്ട ഔട്ട്പുട്ടുകൾ സൃഷ്ടിക്കുന്നു.
+### ലക്ഷ്യം
+Foundry Local SDK ഉപയോഗിച്ച് മൾട്ടി-ഏജന്റ് സഹകരണം കാണിക്കുക - മെച്ചപ്പെടുത്തിയ ഔട്ട്പുട്ടുകൾ സൃഷ്ടിക്കാൻ ഏജന്റുകൾ ഒരുമിച്ച് പ്രവർത്തിക്കുന്നു.
 
-### ക്വിക്ക് ക്രമീകരണം
+### ദ്രുത സജ്ജീകരണം
 
 ```bash
-# സേവനം ആരംഭിക്കുക
-foundry service start
+# Start service
+foundry server start
 
-# മോഡലുകൾ ലോഡ് ചെയ്യുക
-foundry model run phi-4-mini  # പ്രാഥമിക മോഡൽ
-foundry model run qwen2.5-7b  # ഐച്ഛികം: ഉയർന്ന ഗുണമേന്മയുള്ള എഡിറ്റർ
+# Load models
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### നോട്ട്‌ബുക്ക് പ്രവർത്തിപ്പിക്കൽ
+### നോട്ട്ബുക്ക് പ്രവർത്തിപ്പിക്കൽ
 
 1. **തുറക്കുക** `session05_agents_orchestrator.ipynb`
-2. **കേർണൽ പുനരാരംഭിക്കുക**
-3. **എല്ലാ സെല്ലുകളും** ക്രമത്തിൽ പ്രവർത്തിപ്പിക്കുക
+2. **കർണൽ പുനരാരംഭിക്കുക**
+3. **എല്ലാ സെല്ലുകളും പ്രവർത്തിപ്പിക്കുക** ക്രമത്തിൽ
 
-### പ്രധാന ക്രമീകരണം
+### പ്രധാന കോൺഫിഗറേഷൻ
 
-**ഡിഫോൾട്ട് ക്രമീകരണം (രണ്ടു ഏജന്റുകൾക്കും ഒരേ മോഡൽ):**
+**സ്ഥിരസ്ഥിതി സജ്ജീകരണം (രണ്ട് ഏജന്റുകൾക്കും ഒരേ മോഡൽ):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
-EDITOR_ALIAS = 'phi-4-mini'  # ഒരേ മോഡൽ ഉപയോഗിക്കുന്നു
+EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**അഡ്വാൻസ്ഡ് ക്രമീകരണം (വ്യത്യസ്ത മോഡലുകൾ):**
+**വിപുലമായ സജ്ജീകരണം (വ്യത്യസ്ത മോഡലുകൾ):**
 ```python
 import os
-os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # ഗവേഷണത്തിനായി വേഗത്തിൽ
-os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # എഡിറ്റിംഗിനായി ഉയർന്ന ഗുണമേന്മ
+os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
+os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # High quality for editing
 ```
 
 ### ആർക്കിടെക്ചർ
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### പ്രതീക്ഷിച്ച ഔട്ട്പുട്ട്
+### പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ട്
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### വിപുലീകരണങ്ങൾ
 
-**കൂടുതൽ ഏജന്റുകൾ ചേർക്കുക:**
+**കൂടുതൽ ഏജന്റുകളെ ചേർക്കുക:**
 ```python
 critic = Agent(
     name='Critic',
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**ബാച്ച് ടെസ്റ്റിംഗ്:**
+**ബാച്ച് പരിശോധന:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,51 +270,51 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### സമയം കണക്കുകൂട്ടൽ
+### സമയം കണക്കാക്കൽ
 - **ആദ്യ പ്രവർത്തനം:** 3-5 മിനിറ്റ്
-- **അടുത്ത പ്രവർത്തനങ്ങൾ:** ഓരോ ചോദ്യത്തിനും 1-2 മിനിറ്റ്
+- **തുടർന്നുള്ള പ്രവർത്തനങ്ങൾ:** ഓരോ ചോദ്യത്തിനും 1-2 മിനിറ്റ്
 
 ---
 
-## സെഷൻ 06: ഉദ്ദേശ്യ അടിസ്ഥാന മോഡൽ റൂട്ടിംഗ്
+## സെഷൻ 06: ഉദ്ദേശ്യാധിഷ്ഠിത മോഡൽ റൂട്ടിംഗ്
 
-### ഉദ്ദേശ്യം
-കണ്ടെത്തിയ ഉദ്ദേശ്യത്തിന്റെ അടിസ്ഥാനത്തിൽ പ്രോംപ്റ്റുകൾ പ്രത്യേക മോഡലുകളിലേക്ക് ബുദ്ധിമുട്ടോടെ റൂട്ടുചെയ്യുക.
+### ലക്ഷ്യം
+കണ്ടെത്തിയ ഉദ്ദേശ്യത്തെ അടിസ്ഥാനമാക്കി പ്രോംപ്റ്റുകൾ പ്രത്യേക മോഡലുകളിലേക്ക് ബുദ്ധിപൂർവം റൂട്ട് ചെയ്യുക.
 
-### ക്വിക്ക് ക്രമീകരണം
+### ദ്രുത സജ്ജീകരണം
 
 ```bash
-# സേവനം ആരംഭിക്കുക
-foundry service start
+# Start service
+foundry server start
 
-# എല്ലാ റൂട്ടിംഗ് മോഡലുകളും ലോഡ് ചെയ്യുക (CPU വകഭേദങ്ങൾ ശുപാർശ ചെയ്യുന്നു)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+# Load all routing models (CPU variants recommended)
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**കുറിപ്പ്:** സെഷൻ 06 പരമാവധി പൊരുത്തക്കേട് ഉറപ്പാക്കാൻ CPU മോഡലുകൾ ഡിഫോൾട്ടായി ഉപയോഗിക്കുന്നു.
+**കുറിപ്പ്:** പരമാവധി അനുയോജ്യതയ്ക്കായി സെഷൻ 06 സ്ഥിരസ്ഥിതിയായി CPU മോഡലുകളാണ് ഉപയോഗിക്കുന്നത്.
 
-### നോട്ട്‌ബുക്ക് പ്രവർത്തിപ്പിക്കൽ
+### നോട്ട്ബുക്ക് പ്രവർത്തിപ്പിക്കൽ
 
 1. **തുറക്കുക** `session06_models_router.ipynb`
-2. **കേർണൽ പുനരാരംഭിക്കുക**
-3. **എല്ലാ സെല്ലുകളും** ക്രമത്തിൽ പ്രവർത്തിപ്പിക്കുക
+2. **കർണൽ പുനരാരംഭിക്കുക**
+3. **എല്ലാ സെല്ലുകളും പ്രവർത്തിപ്പിക്കുക** ക്രമത്തിൽ
 
-### പ്രധാന ക്രമീകരണം
+### പ്രധാന കോൺഫിഗറേഷൻ
 
-**ഡിഫോൾട്ട് കാറ്റലോഗ് (CPU മോഡലുകൾ):**
+**സ്ഥിരസ്ഥിതി കാറ്റലോഗ് (CPU മോഡലുകൾ):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**മാറ്റുവഴി (GPU മോഡലുകൾ):**
+**പകരം ഉപയോഗിക്കാവുന്നത് (GPU മോഡലുകൾ):**
 ```python
-# നിങ്ങൾക്കു മതിയായ VRAM (8GB+) ഉണ്ടെങ്കിൽ സെൽ #6-ൽ GPU കാറ്റലോഗ് അൺകമ്മന്റ് ചെയ്യുക
+# Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
     'phi-4-mini': {'capabilities':['general','summarize'],'priority':2},
     'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### ഉദ്ദേശ്യ കണ്ടെത്തൽ
+### ഉദ്ദേശ്യം കണ്ടെത്തൽ
 
-റൂട്ടർ regex പാറ്റേണുകൾ ഉപയോഗിച്ച് ഉദ്ദേശ്യം കണ്ടെത്തുന്നു:
+ഉദ്ദേശ്യം കണ്ടെത്താൻ റൂട്ടർ regex പാറ്റേണുകൾ ഉപയോഗിക്കുന്നു:
 
-| ഉദ്ദേശ്യം | പാറ്റേൺ ഉദാഹരണങ്ങൾ | റൂട്ടുചെയ്യുന്നത് |
+| ഉദ്ദേശ്യം | പാറ്റേൺ ഉദാഹരണങ്ങൾ | റൂട്ട് ചെയ്യുന്നത് |
 |--------|-----------------|-----------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | മറ്റെല്ലാം | phi-4-mini-cpu |
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | മറ്റെല്ലാം | qwen3-0.6b |
 
-### പ്രതീക്ഷിച്ച ഔട്ട്പുട്ട്
+### പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ട്
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -361,149 +361,150 @@ Prompt: Categorize this email as urgent or normal
 ```python
 import re
 
-# നിയമങ്ങളിലേക്ക് ചേർക്കുക
+# Add to RULES
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
-# കാറ്റലോഗ് ചെയ്യാനുള്ള കഴിവ് ചേർക്കുക
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+# Add capability to catalog
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**ടോക്കൺ ട്രാക്കിംഗ് സജീവമാക്കുക:**
+**ടോക്കൺ ട്രാക്കിംഗ് പ്രവർത്തനക്ഷമമാക്കുക:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### GPU മോഡലുകളിലേക്ക് മാറൽ
+### GPU മോഡലുകളിലേക്ക് മാറുക
 
-നിങ്ങൾക്ക് 8GB+ VRAM ഉണ്ടെങ്കിൽ:
+നിങ്ങൾക്ക് 8GB-യോ അതിലധികമോ VRAM ഉണ്ടെങ്കിൽ:
 
-1. **സെൽ #6** ൽ CPU കാറ്റലോഗ് കമന്റ് ചെയ്യുക
-2. GPU കാറ്റലോഗ് അൺകമന്റ് ചെയ്യുക
+1. ഇതിൽ **സെൽ #6**, CPU കാറ്റലോഗ് കമന്റ് ചെയ്യുക
+2. GPU കാറ്റലോഗിന്റെ കമന്റ് നീക്കുക
 3. GPU മോഡലുകൾ ലോഡ് ചെയ്യുക:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. കേർണൽ പുനരാരംഭിച്ച് നോട്ട്‌ബുക്ക് വീണ്ടും പ്രവർത്തിപ്പിക്കുക
+4. കർണൽ പുനരാരംഭിച്ച് നോട്ട്ബുക്ക് വീണ്ടും പ്രവർത്തിപ്പിക്കുക
 
-### സമയം കണക്കുകൂട്ടൽ
-- **ആദ്യ പ്രവർത്തനം:** 5-10 മിനിറ്റ് (മോഡൽ ലോഡിംഗ്)
-- **അടുത്ത പ്രവർത്തനങ്ങൾ:** ഓരോ ടെസ്റ്റിനും 30-60 സെക്കൻഡ്
+### സമയം കണക്കാക്കൽ
+- **ആദ്യ പ്രവർത്തനം:** 5-10 മിനിറ്റ് (മോഡൽ ലോഡ് ചെയ്യൽ)
+- **തുടർന്നുള്ള പ്രവർത്തനങ്ങൾ:** ഓരോ പരിശോധനയ്ക്കും 30-60 സെക്കൻഡ്
 
 ---
 
 ## പരിസ്ഥിതി വേരിയബിളുകൾ
 
-### ആഗോള ക്രമീകരണം
+### ആഗോള കോൺഫിഗറേഷൻ
 
-ജൂപ്പിറ്റർ/VS കോഡ് ആരംഭിക്കുന്നതിന് മുമ്പ് സജ്ജമാക്കുക:
+Jupyter ആരംഭിക്കുന്നതിന് മുമ്പ് സജ്ജമാക്കുക/VS Code:
 
 **Windows (കമാൻഡ് പ്രോംപ്റ്റ്):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
-**Windows (പവർഷെൽ):**
+**Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### നോട്ട്‌ബുക്കിനുള്ളിൽ ക്രമീകരണം
+### നോട്ട്ബുക്കിനുള്ളിലെ കോൺഫിഗറേഷൻ
 
-ഏതെങ്കിലും നോട്ട്‌ബുക്കിന്റെ തുടക്കത്തിൽ സജ്ജമാക്കുക:
+ഏതെങ്കിലും നോട്ട്ബുക്കിന്റെ തുടക്കത്തിൽ സജ്ജമാക്കുക:
 
 ```python
 import os
 
-# ഫൗണ്ട്രി ലോക്കൽ കോൺഫിഗറേഷൻ
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+# Foundry Local configuration
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
-# മോഡൽ തിരഞ്ഞെടുപ്പ്
+# Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
-# ഏജന്റ് മോഡലുകൾ
+# Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
 os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'
 
-# ഡീബഗിംഗ്
-os.environ['SHOW_USAGE'] = '1'       # ടോക്കൺ ഉപയോഗം കാണിക്കുക
-os.environ['RETRY_ON_FAIL'] = '1'    # റിട്രൈകൾ സജീവമാക്കുക
-os.environ['RETRY_BACKOFF'] = '2.0'  # റിട്രൈ വൈകിപ്പ്
+# Debugging
+os.environ['SHOW_USAGE'] = '1'       # Show token usage
+os.environ['RETRY_ON_FAIL'] = '1'    # Enable retries
+os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 ```
 
 ---
 
 ## സാധാരണ കമാൻഡുകൾ
 
-### സർവീസ് മാനേജ്മെന്റ്
+### സേവന നിയന്ത്രണം
 
 ```bash
-# സേവനം ആരംഭിക്കുക
-foundry service start
+# Start service
+foundry server start
 
-# നില പരിശോധിക്കുക
-foundry service status
+# Check status
+foundry server status
 
-# സേവനം നിർത്തുക
-foundry service stop
+# Stop service
+foundry server stop
 
-# ലോഗുകൾ കാണുക
-foundry service logs
+# View logs
+foundry server logs
 ```
 
-### മോഡൽ മാനേജ്മെന്റ്
+### മോഡൽ നിയന്ത്രണം
 
 ```bash
-# കാറ്റലോഗിലുള്ള എല്ലാ ലഭ്യമായ മോഡലുകളും പട്ടികപ്പെടുത്തുക
-foundry model catalog
+# List all available models in catalog
+foundry model list
 
-# ലോഡ് ചെയ്ത മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model ls
+# List loaded models
+foundry model list
 
-# ഒരു മോഡൽ ഡൗൺലോഡ് ചെയ്യുക
+# Download a model
 foundry model download phi-4-mini
 
-# ഒരു മോഡൽ ലോഡ് ചെയ്യുക
-foundry model run phi-4-mini
+# Load a model
+foundry run phi-4-mini
 
-# ഒരു മോഡൽ അൺലോഡ് ചെയ്യുക
+# Unload a model
 foundry model unload phi-4-mini
 
-# ഒരു മോഡൽ നീക്കം ചെയ്യുക
-foundry model remove phi-4-mini
+# Remove a model
+foundry cache remove phi-4-mini
 
-# മോഡൽ വിവരങ്ങൾ നേടുക
+# Get model info
 foundry model info phi-4-mini
 ```
 
-### എന്റ്പോയിന്റ് ടെസ്റ്റിംഗ്
+### എൻഡ്‌പോയിന്റുകൾ പരിശോധിക്കൽ
 
 ```bash
-# സേവനാരോഗ്യം പരിശോധിക്കുക
-curl http://localhost:59959/health
+# Check service health
+curl http://localhost:<port>/health
 
-# API വഴി ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-curl http://localhost:59959/v1/models
+# List available models via API
+curl http://localhost:<port>/v1/models
 
-# മോഡൽ പൂർത്തീകരണം പരീക്ഷിക്കുക
-curl http://localhost:59959/v1/chat/completions \
+# Test model completion
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -512,113 +513,113 @@ curl http://localhost:59959/v1/chat/completions \
 ### ഡയഗ്നോസ്റ്റിക് കമാൻഡുകൾ
 
 ```bash
-# എല്ലാം പരിശോധിക്കുക
+# Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
-# GPU നില (NVIDIA)
+# GPU status (NVIDIA)
 nvidia-smi
 
-# NPU നില (Qualcomm)
+# NPU status (Qualcomm)
 foundry device info
 ```
 
 ---
 
-## മികച്ച പ്രാക്ടീസുകൾ
+## മികച്ച രീതികൾ
 
-### ഏതെങ്കിലും നോട്ട്‌ബുക്ക് ആരംഭിക്കുന്നതിന് മുമ്പ്
+### ഏതെങ്കിലും നോട്ട്ബുക്ക് ആരംഭിക്കുന്നതിന് മുമ്പ്
 
-1. **സർവീസ് പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക:**
+1. **സേവനം പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **മോഡലുകൾ ലോഡ് ചെയ്തിട്ടുണ്ടോ എന്ന് സ്ഥിരീകരിക്കുക:**
+2. **മോഡലുകൾ ലോഡ് ചെയ്തിട്ടുണ്ടെന്ന് പരിശോധിക്കുക:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **നോട്ട്‌ബുക്ക് കേർണൽ പുനരാരംഭിക്കുക** വീണ്ടും പ്രവർത്തിപ്പിക്കുമ്പോൾ
+3. **നോട്ട്ബുക്ക് കർണൽ പുനരാരംഭിക്കുക** വീണ്ടും പ്രവർത്തിപ്പിക്കുകയാണെങ്കിൽ
 
-4. **എല്ലാ ഔട്ട്പുട്ടുകളും ക്ലിയർ ചെയ്യുക** ശുദ്ധമായ പ്രവർത്തനത്തിനായി
+4. **എല്ലാ ഔട്ട്പുട്ടുകളും മായ്ക്കുക** വൃത്തിയായ പ്രവർത്തനത്തിനായി
 
-### റിസോഴ്‌സ് മാനേജ്മെന്റ്
+### വിഭവങ്ങളുടെ മാനേജ്മെന്റ്
 
-1. **പൊരുത്തക്കേട് ഉറപ്പാക്കാൻ ഡിഫോൾട്ട് ആയി CPU മോഡലുകൾ ഉപയോഗിക്കുക**
-2. **8GB+ VRAM ഉള്ളപ്പോൾ മാത്രമേ GPU മോഡലുകളിലേക്ക് മാറുക**
-3. **നോട്ട്‌ബുക്ക് പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് മറ്റ് GPU ആപ്ലിക്കേഷനുകൾ അടയ്ക്കുക**
-4. **നോട്ട്‌ബുക്ക് സെഷനുകൾക്കിടയിൽ സർവീസ് പ്രവർത്തനക്ഷമമാക്കുക**
-5. **ടാസ്‌ക് മാനേജർ / nvidia-smi ഉപയോഗിച്ച് റിസോഴ്‌സ് ഉപയോഗം നിരീക്ഷിക്കുക**
+1. **സ്ഥിരസ്ഥിതിയായി CPU മോഡലുകൾ ഉപയോഗിക്കുക** അനുയോജ്യതയ്ക്കായി
+2. **GPU മോഡലുകളിലേക്ക് മാറുക** നിങ്ങൾക്ക് 8GB-യോ അതിലധികമോ VRAM ഉണ്ടെങ്കിൽ മാത്രം
+3. **മറ്റ് GPU ആപ്ലിക്കേഷനുകൾ അടയ്ക്കുക** പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ്
+4. **സേവനം പ്രവർത്തനക്ഷമമായി നിലനിർത്തുക** നോട്ട്ബുക്ക് സെഷനുകൾക്കിടയിൽ
+5. **വിഭവ ഉപയോഗം നിരീക്ഷിക്കുക** Task Manager ഉപയോഗിച്ച് / nvidia-smi
 
-### പ്രശ്‌നപരിഹാരം
+### പ്രശ്നപരിഹാരം
 
-1. **കോഡ് ഡീബഗ്ഗിംഗ് തുടങ്ങുന്നതിന് മുമ്പ് സർവീസ് പ്രവർത്തനക്ഷമമാണോ എന്ന് പരിശോധിക്കുക**
-2. **പഴയ ക്രമീകരണങ്ങൾ കാണുമ്പോൾ കേർണൽ പുനരാരംഭിക്കുക**
-3. **ഏതെങ്കിലും മാറ്റങ്ങൾക്കുശേഷം ഡയഗ്നോസ്റ്റിക് സെല്ലുകൾ വീണ്ടും പ്രവർത്തിപ്പിക്കുക**
-4. **ലോഡ് ചെയ്ത മോഡലുകളുടെ പേരുകൾ ശരിയാണോ എന്ന് പരിശോധിക്കുക**
-5. **സർവീസ് സ്റ്റാറ്റസുമായി പൊരുത്തപ്പെടുന്ന എന്റ്പോയിന്റ് പോർട്ട് പരിശോധിക്കുക**
+1. **എപ്പോഴും ആദ്യം സേവനം പരിശോധിക്കുക** കോഡ് ഡീബഗ് ചെയ്യുന്നതിന് മുമ്പ്
+2. **കർണൽ പുനരാരംഭിക്കുക** പഴയ കോൺഫിഗറേഷൻ കാണുന്നുവെങ്കിൽ
+3. **ഡയഗ്നോസ്റ്റിക് സെല്ലുകൾ വീണ്ടും പ്രവർത്തിപ്പിക്കുക** എന്തെങ്കിലും മാറ്റങ്ങൾക്ക് ശേഷം
+4. **മോഡൽ പേരുകൾ പരിശോധിക്കുക** ലോഡ് ചെയ്തവയുമായി പൊരുത്തപ്പെടുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
+5. **എൻഡ്‌പോയിന്റ് പോർട്ട് പരിശോധിക്കുക** സേവന നിലയുമായി പൊരുത്തപ്പെടുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
 
 ---
 
-## ക്വിക്ക് റഫറൻസ്: മോഡൽ ഉപനാമങ്ങൾ
+## ദ്രുത റഫറൻസ്: മോഡൽ അപരനാമങ്ങൾ
 
 ### സാധാരണ മോഡലുകൾ
 
-| ഉപനാമം | വലുപ്പം | മികച്ച ഉപയോഗം | RAM/VRAM | വകഭേദങ്ങൾ |
+| അപരനാമം | വലുപ്പം | ഏറ്റവും അനുയോജ്യം | RAM/VRAM | വകഭേദങ്ങൾ |
 |-------|------|----------|----------|----------|
 | `phi-4-mini` | ~4B | പൊതുവായ ചാറ്റ്, സംഗ്രഹം | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | കോഡ് ജനറേഷൻ, റിഫാക്ടറിംഗ് | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | പൊതുവായ ജോലികൾ, കാര്യക്ഷമം | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | വേഗത്തിൽ, കുറഞ്ഞ റിസോഴ്‌സ് | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | ക്ലാസിഫിക്കേഷൻ, കുറഞ്ഞ റിസോഴ്‌സ് | 1-2GB | `-cpu`, `-cuda-gpu` |
+| `phi-3.5-mini` | ~3.5B | കോഡ് സൃഷ്ടിക്കൽ, റീഫാക്ടറിംഗ് | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | പൊതുവായ ജോലികൾ, കാര്യക്ഷമം | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | വേഗതയേറിയത്, കുറവ് വിഭവം ഉപയോഗിക്കുന്നത് | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | വർഗ്ഗീകരണം, കുറഞ്ഞ വിഭവ ഉപയോഗം | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### വകഭേദ നാമകരണം
+### വകഭേദങ്ങളുടെ പേരിടൽ
 
-- **ബേസ് നാമം** (ഉദാ: `phi-4-mini`): നിങ്ങളുടെ ഹാർഡ്‌വെയറിനായി മികച്ച വകഭേദം സ്വയം തിരഞ്ഞെടുക്കും
-- **`-cpu`**: CPU-ഓപ്റ്റിമൈസ്ഡ്, എല്ലായിടത്തും പ്രവർത്തിക്കും
-- **`-cuda-gpu`**: NVIDIA GPU ഓപ്റ്റിമൈസ്ഡ്, 8GB+ VRAM ആവശ്യമാണ്
-- **`-npu`**: Qualcomm NPU ഓപ്റ്റിമൈസ്ഡ്, NPU ഡ്രൈവർസ് ആവശ്യമാണ്
+- **അടിസ്ഥാന പേര്** (ഉദാ., `phi-4-mini`): നിങ്ങളുടെ ഹാർഡ്‌വെയറിന് ഏറ്റവും അനുയോജ്യമായ വകഭേദം സ്വയമേവ തിരഞ്ഞെടുക്കുന്നു
+- **`-cpu`**: CPU-യ്ക്ക് ഒപ്റ്റിമൈസ് ചെയ്തത്, എല്ലായിടത്തും പ്രവർത്തിക്കുന്നു
+- **`-cuda-gpu`**: NVIDIA GPU-യ്ക്ക് ഒപ്റ്റിമൈസ് ചെയ്തത്, 8GB-യോ അതിലധികമോ VRAM ആവശ്യമാണ്
+- **`-npu`**: Qualcomm NPU-യ്ക്ക് ഒപ്റ്റിമൈസ് ചെയ്തത്, NPU ഡ്രൈവറുകൾ ആവശ്യമാണ്
 
-**ശുപാർശ:** ബേസ് നാമങ്ങൾ (സഫിക്സ് ഇല്ലാതെ) ഉപയോഗിച്ച് ഫൗണ്ട്രി ലോക്കൽ മികച്ച വകഭേദം സ്വയം തിരഞ്ഞെടുക്കാൻ അനുവദിക്കുക.
+**ശുപാർശ:** അടിസ്ഥാന പേരുകൾ ഉപയോഗിക്കുക (പ്രത്യയം ഇല്ലാതെ) ഏറ്റവും അനുയോജ്യമായ വകഭേദം Foundry Local സ്വയം തിരഞ്ഞെടുക്കട്ടെ.
 
 ---
 
 ## വിജയ സൂചകങ്ങൾ
 
-നിങ്ങൾ തയ്യാറാണ്, താഴെ കാണുമ്പോൾ:
+ഇവ കാണുമ്പോൾ നിങ്ങൾ തയ്യാറാണ്:
 
-✅ `foundry service status` "running" കാണിക്കുന്നു  
-✅ `foundry model ls` ആവശ്യമായ മോഡലുകൾ കാണിക്കുന്നു  
-✅ സർവീസ് ശരിയായ എന്റ്പോയിന്റിൽ ലഭ്യമാണ്  
-✅ ഹെൽത്ത് ചെക്ക് 200 OK തിരികെ നൽകുന്നു  
-✅ നോട്ട്‌ബുക്ക് ഡയഗ്നോസ്റ്റിക് സെല്ലുകൾ പാസ്സ് ചെയ്യുന്നു  
-✅ ഔട്ട്പുട്ടിൽ കണക്ഷൻ പിശകുകൾ ഇല്ല
+✅ `foundry server status` "running" എന്ന് കാണിക്കുന്നു
+✅ `foundry model list` ആവശ്യമായ മോഡലുകൾ കാണിക്കുന്നു
+✅ ശരിയായ എൻഡ്‌പോയിന്റിൽ സേവനം ലഭ്യമാണ്
+✅ ഹെൽത്ത് ചെക്ക് 200 OK നൽകുന്നു
+✅ നോട്ട്ബുക്കിലെ ഡയഗ്നോസ്റ്റിക് സെല്ലുകൾ വിജയിക്കുന്നു
+✅ ഔട്ട്പുട്ടിൽ കണക്ഷൻ പിശകുകളില്ല
 
 ---
 
-## സഹായം ലഭിക്കുക
+## സഹായം നേടുക
 
 ### ഡോക്യുമെന്റേഷൻ
-- **പ്രധാന റിപോസിറ്ററി**: https://github.com/microsoft/Foundry-Local
+- **പ്രധാന റിപ്പോസിറ്ററി**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **CLI റഫറൻസ്**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **പ്രശ്‌നപരിഹാരം**: ഈ ഡയറക്ടറിയിലുള്ള `troubleshooting.md` കാണുക
+- **പ്രശ്നപരിഹാരം**: കാണുക `troubleshooting.md` ഈ ഡയറക്ടറിയിൽ
 
-### GitHub Issues
+### GitHub പ്രശ്നങ്ങൾ
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**അവസാനമായി അപ്ഡേറ്റ് ചെയ്തത്:** ഒക്ടോബർ 8, 2025  
-**പതിപ്പ്:** വർക്‌ഷോപ്പ് നോട്ട്‌ബുക്കുകൾ 2.0
+**അവസാനം പുതുക്കിയത്:** 2025 ഒക്ടോബർ 8
+**പതിപ്പ്:** വർക്ക്‌ഷോപ്പ് നോട്ട്ബുക്കുകൾ 2.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കപ്പെടണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനത്തിന്റെ ഉപയോഗത്തിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ വ്യാഖ്യാനക്കേടുകൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

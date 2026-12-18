@@ -1,820 +1,760 @@
-# EdgeAI für Anfänger: Lernpfade und Studienplan
+# EdgeAI für Einsteiger: Lernpfade und Lernplan
 
-### Intensiver Lernpfad (1 Woche)
+Der Kurs umfasst eine Einführung und die Module 01–08. Nutze die folgenden Lernpfade, um
+eine zu deinen Zielen passende Reihenfolge auszuwählen, und wähle anschließend die entsprechenden Übungen und
+Beispiele aus.
 
-| Tag | Schwerpunkt | Geschätzte Stunden |
-|------|------------|--------------------|
-| Tag 0 | Modul 0: Einführung in EdgeAI | 1-2 Stunden |
-| Tag 1 | Modul 1: Grundlagen von EdgeAI | 3 Stunden |
-| Tag 2 | Modul 2: Grundlagen von SLM | 3 Stunden |
-| Tag 3 | Modul 3: SLM-Bereitstellung | 2 Stunden |
-| Tag 4-5 | Modul 4: Modelloptimierung (6 Frameworks) | 4 Stunden |
-| Tag 6 | Modul 5: SLMOps | 3 Stunden |
-| Tag 7 | Modul 6-7: KI-Agenten & Entwicklungstools | 4 Stunden |
-| Tag 8 | Modul 8: Foundry Local Toolkit (Moderne Implementierung) | 1 Stunde |
-
-### Intensiver Lernpfad (2 Wochen)
-
-| Tag | Schwerpunkt | Geschätzte Stunden |
-|------|------------|--------------------|
-| Tag 1-2 | Modul 1: Grundlagen von EdgeAI | 3 Stunden |
-| Tag 3-4 | Modul 2: Grundlagen von SLM | 3 Stunden |
-| Tag 5-6 | Modul 3: SLM-Bereitstellung | 2 Stunden |
-| Tag 7-8 | Modul 4: Modelloptimierung | 4 Stunden |
-| Tag 9-10 | Modul 5: SLMOps | 3 Stunden |
-| Tag 11-12 | Modul 6: KI-Agenten | 2 Stunden |
-| Tag 13-14 | Modul 7: Entwicklungstools | 3 Stunden |
-
-### Teilzeitstudium (4 Wochen)
-
-| Woche | Schwerpunkt | Geschätzte Stunden |
-|-------|------------|--------------------|
-| Woche 1 | Modul 1-2: Grundlagen & SLM-Grundlagen | 6 Stunden |
-| Woche 2 | Modul 3-4: Bereitstellung & Optimierung | 6 Stunden |
-| Woche 3 | Modul 5-6: SLMOps & KI-Agenten | 5 Stunden |
-| Woche 4 | Modul 7: Entwicklungstools & Integration | 3 Stunden |
-
-| Tag | Schwerpunkt | Geschätzte Stunden |
-|------|------------|--------------------|
-| Tag 0 | Modul 0: Einführung in EdgeAI | 1-2 Stunden |
-| Tag 1-2 | Modul 1: Grundlagen von EdgeAI | 3 Stunden |
-| Tag 3-4 | Modul 2: Grundlagen von SLM | 3 Stunden |
-| Tag 5-6 | Modul 3: SLM-Bereitstellung | 2 Stunden |
-| Tag 7-8 | Modul 4: Modelloptimierung | 4 Stunden |
-| Tag 9-10 | Modul 5: SLMOps | 3 Stunden |
-| Tag 11-12 | Modul 6: SLM-Agentensysteme | 2 Stunden |
-| Tag 13-14 | Modul 7: EdgeAI-Implementierungsbeispiele | 2 Stunden |
-
-| Modul | Abschlussdatum | Aufgewendete Stunden | Wichtige Erkenntnisse |
-|-------|----------------|----------------------|-----------------------|
-| Modul 0: Einführung in EdgeAI | | | |
-| Modul 1: Grundlagen von EdgeAI | | | |
-| Modul 2: SLM-Grundlagen | | | |
-| Modul 3: SLM-Bereitstellung | | | |
-| Modul 4: Modelloptimierung (6 Frameworks) | | | |
-| Modul 5: SLMOps | | | |
-| Modul 6: SLM-Agentensysteme | | | |
-| Modul 7: EdgeAI-Implementierungsbeispiele | | | |
-| Praktische Übungen | | | |
-| Mini-Projekt | | | |
-
-### Teilzeitstudium (4 Wochen)
-
-| Woche | Schwerpunkt | Geschätzte Stunden |
-|-------|------------|--------------------|
-| Woche 1 | Modul 1-2: Grundlagen & SLM-Grundlagen | 6 Stunden |
-| Woche 2 | Modul 3-4: Bereitstellung & Optimierung | 6 Stunden |
-| Woche 3 | Modul 5-6: SLMOps & KI-Agenten | 5 Stunden |
-| Woche 4 | Modul 7: Entwicklungstools & Integration | 3 Stunden |
+Das Repository enthält keine verifizierte Gesamtzeitangabe. Modul 08 enthält
+Zeitschätzungen für einzelne Abschnitte, aber in einigen Abschnitten werden dieselben Beispiele verwendet. Betrachte diese
+Schätzungen als Richtwerte für die einzelnen Abschnitte, nicht als benötigte Zeit für einen einzigartigen
+durchgängigen Kurs.
 
 ## Einführung
 
-Willkommen beim Studienleitfaden für EdgeAI für Anfänger! Dieses Dokument soll Ihnen helfen, die Kursmaterialien effektiv zu nutzen und Ihr Lernerlebnis zu maximieren. Es bietet strukturierte Lernpfade, empfohlene Studienpläne, Zusammenfassungen wichtiger Konzepte und ergänzende Ressourcen, um Ihr Verständnis der EdgeAI-Technologien zu vertiefen.
+Willkommen beim EdgeAI-Lernleitfaden für Einsteiger! Dieses Dokument soll dir helfen, die Kursmaterialien effektiv zu nutzen und deine Lernerfahrung optimal zu gestalten. Es bietet strukturierte Lernpfade, empfohlene Lernpläne, Zusammenfassungen wichtiger Konzepte und ergänzende Ressourcen, um dein Verständnis von Edge-AI-Technologien zu vertiefen.
 
-Dies ist ein kompakter 20-Stunden-Kurs, der essenzielles Wissen über EdgeAI in einem zeiteffizienten Format vermittelt – ideal für vielbeschäftigte Fachleute und Studierende, die schnell praktische Fähigkeiten in diesem aufstrebenden Bereich erwerben möchten.
+Nutze diesen Leitfaden zur Planung deines Lernens und nicht als Kurs mit festgelegter Dauer. Der
+Zeitaufwand hängt davon ab, welche Module, optionalen Beispiele und Übungen du
+bearbeitest.
 
 ## Kursübersicht
 
-Dieser Kurs ist in acht umfassende Module unterteilt:
+Der Kurs umfasst eine Einführung und anschließend acht Module:
 
-0. **Einführung in EdgeAI** – Grundlagen und Kontext mit Branchenanwendungen und Lernzielen
-1. **Grundlagen und Transformation von EdgeAI** – Verständnis der Kernkonzepte und technologischen Veränderungen
-2. **Grundlagen von Small Language Models (SLM)** – Untersuchung verschiedener SLM-Familien und ihrer Architekturen
-3. **Bereitstellung von Small Language Models** – Praktische Implementierungsstrategien
-4. **Modellformatkonvertierung und Quantisierung** – Fortgeschrittene Optimierung mit 6 Frameworks, einschließlich OpenVINO
-5. **SLMOps – Betrieb von Small Language Models** – Produktionslebenszyklusmanagement und Bereitstellung
-6. **SLM-Agentensysteme** – KI-Agenten, Funktionsaufrufe und Model Context Protocol
-7. **EdgeAI-Implementierungsbeispiele** – KI-Toolkit, Windows-Entwicklung und plattformspezifische Implementierungen
-8. **Microsoft Foundry Local – Komplettes Entwickler-Toolkit** – Lokale Entwicklung mit hybrider Azure-Integration (Modul 08)
+0. **Einführung in EdgeAI** - Grundlagen und Kontext mit Branchenanwendungen und Lernzielen
+1. **Grundlagen und Wandel von EdgeAI** - Die zentralen Konzepte und den technologischen Wandel verstehen
+2. **Grundlagen kleiner Sprachmodelle** - Verschiedene SLM-Familien und ihre Architekturen erkunden
+3. **Bereitstellung kleiner Sprachmodelle** - Praktische Bereitstellungsstrategien umsetzen
+4. **Modellformatkonvertierung und Quantisierung** - Erweiterte Optimierung mit 6 Frameworks, einschließlich OpenVINO
+5. **SLMOps – Betrieb kleiner Sprachmodelle** - Verwaltung des Produktionslebenszyklus und Bereitstellung
+6. **Agentische SLM-Systeme** - KI-Agenten, Funktionsaufrufe und Model Context Protocol
+7. **Beispiele zur EdgeAI-Implementierung** - AI Toolkit, Windows-Entwicklung und plattformspezifische Implementierungen
+8. **Microsoft Foundry Local – vollständiges Entwickler-Toolkit** - Lokale Entwicklung mit Azure-Hybridintegration (Modul 08)
 
-## So nutzen Sie diesen Studienleitfaden
+## So verwendest du diesen Lernleitfaden
 
-- **Progressives Lernen**: Folgen Sie den Modulen der Reihe nach für ein kohärentes Lernerlebnis
-- **Wissens-Checkpoints**: Nutzen Sie die Selbstbewertungsfragen nach jedem Abschnitt
-- **Praktische Übungen**: Schließen Sie die vorgeschlagenen Übungen ab, um theoretische Konzepte zu festigen
-- **Ergänzende Ressourcen**: Erkunden Sie zusätzliche Materialien zu Themen, die Sie besonders interessieren
+- **Schrittweises Lernen**: Bearbeite die Module der Reihe nach, um ein möglichst zusammenhängendes Lernerlebnis zu erhalten
+- **Wissensüberprüfungen**: Nutze nach jedem Abschnitt die Fragen zur Selbsteinschätzung
+- **Praktische Übungen**: Bearbeite die vorgeschlagenen Übungen, um theoretische Konzepte zu festigen
+- **Ergänzende Ressourcen**: Sieh dir weitere Materialien zu den Themen an, die dich am meisten interessieren
 
-## Empfehlungen für den Studienplan
+## Empfehlungen zum Lernplan
 
-### Intensiver Lernpfad (1 Woche)
+### Intensiver Lernpfad
 
-| Tag | Schwerpunkt | Geschätzte Stunden |
-|------|------------|--------------------|
-| Tag 0 | Modul 0: Einführung in EdgeAI | 1-2 Stunden |
-| Tag 1-2 | Modul 1: Grundlagen von EdgeAI | 6 Stunden |
-| Tag 3-4 | Modul 2: SLM-Grundlagen | 8 Stunden |
-| Tag 5 | Modul 3: SLM-Bereitstellung | 3 Stunden |
-| Tag 6 | Modul 8: Foundry Local Toolkit | 3 Stunden |
+Bearbeite die Einführung und die Module 01–08 der Reihe nach. Konzentriere dich auf die Lernziele jedes
+Moduls und wähle anschließend Übungen passend zu deiner
+Erfahrung und verfügbaren Ausstattung aus.
 
-### Teilzeitstudium (3 Wochen)
+### Teilzeit-Lernpfad
 
-| Woche | Schwerpunkt | Geschätzte Stunden |
-|-------|------------|--------------------|
-| Woche 1 | Modul 0: Einführung + Modul 1: Grundlagen von EdgeAI | 7-9 Stunden |
-| Woche 2 | Modul 2: SLM-Grundlagen | 7-8 Stunden |
-| Woche 3 | Modul 3: SLM-Bereitstellung (3h) + Modul 8: Foundry Local Toolkit (2-3h) | 5-6 Stunden |
+| Lerneinheit | Schwerpunkt |
+|-------------|-------|
+| 1 | Module 01–02: Edge-AI-Grundlagen und SLM-Modellfamilien |
+| 2 | Module 03–04: lokale und Cloud-Bereitstellung sowie Modelloptimierung |
+| 3 | Module 05–07: SLMOps, KI-Agenten und Plattformimplementierung |
+| 4 | Modul 08: Foundry-Local-Beispiele und optionale fortgeschrittene Themen |
 
 ## Modul 0: Einführung in EdgeAI
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Verstehen, was EdgeAI ist und warum es in der heutigen Technologielandschaft wichtig ist
-- Wichtige Branchen identifizieren, die durch EdgeAI transformiert wurden, und deren spezifische Anwendungsfälle
-- Die Vorteile von Small Language Models (SLMs) für Edge-Bereitstellungen verstehen
-- Klare Lernziele und Ergebnisse für den gesamten Kurs festlegen
-- Karrierechancen und erforderliche Fähigkeiten im Bereich EdgeAI erkennen
+- Verstehen, was Edge AI ist und warum es in der heutigen Technologielandschaft wichtig ist
+- Wichtige Branchen erkennen, die durch Edge AI verändert werden, sowie ihre spezifischen Anwendungsfälle
+- Die Vorteile kleiner Sprachmodelle verstehen (SLMs) für die Bereitstellung am Netzwerkrand
+- Klare Lernerwartungen und Ergebnisse für den gesamten Kurs festlegen
+- Berufliche Möglichkeiten und Kompetenzanforderungen im Bereich Edge AI erkennen
 
-### Studien-Schwerpunkte
+### Lernschwerpunkte
 
-#### Abschnitt 1: EdgeAI-Paradigma und Definition
-- **Wichtige Konzepte**: 
-  - EdgeAI vs. traditionelle Cloud-AI-Verarbeitung
-  - Die Konvergenz von Hardware, Modelloptimierung und geschäftlichen Anforderungen
-  - Echtzeit-, datenschutzfreundliche und kosteneffiziente KI-Bereitstellung
+#### Abschnitt 1: Edge-AI-Paradigma und Definition
+- **Zentrale Konzepte**: 
+  - Edge AI im Vergleich zur herkömmlichen KI-Verarbeitung in der Cloud
+  - Das Zusammenwirken von Hardware, Modelloptimierung und geschäftlichen Anforderungen
+  - Echtzeitfähige, datenschutzfreundliche und kosteneffiziente KI-Bereitstellung
 
 #### Abschnitt 2: Branchenanwendungen
-- **Wichtige Konzepte**: 
-  - Fertigung & Industrie 4.0: Prädiktive Wartung und Qualitätskontrolle
-  - Gesundheitswesen: Diagnostische Bildgebung und Patientenüberwachung
-  - Autonome Systeme: Selbstfahrende Fahrzeuge und Transportwesen
-  - Smart Cities: Verkehrsmanagement und öffentliche Sicherheit
-  - Verbrauchertechnologie: Smartphones, Wearables und Smart Homes
+- **Zentrale Konzepte**: 
+  - Fertigung und Industrie 4.0: vorausschauende Wartung und Qualitätskontrolle
+  - Gesundheitswesen: diagnostische Bildgebung und Patientenüberwachung
+  - Autonome Systeme: selbstfahrende Fahrzeuge und Transport
+  - Intelligente Städte: Verkehrsmanagement und öffentliche Sicherheit
+  - Unterhaltungselektronik: Smartphones, Wearables und Smart Homes
 
-#### Abschnitt 3: Grundlagen von Small Language Models
-- **Wichtige Konzepte**: 
-  - Eigenschaften und Leistungsmerkmale von SLMs
-  - Parameter-Effizienz vs. Fähigkeit-Abwägungen
-  - Einschränkungen und Optimierungsstrategien für Edge-Bereitstellungen
+#### Abschnitt 3: Grundlagen kleiner Sprachmodelle
+- **Zentrale Konzepte**: 
+  - Merkmale von SLMs und Leistungsvergleiche
+  - Abwägungen zwischen Parametereffizienz und Leistungsfähigkeit
+  - Einschränkungen und Optimierungsstrategien für die Bereitstellung am Netzwerkrand
 
-#### Abschnitt 4: Lernrahmen und Karriereweg
-- **Wichtige Konzepte**: 
-  - Kursstruktur und progressiver Lernansatz
-  - Technische Fähigkeiten und praktische Implementierungsziele
-  - Karriereentwicklungsmöglichkeiten und Branchenanwendungen
+#### Abschnitt 4: Lernrahmen und Karrierepfad
+- **Zentrale Konzepte**: 
+  - Kursstruktur und schrittweiser Kompetenzerwerb
+  - Technische Kompetenzen und praktische Umsetzungsziele
+  - Möglichkeiten zur beruflichen Weiterentwicklung und Branchenanwendungen
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Welche drei Haupttechnologietrends haben EdgeAI ermöglicht?
-2. Vergleichen Sie die Vorteile und Herausforderungen von EdgeAI gegenüber Cloud-basierter KI.
-3. Nennen Sie drei Branchen, in denen EdgeAI einen entscheidenden Geschäftswert bietet, und erklären Sie warum.
-4. Wie machen Small Language Models EdgeAI für reale Anwendungen praktikabel?
-5. Welche wichtigen technischen Fähigkeiten werden Sie in diesem Kurs entwickeln?
-6. Beschreiben Sie den vierphasigen Lernansatz, der in diesem Kurs verwendet wird.
+1. Welche drei technologischen Haupttrends haben Edge AI ermöglicht?
+2. Vergleiche die Vorteile und Herausforderungen von Edge AI mit cloudbasierter KI.
+3. Nenne drei Branchen, in denen Edge AI einen entscheidenden geschäftlichen Mehrwert bietet, und erkläre warum.
+4. Wie machen kleine Sprachmodelle Edge AI für praktische Anwendungen nutzbar?
+5. Welche wichtigen technischen Kompetenzen wirst du im Laufe dieses Kurses erwerben?
+6. Beschreibe den vierphasigen Lernansatz dieses Kurses.
 
 ### Praktische Übungen
 
-1. **Branchenforschung**: Wählen Sie eine Branchenanwendung aus und recherchieren Sie eine reale EdgeAI-Implementierung (30 Minuten)
-2. **Modell-Erkundung**: Durchsuchen Sie verfügbare Small Language Models auf Hugging Face und vergleichen Sie deren Parameteranzahl und Fähigkeiten (30 Minuten)
-3. **Lernplanung**: Überprüfen Sie die gesamte Kursstruktur und erstellen Sie Ihren persönlichen Studienplan (15 Minuten)
+1. **Branchenrecherche**: Wähle eine Branchenanwendung aus und recherchiere eine reale Edge-AI-Implementierung (30 Minuten)
+2. **Modelle erkunden**: Sieh dir verfügbare kleine Sprachmodelle auf Hugging Face an und vergleiche ihre Parameteranzahl und Fähigkeiten (30 Minuten)
+3. **Lernplanung**: Sieh dir die vollständige Kursstruktur an und erstelle deinen persönlichen Lernplan (15 Minuten)
 
 ### Ergänzende Materialien
 
-- [EdgeAI Marktübersicht - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
-- [Small Language Models Übersicht - Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Überblick über den Edge-AI-Markt – McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [Überblick über kleine Sprachmodelle – Hugging Face](https://huggingface.co/blog/small-language-models)
 - [Edge Computing Foundation](https://www.edgecomputing.org/)
 
-## Modul 1: Grundlagen und Transformation von EdgeAI
+## Modul 1: Grundlagen und Wandel von EdgeAI
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Unterschiede zwischen Cloud-basierter und Edge-basierter KI verstehen
-- Kernoptimierungstechniken für ressourcenbeschränkte Umgebungen beherrschen
+- Die Unterschiede zwischen cloudbasierter und Edge-basierter KI verstehen
+- Zentrale Optimierungstechniken für ressourcenbeschränkte Umgebungen beherrschen
 - Reale Anwendungen von EdgeAI-Technologien analysieren
 - Eine Entwicklungsumgebung für EdgeAI-Projekte einrichten
 
-### Studien-Schwerpunkte
+### Lernschwerpunkte
 
-#### Abschnitt 1: Grundlagen von EdgeAI
-- **Wichtige Konzepte**: 
-  - Edge- vs. Cloud-Computing-Paradigmen
-  - Modell-Quantisierungstechniken
-  - Hardware-Beschleunigungsoptionen (NPUs, GPUs, CPUs)
-  - Datenschutz- und Sicherheitsvorteile
+#### Abschnitt 1: EdgeAI-Grundlagen
+- **Zentrale Konzepte**: 
+  - Rechenparadigmen am Netzwerkrand und in der Cloud
+  - Modellquantisierungstechniken
+  - Optionen zur Hardwarebeschleunigung (NPUs, GPUs, CPUs)
+  - Vorteile für Datenschutz und Sicherheit
 
 - **Ergänzende Materialien**:
-  - [TensorFlow Lite Dokumentation](https://www.tensorflow.org/lite)
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
-  - [Edge Impulse Dokumentation](https://docs.edgeimpulse.com)
+  - [TensorFlow Lite-Dokumentation](https://www.tensorflow.org/lite)
+  - [ONNX Runtime auf GitHub](https://github.com/microsoft/onnxruntime)
+  - [Edge Impulse-Dokumentation](https://docs.edgeimpulse.com)
 
 #### Abschnitt 2: Fallstudien aus der Praxis
-- **Wichtige Konzepte**: 
-  - Microsoft Phi & Mu Modell-Ökosystem
+- **Zentrale Konzepte**: 
+  - Ökosystem der Microsoft-Phi- und Mu-Modelle
   - Praktische Implementierungen in verschiedenen Branchen
-  - Bereitstellungsüberlegungen
+  - Überlegungen zur Bereitstellung
 
-#### Abschnitt 3: Praktischer Implementierungsleitfaden
-- **Wichtige Konzepte**: 
+#### Abschnitt 3: Leitfaden zur praktischen Umsetzung
+- **Zentrale Konzepte**: 
   - Einrichtung der Entwicklungsumgebung
   - Quantisierungs- und Optimierungstools
   - Bewertungsmethoden für EdgeAI-Implementierungen
 
-#### Abschnitt 4: Edge-Bereitstellungshardware
-- **Wichtige Konzepte**: 
-  - Vergleich von Hardware-Plattformen
-  - Optimierungsstrategien für spezifische Hardware
-  - Bereitstellungsüberlegungen
+#### Abschnitt 4: Hardware für die Edge-Bereitstellung
+- **Zentrale Konzepte**: 
+  - Vergleich von Hardwareplattformen
+  - Optimierungsstrategien für bestimmte Hardware
+  - Überlegungen zur Bereitstellung
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Vergleichen und kontrastieren Sie Cloud-basierte KI mit Edge-basierten KI-Implementierungen.
-2. Erklären Sie drei Schlüsseltechniken zur Optimierung von Modellen für Edge-Bereitstellungen.
-3. Was sind die Hauptvorteile der Ausführung von KI-Modellen am Edge?
-4. Beschreiben Sie den Prozess der Modell-Quantisierung und wie er die Leistung beeinflusst.
-5. Erklären Sie, wie verschiedene Hardware-Beschleuniger (NPUs, GPUs, CPUs) die EdgeAI-Bereitstellung beeinflussen.
+1. Vergleiche cloudbasierte KI-Implementierungen mit Edge-basierten KI-Implementierungen.
+2. Erläutere drei zentrale Techniken zur Optimierung von Modellen für die Edge-Bereitstellung.
+3. Was sind die wichtigsten Vorteile der Ausführung von KI-Modellen am Netzwerkrand?
+4. Beschreibe den Vorgang der Modellquantisierung und ihre Auswirkungen auf die Leistung.
+5. Erläutere, wie verschiedene Hardwarebeschleuniger (NPUs, GPUs, CPUs) die EdgeAI-Bereitstellung beeinflussen.
 
 ### Praktische Übungen
 
-1. **Schnelle Einrichtung der Umgebung**: Konfigurieren Sie eine minimale Entwicklungsumgebung mit den wesentlichen Paketen (30 Minuten)
-2. **Modell-Erkundung**: Laden Sie ein vortrainiertes Small Language Model herunter und untersuchen Sie es (1 Stunde)
-3. **Grundlegende Quantisierung**: Probieren Sie einfache Quantisierung an einem kleinen Modell aus (1 Stunde)
+1. **Schnelle Einrichtung der Umgebung**: Richte eine minimale Entwicklungsumgebung mit den erforderlichen Paketen ein (30 Minuten)
+2. **Modelle erkunden**: Lade ein vortrainiertes kleines Sprachmodell herunter und untersuche es (1 Stunde)
+3. **Einfache Quantisierung**: Probiere die einfache Quantisierung eines kleinen Modells aus (1 Stunde)
 
-## Modul 2: Grundlagen von Small Language Models
+## Modul 2: Grundlagen kleiner Sprachmodelle
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Architektonische Prinzipien verschiedener SLM-Familien verstehen
-- Modellfähigkeiten über verschiedene Parameter-Skalen hinweg vergleichen
-- Modelle basierend auf Effizienz, Fähigkeiten und Bereitstellungsanforderungen bewerten
+- Die Architekturprinzipien verschiedener SLM-Familien verstehen
+- Modellfähigkeiten bei verschiedenen Parametergrößen vergleichen
+- Modelle anhand von Effizienz, Leistungsfähigkeit und Bereitstellungsanforderungen bewerten
 - Geeignete Anwendungsfälle für verschiedene Modellfamilien erkennen
 
-### Studien-Schwerpunkte
+### Lernschwerpunkte
 
-#### Abschnitt 1: Microsoft Phi Modellfamilie
-- **Wichtige Konzepte**: 
-  - Designphilosophie und Entwicklung
-  - Effizienzorientierte Architektur
+#### Abschnitt 1: Microsoft-Phi-Modellfamilie
+- **Zentrale Konzepte**: 
+  - Entwicklung der Designphilosophie
+  - Architektur mit Schwerpunkt auf Effizienz
   - Spezialisierte Fähigkeiten
 
-#### Abschnitt 2: Qwen Familie
-- **Wichtige Konzepte**: 
-  - Beiträge aus der Open-Source-Community
+#### Abschnitt 2: Qwen-Familie
+- **Zentrale Konzepte**: 
+  - Beiträge zur Open-Source-Community
   - Skalierbare Bereitstellungsoptionen
-  - Fortgeschrittene Argumentationsarchitektur
+  - Architektur für fortgeschrittenes Schlussfolgern
 
-#### Abschnitt 3: Gemma Familie
-- **Wichtige Konzepte**: 
-  - Forschungsgetriebene Innovation
+#### Abschnitt 3: Gemma-Familie
+- **Zentrale Konzepte**: 
+  - Forschungsorientierte Innovation
   - Multimodale Fähigkeiten
-  - Optimierung für mobile Geräte
+  - Optimierung für Mobilgeräte
 
-#### Abschnitt 4: BitNET Familie
-- **Wichtige Konzepte**: 
+#### Abschnitt 4: BitNET-Familie
+- **Zentrale Konzepte**: 
   - 1-Bit-Quantisierungstechnologie
-  - Inferenzoptimierungs-Framework
-  - Nachhaltigkeitsüberlegungen
+  - Framework zur Inferenzoptimierung
+  - Aspekte der Nachhaltigkeit
 
-#### Abschnitt 5: Microsoft Mu Modell
-- **Wichtige Konzepte**: 
-  - Geräteorientierte Architektur
+#### Abschnitt 5: Microsoft-Mu-Modell
+- **Zentrale Konzepte**: 
+  - Architektur mit Fokus auf Geräte
   - Systemintegration mit Windows
   - Datenschutzfreundlicher Betrieb
 
 #### Abschnitt 6: Phi-Silica
-- **Wichtige Konzepte**: 
-  - NPU-optimierte Architektur
+- **Zentrale Konzepte**: 
+  - Für NPUs optimierte Architektur
   - Leistungskennzahlen
-  - Entwicklerintegration
+  - Integration für Entwickler
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Vergleichen Sie die architektonischen Ansätze der Phi- und Qwen-Modellfamilien.
-2. Erklären Sie, wie sich die Quantisierungstechnologie von BitNET von traditioneller Quantisierung unterscheidet.
-3. Welche einzigartigen Vorteile bietet das Mu-Modell für die Integration in Windows?
-4. Beschreiben Sie, wie Phi-Silica NPU-Hardware zur Leistungsoptimierung nutzt.
-5. Welche Modellfamilie wäre für eine mobile Anwendung mit eingeschränkter Konnektivität am geeignetsten und warum?
+1. Vergleiche die Architekturansätze der Phi- und Qwen-Modellfamilien.
+2. Erläutere, wie sich die Quantisierungstechnologie von BitNET von herkömmlicher Quantisierung unterscheidet.
+3. Welche besonderen Vorteile bietet das Mu-Modell für die Windows-Integration?
+4. Beschreibe, wie Phi-Silica NPU-Hardware zur Leistungsoptimierung nutzt.
+5. Welche Modellfamilie eignet sich am besten für eine mobile Anwendung mit eingeschränkter Konnektivität und warum?
 
 ### Praktische Übungen
 
-1. **Modellvergleich**: Schneller Benchmark von zwei verschiedenen SLM-Modellen (1 Stunde)
+1. **Modellvergleich**: Schneller Benchmark zweier verschiedener SLM-Modelle (1 Stunde)
 2. **Einfache Textgenerierung**: Grundlegende Implementierung der Textgenerierung mit einem kleinen Modell (1 Stunde)
-3. **Schnelle Optimierung**: Anwenden einer Optimierungstechnik zur Verbesserung der Inferenzgeschwindigkeit (1 Stunde)
+3. **Schnelle Optimierung**: Wende eine Optimierungstechnik an, um die Inferenzgeschwindigkeit zu verbessern (1 Stunde)
 
-## Modul 3: Bereitstellung von Small Language Models
+## Modul 3: Bereitstellung kleiner Sprachmodelle
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Auswahl geeigneter Modelle basierend auf Bereitstellungsbeschränkungen
-- Beherrschung von Optimierungstechniken für verschiedene Bereitstellungsszenarien
-- Implementierung von SLMs in lokalen und Cloud-Umgebungen
-- Entwurf produktionsreifer Konfigurationen für EdgeAI-Anwendungen
+- Geeignete Modelle anhand der Bereitstellungseinschränkungen auswählen
+- Optimierungstechniken für verschiedene Bereitstellungsszenarien beherrschen
+- SLMs sowohl in lokalen Umgebungen als auch in der Cloud implementieren
+- Produktionsreife Konfigurationen für EdgeAI-Anwendungen entwerfen
 
-### Schwerpunktbereiche des Studiums
+### Lernschwerpunkte
 
-#### Abschnitt 1: Fortgeschrittenes Lernen mit SLMs
-- **Prioritätskonzepte**: 
-  - Parameterklassifizierungs-Framework
+#### Abschnitt 1: Vertiefung kleiner Sprachmodelle
+- **Zentrale Konzepte**: 
+  - Klassifizierungsrahmen für Parameter
   - Fortgeschrittene Optimierungstechniken
   - Strategien zur Modellbeschaffung
 
-#### Abschnitt 2: Bereitstellung in lokalen Umgebungen
-- **Prioritätskonzepte**: 
-  - Ollama-Plattform-Bereitstellung
+#### Abschnitt 2: Bereitstellung in einer lokalen Umgebung
+- **Zentrale Konzepte**: 
+  - Bereitstellung auf der Ollama-Plattform
   - Lokale Lösungen von Microsoft Foundry
   - Vergleichende Analyse von Frameworks
 
 #### Abschnitt 3: Containerisierte Cloud-Bereitstellung
-- **Prioritätskonzepte**: 
-  - vLLM Hochleistungsinferenz
+- **Zentrale Konzepte**: 
+  - Hochleistungsinferenz mit vLLM
   - Container-Orchestrierung
-  - Implementierung von ONNX Runtime
+  - Implementierung mit ONNX Runtime
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
 1. Welche Faktoren sollten bei der Auswahl zwischen lokaler Bereitstellung und Cloud-Bereitstellung berücksichtigt werden?
-2. Vergleichen Sie Ollama und Microsoft Foundry Local als Bereitstellungsoptionen.
-3. Erklären Sie die Vorteile der Containerisierung für die Bereitstellung von SLMs.
-4. Welche Leistungskennzahlen sollten für ein Edge-bereitgestelltes SLM überwacht werden?
-5. Beschreiben Sie einen vollständigen Bereitstellungsworkflow von der Modellauswahl bis zur Produktionsimplementierung.
+2. Vergleiche Ollama und Microsoft Foundry Local als Bereitstellungsoptionen.
+3. Erläutere die Vorteile der Containerisierung für die Bereitstellung von SLMs.
+4. Welche wichtigen Leistungskennzahlen sollten bei einem am Netzwerkrand bereitgestellten SLM überwacht werden?
+5. Beschreibe einen vollständigen Bereitstellungsablauf von der Modellauswahl bis zur Implementierung in der Produktion.
 
 ### Praktische Übungen
 
-1. **Grundlegende lokale Bereitstellung**: Bereitstellung eines einfachen SLM mit Ollama (1 Stunde)
-2. **Leistungsprüfung**: Führen Sie einen schnellen Benchmark für Ihr bereitgestelltes Modell durch (30 Minuten)
-3. **Einfache Integration**: Erstellen Sie eine minimale Anwendung, die Ihr bereitgestelltes Modell verwendet (1 Stunde)
+1. **Einfache lokale Bereitstellung**: Stelle ein einfaches SLM mit Ollama bereit (1 Stunde)
+2. **Leistungsüberprüfung**: Führe einen schnellen Benchmark für dein bereitgestelltes Modell aus (30 Minuten)
+3. **Einfache Integration**: Erstelle eine minimale Anwendung, die dein bereitgestelltes Modell verwendet (1 Stunde)
 
 ## Modul 4: Modellformatkonvertierung und Quantisierung
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Beherrschung fortgeschrittener Quantisierungstechniken von 1-Bit bis 8-Bit Präzision
-- Verständnis von Strategien zur Formatkonvertierung (GGUF, ONNX)
-- Optimierung über sechs Frameworks (Llama.cpp, Olive, OpenVINO, MLX, Workflow-Synthese)
-- Bereitstellung optimierter Modelle für produktionsreife Edge-Umgebungen auf Intel-, Apple- und plattformübergreifender Hardware
+- Fortgeschrittene Quantisierungstechniken mit einer Präzision von 1 bis 8 Bit beherrschen
+- Strategien zur Formatkonvertierung verstehen (GGUF, ONNX)
+- Optimierung mit sechs Frameworks umsetzen (Llama.cpp, Olive, OpenVINO, MLX, Workflow-Synthese)
+- Optimierte Modelle für produktive Edge-Umgebungen auf Intel-, Apple- und plattformübergreifender Hardware bereitstellen
 
-### Schwerpunktbereiche des Studiums
+### Lernschwerpunkte
 
 #### Abschnitt 1: Grundlagen der Quantisierung
-- **Prioritätskonzepte**: 
-  - Präzisionsklassifizierungs-Framework
-  - Abwägung zwischen Leistung und Genauigkeit
+- **Zentrale Konzepte**: 
+  - Rahmen zur Klassifizierung der Präzision
+  - Abwägungen zwischen Leistung und Genauigkeit
   - Optimierung des Speicherbedarfs
 
-#### Abschnitt 2: Implementierung von Llama.cpp
-- **Prioritätskonzepte**: 
+#### Abschnitt 2: Implementierung mit Llama.cpp
+- **Zentrale Konzepte**: 
   - Plattformübergreifende Bereitstellung
-  - GGUF-Formatoptimierung
-  - Hardware-Beschleunigungstechniken
+  - Optimierung des GGUF-Formats
+  - Techniken zur Hardwarebeschleunigung
 
 #### Abschnitt 3: Microsoft Olive Suite
-- **Prioritätskonzepte**: 
+- **Zentrale Konzepte**: 
   - Hardwarebewusste Optimierung
-  - Unternehmensgerechte Bereitstellung
+  - Bereitstellung auf Unternehmensniveau
   - Automatisierte Optimierungsworkflows
 
 #### Abschnitt 4: OpenVINO Toolkit
-- **Prioritätskonzepte**: 
+- **Zentrale Konzepte**: 
   - Optimierung für Intel-Hardware
-  - Neural Network Compression Framework (NNCF)
+  - Framework zur Komprimierung neuronaler Netze (NNCF)
   - Plattformübergreifende Inferenzbereitstellung
-  - OpenVINO GenAI für LLM-Bereitstellung
+  - OpenVINO GenAI für die Bereitstellung von LLMs
 
-#### Abschnitt 5: Apple MLX Framework
-- **Prioritätskonzepte**: 
+#### Abschnitt 5: Apple-MLX-Framework
+- **Zentrale Konzepte**: 
   - Optimierung für Apple Silicon
-  - Einheitliche Speicherarchitektur
-  - LoRA-Fine-Tuning-Fähigkeiten
+  - Architektur mit gemeinsamem Speicher
+  - LoRA-Fine-Tuning-Funktionen
 
-#### Abschnitt 6: Workflow-Synthese für Edge AI-Entwicklung
-- **Prioritätskonzepte**: 
+#### Abschnitt 6: Synthese des Edge-AI-Entwicklungsworkflows
+- **Zentrale Konzepte**: 
   - Einheitliche Workflow-Architektur
-  - Entscheidungsbäume für die Auswahl von Frameworks
+  - Entscheidungsbäume zur Framework-Auswahl
   - Validierung der Produktionsreife
-  - Zukunftssichere Strategien
+  - Strategien zur Zukunftssicherheit
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Vergleichen Sie Quantisierungsstrategien über verschiedene Präzisionsstufen (1-Bit bis 8-Bit).
-2. Erklären Sie die Vorteile des GGUF-Formats für die Edge-Bereitstellung.
-3. Wie verbessert hardwarebewusste Optimierung in Microsoft Olive die Bereitstellungseffizienz?
-4. Was sind die Hauptvorteile von OpenVINOs NNCF für die Modellkompression?
-5. Beschreiben Sie, wie Apple MLX die einheitliche Speicherarchitektur für die Optimierung nutzt.
+1. Vergleiche Quantisierungsstrategien bei verschiedenen Präzisionsstufen (1 bis 8 Bit).
+2. Erläutere die Vorteile des GGUF-Formats für die Edge-Bereitstellung.
+3. Wie verbessert hardwarebewusste Optimierung in Microsoft Olive die Effizienz der Bereitstellung?
+4. Was sind die wichtigsten Vorteile von NNCF in OpenVINO für die Modellkomprimierung?
+5. Beschreibe, wie Apple MLX die Architektur mit gemeinsamem Speicher zur Optimierung nutzt.
 6. Wie hilft die Workflow-Synthese bei der Auswahl optimaler Optimierungsframeworks?
 
 ### Praktische Übungen
 
-1. **Modellquantisierung**: Wenden Sie verschiedene Quantisierungsstufen auf ein Modell an und vergleichen Sie die Ergebnisse (1 Stunde)
-2. **OpenVINO-Optimierung**: Verwenden Sie NNCF, um ein Modell für Intel-Hardware zu komprimieren (1 Stunde)
-3. **Framework-Vergleich**: Testen Sie dasselbe Modell in drei verschiedenen Optimierungsframeworks (1 Stunde)
-4. **Leistungsbenchmarking**: Messen Sie den Einfluss der Optimierung auf Inferenzgeschwindigkeit und Speicherverbrauch (1 Stunde)
+1. **Modellquantisierung**: Wende verschiedene Quantisierungsstufen auf ein Modell an und vergleiche die Ergebnisse (1 Stunde)
+2. **OpenVINO-Optimierung**: Verwende NNCF, um ein Modell für Intel-Hardware zu komprimieren (1 Stunde)
+3. **Framework-Vergleich**: Dasselbe Modell mit drei verschiedenen Optimierungsframeworks testen (1 Stunde)
+4. **Leistungsbenchmarking**: Auswirkungen der Optimierung auf Inferenzgeschwindigkeit und Speicherverbrauch messen (1 Stunde)
 
-## Modul 5: SLMOps - Small Language Model Operations
+## Modul 5: SLMOps – Betrieb kleiner Sprachmodelle
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Verständnis der Prinzipien des Lebenszyklusmanagements von SLMOps
-- Beherrschung von Distillations- und Fine-Tuning-Techniken für Edge-Bereitstellungen
-- Implementierung von Produktionsbereitstellungsstrategien mit Monitoring
-- Aufbau von unternehmensgerechten Workflows für SLM-Betrieb und Wartung
+- Die Prinzipien des Lebenszyklusmanagements von SLMOps verstehen
+- Distillations- und Feinabstimmungstechniken für die Edge-Bereitstellung beherrschen
+- Produktionsbereitstellungsstrategien mit Überwachung implementieren
+- Abläufe für den Betrieb und die Wartung von SLMs auf Unternehmensniveau aufbauen
 
-### Schwerpunktbereiche des Studiums
+### Themenschwerpunkte
 
 #### Abschnitt 1: Einführung in SLMOps
-- **Prioritätskonzepte**: 
-  - Paradigmenwechsel von SLMOps in der KI-Betriebsführung
-  - Kosten- und Datenschutzorientierte Architektur
-  - Strategische Geschäftsauswirkungen und Wettbewerbsvorteile
+- **Konzepte mit hoher Priorität**: 
+  - Paradigmenwechsel durch SLMOps im KI-Betrieb
+  - Kosteneffizienz und datenschutzorientierte Architektur
+  - Strategische geschäftliche Auswirkungen und Wettbewerbsvorteile
 
-#### Abschnitt 2: Modell-Distillation
-- **Prioritätskonzepte**: 
-  - Techniken des Wissenstransfers
-  - Implementierung des zweistufigen Distillationsprozesses
-  - Distillationsworkflows mit Azure ML
+#### Abschnitt 2: Modelldestillation
+- **Konzepte mit hoher Priorität**: 
+  - Techniken zur Wissensübertragung
+  - Implementierung eines zweistufigen Distillationsprozesses
+  - Distillationsworkflows in Azure ML
 
-#### Abschnitt 3: Fine-Tuning-Strategien
-- **Prioritätskonzepte**: 
-  - Parameter-effizientes Fine-Tuning (PEFT)
-  - Fortgeschrittene Methoden wie LoRA und QLoRA
-  - Multi-Adapter-Training und Hyperparameter-Optimierung
+#### Abschnitt 3: Feinabstimmungsstrategien
+- **Konzepte mit hoher Priorität**: 
+  - Parametersparsame Feinabstimmung (PEFT)
+  - Fortgeschrittene Methoden mit LoRA und QLoRA
+  - Training mit mehreren Adaptern und Hyperparameteroptimierung
 
 #### Abschnitt 4: Produktionsbereitstellung
-- **Prioritätskonzepte**: 
-  - Modellkonvertierung und Quantisierung für die Produktion
-  - Konfiguration der Foundry Local-Bereitstellung
+- **Konzepte mit hoher Priorität**: 
+  - Modellkonvertierung und Quantisierung für den Produktionseinsatz
+  - Konfiguration der Bereitstellung mit Foundry Local
   - Leistungsbenchmarking und Qualitätsvalidierung
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Wie unterscheidet sich SLMOps von traditionellem MLOps?
-2. Erklären Sie die Vorteile der Modell-Distillation für Edge-Bereitstellungen.
-3. Welche wichtigen Überlegungen gibt es beim Fine-Tuning von SLMs in ressourcenbeschränkten Umgebungen?
-4. Beschreiben Sie eine vollständige Produktionsbereitstellungspipeline für Edge-AI-Anwendungen.
+1. Wie unterscheidet sich SLMOps von herkömmlichem MLOps?
+2. Erläutern Sie die Vorteile der Modelldestillation für die Edge-Bereitstellung.
+3. Was sind die wichtigsten Aspekte bei der Feinabstimmung von SLMs in ressourcenbeschränkten Umgebungen?
+4. Beschreiben Sie eine vollständige Produktionsbereitstellungspipeline für Edge-KI-Anwendungen.
 
 ### Praktische Übungen
 
-1. **Grundlegende Distillation**: Erstellen Sie ein kleineres Modell aus einem größeren Lehrermodell (1 Stunde)
-2. **Fine-Tuning-Experiment**: Fine-Tuning eines Modells für einen spezifischen Bereich (1 Stunde)
-3. **Bereitstellungspipeline**: Einrichten einer grundlegenden CI/CD-Pipeline für die Modellbereitstellung (1 Stunde)
+1. **Einfache Destillation**: Ein kleineres Modell aus einem größeren Lehrermodell erstellen (1 Stunde)
+2. **Feinabstimmungsexperiment**: Ein Modell für einen bestimmten Fachbereich feinabstimmen (1 Stunde)
+3. **Bereitstellungspipeline**: Eine einfache CI/CD-Pipeline für die Modellbereitstellung einrichten (1 Stunde)
 
-## Modul 6: SLM Agentensysteme - KI-Agenten und Funktionsaufrufe
+## Modul 6: Agentische SLM-Systeme – KI-Agenten und Funktionsaufrufe
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Aufbau intelligenter KI-Agenten für Edge-Umgebungen mit Small Language Models
-- Implementierung von Funktionsaufrufen mit systematischen Workflows
-- Beherrschung der Integration des Model Context Protocol (MCP) für standardisierte Werkzeuginteraktion
-- Erstellung anspruchsvoller Agentensysteme mit minimaler menschlicher Intervention
+- Mit kleinen Sprachmodellen intelligente KI-Agenten für Edge-Umgebungen entwickeln
+- Funktionsaufrufe mit systematischen Workflows implementieren
+- Das Model Context Protocol beherrschen (MCP) für standardisierte Tool-Interaktionen integrieren
+- Anspruchsvolle agentische Systeme mit minimalem menschlichem Eingreifen erstellen
 
-### Schwerpunktbereiche des Studiums
+### Themenschwerpunkte
 
 #### Abschnitt 1: KI-Agenten und SLM-Grundlagen
-- **Prioritätskonzepte**: 
-  - Klassifizierungsframework für Agenten (Reflex-, Modell-, Ziel- und Lernagenten)
-  - Analyse der Abwägungen zwischen SLM und LLM
-  - Edge-spezifische Entwurfsmuster für Agenten
+- **Konzepte mit hoher Priorität**: 
+  - Framework zur Klassifizierung von Agenten (Reflex-, modellbasierte, zielbasierte und lernende Agenten)
+  - Analyse der Kompromisse zwischen SLMs und LLMs
+  - Entwurfsmuster für Edge-spezifische Agenten
   - Ressourcenoptimierung für Agenten
 
-#### Abschnitt 2: Funktionsaufrufe in Small Language Models
-- **Prioritätskonzepte**: 
+#### Abschnitt 2: Funktionsaufrufe in kleinen Sprachmodellen
+- **Konzepte mit hoher Priorität**: 
   - Implementierung systematischer Workflows (Absichtserkennung, JSON-Ausgabe, externe Ausführung)
-  - Plattform-spezifische Implementierungen (Phi-4-mini, ausgewählte Qwen-Modelle, Microsoft Foundry Local)
-  - Fortgeschrittene Beispiele (Zusammenarbeit mehrerer Agenten, dynamische Werkzeugauswahl)
-  - Produktionsüberlegungen (Rate-Limiting, Audit-Logging, Sicherheitsmaßnahmen)
+  - Plattformspezifische Implementierungen (Phi-4-mini, ausgewählte Qwen-Modelle, Microsoft Foundry Local)
+  - Fortgeschrittene Beispiele (Zusammenarbeit mehrerer Agenten, dynamische Tool-Auswahl)
+  - Aspekte für den Produktionseinsatz (Ratenbegrenzung, Auditprotokollierung, Sicherheitsmaßnahmen)
 
-#### Abschnitt 3: Integration des Model Context Protocol (MCP)
-- **Prioritätskonzepte**: 
-  - Protokollarchitektur und schichtweises Systemdesign
-  - Unterstützung für mehrere Backends (Ollama für Entwicklung, vLLM für Produktion)
+#### Abschnitt 3: Model Context Protocol (MCP) Integration
+- **Konzepte mit hoher Priorität**: 
+  - Protokollarchitektur und mehrschichtiges Systemdesign
+  - Unterstützung mehrerer Backends (Ollama für die Entwicklung, vLLM für den Produktionseinsatz)
   - Verbindungsprotokolle (STDIO- und SSE-Modi)
-  - Anwendungen in der Praxis (Web-Automatisierung, Datenverarbeitung, API-Integration)
+  - Praxisanwendungen (Webautomatisierung, Datenverarbeitung, API-Integration)
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Was sind die wichtigsten architektonischen Überlegungen für Edge-KI-Agenten?
-2. Wie verbessern Funktionsaufrufe die Fähigkeiten von Agenten?
-3. Erklären Sie die Rolle des Model Context Protocol in der Agentenkommunikation.
+1. Was sind die wichtigsten architektonischen Aspekte von Edge-KI-Agenten?
+2. Wie erweitern Funktionsaufrufe die Fähigkeiten von Agenten?
+3. Erläutern Sie die Rolle des Model Context Protocol bei der Kommunikation zwischen Agenten.
 
 ### Praktische Übungen
 
-1. **Einfacher Agent**: Erstellen Sie einen grundlegenden KI-Agenten mit Funktionsaufrufen (1 Stunde)
-2. **MCP-Integration**: Implementieren Sie MCP in einer Agentenanwendung (30 Minuten)
+1. **Einfacher Agent**: Einen einfachen KI-Agenten mit Funktionsaufrufen erstellen (1 Stunde)
+2. **MCP-Integration**: MCP in einer Agentenanwendung implementieren (30 Minuten)
 
-## Workshop: Praxisorientierter Lernpfad
+## Workshop: Praktischer Lernpfad
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Aufbau produktionsreifer KI-Anwendungen mit Foundry Local SDK und Best Practices
-- Implementierung umfassender Fehlerbehandlungs- und Benutzerfeedback-Muster
-- Erstellung von RAG-Pipelines mit Qualitätsbewertung und Leistungsüberwachung
-- Entwicklung von Multi-Agenten-Systemen mit Koordinator-Mustern
-- Beherrschung intelligenter Modell-Routing-Strategien für aufgabenbasierte Modellauswahl
-- Bereitstellung lokal orientierter KI-Lösungen mit datenschutzfreundlichen Architekturen
+- Produktionsreife KI-Anwendungen mit dem Foundry Local SDK und bewährten Methoden entwickeln
+- Umfassende Muster für Fehlerbehandlung und Benutzerfeedback implementieren
+- RAG-Pipelines mit Qualitätsbewertung und Leistungsüberwachung erstellen
+- Multi-Agenten-Systeme mit Koordinatormustern entwickeln
+- Intelligentes Modellrouting für eine aufgabenbasierte Modellauswahl beherrschen
+- Lokale KI-Lösungen mit datenschutzwahrenden Architekturen bereitstellen
 
-### Schwerpunktbereiche des Studiums
+### Themenschwerpunkte
 
-#### Sitzung 01: Einstieg in Foundry Local
-- **Prioritätskonzepte**:
-  - Integration des FoundryLocalManager SDK und automatische Dienstentdeckung
-  - Grundlegende und Streaming-Chat-Implementierungen
-  - Fehlerbehandlungsmuster und Benutzerfeedback
-  - Konfiguration basierend auf der Umgebung
+#### Einheit 01: Erste Schritte mit Foundry Local
+- **Konzepte mit hoher Priorität**:
+  - Integration des FoundryLocalManager SDK und automatische Diensterkennung
+  - Einfache und gestreamte Chat-Implementierungen
+  - Muster für Fehlerbehandlung und Benutzerfeedback
+  - Umgebungsbasierte Konfiguration
 
-#### Sitzung 02: Aufbau von KI-Lösungen mit RAG
-- **Prioritätskonzepte**:
-  - In-Memory-Vektor-Embeddings mit Sentence-Transformers
-  - Implementierung der RAG-Pipeline (Abrufen → Generieren)
+#### Einheit 02: KI-Lösungen mit RAG entwickeln
+- **Konzepte mit hoher Priorität**:
+  - Im Arbeitsspeicher erzeugte Vektoreinbettungen mit sentence-transformers
+  - Implementierung einer RAG-Pipeline (Abrufen → Generieren)
   - Qualitätsbewertung mit RAGAS-Metriken
-  - Import-Sicherheit für optionale Abhängigkeiten
+  - Sicheres Importieren optionaler Abhängigkeiten
 
-#### Sitzung 03: Open-Source-Modelle
-- **Prioritätskonzepte**:
-  - Multi-Modell-Benchmarking-Strategien
-  - Messung von Latenz und Durchsatz
-  - Sanfte Degradierung und Fehlerbehebung
-  - Leistungsvergleich zwischen Modellfamilien
+#### Einheit 03: Open-Source-Modelle
+- **Konzepte mit hoher Priorität**:
+  - Strategien für das Benchmarking mehrerer Modelle
+  - Messungen von Latenz und Durchsatz
+  - Kontrollierte Degradierung und Fehlerbehebung
+  - Leistungsvergleich verschiedener Modellfamilien
 
-#### Sitzung 04: Spitzentechnologie-Modelle
-- **Prioritätskonzepte**:
-  - Vergleichsmethodik zwischen SLM und LLM
-  - Typ-Hinweise und umfassende Ausgabeformatierung
-  - Fehlerbehandlung pro Modell
-  - Strukturierte Ergebnisse für Analysen
+#### Einheit 04: Modernste Modelle
+- **Konzepte mit hoher Priorität**:
+  - Methodik zum Vergleich von SLMs und LLMs
+  - Typhinweise und umfassende Formatierung der Ausgabe
+  - Modellspezifische Fehlerbehandlung
+  - Strukturierte Ergebnisse für die Analyse
 
-#### Sitzung 05: KI-gestützte Agenten
-- **Prioritätskonzepte**:
-  - Multi-Agenten-Orchestrierung mit Koordinator-Muster
-  - Speicherverwaltung und Statusverfolgung für Agenten
+#### Einheit 05: KI-gestützte Agenten
+- **Konzepte mit hoher Priorität**:
+  - Orchestrierung mehrerer Agenten mit einem Koordinatormuster
+  - Verwaltung des Agentenspeichers und Nachverfolgung des Zustands
   - Fehlerbehandlung in der Pipeline und Protokollierung der Phasen
   - Leistungsüberwachung und Statistiken
 
-#### Sitzung 06: Modelle als Werkzeuge
-- **Prioritätskonzepte**:
+#### Einheit 06: Modelle als Tools
+- **Konzepte mit hoher Priorität**:
   - Absichtserkennung und Musterabgleich
-  - Schlüsselwortbasierte Modell-Routing-Algorithmen
+  - Schlüsselwortbasierte Algorithmen für das Modellrouting
   - Mehrstufige Pipelines (Planen → Ausführen → Verfeinern)
   - Umfassende Funktionsdokumentation
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Wie vereinfacht FoundryLocalManager das Servicemanagement im Vergleich zu manuellen REST-Aufrufen?
-2. Erklären Sie die Bedeutung von Import-Gards für optionale Abhängigkeiten wie Sentence-Transformers.
-3. Welche Strategien gewährleisten eine sanfte Degradierung im Multi-Modell-Benchmarking?
-4. Wie orchestriert das Koordinator-Muster mehrere spezialisierte Agenten?
-5. Beschreiben Sie die Komponenten eines intelligenten Modell-Routers.
-6. Was sind die Schlüsselelemente einer produktionsreifen Fehlerbehandlung?
+1. Wie vereinfacht FoundryLocalManager die Dienstverwaltung im Vergleich zu manuellen REST-Aufrufen?
+2. Erläutern Sie die Bedeutung von Importprüfungen für optionale Abhängigkeiten wie sentence-transformers.
+3. Welche Strategien gewährleisten eine kontrollierte Degradierung beim Benchmarking mehrerer Modelle?
+4. Wie orchestriert das Koordinatormuster mehrere spezialisierte Agenten?
+5. Beschreiben Sie die Komponenten eines intelligenten Modellrouters.
+6. Was sind die wichtigsten Bestandteile einer produktionsreifen Fehlerbehandlung?
 
 ### Praktische Übungen
 
-1. **Chat-Anwendung**: Implementieren Sie Streaming-Chat mit Fehlerbehandlung (45 Minuten)
-2. **RAG-Pipeline**: Erstellen Sie eine minimale RAG mit Qualitätsbewertung (1 Stunde)
-3. **Modell-Benchmarking**: Vergleichen Sie 3+ Modelle hinsichtlich Leistung (1 Stunde)
-4. **Multi-Agenten-System**: Erstellen Sie einen Koordinator mit 2 spezialisierten Agenten (1,5 Stunden)
-5. **Intelligenter Router**: Erstellen Sie eine aufgabenbasierte Modellauswahl (1 Stunde)
-6. **Produktionsbereitstellung**: Fügen Sie Monitoring und umfassende Fehlerbehandlung hinzu (45 Minuten)
+1. **Chat-Anwendung**: Gestreamten Chat mit Fehlerbehandlung implementieren (45 Minuten)
+2. **RAG-Pipeline**: Eine minimale RAG-Lösung mit Qualitätsbewertung erstellen (1 Stunde)
+3. **Modellbenchmarking**: Mindestens 3 Modelle hinsichtlich ihrer Leistung vergleichen (1 Stunde)
+4. **Multi-Agenten-System**: Einen Koordinator mit 2 spezialisierten Agenten erstellen (1,5 Stunden)
+5. **Intelligenter Router**: Aufgabenbasierte Modellauswahl entwickeln (1 Stunde)
+6. **Produktionsbereitstellung**: Überwachung und umfassende Fehlerbehandlung hinzufügen (45 Minuten)
 
 ### Zeitaufteilung
 
-**Konzentriertes Lernen (1 Woche)**:
-- Tag 1: Sitzung 01-02 (Chat + RAG) - 3 Stunden
-- Tag 2: Sitzung 03-04 (Benchmarking + Vergleich) - 3 Stunden
-- Tag 3: Sitzung 05-06 (Agenten + Routing) - 3 Stunden
-- Tag 4: Praktische Übungen und Validierung - 2 Stunden
+**Intensives Lernen (1 Woche)**:
+- Tag 1: Einheiten 01–02 (Chat + RAG) – 3 Stunden
+- Tag 2: Einheiten 03–04 (Benchmarking + Vergleich) – 3 Stunden
+- Tag 3: Einheiten 05–06 (Agenten + Routing) – 3 Stunden
+- Tag 4: Praktische Übungen und Validierung – 2 Stunden
 
 **Teilzeitstudium (2 Wochen)**:
-- Woche 1: Sitzungen 01-03 (6 Stunden insgesamt)
-- Woche 2: Sitzungen 04-06 + Übungen (5 Stunden insgesamt)
+- Woche 1: Einheiten 01–03
+- Woche 2: Einheiten 04–06 und ausgewählte Übungen
 
 ## Modul 7: EdgeAI-Implementierungsbeispiele
 
-### Wichtige Lernziele
+### Zentrale Lernziele
 
-- Beherrschung des AI Toolkit für Visual Studio Code für umfassende EdgeAI-Entwicklungsworkflows
-- Expertise in der Windows AI Foundry-Plattform und NPU-Optimierungsstrategien
-- Implementierung von EdgeAI auf verschiedenen Hardwareplattformen und Bereitstellungsszenarien
-- Aufbau produktionsreifer EdgeAI-Anwendungen mit plattform-spezifischen Optimierungen
+- Das AI Toolkit für Visual Studio Code beherrschen, um umfassende EdgeAI-Entwicklungsworkflows umzusetzen
+- Fachwissen zur Windows-AI-Foundry-Plattform und zu Strategien für die NPU-Optimierung erwerben
+- EdgeAI auf mehreren Hardwareplattformen und in verschiedenen Bereitstellungsszenarien implementieren
+- Produktionsreife EdgeAI-Anwendungen mit plattformspezifischen Optimierungen entwickeln
 
-### Schwerpunktbereiche des Studiums
+### Themenschwerpunkte
 
 #### Abschnitt 1: AI Toolkit für Visual Studio Code
-- **Prioritätskonzepte**: 
-  - Umfassende EdgeAI-Entwicklungsumgebung innerhalb von VS Code
-  - Modellkatalog und -entdeckung für Edge-Bereitstellungen
-  - Lokale Tests, Optimierung und Agentenentwicklungsworkflows
-  - Leistungsüberwachung und Bewertung für Edge-Szenarien
+- **Konzepte mit hoher Priorität**: 
+  - Umgebung für die umfassende Edge-KI-Entwicklung in VS Code
+  - Modellkatalog und Modellerkennung für die Edge-Bereitstellung
+  - Workflows für lokale Tests, Optimierung und Agentenentwicklung
+  - Leistungsüberwachung und -bewertung für Edge-Szenarien
 
-#### Abschnitt 2: Windows EdgeAI-Entwicklungsleitfaden
-- **Prioritätskonzepte**: 
-  - Umfassender Überblick über die Windows AI Foundry-Plattform
+#### Abschnitt 2: Leitfaden zur Windows-EdgeAI-Entwicklung
+- **Konzepte mit hoher Priorität**: 
+  - Umfassender Überblick über die Windows-AI-Foundry-Plattform
   - Phi Silica API für effiziente NPU-Inferenz
-  - Computer Vision APIs für Bildverarbeitung und OCR
+  - Computer-Vision-APIs für Bildverarbeitung und OCR
   - Foundry Local CLI für lokale Entwicklung und Tests
 
-#### Abschnitt 3: Plattform-spezifische Implementierungen
-- **Prioritätskonzepte**: 
-  - NVIDIA Jetson Orin Nano-Bereitstellung (67 TOPS KI-Leistung)
+#### Abschnitt 3: Plattformspezifische Implementierungen
+- **Konzepte mit hoher Priorität**: 
+  - Bereitstellung auf NVIDIA Jetson Orin Nano (KI-Leistung von 67 TOPS)
   - Mobile Anwendungen mit .NET MAUI und ONNX Runtime GenAI
-  - Azure EdgeAI-Lösungen mit Cloud-Edge-Hybridarchitektur
+  - Azure-EdgeAI-Lösungen mit hybrider Cloud-Edge-Architektur
   - Windows ML-Optimierung mit universeller Hardwareunterstützung
   - Foundry Local-Anwendungen mit datenschutzorientierter RAG-Implementierung
 
-### Selbstbewertungsfragen
+### Fragen zur Selbsteinschätzung
 
-1. Wie vereinfacht das AI Toolkit den EdgeAI-Entwicklungsworkflow?
-2. Vergleichen Sie Bereitstellungsstrategien auf verschiedenen Hardwareplattformen.
+1. Wie optimiert AI Toolkit den EdgeAI-Entwicklungsworkflow?
+2. Vergleichen Sie Bereitstellungsstrategien für verschiedene Hardwareplattformen.
 3. Welche Vorteile bietet Windows AI Foundry für die Edge-Entwicklung?
-4. Erklären Sie die Rolle der NPU-Optimierung in modernen Edge-AI-Anwendungen.  
-5. Wie nutzt die Phi Silica API NPU-Hardware zur Leistungsoptimierung?  
-6. Vergleichen Sie die Vorteile von lokaler und Cloud-Bereitstellung für datenschutzsensible Anwendungen.  
+4. Erläutern Sie die Rolle der NPU-Optimierung in modernen Edge-KI-Anwendungen.
+5. Wie nutzt die Phi Silica API NPU-Hardware zur Leistungsoptimierung?
+6. Vergleichen Sie die Vorteile einer lokalen Bereitstellung mit einer Cloud-Bereitstellung für datenschutzsensible Anwendungen.
 
-### Praktische Übungen  
+### Praktische Übungen
 
-1. **AI Toolkit Einrichtung**: Konfigurieren Sie das AI Toolkit und optimieren Sie ein Modell (1 Stunde)  
-2. **Windows AI Foundry**: Erstellen Sie eine einfache Windows-AI-Anwendung mit der Phi Silica API (1 Stunde)  
-3. **Plattformübergreifende Bereitstellung**: Stellen Sie dasselbe Modell auf zwei verschiedenen Plattformen bereit (1 Stunde)  
-4. **NPU-Optimierung**: Testen Sie die NPU-Leistung mit den Windows AI Foundry Tools (30 Minuten)  
+1. **AI Toolkit einrichten**: AI Toolkit konfigurieren und ein Modell optimieren (1 Stunde)
+2. **Windows AI Foundry**: Eine einfache Windows-KI-Anwendung mit der Phi Silica API erstellen (1 Stunde)
+3. **Plattformübergreifende Bereitstellung**: Dasselbe Modell auf zwei verschiedenen Plattformen bereitstellen (1 Stunde)
+4. **NPU-Optimierung**: Die NPU-Leistung mit Tools von Windows AI Foundry testen (30 Minuten)
 
-## Modul 8: Microsoft Foundry Local – Komplettes Entwickler-Toolkit (Modernisiert)  
+## Modul 8: Microsoft Foundry Local – Vollständiges Entwickler-Toolkit (Modernisiert)
 
-### Wichtige Lernziele  
+### Zentrale Lernziele
 
-- Foundry Local mit moderner SDK-Integration installieren und konfigurieren  
-- Fortgeschrittene Multi-Agenten-Systeme mit Koordinator-Mustern implementieren  
-- Intelligente Modell-Router mit automatischer, auf Aufgaben basierender Auswahl erstellen  
-- Produktionsreife KI-Lösungen mit umfassendem Monitoring bereitstellen  
-- Integration mit Azure AI Foundry für hybride Bereitstellungsszenarien  
-- Moderne SDK-Muster mit FoundryLocalManager und OpenAI-Client meistern  
+- Foundry Local mit moderner SDK-Integration installieren und konfigurieren
+- Fortgeschrittene Multi-Agenten-Systeme mit Koordinatormustern implementieren
+- Intelligente Modellrouter mit automatischer aufgabenbasierter Auswahl entwickeln
+- Produktionsreife KI-Lösungen mit umfassender Überwachung bereitstellen
+- Integration mit Azure AI Foundry für hybride Bereitstellungsszenarien
+- Moderne SDK-Muster mit FoundryLocalManager und OpenAI-Client beherrschen
 
-### Studien-Schwerpunkte  
+### Themenschwerpunkte
 
-#### Abschnitt 1: Moderne Installation und Konfiguration  
-- **Prioritätskonzepte**:  
-  - FoundryLocalManager SDK-Integration  
-  - Automatische Dienst-Erkennung und Gesundheitsüberwachung  
-  - Konfigurationsmuster basierend auf Umgebungen  
-  - Überlegungen zur Produktionsbereitstellung  
+#### Abschnitt 1: Moderne Installation und Konfiguration
+- **Konzepte mit hoher Priorität**: 
+  - Integration des FoundryLocalManager SDK
+  - Automatische Diensterkennung und Zustandsüberwachung
+  - Muster für umgebungsbasierte Konfiguration
+  - Aspekte der Produktionsbereitstellung
 
-#### Abschnitt 2: Fortgeschrittene Multi-Agenten-Systeme  
-- **Prioritätskonzepte**:  
-  - Koordinator-Muster mit spezialisierten Agenten  
-  - Spezialisierung von Abruf-, Analyse- und Ausführungsagenten  
-  - Feedback-Mechanismen zur Verfeinerung  
-  - Leistungsüberwachung und Statistik-Tracking  
+#### Abschnitt 2: Fortschrittliche Multi-Agenten-Systeme
+- **Konzepte mit hoher Priorität**: 
+  - Koordinatormuster mit spezialisierten Agenten
+  - Spezialisierung von Agenten auf Abruf, Schlussfolgerungen und Ausführung
+  - Feedbackschleifen zur Verfeinerung
+  - Leistungsüberwachung und Statistikerfassung
 
-#### Abschnitt 3: Intelligente Modell-Routing  
-- **Prioritätskonzepte**:  
-  - Schlüsselwortbasierte Modell-Auswahlalgorithmen  
-  - Unterstützung mehrerer Modelle (allgemein, Analyse, Code, kreativ)  
-  - Konfiguration von Umgebungsvariablen für Flexibilität  
-  - Dienst-Gesundheitsprüfung und Fehlerbehandlung  
+#### Abschnitt 3: Intelligentes Modellrouting
+- **Konzepte mit hoher Priorität**: 
+  - Schlüsselwortbasierte Algorithmen zur Modellauswahl
+  - Unterstützung mehrerer Modelle (Allgemein, Schlussfolgerungen, Code, Kreatives)
+  - Konfiguration über Umgebungsvariablen für mehr Flexibilität
+  - Dienstzustandsprüfung und Fehlerbehandlung
 
-#### Abschnitt 4: Produktionsreife Implementierung  
-- **Prioritätskonzepte**:  
-  - Umfassende Fehlerbehandlung und Fallback-Mechanismen  
-  - Anfragen-Monitoring und Leistungs-Tracking  
-  - Interaktive Jupyter-Notebook-Beispiele mit Benchmarks  
-  - Integrationsmuster mit bestehenden Anwendungen  
+#### Abschnitt 4: Produktionsreife Implementierung
+- **Konzepte mit hoher Priorität**: 
+  - Umfassende Fehlerbehandlung und Fallback-Mechanismen
+  - Anfrageüberwachung und Leistungsverfolgung
+  - Interaktive Jupyter-Notebook-Beispiele mit Benchmarks
+  - Integrationsmuster für bestehende Anwendungen
 
-### Selbstbewertungsfragen  
+### Fragen zur Selbsteinschätzung
 
-1. Wie unterscheidet sich der moderne Ansatz von FoundryLocalManager von manuellen REST-Aufrufen?  
-2. Erklären Sie das Koordinator-Muster und wie es spezialisierte Agenten orchestriert.  
-3. Wie wählt der intelligente Router geeignete Modelle basierend auf dem Inhalt der Anfrage aus?  
-4. Was sind die Hauptkomponenten eines produktionsreifen KI-Agenten-Systems?  
-5. Wie implementieren Sie umfassendes Gesundheits-Monitoring für Foundry Local-Dienste?  
-6. Vergleichen Sie die Vorteile des modernisierten Ansatzes mit traditionellen Implementierungsmustern.  
+1. Wie unterscheidet sich der moderne Ansatz mit FoundryLocalManager von manuellen REST-Aufrufen?
+2. Erläutern Sie das Koordinatormuster und wie es spezialisierte Agenten orchestriert.
+3. Wie wählt der intelligente Router anhand des Abfrageinhalts passende Modelle aus?
+4. Was sind die wichtigsten Komponenten eines produktionsreifen KI-Agentensystems?
+5. Wie implementiert man eine umfassende Zustandsüberwachung für Foundry Local-Dienste?
+6. Vergleichen Sie die Vorteile des modernisierten Ansatzes mit herkömmlichen Implementierungsmustern.
 
-### Praktische Übungen  
+### Praktische Übungen
 
-1. **Moderne SDK-Einrichtung**: Konfigurieren Sie FoundryLocalManager mit automatischer Dienst-Erkennung (30 Minuten)  
-2. **Multi-Agenten-System**: Führen Sie den fortgeschrittenen Koordinator mit spezialisierten Agenten aus (30 Minuten)  
-3. **Intelligentes Routing**: Testen Sie den Modell-Router mit verschiedenen Anfrage-Typen (30 Minuten)  
-4. **Interaktive Erkundung**: Nutzen Sie die Jupyter-Notebooks, um fortgeschrittene Funktionen zu erkunden (45 Minuten)  
-5. **Produktionsbereitstellung**: Implementieren Sie Monitoring- und Fehlerbehandlungs-Muster (30 Minuten)  
-6. **Hybride Integration**: Konfigurieren Sie Azure AI Foundry Fallback-Szenarien (30 Minuten)  
+1. **Modernes SDK einrichten**: FoundryLocalManager mit automatischer Diensterkennung konfigurieren (30 Minuten)
+2. **Multi-Agenten-System**: Den fortgeschrittenen Koordinator mit spezialisierten Agenten ausführen (30 Minuten)
+3. **Intelligentes Routing**: Den Modellrouter mit verschiedenen Abfragetypen testen (30 Minuten)
+4. **Interaktive Erkundung**: Die Jupyter-Notebooks verwenden, um fortgeschrittene Funktionen zu erkunden (45 Minuten)
+5. **Produktionsbereitstellung**: Muster für Überwachung und Fehlerbehandlung implementieren (30 Minuten)
+6. **Hybride Integration**: Azure AI Foundry-Fallback-Szenarien konfigurieren (30 Minuten)
 
-## Zeitplan-Leitfaden  
 
-Um das Beste aus dem erweiterten 30-Stunden-Kurs (inklusive Workshop) herauszuholen, hier ein Vorschlag zur Zeitaufteilung:  
+## Leitfaden zur Zeiteinteilung
 
-| Aktivität | Zeitaufteilung | Beschreibung |  
-|-----------|----------------|--------------|  
-| Kernmaterialien lesen | 12 Stunden | Fokus auf die wesentlichen Konzepte in jedem Modul |  
-| Praktische Übungen | 10 Stunden | Praktische Umsetzung der wichtigsten Techniken (inklusive Workshop) |  
-| Selbstbewertung | 3 Stunden | Verständnis durch Fragen und Reflexion testen |  
-| Mini-Projekt | 5 Stunden | Wissen in einer kleinen praktischen Umsetzung anwenden |  
+Planen Sie Ihre Zeit entsprechend den Themen und praktischen Aufgaben, die Sie auswählen. Das Repository enthält
+keine validierte Gesamtzeit für den Kurs und den Workshop zusammen.
 
-### Wichtige Schwerpunkte nach Zeitvorgabe  
+| Aktivität | Empfohlener Schwerpunkt |
+|----------|-----------------|
+| Kernmaterialien | Lesen Sie die Module, die zu Ihren Lernzielen passen. |
+| Praktische Übungen | Wählen Sie Übungen für die Laufzeitumgebungen und Hardware aus, die Ihnen zur Verfügung stehen. |
+| Selbsteinschätzung | Nutzen Sie die Fragen nach jedem Abschnitt, um Ihr Verständnis zu überprüfen. |
+| Miniprojekt | Wenden Sie ein oder mehrere Kurskonzepte auf ein kleines Praxisprojekt an. |
 
-**Wenn Sie nur 10 Stunden haben:**  
-- Modul 0 (Einführung) und Module 1, 2 und 3 (Kernkonzepte von EdgeAI) abschließen  
-- Mindestens eine praktische Übung pro Modul durchführen  
-- Fokus auf das Verständnis der Kernkonzepte statt auf Implementierungsdetails  
+### Lernumfang auswählen
 
-**Wenn Sie 20 Stunden investieren können:**  
-- Alle acht Module (inklusive Einführung) abschließen  
-- Wichtige praktische Übungen aus jedem Modul durchführen  
-- Ein Mini-Projekt aus Modul 7 abschließen  
-- Mindestens 2-3 ergänzende Ressourcen erkunden  
+**Für eine kurze Einführung:**
+- Lesen Sie die Einführung und wählen Sie zentrale Konzepte aus den Modulen 01–03 aus.
+- Bearbeiten Sie eine Übung, die in Ihrer verfügbaren Umgebung ausgeführt werden kann.
 
-**Wenn Sie mehr als 20 Stunden haben:**  
-- Alle Module (inklusive Einführung) mit detaillierten Übungen abschließen  
-- Mehrere Mini-Projekte erstellen  
-- Fortgeschrittene Optimierungstechniken in Modul 4 erkunden  
-- Produktionsbereitstellung aus Modul 5 implementieren  
+**Für einen Kursüberblick:**
+- Arbeiten Sie die Lernziele der Module 01–08 durch.
+- Wählen Sie praktische Übungen und ein Miniprojekt passend zu Ihren Interessen aus.
 
-## Wichtige Ressourcen  
+**Für vertiefende Übungen:**
+- Bearbeiten Sie zusätzlich zu den Modullektionen optionale Beispiele und Notebooks.
+- Beziehen Sie gegebenenfalls die Materialien Workshop oder WorkshopForAgentic mit ein.
 
-Diese sorgfältig ausgewählten Ressourcen bieten den größten Nutzen für Ihre begrenzte Lernzeit:  
+## Wichtige Ressourcen
 
-### Unbedingt zu lesende Dokumentation  
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) – Das effizienteste Werkzeug zur Modelloptimierung  
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) – Schnellster Weg zur lokalen Bereitstellung von SLMs  
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) – Referenz für ein führendes, edge-optimiertes Modell  
-- [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) – Intels umfassendes Optimierungs-Toolkit  
-- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) – Integrierte EdgeAI-Entwicklungsumgebung  
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) – Windows-spezifische EdgeAI-Entwicklungsplattform  
+Diese sorgfältig ausgewählten Ressourcen bieten den größten Nutzen bei begrenzter Lernzeit:
 
-### Zeitersparende Tools  
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) – Schneller Zugriff auf Modelle und Bereitstellung  
-- [Gradio](https://www.gradio.app/docs/interface) – Schnelle UI-Entwicklung für KI-Demos  
-- [Microsoft Olive](https://github.com/microsoft/Olive) – Vereinfachte Modelloptimierung  
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) – Effiziente CPU-Inferenz  
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) – Framework zur Kompression neuronaler Netze  
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) – Toolkit zur Bereitstellung großer Sprachmodelle  
+### Unbedingt lesen: Dokumentation
+- [Erste Schritte mit ONNX Runtime](https://onnxruntime.ai/docs/get-started/with-python.html) – Das effizienteste Tool zur Modelloptimierung
+- [Schnellstart für Ollama](https://github.com/ollama/ollama#get-started) – Der schnellste Weg, SLMs lokal bereitzustellen
+- [Microsoft-Phi-Modelle](https://ai.azure.com/explore/models?q=phi) - Aktuellen Phi-Modellkatalog durchsuchen
+- [OpenVINO-Dokumentation](https://docs.openvino.ai/2025/index.html) - Umfassendes Optimierungs-Toolkit von Intel
+- [AI Toolkit für VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integrierte Entwicklungsumgebung für EdgeAI
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - EdgeAI-Entwicklungsplattform speziell für Windows
 
-## Fortschritts-Tracking-Vorlage  
+### Zeitsparende Tools
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Schneller Modellzugriff und schnelle Bereitstellung
+- [Gradio](https://www.gradio.app/docs/interface) - Schnelle Entwicklung von Benutzeroberflächen für KI-Demos
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Vereinfachte Modelloptimierung
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Effiziente CPU-Inferenz
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Framework zur Komprimierung neuronaler Netze
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Toolkit zur Bereitstellung großer Sprachmodelle
 
-Nutzen Sie diese vereinfachte Vorlage, um Ihren Lernfortschritt im 20-Stunden-Kurs zu verfolgen:  
+## Vorlage zur Fortschrittsverfolgung
 
-| Modul | Abschlussdatum | Stunden investiert | Wichtige Erkenntnisse |  
-|-------|----------------|--------------------|-----------------------|  
-| Modul 0: Einführung in EdgeAI | | | |  
-| Modul 1: Grundlagen von EdgeAI | | | |  
-| Modul 2: SLM-Grundlagen | | | |  
-| Modul 3: SLM-Bereitstellung | | | |  
-| Modul 4: Modelloptimierung | | | |  
-| Modul 5: SLMOps | | | |  
-| Modul 6: KI-Agenten | | | |  
-| Modul 7: Entwickler-Tools | | | |  
-| Workshop: Praktisches Lernen | | | |  
-| Modul 8: Foundry Local Toolkit | | | |  
-| Praktische Übungen | | | |  
-| Mini-Projekt | | | |  
+Verwenden Sie diese Vorlage, um Ihren Lernfortschritt zu verfolgen:
 
-## Mini-Projekt-Ideen  
+| Modul | Abschlussdatum | Aufgewendete Stunden | Wichtigste Erkenntnisse |
+|--------|----------------|-------------|---------------|
+| Modul 0: Einführung in EdgeAI | | | |
+| Modul 1: Grundlagen von EdgeAI | | | |
+| Modul 2: Grundlagen von SLMs | | | |
+| Modul 3: Bereitstellung von SLMs | | | |
+| Modul 4: Modelloptimierung | | | |
+| Modul 5: SLMOps | | | |
+| Modul 6: KI-Agenten | | | |
+| Modul 7: Entwicklungstools | | | |
+| Workshop: Praktisches Lernen | | | |
+| Modul 8: Foundry Local Toolkit | | | |
+| Praktische Übungen | | | |
+| Mini-Projekt | | | |
 
-Erwägen Sie, eines dieser Projekte abzuschließen, um EdgeAI-Konzepte zu üben (jedes ist für 2-4 Stunden ausgelegt):  
+## Ideen für Mini-Projekte
 
-### Anfängerprojekte (jeweils 2-3 Stunden)  
-1. **Edge Text Assistant**: Erstellen Sie ein einfaches Offline-Textvervollständigungs-Tool mit einem kleinen Sprachmodell  
-2. **Modellvergleichs-Dashboard**: Erstellen Sie eine grundlegende Visualisierung von Leistungsmetriken verschiedener SLMs  
-3. **Optimierungsexperiment**: Messen Sie die Auswirkungen verschiedener Quantisierungsstufen auf dasselbe Basismodell  
+Erwägen Sie, eines dieser Projekte abzuschließen, um EdgeAI-Konzepte praktisch anzuwenden (jeweils mit einer geplanten Dauer von 2–4 Stunden):
 
-### Mittelstufe-Projekte (jeweils 3-4 Stunden)  
-4. **AI Toolkit Workflow**: Nutzen Sie das VS Code AI Toolkit, um ein Modell von Anfang bis Ende zu optimieren und bereitzustellen  
-5. **Windows AI Foundry Anwendung**: Erstellen Sie eine Windows-App mit Phi Silica API und NPU-Optimierung  
-6. **Plattformübergreifende Bereitstellung**: Stellen Sie dasselbe optimierte Modell auf Windows (OpenVINO) und Mobilgeräten (.NET MAUI) bereit  
-7. **Funktionsaufruf-Agent**: Erstellen Sie einen KI-Agenten mit Funktionsaufruf-Fähigkeiten für Edge-Szenarien  
+### Projekte für Einsteiger (jeweils 2–3 Stunden)
+1. **Edge-Textassistent**: Erstellen Sie ein einfaches Offline-Tool zur Textvervollständigung mit einem kleinen Sprachmodell
+2. **Dashboard zum Modellvergleich**: Erstellen Sie eine einfache Visualisierung der Leistungskennzahlen verschiedener SLMs
+3. **Optimierungsexperiment**: Messen Sie die Auswirkungen verschiedener Quantisierungsstufen auf dasselbe Basismodell
 
-### Fortgeschrittene Integrationsprojekte (jeweils 4-5 Stunden)  
-8. **OpenVINO-Optimierungspipeline**: Implementieren Sie eine vollständige Modelloptimierung mit NNCF und GenAI-Toolkit  
-9. **SLMOps-Pipeline**: Implementieren Sie einen vollständigen Modell-Lebenszyklus von Training bis Edge-Bereitstellung  
-10. **Multi-Modell-Edge-System**: Stellen Sie mehrere spezialisierte Modelle bereit, die auf Edge-Hardware zusammenarbeiten  
-11. **MCP-Integrationssystem**: Erstellen Sie ein agentisches System mit Model Context Protocol für Tool-Interaktion  
+### Projekte für Fortgeschrittene (jeweils 3–4 Stunden)
+4. **Workflow mit dem AI Toolkit**: Verwenden Sie das AI Toolkit für VS Code, um ein Modell von Anfang bis Ende zu optimieren und bereitzustellen
+5. **Windows-AI-Foundry-Anwendung**: Erstellen Sie eine Windows-App mit der Phi Silica API und NPU-Optimierung
+6. **Plattformübergreifende Bereitstellung**: Stellen Sie dasselbe optimierte Modell unter Windows (OpenVINO) und auf Mobilgeräten bereit (.NET MAUI)
+7. **Agent mit Funktionsaufrufen**: Erstellen Sie einen KI-Agenten mit Funktionsaufrufen für Edge-Szenarien
 
-## Referenzen  
+### Projekte zur erweiterten Integration (jeweils 4–5 Stunden)
+8. **OpenVINO-Optimierungspipeline**: Implementieren Sie eine vollständige Modelloptimierung mit NNCF und dem GenAI-Toolkit
+9. **SLMOps-Pipeline**: Implementieren Sie einen vollständigen Modelllebenszyklus vom Training bis zur Edge-Bereitstellung
+10. **Edge-System mit mehreren Modellen**: Stellen Sie mehrere spezialisierte Modelle bereit, die gemeinsam auf Edge-Hardware arbeiten
+11. **MCP-Integrationssystem**: Erstellen Sie ein agentenbasiertes System, das das Model Context Protocol für die Interaktion mit Tools verwendet
 
-- Microsoft Learn (Foundry Local)  
-  - Übersicht: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/  
-  - Erste Schritte: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started  
-  - CLI-Referenz: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli  
-  - Integration mit Inferenz-SDKs: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks  
-  - Open WebUI Anleitung: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui  
-  - Hugging Face Modelle kompilieren: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models  
-- Azure AI Foundry  
-  - Übersicht: https://learn.microsoft.com/en-us/azure/ai-foundry/  
-  - Agenten (Übersicht): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview  
-- Optimierungs- und Inferenz-Tools  
-  - Microsoft Olive (Dokumentation): https://microsoft.github.io/Olive/  
-  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive  
-  - ONNX Runtime (Erste Schritte): https://onnxruntime.ai/docs/get-started/with-python.html  
-  - ONNX Runtime Olive-Integration: https://onnxruntime.ai/docs/performance/olive.html  
-  - OpenVINO (Dokumentation): https://docs.openvino.ai/2025/index.html  
-  - Apple MLX (Dokumentation): https://ml-explore.github.io/mlx/build/html/index.html  
-- Bereitstellungs-Frameworks und Modelle  
-  - Llama.cpp: https://github.com/ggml-ai/llama.cpp  
-  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index  
-  - vLLM (Dokumentation): https://docs.vllm.ai/  
-  - Ollama (Erste Schritte): https://github.com/ollama/ollama#get-started  
-- Entwickler-Tools (Windows und VS Code)  
-  - AI Toolkit für VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview  
-  - Windows ML (Übersicht): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview  
+## Referenzen
 
-## Lern-Community  
+- Microsoft Learn (Foundry Local)
+  - Übersicht: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
+  - Erste Schritte: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
+  - CLI-Referenz: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
+  - Integration mit Inferenz-SDKs: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Anleitung zu Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Hugging-Face-Modelle kompilieren: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Azure AI Foundry
+  - Übersicht: https://learn.microsoft.com/en-us/azure/ai-foundry/
+  - Agenten (Übersicht): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Tools für Optimierung und Inferenz
+  - Microsoft Olive (Dokumentation): https://microsoft.github.io/Olive/
+  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
+  - ONNX Runtime (Erste Schritte): https://onnxruntime.ai/docs/get-started/with-python.html
+  - ONNX-Runtime-Olive-Integration: https://onnxruntime.ai/docs/performance/olive.html
+  - OpenVINO (Dokumentation): https://docs.openvino.ai/2025/index.html
+  - Apple MLX (Dokumentation): https://ml-explore.github.io/mlx/build/html/index.html
+- Bereitstellungsframeworks und Modelle
+  - Llama.cpp: https://github.com/ggml-ai/llama.cpp
+  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
+  - vLLM (Dokumentation): https://docs.vllm.ai/
+  - Ollama (Schnellstart): https://github.com/ollama/ollama#get-started
+- Entwicklertools (Windows und VS Code)
+  - AI Toolkit für VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - Windows ML (Übersicht): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
-Treten Sie der Diskussion bei und vernetzen Sie sich mit anderen Lernenden:  
-- GitHub-Diskussionen im [EdgeAI for Beginners Repository](https://github.com/microsoft/edgeai-for-beginners/discussions)  
-- [Microsoft Tech Community](https://techcommunity.microsoft.com/)  
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)  
+## Lerngemeinschaft
 
-## Fazit  
+Nehmen Sie an der Diskussion teil und tauschen Sie sich mit anderen Lernenden aus:
+- GitHub-Diskussionen zum [EdgeAI-for-Beginners-Repository](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- [Microsoft Tech Community](https://techcommunity.microsoft.com/)
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
-EdgeAI repräsentiert die Zukunft der künstlichen Intelligenz, indem leistungsstarke Fähigkeiten direkt auf Geräte gebracht werden, während wichtige Anliegen wie Datenschutz, Latenz und Konnektivität berücksichtigt werden. Dieser 20-Stunden-Kurs vermittelt Ihnen das notwendige Wissen und die praktischen Fähigkeiten, um sofort mit EdgeAI-Technologien zu arbeiten.  
+## Fazit
 
-Der Kurs ist bewusst prägnant und konzentriert sich auf die wichtigsten Konzepte, sodass Sie schnell wertvolle Expertise gewinnen können, ohne eine überwältigende Zeitinvestition zu leisten. Denken Sie daran, dass praktische Übungen, selbst mit einfachen Beispielen, der Schlüssel zur Festigung des Gelernten sind.  
+EdgeAI bringt KI-Funktionen näher an die Geräte und Dienste heran, die sie nutzen. Dieser Leitfaden hilft Ihnen dabei, eine Grundlage aufzubauen, ausgewählte Beispiele praktisch auszuprobieren und fortgeschrittene Themen in Ihrem eigenen Tempo zu erkunden.
 
-Viel Erfolg beim Lernen!  
+Der Kurs ist bewusst knapp gehalten und konzentriert sich auf die wichtigsten Konzepte. So können Sie sich schnell wertvolle Kenntnisse aneignen, ohne dafür übermäßig viel Zeit aufwenden zu müssen. Denken Sie daran: Praktische Übungen, selbst mit einfachen Beispielen, sind der Schlüssel dazu, das Gelernte zu festigen.
+
+Viel Erfolg beim Lernen!
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

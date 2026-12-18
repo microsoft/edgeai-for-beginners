@@ -1,10 +1,13 @@
-# Foundry Local SDK - Snelle Referentie
+# Foundry Local SDK - Snelreferentie
+
+De voorbeelden zijn bedoeld voor Foundry Local Python SDK 2.5.0. Het product is GA, maar PyPI
+classificeert dit Python-pakket als Alpha; de Foundry Local CLI is Preview.
 
 ## Installatie
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
 ## Basisgebruikspatroon
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshophulpmiddelen (Vereenvoudigd)
+## Workshop-hulpprogramma's (Vereenvoudigd)
 
 ```python
 from workshop_utils import chat_once
@@ -110,19 +120,23 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Veelvoorkomende Model Aliassen
+## Veelgebruikte modelaliassen
 
-| Alias | Grootte | Beste Voor |
-|-------|---------|------------|
-| `phi-4-mini` | ~4B | Algemeen, samenvatting |
-| `phi-3.5-mini` | ~3.5B | Code, herstructurering |
+| Alias | Grootte | Geschikt voor |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Kleine chat die op CPU kan draaien |
+| `phi-4-mini` | ~4B | Algemeen gebruik, samenvatten |
+| `phi-3.5-mini` | ~3.5B | Code, refactoring |
 | `qwen2.5-0.5b` | ~0.5B | Snelle classificatie |
-| `qwen2.5-coder-0.5b` | ~0.5B | Codegeneratie |
-| `gemma-2b` | ~2B | Creatief schrijven |
+| `qwen2.5-coder-0.5b` | ~0.5B | Code genereren |
+| `qwen3-1.7b` | 1.7B | Creatief schrijven |
 
 ## Foutafhandeling
 
@@ -130,49 +144,49 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## Problemen oplossen
+## Probleemoplossing
 
 ### Verbindingsfout
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Model niet gevonden
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Importfout
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Geavanceerd: Meerdere Modellen
+## Geavanceerd: meerdere modellen
 
 ```python
 from workshop_utils import get_client
@@ -195,12 +209,12 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Prestatie Tips
+## Prestatietips
 
-1. **Cache Clients**: Hergebruik `FoundryLocalManager`-instanties
+1. **Clients cachen**: Hergebruik `FoundryLocalManager` instanties
 2. **Batchverzoeken**: Verwerk meerdere prompts achter elkaar
-3. **Pas max_tokens aan**: Lager = snellere reacties
-4. **Vooraf laden van modellen**: Download voorafgaand aan productiegebruik
+3. **Pas aan max_tokens**: Lager = snellere reacties
+4. **Modellen vooraf laden**: Download vóór gebruik in productie
 5. **Gebruik monitoren**: Houd tokens bij met `SHOW_USAGE=1`
 
 ## Bronnen
@@ -212,20 +226,19 @@ for alias, (client, model_id) in clients.items():
 
 ---
 
-**Snelle Start:**
+**Snel aan de slag:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

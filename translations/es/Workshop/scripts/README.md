@@ -1,39 +1,39 @@
-# Scripts del Taller
+# Scripts del taller
 
-Este directorio contiene scripts de automatización y soporte utilizados para mantener la calidad y consistencia en los materiales del Taller.
+Este directorio contiene scripts de automatización y soporte que se usan para mantener la calidad y la coherencia de los materiales del taller.
 
 ## Contenido
 
 | Archivo | Propósito |
-|---------|-----------|
-| `lint_markdown_cli.py` | Revisa bloques de código en Markdown para identificar patrones obsoletos de comandos Foundry Local CLI. |
-| `export_benchmark_markdown.py` | Ejecuta pruebas de latencia con múltiples modelos y genera informes en formato Markdown + JSON. |
+|------|---------|
+| `lint_markdown_cli.py` | Comprueba los bloques de código Markdown para impedir patrones obsoletos de comandos de Foundry Local CLI. |
+| `export_benchmark_markdown.py` | Ejecuta una prueba de latencia con varios modelos y genera informes en Markdown y JSON. |
 
-## 1. Linter de Patrones CLI en Markdown
+## 1. Linter de patrones de CLI en Markdown
 
-`lint_markdown_cli.py` escanea todos los archivos `.md` que no sean traducciones en busca de patrones obsoletos de Foundry Local CLI **dentro de bloques de código delimitados** (``` ... ```). La prosa informativa aún puede mencionar comandos obsoletos para contexto histórico.
+`lint_markdown_cli.py` analiza todos los archivos que no sean de traducción `.md` en busca de patrones no permitidos de Foundry Local CLI **dentro de bloques de código delimitados** (``` ... ```). El texto informativo puede mencionar comandos obsoletos para aportar contexto histórico.
 
-### Patrones Obsoletos (Bloqueados Dentro de Bloques de Código)
+### Patrones obsoletos (Bloqueados dentro de bloques de código)
 
-El linter bloquea patrones CLI obsoletos. Utiliza alternativas modernas en su lugar.
+El linter bloquea los patrones obsoletos de CLI. Usa alternativas modernas.
 
-### Reemplazos Requeridos
+### Reemplazos obligatorios
 | Obsoleto | Usar en su lugar |
-|----------|------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Script de benchmark + herramientas del sistema (`Administrador de tareas`, `nvidia-smi`) |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Script de benchmark + herramientas del sistema (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Códigos de Salida
+### Códigos de salida
 | Código | Significado |
-|--------|-------------|
-| 0 | No se detectaron violaciones |
-| 1 | Se encontraron uno o más patrones obsoletos |
+|------|---------|
+| 0 | No se detectaron infracciones |
+| 1 | Se encontró uno o más patrones obsoletos |
 
-### Ejecución Local
+### Ejecución local
 Desde la raíz del repositorio (recomendado):
 
 Windows (PowerShell):
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Hook Pre-Commit (Opcional)
+### Hook de precommit (Opcional)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Esto bloquea commits que introducen patrones obsoletos.
+Esto impide confirmar cambios que introduzcan patrones obsoletos.
 
-### Integración en CI
-Un flujo de trabajo de GitHub Action (`.github/workflows/markdown-cli-lint.yml`) ejecuta el linter en cada push y pull request a las ramas `main` y `Reactor`. Los trabajos fallidos deben corregirse antes de realizar el merge.
+### Integración con CI
+Un flujo de trabajo de GitHub Actions (`.github/workflows/markdown-cli-lint.yml`) ejecuta el linter en cada envío y solicitud de incorporación de cambios a `main` y `Reactor` las ramas. Los trabajos fallidos deben corregirse antes de la fusión.
 
-### Agregar Nuevos Patrones Obsoletos
+### Añadir nuevos patrones obsoletos
 1. Abre `lint_markdown_cli.py`.
-2. Agrega una tupla `(regex, suggestion)` a la lista `DEPRECATED`. Usa una cadena raw e incluye límites de palabra `\b` donde sea apropiado.
+2. Añade una tupla `(regex, suggestion)` a la `DEPRECATED` lista. Usa una cadena sin procesar e incluye `\b` límites de palabra cuando corresponda.
 3. Ejecuta el linter localmente para verificar la detección.
-4. Haz commit y push; el CI aplicará la nueva regla.
+4. Confirma y envía los cambios; CI aplicará la nueva regla.
 
 Ejemplo de adición:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Permitir Menciones Explicativas
-Dado que solo se aplican bloques de código delimitados, puedes describir comandos obsoletos en texto narrativo de forma segura. Si *debes* mostrarlos dentro de un bloque delimitado para contraste, agrega un bloque delimitado **sin** triple backticks (por ejemplo, indenta o cita) o reescribe en forma pseudo.
+### Permitir menciones explicativas
+Como solo se aplican las reglas a los bloques de código delimitados, puedes describir con seguridad los comandos obsoletos en el texto narrativo. Si *debes* mostrarlos dentro de un bloque delimitado para contrastarlos, añade un bloque delimitado **sin** comillas invertidas triples (por ejemplo, indentándolo o citándolo) o reescríbelo como pseudocódigo.
 
-### Omitir Archivos Específicos (Avanzado)
-Si es necesario, envuelve ejemplos antiguos en un archivo separado fuera del repositorio o renómbralo con una extensión diferente mientras lo redactas. Las omisiones intencionales para copias traducidas son automáticas (rutas que contienen `translations`).
+### Omitir archivos específicos (Avanzado)
+Si es necesario, coloca los ejemplos heredados en un archivo aparte fuera del repositorio o, mientras preparas el borrador, cambia su extensión. Las omisiones intencionales de las copias traducidas se aplican automáticamente a las (rutas que contienen `translations`).
 
-### Solución de Problemas
+### Solución de problemas
 | Problema | Causa | Resolución |
-|----------|-------|------------|
-| El linter marca una línea que actualizaste | Regex demasiado amplio | Ajusta el patrón con límites de palabra adicionales (`\b`) o anclajes |
-| El CI falla pero localmente pasa | Diferente versión de Python o cambios no comprometidos | Reejecuta localmente, asegúrate de tener un árbol de trabajo limpio, verifica la versión de Python del flujo de trabajo (3.11) |
-| Necesitas omitir temporalmente | Corrección urgente | Aplica la corrección inmediatamente después; considera usar una rama temporal y un PR de seguimiento (evita agregar interruptores de omisión) |
+|-------|-------|-----------|
+| El linter marca una línea que actualizaste | La expresión regular es demasiado amplia | Restringe el patrón con un límite de palabra adicional (`\b`) o anclas |
+| CI falla, pero la ejecución local pasa | Versión distinta de Python o cambios sin confirmar | Vuelve a ejecutarlo localmente, asegúrate de que el árbol de trabajo esté limpio y comprueba la versión de Python del flujo de trabajo (3.11) |
+| Necesito omitirlo temporalmente | Corrección urgente | Aplica la corrección inmediatamente después; considera usar una rama temporal y una solicitud de incorporación de cambios de seguimiento (evita añadir opciones para omitir la comprobación) |
 
 ### Justificación
-Mantener la documentación alineada con la superficie CLI *estable* actual evita fricciones en el taller, reduce la confusión de los participantes y centraliza la medición de rendimiento mediante scripts de Python mantenidos en lugar de comandos CLI desactualizados.
+Mantener la documentación alineada con la *actual* interfaz estable de CLI evita problemas durante el taller, previene confusiones entre los participantes y centraliza la medición del rendimiento mediante scripts de Python mantenidos, en lugar de subcomandos de CLI que cambian con el tiempo.
 
 ---
-Mantenido como parte de la cadena de herramientas de calidad del taller. Para mejoras (por ejemplo, sugerencias de corrección automática o generación de informes HTML), abre un issue o envía un PR.
+Se mantiene como parte de la cadena de herramientas de calidad del taller. Para proponer mejoras (por ejemplo, sugerencias de corrección automática o generación de informes HTML), abre un issue o envía una solicitud de incorporación de cambios.
 
-## 2. Script de Validación de Ejemplos
+## 2. Script de validación de ejemplos
 
-`validate_samples.py` valida todos los archivos de ejemplo en Python para verificar sintaxis, importaciones y cumplimiento de buenas prácticas.
+`validate_samples.py` valida la sintaxis, las importaciones y el cumplimiento de las prácticas recomendadas de todos los archivos de ejemplo de Python.
 
 ### Uso
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Qué verifica
+### Qué comprueba
 - ✅ Validez de la sintaxis de Python
-- ✅ Importaciones requeridas presentes
-- ✅ Implementación de manejo de errores (modo detallado)
-- ✅ Uso de anotaciones de tipo (modo detallado)
-- ✅ Docstrings en funciones (modo detallado)
-- ✅ Enlaces de referencia al SDK (modo detallado)
+- ✅ Presencia de las importaciones requeridas
+- ✅ Implementación del manejo de errores (modo detallado)
+- ✅ Uso de anotaciones de tipos (modo detallado)
+- ✅ Docstrings de funciones (modo detallado)
+- ✅ Enlaces de referencia del SDK (modo detallado)
 
-### Variables de Entorno
-- `SKIP_IMPORT_CHECK=1` - Omitir validación de importaciones
-- `SKIP_SYNTAX_CHECK=1` - Omitir validación de sintaxis
+### Variables de entorno
+- `SKIP_IMPORT_CHECK=1` - Omitir la validación de importaciones
+- `SKIP_SYNTAX_CHECK=1` - Omitir la validación de sintaxis
 
-### Códigos de Salida
+### Códigos de salida
 - `0` - Todos los ejemplos pasaron la validación
-- `1` - Uno o más ejemplos fallaron
+- `1` - Uno o más ejemplos no pasaron la validación
 
-## 3. Ejecutor de Pruebas de Ejemplos
+## 3. Ejecutor de pruebas de ejemplos
 
-`test_samples.py` ejecuta pruebas rápidas en todos los ejemplos para verificar que se ejecuten sin errores.
+`test_samples.py` ejecuta pruebas de humo en todos los ejemplos para verificar que se ejecuten sin errores.
 
 ### Uso
 ```bash
@@ -140,32 +140,32 @@ python scripts/test_samples.py --quick
 python scripts/test_samples.py --verbose
 ```
 
-### Prerrequisitos
-- Servicio Foundry Local en ejecución: `foundry service start`
-- Modelos cargados: `foundry model run phi-4-mini`
+### Requisitos previos
+- Servicio de Foundry Local en ejecución: `foundry server start`
+- Modelos cargados: `foundry run phi-4-mini`
 - Dependencias instaladas: `pip install -r requirements.txt`
 
-### Qué prueba
-- ✅ El ejemplo puede ejecutarse sin errores de tiempo de ejecución
+### Qué comprueba
+- ✅ El ejemplo se ejecuta sin errores en tiempo de ejecución
 - ✅ Se genera la salida requerida
-- ✅ Manejo adecuado de errores en caso de fallos
+- ✅ Manejo adecuado de errores en caso de fallo
 - ✅ Rendimiento (tiempo de ejecución)
 
-### Variables de Entorno
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modelo a usar para pruebas
-- `TEST_TIMEOUT=30` - Tiempo límite por ejemplo en segundos
+### Variables de entorno
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modelo que se usará para las pruebas
+- `TEST_TIMEOUT=30` - Tiempo de espera por ejemplo, en segundos
 
-### Fallos Esperados
-Algunas pruebas pueden fallar si no se instalan dependencias opcionales (por ejemplo, `ragas`, `sentence-transformers`). Instálalas con:
+### Fallos previstos
+Algunas pruebas pueden fallar si no están instaladas las dependencias opcionales (por ejemplo, `ragas`, `sentence-transformers`). Instálalas con:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Códigos de Salida
+### Códigos de salida
 - `0` - Todas las pruebas pasaron
 - `1` - Una o más pruebas fallaron
 
-## 4. Exportador de Benchmark en Markdown
+## 4. Exportador de benchmarks a Markdown
 
 Script: `export_benchmark_markdown.py`
 
@@ -176,30 +176,32 @@ Genera una tabla de rendimiento reproducible para un conjunto de modelos.
 python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-### Salidas
+### Resultados
 | Archivo | Descripción |
-|---------|-------------|
-| `benchmark_report.md` | Tabla en Markdown (promedio, p95, tokens/segundo, primer token opcional) |
-| `benchmark_report.json` | Matriz de métricas en bruto para comparación y registro histórico |
+|------|-------------|
+| `benchmark_report.md` | Tabla Markdown (promedio, p95, tokens/s, primer token opcional) |
+| `benchmark_report.json` | Matriz de métricas sin procesar para comparar diferencias y consultar el historial |
 
 ### Opciones
-| Flag | Descripción | Predeterminado |
-|------|-------------|---------------|
-| `--models` | Alias de modelos separados por comas | (requerido) |
-| `--prompt` | Prompt utilizado en cada ronda | (requerido) |
+| Opción | Descripción | Valor predeterminado |
+|------|-------------|---------|
+| `--models` | Alias de modelos separados por comas | (obligatorio) |
+| `--prompt` | Prompt utilizado en cada ronda | (obligatorio) |
 | `--rounds` | Rondas por modelo | 3 |
-| `--output` | Archivo de salida en Markdown | `benchmark_report.md` |
-| `--json` | Archivo de salida en JSON | `benchmark_report.json` |
-| `--fail-on-empty` | Salida no cero si todos los benchmarks fallan | desactivado |
+| `--output` | Archivo de salida Markdown | `benchmark_report.md` |
+| `--json` | Archivo de salida JSON | `benchmark_report.json` |
+| `--fail-on-empty` | Salir con un código distinto de cero si fallan todos los benchmarks | desactivado |
 
-La variable de entorno `BENCH_STREAM=1` agrega la medición de latencia del primer token.
+Variable de entorno `BENCH_STREAM=1` añade la medición de latencia hasta el primer token.
 
 ### Notas
-- Reutiliza `workshop_utils` para un inicio y almacenamiento en caché de modelos consistente.
-- Si se ejecuta desde un directorio de trabajo diferente, el script intenta rutas alternativas para localizar `workshop_utils`.
-- Para comparación de GPU: ejecuta una vez, habilita la aceleración mediante configuración CLI, vuelve a ejecutar y compara el JSON.
+- Reutiliza `workshop_utils` para mantener la coherencia en el arranque de modelos y el almacenamiento en caché.
+- Si se ejecuta desde un directorio de trabajo distinto, el script intenta usar rutas alternativas para localizar `workshop_utils`.
+- Para comparar GPU: ejecútalo una vez, activa la aceleración mediante la configuración de CLI, vuelve a ejecutarlo y compara las diferencias en el JSON.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

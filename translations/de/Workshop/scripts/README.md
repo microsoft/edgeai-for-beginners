@@ -1,40 +1,40 @@
 # Workshop-Skripte
 
-Dieses Verzeichnis enthält Automatisierungs- und Unterstützungsskripte, die verwendet werden, um die Qualität und Konsistenz der Workshop-Materialien zu gewährleisten.
+Dieses Verzeichnis enthält Automatisierungs- und Supportskripte, die zur Sicherstellung von Qualität und Konsistenz der Workshop-Materialien verwendet werden.
 
 ## Inhalt
 
 | Datei | Zweck |
-|-------|-------|
-| `lint_markdown_cli.py` | Überprüft Markdown-Codeblöcke auf veraltete Foundry Local CLI-Befehlsmuster. |
-| `export_benchmark_markdown.py` | Führt Multi-Modell-Latenz-Benchmarks durch und erstellt Berichte in Markdown + JSON. |
+|------|---------|
+| `lint_markdown_cli.py` | Prüft Markdown-Codeblöcke auf veraltete Foundry Local CLI-Befehlsmuster. |
+| `export_benchmark_markdown.py` | Führt einen Latenz-Benchmark mit mehreren Modellen aus und erstellt Markdown- und JSON-Berichte. |
 
-## 1. Markdown CLI Pattern Linter
+## 1. Markdown-CLI-Muster-Linter
 
-`lint_markdown_cli.py` durchsucht alle nicht übersetzten `.md`-Dateien nach nicht erlaubten Foundry Local CLI-Mustern **innerhalb von Codeblöcken** (``` ... ```). Informative Texte können weiterhin veraltete Befehle aus historischen Gründen erwähnen.
+`lint_markdown_cli.py` prüft alle nicht übersetzten `.md` Dateien auf unzulässige Foundry Local CLI-Muster **innerhalb von Codeblöcken** (``` ... ```). In erläuterndem Fließtext können veraltete Befehle weiterhin aus historischem Kontext erwähnt werden.
 
-### Veraltete Muster (Innerhalb von Codeblöcken blockiert)
+### Veraltete Muster (In Codeblöcken gesperrt)
 
-Der Linter blockiert veraltete CLI-Muster. Verwenden Sie stattdessen moderne Alternativen.
+Der Linter sperrt veraltete CLI-Muster. Verwenden Sie stattdessen moderne Alternativen.
 
 ### Erforderliche Ersetzungen
 | Veraltet | Stattdessen verwenden |
-|----------|-----------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Benchmark-Skript + Systemtools (`Task Manager`, `nvidia-smi`) |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Benchmark-Skript und Systemtools (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Exit-Codes
+### Exitcodes
 | Code | Bedeutung |
-|------|-----------|
+|------|---------|
 | 0 | Keine Verstöße erkannt |
-| 1 | Ein oder mehrere veraltete Muster gefunden |
+| 1 | Mindestens ein veraltetes Muster gefunden |
 
-### Lokale Ausführung
-Vom Repository-Stammverzeichnis aus (empfohlen):
+### Lokal ausführen
+Im Stammverzeichnis des Repositorys (empfohlen):
 
 Windows (PowerShell):
 ```powershell
@@ -51,44 +51,44 @@ python Workshop/scripts/lint_markdown_cli.py --verbose
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Blockiert Commits, die veraltete Muster einführen.
+Dadurch werden Commits mit veralteten Mustern verhindert.
 
 ### CI-Integration
-Ein GitHub Action Workflow (`.github/workflows/markdown-cli-lint.yml`) führt den Linter bei jedem Push und Pull-Request zu den `main`- und `Reactor`-Branches aus. Fehlgeschlagene Jobs müssen vor dem Zusammenführen behoben werden.
+Ein GitHub-Actions-Workflow (`.github/workflows/markdown-cli-lint.yml`) führt den Linter bei jedem Push und Pull Request für `main` und `Reactor` Branches aus. Fehlgeschlagene Jobs müssen vor dem Zusammenführen behoben werden.
 
-### Hinzufügen neuer veralteter Muster
+### Neue veraltete Muster hinzufügen
 1. Öffnen Sie `lint_markdown_cli.py`.
-2. Fügen Sie ein Tupel `(regex, suggestion)` zur Liste `DEPRECATED` hinzu. Verwenden Sie einen Raw-String und fügen Sie `\b` Wortgrenzen hinzu, wo erforderlich.
+2. Fügen Sie ein Tupel `(regex, suggestion)` zur `DEPRECATED` Liste hinzu. Verwenden Sie einen Raw-String und fügen Sie `\b` gegebenenfalls Wortgrenzen hinzu.
 3. Führen Sie den Linter lokal aus, um die Erkennung zu überprüfen.
-4. Committen und pushen Sie; die CI wird die neue Regel durchsetzen.
+4. Committen und pushen Sie; CI setzt die neue Regel durch.
 
-Beispiel für eine Ergänzung:
+Beispiel für einen Eintrag:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Erklärende Erwähnungen erlauben
-Da nur Codeblöcke durchgesetzt werden, können Sie veraltete Befehle sicher in narrativen Texten beschreiben. Wenn Sie sie *unbedingt* in einem Codeblock zeigen müssen, verwenden Sie einen Block **ohne** dreifache Backticks (z. B. Einrückung oder Zitat) oder schreiben Sie sie in einer Pseudoform um.
+### Erläuternde Erwähnungen zulassen
+Da nur Codeblöcke geprüft werden, können Sie veraltete Befehle bedenkenlos im Fließtext beschreiben. Wenn Sie sie *unbedingt* zur Gegenüberstellung in einem Codeblock zeigen müssen, fügen Sie einen Codeblock ein **ohne** dreifache Backticks (z. B. durch Einrücken oder Zitieren) oder formulieren Sie das Beispiel in Pseudocode um.
 
-### Bestimmte Dateien überspringen (Fortgeschritten)
-Falls erforderlich, können Sie ältere Beispiele in einer separaten Datei außerhalb des Repos speichern oder während des Entwurfs mit einer anderen Erweiterung umbenennen. Übersetzte Kopien werden automatisch übersprungen (Pfade mit `translations`).
+### Bestimmte Dateien überspringen (Erweitert)
+Falls erforderlich, legen Sie ältere Beispiele während der Bearbeitung in einer separaten Datei außerhalb des Repositorys ab oder verwenden Sie eine andere Dateiendung. Gezielte Ausnahmen für übersetzte Kopien werden automatisch berücksichtigt (Pfade mit `translations`).
 
 ### Fehlerbehebung
 | Problem | Ursache | Lösung |
-|---------|---------|--------|
-| Linter markiert eine von Ihnen aktualisierte Zeile | Regex zu allgemein | Muster mit zusätzlichen Wortgrenzen (`\b`) oder Ankern eingrenzen |
-| CI schlägt fehl, aber lokal funktioniert es | Unterschiedliche Python-Version oder nicht übertragene Änderungen | Lokal erneut ausführen, sicherstellen, dass der Arbeitsbaum sauber ist, Python-Version des Workflows überprüfen (3.11) |
-| Temporäres Umgehen erforderlich | Notfall-Hotfix | Fix sofort anwenden; erwägen Sie die Verwendung eines temporären Branches und eines Folge-PRs (vermeiden Sie das Hinzufügen von Umgehungsschaltern) |
+|-------|-------|-----------|
+| Der Linter markiert eine von Ihnen aktualisierte Zeile | Regex zu allgemein | Muster durch eine zusätzliche Wortgrenze (`\b`) oder Anker eingrenzen |
+| CI schlägt fehl, lokal jedoch nicht | Andere Python-Version oder nicht committete Änderungen | Führen Sie den Linter erneut lokal aus, prüfen Sie, ob das Arbeitsverzeichnis sauber ist, und kontrollieren Sie die Python-Version im Workflow (3.11) |
+| Vorübergehendes Umgehen erforderlich | Dringender Hotfix | Korrektur sofort anwenden; erwägen Sie, einen temporären Branch zu verwenden und anschließend einen PR einzureichen (Vermeiden Sie das Hinzufügen von Umgehungsoptionen) |
 
 ### Begründung
-Die Dokumentation auf die *aktuelle* stabile CLI-Oberfläche abzustimmen, verhindert Workshop-Probleme, vermeidet Verwirrung bei den Teilnehmern und zentralisiert die Leistungsbewertung durch gepflegte Python-Skripte anstelle von veralteten CLI-Unterbefehlen.
+Eine an *der aktuellen* stabilen CLI-Oberfläche ausgerichtete Dokumentation verhindert Probleme im Workshop, vermeidet Verwirrung bei den Teilnehmenden und bündelt Leistungsmessungen in gepflegten Python-Skripten, anstatt abweichende CLI-Unterbefehle entstehen zu lassen.
 
 ---
-Wird als Teil der Workshop-Qualitäts-Toolchain gepflegt. Für Verbesserungen (z. B. automatische Vorschläge oder HTML-Berichtserstellung) öffnen Sie ein Issue oder reichen Sie einen PR ein.
+Wird als Teil der Qualitätssicherungs-Toolchain des Workshops gepflegt. Für Erweiterungen (z. B. Vorschläge zur automatischen Korrektur oder HTML-Berichterstellung)öffnen Sie ein Issue oder reichen Sie einen PR ein.
 
-## 2. Validierungsskript für Beispiele
+## 2. Skript zur Beispielvalidierung
 
-`validate_samples.py` überprüft alle Python-Beispieldateien auf Syntax, Imports und Einhaltung von Best Practices.
+`validate_samples.py` überprüft alle Python-Beispieldateien auf Syntax, Imports und die Einhaltung bewährter Vorgehensweisen.
 
 ### Verwendung
 ```bash
@@ -105,23 +105,23 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Was überprüft wird
-- ✅ Python-Syntax-Gültigkeit
+### Was geprüft wird
+- ✅ Gültige Python-Syntax
 - ✅ Erforderliche Imports vorhanden
-- ✅ Fehlerbehandlung implementiert (im ausführlichen Modus)
-- ✅ Verwendung von Typ-Hinweisen (im ausführlichen Modus)
-- ✅ Funktions-Dokumentationen (im ausführlichen Modus)
-- ✅ SDK-Referenzlinks (im ausführlichen Modus)
+- ✅ Fehlerbehandlung implementiert (ausführlicher Modus)
+- ✅ Typannotationen verwendet (ausführlicher Modus)
+- ✅ Docstrings für Funktionen (ausführlicher Modus)
+- ✅ SDK-Referenzlinks (ausführlicher Modus)
 
 ### Umgebungsvariablen
-- `SKIP_IMPORT_CHECK=1` - Überspringt die Import-Validierung
-- `SKIP_SYNTAX_CHECK=1` - Überspringt die Syntax-Validierung
+- `SKIP_IMPORT_CHECK=1` - Importprüfung überspringen
+- `SKIP_SYNTAX_CHECK=1` - Syntaxprüfung überspringen
 
-### Exit-Codes
+### Exitcodes
 - `0` - Alle Beispiele haben die Validierung bestanden
-- `1` - Ein oder mehrere Beispiele sind durchgefallen
+- `1` - Mindestens ein Beispiel ist fehlgeschlagen
 
-## 3. Test Runner für Beispiele
+## 3. Test-Runner für Beispiele
 
 `test_samples.py` führt Smoke-Tests für alle Beispiele aus, um sicherzustellen, dass sie fehlerfrei ausgeführt werden.
 
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Voraussetzungen
-- Foundry Local-Dienst läuft: `foundry service start`
-- Modelle geladen: `foundry model run phi-4-mini`
+- Der Foundry Local-Dienst läuft: `foundry server start`
+- Modelle geladen: `foundry run phi-4-mini`
 - Abhängigkeiten installiert: `pip install -r requirements.txt`
 
 ### Was getestet wird
-- ✅ Beispiel kann ohne Laufzeitfehler ausgeführt werden
-- ✅ Erforderliche Ausgabe wird generiert
-- ✅ Fehlerbehandlung bei Fehlern
+- ✅ Das Beispiel kann ohne Laufzeitfehler ausgeführt werden
+- ✅ Die erforderliche Ausgabe wird erstellt
+- ✅ Ordnungsgemäße Fehlerbehandlung bei Fehlschlägen
 - ✅ Leistung (Ausführungszeit)
 
 ### Umgebungsvariablen
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modell, das für Tests verwendet wird
-- `TEST_TIMEOUT=30` - Timeout pro Beispiel in Sekunden
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Zu testendes Modell
+- `TEST_TIMEOUT=30` - Zeitlimit pro Beispiel in Sekunden
 
 ### Erwartete Fehler
-Einige Tests können fehlschlagen, wenn optionale Abhängigkeiten nicht installiert sind (z. B. `ragas`, `sentence-transformers`). Installieren Sie diese mit:
+Einige Tests schlagen möglicherweise fehl, wenn optionale Abhängigkeiten nicht installiert sind (z. B. `ragas`, `sentence-transformers`). Installieren mit:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Exit-Codes
+### Exitcodes
 - `0` - Alle Tests bestanden
-- `1` - Ein oder mehrere Tests sind durchgefallen
+- `1` - Mindestens ein Test fehlgeschlagen
 
-## 4. Benchmark Markdown Exporter
+## 4. Markdown-Benchmark-Exporter
 
 Skript: `export_benchmark_markdown.py`
 
-Generiert eine reproduzierbare Leistungstabelle für eine Reihe von Modellen.
+Erstellt eine reproduzierbare Leistungstabelle für eine Gruppe von Modellen.
 
 ### Verwendung
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Ausgaben
 | Datei | Beschreibung |
-|-------|--------------|
-| `benchmark_report.md` | Markdown-Tabelle (Durchschnitt, p95, Tokens/Sekunde, optional erstes Token) |
-| `benchmark_report.json` | Rohdaten-Metriken für Differenzierung & Historie |
+|------|-------------|
+| `benchmark_report.md` | Markdown-Tabelle (Durchschnitt, p95, Tokens/Sek., optional Zeit bis zum ersten Token) |
+| `benchmark_report.json` | Rohdaten-Array für Vergleiche und Verlauf |
 
 ### Optionen
-| Flag | Beschreibung | Standard |
-|------|--------------|----------|
-| `--models` | Komma-separierte Modell-Aliase | (erforderlich) |
-| `--prompt` | Prompt, der in jeder Runde verwendet wird | (erforderlich) |
+| Option | Beschreibung | Standard |
+|------|-------------|---------|
+| `--models` | Durch Kommas getrennte Modell-Aliase | (erforderlich) |
+| `--prompt` | Bei jeder Runde verwendeter Prompt | (erforderlich) |
 | `--rounds` | Runden pro Modell | 3 |
 | `--output` | Markdown-Ausgabedatei | `benchmark_report.md` |
 | `--json` | JSON-Ausgabedatei | `benchmark_report.json` |
-| `--fail-on-empty` | Nicht-Null-Exit, wenn alle Benchmarks fehlschlagen | aus |
+| `--fail-on-empty` | Exitcode ungleich null, wenn alle Benchmarks fehlschlagen | deaktiviert |
 
-Umgebungsvariable `BENCH_STREAM=1` fügt die Messung der Latenz des ersten Tokens hinzu.
+Umgebungsvariable `BENCH_STREAM=1` fügt eine Messung der Zeit bis zum ersten Token hinzu.
 
 ### Hinweise
-- Verwendet `workshop_utils` für konsistentes Modell-Bootstrap & Caching.
-- Wenn aus einem anderen Arbeitsverzeichnis ausgeführt, versucht das Skript, Pfad-Alternativen zu finden, um `workshop_utils` zu lokalisieren.
-- Für GPU-Vergleiche: einmal ausführen, Beschleunigung über CLI-Konfiguration aktivieren, erneut ausführen und die JSON vergleichen.
+- Verwendet erneut `workshop_utils` für einheitliches Laden und Caching der Modelle.
+- Wird das Skript aus einem anderen Arbeitsverzeichnis ausgeführt, versucht es, über alternative Pfade `workshop_utils`.
+- Für GPU-Vergleiche: einmal ausführen, die Beschleunigung über die CLI-Konfiguration aktivieren, erneut ausführen und die JSON-Dateien vergleichen.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

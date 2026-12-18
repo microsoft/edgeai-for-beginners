@@ -1,10 +1,10 @@
-# Multi-Agent Orchestration System - Foundry Local
+# Daugiagentė orkestravimo sistema – Foundry Local
 
-Pažangi daugiaveiksnių sistema, sukurta naudojant Microsoft Foundry Local, demonstruojanti intelektualių agentų koordinaciją, specializuotų užduočių delegavimą ir bendradarbiavimo problemų sprendimo modelius.
+Pažangi daugiagentė sistema, veikianti su Microsoft Foundry Local, demonstruojanti išmanų agentų koordinavimą, specializuotų užduočių delegavimą ir bendradarbiaujamojo problemų sprendimo metodus.
 
 ## Apžvalga
 
-Šis pavyzdys parodo, kaip kurti sudėtingas AI agentų sistemas naudojant Foundry Local, įgyvendinant oficialius Microsoft modelius funkcijų iškvietimui, agentų koordinacijai ir bendradarbiavimo AI darbo eigoms.
+Šiame pavyzdyje parodoma, kaip naudojant Foundry Local kurti sudėtingas DI agentų sistemas ir taikyti oficialius Microsoft metodus: funkcijų iškvietimą, agentų orkestravimą ir bendradarbiaujamąsias DI darbo eigas.
 
 ## Architektūra
 
@@ -33,60 +33,57 @@ Pažangi daugiaveiksnių sistema, sukurta naudojant Microsoft Foundry Local, dem
 
 ## Pagrindinės funkcijos
 
-### 🤖 **Intelektuali agentų koordinacija**
+### 🤖 **Išmanus agentų koordinavimas**
 - Dinaminė užduočių analizė ir agentų parinkimas
 - Automatinis darbo krūvio paskirstymas
-- Rezultatų agregavimas ir sintezė
-- Tarpagentiniai komunikacijos protokolai
+- Rezultatų apibendrinimas ir sintezė
+- Agentų tarpusavio komunikacijos protokolai
 
-### 🔧 **Specializuoti agentų tipai**
-- **Kodo ekspertas**: Programavimas, klaidų taisymas, kodo peržiūra
-- **Duomenų analitikas**: Duomenų apdorojimas, vizualizacija, įžvalgos
+### 🔧 **Specializuotų tipų agentai**
+- **Kodo ekspertas**: Programavimas, derinimas, kodo peržiūra
+- **Duomenų analitikas**: Duomenų apdorojimas, vizualizavimas, įžvalgos
 - **Tyrimų asistentas**: Informacijos rinkimas, apibendrinimas
-- **Rašymo specialistas**: Turinio kūrimas, redagavimas, dokumentacija
-- **Problemos sprendėjas**: Sudėtingas mąstymas, sprendimų priėmimas
+- **Rašymo specialistas**: Turinio kūrimas, redagavimas, dokumentavimas
+- **Problemų sprendėjas**: Sudėtingas samprotavimas, sprendimų priėmimas
 
 ### ⚡ **Pažangus funkcijų iškvietimas**
-- Microsoft Foundry Local funkcijų iškvietimo modeliai
-- Tipų saugios įrankių apibrėžtys
+- Microsoft Foundry Local funkcijų iškvietimo metodai
+- Tipų saugūs įrankių aprašai
 - Automatinis parametrų tikrinimas
-- Klaidų tvarkymas ir atkūrimas
-- Įrankių grandinės ir kompozicija
+- Klaidų apdorojimas ir atkūrimas
+- Įrankių grandinės ir komponavimas
 
-### 🎯 **Išmanus užduočių nukreipimas**
-- Ketinimų klasifikacija ir analizė
-- Agentų gebėjimų atitikimas
-- Krūvio balansavimas ir optimizavimas
-- Atsarginės ir perteklinės sistemos valdymas
+### 🎯 **Išmanus užduočių maršrutizavimas**
+- Ketinimų klasifikavimas ir analizė
+- Agentų galimybių atitikimas
+- Apkrovos balansavimas ir optimizavimas
+- Atsarginio veikimo ir dubliavimo užtikrinimas
 
-## Reikalavimai
+## Būtinosios sąlygos
 
 ### Sistemos reikalavimai
-- **Python**: 3.9+ su asyncio palaikymu
-- **Atmintis**: Rekomenduojama 16GB+ keliems agentams
-- **Saugykla**: 15GB+ keliems modeliams
-- **CPU/GPU**: Daugiašerdis procesorius, rekomenduojama GPU
+- **Python**: 3.11–3.13 su asyncio palaikymu
+- **Atmintis**: Keliems agentams rekomenduojama bent 16 GB
+- **Saugykla**: Keliems modeliams reikia bent 15 GB
+- **CPU/GPU**: Daugiabranduolis procesorius, rekomenduojama GPU
 
 ### Priklausomybės
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local nustatymas
+### Foundry Local sąranka
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Greitas startas
+## Greita pradžia
 
-### 1. Pagrindinė daugiaveiksnių darbo eiga
+### 1. Pagrindinė daugiagentė darbo eiga
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Individualių agentų kūrimas
+### 2. Pasirinktinio agento kūrimas
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Funkcijų iškvietimo integracija
+### 3. Funkcijų iškvietimo integravimas
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Agentų tipų analizė
+## Išsami agentų tipų apžvalga
 
-### 1. Kodo ekspertas
+### 1. Kodo eksperto agentas
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Tyrimų asistentas
+### 2. Tyrimų asistento agentas
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Koordinacijos modeliai
+## Orkestravimo metodai
 
-### 1. Sekvencinė darbo eiga
+### 1. Nuosekli darbo eiga
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dinaminis agentų parinkimas
+### 3. Dinaminis agento parinkimas
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Funkcijų iškvietimo integracija
+## Funkcijų iškvietimo integravimas
 
-### Microsoft Foundry Local modeliai
+### Microsoft Foundry Local metodai
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Pažangios koordinacijos funkcijos
+## Pažangios koordinavimo funkcijos
 
 ### 1. Konteksto valdymas
 ```python
@@ -424,20 +433,20 @@ class QualityController:
 
 ## Našumo optimizavimas
 
-### 1. Modelių krūvio balansavimas
+### 1. Modelių apkrovos balansavimas
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Talpyklos ir atminties valdymas
+### 2. Spartinimas ir atmintis
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Naudojimo pavyzdžiai
 
-### Pavyzdys 1: Programinės įrangos kūrimo darbo eiga
+### 1 pavyzdys: programinės įrangos kūrimo darbo eiga
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Pavyzdys 2: Tyrimai ir analizė
+### 2 pavyzdys: tyrimai ir analizė
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Pavyzdys 3: Problemos sprendimo sesija
+### 3 pavyzdys: problemų sprendimo sesija
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Konfigūracija ir pritaikymas
+## Konfigūravimas ir tinkinimas
 
-### Agentų konfigūracija
+### Agentų konfigūravimas
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Darbo eigos pritaikymas
+### Darbo eigos tinkinimas
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Mokymosi rezultatai
 
-Baigę šį pavyzdį, suprasite:
+Baigę nagrinėti šį pavyzdį, suprasite:
 
-1. **Daugiaveiksnių sistemų architektūrą**
-   - Agentų koordinacijos modelius
+1. **Daugiagentės sistemos architektūrą**
+   - Agentų koordinavimo metodus
    - Užduočių paskirstymo strategijas
-   - Rezultatų sintezės technikas
+   - Rezultatų sintezės metodus
    - Konteksto valdymą tarp agentų
 
-2. **Microsoft Foundry Local integraciją**
+2. **Microsoft Foundry Local integravimą**
    - Funkcijų iškvietimo įgyvendinimą
-   - Įrankių integracijos modelius
-   - Kelių modelių koordinaciją
+   - Įrankių integravimo metodus
+   - Kelių modelių orkestravimą
    - Našumo optimizavimą
 
-3. **Pažangią AI koordinaciją**
-   - Darbo eigos dizainą ir vykdymą
+3. **Pažangų DI orkestravimą**
+   - Darbo eigos projektavimą ir vykdymą
    - Kokybės užtikrinimo mechanizmus
-   - Klaidų tvarkymą ir atkūrimą
-   - Skalavimo aspektus
+   - Klaidų apdorojimą ir atkūrimą
+   - Mastelio keitimo aspektus
 
-4. **Produkcinių sistemų dizainą**
+4. **Gamybinės sistemos projektavimą**
    - Stebėjimą ir analizę
    - Konfigūracijos valdymą
-   - Saugumo geriausią praktiką
+   - Geriausiąsias saugumo praktikas
    - Našumo derinimą
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
-- **Pavyzdys 10**: Foundry Local kaip įrankių integracija
-- **Pažangios temos**: Individualių agentų kūrimas
-- **Skalavimas**: Paskirstytos agentų sistemos
-- **Integracija**: Įmonių darbo eigos integracija
+- **10 pavyzdys**: Foundry Local integravimas kaip įrankių
+- **Pažangios temos**: Pasirinktinių agentų kūrimas
+- **Mastelio keitimas**: Paskirstytos agentų sistemos
+- **Integravimas**: Įmonės darbo eigos integravimas
 
-## Prisidėjimas
+## Prisidėjimas prie projekto
 
-Žr. pagrindinio saugyklos gaires dėl prisidėjimo instrukcijų.
+Prisidėjimo instrukcijų ieškokite pagrindinio saugyklos katalogo gairėse.
 
 ## Licencija
 
-Šis pavyzdys laikosi tos pačios licencijos kaip ir Microsoft Foundry Local projektas.
+Šiam pavyzdžiui taikoma ta pati licencija kaip ir Microsoft Foundry Local projektui.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

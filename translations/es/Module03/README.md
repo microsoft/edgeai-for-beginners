@@ -1,74 +1,76 @@
-# Capítulo 03: Desplegando Modelos de Lenguaje Pequeños (SLMs)
+# Capítulo 03: Implementación de modelos de lenguaje pequeños (SLM)
 
-Este capítulo completo explora el ciclo de vida completo del despliegue de Modelos de Lenguaje Pequeños (SLMs), abarcando fundamentos teóricos, estrategias prácticas de implementación y soluciones listas para producción en contenedores. El capítulo está estructurado en tres secciones progresivas que llevan a los lectores desde conceptos fundamentales hasta escenarios avanzados de despliegue.
+Este capítulo exhaustivo explora el ciclo de vida completo de los modelos de lenguaje pequeños (SLM) desde su implementación, y abarca fundamentos teóricos, estrategias prácticas de implementación y soluciones en contenedores listas para producción. El capítulo se estructura en tres secciones progresivas que llevan a los lectores desde los conceptos fundamentales hasta escenarios de implementación avanzados.
 
-## Estructura del Capítulo y Trayectoria de Aprendizaje
+## Estructura del capítulo y recorrido de aprendizaje
 
-### **[Sección 1: Aprendizaje Avanzado de SLM - Fundamentos y Optimización](./01.SLMAdvancedLearning.md)**
-La sección inicial establece las bases teóricas para comprender los Modelos de Lenguaje Pequeños y su importancia estratégica en despliegues de inteligencia artificial en el borde. Esta sección cubre:
+### **[Sección 1: Aprendizaje avanzado de SLM: fundamentos y optimización](./01.SLMAdvancedLearning.md)**
+La primera sección sienta las bases teóricas para comprender los modelos de lenguaje pequeños y su importancia estratégica en las implementaciones de IA en el edge. Esta sección abarca:
 
-- **Marco de Clasificación de Parámetros**: Exploración detallada de las categorías de SLM desde Micro SLMs (100M-1.4B parámetros) hasta Medium SLMs (14B-30B parámetros), con un enfoque específico en modelos como Phi-4-mini-3.8B, la serie Qwen3 y Google Gemma3, incluyendo análisis de requisitos de hardware y huella de memoria para cada nivel de modelo
-- **Técnicas Avanzadas de Optimización**: Cobertura completa de métodos de cuantización utilizando los frameworks Llama.cpp, Microsoft Olive y Apple MLX, incluyendo la vanguardista cuantización BitNET de 1 bit con ejemplos prácticos de código que muestran pipelines de cuantización y resultados de benchmarking
-- **Estrategias de Adquisición de Modelos**: Análisis profundo del ecosistema de Hugging Face y el Catálogo de Modelos de Azure AI Foundry para despliegues empresariales de SLM, con ejemplos de código para descarga programática de modelos, validación y conversión de formatos
-- **APIs para Desarrolladores**: Ejemplos de código en Python, C++ y C# que muestran cómo cargar modelos, realizar inferencias e integrarse con frameworks populares como PyTorch, TensorFlow y ONNX Runtime
+- **Marco de clasificación por parámetros**: Análisis detallado de las categorías de SLM, desde los SLM micro (100 M-1,4 mil millones de parámetros) hasta los SLM medianos (14-30 mil millones de parámetros), con especial atención a modelos como Phi-4-mini-3.8B, la serie Qwen3 y Google Gemma3, incluidos los requisitos de hardware y el análisis de la huella de memoria de cada categoría de modelo
+- **Técnicas avanzadas de optimización**: Cobertura exhaustiva de métodos de cuantización mediante los frameworks Llama.cpp, Microsoft Olive y Apple MLX, incluida la cuantización BitNET de 1 bit de vanguardia, con ejemplos prácticos de código que muestran los procesos de cuantización y los resultados de las pruebas de rendimiento
+- **Estrategias de adquisición de modelos**: Análisis en profundidad del ecosistema de Hugging Face y del catálogo de modelos de Azure AI Foundry para la implementación de SLM a escala empresarial, con ejemplos de código para descargar modelos mediante programación, validarlos y convertir sus formatos
+- **API para desarrolladores**: Ejemplos de código en Python, C++ y C# que muestran cómo cargar modelos, realizar inferencias e integrarlos con frameworks populares como PyTorch, TensorFlow y ONNX Runtime
 
-Esta sección fundamental enfatiza el equilibrio entre eficiencia operativa, flexibilidad de despliegue y rentabilidad que hace que los SLM sean ideales para escenarios de computación en el borde, con ejemplos prácticos de código que los desarrolladores pueden implementar directamente en sus proyectos.
+Esta sección fundamental destaca el equilibrio entre eficiencia operativa, flexibilidad de implementación y rentabilidad que hace que los SLM sean ideales para escenarios de computación en el edge, con ejemplos prácticos de código que los desarrolladores pueden implementar directamente en sus proyectos.
 
-### **[Sección 2: Despliegue en Entornos Locales - Soluciones con Prioridad en la Privacidad](./02.DeployingSLMinLocalEnv.md)**
-La segunda sección transita de la teoría a la implementación práctica, enfocándose en estrategias de despliegue local que priorizan la soberanía de los datos y la independencia operativa. Áreas clave incluyen:
+### **[Sección 2: Implementación en entornos locales: soluciones que priorizan la privacidad](./02.DeployingSLMinLocalEnv.md)**
+La segunda sección pasa de la teoría a la implementación práctica y se centra en estrategias de implementación local que priorizan la soberanía de los datos y la independencia operativa. Entre los temas principales se incluyen:
 
-- **Plataforma Universal Ollama**: Exploración completa del despliegue multiplataforma con énfasis en flujos de trabajo amigables para desarrolladores, gestión del ciclo de vida de modelos y personalización mediante Modelfiles, incluyendo ejemplos completos de integración REST API y scripts de automatización CLI
-- **Microsoft Foundry Local**: Soluciones de despliegue de nivel empresarial con optimización basada en ONNX, integración con Windows ML y características de seguridad completas, con ejemplos de código en C# y Python para integración nativa de aplicaciones
-- **Análisis Comparativo**: Comparación detallada de frameworks que cubren arquitectura técnica, características de rendimiento y pautas de optimización de casos de uso, con código de benchmarking para evaluar la velocidad de inferencia y el uso de memoria en diferentes hardware
-- **Integración de APIs**: Aplicaciones de muestra que muestran cómo construir servicios web, aplicaciones de chat y pipelines de procesamiento de datos utilizando despliegues locales de SLM, con ejemplos de código en Node.js, Python Flask/FastAPI y ASP.NET Core
-- **Frameworks de Pruebas**: Enfoques de pruebas automatizadas para garantizar la calidad del modelo, incluyendo ejemplos de pruebas unitarias e integradas para implementaciones de SLM
+- **Plataforma universal Ollama**: Análisis exhaustivo de la implementación multiplataforma, con énfasis en flujos de trabajo fáciles de usar para desarrolladores, gestión del ciclo de vida de los modelos y personalización mediante Modelfiles, incluidos ejemplos completos de integración con la API REST y scripts de automatización de la CLI
+- **Microsoft Foundry Local**: Soluciones de implementación de nivel empresarial con optimización basada en ONNX, integración con Windows ML y funciones de seguridad exhaustivas, con código en C# y Python para la integración con aplicaciones nativas
+- **Análisis comparativo**: Comparación detallada de frameworks que abarca la arquitectura técnica, las características de rendimiento y las directrices para optimizar los casos de uso, con código de pruebas de rendimiento para evaluar la velocidad de inferencia y el uso de memoria en distintos tipos de hardware
+- **Integración de API**: Aplicaciones de ejemplo que muestran cómo crear servicios web, aplicaciones de chat y canalizaciones de procesamiento de datos mediante implementaciones locales de SLM, con ejemplos de código en Node.js y Python Flask/FastAPI y ASP.NET Core
+- **Frameworks de prueba**: Enfoques de pruebas automatizadas para garantizar la calidad de los modelos, incluidos ejemplos de pruebas unitarias y de integración para implementaciones de SLM
 
-Esta sección proporciona orientación práctica para organizaciones que buscan implementar soluciones de IA que preserven la privacidad mientras mantienen un control total sobre su entorno de despliegue, con ejemplos de código listos para usar que los desarrolladores pueden adaptar a sus requisitos específicos.
+Esta sección ofrece orientación práctica a las organizaciones que desean implementar soluciones de IA que protejan la privacidad y, al mismo tiempo, mantener el control total de su entorno de implementación, con ejemplos de código listos para usar que los desarrolladores pueden adaptar a sus requisitos específicos.
 
-### **[Sección 3: Despliegue en la Nube con Contenedores - Soluciones a Escala de Producción](./03.DeployingSLMinCloud.md)**
-La sección final culmina en estrategias avanzadas de despliegue en contenedores, con el modelo Phi-4-mini-instruct de Microsoft como estudio de caso principal. Esta sección cubre:
+### **[Sección 3: Implementación en la nube con contenedores: soluciones a escala de producción](./03.DeployingSLMinCloud.md)**
+La sección final culmina con estrategias avanzadas de implementación en contenedores, y presenta Phi-4-mini-instruct de Microsoft como caso de estudio principal. Esta sección abarca:
 
-- **Despliegue vLLM**: Optimización de inferencia de alto rendimiento con APIs compatibles con OpenAI, aceleración avanzada de GPU y configuración de nivel de producción, incluyendo Dockerfiles completos, manifiestos de Kubernetes y parámetros de ajuste de rendimiento
-- **Orquestación de Contenedores Ollama**: Flujos de trabajo de despliegue simplificados con Docker Compose, variantes de optimización de modelos e integración de interfaz web, con ejemplos de pipelines CI/CD para despliegue y pruebas automatizadas
-- **Implementación con ONNX Runtime**: Despliegue optimizado para el borde con conversión completa de modelos, estrategias de cuantización y compatibilidad multiplataforma, incluyendo ejemplos detallados de código para optimización y despliegue de modelos
-- **Monitoreo y Observabilidad**: Implementación de dashboards Prometheus/Grafana con métricas personalizadas para monitoreo de rendimiento de SLM, incluyendo configuraciones de alertas y agregación de logs
-- **Balanceo de Carga y Escalabilidad**: Ejemplos prácticos de estrategias de escalabilidad horizontal y vertical con configuraciones de autoescalado basadas en la utilización de CPU/GPU y patrones de solicitudes
-- **Fortalecimiento de Seguridad**: Mejores prácticas de seguridad en contenedores, incluyendo reducción de privilegios, políticas de red y gestión de secretos para claves API y credenciales de acceso a modelos
+- **Implementación con vLLM**: Optimización de inferencias de alto rendimiento con API compatibles con OpenAI, aceleración avanzada mediante GPU y configuración de nivel de producción, incluidos Dockerfiles completos, manifiestos de Kubernetes y parámetros de ajuste del rendimiento
+- **Orquestación de contenedores con Ollama**: Flujos de trabajo de implementación simplificados con Docker Compose, variantes de optimización de modelos e integración de interfaz web, con ejemplos de CI/y canalizaciones de CD para la implementación y las pruebas automatizadas
+- **Implementación con ONNX Runtime**: Implementación optimizada para el edge, con conversión exhaustiva de modelos, estrategias de cuantización y compatibilidad multiplataforma, incluidos ejemplos de código detallados para optimizar e implementar modelos
+- **Supervisión y observabilidad**: Implementación de Prometheus/y paneles de Grafana con métricas personalizadas para supervisar el rendimiento de los SLM, incluidas configuraciones de alertas y agregación de registros
+- **Balanceo de carga y escalado**: Ejemplos prácticos de estrategias de escalado horizontal y vertical, con configuraciones de escalado automático basadas en el uso de CPU/de GPU y en los patrones de solicitudes
+- **Refuerzo de la seguridad**: Prácticas recomendadas de seguridad de contenedores, incluida la reducción de privilegios, las políticas de red y la gestión de secretos para las claves de API y las credenciales de acceso a modelos
 
-Cada enfoque de despliegue se presenta con ejemplos completos de configuración, procedimientos de prueba, listas de verificación de preparación para producción y plantillas de infraestructura como código que los desarrolladores pueden aplicar directamente a sus flujos de trabajo de despliegue.
+Cada enfoque de implementación se presenta con ejemplos completos de configuración, procedimientos de prueba, listas de verificación de preparación para producción y plantillas de infraestructura como código que los desarrolladores pueden aplicar directamente a sus flujos de trabajo de implementación.
 
-## Resultados Clave de Aprendizaje
+## Resultados clave del aprendizaje
 
 Al completar este capítulo, los lectores dominarán:
 
-1. **Selección Estratégica de Modelos**: Comprender los límites de parámetros y seleccionar SLMs apropiados según las restricciones de recursos y requisitos de rendimiento
-2. **Dominio de la Optimización**: Implementar técnicas avanzadas de cuantización en diferentes frameworks para lograr un equilibrio óptimo entre rendimiento y eficiencia
-3. **Flexibilidad de Despliegue**: Elegir entre soluciones locales centradas en la privacidad y despliegues escalables en contenedores según las necesidades organizacionales
-4. **Preparación para Producción**: Configurar sistemas de monitoreo, seguridad y escalabilidad para despliegues empresariales de SLM
+1. **Selección estratégica de modelos**: La comprensión de los límites de parámetros y la selección de SLM adecuados según las restricciones de recursos y los requisitos de rendimiento
+2. **Dominio de la optimización**: La implementación de técnicas avanzadas de cuantización en distintos frameworks para lograr un equilibrio óptimo entre rendimiento y eficiencia
+3. **Flexibilidad de implementación**: La elección entre soluciones locales centradas en la privacidad e implementaciones escalables en contenedores según las necesidades de la organización
+4. **Preparación para producción**: La configuración de sistemas de supervisión, seguridad y escalado para implementaciones de SLM de nivel empresarial
 
-## Enfoque Práctico y Aplicaciones Reales
+## Enfoque práctico y aplicaciones del mundo real
 
-El capítulo mantiene una fuerte orientación práctica a lo largo de su contenido, destacando:
+El capítulo mantiene un marcado enfoque práctico en todo momento e incluye:
 
-- **Ejemplos Prácticos**: Archivos de configuración completos, procedimientos de prueba de APIs y scripts de despliegue
-- **Benchmarking de Rendimiento**: Comparaciones detalladas de velocidad de inferencia, uso de memoria y requisitos de recursos
-- **Consideraciones de Seguridad**: Prácticas de seguridad de nivel empresarial, marcos de cumplimiento y estrategias de protección de datos
-- **Mejores Prácticas**: Pautas probadas en producción para monitoreo, escalabilidad y mantenimiento
+- **Ejemplos prácticos**: Archivos de configuración completos, procedimientos para probar API y scripts de implementación
+- **Pruebas comparativas de rendimiento**: Comparaciones detalladas de la velocidad de inferencia, el uso de memoria y los requisitos de recursos
+- **Consideraciones de seguridad**: Prácticas de seguridad de nivel empresarial, marcos de cumplimiento y estrategias de protección de datos
+- **Prácticas recomendadas**: Directrices probadas en producción para la supervisión, el escalado y el mantenimiento
 
-## Perspectiva Preparada para el Futuro
+## Una perspectiva preparada para el futuro
 
-El capítulo concluye con perspectivas hacia tendencias emergentes, incluyendo:
+El capítulo concluye con perspectivas de futuro sobre las tendencias emergentes, entre ellas:
 
-- Arquitecturas de modelos avanzadas con mejores ratios de eficiencia
-- Integración más profunda con hardware especializado en aceleradores de IA
-- Evolución del ecosistema hacia la estandarización e interoperabilidad
-- Patrones de adopción empresarial impulsados por la privacidad y los requisitos de cumplimiento
+- Arquitecturas de modelos avanzadas con mejores índices de eficiencia
+- Integración más profunda con hardware mediante aceleradores de IA especializados
+- Evolución del ecosistema hacia la estandarización y la interoperabilidad
+- Patrones de adopción empresarial impulsados por los requisitos de privacidad y cumplimiento
 
-Este enfoque integral asegura que los lectores estén bien equipados para navegar tanto los desafíos actuales de despliegue de SLM como los desarrollos tecnológicos futuros, tomando decisiones informadas que se alineen con los requisitos y restricciones específicos de sus organizaciones.
+Este enfoque exhaustivo garantiza que los lectores estén bien preparados para afrontar tanto los desafíos actuales de implementación de SLM como los futuros avances tecnológicos, y para tomar decisiones fundamentadas que se ajusten a los requisitos y las limitaciones específicos de su organización.
 
-El capítulo sirve como una guía práctica para la implementación inmediata y como un recurso estratégico para la planificación de despliegues de IA a largo plazo, enfatizando el equilibrio crítico entre capacidad, eficiencia y excelencia operativa que define los despliegues exitosos de SLM.
+El capítulo sirve tanto de guía práctica para la implementación inmediata como de recurso estratégico para la planificación de implementaciones de IA a largo plazo, y destaca el equilibrio fundamental entre capacidad, eficiencia y excelencia operativa que define las implementaciones exitosas de SLM.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

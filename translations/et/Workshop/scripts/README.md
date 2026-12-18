@@ -1,40 +1,40 @@
-# Töötuba Skriptid
+# Töötubade skriptid
 
-See kataloog sisaldab automatiseerimis- ja tugiskripte, mis aitavad säilitada kvaliteeti ja järjepidevust töötuba materjalides.
+See kataloog sisaldab automatiseerimis- ja abiskripte, mida kasutatakse töötubade materjalide kvaliteedi ja järjepidevuse tagamiseks.
 
-## Sisu
+## Sisukord
 
 | Fail | Eesmärk |
 |------|---------|
-| `lint_markdown_cli.py` | Kontrollib markdowni koodiplokke, et vältida vananenud Foundry Local CLI käsumustrite kasutamist. |
-| `export_benchmark_markdown.py` | Käitab mitme mudeli latentsuse võrdlusuuringut ja genereerib Markdown + JSON aruandeid. |
+| `lint_markdown_cli.py` | Kontrollib Markdowni koodipiire, et blokeerida aegunud Foundry Local CLI käskude mustrid. |
+| `export_benchmark_markdown.py` | Käivitab mitme mudeli latentsusaja võrdlustesti ning väljastab Markdowni- ja JSON-aruanded. |
 
-## 1. Markdown CLI mustrite kontrollija
+## 1. Markdowni CLI-mustrite kontrollija
 
-`lint_markdown_cli.py` skaneerib kõiki mitte-tõlke `.md` faile keelatud Foundry Local CLI mustrite osas **fenceeritud koodiplokkides** (``` ... ```). Informatiivses tekstis võib endiselt mainida vananenud käske ajaloolise konteksti jaoks.
+`lint_markdown_cli.py` kontrollib kõiki tõlkimata `.md` faile keelatud Foundry Local CLI mustrite suhtes **koodiplokkide sees** (``` ... ```). Selgitavas tekstis võib aegunud käske siiski ajaloolise konteksti huvides mainida.
 
-### Vananenud mustrid (blokeeritud koodiplokkides)
+### Aegunud mustrid (Koodiplokkides blokeeritavad)
 
-Kontrollija blokeerib vananenud CLI mustrid. Kasuta kaasaegseid alternatiive.
+Kontrollija blokeerib aegunud CLI-mustrid. Kasuta selle asemel tänapäevaseid alternatiive.
 
 ### Nõutavad asendused
-| Vananenud | Kasuta Selle Asemel |
-|-----------|---------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Võrdlusuuringu skript + süsteemi tööriistad (`Task Manager`, `nvidia-smi`) |
+| Aegunud | Kasuta selle asemel |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Võrdlustesti skript + süsteemitööriistad (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Väljumiskoodid
 | Kood | Tähendus |
-|------|----------|
+|------|---------|
 | 0 | Rikkumisi ei tuvastatud |
-| 1 | Leiti üks või mitu vananenud mustrit |
+| 1 | Leiti üks või mitu aegunud mustrit |
 
 ### Kohalik käitamine
-Käita repo juurest (soovitatav):
+Hoidla juurkaustast (soovitatav):
 
 Windows (PowerShell):
 ```powershell
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Eelkommiti konks (valikuline)
+### Eelkäivituse hook (Valikuline)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-See blokeerib kommid, mis sisaldavad vananenud mustreid.
+See blokeerib aegunud mustreid sisaldavad sissekanded.
 
-### CI integratsioon
-GitHub Action töövoog (`.github/workflows/markdown-cli-lint.yml`) käitab kontrollija iga `main` ja `Reactor` haru pushi ja pull request'i korral. Ebaõnnestunud tööd tuleb parandada enne ühendamist.
+### CI-integratsioon
+GitHub Actionsi töövoog (`.github/workflows/markdown-cli-lint.yml`) käivitab linteri iga push'i ja pull request'i korral `main` ning `Reactor` harudes. Ebaõnnestunud tööd tuleb enne ühendamist parandada.
 
-### Uute vananenud mustrite lisamine
+### Uute aegunud mustrite lisamine
 1. Ava `lint_markdown_cli.py`.
-2. Lisa tuple `(regex, suggestion)` `DEPRECATED` nimekirja. Kasuta raw stringi ja lisa `\b` sõna piirid, kui vajalik.
-3. Käita kontrollija kohalikult, et veenduda tuvastamises.
-4. Kommiti ja pushi; CI rakendab uue reegli.
+2. lisa korteež `(regex, suggestion)` loendisse. Kasuta toorstringi ja lisa `DEPRECATED` vajaduse korral sõnapiirid. `\b` Käivita linter lokaalselt, et tuvastamist kontrollida.
+3. Käivita linter lokaalselt, et tuvastamist kontrollida.
+4. Tee sissekanne ja push; CI jõustab uue reegli.
 
-Näide lisamisest:
+Näite lisamine:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
 ### Selgitavate mainimiste lubamine
-Kuna ainult fenceeritud koodiplokke kontrollitakse, võib vananenud käske kirjeldada narratiivses tekstis turvaliselt. Kui *pead* neid näitama plokis kontrasti jaoks, lisa plokk **ilma** kolmekordsete tagurpidi jutumärkideta (nt. indent või tsitaat) või kirjuta ümber pseudo vormi.
+Kuna nõudeid jõustatakse ainult koodiplokkides, võid aegunud käske kirjeldavas tekstis ohutult mainida. Kui sa *pead* neid võrdluseks koodiplokis näitama, lisa koodiplokk **ilma** kolme tagasikriipsuta (nt taande või jutumärkidega) või kirjuta need ümber pseudokujule.
 
-### Konkreetsete failide vahelejätmine (edasijõudnutele)
-Kui vaja, paiguta vananenud näited eraldi faili väljaspool repo või nimeta ümber teise laiendiga koostamise ajal. Tõlgitud koopiate tahtlik vahelejätmine toimub automaatselt (teed, mis sisaldavad `translations`).
+### Kindlate failide vahelejätmine (Täpsem)
+Vajaduse korral pane vanad näited eraldi faili väljapoole hoidlat või nimeta see koostamise ajaks ümber teistsuguse laiendiga. Tõlgitud koopiad jäetakse automaatselt vahele, kui nende (teed sisaldavad `translations`).
 
 ### Tõrkeotsing
 | Probleem | Põhjus | Lahendus |
-|----------|--------|---------|
-| Kontrollija märgib rea, mida uuendasid | Regex liiga lai | Kitsenda mustrit täiendava sõna piiriga (`\b`) või ankruga |
-| CI ebaõnnestub, kuid kohalikult läbib | Erinev Python versioon või salvestamata muudatused | Käita uuesti kohalikult, veendu puhtas tööpuus, kontrolli töövoo Python versiooni (3.11) |
-| Vajad ajutist möödumist | Kiirparandus | Rakenda parandus kohe pärast; kaalu ajutise haru ja järgneva PR-i kasutamist (väldi möödumisnuppude lisamist) |
+|-------|-------|-----------|
+| Linter märgib ära muudetud rea | Regulaaravaldis on liiga üldine | Täpsusta mustrit täiendava sõnapiiriga (`\b`) või ankrutega |
+| CI nurjub, kuid kohalik käivitus õnnestub | Erinev Pythoni versioon või sisse kandmata muudatused | Käivita kohalikult uuesti, veendu, et töökataloog oleks puhas, ja kontrolli töövoo Pythoni versiooni (3.11) |
+| Vaja ajutiselt mööda minna | Erakorraline kiirparandus | Rakenda parandus kohe pärast seda; kaalu ajutise haru kasutamist ja järeltegevusena PR-i esitamist (väldi möödahiilimise lülitite lisamist) |
 
 ### Põhjendus
-Dokumentatsiooni joondamine *praeguse* stabiilse CLI pinnaga väldib töötuba takistusi, hoiab ära õppijate segaduse ja tsentraliseerib jõudluse mõõtmise hooldatud Python skriptide kaudu, mitte hajutatud CLI alamkäskude kaudu.
+Dokumentatsiooni hoidmine kooskõlas *praeguse* stabiilse CLI-liidesega hoiab ära töötubade tõrked, väldib õppijate segadust ja koondab jõudluse mõõtmise hooldatavatesse Pythoni skriptidesse, mitte pidevalt muutuvatesse CLI alamoskäskudesse.
 
 ---
-Hooldatud osana töötuba kvaliteedi tööriistaketist. Täienduste jaoks (nt. automaatne paranduste pakkumine või HTML aruande genereerimine) ava probleem või esita PR.
+Hooldatakse töötoa kvaliteeditööriistade komplekti osana. Täienduste jaoks (nt automaatparandussoovitused või HTML-aruande koostamine), ava issue või esita PR.
 
 ## 2. Näidiste valideerimise skript
 
-`validate_samples.py` valideerib kõik Python näidiste failid süntaksi, importide ja parimate praktikate järgimise osas.
+`validate_samples.py` valideerib kõigi Pythoni näidisfailide süntaksit, importimisi ja vastavust headele tavadele.
 
 ### Kasutamine
 ```bash
@@ -105,13 +105,13 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Mida see kontrollib
-- ✅ Python süntaksi kehtivus
-- ✅ Vajalikud importid olemas
-- ✅ Veakäsitluse rakendamine (detailne režiim)
-- ✅ Tüüpide vihjete kasutamine (detailne režiim)
-- ✅ Funktsioonide docstringid (detailne režiim)
-- ✅ SDK viited (detailne režiim)
+### Mida kontrollitakse
+- ✅ Pythoni süntaksi korrektsus
+- ✅ Vajalikud impordid on olemas
+- ✅ Tõrgete käsitlemise teostus (üksikasjalik režiim)
+- ✅ Tüübivihjete kasutamine (üksikasjalik režiim)
+- ✅ Funktsioonide dokstringid (üksikasjalik režiim)
+- ✅ SDK viited (üksikasjalik režiim)
 
 ### Keskkonnamuutujad
 - `SKIP_IMPORT_CHECK=1` - Jäta importide valideerimine vahele
@@ -119,11 +119,11 @@ python scripts/validate_samples.py --summary
 
 ### Väljumiskoodid
 - `0` - Kõik näidised läbisid valideerimise
-- `1` - Üks või mitu näidist ebaõnnestus
+- `1` - Ühe või mitme näidise valideerimine ebaõnnestus
 
-## 3. Näidiste testimise skript
+## 3. Näidiste testikäivitaja
 
-`test_samples.py` käitab suitsuteste kõigil näidistel, et kontrollida nende veatult käivitamist.
+`test_samples.py` käivitab kõigi näidiste suitsutestid, et kontrollida nende veatut käivitumist.
 
 ### Kasutamine
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Eeltingimused
-- Foundry Local teenus töötab: `foundry service start`
-- Mudelid laaditud: `foundry model run phi-4-mini`
-- Sõltuvused paigaldatud: `pip install -r requirements.txt`
+- Foundry Locali teenus töötab: `foundry server start`
+- Mudelid on laaditud: `foundry run phi-4-mini`
+- Sõltuvused on installitud: `pip install -r requirements.txt`
 
-### Mida see testib
-- ✅ Näidis saab käivituda ilma käitusvigadeta
-- ✅ Vajalik väljund genereeritakse
-- ✅ Õige veakäsitlus tõrke korral
+### Mida testitakse
+- ✅ Näidist saab käivitada käitusaegsete tõrgeteta
+- ✅ Vajalik väljund luuakse
+- ✅ Tõrke korral käsitletakse seda õigesti
 - ✅ Jõudlus (käitusaeg)
 
 ### Keskkonnamuutujad
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Mudel, mida testimiseks kasutada
-- `TEST_TIMEOUT=30` - Aegumine näidise kohta sekundites
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Testimiseks kasutatav mudel
+- `TEST_TIMEOUT=30` - Ajalõpp näidise kohta sekundites
 
-### Oodatavad ebaõnnestumised
-Mõned testid võivad ebaõnnestuda, kui valikulised sõltuvused pole paigaldatud (nt. `ragas`, `sentence-transformers`). Paigalda:
+### Oodatavad nurjumised
+Mõned testid võivad nurjuda, kui valikulised sõltuvused pole installitud (nt `ragas`, `sentence-transformers`). Installi käsuga:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Väljumiskoodid
 - `0` - Kõik testid läbisid
-- `1` - Üks või mitu testi ebaõnnestus
+- `1` - Üks või mitu testi nurjus
 
-## 4. Võrdlusuuringu Markdown eksportija
+## 4. Võrdlustesti Markdowni eksportija
 
 Skript: `export_benchmark_markdown.py`
 
-Genereerib korduvkasutatava jõudlustabeli mudelite komplekti jaoks.
+Koostab mudelikomplekti kohta korratava jõudlustabeli.
 
 ### Kasutamine
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Väljundid
 | Fail | Kirjeldus |
-|------|-----------|
-| `benchmark_report.md` | Markdown tabel (keskmine, p95, tokenid/sekundis, valikuline esimene token) |
+|------|-------------|
+| `benchmark_report.md` | Markdowni tabel (keskmine, p95, tokenid/sekundites, valikuline esimese tokeni aeg) |
 | `benchmark_report.json` | Toormõõdikute massiiv võrdlemiseks ja ajaloo jaoks |
 
 ### Valikud
-| Lipp | Kirjeldus | Vaikimisi |
-|------|-----------|----------|
-| `--models` | Komaga eraldatud mudelite aliased | (nõutav) |
-| `--prompt` | Iga vooru jaoks kasutatav prompt | (nõutav) |
-| `--rounds` | Voorude arv mudeli kohta | 3 |
-| `--output` | Markdown väljundfail | `benchmark_report.md` |
-| `--json` | JSON väljundfail | `benchmark_report.json` |
-| `--fail-on-empty` | Mitte-null väljumine, kui kõik võrdlusuuringud ebaõnnestuvad | välja lülitatud |
+| Lipp | Kirjeldus | Vaikeväärtus |
+|------|-------------|---------|
+| `--models` | Komadega eraldatud mudelite pseudonüümid | (kohustuslik) |
+| `--prompt` | Igas voorus kasutatav prompt | (kohustuslik) |
+| `--rounds` | Voore mudeli kohta | 3 |
+| `--output` | Markdowni väljundfail | `benchmark_report.md` |
+| `--json` | JSON-i väljundfail | `benchmark_report.json` |
+| `--fail-on-empty` | Mitte-null väljumiskood, kui kõik võrdlustestid nurjuvad | väljas |
 
-Keskkonnamuutuja `BENCH_STREAM=1` lisab esimese tokeni latentsuse mõõtmise.
+Keskkonnamuutuja `BENCH_STREAM=1` lisab esimese tokeni latentsusaja mõõtmise.
 
 ### Märkused
-- Kasutab `workshop_utils` mudeli alglaadimise ja vahemälu järjepidevuse tagamiseks.
-- Kui käitatakse teisest töökaustast, proovib skript leida `workshop_utils` alternatiivseid teid.
-- GPU võrdluse jaoks: käita üks kord, lubada kiirendus CLI konfiguratsiooni kaudu, käitada uuesti ja võrrelda JSON-i.
+- Taaskasutab `workshop_utils` mudelite järjepidevaks alglaadimiseks ja vahemällu salvestamiseks.
+- Kui skript käivitatakse teisest töökataloogist, proovib see faili leidmiseks alternatiivseid teid `workshop_utils`.
+- GPU-de võrdlemiseks: käivita üks kord, luba CLI konfiguratsioonis kiirendus, käivita uuesti ja võrdle JSON-faile.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

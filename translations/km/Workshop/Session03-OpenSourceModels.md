@@ -27,51 +27,48 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
-```
-  
-ពេលវាយតម្លៃពី macOS ទៅសេវាកម្មម៉ាស៊ីនផ្ទះ Windows, កំណត់៖  
-```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
+ពេលវាយតម្លៃពី macOS ទៅសេវាកម្មម៉ាស៊ីនផ្ទះ Windows, កំណត់៖  
+```bash
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
+```
 
 ## ដំណើរការតំណាង (30 នាទី)
 
 ### 1. បន្ថែមម៉ូដែល Hugging Face តាម CLI (8 នាទី)
 
 ```powershell
-# បញ្ជីចំនុះក្នុងកាតាឡុក (ច្រាញ់ដោយដៃប្រសិនបើចាំបាច់)
+# List catalog entries (filter manually if needed)
 foundry model list
 
-# ទាញយកកំណត់គោលដៅប្រៀបធៀបមួយសំណុំ
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+# Download a set of comparison targets
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
-# ផ្ទៀងផ្ទាត់កេស
+# Verify cache
 foundry cache list
 ```
-
 
 ### 2. បើកដំណើរការ និងពិនិត្យឆាប់ៗ (5 នាទី)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. វាយតម្លៃពិនិត្យកូដ (8 នាទី)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -138,13 +135,12 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-  
+
 បើកដំណើរការ៖
 
 ```powershell
 python samples/03-oss-models/benchmark_models.py
 ```
-
 
 ### 4. ប្រៀបធៀបប្រសិទ្ធភាព (5 នាទី)
 
@@ -166,10 +162,10 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
-  
+
 ម៉ូដែលគោលដៅទាំងអស់គួរតែបង្ហាញ ហើយឆ្លើយតបចំពោះសំណើ probe chat នៅក្នុងសំណុំ។
 
 ## ទីតាំងគំរូ និងផែនការបម្រើវគ្គបណ្តុះបណ្តាល
@@ -179,7 +175,6 @@ curl http://localhost:5273/v1/models
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | ក្រុមផ្នែកផ្លាស់ប្ដូរបឋមភាគនៅទីតាំង Edge ជ្រើសរើស SLM ដើមថាសម្រាប់អ្នកសរុបបញ្ហារង​ខ្នាតតូច | ផលិតប្រៀបធៀប latency + p95 + tokens/sec ទូទាំងម៉ូដែលជម្រើស | ខ្ទង់ PROMPT inline + បញ្ជីបរិយាកាស BENCH_MODELS |
 
 ### ពិពណ៌នាទីតាំងគំរូ
-
 វិស្វករផលិតផលត្រូវជ្រើសរើសម៉ូដែលសង្ខេបតូចស្រាលត្រូវបានប្រើសម្រាប់មុខងារសម្គាល់កំណត់ហេតុកិច្ចប្រជុំក្រៅបណ្ដាញ។ ពួកគេបើកដំណើរការវាយតម្លៃគ្រប់គ្រង (temperature=0) លើបញ្ជី prompt ដដែល ហើយប្រមូលសំគាល់ latency និង throughput ជាមួយនឹងគ្មាន និងមាន GPU acceleration ។
 
 ### ឧទាហរណ៍សំណុំ Prompt JSON (អាចពង្រីកបាន)  
@@ -191,7 +186,7 @@ curl http://localhost:5273/v1/models
     "Provide two scenarios where an SLM is preferable to an LLM."
 ]
 ```
-  
+
 ធ្វើវិនិយោគហ្វើង prompt មួយចំនួននីមួយៗនៃម៉ូដែល ហើយថតទុក latency លើមួយ prompt ដើម្បីទទួលបានស្ថិតិប្រែកាត់ និងរកឃើញតម្លើងក្រៅបង្អួត។
 
 ## ស៊ុមជ្រើសរើសម៉ូដែល
@@ -217,17 +212,17 @@ class CustomModelAdapter:
 
 # ធ្វើការចុះបញ្ជីជាមួយផ្លូវការបញ្ជូនក្នុងស្រុក (ចំណុចអាចពង្រីកបាននៅអនាគត)
 ```
-  
+
 ពិនិត្យសំណុំផ្លូវការ សម្រាប់ចំនុចផ្លាស់ប្តូររបស់ adapter៖  
 https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## ជំនួយបញ្ហា
 
-| បញ្ហា | មូលហេតុ | វិធីជួសជុល |
-|-------|---------|---------------|
-| OOM នៅ mistral-7b | RAM/GPU មិនគ្រប់គ្រាន់ | ឈប់ម៉ូដែលផ្សេងទៀត; ព្យាយាមប្រភេទតូចជាង |
-| ពេលចាប់ផ្តើមប្រតិកម្មយឺត | បង្ហោះត្រជាក់ទាប | រក្សាគន្លងកម្ដៅជាមួយ prompt ស្រាលបន្តបន្ទាប់ |
-| ចុចបញ្ឈប់ទាញយក | បណ្តាញមិនស្ថిర | សាកល្បងម្តងទៀត; ទាញយកជាមុនពេលពេលបិទ |
+| បញ្ហា | មូលហេតុ | ដំណោះស្រាយ |
+|-------|-------|-----|
+| OOM លើ mistral-7b-v0.2 | RAM មិនគ្រប់គ្រាន់/GPU | បញ្ឈប់ម៉ូដែលផ្សេងៗ; សាកល្បងវ៉ារ្យ៉ង់តូចជាង |
+| ការឆ្លើយតបដំបូងយឺត | ការផ្ទុកដំបូង | ផ្ញើប្រូम्पต์ស្រាលៗជាប្រចាំ ដើម្បីរក្សាម៉ូដែលឱ្យនៅដំណើរការ |
+| ការទាញយកជាប់គាំង | បណ្ដាញមិនស្ថិតស្ថេរ | ព្យាយាមម្ដងទៀត; ទាញយកទុកជាមុននៅម៉ោងមិនមមាញឹក |
 
 ## ឯកសារយោង
 
@@ -262,7 +257,7 @@ with open("benchmark_report.md", "w") as f:
         for row in summary:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
-  
+
 #### ឧទាហរណ៍សំណុំ Prompt Deterministic
 
 ```json
@@ -272,12 +267,12 @@ with open("benchmark_report.md", "w") as f:
     "Explain when to choose an SLM over an LLM."
 ]
 ```
-  
+
 វាយ prompt តាមបញ្ជីថេរមិនបំរែបំរួលជំនួសការជ្រើសរើសចៃដន្យ សម្រាប់វិមាត្រការប្រៀបធៀបលើកំណែផែនការបន្តៗ។
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលដែលយើងខិតខំរកភាពត្រឹមត្រូវ សូមជ្រាបថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុសឬភាពមិនត្រឹមត្រូវបាន។ ឯកសារដើមជាភាសាទូទៅគួរត្រូវបានយកជាដើមទុនដ៏ទៃសម្រាប់ព័ត៌មានណាមួយ។ សម្រាប់ព័ត៌មានសំខាន់ សូមណែនាំឱ្យប្រើការបកប្រែដោយមនុស្សវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសដែលកើតឡើងពីការប្រើប្រាស់បកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

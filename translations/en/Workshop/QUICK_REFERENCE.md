@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -41,10 +41,13 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### Essential
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
@@ -57,16 +60,16 @@ set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -98,17 +101,17 @@ python scripts/test_samples.py --verbose
 ### Connection Error
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Import Error
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
@@ -117,16 +120,16 @@ pip install -r Workshop/requirements.txt
 ### Model Not Found
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Slow Performance
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -164,7 +167,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -189,8 +192,9 @@ for chunk in stream:
 |-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | Fast classification | ⚡⚡⚡ |
 | `qwen2.5-coder-0.5b` | 0.5B | Quick code gen | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Creative writing | ⚡⚡ |
+| `qwen3-1.7b` | 1.7B | Creative writing | ⚡⚡ |
 | `phi-3.5-mini` | 3.5B | Code, refactoring | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | General, summary | ⚡⚡⚡ |
 | `phi-4-mini` | 4B | General, summary | ⚡⚡ |
 | `qwen2.5-7b` | 7B | Complex reasoning | ⚡ |
 
@@ -206,7 +210,7 @@ for chunk in stream:
 ## 💡 Tips
 
 1. **Cache clients**: `workshop_utils` caches for you
-2. **Use smaller models**: Start with `qwen2.5-0.5b` for testing
+2. **Use smaller models**: Start with `qwen3-0.6b` for testing
 3. **Enable usage stats**: Set `SHOW_USAGE=1` to track tokens
 4. **Batch processing**: Process multiple prompts sequentially
 5. **Lower max_tokens**: Reduces latency for quick responses
@@ -224,7 +228,7 @@ python scripts/test_samples.py --quick
 ### Benchmark Models
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
@@ -257,6 +261,6 @@ python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

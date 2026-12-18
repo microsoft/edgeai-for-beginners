@@ -1,17 +1,17 @@
-# Foundry Local을 API로 활용한 샘플
+# API 샘플로 사용하는 Foundry Local
 
-이 샘플은 Microsoft Foundry Local을 OpenAI SDK에 의존하지 않고 REST API 서비스로 사용하는 방법을 보여줍니다. 최대한의 제어와 맞춤화를 위해 직접적인 HTTP 통합 패턴을 제공합니다.
+이 샘플은 Foundry Local v2 Python SDK를 사용해 카탈로그 모델을 불러오고 선택적 HTTP 서비스를 시작한 다음, 직접 HTTP를 통합하는 패턴을 보여 줍니다.
 
 ## 개요
 
-Microsoft의 공식 Foundry Local 패턴을 기반으로 이 샘플은 다음을 제공합니다:
-- FoundryLocalManager와의 직접적인 REST API 통합
-- 사용자 정의 HTTP 클라이언트 구현
+Microsoft의 공식 Foundry Local 패턴을 기반으로 이 샘플은 다음 기능을 제공합니다.
+- FoundryLocalManager를 사용한 직접 REST API 통합
+- 사용자 지정 HTTP 클라이언트 구현
 - 모델 관리 및 상태 모니터링
 - 스트리밍 및 비스트리밍 응답 처리
-- 프로덕션 환경에 적합한 오류 처리 및 재시도 로직
+- 프로덕션에 적합한 오류 처리 및 재시도 로직
 
-## 사전 요구사항
+## 사전 요구 사항
 
 1. **Foundry Local 설치**
    ```powershell
@@ -21,8 +21,9 @@ Microsoft의 공식 Foundry Local 패턴을 기반으로 이 샘플은 다음을
 
 2. **Python 종속성**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   공유 Module08 요구 사항을 사용하는 Python 3.11–3.13을 사용하세요.
 
 ## 아키텍처
 
@@ -38,52 +39,51 @@ Microsoft의 공식 Foundry Local 패턴을 기반으로 이 샘플은 다음을
 
 ## 주요 기능
 
-### 1. **직접적인 HTTP 통합**
-- SDK 의존성 없이 순수 REST API 호출
-- 사용자 정의 인증 및 헤더
-- 요청/응답 처리에 대한 완전한 제어
+### 1. **직접 HTTP 통합**
+- SDK 종속성 없이 순수 REST API 호출
+- 사용자 지정 인증 및 헤더
+- 요청 처리에 대한 완전한 제어/및 응답 처리
 
 ### 2. **모델 관리**
-- 동적 모델 로딩 및 언로딩
+- 모델을 동적으로 로드 및 언로드
 - 상태 모니터링 및 상태 확인
-- 성능 메트릭 수집
+- 성능 지표 수집
 
 ### 3. **프로덕션 패턴**
-- 지수 백오프를 활용한 재시도 메커니즘
-- 장애 허용을 위한 서킷 브레이커
+- 지수 백오프를 적용한 재시도 메커니즘
+- 내결함성을 위한 회로 차단기
 - 포괄적인 로깅 및 모니터링
 
 ### 4. **유연한 응답 처리**
 - 실시간 애플리케이션을 위한 스트리밍 응답
-- 고처리량 시나리오를 위한 배치 처리
-- 사용자 정의 응답 파싱 및 검증
+- 고처리량 시나리오를 위한 일괄 처리
+- 사용자 지정 응답 파싱 및 검증
 
 ## 사용 예제
 
 ### 기본 API 통합
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### 스트리밍 통합
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### 상태 모니터링
@@ -115,13 +115,13 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Microsoft Foundry Local 통합
 
-이 샘플은 Microsoft의 공식 패턴을 따릅니다:
+이 샘플은 Foundry Local v2.5.0 Python SDK 패턴을 따릅니다.
 
-1. **SDK 통합**: 서비스 관리를 위해 `FoundryLocalManager` 사용
-2. **REST 엔드포인트**: `/v1/chat/completions` 및 기타 엔드포인트에 직접 호출
-3. **인증**: 로컬 서비스에 적합한 API 키 처리
-4. **모델 관리**: 카탈로그 목록, 다운로드 및 로딩 패턴
-5. **오류 처리**: Microsoft 권장 오류 코드 및 응답
+1. **SDK 통합**: 초기화하고 `Configuration` 다음을 사용합니다. `FoundryLocalManager` 싱글턴
+2. **REST 엔드포인트**: 다음 항목을 직접 호출하며 `/v1/chat/completions` 기타 엔드포인트도 호출합니다.
+3. <strong>인증</strong>: 로컬 서비스 API 키 값을 사용합니다. `none`
+4. **모델 관리**: 모델 핸들을 통해 카탈로그 조회, 다운로드, 로드 및 언로드를 수행합니다.
+5. **오류 처리**: Microsoft에서 권장하는 오류 코드 및 응답
 
 ## 시작하기
 
@@ -135,7 +135,7 @@ print(f"Memory Usage: {health.memory_usage}")
    python examples/basic_usage.py
    ```
 
-3. **스트리밍 시도**
+3. **스트리밍 사용해 보기**
    ```bash
    python examples/streaming.py
    ```
@@ -147,68 +147,64 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## 구성
 
-환경 변수를 사용한 맞춤화:
-- `FOUNDRY_MODEL`: 사용할 기본 모델 (기본값: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: 요청 타임아웃(초) (기본값: 30)
+사용자 지정에 사용할 환경 변수:
+- `FOUNDRY_MODEL`: 사용할 기본 모델 (기본값: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: 요청 시간 제한(초) (기본값: 30)
 - `FOUNDRY_RETRIES`: 재시도 횟수 (기본값: 3)
 - `FOUNDRY_LOG_LEVEL`: 로깅 수준 (기본값: "INFO")
 
 ## 모범 사례
 
-1. **연결 관리**: 성능 향상을 위해 HTTP 연결 재사용
-2. **오류 처리**: 지수 백오프를 활용한 적절한 재시도 로직 구현
-3. **리소스 모니터링**: 모델 메모리 사용량 및 성능 추적
-4. **보안**: 로컬 서비스에도 적절한 인증 사용
-5. **테스트**: 단위 테스트와 통합 테스트 포함
+1. **연결 관리**: 성능 향상을 위해 HTTP 연결을 재사용하세요.
+2. **오류 처리**: 지수 백오프를 적용한 적절한 재시도 로직을 구현하세요.
+3. **리소스 모니터링**: 모델 메모리 사용량 및 성능을 추적하세요.
+4. <strong>보안</strong>: 로컬 서비스에서도 적절한 인증을 사용하세요.
+5. <strong>테스트</strong>: 단위 테스트와 통합 테스트를 모두 포함하세요.
 
 ## 문제 해결
 
 ### 일반적인 문제
 
-**서비스 실행 안 됨**
+**서비스가 응답하지 않음**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**모델 로딩 문제**
+**모델 로드 문제**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **연결 오류**
-- Foundry Local이 올바른 포트에서 실행 중인지 확인
-- 방화벽 설정 확인
-- 적절한 인증 헤더 사용 여부 확인
+- 선택한 모델 별칭이 SDK 카탈로그에 있는지 확인하세요.
+- 방화벽 설정을 확인하세요.
+- 인증 헤더가 올바른지 확인하세요.
 
 ## 성능 최적화
 
-1. **연결 풀링**: 여러 요청을 위해 세션 객체 사용
-2. **비동기 작업**: asyncio를 활용한 동시 요청 처리
-3. **캐싱**: 적절한 경우 모델 응답 캐싱
-4. **모니터링**: 응답 시간을 추적하고 타임아웃 조정
+1. **연결 풀링**: 여러 요청에 세션 객체를 사용하세요.
+2. **비동기 작업**: 동시 요청에 asyncio를 활용하세요.
+3. <strong>캐싱</strong>: 적절한 경우 모델 응답을 캐시하세요.
+4. <strong>모니터링</strong>: 응답 시간을 추적하고 시간 제한을 조정하세요.
 
-## 학습 결과
+## 학습 성과
 
-이 샘플을 완료하면 다음을 이해할 수 있습니다:
-- Foundry Local과의 직접적인 REST API 통합
-- 사용자 정의 HTTP 클라이언트 구현 패턴
-- 프로덕션 환경에 적합한 오류 처리 및 모니터링
+이 샘플을 완료하면 다음 내용을 이해하게 됩니다.
+- Foundry Local과 직접 REST API 통합
+- 사용자 지정 HTTP 클라이언트 구현 패턴
+- 프로덕션에 적합한 오류 처리 및 모니터링
 - Microsoft Foundry Local 서비스 아키텍처
-- 로컬 AI 서비스의 성능 최적화 기술
+- 로컬 AI 서비스를 위한 성능 최적화 기법
 
 ## 다음 단계
 
-- 샘플 08: Windows 11 채팅 애플리케이션 탐색
-- 샘플 09: 멀티 에이전트 오케스트레이션 시도
-- 샘플 10: Foundry Local을 도구로 통합 학습
+- 샘플 08 살펴보기: Windows 11 채팅 애플리케이션
+- 샘플 09 사용해 보기: 다중 에이전트 오케스트레이션
+- 샘플 10 알아보기: 도구 통합으로 사용하는 Foundry Local
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

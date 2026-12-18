@@ -1,22 +1,22 @@
-# Sesi 5: Bina Ejen Berkuasa AI dengan Cepat menggunakan Foundry Local
+# Sesi 5: Bina Ejen Berkuasa AI dengan Pantas menggunakan Foundry Local
 
 ## Abstrak
 
-Reka bentuk dan orkestrasi ejen AI pelbagai peranan dengan memanfaatkan runtime Foundry Local yang rendah latensi dan melindungi privasi. Anda akan menentukan peranan ejen, strategi memori, corak pemanggilan alat, dan graf pelaksanaan. Sesi ini memperkenalkan corak scaffolding yang boleh anda kembangkan dengan Chainlit atau LangGraph. Projek permulaan memperluaskan sampel seni bina ejen sedia ada untuk menambah ketekalan memori + cangkuk penilaian.
+Reka bentuk dan atur ejen AI berbilang peranan dengan memanfaatkan masa jalan Foundry Local yang mempunyai kependaman rendah dan melindungi privasi. Anda akan menentukan peranan ejen, strategi memori, corak pemanggilan alat dan graf pelaksanaan. Sesi ini memperkenalkan corak rangka asas yang boleh anda lanjutkan dengan Chainlit atau LangGraph. Projek permulaan memperluas sampel seni bina ejen sedia ada dengan menambahkan pengekalan memori dan cangkuk penilaian.
 
 ## Objektif Pembelajaran
 
-- **Tentukan Peranan**: Prompt sistem & sempadan keupayaan
-- **Laksanakan Memori**: Jangka pendek (perbualan), jangka panjang (vektor / fail), scratchpad sementara
-- **Scaffold Aliran Kerja**: Langkah ejen berurutan, bercabang, dan selari
-- **Integrasi Alat**: Corak pemanggilan alat fungsi ringan
-- **Penilaian**: Jejak asas + penilaian hasil berdasarkan rubrik
+- **Tentukan Peranan**: Prompt sistem dan sempadan keupayaan
+- **Laksanakan Memori**: Jangka pendek (perbualan), jangka panjang (vektor / fail), pad lakaran sementara
+- **Rangka Aliran Kerja**: Langkah ejen berjujukan, bercabang dan selari
+- **Sepadukan Alat**: Corak pemanggilan alat fungsi yang ringan
+- **Nilai**: Jejak asas dan pemarkahan hasil berasaskan rubrik
 
 ## Prasyarat
 
-- Sesi 1–4 selesai
-- Python dengan `foundry-local-sdk`, `openai`, opsional `chainlit`
-- Model tempatan berjalan (sekurang-kurangnya `phi-4-mini`)
+- Sesi 1–4 telah diselesaikan
+- Python dengan `foundry-local-sdk`, `openai`, pilihan `chainlit`
+- Model setempat sedang berjalan (sekurang-kurangnya `qwen3-0.6b`)
 
 ### Petikan Persekitaran Merentas Platform
 
@@ -25,7 +25,7 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,17 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Jika menjalankan ejen dari macOS terhadap perkhidmatan hos Windows jauh:
+Jika menjalankan ejen daripada macOS terhadap perkhidmatan hos Windows jauh:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-## Aliran Demo (30 min)
+## Aliran Demo (30 minit)
 
-### 1. Tentukan Peranan & Memori Ejen (7 min)
+### 1. Tentukan Peranan Ejen & Memori (7 minit)
 
 Cipta `samples/05-agents/agents_core.py`:
 
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -79,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -111,15 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-### 2. Corak Scaffolding CLI (3 min)
+### 2. Corak Rangka CLI (3 minit)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-### 3. Tambah Pemanggilan Alat (7 min)
+### 3. Tambah Pemanggilan Alat (7 minit)
 
-Kembangkan dengan `samples/05-agents/tools.py`:
+Lanjutkan dengan `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -138,9 +138,9 @@ TOOLS = {
 }
 ```
 
-Ubah suai `agents_core.py` untuk membolehkan sintaks alat yang mudah: pengguna menulis `#tool:get_time` dan ejen mengembangkan output alat ke dalam konteks sebelum penjanaan.
+Ubah suai `agents_core.py` untuk membolehkan sintaks alat yang ringkas: pengguna menulis `#tool:get_time` dan ejen memasukkan output alat ke dalam konteks sebelum penjanaan.
 
-### 4. Aliran Kerja Berorkestrasi (6 min)
+### 4. Aliran Kerja Teratur (6 minit)
 
 Cipta `samples/05-agents/orchestrator.py`:
 
@@ -149,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -172,31 +172,31 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-### 5. Projek Permulaan: Kembangkan `05-agent-architecture` (7 min)
+### 5. Projek Permulaan: Lanjutkan `05-agent-architecture` (7 minit)
 
 Tambah:
-1. Lapisan memori berterusan (contohnya, append baris JSON perbualan)
-2. Rubrik penilaian mudah: placeholder faktualiti / kejelasan / gaya
-3. Front-end Chainlit opsional (dua tab: perbualan & jejak)
-4. Mesin keadaan gaya LangGraph opsional (jika menambah kebergantungan) untuk keputusan bercabang
+1. Lapisan memori kekal (cth., penambahan perbualan dalam format JSON Lines)
+2. Rubrik penilaian ringkas: ketepatan fakta / kejelasan / pemegang tempat gaya
+3. Antara muka hadapan Chainlit pilihan (dua tab: perbualan & jejak)
+4. Mesin keadaan gaya LangGraph pilihan (jika menambah kebergantungan) untuk keputusan percabangan
 
 ## Senarai Semak Pengesahan
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Harapkan output saluran paip berstruktur dengan nota suntikan alat.
+Jangkakan output saluran paip berstruktur dengan nota suntikan alat.
 
-## Gambaran Strategi Memori
+## Gambaran Keseluruhan Strategi Memori
 
 | Lapisan | Tujuan | Contoh |
-|---------|--------|--------|
+|-------|---------|---------|
 | Jangka pendek | Kesinambungan dialog | N mesej terakhir |
-| Episodik | Ingatan sesi | JSON setiap sesi |
-| Semantik | Pengambilan jangka panjang | Simpanan vektor ringkasan |
-| Scratchpad | Langkah penaakulan | Rantaian pemikiran dalam talian (peribadi) |
+| Episodik | Imbas kembali sesi | JSON bagi setiap sesi |
+| Semantik | Pengambilan semula jangka panjang | Gedung vektor bagi ringkasan |
+| Pad lakaran | Langkah penaakulan | Rantaian pemikiran sebaris (peribadi) |
 
 ## Cangkuk Penilaian (Konseptual)
 
@@ -213,41 +213,41 @@ evaluation = {
 ## Penyelesaian Masalah
 
 | Isu | Punca | Penyelesaian |
-|-----|-------|-------------|
-| Jawapan berulang | Tetingkap konteks terlalu besar/kecil | Laraskan parameter tetingkap memori |
-| Alat tidak dipanggil | Sintaks salah | Gunakan format `#tool:tool_name` |
-| Orkestrasi perlahan | Model sejuk berganda | Jalankan prompt pemanasan awal |
+|-------|------|------------|
+| Jawapan berulang-ulang | Tetingkap konteks terlalu besar/kecil | Laraskan parameter tetingkap memori |
+| Alat tidak dipanggil | Sintaks salah | Gunakan `#tool:tool_name` format |
+| Pengaturan perlahan | Berbilang model yang dimulakan dari keadaan sejuk | Jalankan prompt pemanasan awal |
 
 ## Rujukan
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- LangGraph (konsep opsional): https://github.com/langchain-ai/langgraph
+- SDK Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- LangGraph (konsep pilihan): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
 ---
 
-**Tempoh Sesi**: 30 min  
-**Kesukaran**: Lanjutan
+**Tempoh Sesi**: 30 minit  
+**Tahap Kesukaran**: Lanjutan
 
-## Senario Sampel & Pemetaan Bengkel
+## Contoh Senario & Pemetaan Bengkel
 
 | Skrip Bengkel | Senario | Objektif | Contoh Prompt |
-|---------------|---------|----------|---------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot penyelidikan pengetahuan menghasilkan ringkasan mesra eksekutif | Saluran paip dua ejen (penyelidikan → penggilapan editorial) dengan model berbeza opsional | Terangkan mengapa inferens tepi penting untuk pematuhan. |
-| (Dikembangkan) konsep `tools.py` | Tambah alat anggaran masa & token | Tunjukkan corak pemanggilan alat ringan | #tool:get_time |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot penyelidikan pengetahuan yang menghasilkan ringkasan mesra eksekutif | Saluran paip dua ejen (penyelidikan → penggilapan editorial) dengan model berbeza sebagai pilihan | Terangkan sebab inferens pada peranti penting untuk pematuhan. |
+| (Lanjutan) `tools.py` konsep | Tambah alat anggaran masa dan token | Tunjukkan corak pemanggilan alat yang ringan | #alat:get_time |
 
 ### Naratif Senario
-Pasukan dokumentasi pematuhan memerlukan ringkasan dalaman pantas yang diperoleh daripada pengetahuan tempatan tanpa menghantar draf ke perkhidmatan awan. Ejen penyelidik mengumpulkan fakta ringkas; ejen editor menulis semula untuk kejelasan eksekutif. Alias model berbeza boleh diberikan untuk mengoptimumkan latensi (SLM pantas) vs penghalusan gaya (model lebih besar hanya apabila diperlukan).
+Pasukan dokumentasi pematuhan memerlukan taklimat dalaman pantas yang bersumberkan pengetahuan setempat tanpa menghantar draf kepada perkhidmatan awan. Ejen penyelidik mengumpulkan butiran fakta yang ringkas; ejen penyunting menulis semula agar lebih jelas untuk pihak eksekutif. Alias model yang berbeza boleh ditetapkan untuk mengoptimumkan kependaman (SLM pantas) berbanding penghalusan gaya (model yang lebih besar hanya apabila diperlukan).
 
-### Contoh Persekitaran Multi-Model
+### Contoh Persekitaran Berbilang Model
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-### Struktur Jejak (Opsional)
+### Struktur Jejak (Pilihan)
 ```json
 {
     "step": 1,
@@ -255,26 +255,26 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Simpan setiap langkah ke fail JSONL untuk penilaian rubrik kemudian.
+Kekalkan setiap langkah dalam fail JSONL untuk pemarkahan rubrik kemudian.
 
-### Penambahbaikan Opsional
+### Penambahbaikan Pilihan
 
-| Tema | Penambahbaikan | Manfaat | Lakaran Pelaksanaan |
-|------|----------------|---------|---------------------|
-| Peranan Multi-Model | Model berbeza setiap ejen (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Pengkhususan & kelajuan | Pilih alias env vars, panggil `chat_once` dengan alias per-peranan |
-| Jejak Berstruktur | Jejak JSON setiap tindakan (alat, input, latensi, token) | Debug & penilaian | Tambah dict ke senarai; tulis `.jsonl` pada akhir |
-| Ketekalan Memori | Konteks dialog boleh dimuat semula | Kesinambungan sesi | Dump `Agent.memory` ke `sessions/<ts>.json` |
-| Pendaftaran Alat | Penemuan alat dinamik | Kebolehluasan | Kekalkan dict `TOOLS` & introspeksi nama/deskripsi |
-| Ulang & Backoff | Rantai panjang yang kukuh | Kurangkan kegagalan sementara | Bungkus `act` dengan try/except + backoff eksponen |
-| Penilaian Rubrik | Label kualitatif automatik | Jejak penambahbaikan | Prompt pas kedua model: "Nilai kejelasan 1-5" |
-| Memori Vektor | Pengambilan semantik | Konteks jangka panjang yang kaya | Embed ringkasan, ambil top-k ke dalam mesej sistem |
-| Balasan Streaming | Respons yang dirasakan lebih pantas | Penambahbaikan UX | Gunakan streaming apabila tersedia dan flush token separa |
+| Tema | Penambahbaikan | Manfaat | Rangka Pelaksanaan |
+|-------|------------|---------|-----------------------|
+| Peranan Berbilang Model | Model berbeza bagi setiap ejen (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Pengkhususan & kelajuan | Pilih alias pemboleh ubah persekitaran, panggil `chat_once` dengan alias mengikut peranan |
+| Jejak Berstruktur | Jejak JSON bagi setiap tindakan(alat, input, kependaman, token) | Penyahpepijatan & penilaian | Tambahkan kamus pada senarai; tulis `.jsonl` pada penghujungnya |
+| Pengekalan Memori | Konteks dialog yang boleh dimuatkan semula | Kesinambungan sesi | Buang `Agent.memory` ke `sessions/<ts>.json` |
+| Pendaftaran Alat | Penemuan alat dinamik | Kebolehlanjutan | Kekalkan `TOOLS` kamus & periksa nama secara introspektif/penerangan |
+| Percubaan Semula & Jeda | Rantaian panjang yang teguh | Kurangkan kegagalan sementara | Balut `act` dengan try/except + jeda eksponen |
+| Pemarkahan Rubrik | Label kualitatif automatik | Jejaki penambahbaikan | Peringkat kedua yang meminta model: "Nilai kejelasan 1–5" |
+| Memori Vektor | Imbas kembali semantik | Konteks jangka panjang yang kaya | Benamkan ringkasan, dapatkan semula top-k ke dalam mesej sistem |
+| Balasan Penstriman | Respons yang dirasakan lebih pantas | Penambahbaikan UX | Gunakan penstriman apabila tersedia dan keluarkan token separa |
 | Ujian Deterministik | Kawalan regresi | CI stabil | Jalankan dengan `temperature=0`, benih prompt tetap |
-| Cabang Selari | Penerokaan lebih pantas | Throughput | Gunakan `concurrent.futures` untuk langkah ejen bebas |
+| Percabangan Selari | Penerokaan lebih pantas | Daya pemprosesan | Gunakan `concurrent.futures` untuk langkah ejen yang bebas |
 
 #### Contoh Rekod Jejak
 
@@ -288,16 +288,18 @@ trace.append({
 })
 ```
 
-#### Prompt Penilaian Mudah
+#### Prompt Penilaian Ringkas
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Simpan pasangan (`answer`, `rating`) untuk membina graf kualiti sejarah.
+Kekalkan (`answer`, `rating`) pasangan untuk membina graf kualiti sejarah.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

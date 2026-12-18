@@ -1,38 +1,38 @@
 # Foundry Local 作為工具整合
 
-一個全面的框架，用於將 Microsoft Foundry Local 作為可調用工具整合到更大的應用程式中，遵循 Microsoft 官方的基於工具的 AI 整合模式。
+一套全面的架構，用於將 Microsoft Foundry Local 整合為可呼叫工具，並在大型應用程式中使用，遵循 Microsoft 官方的工具型 AI 整合模式。
 
-## 概述
+## 概覽
 
-此範例展示如何將 Foundry Local 模型作為可重用工具，整合到現有的應用程式、工作流程和開發環境中。它展示了 Microsoft 推薦的工具整合和函數調用模式。
+此範例展示如何將 Foundry Local 模型公開為可重複使用的工具，以便整合至現有應用程式、工作流程及開發環境。此範例展示 Microsoft 建議的工具整合和函式呼叫模式。
 
 ## 核心概念
 
-### 🔧 **工具優先架構**
-- Foundry Local 模型作為可調用函數
-- 標準化的工具介面和結構
-- 與現有代碼庫的無縫整合
-- 類型安全的工具定義和驗證
+### 🔧 <strong>以工具為先的架構</strong>
+- 將 Foundry Local 模型作為可呼叫函式
+- 標準化工具介面和結構描述
+- 與現有程式碼庫無縫整合
+- 具型別安全的工具定義和驗證
 
-### ⚡ **函數調用模式**
-- Microsoft Foundry Local 的函數調用實現
-- 與 OpenAI 相容的工具定義
+### ⚡ <strong>函式呼叫模式</strong>
+- Microsoft Foundry Local 函式呼叫實作
+- 相容 OpenAI 的工具定義
 - 自動參數驗證和轉換
-- 錯誤處理和響應格式化
+- 錯誤處理和回應格式
 
-### 🔌 **整合框架**
-- **LangChain 整合**：原生 LangChain 工具支援
-- **Semantic Kernel**：Microsoft Semantic Kernel 函數
-- **REST API**：基於 HTTP 的工具端點
-- **CLI 工具**：命令行介面整合
-- **Jupyter Notebooks**：互動式開發工具
+### 🔌 <strong>整合框架</strong>
+- **LangChain 整合**: 原生 LangChain 工具支援
+- **Semantic Kernel**: Microsoft Semantic Kernel 函式
+- **REST API**: 基於 HTTP 的工具端點
+- **CLI 工具**: 命令列介面整合
+- **Jupyter Notebooks**: 互動式開發工具
 
-### 🎯 **使用案例模式**
-- 代碼分析和生成工具
+### 🎯 <strong>使用案例模式</strong>
+- 程式碼分析和生成工具
 - 內容處理和摘要
-- 數據分析和可視化
-- 研究和信息檢索
-- 決策支持系統
+- 資料分析和視覺化
+- 研究和資訊檢索
+- 決策支援系統
 
 ## 架構
 
@@ -69,20 +69,20 @@
 ## 先決條件
 
 ### 系統需求
-- **Python**：3.9+，支援 asyncio
-- **Node.js**：v18+（用於 JavaScript 整合）
-- **記憶體**：建議 12GB+
-- **存儲**：10GB+ 用於模型和工具
+- **Python**: 3.11–3.13，支援 asyncio
+- **Node.js**: v18+ (適用於 JavaScript 整合)
+- <strong>記憶體</strong>: 建議 12GB 以上
+- <strong>儲存空間</strong>: 模型和工具需 10GB 以上
 
 ### 核心依賴項
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### 特定框架依賴項
+### 框架專屬依賴項
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## 快速入門
 
-### 1. 基本工具創建
+### 1. 建立基本工具
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. REST API 整合
@@ -226,7 +230,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 
 ## 核心工具模式
 
-### 1. 基於函數的工具
+### 1. 基於函式的工具
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. 基於類的工具
+### 2. 基於類別的工具
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. 流式工具
+### 3. 串流工具
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### LangChain 整合
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Semantic Kernel 整合
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### 命令行整合
+### 命令列整合
 ```python
 import typer
 from rich.console import Console
@@ -561,7 +556,7 @@ if __name__ == "__main__":
     app()
 ```
 
-## 高級模式
+## 進階模式
 
 ### 1. 工具組合
 ```python
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. 上下文感知工具
+### 2. 情境感知工具
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. 工具鏈接
+### 3. 工具串接
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,7 +625,7 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## 性能優化
+## 效能最佳化
 
 ### 1. 快取策略
 ```python
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. 模型池管理
+### 模型集區管理
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. 批量處理
+### 3. 批次處理
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## 監控和可觀察性
+## 監控和可觀測性
 
 ### 1. 工具指標
 ```python
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. 健康監控
+### 2. 健康狀況監控
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. 使用分析
+### 3. 使用狀況分析
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -737,46 +732,50 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 ## 學習成果
 
-完成此範例後，您將了解：
+完成此範例後，你將了解：
 
-1. **工具整合模式**
-   - 基於函數和基於類的工具設計
+1. <strong>工具整合模式</strong>
+   - 基於函式和基於類別的工具設計
    - Microsoft Foundry Local 整合模式
-   - 結構驗證和類型安全
-   - 錯誤處理和恢復
+   - 結構描述驗證和型別安全
+   - 錯誤處理和復原
 
-2. **框架整合**
+2. <strong>框架整合</strong>
    - LangChain 工具開發
-   - Semantic Kernel 函數整合
+   - Semantic Kernel 函式整合
    - REST API 框架整合
    - CLI 應用程式開發
 
-3. **生產考量**
-   - 性能優化策略
+3. <strong>正式環境注意事項</strong>
+   - 效能最佳化策略
    - 快取和資源管理
-   - 監控和可觀察性
+   - 監控和可觀測性
    - 安全性和驗證
 
-4. **高級工具模式**
-   - 工具組合和鏈接
-   - 上下文感知處理
-   - 批量和流式操作
-   - 自定義整合開發
+4. <strong>進階工具模式</strong>
+   - 工具組合和串接
+   - 情境感知處理
+   - 批次和串流作業
+   - 自訂整合開發
 
-## 下一步
+## 後續步驟
 
-- **整合專案**：使用您偏好的框架構建自定義整合
-- **工具開發**：為您的領域創建專業化工具
-- **性能調整**：針對您的特定使用案例進行優化
-- **生產部署**：將工具擴展至企業級使用
+- <strong>整合專案</strong>: 使用你偏好的框架建置自訂整合
+- <strong>工具開發</strong>: 為你的領域建立專用工具
+- <strong>效能調校</strong>: 針對你的特定使用案例進行最佳化
+- <strong>正式環境部署</strong>: 擴充工具以供企業使用
 
 ## 貢獻
 
-請參閱主倉庫指南以獲取貢獻指示。
+如需貢獻指引，請參閱主要儲存庫的指南。
 
 ## 授權
 
-此範例遵循 Microsoft Foundry Local 專案的相同授權條款。
+此範例採用與 Microsoft Foundry Local 專案相同的授權。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

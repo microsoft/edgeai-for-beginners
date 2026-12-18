@@ -1,21 +1,21 @@
-# Ghid de Integrare Open WebUI + Foundry Local
+# Ghid de integrare Open WebUI + Foundry Local
 
-Acest ghid explică cum să conectezi Open WebUI la Microsoft Foundry Local pentru o interfață profesională asemănătoare ChatGPT, alimentată de modelele tale AI locale.
+Acest ghid arată cum să conectezi Open WebUI la Microsoft Foundry Local pentru a obține o interfață profesională, asemănătoare cu ChatGPT, bazată pe modelele AI locale.
 
-## Prezentare Generală
+## Prezentare generală
 
-Open WebUI oferă o interfață modernă și prietenoasă pentru chat, care se poate conecta la orice API compatibil cu OpenAI. Prin conectarea la Foundry Local, obții:
+Open WebUI oferă o interfață de chat modernă și ușor de utilizat, care se poate conecta la orice API compatibil cu OpenAI. Conectându-l la Foundry Local, beneficiezi de:
 
-- **Interfață Profesională**: O interfață asemănătoare ChatGPT, cu un design modern
-- **Confidențialitate Locală**: Toate procesările au loc pe dispozitivul tău
-- **Schimbare de Model**: Comutare ușoară între diferite modele locale
-- **Istoric Conversații**: Istoric de chat persistent și context
-- **Încărcare Fișiere**: Capacități de analiză a documentelor și procesare fișiere
-- **Personaje Personalizate**: Promptere de sistem și personalizare de rol
+- **Interfață profesională**: Interfață asemănătoare cu ChatGPT, cu un design modern
+- **Confidențialitate locală**: Toată procesarea are loc pe dispozitivul tău
+- **Comutarea între modele**: Comutare simplă între diferite modele locale
+- **Istoricul conversațiilor**: Istoric persistent al conversațiilor și context
+- **Încărcarea fișierelor**: Capacități de analiză a documentelor și procesare a fișierelor
+- **Personalități personalizate**: Solicitări de sistem și personalizarea rolurilor
 
-## Cerințe Prealabile
+## Cerințe preliminare
 
-### Software Necesar
+### Software necesar
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,23 +25,23 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### Încărcarea unui Model
+### Încarcă un model
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Configurare Rapidă (Recomandată)
+## Configurare rapidă (Recomandată)
 
 ### Pasul 1: Rulează Open WebUI cu Docker
 
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,47 +64,47 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Pasul 2: Configurare Inițială
+### Pasul 2: Configurarea inițială
 
-1. **Deschide Browserul**: Accesează `http://localhost:3000`
-2. **Creează Cont**: Configurează utilizatorul admin (primul utilizator devine admin)
-3. **Verifică Conexiunea**: Modelele ar trebui să apară automat în meniul dropdown
+1. **Deschide browserul**: Navighează la `http://localhost:3000`
+2. **Creează un cont**: Configurează utilizatorul administrator (primul utilizator devine administrator)
+3. **Verifică conexiunea**: Modelele ar trebui să apară automat în lista derulantă
 
-### Pasul 3: Testează Conexiunea
+### Pasul 3: Testează conexiunea
 
-1. Selectează modelul din meniul dropdown (ex.: "phi-4-mini")
-2. Scrie un mesaj de test: "Salut! Poți să te prezinți?"
-3. Ar trebui să vezi un răspuns transmis în timp real de modelul local
+1. Selectează modelul din lista derulantă (de exemplu, „qwen3-0.6b”)
+2. Tastează un mesaj de test: „Salut! Te poți prezenta?”
+3. Ar trebui să vezi un răspuns în flux de la modelul tău local
 
-## Configurare Avansată
+## Configurare avansată
 
-### Variabile de Mediu
+### Variabile de mediu
 
-| Variabilă | Scop | Implicit | Exemplu |
-|-----------|------|----------|---------|
-| `OPENAI_API_BASE_URL` | Endpoint Foundry Local | - | `http://host.docker.internal:51211/v1` |
+| Variabilă | Scop | Valoare implicită | Exemplu |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Punct final Foundry Local | - | `http://host.docker.internal:<port>/v1` |
 | `OPENAI_API_KEY` | Cheie API (necesară, dar neutilizată local) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Cheie de criptare sesiune | generată automat | `your-secret-key` |
-| `ENABLE_SIGNUP` | Permite înregistrarea de utilizatori noi | `True` | `False` |
+| `WEBUI_SECRET_KEY` | Cheie de criptare a sesiunii | generată automat | `your-secret-key` |
+| `ENABLE_SIGNUP` | Permite înregistrarea utilizatorilor noi | `True` | `False` |
 
-### Configurare Manuală (Alternativă)
+### Configurare manuală (Alternativă)
 
 Dacă variabilele de mediu nu funcționează, configurează manual:
 
-1. **Deschide Setări**: Click pe Setări (iconița roată)
+1. **Deschide Setări**: Apasă pe Setări (pictograma rotiță)
 2. **Navighează la Conexiuni**: Setări → Conexiuni → OpenAI
-3. **Setează Detaliile API**:
-   - URL Bază API: `http://host.docker.internal:51211/v1`
+3. **Setează detaliile API**:
+   - Adresa URL de bază API: `http://host.docker.internal:<port>/v1`
    - Cheie API: `foundry-local-key` (orice valoare funcționează)
-4. **Salvează și Testează**: Click pe "Salvează", apoi testează cu un model
+4. **Salvează și testează**: Apasă pe „Salvează”, apoi testează cu un model
 
-### Stocare Persistentă a Datelor
+### Stocare persistentă a datelor
 
 Pentru a păstra conversațiile și setările:
 
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 ## Depanare
 
-### Probleme de Conexiune
+### Probleme de conexiune
 
-**Problemă**: "Conexiune refuzată" sau modelele nu se încarcă
+**Problemă**: "Conexiunea a fost refuzată” sau modelele nu se încarcă
 
 **Soluții**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -144,63 +144,63 @@ docker logs open-webui
 docker restart open-webui
 ```
 
-### Modelul Nu Apare
+### Modelul nu apare
 
-**Problemă**: Open WebUI nu afișează modele în meniul dropdown
+**Problemă**: Open WebUI nu afișează niciun model în lista derulantă
 
-**Pași de Depanare**:
+**Pași de depanare**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Rezolvare**: Asigură-te că modelul este încărcat corect:
+**Remediere**: Asigură-te că modelul este încărcat corect:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Probleme de Rețea Docker
+### Probleme cu rețeaua Docker
 
 **Problemă**: `host.docker.internal` nu se rezolvă
 
-**Soluție Windows**:
+**Soluție pentru Windows**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Alternativă**: Găsește IP-ul mașinii tale:
+**Alternativă**: Află adresa IP a mașinii tale:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### Probleme de Performanță
+### Probleme de performanță
 
-**Răspunsuri Lente**:
-1. Verifică dacă modelul folosește accelerare GPU: `foundry service ps`
-2. Asigură-te că ai suficiente resurse de sistem (RAM/memorie GPU)
+**Răspunsuri lente**:
+1. Verifică dacă modelul folosește accelerarea GPU: `foundry model ls`
+2. Verifică dacă resursele sistemului sunt suficiente (RAM/memoria GPU)
 3. Ia în considerare utilizarea unui model mai mic pentru testare
 
-**Probleme de Memorie**:
+**Probleme de memorie**:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -209,60 +209,60 @@ docker stats open-webui
 docker restart open-webui
 ```
 
-## Ghid de Utilizare
+## Ghid de utilizare
 
-### Chat de Bază
+### Chat de bază
 
-1. **Selectează Modelul**: Alege din meniul dropdown (afișează modelele Foundry Local)
-2. **Scrie Mesajul**: Folosește câmpul de text din partea de jos
-3. **Trimite**: Apasă Enter sau click pe butonul de trimitere
-4. **Vizualizează Răspunsul**: Vezi răspunsul transmis în timp real
+1. **Selectează modelul**: Alege din lista derulantă (afișează modelele Foundry Local)
+2. **Tastează mesajul**: Folosește câmpul de introducere a textului din partea de jos
+3. **Trimite**: Apasă Enter sau fă clic pe butonul Trimite
+4. **Vezi răspunsul**: Vezi răspunsul în flux, în timp real
 
-### Funcționalități Avansate
+### Funcții avansate
 
-**Încărcare Fișiere**:
-1. Click pe iconița agrafă
-2. Încarcă documentul (PDF, TXT, etc.)
+**Încărcarea fișierelor**:
+1. Fă clic pe pictograma agrafă
+2. Încarcă un document (PDF, TXT etc.)
 3. Pune întrebări despre conținut
-4. Modelul va analiza și răspunde pe baza documentului
+4. Modelul va analiza documentul și va răspunde pe baza lui
 
-**Promptere Personalizate**:
+**Solicitări de sistem personalizate**:
 1. Setări → Personalizare
-2. Configurează un prompt de sistem personalizat
-3. Creează o personalitate/comportament AI consistent
+2. Setează o solicitare de sistem personalizată
+3. Creează o personalitate AI și un comportament/comportament
 
-**Gestionarea Conversațiilor**:
-- **Chat Nou**: Click pe "+" pentru a începe o conversație nouă
-- **Istoric Chat**: Accesează conversațiile anterioare din bara laterală
-- **Export**: Descarcă istoricul conversațiilor ca text/JSON
+**Gestionarea conversațiilor**:
+- **Chat nou**: Fă clic pe „+” pentru a începe o conversație nouă
+- **Istoricul chatului**: Accesează conversațiile anterioare din bara laterală
+- **Exportă**: Descarcă istoricul chatului ca text/JSON
 
-**Comparare Modele**:
-1. Deschide mai multe tab-uri de browser cu același Open WebUI
-2. Selectează modele diferite în fiecare tab
-3. Compară răspunsurile la aceleași promptere
+**Compararea modelelor**:
+1. Deschide mai multe file de browser cu același Open WebUI
+2. Selectează modele diferite în fiecare filă
+3. Compară răspunsurile la aceleași solicitări
 
-### Modele de Integrare
+### Modele de integrare
 
-**Flux de Lucru pentru Dezvoltare**:
+**Flux de lucru pentru dezvoltare**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## Implementare în Producție
+## Implementare în producție
 
-### Configurare Securizată
+### Configurare securizată
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Configurare Multi-Utilizator
+### Configurare pentru mai mulți utilizatori
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Monitorizare și Logare
+### Monitorizare și înregistrare în jurnal
 
 ```cmd
 # View real-time logs
@@ -325,28 +325,32 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## Pași Următori
+## Pașii următori
 
-### Idei de Îmbunătățire
+### Idei de îmbunătățire
 
-1. **Modele Personalizate**: Adaugă modele proprii fine-tunate în Foundry Local
+1. **Modele personalizate**: Adaugă propriile modele ajustate fin în Foundry Local
 2. **Integrare API**: Conectează-te la API-uri externe prin funcțiile Open WebUI
-3. **Procesare Documente**: Configurează pipeline-uri avansate RAG
-4. **Multi-Modal**: Configurează modele de viziune pentru analiza imaginilor
+3. **Procesarea documentelor**: Configurează fluxuri RAG avansate
+4. **Multimodal**: Configurează modele de viziune pentru analiza imaginilor
 
-### Considerații de Scalare
+### Considerații privind scalarea
 
-- **Balansare Sarcini**: Instanțe multiple Foundry Local în spatele unui proxy invers
-- **Rutare Modele**: Modele diferite pentru cazuri de utilizare diferite
-- **Gestionare Resurse**: Optimizare memorie GPU pentru utilizatori simultani
-- **Strategie de Backup**: Backup regulat al datelor conversațiilor și configurațiilor
+- **Echilibrarea încărcării**: Mai multe instanțe Foundry Local în spatele unui proxy invers
+- **Rutarea modelelor**: Modele diferite pentru cazuri de utilizare diferite
+- **Gestionarea resurselor**: Optimizarea memoriei GPU pentru utilizatori simultani
+- **Strategie de backup**: Backup regulat al datelor conversațiilor și al configurațiilor
 
 ## Referințe
 
-- [Documentație Open WebUI](https://docs.openwebui.com/)
-- [Repository GitHub Open WebUI](https://github.com/open-webui/open-webui)
-- [Documentație Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Ghid Instalare Docker](https://docs.docker.com/get-docker/)
+- [Documentația Open WebUI](https://docs.openwebui.com/)
+- [Depozitul GitHub Open WebUI](https://github.com/open-webui/open-webui)
+- [Documentația Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Ghid de instalare Docker](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -12,28 +12,25 @@
 
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
-- **Foundry Local**: ഇൻസ്റ്റാൾ ചെയ്ത് PATH-ൽ ലഭ്യമായിരിക്കണം
-- **Python**: 3.8 അല്ലെങ്കിൽ അതിനുശേഷം
-- **മോഡൽ**: Foundry Local-ൽ ലോഡ് ചെയ്ത മോഡൽ (ഉദാ., `phi-4-mini`)
+- **Foundry Local**: ഇൻസ്റ്റാൾ ചെയ്തതും PATH-ൽ ലഭ്യവുമാണ്
+- **Python**: 3.11–3.13 (പങ്കിട്ട Module08 ആവശ്യകതകൾ)
+- **മോഡൽ**: Foundry Local-ൽ ലഭ്യമായ ഒരു മോഡൽ അപരനാമം (default: `qwen3-0.6b`)
 
 ## ഇൻസ്റ്റലേഷൻ
 
-1. **Python പരിസ്ഥിതി സജ്ജമാക്കുക:**
+1. **Python പരിസ്ഥിതി സജ്ജീകരിക്കുക:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **ആവശ്യമായ പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക:**
+2. **ആശ്രിതത്വങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local സർവീസ് ആരംഭിച്ച് മോഡൽ ലോഡ് ചെയ്യുക:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **ഒരു മോഡൽ തിരഞ്ഞെടുക്കുക (ഐച്ഛികം):** ഇങ്ങനെ സജ്ജമാക്കുക `MODEL` ഒരു Foundry Local കാറ്റലോഗ് അപരനാമത്തിലേക്ക്. SDK അത് ഡൗൺലോഡ് ചെയ്ത് ലോഡ് ചെയ്യുന്നു.
 
 ## ഉപയോഗം
 
@@ -43,19 +40,19 @@
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+ക്ലൗഡ് പാത പൊതുവായി ലഭ്യമായ Microsoft Foundry Models v1 API-യിൽ
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; തീയതി ചേർത്ത API-version ക്രമീകരണം ആവശ്യമില്ല.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
@@ -67,65 +64,49 @@ python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ശരിയായ സർവീസ് മാനേജ്മെന്റിനായി ഔദ്യോഗിക Foundry Local SDK ഉപയോഗിക്കുന്നു:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ഫൗണ്ട്രി ലോക്കൽ ആരംഭിക്കുക
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# OpenAI ക്ലയന്റ് ക്രമീകരിക്കുക
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+# Initialize Foundry Local
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### പിശക് കൈകാര്യം ചെയ്യൽ
 
-മാനുവൽ കോൺഫിഗറേഷനിലേക്ക് ഫാൾബാക്ക് ഉള്ള ശക്തമായ പിശക് കൈകാര്യം ചെയ്യൽ:
-- സ്വയം സർവീസ് കണ്ടെത്തൽ
-- SDK ലഭ്യമല്ലെങ്കിൽ സുഖപ്രദമായ ഡിഗ്രേഡേഷൻ
-- പ്രശ്നപരിഹാരത്തിനായി വ്യക്തമായ പിശക് സന്ദേശങ്ങൾ
+മാതൃക മോഡൽ ലോഡിംഗും അഭ്യർത്ഥനയുമായി ബന്ധപ്പെട്ട പിശകുകളും റിപ്പോർട്ട് ചെയ്യുന്നു. എൻഡ്‌പോയിന്റും കീയും ക്രമീകരിച്ചിരിക്കുമ്പോൾ Azure OpenAI ലഭ്യമായിരിക്കും.
 
 ## പരിസ്ഥിതി വ്യത്യാസങ്ങൾ
 
-| വ്യത്യാസം | വിവരണം | ഡീഫോൾട്ട് | ആവശ്യമാണ് |
+| വേരിയബിൾ | വിവരണം | സ്ഥിരസ്ഥിതി | ആവശ്യമാണ് |
 |----------|-------------|---------|----------|
-| `MODEL` | മോഡൽ ആലിയാസ് അല്ലെങ്കിൽ പേര് | `phi-4-mini` | ഇല്ല |
-| `BASE_URL` | Foundry Local അടിസ്ഥാന URL | `http://localhost:8000` | ഇല്ല |
-| `API_KEY` | API കീ (സാധാരണ പ്രാദേശികത്തിന് ആവശ്യമില്ല) | `""` | ഇല്ല |
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI എൻഡ്‌പോയിന്റ് | - | Azure-ക്കായി |
-| `AZURE_OPENAI_API_KEY` | Azure OpenAI API കീ | - | Azure-ക്കായി |
-| `AZURE_OPENAI_API_VERSION` | Azure API പതിപ്പ് | `2024-08-01-preview` | ഇല്ല |
+| `MODEL` | Foundry Local അപരനാമം അല്ലെങ്കിൽ Azure വിന്യാസത്തിന്റെ പേര് | `qwen3-0.6b` | ഇല്ല |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI റിസോഴ്‌സ് എൻഡ്‌പോയിന്റ്, ഇതില്ലാതെ `/openai/v1/` | - | Azure-നായി |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API കീ | - | Azure-നായി |
 
 ## പ്രശ്നപരിഹാരം
 
 ### സാധാരണ പ്രശ്നങ്ങൾ
 
-1. **"Foundry SDK ഉപയോഗിക്കാൻ കഴിഞ്ഞില്ല" മുന്നറിയിപ്പ്:**
-   - foundry-local-sdk ഇൻസ്റ്റാൾ ചെയ്യുക: `pip install foundry-local-sdk`
-   - അല്ലെങ്കിൽ മാനുവൽ കോൺഫിഗറേഷനായി പരിസ്ഥിതി വ്യത്യാസങ്ങൾ സജ്ജമാക്കുക
+1. **SDK ഇറക്കുമതി പിശക്:** പിൻ ചെയ്‌ത Module08 ആവശ്യകതകൾ ഇൻസ്റ്റാൾ ചെയ്യുക.
 
 2. **കണക്ഷൻ നിരസിച്ചു:**
-   - Foundry Local പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക: `foundry service status`
-   - മോഡൽ ലോഡ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക: `foundry service ps`
+   - തിരഞ്ഞെടുത്ത കാറ്റലോഗ് അപരനാമം ലഭ്യമാണെന്നും ലോക്കൽ റൺടൈം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെന്നും ഉറപ്പാക്കുക.
 
-3. **മോഡൽ കണ്ടെത്താനായില്ല:**
-   - ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക: `foundry model list`
-   - മോഡൽ ലോഡ് ചെയ്യുക: `foundry model run phi-4-mini`
+3. **മോഡൽ കണ്ടെത്തിയില്ല:**
+   - ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക: `foundry model ls`
+   - ഈ അപരനാമം പരിശോധിക്കുക `manager.catalog.list_models()` തുടർന്ന് ഡൗൺലോഡ് വീണ്ടും ശ്രമിക്കുക.
 
 ### സ്ഥിരീകരണം
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## റഫറൻസുകൾ
@@ -138,6 +119,6 @@ curl http://localhost:8000/v1/models
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രം ചെയ്ത വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കണം. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

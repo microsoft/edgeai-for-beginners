@@ -14,18 +14,18 @@ Linganisheni Miundo Mikubwa ya Lugha (LLMs) na Miundo Midogo ya Lugha (SLMs) kwa
 
 ## Mahitaji ya Awali
 
-- Kikao cha 1–3 kimekamilika
-- `chainlit` imewekwa (tayari kwenye `requirements.txt` kwa Module08)
-- Kivinjari chenye uwezo wa WebGPU (Edge / Chrome ya hivi karibuni kwenye Windows 11)
-- Foundry Local inafanya kazi (`foundry service status`)
+- Vipindi 1–3 vimekamilika
+- `chainlit` imesakinishwa (tayari ndani ya `requirements.txt` kwa Module08)
+- Kivinjari kinachotumia WebGPU (Edge / Chrome ya hivi karibuni kwenye Windows 11)
+- Foundry Local inaendeshwa (`foundry server status`)
 
 ### Vidokezo vya Mifumo Mbalimbali
 
 Windows bado ni mazingira lengwa. Kwa watengenezaji wa macOS wanaosubiri binaries za asili:
-1. Endesha Foundry Local kwenye VM ya Windows 11 (Parallels / UTM) AU workstation ya mbali ya Windows.
-2. Fungua huduma (bandari ya kawaida 5273) na weka kwenye macOS:
+1. Endesha Foundry Local kwenye VM ya Windows 11 (Parallels / UTM) AU kituo cha kazi cha Windows cha mbali.
+2. Fichua huduma kwenye mtandao unaoaminika pekee, tumia URL inayoonyeshwa na `foundry server status`, na uweke endpoint kwenye macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. Tumia hatua zile zile za mazingira ya Python kama vikao vya awali.
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### 1. Linganisha Phi (SLM) dhidi ya GPT-OSS-20B (LLM) (Dakika 6)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Fuatilia: kina cha majibu, usahihi wa ukweli, utajiri wa mtindo, ucheleweshaji.
@@ -79,10 +79,10 @@ Rekebisha mwanzo `04-webgpu-inference` (unda `samples/04-cutting-edge/webgpu_dem
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -108,6 +108,7 @@ Mfano mdogo `samples/04-cutting-edge/chainlit_app.py`:
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -262,6 +279,6 @@ Tumia muundo wa kipimo thabiti kwenye mifano kwa kulinganisha kwa usawa.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,56 +1,62 @@
-# Sessioon 1: Alustamine Foundry Localiga
+# 1. sessioon: Foundry Localiga alustamine
 
-## Kokkuvõte
+## Ülevaade
 
-Õpi paigaldama, seadistama ja käivitama oma esimesi AI-mudeleid, kasutades Microsoft Foundry Locali. See praktiline sessioon pakub samm-sammulist juhendit lokaalse inferentsi kohta, alates paigaldamisest kuni esimese vestlusrakenduse loomiseni, kasutades mudeleid nagu Phi-4, Qwen ja DeepSeek.
+Õppige installima, konfigureerima ja käivitama oma esimesi tehisintellekti mudeleid Microsoft Foundry Locali abil. See praktiline sessioon tutvustab samm-sammult kohalikku järeldamist alates installimisest kuni esimese vestlusrakenduse loomiseni, kasutades selliseid mudeleid nagu Phi-4, Qwen ja DeepSeek.
+
+**Väljalaske olek:** Foundry Local on GA-toode, kuid praegune Python SDK
+pakett on PyPI-s klassifitseeritud Alpha-ks ja CLI on Preview. See töötuba
+kasutab näidetes praegust SDK paketti; enne nende liideste [paketi olekut](https://pypi.org/project/foundry-local-sdk/)
+ja [CLI elutsüklit](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+tootmiskeskkonnas kasutamist kontrollige.
 
 ## Õpieesmärgid
 
-Sessiooni lõpuks oskad:
+Selle sessiooni lõpuks oskate:
 
-- **Paigaldada ja seadistada**: Seadista Foundry Local ja kontrolli paigaldamise õigsust
-- **Valdada CLI operatsioone**: Kasuta Foundry Local CLI-d mudelite haldamiseks ja juurutamiseks
-- **Käivitada oma esimese mudeli**: Juuruta ja suhtle lokaalse AI-mudeliga
-- **Luua vestlusrakenduse**: Koosta lihtne vestlusrakendus, kasutades Foundry Local Python SDK-d
-- **Mõista lokaalse AI olemust**: Saada ülevaade lokaalsest inferentsist ja mudelite haldamisest
+- **Installimine ja konfigureerimine**: Seadistada Foundry Locali ja kontrollida installi korrektsust
+- **CLI toimingute valdamine**: Kasutada Foundry Locali CLI-d mudelite haldamiseks ja juurutamiseks
+- **Esimese mudeli käivitamine**: Juurutada kohalik tehisintellekti mudel ja sellega suhelda
+- **Vestlusrakenduse loomine**: Luua Foundry Locali Python SDK abil lihtne vestlusrakendus
+- **Kohaliku tehisintellekti mõistmine**: Mõista kohaliku järeldamise ja mudelite haldamise põhialuseid
 
 ## Eeltingimused
 
 ### Süsteeminõuded
 
 - **Windows**: Windows 11 (22H2 või uuem) VÕI **macOS**: macOS 11+ (piiratud tugi)
-- **RAM**: Minimaalselt 8GB, soovitatavalt 16GB+
-- **Salvestusruum**: Vähemalt 10GB vaba ruumi mudelite jaoks
-- **Python**: Paigaldatud versioon 3.10 või uuem
-- **Administraatoriõigused**: Vajalikud paigaldamiseks
+- **RAM**: Vähemalt 8 GB, soovitatavalt 16 GB või rohkem
+- **Salvestusruum**: Mudelite jaoks vähemalt 10 GB vaba ruumi
+- **Python**: Installitud versioon 3.11 või uuem
+- **Administraatori juurdepääs**: Installimiseks on vaja administraatoriõigusi
 
 ### Arenduskeskkond
 
-- Visual Studio Code koos Python laiendusega (soovitatav)
-- Juurdepääs käsureale (PowerShell Windowsis, Terminal macOS-is)
-- Git repositooriumide kloonimiseks (valikuline)
+- Visual Studio Code koos Pythoni laiendiga (soovitatav)
+- Juurdepääs käsureale (Windowsis PowerShell, macOS-is Terminal)
+- Git hoidlate kloonimiseks (valikuline)
 
-## Töötuba (30 minutit)
+## Töötoa kava (30 minutit)
 
-### Samm 1: Foundry Locali paigaldamine (5 minutit)
+### 1. samm: Foundry Locali installimine (5 minutit)
 
-#### Paigaldamine Windowsis
+#### Windowsi installimine
 
-Paigalda Foundry Local, kasutades Windowsi pakihaldurit:
+Installige Foundry Local Windowsi paketihalduri abil:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-Alternatiiv: Laadi otse alla [Microsoft Learnist](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+Alternatiiv: laadige otse alla aadressilt [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### Paigaldamine macOS-is (piiratud tugi)
+#### macOS-i installimine (Piiratud tugi)
 
-> [!NOTE] 
-> macOS-i tugi on hetkel eelvaates. Kontrolli ametlikku dokumentatsiooni, et saada värskeimat infot.
+> [!NOTE]
+> macOS-i tugi on praegu eelvaates. Uusima saadavuse kohta vaadake ametlikku dokumentatsiooni.
 
-Kui saadaval, paigalda Homebrew abil:
+Kui see on saadaval, installige Homebrew abil:
 
 ```bash
 # If Homebrew formula is available
@@ -64,12 +70,12 @@ sudo ./install.sh
 ```
 
 **Alternatiiv macOS-i kasutajatele:**
-- Kasuta Windows 11 virtuaalmasinat (Parallels/UTM) ja järgi Windowsi juhiseid
-- Käivita konteineris, kui saadaval, ja konfigureeri `FOUNDRY_LOCAL_ENDPOINT`
+- Kasutage Windows 11 virtuaalmasinat (Parallels/UTM) ja järgige Windowsi juhiseid
+- Käivitage võimaluse korral konteineris ja seadistage see `FOUNDRY_LOCAL_ENDPOINT`
 
-### Samm 2: Paigaldamise kontrollimine (3 minutit)
+### 2. samm: installi kontrollimine (3 minutit)
 
-Pärast paigaldamist taaskäivita terminal ja kontrolli, kas Foundry Local töötab:
+Pärast installimist taaskäivitage terminal ja kontrollige, kas Foundry Local töötab:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-Oodatav väljund peaks näitama versiooni infot ja saadaval olevaid käske.
+Oodatav väljund peaks kuvama versiooniteavet ja saadaolevaid käske.
 
-### Samm 3: Python keskkonna seadistamine (5 minutit)
+### 3. samm: Pythoni keskkonna seadistamine (5 minutit)
 
-Loo selle töötoa jaoks eraldi Python keskkond:
+Looge selle töötoa jaoks eraldi Pythoni keskkond:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,108 +114,117 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Samm 4: Käivita oma esimene mudel (7 minutit)
+### 4. samm: esimese mudeli käivitamine (7 minutit)
 
-Nüüd käivitame oma esimese AI-mudeli lokaalselt!
+Nüüd käivitame esimese tehisintellekti mudeli kohalikult!
 
-#### Alusta Phi-4 Mini mudeliga (soovitatav esimene mudel)
+#### Alustage Phi-4 Miniga (Soovitatav esimene mudel)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> See käsk laadib mudeli alla (esmakordsel kasutamisel) ja käivitab Foundry Local teenuse automaatselt.
+> See käsk laadib mudeli alla (esimesel korral) ja käivitab Foundry Locali teenuse automaatselt.
 
-#### Kontrolli, mis töötab
+#### Kontrollige, mis töötab
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
 ```
 
-#### Proovi erinevaid mudeleid
+#### Proovige teisi mudeleid
 
-Kui phi-4-mini töötab, katseta teisi mudeleid:
+Kui phi-4-mini töötab, katsetage ka teisi mudeleid:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### Samm 5: Loo oma esimene vestlusrakendus (10 minutit)
+### 5. samm: esimese vestlusrakenduse loomine (10 minutit)
 
-Nüüd loome Python rakenduse, mis kasutab just käivitatud mudeleid.
+Nüüd loome Pythoni rakenduse, mis kasutab äsja käivitatud mudeleid.
 
-#### Loo vestluse skript
+#### Vestlusskripti loomine
 
-Loo uus fail nimega `my_first_chat.py` (või kasuta etteantud näidist):
+Looge uus fail nimega `my_first_chat.py` (või kasutage kaasasolevat näidet):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Seotud näited**: Täpsemaks kasutamiseks vaata:
+> **Seotud näited**: Täpsemat kasutust vaadake siit:
 >
-> - **Python näidis**: `Workshop/samples/session01/chat_bootstrap.py` - Sisaldab voogesituse vastuseid ja veakäsitlust
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktiivne versioon koos detailsete selgitustega
+> - **Pythoni näidis**: `Workshop/samples/session01/chat_bootstrap.py` - Sisaldab voogvastuseid ja veakäsitlust
+> - **Jupyteri märkmik**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktiivne versioon üksikasjalike selgitustega
 
-#### Testi oma vestlusrakendust
+#### Vestlusrakenduse testimine
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Alternatiiv: Kasuta otse etteantud näidiseid
+Alternatiiv: kasutage kaasasolevaid näiteid otse
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,51 +271,51 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-Või avasta interaktiivset märkmikku
-Ava Workshop/notebooks/session01_chat_bootstrap.ipynb VS Code'is
+Või tutvuge interaktiivse märkmikuga
+Avage töötoa/notebooks/session01_chat_bootstrap.ipynb VS Code'is
 
-Proovi neid näitevestlusi:
+Proovige neid näidisvestlusi:
 
-- "Mis on Microsoft Foundry Local?"
-- "Loetle 3 eelist AI-mudelite lokaalsel käitamisel"
-- "Aita mul mõista edge AI-d"
+- „Mis on Microsoft Foundry Local?”
+- „Loetle 3 eelist, mida annab tehisintellekti mudelite kohalik käitamine”
+- „Aita mul mõista servatehisintellekti”
 
-## Mida oled saavutanud
+## Mida saavutasite
 
-Palju õnne! Oled edukalt:
+Palju õnne! Olete edukalt:
 
-1. ✅ **Paigaldanud Foundry Locali** ja kontrollinud selle toimimist
-2. ✅ **Käivitanud oma esimese AI-mudeli** (phi-4-mini) lokaalselt
-3. ✅ **Testinud erinevaid mudeleid** käsureal
-4. ✅ **Loonud vestlusrakenduse**, mis ühendub sinu lokaalse AI-ga
-5. ✅ **Kogenud lokaalse AI inferentsi**, ilma pilveteenusteta
+1. ✅ **installinud Foundry Locali** ja kontrollinud, et see töötab
+2. ✅ **käivitanud oma esimese tehisintellekti mudeli** (qwen3-0.6b) kohalikult
+3. ✅ **testinud erinevaid mudeleid** käsurea kaudu
+4. ✅ **loonud vestlusrakenduse** mis loob ühenduse teie kohaliku tehisintellektiga
+5. ✅ **kogenud kohalikku tehisintellekti järeldamist** ilma pilveteenustest sõltumata
 
-## Mis toimus
+## Toimunu mõistmine
 
-### Lokaalne AI inferents
+### Kohalik tehisintellekti järeldamine
 
-- Sinu AI-mudelid töötavad täielikult sinu arvutis
+- Teie tehisintellekti mudelid töötavad täielikult teie arvutis
 - Andmeid ei saadeta pilve
-- Vastused genereeritakse lokaalselt, kasutades sinu CPU/GPU-d
+- Vastused luuakse kohalikult, kasutades teie protsessorit/GPU-d
 - Privaatsus ja turvalisus on tagatud
 
 ### Mudelite haldamine
 
-- `foundry model run` laadib ja käivitab mudeleid
-- **FoundryLocalManager SDK** haldab automaatselt teenuse käivitamist ja mudelite laadimist
-- Mudelid salvestatakse lokaalselt tulevaseks kasutamiseks
-- Mitmeid mudeleid saab alla laadida, kuid tavaliselt töötab korraga üks
-- Teenus haldab automaatselt mudelite elutsüklit
+- `foundry run` laadib alla ja käivitab mudeleid
+- **Foundry Local SDK 2.5.0** käivitab halduri, valikulise veebiteenuse ja kataloogis oleva mudeli
+- Mudelid salvestatakse edaspidiseks kasutamiseks kohalikku vahemällu
+- Alla saab laadida mitu mudelit, kuid tavaliselt töötab korraga üks
+- Teenus haldab mudeli elutsüklit automaatselt
 
-### SDK vs CLI lähenemised
+### SDK- ja CLI-lähenemised
 
-- **CLI lähenemine**: Mudelite käsitsi haldamine `foundry model run <model>` abil
-- **SDK lähenemine**: Automaatne teenuse ja mudelite haldamine `FoundryLocalManager(alias)` abil
-- **Soovitus**: Kasuta SDK-d rakenduste jaoks, CLI-d testimiseks ja uurimiseks
+- **CLI-lähenemine**: Mudelite käsitsi haldamine käsuga `foundry run <model>`
+- **SDK-lähenemine**: Initsialiseerige `FoundryLocalManager` abil `Configuration`, seejärel laadige alla/ja laadige kataloogis olev mudel
+- **Soovitus**: Kasutage SDK-d rakenduste jaoks ning CLI-d testimiseks ja katsetamiseks
 
-## Oluliste käskude viide
+## Levinud käskude teatmik
 
-### Põhilised CLI käsud
+### Olulised CLI-käsud
 
 ```powershell
 # Installation & Setup
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
-### Mudelisoovitused
+### Soovitused mudelite valimiseks
 
-- **phi-4-mini**: Parim algusmudel - kiire, kerge, hea kvaliteet
-- **qwen2.5-0.5b**: Kiireim inferents, minimaalne mälukasutus
-- **gpt-oss-20b**: Kõrgema kvaliteediga vastused, vajab rohkem ressursse
-- **deepseek-coder-1.3b**: Optimeeritud programmeerimise ja koodiga seotud ülesannete jaoks
+- **qwen3-0.6b**: Väike algajale sobiv protsessoriga töötav mudel
+- **phi-4-mini**: Suurem üldotstarbeline mudel
+- **qwen2.5-0.5b**: Kiireim järeldamine ja minimaalne mälukasutus
+- **gpt-oss-20b**: Kvaliteetsemad vastused, vajab rohkem ressursse
+- **qwen2.5-coder-0.5b**: Optimeeritud programmeerimiseks ja koodiga seotud ülesanneteks
 
 ## Tõrkeotsing
 
-### "Foundry käsku ei leitud"
+### „Foundry käsku ei leitud”
 
 **Lahendus:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Mudel ei laaditud"
+### „Mudeli laadimine nurjus”
 
 **Lahendus:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Ühendus localhostiga keelatud"
+### „Ühendusest keelduti aadressil localhost”
 
 **Lahendus:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Järgmised sammud
 
-### Kohesed tegevused
+### Järgmised tegevused
 
-1. **Katseta** erinevaid mudeleid ja küsimusi
-2. **Muuda** oma vestlusrakendust, et proovida erinevaid mudeleid
-3. **Loo** oma küsimused ja testi vastuseid
-4. **Uuri** Sessiooni 2: RAG rakenduste loomine
+1. **Katsetage** erinevaid mudeleid ja viipasid
+2. **Muutke** oma vestlusrakendust, et proovida erinevaid mudeleid
+3. **Looge** oma viipasid ja katsetage vastuseid
+4. **Tutvuge** 2. sessiooniga: RAG-rakenduste loomine
 
-### Täiustatud õppeprogramm
+### Edasijõudnute õpitee
 
-1. **Sessioon 2**: AI lahenduste loomine RAG-ga (Retrieval-Augmented Generation)
-2. **Sessioon 3**: Erinevate avatud lähtekoodiga mudelite võrdlemine
-3. **Sessioon 4**: Töötamine tipptasemel mudelitega
-4. **Sessioon 5**: Multi-agent AI süsteemide loomine
+1. **2. sessioon**: Looge tehisintellektilahendusi RAG-i abil (täiendatud otsinguga genereerimine)
+2. **3. sessioon**: Võrrelge erinevaid avatud lähtekoodiga mudeleid
+3. **4. sessioon**: Töötage tipptasemel mudelitega
+4. **5. sessioon**: Looge mitme agendiga tehisintellektisüsteeme
 
-## Keskkonnamuutujad (valikuline)
+## Keskkonnamuutujad (Valikuline)
 
-Täpsemaks kasutamiseks saad määrata järgmised keskkonnamuutujad:
+Täpsema kasutuse jaoks saate määrata järgmised keskkonnamuutujad:
 
 | Muutuja | Eesmärk | Näide |
-|---------|---------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Vaikimisi kasutatav mudel | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Ülekirjutatud endpoint URL | `http://localhost:5273/v1` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Vaikimisi kasutatav mudel | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Teenuse lõpp-punkti URL-i alistamine | `http://localhost:<port>/v1` |
 
-Loo `.env` fail oma projekti kausta:
+Looge oma projekti kataloogis `.env` fail:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
 
-## Lisamaterjalid
+Asendage `<port>` pordiga, mida näitab `foundry server status`.
+
+## Lisaressursid
 
 ### Dokumentatsioon
 
-- [Foundry Local Python SDK viide](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local paigaldusjuhend](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
-- [Mudelikataloog](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
+- [Foundry Locali Python SDK viitedokumentatsioon](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Locali installimisjuhend](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Mudelite kataloog](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### Näidiskood
 
-- **Sessioon01 Python näidis**: `Workshop/samples/session01/chat_bootstrap.py` - Täielik vestlusrakendus voogesitusega
-- **Sessioon01 märkmik**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktiivne õpetus  
-- [Moodul08 Näidis 01](../Module08/samples/01/README.md) - REST vestluse kiirjuhend
-- [Moodul08 Näidis 02](../Module08/samples/02/README.md) - OpenAI SDK integratsioon
-- [Moodul08 Näidis 03](../Module08/samples/03/README.md) - Mudelite avastamine ja võrdlemine
+- **Session01 Pythoni näidis**: `Workshop/samples/session01/chat_bootstrap.py` Täielik vestlusrakendus voogvastustega
+- **Session01 märkmik**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` Interaktiivne õppejuhend
+- [Module08 Sample 01](../Module08/samples/01/README.md) REST-vestluse kiirjuhend
+- [Module08 Sample 02](../Module08/samples/02/README.md) OpenAI SDK integratsioon
+- [Module08 Sample 03](../Module08/samples/03/README.md) Mudelite avastamine ja võrdlustestimine
 
 ### Kogukond
 
-- [Foundry Local GitHub arutelud](https://github.com/microsoft/Foundry-Local/discussions)
+- [Foundry Locali GitHubi arutelud](https://github.com/microsoft/Foundry-Local/discussions)
 - [Azure AI kogukond](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Sessiooni kestus**: 30 minutit praktilist tööd + 15 minutit küsimusi ja vastuseid  
-**Raskusaste**: Algaja  
-**Eeltingimused**: Windows 11/macOS 11+, Python 3.10+, Administraatoriõigused
+**Sessiooni kestus**: 30 minutit praktilist tööd + 15 minutit küsimusi ja vastuseid
+**Raskusaste**: Algaja
+**Eeltingimused**: Windows 11/macOS 11+, Python 3.11+, administraatori juurdepääs
 
-## Töötuba: Näidissituatsioon
+## Töötoa näidisstsenaarium
 
-### Reaalne kontekst
+### Elulähedane kontekst
 
-**Situatsioon**: Ettevõtte IT-tiim peab hindama seadmesisese AI-inferentsi kasutamist tundliku töötajate tagasiside töötlemiseks, ilma andmeid välisteenustesse saatmata.
+**Stsenaarium**: Ettevõtte IT-meeskond peab hindama seadmesisest tehisintellekti järeldamist, et töödelda tundlikku töötajate tagasisidet andmeid välistele teenustele saatmata.
 
-**Sinu eesmärk**: Näidata, et lokaalsed AI-mudelid suudavad pakkuda kvaliteetseid vastuseid alla sekundi pikkuse viivitusega, säilitades samal ajal täieliku andmete privaatsuse.
+**Teie eesmärk**: Näidake, et kohalikud tehisintellekti mudelid suudavad anda kvaliteetseid vastuseid alla sekundilise viivitusega, säilitades samal ajal täieliku andmekaitse.
 
-### Testküsimused
+### Testviibad
 
-Kasuta neid küsimusi, et oma seadistust kontrollida:
+Kasutage seadistuse kontrollimiseks järgmisi viipasid:
 
 ```json
 [
@@ -446,18 +463,18 @@ Kasuta neid küsimusi, et oma seadistust kontrollida:
 ]
 ```
 
-### Edukuse kriteeriumid
+### Edu kriteeriumid
 
-- ✅ Kõigile küsimustele saadakse vastused alla 2 sekundi
-- ✅ Ühtegi andmeid ei saadeta sinu arvutist välja
-- ✅ Vastused on asjakohased ja kasulikud
-- ✅ Sinu vestlusrakendus töötab sujuvalt
+- ✅ Kõik viibad saavad vastuse vähem kui 2 sekundiga
+- ✅ Andmed ei lahku teie kohalikust arvutist
+- ✅ Vastused on asjakohased ja abistavad
+- ✅ Teie vestlusrakendus töötab sujuvalt
 
-See valideerimine kinnitab, et sinu Foundry Local seadistus on valmis edasisteks töötubadeks Sessioonides 2-6.
+See kontroll tagab, et teie Foundry Locali seadistus on 2.–6. sessiooni edasijõudnute töötubadeks valmis.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

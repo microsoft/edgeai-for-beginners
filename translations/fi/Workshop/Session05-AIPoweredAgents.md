@@ -1,31 +1,31 @@
-# Istunto 5: Rakenna AI-pohjaisia agentteja nopeasti Foundry Localilla
+# Istunto 5: Rakenna tekoälyagentteja nopeasti Foundry Localilla
 
 ## Tiivistelmä
 
-Suunnittele ja orkestroi moniroolisia AI-agentteja hyödyntäen Foundry Localin matalan viiveen ja yksityisyyttä suojaavaa suoritusympäristöä. Määrität agenttien roolit, muististrategiat, työkalujen kutsumismallit ja suorituskaaviot. Istunto esittelee kehysrakenteita, joita voit laajentaa Chainlitilla tai LangGraphilla. Aloitusprojekti laajentaa olemassa olevaa agenttiarkkitehtuuriesimerkkiä lisäämällä muistinpysyvyys ja arviointikoukut.
+Suunnittele ja orkestroi usean roolin tekoälyagentteja hyödyntäen Foundry Localin vähäviiveistä ja yksityisyyttä suojaavaa suoritusympäristöä. Määrität agenttien roolit, muististrategiat, työkalujen kutsumismallit ja suorituskaaviot. Istunnossa esitellään runkomalleja, joita voit laajentaa Chainlitillä tai LangGraphilla. Aloitusprojekti laajentaa olemassa olevaa agenttiarkkitehtuurin esimerkkiä lisäämällä pysyvän muistin ja arviointikoukkuja.
 
 ## Oppimistavoitteet
 
-- **Määritä roolit**: Järjestelmän kehotteet ja kyvykkyyden rajat
-- **Toteuta muisti**: Lyhytaikainen (keskustelu), pitkäaikainen (vektori / tiedosto), tilapäiset muistikirjat
-- **Rakenna työnkulkuja**: Peräkkäiset, haarautuvat ja rinnakkaiset agenttivaiheet
+- **Määritä roolit**: Järjestelmäkehotteet ja kyvykkyyksien rajat
+- **Toteuta muisti**: Lyhytaikainen (keskustelu), pitkäaikainen (vektori / tiedosto)ja väliaikaiset luonnoslehtiöt
+- **Rakenna työnkulkujen runko**: Agentin peräkkäiset, haarautuvat ja rinnakkaiset vaiheet
 - **Integroi työkalut**: Kevyt funktiotyökalujen kutsumismalli
-- **Arvioi**: Perusjälki + rubriikkipohjainen tulosten pisteytys
+- **Arvioi**: Perustason jäljitys ja arviointiperusteisiin perustuva tulosten pisteytys
 
-## Esivaatimukset
+## Edellytykset
 
 - Istunnot 1–4 suoritettu
 - Python ja `foundry-local-sdk`, `openai`, valinnainen `chainlit`
-- Paikalliset mallit käynnissä (vähintään `phi-4-mini`)
+- Paikalliset mallit käynnissä (vähintään `qwen3-0.6b`)
 
-### Monialustainen ympäristön pätkä
+### Monialustainen ympäristökoodinpätkä
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,16 +33,15 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Jos agentteja ajetaan macOS:sta etä-Windows-palvelua vastaan:
+Jos agentteja ajetaan macOS:stä etäpalvelimena toimivaa Windows-isäntäpalvelua vasten:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-
-## Demo Flow (30 min)
+## Demon kulku (30 min)
 
 ### 1. Määritä agenttien roolit ja muisti (7 min)
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI-kehysrakenne (3 min)
+### 2. CLI-runkomalli (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
 ### 3. Lisää työkalujen kutsuminen (7 min)
 
-Laajenna `samples/05-agents/tools.py`:
+Laajenna käyttämällä `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,7 +138,7 @@ TOOLS = {
 }
 ```
 
-Muokkaa `agents_core.py` sallimaan yksinkertainen työkalusyntaksi: käyttäjä kirjoittaa `#tool:get_time` ja agentti laajentaa työkalun tuloksen kontekstiin ennen generointia.
+Muokkaa `agents_core.py` sallimaan yksinkertainen työkalusyntaksi: käyttäjä kirjoittaa `#tool:get_time` ja agentti lisää työkalun tulosteen kontekstiin ennen generointia.
 
 ### 4. Orkestroitu työnkulku (6 min)
 
@@ -152,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
 ### 5. Aloitusprojekti: Laajenna `05-agent-architecture` (7 min)
 
 Lisää:
-1. Pysyvä muistikerros (esim. JSON-rivien lisäys keskusteluista)
-2. Yksinkertainen arviointirubriikki: faktuaalisuus / selkeys / tyylin paikat
-3. Valinnainen Chainlit-etupää (kaksi välilehteä: keskustelu & jäljet)
-4. Valinnainen LangGraph-tyylinen tilakone (jos lisätään riippuvuus) haarautuville päätöksille
+1. Pysyvä muistikerros (esim. keskustelujen lisääminen JSON Lines -muodossa)
+2. Yksinkertaiset arviointiperusteet: faktapohjaisuus / selkeys / tyylipaikkamerkit
+3. Valinnainen Chainlit-käyttöliittymä (kaksi välilehteä: keskustelu ja jäljet)
+4. Valinnainen LangGraph-tyylinen tilakone (jos lisäät riippuvuuden) haarautumispäätöksiä varten
 
-## Vahvistuslista
+## Validoinnin tarkistuslista
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Odota rakenteellista putkistotulosta työkalujen injektiomerkinnällä.
+Odotettu tulos: jäsennelty suoritusputken tuloste, jossa mainitaan työkalun lisääminen.
 
 ## Muististrategioiden yleiskatsaus
 
-| Kerros | Tarkoitus | Esimerkki |
-|-------|----------|----------|
-| Lyhytaikainen | Keskustelun jatkuvuus | Viimeiset N viestit |
-| Episodinen | Istunnon muistaminen | JSON per istunto |
-| Semanttinen | Pitkäaikainen haku | Yhteenvetojen vektorivarasto |
-| Muistikirja | Päättelyvaiheet | Ketjun ajatus (yksityinen) |
+| Taso | Käyttötarkoitus | Esimerkki |
+|-------|---------|---------|
+| Lyhytaikainen | Dialogin jatkuvuus | Viimeiset N viestiä |
+| Episodinen | Istunnon palauttaminen mieleen | JSON istuntoa kohden |
+| Semanttinen | Pitkäaikainen haku | Yhteenvetojen vektoritietokanta |
+| Luonnoslehtiö | Päättelyvaiheet | Ketjun ajatuskulku suoraan tekstissä (yksityinen) |
 
-## Arviointikoukut (Konseptuaalinen)
+## Arviointikoukut (Käsitteellinen)
 
 ```python
 evaluation = {
@@ -214,19 +210,18 @@ evaluation = {
 }
 ```
 
+## Vianmääritys
 
-## Vianetsintä
-
-| Ongelma | Syynä | Ratkaisu |
-|--------|-------|---------|
-| Toistuvat vastaukset | Kontekstin ikkuna liian suuri/pieni | Säädä muistikkunan parametri |
-| Työkalua ei kutsuta | Väärä syntaksi | Käytä `#tool:tool_name` -muotoa |
-| Hidas orkestrointi | Useita kylmiä malleja | Esikäynnistä lämpimät kehotteet |
+| Ongelma | Syy | Ratkaisu |
+|-------|------|------------|
+| Toistuvat vastaukset | Konteksti-ikkuna liian suuri/pieni | Säädä muisti-ikkunan parametria |
+| Työkalua ei kutsuta | Väärä syntaksi | Käytä `#tool:tool_name` muotoa |
+| Orkestrointi hidasta | Useita kylmiä malleja | Esilämmitä mallit kehotteilla ennen ajoa |
 
 ## Viitteet
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- LangGraph (valinnainen konsepti): https://github.com/langchain-ai/langgraph
+- LangGraph (valinnainen käsite): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
 ---
@@ -234,26 +229,25 @@ evaluation = {
 **Istunnon kesto**: 30 min  
 **Vaikeustaso**: Edistynyt
 
-## Esimerkkiskenaario & työpajan kartoitus
+## Esimerkkitilanne ja työpajan yhdistäminen
 
-| Työpajan skripti | Skenaario | Tavoite | Esimerkkikehote |
-|------------------|----------|---------|-----------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Tietotutkimusbot tuottaa johtajaystävällisiä yhteenvetoja | Kaksi agenttiputkea (tutkimus → toimituksellinen viimeistely) valinnaisilla erillisillä malleilla | Selitä, miksi reunainferenssi on tärkeää vaatimustenmukaisuudelle. |
-| (Laajennettu) `tools.py` -konsepti | Lisää aika- ja token-arviointityökalut | Demonstroi kevyt työkalujen kutsumismalli | #tool:get_time |
+| Työpajan käsikirjoitus | Tilanne | Tavoite | Esimerkkikehote |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Tietoa etsivä botti, joka tuottaa johdolle sopivia yhteenvetoja | Kahden agentin suoritusputki (tutkimus → toimituksellinen viimeistely) valinnaisesti eri malleilla | Selitä, miksi reunalaskenta on tärkeää vaatimustenmukaisuuden kannalta. |
+| (Laajennettu) `tools.py` käsite | Lisää ajan ja tokenien arviointityökalut | Esittele kevyt työkalujen kutsumismalli | #työkalu:get_time |
 
-### Skenaarion narratiivi
-Vaatimustenmukaisuusdokumentaatiotiimi tarvitsee nopeita sisäisiä tiivistelmiä, jotka on kerätty paikallisesta tiedosta ilman luonnosten lähettämistä pilvipalveluihin. Tutkimusagentti kerää tiiviitä faktapisteitä; toimittajaagentti muotoilee ne johtajille selkeäksi. Erilliset mallialiasit voidaan määrittää optimoimaan viive (nopea SLM) vs tyylillinen viimeistely (suurempi malli vain tarvittaessa).
+### Tilanteen kuvaus
+Vaatimustenmukaisuuden dokumentointitiimi tarvitsee nopeasti sisäisiä tiivistelmiä paikallisista tietolähteistä lähettämättä luonnoksia pilvipalveluihin. Tutkija-agentti kokoaa ytimekkäät faktaluettelot, ja toimittaja-agentti muokkaa ne johdolle selkeään muotoon. Viiveen optimoimiseksi voidaan määrittää eri malli aliaksia (nopea SLM) verrattuna tyylilliseen viimeistelyyn (suurempi malli vain tarvittaessa).
 
-### Esimerkki monimalliympäristöstä
+### Esimerkki usean mallin ympäristöstä
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Jälkirakenne (Valinnainen)
+### Jäljen rakenne (Valinnainen)
 ```json
 {
     "step": 1,
@@ -261,26 +255,26 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Tallenna jokainen vaihe JSONL-tiedostoon myöhempää rubriikkipisteytystä varten.
+Tallenna jokainen vaihe JSONL-tiedostoon myöhempää arviointiperusteisiin perustuvaa pisteytystä varten.
 
 ### Valinnaiset parannukset
 
-| Teema | Parannus | Hyöty | Toteutussuunnitelma |
-|-------|----------|-------|--------------------|
-| Monimalliroolit | Erilliset mallit per agentti (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Erikoistuminen & nopeus | Valitse alias-ympäristömuuttujat, kutsu `chat_once` roolikohtaisella aliasilla |
-| Rakenteelliset jäljet | Jokaisen toiminnon (työkalu, syöte, viive, tokenit) JSON-jälki | Vianetsintä & arviointi | Lisää sanakirja listaan; kirjoita `.jsonl` lopussa |
-| Muistin pysyvyys | Latautuva keskustelukonteksti | Istunnon jatkuvuus | Tallenna `Agent.memory` tiedostoon `sessions/<ts>.json` |
-| Työkalurekisteri | Dynaaminen työkalujen haku | Laajennettavuus | Ylläpidä `TOOLS`-sanakirjaa ja tarkista nimet/kuvaukset |
-| Uudelleenyritä & viive | Kestävä pitkissä ketjuissa | Vähennä tilapäisiä virheitä | Kääri `act` try/except + eksponentiaalinen viive |
-| Rubriikkipisteytys | Automaattiset laadulliset merkinnät | Seuraa parannuksia | Toissijainen kehotusmalli: "Arvioi selkeys 1-5" |
-| Vektori-muisti | Semanttinen haku | Rikas pitkäaikainen konteksti | Upota yhteenvedot, hae top-k järjestelmäsanomaan |
-| Suoratoistovastaukset | Nopeampi koettu vastaus | Käyttökokemuksen parannus | Käytä suoratoistoa, kun saatavilla, ja tyhjennä osittaiset tokenit |
-| Deterministiset testit | Regressioiden hallinta | Vakaa CI | Aja `temperature=0`, kiinteät kehotteet |
-| Rinnakkaiset haarautumat | Nopeampi tutkimus | Läpäisykyky | Käytä `concurrent.futures` itsenäisille agenttivaiheille |
+| Teema | Parannus | Hyöty | Toteutuksen luonnos |
+|-------|------------|---------|-----------------------|
+| Usean mallin roolit | Eri mallit kullekin agentille (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Erikoistuminen ja nopeus | Valitse alias ympäristömuuttujista ja kutsu `chat_once` roolikohtaisella aliaksella |
+| Jäsennellyt jäljet | Kunkin toiminnon JSON-jälki(työkalu, syöte, viive, tokenit) | Virheenkorjaus ja arviointi | Lisää sanakirja luetteloon; kirjoita `.jsonl` lopuksi |
+| Muistin pysyvyys | Uudelleenladattava dialogikonteksti | Istunnon jatkuvuus | Vedosta `Agent.memory` muotoon `sessions/<ts>.json` |
+| Työkalurekisteri | Dynaaminen työkalujen etsintä | Laajennettavuus | Ylläpidä `TOOLS` sanakirjaa ja tarkastele nimiä/kuvaus |
+| Uudelleenyritys ja viive | Pitkien ketjujen luotettavuus | Tilapäisten virheiden vähentäminen | Kääri `act` try-lohkolla/except-lohkolla ja eksponentiaalisella viiveellä |
+| Arviointiperusteiden pisteytys | Automaattiset laadulliset luokitukset | Seuraa parannuksia | Toissijainen vaihe, jossa mallia kehotetaan: ”Arvioi selkeys asteikolla 1–5” |
+| Vektorimuisti | Semanttinen palauttaminen | Rikas pitkäaikainen konteksti | Upota yhteenvedot ja hae parhaat k tulosta järjestelmäviestiin |
+| Vastausten suoratoisto | Vastaus koetaan nopeammaksi | Käyttökokemuksen parannus | Käytä suoratoistoa, kun se on saatavilla, ja tulosta osittaiset tokenit heti |
+| Deterministiset testit | Regressioiden hallinta | Vakaa CI | Suorita käyttäen `temperature=0`, kiinteitä kehotteen siemeniä |
+| Rinnakkainen haarautuminen | Nopeampi tutkiminen | Suorituskyky | Käytä `concurrent.futures` riippumattomiin agenttivaiheisiin |
 
 #### Jälkitietueen esimerkki
 
@@ -294,7 +288,6 @@ trace.append({
 })
 ```
 
-
 #### Yksinkertainen arviointikehote
 
 ```python
@@ -302,9 +295,11 @@ score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Tallenna (`answer`, `rating`) -parit rakentaaksesi historiallisen laatukäyrän.
+Tallenna (`answer`, `rating`) parit historiallisen laatukaavion muodostamista varten.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

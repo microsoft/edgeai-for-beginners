@@ -1,15 +1,15 @@
-# Kad Rujukan Pantas - Sampel Bengkel
+# Sampel Bengkel - Kad Rujukan Pantas
 
 **Kemas Kini Terakhir**: 8 Oktober 2025
 
 ---
 
-## 🚀 Permulaan Pantas
+## 🚀 Mula Pantas
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -24,27 +24,30 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ## 📂 Gambaran Keseluruhan Sampel
 
 | Sesi | Sampel | Tujuan | Masa |
-|------|--------|--------|------|
-| 01 | `chat_bootstrap.py` | Chat asas + penstriman | ~30s |
-| 02 | `rag_pipeline.py` | RAG dengan embeddings | ~45s |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Sembang asas + penstriman | ~30s |
+| 02 | `rag_pipeline.py` | RAG dengan embedding | ~45s |
 | 02 | `rag_eval_ragas.py` | Penilaian RAG | ~60s |
 | 03 | `benchmark_oss_models.py` | Penanda aras model | ~2m |
 | 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Sistem multi-agent | ~60s |
+| 05 | `agents_orchestrator.py` | Sistem berbilang ejen | ~60s |
 | 06 | `models_router.py` | Penghalaan niat | ~45s |
-| 06 | `models_pipeline.py` | Saluran berbilang langkah | ~60s |
+| 06 | `models_pipeline.py` | Saluran paip berbilang langkah | ~60s |
 
 ---
 
-## 🛠️ Pembolehubah Persekitaran
+## 🛠️ Pemboleh Ubah Persekitaran
 
 ### Penting
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
@@ -57,16 +60,16 @@ set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Pengesahan & Ujian
+## ✅ Pengesahan & Pengujian
 
 ```bash
 # Validate syntax and imports
@@ -98,17 +101,17 @@ python scripts/test_samples.py --verbose
 ### Ralat Sambungan
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Ralat Import
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
@@ -117,16 +120,16 @@ pip install -r Workshop/requirements.txt
 ### Model Tidak Ditemui
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Prestasi Perlahan
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,9 +137,9 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 Corak Biasa
+## 📖 Corak Lazim
 
-### Chat Asas
+### Sembang Asas
 ```python
 from workshop_utils import chat_once
 
@@ -164,7 +167,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -185,12 +188,13 @@ for chunk in stream:
 
 ## 📊 Pemilihan Model
 
-| Model | Saiz | Terbaik Untuk | Kelajuan |
-|-------|------|---------------|----------|
-| `qwen2.5-0.5b` | 0.5B | Klasifikasi pantas | ⚡⚡⚡ |
+| Model | Saiz | Sesuai Untuk | Kelajuan |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0.5B | Pengelasan pantas | ⚡⚡⚡ |
 | `qwen2.5-coder-0.5b` | 0.5B | Penjanaan kod pantas | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Penulisan kreatif | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Kod, penstrukturan semula | ⚡⚡ |
+| `qwen3-1.7b` | 1.7B | Penulisan kreatif | ⚡⚡ |
+| `phi-3.5-mini` | 3.5B | Kod, pemfaktoran semula | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | Umum, ringkasan | ⚡⚡⚡ |
 | `phi-4-mini` | 4B | Umum, ringkasan | ⚡⚡ |
 | `qwen2.5-7b` | 7B | Penaakulan kompleks | ⚡ |
 
@@ -198,45 +202,45 @@ for chunk in stream:
 
 ## 🔗 Sumber
 
-- **Dokumen SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Dokumentasi SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Rujukan Pantas**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Petua
 
-1. **Cache klien**: `workshop_utils` akan cache untuk anda
-2. **Gunakan model lebih kecil**: Mulakan dengan `qwen2.5-0.5b` untuk ujian
-3. **Aktifkan statistik penggunaan**: Tetapkan `SHOW_USAGE=1` untuk menjejaki token
-4. **Pemprosesan batch**: Proses beberapa arahan secara berurutan
-5. **Kurangkan max_tokens**: Mengurangkan latensi untuk respons pantas
+1. **Cache klien**: `workshop_utils` menyimpan cache untuk anda
+2. **Gunakan model yang lebih kecil**: Mulakan dengan `qwen3-0.6b` untuk pengujian
+3. **Dayakan statistik penggunaan**: Tetapkan `SHOW_USAGE=1` untuk menjejaki token
+4. **Pemprosesan kelompok**: Proses berbilang prompt secara berjujukan
+5. **Kurangkan max_tokens**: Mengurangkan kependaman untuk respons pantas
 
 ---
 
 ## 🎯 Aliran Kerja Sampel
 
-### Uji Segalanya
+### Uji Segala-galanya
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Penanda Aras Model
+### Tanda Aras Model
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### Saluran RAG
+### Saluran Paip RAG
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Sistem Multi-Agent
+### Sistem Berbilang Ejen
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Bantuan Pantas**: Jalankan mana-mana sampel dengan `--help` dari direktori `samples` atau semak docstring:
+**Bantuan Pantas**: Jalankan mana-mana sampel dengan `--help` daripada `samples` direktori atau semak docstring:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Semua sampel dikemas kini Oktober 2025 dengan amalan terbaik Foundry Local SDK** ✨
+**Semua sampel dikemas kini pada Oktober 2025 dengan amalan terbaik Foundry Local SDK** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

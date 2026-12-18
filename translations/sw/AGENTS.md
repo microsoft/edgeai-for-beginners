@@ -1,37 +1,37 @@
 # AGENTS.md
 
-> **Mwongozo wa Mwandishi kwa Kuchangia EdgeAI kwa Anzishi**
+> **Mwongozo wa Wasanidi Programu wa Kuchangia katika EdgeAI for Beginners**
 > 
-> Hati hii inatoa maelezo ya kina kwa waendelezaji, mawakala wa AI, na wachangiaji wanaofanya kazi na hifadhi hii. Inashughulikia usanidi, mtiririko wa maendeleo, majaribio, na mbinu bora.
+> Hati hii inatoa maelezo ya kina kwa wasanidi programu, mawakala wa AI na wachangiaji wanaofanya kazi na hazina hii. Inashughulikia usanidi, mtiririko wa kazi ya uendelezaji, majaribio na mbinu bora.
 > 
-> **Ilisasishwa Mwisho**: Oktoba 30, 2025 | **Toleo la Hati**: 3.0
+> **Ilisasishwa Mwisho**: Desemba 12, 2026 | **Toleo la Hati**: 3.1
 
-## Jedwali la Yaliyomo
+## Yaliyomo
 
-- [Muhtasari wa Mradi](../..)
-- [Muundo wa Hifadhi](../..)
-- [Mahitaji ya Awali](../..)
-- [Amri za Usanidi](../..)
-- [Mtiririko wa Maendeleo](../..)
-- [Maelekezo ya Majaribio](../..)
-- [Miongozo ya Mtindo wa Nambari](../..)
-- [Miongozo ya Ombi la Kuvuta](../..)
-- [Mfumo wa Tafsiri](../..)
-- [Ujumuishaji wa Foundry Local](../..)
-- [Ujenzi na Uwekaji](../..)
-- [Masuala ya Kawaida na Utatuzi](../..)
-- [Rasilimali za Ziada](../..)
-- [Vidokezo Maalum vya Mradi](../..)
-- [Kupata Msaada](../..)
+- [Muhtasari wa Mradi](#project-overview)
+- [Muundo wa Hazina](#repository-structure)
+- [Mahitaji ya Awali](#prerequisites)
+- [Amri za Usanidi](#setup-commands)
+- [Mtiririko wa Kazi ya Uendelezaji](#development-workflow)
+- [Maelekezo ya Majaribio](#testing-instructions)
+- [Mwongozo wa Mtindo wa Msimbo](#code-style-guidelines)
+- [Mwongozo wa Maombi ya Kuvuta](#pull-request-guidelines)
+- [Mfumo wa Tafsiri](#translation-system)
+- [Muunganisho wa Foundry Local](#foundry-local-integration)
+- [Ujenzi na Utoaji](#build-and-deployment)
+- [Matatizo ya Kawaida na Utatuzi](#common-issues-and-troubleshooting)
+- [Nyenzo za Ziada](#additional-resources)
+- [Maelezo Mahususi ya Mradi](#project-specific-notes)
+- [Pata Usaidizi](#getting-help)
 
 ## Muhtasari wa Mradi
 
-EdgeAI kwa Anzishi ni hifadhi ya elimu ya kina inayofundisha maendeleo ya Edge AI kwa kutumia Small Language Models (SLMs). Kozi inashughulikia misingi ya EdgeAI, uwekaji wa modeli, mbinu za uboreshaji, na utekelezaji tayari kwa uzalishaji kwa kutumia Microsoft Foundry Local na mifumo mbalimbali ya AI.
+EdgeAI for Beginners ni hazina pana ya kielimu inayofundisha uendelezaji wa Edge AI kwa kutumia Miundo Midogo ya Lugha (SLMs). Kozi hii inashughulikia misingi ya EdgeAI, usambazaji wa modeli, mbinu za uboreshaji na utekelezaji ulio tayari kwa uzalishaji kwa kutumia Microsoft Foundry Local na mifumo mbalimbali ya AI.
 
 **Teknolojia Muhimu:**
-- Python 3.8+ (lugha kuu kwa sampuli za AI/ML)
-- .NET C# (Sampuli za AI/ML)
-- JavaScript/Node.js na Electron (kwa programu za desktop)
+- Python 3.8+ kwa mifano ya jumla; Python 3.11+ kwa mifano ya Foundry Local SDK
+- .NET C# (AI/Mifano ya ML)
+- JavaScript/Node.js yenye Electron (kwa programu za kompyuta za mezani)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
@@ -39,11 +39,11 @@ EdgeAI kwa Anzishi ni hifadhi ya elimu ya kina inayofundisha maendeleo ya Edge A
 - Mifumo ya AI: LangChain, Semantic Kernel, Chainlit
 - Uboreshaji wa Modeli: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Aina ya Hifadhi:** Hifadhi ya maudhui ya elimu yenye moduli 8 na programu 10 za sampuli za kina
+**Aina ya Hazina:** Hazina ya maudhui ya kielimu yenye moduli 8 na programu 10 za mfano za kina
 
-**Muundo:** Njia ya kujifunza yenye moduli nyingi na sampuli za vitendo zinazoonyesha mifumo ya uwekaji wa Edge AI
+**Usanifu:** Njia ya kujifunza yenye moduli nyingi na mifano ya vitendo inayoonyesha mifumo ya usambazaji wa AI kwenye vifaa vya pembeni
 
-## Muundo wa Hifadhi
+## Muundo wa Hazina
 
 ```
 edgeai-for-beginners/
@@ -70,34 +70,34 @@ edgeai-for-beginners/
 
 ### Zana Zinazohitajika
 
-- **Python 3.8+** - Kwa sampuli za AI/ML na daftari
-- **Node.js 16+** - Kwa programu ya sampuli ya Electron
-- **Git** - Kwa udhibiti wa toleo
-- **Microsoft Foundry Local** - Kwa kuendesha modeli za AI kwa ndani
+- **Python 3.11+** - Kwa mifano ya Foundry Local SDK 2.5.0; mifano mingine inaweza kuwa na mahitaji yake
+- **Node.js 16+** - Kwa programu ya mfano ya Electron
+- **Git** - Kwa udhibiti wa matoleo
+- **Microsoft Foundry Local** - Kwa kuendesha modeli za AI ndani ya kifaa
 
 ### Zana Zinazopendekezwa
 
-- **Visual Studio Code** - Na viendelezi vya Python, Jupyter, na Pylance
-- **Windows Terminal** - Kwa uzoefu bora wa mstari wa amri (watumiaji wa Windows)
-- **Docker** - Kwa maendeleo ya kontena (hiari)
+- **Visual Studio Code** - Pamoja na viendelezi vya Python, Jupyter na Pylance
+- **Windows Terminal** - Kwa matumizi bora zaidi ya mstari wa amri (Watumiaji wa Windows)
+- **Docker** - Kwa uendelezaji unaotumia kontena (si lazima)
 
 ### Mahitaji ya Mfumo
 
-- **RAM**: Angalau 8GB, 16GB+ inapendekezwa kwa hali za modeli nyingi
-- **Hifadhi**: Angalau 10GB nafasi ya bure kwa modeli na utegemezi
-- **OS**: Windows 10/11, macOS 11+, au Linux (Ubuntu 20.04+)
-- **Vifaa**: CPU yenye msaada wa AVX2; GPU (CUDA, Qualcomm NPU) hiari lakini inapendekezwa
+- **RAM**: Kima cha chini ni 8GB; 16GB+ inapendekezwa kwa hali zinazotumia modeli nyingi
+- **Hifadhi**: Nafasi ya ziada ya 10GB+ kwa modeli na vitegemezi
+- **Mfumo wa Uendeshaji**: Windows 10/11, macOS 11+ au Linux (Ubuntu 20.04+)
+- **Vifaa**: CPU yenye usaidizi wa AVX2; GPU (CUDA, Qualcomm NPU) si lazima lakini inapendekezwa
 
-### Maarifa ya Awali
+### Maarifa ya Awali Yanayohitajika
 
-- Uelewa wa msingi wa programu ya Python
-- Uzoefu na interface za mstari wa amri
-- Uelewa wa dhana za AI/ML (kwa maendeleo ya sampuli)
-- Mtiririko wa Git na michakato ya ombi la kuvuta
+- Uelewa wa msingi wa upangaji programu kwa Python
+- Uzoefu wa kutumia violesura vya mstari wa amri
+- Uelewa wa dhana za AI/ML (kwa uendelezaji wa mifano)
+- Mtiririko wa kazi wa Git na taratibu za maombi ya kuvuta
 
 ## Amri za Usanidi
 
-### Usanidi wa Hifadhi
+### Usanidi wa Hazina
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Usanidi wa Sampuli za Python (Moduli08 na sampuli za Warsha)
+### Usanidi wa Mifano ya Python (Mifano ya Module08 na Workshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Usanidi wa Sampuli za Node.js (Sampuli 08 - Windows Chat App)
+### Usanidi wa Mifano ya Node.js (Mfano wa 08 - Programu ya Gumzo ya Windows)
 
 ```bash
 cd Module08/samples/08
@@ -147,61 +147,76 @@ npm run dist
 
 ### Usanidi wa Foundry Local
 
-Foundry Local inahitajika kuendesha sampuli. Pakua na usakinishe kutoka hifadhi rasmi:
+Foundry Local inahitajika ili kuendesha mifano. Pakua na usakinishe kutoka kwenye hazina rasmi:
 
 **Usakinishaji:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Mwongozo**: Pakua kutoka [ukurasa wa matoleo](https://github.com/microsoft/Foundry-Local/releases)
+- **Kwa Mkono**: Pakua kutoka [ukurasa wa matoleo](https://github.com/microsoft/Foundry-Local/releases)
 
-**Kuanza Haraka:**
+**Anza Haraka:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Kumbuka**: Foundry Local huchagua kiotomatiki toleo bora la modeli kwa vifaa vyako (CUDA GPU, Qualcomm NPU, au CPU).
+**Kumbuka**: Foundry Local huchagua kiotomatiki toleo bora zaidi la modeli kwa maunzi yako (CUDA GPU, Qualcomm NPU au CPU).
 
-## Mtiririko wa Maendeleo
+### Hali ya Upatikanaji wa Jumla na Mwongozo wa API
 
-### Maendeleo ya Maudhui
+- Microsoft ilitangaza kuwa Foundry Local imefikia upatikanaji wa jumla, lakini usidhani kuwa kila SDK au zana ina mzunguko sawa wa maisha. Kufikia 2026-12-13, kifurushi cha hivi karibuni cha Python, `foundry-local-sdk` 2.5.0, kimeainishwa kama Alpha kwenye PyPI; kifurushi cha awali cha 1.2.4 pia kimeainishwa kama Alpha. Tumia kifurushi cha 2.5.0 kilichobandikwa kwa mifano hii, lakini eleza API yake ya Python kuwa Alpha hadi metadata rasmi ya kifurushi itambue toleo la GA.
+- CLI ya Foundry Local iko katika hatua ya Preview kwenye Microsoft Learn. Toleo la hivi karibuni la CLI ni `cli-preview-0.14.0`; eleza maelekezo ya CLI kuwa Preview, si GA.
+- Mifano ya wingu ya Azure ya kozi hii hutumia API ya Microsoft Foundry Models v1 inayooana na OpenAI na inayopatikana kwa jumla. Weka URL ya msingi kuwa `<resource-endpoint>/openai/v1/`; usiongeze kigezo cha tarehe `api-version` Kozi hii haitumii kwa sasa `azure-ai-projects`, kwa hiyo usiongeze kama kitegemezi kisichotumika.
+- Kiwango cha chini cha mteja wa Python OpenAI katika mazingira ya kozi ni `3.68.0`. Dumisha kiwango hicho cha chini kikiwa sawa katika faili za requirements na visanduku vya usakinishaji vya notebook.
 
-Hifadhi hii ina maudhui ya elimu ya **Markdown**. Unapofanya mabadiliko:
+Marejeleo rasmi ya hali:
 
-1. Hariri faili za `.md` katika saraka za moduli zinazofaa
-2. Fuata mifumo ya muundo iliyopo
-3. Hakikisha mifano ya nambari ni sahihi na imejaribiwa
-4. Sasisha maudhui yaliyotafsiriwa yanayolingana ikiwa ni lazima (au acha otomatiki ishughulikie)
+- [Tangazo la GA la Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK kwenye PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Marejeleo ya Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Mzunguko wa maisha wa API ya Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK kwenye PyPI](https://pypi.org/project/openai/)
 
-### Maendeleo ya Programu ya Sampuli
+## Mtiririko wa Kazi ya Uendelezaji
 
-Kwa sampuli za Python za Moduli08 (sampuli 01-07, 09-10):
+### Uendelezaji wa Maudhui
+
+Hazina hii ina hasa maudhui ya kielimu ya **Markdown**. Unapofanya mabadiliko:
+
+1. Hariri faili za `.md` katika saraka zinazofaa za moduli
+2. Fuata mifumo iliyopo ya uumbizaji
+3. Hakikisha mifano ya msimbo ni sahihi na imejaribiwa
+4. Sasisha maudhui yaliyotafsiriwa yanayolingana inapohitajika (au ruhusu uotomatiki kuyashughulikia)
+
+### Uendelezaji wa Programu za Mfano
+
+Kwa mifano ya Python ya Module08 (mifano 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Kwa sampuli za Warsha za Python:
+Kwa mifano ya Python ya Workshop:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Kwa sampuli ya Electron (sampuli 08):
+Kwa mfano wa Electron (mfano 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Majaribio ya Programu za Sampuli
+### Kujaribu Programu za Mfano
 
-Sampuli za Python hazina majaribio ya kiotomatiki lakini zinaweza kuthibitishwa kwa kuziendesha:
+Mifano ya Python haina majaribio ya kiotomatiki, lakini inaweza kuthibitishwa kwa kuiendesha:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Sampuli ya Electron ina miundombinu ya majaribio:
+Mfano wa Electron una miundombinu ya majaribio:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### Uthibitishaji wa Maudhui
 
-Hifadhi hutumia mtiririko wa tafsiri otomatiki. Hakuna majaribio ya mwongozo yanayohitajika kwa tafsiri.
+Hazina hii hutumia mtiririko wa kazi wa tafsiri ya kiotomatiki. Hakuna majaribio ya mkono yanayohitajika kwa tafsiri.
 
-**Uthibitishaji wa mwongozo kwa mabadiliko ya maudhui:**
-1. Hakiki utoaji wa Markdown kwa kutazama faili za `.md`
-2. Hakikisha viungo vyote vinaelekeza kwa malengo halali
-3. Jaribu vipande vyovyote vya nambari vilivyojumuishwa katika nyaraka
-4. Angalia kwamba picha zinapakia vizuri
+**Uthibitishaji wa mkono wa mabadiliko ya maudhui:**
+1. Kagua uwasilishaji wa Markdown kwa kuhakiki `.md` faili
+2. Thibitisha kuwa viungo vyote vinaelekeza kwenye malengo halali
+3. Jaribu vijisehemu vyovyote vya msimbo vilivyojumuishwa kwenye nyaraka
+4. Hakikisha picha zinafunguka ipasavyo
 
-### Majaribio ya Programu za Sampuli
+### Majaribio ya Programu za Mfano
 
-**Moduli08/sampuli/08 (programu ya Electron) ina majaribio ya kina:**
+**Module08/mifano/08 (programu ya Electron) ina majaribio ya kina:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Sampuli za Python zinapaswa kujaribiwa kwa mwongozo:**
+**Mifano ya Python inapaswa kujaribiwa kwa mkono:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## Miongozo ya Mtindo wa Nambari
+## Mwongozo wa Mtindo wa Msimbo
 
 ### Maudhui ya Markdown
 
-- Tumia uhierakia thabiti ya vichwa (# kwa kichwa, ## kwa sehemu kuu, ### kwa sehemu ndogo)
-- Jumuisha vizuizi vya nambari na viainishi vya lugha: ```python, ```bash, ```javascript
-- Fuata muundo uliopo kwa meza, orodha, na msisitizo
-- Weka mistari isomeke (lenga ~80-100 herufi, lakini si kali)
-- Tumia viungo vya jamaa kwa marejeleo ya ndani
+- Tumia ngazi thabiti za vichwa (# kwa kichwa, ## kwa sehemu kuu, ### kwa vijisehemu)
+- Jumuisha vizuizi vya msimbo vyenye vibainishi vya lugha: ```python, ```bash, ```javascript
+- Fuata uumbizaji uliopo wa majedwali, orodha na msisitizo
+- Hakikisha mistari inasomeka (lenga takriban ~herufi 80-100, lakini si sharti kali)
+- Tumia viungo vya njia linganishi kwa marejeleo ya ndani
 
-### Mtindo wa Nambari ya Python
+### Mtindo wa Msimbo wa Python
 
 - Fuata kanuni za PEP 8
 - Tumia vidokezo vya aina inapofaa
-- Jumuisha maelezo ya kazi na madarasa
-- Tumia majina ya kutambulika ya mabadiliko
-- Weka kazi zikiwa na lengo na fupi
+- Jumuisha docstring kwa vitendaji na madarasa
+- Tumia majina ya vigeu yenye maana
+- Hakikisha vitendaji vina jukumu mahsusi na ni vifupi
 
-### Mtindo wa Nambari ya JavaScript/Node.js
+### Mtindo wa Msimbo wa/JavaScript na Node.js
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Kanuni Muhimu:**
-- Usanidi wa ESLint umetolewa katika sampuli 08
-- Prettier kwa muundo wa nambari
+**Kanuni muhimu:**
+- Usanidi wa ESLint umetolewa kwenye mfano wa 08
+- Tumia Prettier kuumbiza msimbo
 - Tumia sintaksia ya kisasa ya ES6+
-- Fuata mifumo iliyopo katika hifadhidata
+- Fuata mifumo iliyopo kwenye msingi wa msimbo
 
-## Miongozo ya Ombi la Kuvuta
+## Mwongozo wa Maombi ya Kuvuta
 
-### Mtiririko wa Mchango
+### Mtiririko wa Kazi wa Uchangiaji
 
-1. **Fanya fork ya hifadhi** na unda tawi jipya kutoka `main`
-2. **Fanya mabadiliko yako** ukifuata miongozo ya mtindo wa nambari
-3. **Jaribu kwa kina** ukitumia maelekezo ya majaribio hapo juu
-4. **Fanya ahadi na ujumbe wazi** ukifuata muundo wa ahadi za kawaida
-5. **Sukuma kwa fork yako** na unda ombi la kuvuta
+1. **Unda fork ya hazina** na uunde tawi jipya kutoka `main`
+2. **Fanya mabadiliko yako** kwa kufuata mwongozo wa mtindo wa msimbo
+3. **Jaribu kwa kina** kwa kutumia maelekezo ya majaribio hapo juu
+4. **Wasilisha commit yenye ujumbe wazi** kwa kufuata muundo wa conventional commits
+5. **Sukuma mabadiliko kwenye fork yako** na uunde ombi la kuvuta
 6. **Jibu maoni** kutoka kwa wasimamizi wakati wa ukaguzi
 
-### Muundo wa Majina ya Tawi
+### Kanuni ya Kutaja Matawi
 
-- `feature/<moduli>-<maelezo>` - Kwa vipengele vipya au maudhui
-- `fix/<moduli>-<maelezo>` - Kwa marekebisho ya hitilafu
-- `docs/<maelezo>` - Kwa maboresho ya nyaraka
-- `refactor/<maelezo>` - Kwa urekebishaji wa nambari
+- `feature/<module>-<description>` - Kwa vipengele au maudhui mapya
+- `fix/<module>-<description>` - Kwa marekebisho ya hitilafu
+- `docs/<description>` - Kwa maboresho ya nyaraka
+- `refactor/<description>` - Kwa urekebishaji wa msimbo
 
-### Muundo wa Ujumbe wa Ahadi
+### Muundo wa Ujumbe wa Commit
 
-Fuata [Ahadi za Kawaida](https://www.conventionalcommits.org/):
+Fuata [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -352,47 +367,47 @@ au
 
 ### Kanuni za Maadili
 
-Wachangiaji wote lazima wafuate [Kanuni za Maadili za Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/). Tafadhali hakiki [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) kabla ya kuchangia.
+Wachangiaji wote lazima wafuate [Kanuni za Maadili za Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/). Tafadhali kagua [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) kabla ya kuchangia.
 
 ### Kabla ya Kuwasilisha
 
 **Kwa mabadiliko ya maudhui:**
-- Hakiki faili zote za Markdown zilizorekebishwa
-- Hakikisha viungo na picha zinafanya kazi
-- Angalia makosa ya tahajia na sarufi
+- Hakiki faili zote za Markdown zilizobadilishwa
+- Thibitisha kuwa viungo na picha vinafanya kazi
+- Kagua makosa ya tahajia na sarufi
 
-**Kwa mabadiliko ya nambari ya sampuli (Moduli08/sampuli/08):**
+**Kwa mabadiliko ya msimbo wa mfano (Module08/mifano/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Kwa mabadiliko ya sampuli za Python:**
-- Jaribu sampuli inaendesha kwa mafanikio
-- Hakikisha utunzaji wa hitilafu unafanya kazi
-- Angalia utangamano na Foundry Local
+**Kwa mabadiliko ya mifano ya Python:**
+- Jaribu kuwa mfano unaendeshwa kwa mafanikio
+- Thibitisha kuwa ushughulikiaji wa hitilafu unafanya kazi
+- Kagua uoanifu na Foundry Local
 
 ### Mchakato wa Ukaguzi
 
-- Mabadiliko ya maudhui ya elimu yanakaguliwa kwa usahihi na uwazi
-- Sampuli za nambari zinajaribiwa kwa utendaji
-- Sasisho za tafsiri zinashughulikiwa kiotomatiki na GitHub Actions
+- Mabadiliko ya maudhui ya kielimu hukaguliwa ili kuhakikisha usahihi na uwazi
+- Mifano ya msimbo hujaribiwa ili kuthibitisha utendaji
+- Masasisho ya tafsiri hushughulikiwa kiotomatiki na GitHub Actions
 
 ## Mfumo wa Tafsiri
 
-**MUHIMU:** Hifadhi hii hutumia tafsiri otomatiki kupitia GitHub Actions.
+**MUHIMU:** Hazina hii hutumia tafsiri ya kiotomatiki kupitia GitHub Actions.
 
-- Tafsiri ziko katika saraka ya `/translations/` (lugha 50+)
-- Otomatiki kupitia mtiririko wa `co-op-translator.yml`
-- **USIHARIRI faili za tafsiri kwa mkono** - zitafutwa
-- Hariri faili za chanzo za Kiingereza pekee katika saraka kuu na moduli
-- Tafsiri zinazalishwa kiotomatiki wakati wa kusukuma kwa tawi la `main`
+- Tafsiri ziko kwenye saraka ya `/translations/` directory (lugha 50+)
+- Huendeshwa kiotomatiki kupitia mtiririko wa kazi wa `co-op-translator.yml` workflow
+- **USIHARIRI faili za tafsiri wewe mwenyewe** - zitafutwa na kuandikwa upya
+- Hariri faili za chanzo za Kiingereza pekee kwenye saraka kuu na za moduli
+- Tafsiri huzalishwa kiotomatiki unaposukuma mabadiliko kwenye tawi la `main` branch
 
-## Ujumuishaji wa Foundry Local
+## Muunganisho wa Foundry Local
 
-Sampuli nyingi za Moduli08 zinahitaji Microsoft Foundry Local kuendesha.
+Mifano mingi ya Module08 inahitaji Microsoft Foundry Local iwe inaendeshwa.
 
-### Usakinishaji & Usanidi
+### Usakinishaji na Usanidi
 
 **Sakinisha Foundry Local:**
 ```bash
@@ -406,91 +421,95 @@ brew install foundrylocal
 
 **Sakinisha Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Kuanza Foundry Local
+### Kuanzisha Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### Matumizi ya SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Uthibitishaji wa Foundry Local
+### Kuthibitisha Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Mabadiliko ya Mazingira kwa Sampuli
+### Vigeu vya Mazingira kwa Mifano
 
-Sampuli nyingi hutumia mabadiliko haya ya mazingira:
+Mifano mingi hutumia vigeu hivi vya mazingira:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Kumbuka**: Unapotumia `FoundryLocalManager`, SDK hushughulikia kiotomatiki ugunduzi wa huduma na upakiaji wa modeli. Majina ya modeli (kama `phi-3.5-mini`) huhakikisha toleo bora linachaguliwa kwa vifaa vyako.
+**Kumbuka**: Foundry Local SDK 2.5.0 huendesha inference ndani ya mchakato kwa chaguo-msingi. Mifano inayotumia HTTP inayooana na OpenAI lazima ianzishe wazi huduma ya hiari ya wavuti na itumie URL yake iliyoripotiwa. Majina ya utani ya katalogi na matoleo yanayopatikana hutegemea maunzi na yanaweza kubadilika kadiri muda unavyopita. Kifurushi cha Python kimeainishwa kama Alpha; CLI iko katika hatua ya Preview.
 
-## Ujenzi na Uwekaji
+## Ujenzi na Utoaji
 
-### Uwekaji wa Maudhui
+### Utoaji wa Maudhui
 
-Hifadhi hii ni nyaraka hasa - hakuna mchakato wa ujenzi unaohitajika kwa maudhui.
+Hazina hii ina nyaraka hasa - hakuna mchakato wa ujenzi unaohitajika kwa maudhui.
 
-### Ujenzi wa Programu za Sampuli
+### Ujenzi wa Programu za Mfano
 
-**Programu ya Electron (Moduli08/sampuli/08):**
+**Programu ya Electron (Module08/mifano/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,39 +526,39 @@ npm run dist
 npm run pack
 ```
 
-**Sampuli za Python:**
-Hakuna mchakato wa ujenzi - sampuli zinaendeshwa moja kwa moja na tafsiri ya Python.
+**Mifano ya Python:**
+Hakuna mchakato wa ujenzi - mifano huendeshwa moja kwa moja kwa kutumia mkalimani wa Python.
 
-## Masuala ya Kawaida na Utatuzi
+## Matatizo ya Kawaida na Utatuzi
 
-> **Kidokezo**: Angalia [Masuala ya GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) kwa matatizo yanayojulikana na suluhisho.
+> **Kidokezo**: Angalia [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) kwa matatizo na suluhisho zinazojulikana.
 
-### Masuala Muhimu (Yanayozuia)
+### Matatizo Muhimu (Yanayozuia)
 
 #### Foundry Local Haifanyi Kazi
-**Tatizo:** Sampuli zinashindwa na hitilafu za muunganisho
+**Tatizo:** Mifano hushindwa kwa hitilafu za muunganisho
 
 **Suluhisho:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Masuala ya Kawaida (Ya Kati)
+### Matatizo ya Kawaida (Ya Kiwango cha Wastani)
 
-#### Masuala ya Mazingira ya Virtual ya Python
+#### Matatizo ya Mazingira Pepe ya Python
 **Tatizo:** Hitilafu za uingizaji wa moduli
 
 **Suluhisho:**
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Masuala ya Ujenzi wa Electron
-**Tatizo:** Hitilafu za `npm install` au ujenzi
+#### Matatizo ya Ujenzi wa Electron
+**Tatizo:** Kushindwa kwa npm install au ujenzi
 
 **Suluhisho:**
 ```bash
@@ -566,131 +585,136 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Masuala ya Mtiririko (Madogo)
+### Matatizo ya Mtiririko wa Kazi (Madogo)
 
-#### Migogoro ya Mtiririko wa Tafsiri
-**Tatizo:** Migogoro ya PR ya tafsiri na mabadiliko yako
+#### Migongano ya Mtiririko wa Kazi wa Tafsiri
+**Tatizo:** Ombi la kuvuta la tafsiri linakinzana na mabadiliko yako
 
 **Suluhisho:**
 - Hariri faili za chanzo za Kiingereza pekee
-- Acha mtiririko wa tafsiri otomatiki ushughulikie tafsiri
-- Ikiwa migogoro itatokea, unganisha `main` kwenye tawi lako baada ya tafsiri kuunganishwa
+- Acha mtiririko wa kazi wa tafsiri ya kiotomatiki ushughulikie tafsiri
+- Migongano ikitokea, unganisha `main` kwenye tawi lako baada ya tafsiri kuunganishwa
 
-#### Hitilafu za Upakuaji wa Modeli
+#### Kushindwa kwa Upakuaji wa Modeli
 **Tatizo:** Foundry Local inashindwa kupakua modeli
 
 **Suluhisho:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## Rasilimali za Ziada
+## Nyenzo za Ziada
 
 ### Njia za Kujifunza
-- **Njia ya Anzishi:** Moduli 01-02 (saa 7-9)
+- **Njia ya Mwanzo:** Moduli 01-02 (saa 7-9)
 - **Njia ya Kati:** Moduli 03-04 (saa 9-11)
 - **Njia ya Juu:** Moduli 05-07 (saa 12-15)
 - **Njia ya Mtaalamu:** Moduli 08 (saa 8-10)
-- **Warsha ya Vitendo:** Vifaa vya warsha (saa 6-8)
+- **Warsha ya Vitendo:** Nyenzo za Workshop (saa 6-8)
 
 ### Maudhui Muhimu ya Moduli
-- **Moduli01:** Misingi ya EdgeAI na masomo ya hali halisi
-- **Moduli02:** Familia za Small Language Model (SLM) na miundo
-- **Moduli03:** Mikakati ya uwekaji wa ndani na wingu
-- **Moduli04:** Uboreshaji wa modeli na mifumo mbalimbali (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Moduli05:** SLMOps - operesheni za uzalishaji
-- **Moduli06:** Mawakala wa AI na kupiga kazi
-- **Moduli07:** Utekelezaji maalum wa jukwaa
-- **Moduli08:** Zana ya Foundry Local na sampuli 10 za kina
+- **Module01:** Misingi ya EdgeAI na mifano ya matumizi katika ulimwengu halisi
+- **Module02:** Miundo Midogo ya Lugha (SLM) familia na usanifu
+- **Module03:** Mikakati ya usambazaji wa ndani na wa wingu
+- **Moduli04:** Uboreshaji wa modeli kwa kutumia mifumo mingi (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Moduli05:** SLMOps - shughuli za uzalishaji
+- **Moduli06:** Ajenti za AI na kuita vitendaji
+- **Moduli07:** Utekelezaji mahususi wa jukwaa
+- **Moduli08:** Zana ya Foundry Local yenye sampuli 10 za kina
 
-### Utegemezi wa Nje
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Muda wa modeli ya AI ya ndani na API inayolingana na OpenAI
+### Mategemezi ya Nje
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Mazingira ya utekelezaji wa modeli za AI za ndani yenye API inayooana na OpenAI
   - [Nyaraka](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
-  - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
+  - [SDK ya Python 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
+  - [SDK ya JavaScript](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Mfumo wa uboreshaji
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - Zana ya uboreshaji wa modeli
 - [OpenVINO](https://docs.openvino.ai/) - Zana ya uboreshaji ya Intel
 
-## Vidokezo Maalum vya Mradi
+## Vidokezo Mahususi vya Mradi
 
-### Programu za Sampuli za Moduli08
+### Programu za Mfano za Moduli08
 
-Hifadhi inajumuisha programu 10 za sampuli za kina:
+Hazina hii inajumuisha programu 10 za kina za mfano:
 
 1. **01-REST Chat Quickstart** - Ujumuishaji wa msingi wa OpenAI SDK
-2. **02-OpenAI SDK Integration** - Vipengele vya SDK vya hali ya juu
+2. **02-OpenAI SDK Integration** - Vipengele vya kina vya SDK
 3. **03-Model Discovery & Benchmarking** - Zana za kulinganisha modeli
-4. **04-Chainlit RAG Application** - Uzalishaji unaosaidiwa na urejeshaji
-5. **05-Multi-Agent Orchestration** - Uratibu wa wakala wa msingi
-6. **06-Models-as-Tools Router** - Usambazaji wa modeli wenye
-10. **10-Mfumo wa Zana za Foundry** - Muunganiko wa LangChain/Semantic Kernel
+4. **04-Chainlit RAG Application** - Uzalishaji ulioboreshwa kwa urejeshaji
+5. **05-Multi-Agent Orchestration** - Uratibu wa msingi wa ajenti
+6. **06-Models-as-Tools Router** - Uelekezaji mahiri wa modeli
+7. **07-Direct API Client** - Ujumuishaji wa API wa kiwango cha chini
+8. **08-Windows 11 Chat App** - Programu asilia ya kompyuta ya mezani ya Electron
+9. **09-Advanced Multi-Agent System** - Uratibu changamano wa ajenti
+10. **10-Foundry Tools Framework** - LangChain/Ujumuishaji wa Semantic Kernel
 
 ### Programu za Mfano za Warsha
 
-Warsha inajumuisha vipindi 6 vya maendeleo na utekelezaji wa vitendo:
+Warsha inajumuisha vipindi 6 vinavyoendelea hatua kwa hatua vyenye utekelezaji wa vitendo:
 
-1. **Kipindi 01** - Kuanza mazungumzo kwa muunganiko wa Foundry Local
-2. **Kipindi 02** - Njia ya RAG na tathmini kwa kutumia RAGAS
-3. **Kipindi 03** - Kulinganisha mifano ya chanzo huria
-4. **Kipindi 04** - Kulinganisha na kuchagua mifano
-5. **Kipindi 05** - Mfumo wa uratibu wa mawakala wengi
-6. **Kipindi 06** - Usimamizi wa njia za mifano na bomba
+1. **Kipindi 01** - Uanzishaji wa mazungumzo kwa ujumuishaji wa Foundry Local
+2. **Kipindi 02** - Mchakato wa RAG na tathmini kwa kutumia RAGAS
+3. **Kipindi 03** - Upimaji wa modeli huria
+4. **Kipindi 04** - Ulinganishaji na uteuzi wa modeli
+5. **Kipindi 05** - Mifumo ya uratibu wa ajenti wengi
+6. **Kipindi 06** - Uelekezaji wa modeli na usimamizi wa mchakato
 
-Kila mfano unaonyesha vipengele tofauti vya maendeleo ya AI ya ukingo kwa kutumia Foundry Local.
+Kila sampuli huonyesha vipengele tofauti vya uundaji wa AI ya edge kwa kutumia Foundry Local.
 
 ### Mazingatio ya Utendaji
 
-- SLMs zimeboreshwa kwa ajili ya matumizi ya ukingo (RAM ya 2-16GB)
-- Utoaji wa matokeo wa ndani hutoa nyakati za majibu za 50-500ms
-- Mbinu za kupunguza ukubwa zinapunguza ukubwa kwa 75% huku zikihifadhi utendaji wa 85%
-- Uwezo wa mazungumzo ya papo hapo kwa kutumia mifano ya ndani
+- SLM zimeboreshwa kwa ajili ya utekelezaji kwenye vifaa vya edge (RAM ya GB 2-16)
+- Uendeshaji wa ndani hutoa nyakati za majibu za ms 50-500
+- Mbinu za upunguzaji wa usahihi hufanikisha kupunguza ukubwa kwa 75% huku zikihifadhi 85% ya utendaji
+- Uwezo wa mazungumzo ya wakati halisi kwa kutumia modeli za ndani
 
 ### Usalama na Faragha
 
-- Usindikaji wote unafanyika ndani - hakuna data inayotumwa kwa wingu
-- Inafaa kwa programu zinazohitaji faragha (afya, fedha)
-- Inakidhi mahitaji ya uhuru wa data
-- Foundry Local inafanya kazi kikamilifu kwenye vifaa vya ndani
+- Uchakataji wote hufanyika ndani ya kifaa - hakuna data inayotumwa kwenye wingu
+- Inafaa kwa programu zinazohitaji faragha ya hali ya juu (huduma za afya, fedha)
+- Hukidhi mahitaji ya uhuru wa data
+- Foundry Local huendeshwa kikamilifu kwenye maunzi ya ndani
 
-## Kupata Msaada
+## Kupata Usaidizi
 
 ### Nyaraka
 
-- **README Kuu**: [README.md](README.md) - Muhtasari wa hifadhi na njia za kujifunza
-- **Mwongozo wa Kujifunza**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Rasilimali za kujifunza na ratiba
-- **Msaada**: [SUPPORT.md](SUPPORT.md) - Jinsi ya kupata msaada
+- **README Kuu**: [README.md](README.md) - Muhtasari wa hazina na njia za kujifunza
+- **STUDY_GUIDE**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Nyenzo za kujifunzia na ratiba
+- **Usaidizi**: [SUPPORT.md](SUPPORT.md) - Jinsi ya kupata usaidizi
 - **Usalama**: [SECURITY.md](SECURITY.md) - Kuripoti masuala ya usalama
 
-### Msaada wa Jamii
+### Usaidizi wa Jumuiya
 
 - **Masuala ya GitHub**: [Ripoti hitilafu au omba vipengele](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Majadiliano ya GitHub**: [Uliza maswali na shiriki mawazo](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Masuala ya Foundry Local**: [Masuala ya kiufundi na Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **Majadiliano ya GitHub**: [Uliza maswali na ushiriki mawazo](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Masuala ya Foundry Local**: [Masuala ya kiufundi ya Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Mawasiliano
 
-- **Wadumishaji**: Tazama [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Masuala ya Usalama**: Fuata ufichuzi wa uwajibikaji katika [SECURITY.md](SECURITY.md)
-- **Msaada wa Microsoft**: Kwa msaada wa kibiashara, wasiliana na huduma kwa wateja wa Microsoft
+- **Wasimamizi**: Tazama [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Masuala ya Usalama**: Fuata utaratibu wa ufichuaji unaowajibika katika [SECURITY.md](SECURITY.md)
+- **Usaidizi wa Microsoft**: Kwa usaidizi wa biashara, wasiliana na huduma kwa wateja ya Microsoft
 
-### Rasilimali za Ziada
+### Nyenzo za Ziada
 
-- **Microsoft Learn**: [Njia za Kujifunza AI na Kujifunza kwa Mashine](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Microsoft Learn**: [Njia za Kujifunza kuhusu AI na Kujifunza kwa Mashine](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **Nyaraka za Foundry Local**: [Nyaraka Rasmi](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Mifano ya Jamii**: Angalia [Majadiliano ya GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) kwa michango ya jamii
+- **Sampuli za Jumuiya**: Angalia [Majadiliano ya GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) kwa michango ya jumuiya
 
 ---
 
-**Hii ni hifadhi ya kielimu inayolenga kufundisha maendeleo ya AI ya ukingo. Muundo mkuu wa mchango ni kuboresha maudhui ya kielimu na kuongeza/kuboresha programu za mfano zinazoonyesha dhana za AI ya ukingo.**
+**Hii ni hazina ya kielimu inayolenga kufundisha uundaji wa Edge AI. Njia kuu ya kuchangia ni kuboresha maudhui ya kielimu na kuongeza/na kuboresha programu za mfano zinazoonyesha dhana za Edge AI.**
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

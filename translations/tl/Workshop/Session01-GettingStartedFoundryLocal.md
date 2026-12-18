@@ -1,32 +1,38 @@
-# Session 1: Pagsisimula sa Foundry Local
+# Sesyon 1: Pagsisimula sa Foundry Local
 
-## Abstrak
+## Buod
 
-Matutunan kung paano mag-install, mag-configure, at magpatakbo ng iyong unang AI models gamit ang Microsoft Foundry Local. Ang hands-on session na ito ay nagbibigay ng step-by-step na introduksyon sa lokal na inference, mula sa pag-install hanggang sa paggawa ng iyong unang chat application gamit ang mga model tulad ng Phi-4, Qwen, at DeepSeek.
+Alamin kung paano i-install, i-configure, at patakbuhin ang iyong mga unang AI model gamit ang Microsoft Foundry Local. Nagbibigay ang hands-on na sesyong ito ng sunod-sunod na panimula sa lokal na inference, mula sa pag-install hanggang sa paggawa ng una mong chat application gamit ang mga model tulad ng Phi-4, Qwen, at DeepSeek.
 
-## Mga Layunin sa Pag-aaral
+**Status ng release:** Produkto nang GA ang Foundry Local, pero ang kasalukuyang Python SDK
+package ay inuuri bilang Alpha sa PyPI at Preview ang CLI. Ginagamit ng workshop na ito
+ang kasalukuyang SDK package para sa mga sample nito; tingnan ang [status ng package](https://pypi.org/project/foundry-local-sdk/)
+at ang [lifecycle ng CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+bago gamitin ang mga interface na iyon sa production.
 
-Sa pagtatapos ng session na ito, magagawa mo ang sumusunod:
+## Mga Layunin sa Pagkatuto
 
-- **Mag-Install at Mag-Configure**: I-set up ang Foundry Local na may tamang pag-verify ng installation
-- **Master CLI Operations**: Gumamit ng Foundry Local CLI para sa pamamahala at pag-deploy ng mga model
-- **Patakbuhin ang Iyong Unang Model**: Magtagumpay sa pag-deploy at pakikipag-ugnayan sa isang lokal na AI model
-- **Gumawa ng Chat App**: Lumikha ng basic na chat application gamit ang Foundry Local Python SDK
-- **Unawain ang Lokal na AI**: Maunawaan ang mga pangunahing kaalaman sa lokal na inference at pamamahala ng model
+Sa pagtatapos ng sesyong ito, magagawa mong:
+
+- **Mag-install at Mag-configure**: I-set up ang Foundry Local at tiyakin na tama ang pagkaka-install nito
+- **Maging Dalubhasa sa mga Operasyon ng CLI**: Gamitin ang Foundry Local CLI para sa pamamahala at pag-deploy ng mga model
+- **Patakbuhin ang Una Mong Model**: Matagumpay na mag-deploy at makipag-ugnayan sa isang lokal na AI model
+- **Gumawa ng Chat App**: Gumawa ng simpleng chat application gamit ang Foundry Local Python SDK
+- **Unawain ang Lokal na AI**: Unawain ang mga pangunahing kaalaman sa lokal na inference at pamamahala ng model
 
 ## Mga Kinakailangan
 
-### Mga Kinakailangan sa Sistema
+### Mga Kinakailangan sa System
 
 - **Windows**: Windows 11 (22H2 o mas bago) O **macOS**: macOS 11+ (limitadong suporta)
-- **RAM**: Minimum na 8GB, inirerekomenda ang 16GB+
-- **Storage**: 10GB+ na libreng espasyo para sa mga model
-- **Python**: 3.10 o mas bago na naka-install
-- **Admin Access**: Pribilehiyo ng administrator para sa pag-install
+- **RAM**: 8GB minimum, inirerekomenda ang 16GB+
+- **Storage**: 10GB+ na bakanteng espasyo para sa mga model
+- **Python**: Naka-install ang 3.11 o mas bago
+- **Access ng Admin**: Mga pribilehiyo ng administrator para sa pag-install
 
-### Kapaligiran ng Pag-develop
+### Kapaligiran sa Pag-develop
 
-- Visual Studio Code na may Python extension (inirerekomenda)
+- Visual Studio Code na may extension para sa Python (inirerekomenda)
 - Access sa command line (PowerShell sa Windows, Terminal sa macOS)
 - Git para sa pag-clone ng mga repository (opsyonal)
 
@@ -36,21 +42,21 @@ Sa pagtatapos ng session na ito, magagawa mo ang sumusunod:
 
 #### Pag-install sa Windows
 
-I-install ang Foundry Local gamit ang Windows package manager:
+I-install ang Foundry Local gamit ang package manager ng Windows:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-Alternatibo: I-download nang direkta mula sa [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+Alternatibo: Direktang i-download mula sa [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
 #### Pag-install sa macOS (Limitadong Suporta)
 
-> [!NOTE] 
-> Ang suporta sa macOS ay kasalukuyang nasa preview. Tingnan ang opisyal na dokumentasyon para sa pinakabagong availability.
+> [!NOTE]
+> Kasalukuyang nasa preview ang suporta sa macOS. Tingnan ang opisyal na dokumentasyon para sa pinakabagong availability.
 
-Kung available, i-install gamit ang Homebrew:
+Kung available, mag-install gamit ang Homebrew:
 
 ```bash
 # If Homebrew formula is available
@@ -64,12 +70,12 @@ sudo ./install.sh
 ```
 
 **Alternatibo para sa mga gumagamit ng macOS:**
-- Gumamit ng Windows 11 VM (Parallels/UTM) at sundin ang mga hakbang sa Windows
-- Patakbuhin gamit ang container kung available at i-configure ang `FOUNDRY_LOCAL_ENDPOINT`
+- Gumamit ng Windows 11 VM (Parallels/UTM) at sundin ang mga hakbang para sa Windows
+- Patakbuhin sa pamamagitan ng container kung available at i-configure ito `FOUNDRY_LOCAL_ENDPOINT`
 
-### Hakbang 2: I-verify ang Pag-install (3 minuto)
+### Hakbang 2: Tiyakin ang Pag-install (3 minuto)
 
-Pagkatapos ng pag-install, i-restart ang iyong terminal at i-verify na gumagana ang Foundry Local:
+Pagkatapos mag-install, i-restart ang terminal at tiyaking gumagana ang Foundry Local:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-Ang inaasahang output ay dapat magpakita ng impormasyon ng bersyon at mga available na command.
+Dapat magpakita ang inaasahang output ng impormasyon tungkol sa bersyon at mga available na command.
 
 ### Hakbang 3: I-set Up ang Python Environment (5 minuto)
 
-Gumawa ng dedikadong Python environment para sa workshop na ito:
+Gumawa ng nakalaang Python environment para sa workshop na ito:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,34 +114,34 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Hakbang 4: Patakbuhin ang Iyong Unang Model (7 minuto)
+### Hakbang 4: Patakbuhin ang Una Mong Model (7 minuto)
 
-Ngayon, patakbuhin natin ang ating unang AI model nang lokal!
+Ngayon, patakbuhin natin nang lokal ang una nating AI model!
 
 #### Magsimula sa Phi-4 Mini (Inirerekomendang Unang Model)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> Ang command na ito ay magda-download ng model (sa unang pagkakataon) at awtomatikong sisimulan ang Foundry Local service.
+> Ida-download ng command na ito ang model (sa unang pagkakataon) at awtomatikong sisimulan ang serbisyo ng Foundry Local.
 
-#### Tingnan ang Mga Aktibong Model
+#### Tingnan Kung Ano ang Tumatakbo
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -147,69 +153,78 @@ Kapag gumagana na ang phi-4-mini, subukan ang iba pang mga model:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### Hakbang 5: Gumawa ng Iyong Unang Chat Application (10 minuto)
+### Hakbang 5: Gawin ang Una Mong Chat Application (10 minuto)
 
-Ngayon, gumawa tayo ng Python application na gumagamit ng mga model na sinimulan natin.
+Ngayon, gumawa tayo ng Python application na gumagamit sa mga model na kakasimula lang natin.
 
-#### Gumawa ng Chat Script
+#### Gawin ang Chat Script
 
-Gumawa ng bagong file na tinatawag na `my_first_chat.py` (o gamitin ang ibinigay na sample):
+Gumawa ng bagong file na pinangalanang `my_first_chat.py` (o gamitin ang ibinigay na sample):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Mga Kaugnay na Halimbawa**: Para sa mas advanced na paggamit, tingnan:
+> **Mga Kaugnay na Halimbawa**: Para sa mas advanced na paggamit, tingnan ang:
 >
-> - **Python Sample**: `Workshop/samples/session01/chat_bootstrap.py` - May kasamang streaming responses at error handling
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interactive na bersyon na may detalyadong paliwanag
+> - **Python Sample**: `Workshop/samples/session01/chat_bootstrap.py` - May kasamang streaming response at paghawak ng error
+> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktibong bersyon na may detalyadong paliwanag
 
 #### Subukan ang Iyong Chat Application
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Alternatibo: Gamitin ang mga ibinigay na sample nang direkta
+Alternatibo: Direktang gamitin ang mga ibinigay na sample
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,49 +271,49 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-O tuklasin ang interactive notebook
-Buksan ang Workshop/notebooks/session01_chat_bootstrap.ipynb sa VS Code
+O tingnan ang interaktibong notebook
+Buksan ang workshop/notebooks/session01_chat_bootstrap.ipynb sa VS Code
 
-Subukan ang mga halimbawa ng pag-uusap:
+Subukan ang mga halimbawang pag-uusap na ito:
 
 - "Ano ang Microsoft Foundry Local?"
-- "Magbigay ng 3 benepisyo ng pagpapatakbo ng AI models nang lokal"
-- "Tulungan mo akong maunawaan ang edge AI"
+- "Maglista ng 3 pakinabang ng lokal na pagpapatakbo ng mga AI model"
+- "Tulungan akong maunawaan ang edge AI"
 
-## Ano ang Iyong Naabot
+## Mga Nagawa Mo
 
-Binabati kita! Matagumpay mong:
+Binabati kita! Matagumpay mong nagawa ang mga sumusunod:
 
-1. ✅ **Na-install ang Foundry Local** at na-verify na gumagana ito
-2. ✅ **Sinimulan ang iyong unang AI model** (phi-4-mini) nang lokal
-3. ✅ **Nasubukan ang iba't ibang model** gamit ang command line
-4. ✅ **Nakapagtayo ng chat application** na kumokonekta sa iyong lokal na AI
-5. ✅ **Naranasan ang lokal na AI inference** nang walang cloud dependencies
+1. ✅ **Na-install ang Foundry Local** at natiyak na gumagana ito
+2. ✅ **Sinimulan ang una mong AI model** (qwen3-0.6b) nang lokal
+3. ✅ **Sumubok ng iba't ibang model** sa pamamagitan ng command line
+4. ✅ **Gumawa ng chat application** na kumokonekta sa iyong lokal na AI
+5. ✅ **Naranasan ang lokal na AI inference** nang hindi umaasa sa cloud
 
 ## Pag-unawa sa Nangyari
 
 ### Lokal na AI Inference
 
-- Ang iyong mga AI model ay tumatakbo nang buo sa iyong computer
-- Walang data ang ipinapadala sa cloud
-- Ang mga sagot ay nabubuo nang lokal gamit ang iyong CPU/GPU
-- Ang privacy at seguridad ay napananatili
+- Ganap na tumatakbo sa iyong computer ang mga AI model mo
+- Walang ipinapadalang data sa cloud
+- Lokal na ginagawa ang mga tugon gamit ang CPU mo/GPU
+- Napapanatili ang privacy at seguridad
 
 ### Pamamahala ng Model
 
-- Ang `foundry model run` ay nagda-download at nagsisimula ng mga model
-- Ang **FoundryLocalManager SDK** ay awtomatikong humahawak sa pagsisimula ng serbisyo at pag-load ng model
-- Ang mga model ay naka-cache nang lokal para sa susunod na paggamit
-- Maraming model ang maaaring ma-download ngunit karaniwang isa lamang ang tumatakbo sa isang pagkakataon
-- Ang serbisyo ay awtomatikong namamahala sa lifecycle ng model
+- `foundry run` nagda-download at nagsisimula ng mga model
+- **Foundry Local SDK 2.5.0** sinisimulan ang manager, opsyonal na web service, at catalog model
+- Naka-cache nang lokal ang mga model para magamit sa hinaharap
+- Maaaring mag-download ng maraming model, pero karaniwang paisa-isa lamang ang pinapatakbo
+- Awtomatikong pinamamahalaan ng serbisyo ang lifecycle ng mga model
 
-### SDK vs CLI na Paraan
+### Mga Paraan ng SDK at CLI
 
-- **CLI Approach**: Manu-manong pamamahala ng model gamit ang `foundry model run <model>`
-- **SDK Approach**: Awtomatikong serbisyo + pamamahala ng model gamit ang `FoundryLocalManager(alias)`
-- **Rekomendasyon**: Gamitin ang SDK para sa mga application, CLI para sa testing at exploration
+- **Paraan ng CLI**: Manu-manong pamamahala ng model gamit ang `foundry run <model>`
+- **Paraan ng SDK**: Simulan `FoundryLocalManager` gamit ang `Configuration`, pagkatapos ay i-download/at i-load ang isang catalog model
+- **Rekomendasyon**: Gamitin ang SDK para sa mga application, at ang CLI para sa pagsubok at paggalugad
 
-## Mga Karaniwang Command Reference
+## Sanggunian sa mga Karaniwang Command
 
 ### Mahahalagang CLI Command
 
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
 ### Mga Rekomendasyon sa Model
 
-- **phi-4-mini**: Pinakamahusay na panimulang model - mabilis, magaan, magandang kalidad
-- **qwen2.5-0.5b**: Pinakamabilis na inference, minimal na memory usage
-- **gpt-oss-20b**: Mas mataas na kalidad ng sagot, nangangailangan ng mas maraming resources
-- **deepseek-coder-1.3b**: Na-optimize para sa programming at mga code task
+- **qwen3-0.6b**: Maliit na panimulang model na kayang patakbuhin sa CPU
+- **phi-4-mini**: Mas malaking model para sa pangkalahatang gamit
+- **qwen2.5-0.5b**: Pinakamabilis na inference at kaunting paggamit ng memory
+- **gpt-oss-20b**: Mas de-kalidad na mga tugon, nangangailangan ng mas maraming resource
+- **qwen2.5-coder-0.5b**: In-optimize para sa programming at mga gawain sa code
 
 ## Pag-troubleshoot
 
-### "Foundry command not found"
+### "Hindi makita ang Foundry command"
 
 **Solusyon:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Model failed to load"
+### "Hindi ma-load ang model"
 
 **Solusyon:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Connection refused on localhost"
+### "Tinanggihan ang koneksyon sa localhost"
 
 **Solusyon:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Mga Susunod na Hakbang
 
-### Agarang Mga Aksyon
+### Mga Agarang Susunod na Gagawin
 
-1. **Subukan** ang iba't ibang model at prompts
-2. **Baguhin** ang iyong chat application para subukan ang iba't ibang model
-3. **Gumawa** ng sarili mong prompts at subukan ang mga sagot
-4. **Tuklasin** ang Session 2: Paggawa ng RAG applications
+1. **Mag-eksperimento** gamit ang iba't ibang model at prompt
+2. **Baguhin** ang chat application mo para sumubok ng iba't ibang model
+3. **Gumawa** ng sarili mong mga prompt at subukan ang mga tugon
+4. **Tuklasin** ang Sesyon 2: Paggawa ng mga RAG application
 
-### Advanced na Landas ng Pag-aaral
+### Mas Advanced na Landas sa Pagkatuto
 
-1. **Session 2**: Gumawa ng AI solutions gamit ang RAG (Retrieval-Augmented Generation)
-2. **Session 3**: Ihambing ang iba't ibang open-source models
-3. **Session 4**: Gumamit ng mga cutting-edge models
-4. **Session 5**: Gumawa ng multi-agent AI systems
+1. **Sesyon 2**: Gumawa ng mga AI solution gamit ang RAG (Retrieval-Augmented Generation)
+2. **Sesyon 3**: Ihambing ang iba't ibang open-source model
+3. **Sesyon 4**: Gumamit ng mga makabagong model
+4. **Sesyon 5**: Gumawa ng mga multi-agent AI system
 
 ## Mga Environment Variable (Opsyonal)
 
-Para sa mas advanced na paggamit, maaari mong i-set ang mga environment variable na ito:
+Para sa mas advanced na paggamit, maaari mong itakda ang mga environment variable na ito:
 
 | Variable | Layunin | Halimbawa |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Default na model na gagamitin | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | I-override ang endpoint URL | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | Default na model na gagamitin | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | I-override ang URL ng endpoint | `http://localhost:<port>/v1` |
 
-Gumawa ng `.env` file sa iyong project directory:
+Gumawa ng `.env` file sa direktoryo ng proyekto mo:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
 
-## Karagdagang Resources
+Palitan ang `<port>` ng port na ipinapakita ng `foundry server status`.
+
+## Mga Karagdagang Resource
 
 ### Dokumentasyon
 
-- [Foundry Local Python SDK Reference](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local Installation Guide](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
-- [Model Catalog](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
+- [Sanggunian sa Foundry Local Python SDK](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Gabay sa Pag-install ng Foundry Local](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Catalog ng Model](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### Sample Code
 
-- **Session01 Python Sample**: `Workshop/samples/session01/chat_bootstrap.py` - Kumpletong chat app na may streaming
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interactive na tutorial  
-- [Module08 Sample 01](../Module08/samples/01/README.md) - REST Chat Quickstart
-- [Module08 Sample 02](../Module08/samples/02/README.md) - OpenAI SDK Integration
-- [Module08 Sample 03](../Module08/samples/03/README.md) - Model Discovery & Benchmarking
+- **Python Sample ng Session01**: `Workshop/samples/session01/chat_bootstrap.py` - Kumpletong chat app na may streaming
+- **Notebook ng Session01**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktibong tutorial
+- [Sample 01 ng Module08](../Module08/samples/01/README.md) - Mabilis na pagsisimula sa REST Chat
+- [Sample 02 ng Module08](../Module08/samples/02/README.md) - Integrasyon sa OpenAI SDK
+- [Sample 03 ng Module08](../Module08/samples/03/README.md) - Pagtuklas at pag-benchmark ng mga model
 
 ### Komunidad
 
-- [Foundry Local GitHub Discussions](https://github.com/microsoft/Foundry-Local/discussions)
-- [Azure AI Community](https://techcommunity.microsoft.com/category/artificialintelligence)
+- [Mga Talakayan sa Foundry Local GitHub](https://github.com/microsoft/Foundry-Local/discussions)
+- [Komunidad ng Azure AI](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Tagal ng Session**: 30 minuto hands-on + 15 minuto Q&A  
-**Antas ng Kahirapan**: Baguhan  
-**Mga Kinakailangan**: Windows 11/macOS 11+, Python 3.10+, Admin access
+**Tagal ng Sesyon**: 30 minutong hands-on + 15 minutong Q&A
+**Antas ng Kahirapan**: Baguhan
+**Mga Kinakailangan**: Windows 11/macOS 11+, Python 3.11+, access ng Admin
 
-## Halimbawa ng Workshop Scenario
+## Halimbawang Sitwasyon sa Workshop
 
 ### Konteksto sa Tunay na Mundo
 
-**Scenario**: Ang isang enterprise IT team ay kailangang mag-evaluate ng on-device AI inference para sa pagproseso ng sensitibong feedback ng empleyado nang hindi ipinapadala ang data sa mga external na serbisyo.
+**Sitwasyon**: Kailangang suriin ng isang enterprise IT team ang AI inference sa device para maproseso ang sensitibong feedback ng mga empleyado nang hindi ipinapadala ang data sa mga panlabas na serbisyo.
 
-**Layunin Mo**: Ipakita na ang lokal na AI models ay maaaring magbigay ng de-kalidad na sagot na may sub-second latency habang pinapanatili ang kumpletong data privacy.
+**Layunin Mo**: Ipakita na makapagbibigay ang mga lokal na AI model ng de-kalidad na tugon sa loob ng wala pang isang segundo habang napapanatili ang kumpletong privacy ng data.
 
-### Mga Test Prompts
+### Mga Prompt na Susubukan
 
-Gamitin ang mga prompt na ito para i-validate ang iyong setup:
+Gamitin ang mga prompt na ito para patunayan ang iyong setup:
 
 ```json
 [
@@ -448,16 +465,16 @@ Gamitin ang mga prompt na ito para i-validate ang iyong setup:
 
 ### Pamantayan ng Tagumpay
 
-- ✅ Ang lahat ng prompt ay may sagot sa loob ng 2 segundo
-- ✅ Walang data ang lumalabas sa iyong lokal na makina
-- ✅ Ang mga sagot ay may kaugnayan at kapaki-pakinabang
-- ✅ Ang iyong chat application ay gumagana nang maayos
+- ✅ Nakakatanggap ng tugon ang lahat ng prompt sa loob ng wala pang 2 segundo
+- ✅ Walang data na lumalabas sa iyong lokal na computer
+- ✅ May kaugnayan at nakatutulong ang mga tugon
+- ✅ Maayos na gumagana ang iyong chat application
 
-Ang validation na ito ay nagsisiguro na ang iyong Foundry Local setup ay handa para sa mga advanced na workshop sa Sessions 2-6.
+Tinitiyak ng pagpapatunay na ito na handa na ang iyong Foundry Local setup para sa mga advanced na workshop sa Sesyon 2-6.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

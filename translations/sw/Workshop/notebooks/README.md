@@ -1,97 +1,97 @@
-# Vitabu vya Warsha
+# Daftari za Warsha
 
-> **Vitabu vya Jupyter vya Kijifunza Edge AI kwa Vitendo**
+> **Daftari za Jupyter Zinazoingiliana kwa Kujifunza Edge AI kwa Vitendo**
 >
-> Mafunzo ya hatua kwa hatua yanayojitegemea, kuanzia kukamilisha mazungumzo ya msingi hadi mifumo ya hali ya juu ya mawakala wengi kwa kutumia Microsoft Foundry Local na Small Language Models.
+> Mafunzo ya hatua kwa hatua na kwa kasi yako mwenyewe, yanayoanzia kwenye ukamilishaji wa msingi wa mazungumzo hadi mifumo ya hali ya juu ya mawakala wengi kwa kutumia Microsoft Foundry Local na Small Language Models.
 
 ---
 
 ## 📖 Utangulizi
 
-Karibu kwenye mkusanyiko wa **EdgeAI kwa Kompyuta: Vitabu vya Warsha**. Vitabu hivi vya Jupyter vinakupa uzoefu wa kujifunza kwa vitendo ambapo utaandika, kutekeleza, na kujaribu msimbo wa Edge AI moja kwa moja.
+Karibu kwenye mkusanyiko wa **Daftari za Warsha ya EdgeAI kwa Wanaoanza** . Daftari hizi za Jupyter zinazoingiliana zinatoa uzoefu wa kujifunza kwa vitendo, ambapo utaandika, kutekeleza na kujaribu msimbo wa Edge AI papo hapo.
 
-### Kwa Nini Vitabu vya Jupyter?
+### Kwa Nini Daftari za Jupyter?
 
-Tofauti na mafunzo ya jadi, vitabu hivi vinatoa:
+Tofauti na mafunzo ya kawaida, daftari hizi zinatoa:
 
-- **Kujifunza kwa Vitendo**: Tekeleza seli za msimbo na uone matokeo mara moja  
-- **Majaribio**: Badilisha vigezo na uone mabadiliko papo hapo  
-- **Ufafanuzi**: Maelezo ya ndani na seli za markdown zinakuongoza kupitia dhana  
-- **Urejelezaji**: Mifano kamili inayofanya kazi ambayo unaweza kurejelea na kutumia tena  
-- **Uonyeshaji**: Tazama vipimo vya utendaji, embeddings, na matokeo moja kwa moja  
+- **Mafunzo Yanayoingiliana**: Tekeleza visanduku vya msimbo na uone matokeo mara moja
+- **Majaribio**: Badilisha vigezo na uone mabadiliko papo hapo
+- **Nyaraka**: Maelezo ya ndani ya mstari na visanduku vya Markdown hukuongoza kupitia dhana
+- **Uwezo wa Kurudia**: Mifano kamili inayofanya kazi ambayo unaweza kurejelea na kutumia tena
+- **Uwasilishaji wa Data**: Tazama vipimo vya utendaji, embeddings na matokeo ndani ya mstari
 
-### Nini Kinachofanya Vitabu Hivi Kuwa Maalum?
+### Ni Nini Kinachofanya Daftari Hizi Kuwa Maalum?
 
-Kila kitabu kimeundwa kufuata **mbinu bora za utayari wa uzalishaji**:
+Kila daftari limeundwa kwa kufuata **mbinu bora zilizo tayari kwa matumizi ya uzalishaji**:
 
-✅ **Ushughulikiaji wa Makosa wa Kina** - Kushuka kwa neema na ujumbe wa makosa unaoeleweka  
-✅ **Vidokezo vya Aina na Ufafanuzi** - Saini za kazi zilizo wazi na docstrings  
-✅ **Ufuatiliaji wa Utendaji** - Ufuatiliaji wa matumizi ya tokeni na vipimo vya ucheleweshaji  
-✅ **Muundo wa Moduli** - Mifumo inayoweza kutumika tena unayoweza kubadilisha kwa miradi yako  
-✅ **Ugumu wa Kuendelea** - Kujenga juu ya vipindi vya awali kwa utaratibu  
+✅ **Ushughulikiaji Kamili wa Makosa** - Kushughulikia hitilafu kwa ustadi na ujumbe wa makosa wenye taarifa  
+✅ **Vidokezo vya Aina za Data na Nyaraka** - Sahihi za kazi na docstrings zilizo wazi  
+✅ **Ufuatiliaji wa Utendaji** - Ufuatiliaji wa matumizi ya tokeni na vipimo vya muda wa kusubiri  
+✅ **Muundo wa Moduli** - Miundo inayoweza kutumika tena na kurekebishwa kwa miradi yako  
+✅ **Utata Unaoongezeka Hatua kwa Hatua** - Hujengwa kwa utaratibu juu ya vipindi vilivyotangulia
 
 ---
 
 ## 🎯 Malengo ya Kujifunza
 
-### Ujuzi wa Msingi Utakaopata
+### Ujuzi Mkuu Utakaokuza
 
-Kwa kufanya kazi kupitia vitabu hivi, utakuwa na ujuzi wa:
+Kwa kupitia daftari hizi, utakuwa na umahiri katika:
 
 1. **Usimamizi wa Huduma za AI za Ndani**
-   - Sanidi na simamia huduma za Microsoft Foundry Local  
-   - Chagua na pakia mifano inayofaa kwa vifaa vyako  
-   - Fuatilia matumizi ya rasilimali na boresha utendaji  
-   - Shughulikia ugunduzi wa huduma na ukaguzi wa afya  
+   - Sanidi na udhibiti huduma za Microsoft Foundry Local
+   - Chagua na pakia modeli zinazofaa kwa maunzi yako
+   - Fuatilia matumizi ya rasilimali na boresha utendaji
+   - Shughulikia ugunduzi wa huduma na ukaguzi wa hali yake
 
 2. **Uundaji wa Programu za AI**
-   - Tekeleza kukamilisha mazungumzo yanayolingana na OpenAI kwa ndani  
-   - Jenga miingiliano ya utiririshaji kwa uzoefu bora wa mtumiaji  
-   - Buni maelekezo bora kwa Small Language Models  
-   - Unganisha mifano ya ndani kwenye programu  
+   - Tekeleza ukamilishaji wa mazungumzo wa ndani unaooana na OpenAI
+   - Unda violesura vya utiririshaji kwa matumizi bora zaidi
+   - Tengeneza vidokezo bora kwa Small Language Models
+   - Unganisha modeli za ndani kwenye programu
 
-3. **Uzalishaji Ulioimarishwa na Urejeshaji (RAG)**
-   - Unda utafutaji wa semantiki kwa embeddings za vector  
-   - Weka majibu ya LLM katika nyaraka maalum za kikoa  
-   - Tathmini ubora wa RAG kwa vipimo vya RAGAS  
-   - Panua kutoka mfano hadi uzalishaji  
+3. **Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG)**
+   - Unda utafutaji wa kisemantiki kwa kutumia embeddings za vekta
+   - Yafanye majibu ya LLM yategemee nyaraka mahususi za kikoa
+   - Tathmini ubora wa RAG kwa vipimo vya RAGAS
+   - Panua kutoka mfano wa majaribio hadi matumizi ya uzalishaji
 
 4. **Uboreshaji wa Utendaji**
-   - Pima mifano mingi kwa utaratibu  
-   - Pima ucheleweshaji, uwezo wa kupitisha, na muda wa tokeni ya kwanza  
-   - Linganisha Small Language Models na Large Language Models  
-   - Chagua mifano bora kulingana na biashara ya utendaji/ubora  
+   - Pima modeli nyingi kwa utaratibu
+   - Pima muda wa kusubiri, uwezo wa uchakataji na muda wa tokeni ya kwanza
+   - Linganisha Small Language Models na Large Language Models
+   - Chagua modeli bora zaidi kulingana na utendaji/na ubadilishanaji wa ubora
 
-5. **Urushaji wa Mawakala Wengi**
-   - Buni mawakala maalum kwa kazi tofauti  
-   - Tekeleza kumbukumbu ya mawakala na usimamizi wa muktadha  
-   - Ratibu mawakala wengi katika mtiririko wa kazi ngumu  
-   - Jenga mifumo ya uratibu kwa ushirikiano wa mawakala  
+5. **Uratibu wa Mawakala Wengi**
+   - Buni mawakala maalumu kwa kazi mbalimbali
+   - Tekeleza kumbukumbu za mawakala na usimamizi wa muktadha
+   - Ratibu mawakala wengi katika mtiririko changamano wa kazi
+   - Unda miundo ya waratibu kwa ushirikiano wa mawakala
 
-6. **Uelekezaji wa Mfano wa Akili**
-   - Tekeleza utambuzi wa nia na kulinganisha mifumo  
-   - Elekeza maswali kwa mifano inayofaa moja kwa moja  
-   - Jenga mifumo ya hatua nyingi (panga → tekeleza → boresha)  
-   - Buni miundombinu inayoweza kupanuka ya modeli-kama-vifaa  
+6. **Uelekezaji Akili wa Modeli**
+   - Tekeleza utambuzi wa dhamira na ulinganishaji wa mifumo
+   - Elekeza maswali kiotomatiki kwa modeli zinazofaa
+   - Unda mabomba ya hatua nyingi (panga → tekeleza → boresha)
+   - Buni usanifu wa modeli-kama-zana unaoweza kupanuka
 
 ---
 
 ## 🎓 Matokeo ya Kujifunza
 
-### Kile Utakachojenga
+### Utakachounda
 
-| Kitabu | Matokeo | Ujuzi Ulioonyeshwa | Ugumu |
-|--------|---------|--------------------|-------|
-| **Kipindi 01** | Programu ya mazungumzo na utiririshaji | Usanidi wa huduma, kukamilisha msingi, UX ya utiririshaji | ⭐ Kompyuta |
-| **Kipindi 02 (RAG)** | Mfumo wa RAG na tathmini | Embeddings, utafutaji wa semantiki, vipimo vya ubora | ⭐⭐ Kati |
-| **Kipindi 02 (Eval)** | Kielelezo cha ubora wa RAG | Vipimo vya RAGAS, tathmini ya utaratibu | ⭐⭐ Kati |
-| **Kipindi 03** | Kielelezo cha mifano mingi | Upimaji wa utendaji, kulinganisha mifano | ⭐⭐ Kati |
-| **Kipindi 04** | Kilinganishi cha SLM vs LLM | Uchambuzi wa biashara, mikakati ya uboreshaji | ⭐⭐⭐ Juu |
-| **Kipindi 05** | Uratibu wa mawakala wengi | Ubunifu wa mawakala, kumbukumbu, uratibu | ⭐⭐⭐ Juu |
-| **Kipindi 06 (Router)** | Mfumo wa uelekezaji wa akili | Utambuzi wa nia, uteuzi wa modeli | ⭐⭐⭐ Juu |
-| **Kipindi 06 (Pipeline)** | Mfumo wa hatua nyingi | Mtiririko wa kazi wa panga/tekeleza/boresha | ⭐⭐⭐ Juu |
+| Daftari | Kitu Kitakachowasilishwa | Ujuzi Unaodhihirishwa | Ugumu |
+|----------|-------------|---------------------|------------|
+| **Kipindi cha 01** | Programu ya mazungumzo yenye utiririshaji | Usanidi wa huduma, ukamilishaji wa msingi, UX ya utiririshaji | ⭐ Mwanzo |
+| **Kipindi cha 02 (RAG)** | Bomba la RAG lenye tathmini | Embeddings, utafutaji wa kisemantiki, vipimo vya ubora | ⭐⭐ Kati |
+| **Kipindi cha 02 (Tathmini)** | Kitathmini ubora wa RAG | Vipimo vya RAGAS, tathmini ya utaratibu | ⭐⭐ Kati |
+| **Kipindi cha 03** | Kipimo linganishi cha modeli nyingi | Upimaji wa utendaji, ulinganishaji wa modeli | ⭐⭐ Kati |
+| **Kipindi cha 04** | Kilinganishi cha SLM na LLM | Uchambuzi wa ubadilishanaji, mikakati ya uboreshaji | ⭐⭐⭐ Juu |
+| **Kipindi cha 05** | Mratibu wa mawakala wengi | Ubunifu wa mawakala, kumbukumbu, uratibu | ⭐⭐⭐ Juu |
+| **Kipindi cha 06 (Kielekezaji)** | Mfumo wa uelekezaji akili | Utambuzi wa dhamira, uteuzi wa modeli | ⭐⭐⭐ Juu |
+| **Kipindi cha 06 (Bomba)** | Bomba la hatua nyingi | Panga/tekeleza/boresha mtiririko wa kazi | ⭐⭐⭐ Juu |
 
-### Maendeleo ya Uwezo
+### Maendeleo ya Umahiri
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -106,203 +106,222 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ## 📅 Ratiba ya Warsha
 
-### 🚀 Warsha ya Nusu Siku (Saa 3.5)
+### 🚀 Warsha ya Nusu Siku (saa 3.5)
 
-**Inafaa kwa: Mafunzo ya timu, hackathons, warsha za mikutano**
+**Inafaa kwa: Vipindi vya mafunzo ya timu, hackathons, warsha za mikutano**
 
-| Muda | Muda | Kipindi | Mada | Shughuli |
-|------|------|---------|------|----------|
-| **0:00** | Dakika 30 | Usanidi & Utangulizi | Usanidi wa mazingira, usakinishaji wa Foundry Local | Sakinisha utegemezi, thibitisha usanidi |
-| **0:30** | Dakika 30 | Kipindi 01 | Kukamilisha mazungumzo ya msingi, utiririshaji | Tekeleza kitabu, badilisha maelekezo |
-| **1:00** | Dakika 45 | Kipindi 02 | Mfumo wa RAG, embeddings, tathmini | Jenga mfumo wa RAG, jaribu maswali |
-| **1:45** | Dakika 15 | Mapumziko | ☕ Kahawa & maswali | — |
-| **2:00** | Dakika 30 | Kipindi 03 | Upimaji wa mifano mingi | Linganisha mifano 3+ |
-| **2:30** | Dakika 30 | Kipindi 04 | Biashara za SLM vs LLM | Changanua utendaji/ubora |
-| **3:00** | Dakika 30 | Kipindi 05-06 | Mifumo ya mawakala wengi & uelekezaji | Chunguza mifumo ya hali ya juu |
+| Muda | Muda wa Kipindi | Kipindi | Mada | Shughuli |
+|------|----------|---------|--------|------------|
+| **0:00** | dakika 30 | Usanidi na Utangulizi | Usanidi wa mazingira, usakinishaji wa Foundry Local | Sakinisha vitegemezi, thibitisha usanidi |
+| **0:30** | dakika 30 | Kipindi cha 01 | Ukamilishaji wa msingi wa mazungumzo, utiririshaji | Endesha daftari, badilisha vidokezo |
+| **1:00** | dakika 45 | Kipindi cha 02 | Bomba la RAG, embeddings, tathmini | Unda mfumo wa RAG, jaribu maswali |
+| **1:45** | dakika 15 | Mapumziko | ☕ Kahawa na maswali | — |
+| **2:00** | dakika 30 | Kipindi cha 03 | Upimaji linganishi wa modeli nyingi | Linganisha modeli 3 au zaidi |
+| **2:30** | dakika 30 | Kipindi cha 04 | Ubadilishanaji kati ya SLM na LLM | Changanua utendaji/ubora |
+| **3:00** | dakika 30 | Vipindi vya 05-06 | Mifumo ya mawakala wengi na uelekezaji | Chunguza miundo ya hali ya juu |
 
-**Matokeo**: Washiriki wanaondoka na programu 6 za Edge AI zinazofanya kazi na mifumo ya msimbo inayofaa kwa uzalishaji.
-
----
-
-### 🎓 Warsha ya Siku Nzima (Saa 6)
-
-**Inafaa kwa: Mafunzo ya kina, bootcamps, kozi za vyuo vikuu**
-
-| Muda | Muda | Kipindi | Mada | Shughuli |
-|------|------|---------|------|----------|
-| **0:00** | Dakika 45 | Usanidi & Nadharia | Usanidi wa mazingira, misingi ya Edge AI | Sakinisha, thibitisha, jadili matumizi |
-| **0:45** | Dakika 45 | Kipindi 01 | Uchambuzi wa kina wa mazungumzo | Tekeleza mazungumzo ya msingi & utiririshaji |
-| **1:30** | Dakika 30 | Mapumziko | ☕ Kahawa & mitandao | — |
-| **2:00** | Saa 1 | Kipindi 02 (Vyote) | Mfumo wa RAG + tathmini ya RAGAS | Jenga mfumo kamili wa RAG |
-| **3:00** | Dakika 30 | Maabara ya Vitendo 1 | RAG maalum kwa kikoa chako | Tumia kwenye nyaraka zako |
-| **3:30** | Dakika 30 | Chakula cha mchana | 🍽️ | — |
-| **4:00** | Dakika 45 | Kipindi 03 | Mbinu za upimaji | Kulinganisha mifano kwa utaratibu |
-| **4:45** | Dakika 45 | Kipindi 04 | Mikakati ya uboreshaji | Uchambuzi wa SLM vs LLM |
-| **5:30** | Saa 1 | Kipindi 05-06 | Uratibu wa hali ya juu | Mifumo ya mawakala wengi, uelekezaji |
-| **6:30** | Dakika 30 | Maabara ya Vitendo 2 | Jenga mfumo wa mawakala maalum | Buni uratibu wako mwenyewe |
-
-**Matokeo**: Uelewa wa kina wa mifumo ya Edge AI pamoja na miradi 2 maalum.
+**Matokeo**: Washiriki wataondoka wakiwa na programu 6 za Edge AI zinazofanya kazi na miundo ya msimbo iliyo tayari kwa matumizi ya uzalishaji.
 
 ---
 
-### 📚 Kujifunza kwa Kujitegemea (Wiki 2)
+### 🎓 Warsha ya Siku Nzima (saa 6)
 
-**Inafaa kwa: Wanafunzi binafsi, kozi za mtandaoni, kujifunza kwa kujitegemea**
+**Inafaa kwa: Mafunzo ya kina, bootcamps, kozi za chuo kikuu**
 
-#### Wiki ya 1: Misingi (Saa 6)
+| Muda | Muda wa Kipindi | Kipindi | Mada | Shughuli |
+|------|----------|---------|--------|------------|
+| **0:00** | dakika 45 | Usanidi na Nadharia | Usanidi wa mazingira, misingi ya Edge AI | Sakinisha, thibitisha, jadili matumizi |
+| **0:45** | dakika 45 | Kipindi cha 01 | Uchambuzi wa kina wa ukamilishaji wa mazungumzo | Tekeleza mazungumzo ya msingi na ya utiririshaji |
+| **1:30** | dakika 30 | Mapumziko | ☕ Kahawa na mitandao | — |
+| **2:00** | dakika 60 | Kipindi cha 02 (Zote mbili) | Bomba la RAG + tathmini ya RAGAS | Unda mfumo kamili wa RAG |
+| **3:00** | dakika 30 | Maabara ya Vitendo 1 | RAG maalumu kwa kikoa chako | Tumia kwenye nyaraka zako |
+| **3:30** | dakika 30 | Chakula cha mchana | 🍽️ | — |
+| **4:00** | dakika 45 | Kipindi cha 03 | Mbinu ya upimaji linganishi | Ulinganishaji wa modeli kwa utaratibu |
+| **4:45** | dakika 45 | Kipindi cha 04 | Mikakati ya uboreshaji | Uchambuzi wa SLM dhidi ya LLM |
+| **5:30** | dakika 60 | Vipindi vya 05-06 | Uratibu wa hali ya juu | Mifumo ya mawakala wengi, uelekezaji |
+| **6:30** | dakika 30 | Maabara ya Vitendo 2 | Unda mfumo maalumu wa mawakala | Buni mratibu wako mwenyewe |
 
-| Siku | Lengo | Muda | Vitabu | Kazi ya Nyumbani |
-|-----|-------|------|-------|------------------|
-| **Jumatatu** | Usanidi & Misingi | Saa 1.5 | Kipindi 01 | Badilisha maelekezo, jaribu utiririshaji |
-| **Jumatano** | Misingi ya RAG | Saa 2 | Kipindi 02 (vyote) | Ongeza nyaraka zako |
-| **Ijumaa** | Upimaji | Saa 1.5 | Kipindi 03 | Linganisha mifano ya ziada |
-| **Jumamosi** | Mapitio & Mazoezi | Saa 1 | Wiki ya 1 | Kamilisha mazoezi, rekebisha |
-
-#### Wiki ya 2: Hali ya Juu (Saa 5)
-
-| Siku | Lengo | Muda | Vitabu | Kazi ya Nyumbani |
-|-----|-------|------|-------|------------------|
-| **Jumatatu** | Uboreshaji | Saa 1.5 | Kipindi 04 | Hati biashara |
-| **Jumatano** | Mifumo ya Mawakala Wengi | Saa 2 | Kipindi 05 | Buni mawakala maalum |
-| **Ijumaa** | Uelekezaji wa Akili | Saa 1.5 | Kipindi 06 (vyote) | Jenga mantiki ya uelekezaji |
-| **Jumamosi** | Mradi wa Mwisho | Saa 2 | Muunganisho | Unganisha mifumo mingi |
-
-**Matokeo**: Ustadi wa mifumo ya Edge AI pamoja na mradi wa jalada.
+**Matokeo**: Uelewa wa kina wa miundo ya Edge AI pamoja na miradi 2 maalumu.
 
 ---
 
-## 📔 Maelezo ya Vitabu
+### 📚 Kujifunza kwa Kujitegemea (wiki 2)
 
-### 📘 Kipindi 01: Mazungumzo ya Msingi
+**Inafaa kwa: Wanaojifunza binafsi, kozi za mtandaoni, kujisomea**
+
+#### Wiki ya 1: Misingi (saa 6)
+
+| Siku | Lengo | Muda | Daftari | Kazi ya Nyumbani |
+|-----|-------|----------|-----------|----------|
+| **Jumatatu** | Usanidi na Misingi | saa 1.5 | Kipindi cha 01 | Badilisha vidokezo, jaribu utiririshaji |
+| **Jumatano** | Misingi ya RAG | saa 2 | Kipindi cha 02 (zote mbili) | Ongeza nyaraka zako mwenyewe |
+| **Ijumaa** | Upimaji linganishi | saa 1.5 | Kipindi cha 03 | Linganisha modeli za ziada |
+| **Jumamosi** | Marudio na Mazoezi | saa 1 | Wiki yote ya 1 | Kamilisha mazoezi, rekebisha hitilafu |
+
+#### Wiki ya 2: Hali ya Juu (saa 5)
+
+| Siku | Lengo | Muda | Daftari | Kazi ya Nyumbani |
+|-----|-------|----------|-----------|----------|
+| **Jumatatu** | Uboreshaji | saa 1.5 | Kipindi cha 04 | Andika ubadilishanaji |
+| **Jumatano** | Mifumo ya Mawakala Wengi | saa 2 | Kipindi cha 05 | Buni mawakala maalumu |
+| **Ijumaa** | Uelekezaji Akili | saa 1.5 | Kipindi cha 06 (zote mbili) | Unda mantiki ya uelekezaji |
+| **Jumamosi** | Mradi wa Mwisho | saa 2 | Ujumuishaji | Unganisha miundo mingi |
+
+**Matokeo**: Umahiri wa miundo ya Edge AI pamoja na mradi wa kwingineko.
+
+---
+
+## 📔 Maelezo ya Daftari
+
+### 📘 Kipindi cha 01: Mwanzo wa Mazungumzo
 **Faili**: `session01_chat_bootstrap.ipynb`  
-**Muda**: Dakika 20-30  
+**Muda**: dakika 20-30  
 **Mahitaji ya Awali**: Hakuna  
-**Ugumu**: ⭐ Kompyuta
+**Ugumu**: ⭐ Mwanzo
 
-**Unachojifunza**:
-- Sakinisha na sanidi Foundry Local Python SDK  
-- Tumia `FoundryLocalManager` kwa ugunduzi wa huduma otomatiki  
-- Tekeleza kukamilisha mazungumzo ya msingi na API inayolingana na OpenAI  
-- Jenga majibu ya utiririshaji kwa uzoefu bora wa mtumiaji  
-- Shughulikia makosa na kutopatikana kwa huduma kwa neema  
+**Utajifunza Nini**:
+- Sakinisha na usanidi Foundry Local Python SDK
+- Tumia `FoundryLocalManager` kwa ugunduzi wa huduma wa kiotomatiki
+- Tekeleza ukamilishaji wa msingi wa mazungumzo kwa API inayoana na OpenAI
+- Unda majibu ya utiririshaji kwa matumizi bora zaidi
+- Shughulikia hitilafu na kutopatikana kwa huduma kwa ustadi
 
-**Dhana Muhimu**: Usimamizi wa huduma, kukamilisha mazungumzo, utiririshaji, ushughulikiaji wa makosa  
+**Dhana Muhimu**: Usimamizi wa huduma, ukamilishaji wa mazungumzo, utiririshaji, ushughulikiaji wa makosa
 
-**Unachojenga**: Programu ya mazungumzo ya maingiliano yenye msaada wa utiririshaji  
+**Utakachounda**: Programu ya mazungumzo inayoingiliana yenye usaidizi wa utiririshaji
 
 ---
 
-### 📗 Kipindi 02: Mfumo wa RAG
+### 📗 Kipindi cha 02: Bomba la RAG
 **Faili**: `session02_rag_pipeline.ipynb`  
-**Muda**: Dakika 30-45  
-**Mahitaji ya Awali**: Kipindi 01  
+**Muda**: dakika 30-45  
+**Mahitaji ya Awali**: Kipindi cha 01  
 **Ugumu**: ⭐⭐ Kati
 
-**Unachojifunza**:
-- Tekeleza muundo wa Retrieval Augmented Generation (RAG)  
-- Unda embeddings za vector kwa kutumia sentence-transformers  
-- Jenga utafutaji wa semantiki kwa kutumia cosine similarity  
-- Weka majibu ya LLM katika nyaraka za kikoa  
-- Shughulikia utegemezi wa hiari kwa kutumia ulinzi wa uingizaji  
+**Utajifunza Nini**:
+- Tekeleza Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG) muundo
+- Unda embeddings za vekta kwa kutumia sentence-transformers
+- Unda utafutaji wa kisemantiki kwa kutumia ufanano wa kosaini
+- Yafanye majibu ya LLM yategemee nyaraka za kikoa
+- Shughulikia vitegemezi vya hiari kwa kutumia walinzi wa uingizaji
 
-**Dhana Muhimu**: Muundo wa RAG, embeddings, utafutaji wa semantiki, usawa wa vector  
+**Dhana Muhimu**: Usanifu wa RAG, embeddings, utafutaji wa kisemantiki, ufanano wa vekta
 
-**Unachojenga**: Mfumo wa kujibu maswali unaotegemea nyaraka  
+**Utakachounda**: Mfumo wa kujibu maswali unaotegemea nyaraka
 
 ---
 
-### 📗 Kipindi 02: Tathmini ya RAG kwa RAGAS
+### 📗 Kipindi cha 02: Tathmini ya RAG kwa RAGAS
 **Faili**: `session02_rag_eval_ragas.ipynb`  
-**Muda**: Dakika 30-45  
-**Mahitaji ya Awali**: Kipindi 02 Mfumo wa RAG  
+**Muda**: dakika 30-45  
+**Mahitaji ya Awali**: Kipindi cha 02 cha Bomba la RAG  
 **Ugumu**: ⭐⭐ Kati
 
-**Unachojifunza**:
-- Tathmini ubora wa RAG kwa vipimo vya viwango vya tasnia  
-- Pima umuhimu wa muktadha, umuhimu wa jibu, uaminifu  
-- Tumia mfumo wa RAGAS kwa tathmini ya utaratibu  
-- Tambua na rekebisha masuala ya ubora wa RAG  
-- Unda seti za data za tathmini kwa kikoa chako  
+**Utajifunza Nini**:
+- Tathmini ubora wa RAG kwa vipimo vya kiwango cha sekta
+- Pima umuhimu wa muktadha, umuhimu wa jibu na uaminifu
+- Tumia mfumo wa RAGAS kwa tathmini ya utaratibu
+- Tambua na rekebisha matatizo ya ubora wa RAG
+- Unda seti za data za tathmini kwa kikoa chako
 
-**Dhana Muhimu**: Tathmini ya RAG, vipimo vya RAGAS, kipimo cha ubora, upimaji wa utaratibu  
+**Dhana Muhimu**: Tathmini ya RAG, vipimo vya RAGAS, upimaji wa ubora, majaribio ya utaratibu
 
-**Unachojenga**: Mfumo wa tathmini ya ubora wa RAG  
+**Utakachounda**: Mfumo wa kutathmini ubora wa RAG
 
 ---
 
-### 📙 Kipindi 03: Upimaji wa Mifano ya OSS
+### 📙 Kipindi cha 03: Upimaji Linganishi wa Modeli za OSS
 **Faili**: `session03_benchmark_oss_models.ipynb`  
-**Muda**: Dakika 30-45  
-**Mahitaji ya Awali**: Kipindi 01  
+**Muda**: dakika 30-45  
+**Mahitaji ya Awali**: Kipindi cha 01  
 **Ugumu**: ⭐⭐ Kati
 
-**Unachojifunza**:
-- Pima mifano mingi kwa utaratibu  
-- Pima ucheleweshaji, uwezo wa kupitisha, muda wa tokeni ya kwanza  
-- Tekeleza kushuka kwa neema kwa kushindwa kwa mifano  
-- Linganisha utendaji katika familia za mifano  
-- Onyesha na changanua matokeo ya upimaji  
+**Utajifunza Nini**:
+- Pima modeli nyingi kwa utaratibu
+- Pima muda wa kusubiri, uwezo wa uchakataji na muda wa tokeni ya kwanza
+- Tekeleza upunguzaji wa utendaji kwa ustadi modeli zinaposhindwa
+- Linganisha utendaji katika familia mbalimbali za modeli
+- Wasilisha na uchanganue matokeo ya upimaji linganishi
 
-**Dhana Muhimu**: Upimaji wa utendaji, kipimo cha ucheleweshaji, kulinganisha mifano, uchambuzi wa takwimu  
+**Dhana Muhimu**: Upimaji linganishi wa utendaji, upimaji wa muda wa kusubiri, ulinganishaji wa modeli, uchanganuzi wa takwimu
 
-**Unachojenga**: Suite ya upimaji wa mifano mingi  
+**Utakachounda**: Kifurushi cha upimaji linganishi wa modeli nyingi
 
 ---
 
-### 📙 Kipindi 04: Kulinganisha Mifano (SLM vs LLM)
+### 📙 Kipindi cha 04: Ulinganishaji wa Modeli (SLM dhidi ya LLM)
 **Faili**: `session04_model_compare.ipynb`  
-**Muda**: Dakika 30-45  
-**Mahitaji ya Awali**: Vipindi 01, 03  
+**Muda**: dakika 30-45  
+**Mahitaji ya Awali**: Vipindi vya 01, 03  
 **Ugumu**: ⭐⭐⭐ Juu
 
-**Unachojifunza**:
-- Linganisha Small Language Models na Large Language Models  
-- Changanua biashara za utendaji vs ubora  
-- Pima vipimo vya kufaa kwa edge  
-- Chagua mifano bora kwa vikwazo vya usanidi  
-- Hati vigezo vya uamuzi kwa uteuzi wa modeli  
+**Utajifunza Nini**:
+- Linganisha Small Language Models na Large Language Models
+- Changanua ubadilishanaji kati ya utendaji na ubora
+- Pima vipimo vya ufaafu kwa vifaa vya ukingoni
+- Chagua modeli bora kwa kuzingatia vikwazo vya usambazaji
+- Andika vigezo vya uamuzi wa uteuzi wa modeli
 
-**Dhana Muhimu**: Uteuzi wa modeli, uchambuzi wa biashara, mikakati ya uboreshaji, upangaji wa usanidi  
+**Dhana Muhimu**: Uteuzi wa modeli, uchanganuzi wa ubadilishanaji, mikakati ya uboreshaji, upangaji wa usambazaji
 
-**Unachojenga**: Mfumo wa kulinganisha SLM vs LLM  
+**Utakachounda**: Mfumo wa kulinganisha SLM na LLM
 
 ---
 
-### 📕 Kipindi 05: Uratibu wa Mawakala Wengi
+### 📕 Kipindi cha 05: Mratibu wa Mawakala Wengi
 **Faili**: `session05_agents_orchestrator.ipynb`  
-**Muda**: Dakika 45-60  
-**Mahitaji ya Awali**: Vipindi 01-02  
+**Muda**: dakika 45-60  
+**Mahitaji ya Awali**: Vipindi vya 01-02  
 **Ugumu**: ⭐⭐⭐ Juu
 
-**Unachojifunza**:
-- Buni mawakala maalum kwa kazi tofauti  
-- Tekeleza kumbukumbu ya mawakala na usimamizi wa muktadha  
-- Jenga mifumo ya uratibu kwa ushirikiano wa mawakala  
-- Shughulikia mawasiliano ya mawakala na uhamishaji  
-- Fuatilia utendaji wa mfumo wa mawakala wengi  
+**Utajifunza Nini**:
+- Buni mawakala maalumu kwa kazi mbalimbali
+- Tekeleza kumbukumbu za mawakala na usimamizi wa muktadha
+- Unda miundo ya waratibu kwa ushirikiano wa mawakala
+- Shughulikia mawasiliano na ukabidhiano kati ya mawakala
+- Fuatilia utendaji wa mfumo wa mawakala wengi
 
-**Dhana Muhimu**: Muundo wa mawakala, mifumo ya uratibu, usimamizi wa kumbukumbu, uratibu wa mawakala  
+**Dhana Muhimu**: Usanifu wa mawakala, miundo ya waratibu, usimamizi wa kumbukumbu, uratibu wa mawakala
 
-**Unachojenga**: Mfumo wa mawakala wengi wenye uratibu na utaalamu  
+**Utakachounda**: Mfumo wa mawakala wengi wenye mratibu na wataalamu
 
 ---
 
-### 📕 Kipindi 06: Router ya Mfano
+### 📕 Kipindi cha 06: Kielekezaji cha Modeli
 **Faili**: `session06_models_router.ipynb`  
-**Muda**: Dakika 30-45  
-**Mahitaji ya Awali**: Vipindi 01, 03  
+**Muda**: dakika 30-45  
+**Mahitaji ya Awali**: Vipindi vya 01, 03  
 **Ugumu**: ⭐⭐⭐ Juu
 
-**Unachojifunza**:
-- Tekeleza utambuzi wa nia na kulinganisha mifumo  
-- Jenga uelekezaji wa modeli unaotegemea maneno muhimu  
-- Elekeza maswali kwa mifano inayofaa moja kwa moja  
-- Sanidi rejista za modeli
-- Unda miundo ya zana zinazoweza kupanuka
+**Utajifunza Nini**:
+- Tekeleza utambuzi wa dhamira na ulinganishaji wa mifumo
+- Unda uelekezaji wa modeli unaotegemea maneno muhimu
+- Elekeza maswali kiotomatiki kwa modeli zinazofaa
+- Sanidi sajili za modeli nyingi
+- Fuatilia maamuzi ya uelekezaji na utendaji
 
-**Mambo Muhimu**: Usanifu wa mchakato wa safu, usindikaji wa hatua nyingi, urejeshaji wa makosa, mifumo ya kupanuka
+**Dhana Muhimu**: Utambuzi wa dhamira, uelekezaji wa modeli, ulinganishaji wa mifumo, uteuzi akili
 
-**Utakachojenga**: Mchakato wa akili wa hatua nyingi na usambazaji
+**Utakachounda**: Mfumo wa uelekezaji akili wa modeli
+
+---
+
+### 📕 Kipindi cha 06: Bomba la Hatua Nyingi
+**Faili**: `session06_models_pipeline.ipynb`  
+**Muda**: dakika 30-45  
+**Mahitaji ya Awali**: Vipindi vya 01, 06 Kielekezaji  
+**Ugumu**: ⭐⭐⭐ Juu
+
+**Utajifunza Nini**:
+- Unda mabomba ya AI ya hatua nyingi (panga → tekeleza → boresha)
+- Unganisha kielekezaji kwa uteuzi akili wa modeli
+- Tekeleza ushughulikiaji na urejeshaji wa makosa ya bomba
+- Fuatilia utendaji na hatua za bomba
+- Buni usanifu wa modeli-kama-zana unaoweza kupanuka
+
+**Dhana Muhimu**: Usanifu wa bomba, uchakataji wa hatua nyingi, urejeshaji wa hitilafu, miundo ya upanuzi
+
+**Utakachounda**: Bomba akili la hatua nyingi lenye uelekezaji
 
 ---
 
@@ -311,15 +330,15 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 ### Mahitaji ya Awali
 
 **Mahitaji ya Mfumo**:
-- **OS**: Windows 10/11, macOS 11+, au Linux (Ubuntu 20.04+)
-- **RAM**: Angalau 8GB, inapendekezwa 16GB+
-- **Hifadhi**: Nafasi ya bure ya 10GB+ kwa ajili ya mifano
-- **Vifaa**: CPU yenye AVX2; GPU (CUDA, Qualcomm NPU) ni hiari
+- **Mfumo endeshi**: Windows 10/11, macOS 11+, au Linux (Ubuntu 20.04+)
+- **RAM**: Kiwango cha chini ni 8GB, 16GB+ inapendekezwa
+- **Hifadhi**: Nafasi ya ziada ya 10GB+ kwa ajili ya modeli
+- **Vifaa**: CPU yenye AVX2; GPU (CUDA, Qualcomm NPU) si lazima
 
 **Mahitaji ya Programu**:
-- **Python 3.8+** na pip
-- **Jupyter Notebook** au **VS Code** na kiendelezi cha Jupyter
-- **Microsoft Foundry Local** imewekwa na kusanidiwa
+- **Python 3.11+** yenye pip
+- **Jupyter Notebook** au **VS Code** yenye kiendelezi cha Jupyter
+- **Microsoft Foundry Local** imesakinishwa na kusanidiwa
 - **Git** (kwa ajili ya kunakili hazina)
 
 ### Hatua za Usakinishaji
@@ -337,7 +356,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Hakikisha Usakinishaji**:
+**Thibitisha Usakinishaji**:
 ```bash
 foundry --version
 ```
@@ -365,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Fungua Jupyter
@@ -383,150 +402,163 @@ code notebooks/
 
 ### Uthibitishaji wa Haraka
 
-Endesha hii kwenye seli ya Python ili kuthibitisha usanidi:
+Tekeleza hili katika kisanduku cha Python ili kuthibitisha usanidi:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Matokeo Yanayotarajiwa**: Jibu la salamu kutoka kwa mfano wa ndani.
+**Matokeo Yanayotarajiwa**: Jibu la salamu kutoka kwa modeli ya ndani.
 
 ---
 
-## 📝 Mazoezi Bora ya Warsha
+## 📝 Mbinu Bora za Warsha
 
-### Kwa Wakufunzi
+### Kwa Wawezeshaji
 
 **Kabla ya Warsha**:
-- ✅ Tuma maelekezo ya usakinishaji wiki 1 kabla
-- ✅ Jaribu daftari zote kwenye vifaa lengwa
-- ✅ Andaa mwongozo wa kutatua matatizo ya kawaida
-- ✅ Kuwa na mifano ya akiba tayari (phi-3.5-mini ikiwa phi-4-mini itashindwa)
-- ✅ Sanidi kituo cha mazungumzo ya pamoja kwa maswali
+- ✅ Tuma maagizo ya usakinishaji wiki 1 kabla
+- ✅ Jaribu daftari zote kwenye maunzi lengwa
+- ✅ Andaa mwongozo wa utatuzi wa matatizo ya kawaida
+- ✅ Andaa modeli mbadala (phi-3.5-mini iwapo phi-4-mini itashindwa)
+- ✅ Sanidi chaneli ya pamoja ya mazungumzo kwa maswali
 
 **Wakati wa Warsha**:
-- ✅ Anza na ukaguzi wa haraka wa mazingira (dakika 5)
-- ✅ Shiriki rasilimali za kutatua matatizo mara moja
+- ✅ Anza kwa ukaguzi wa haraka wa mazingira (dakika 5)
+- ✅ Shiriki nyenzo za utatuzi wa matatizo mara moja
 - ✅ Himiza majaribio na marekebisho
-- ✅ Tumia mapumziko kwa busara (baada ya kila vipindi 2)
-- ✅ Kuwa na wasaidizi wa kufundisha kwa msaada wa mtu mmoja mmoja
+- ✅ Panga mapumziko kimkakati (baada ya kila vipindi 2)
+- ✅ Hakikisha wasaidizi wa kufundisha wanapatikana kwa msaada wa ana kwa ana
 
 **Baada ya Warsha**:
-- ✅ Shiriki daftari kamili zinazofanya kazi na suluhisho
-- ✅ Toa viungo vya rasilimali za ziada
-- ✅ Unda uchunguzi wa maoni kwa ajili ya kuboresha
-- ✅ Toa saa za ofisi kwa maswali ya kufuatilia
+- ✅ Shiriki daftari kamili zinazofanya kazi na suluhu zake
+- ✅ Toa viungo vya nyenzo za ziada
+- ✅ Tengeneza dodoso la maoni kwa ajili ya kuboresha
+- ✅ Toa saa za mashauriano kwa maswali ya ufuatiliaji
 
-### Kwa Wanafunzi
+### Kwa Washiriki
 
-**Jifunze Zaidi**:
+**Boresha Mafunzo Yako**:
 - ✅ Kamilisha usanidi kabla ya warsha kuanza
-- ✅ Endesha kila seli ya msimbo mwenyewe (usiisome tu)
-- ✅ Jaribu vigezo na maelekezo
-- ✅ Andika maelezo kuhusu maarifa na changamoto
-- ✅ Uliza maswali unapokwama (wengine pia wanaweza kuwa na swali hilo)
+- ✅ Tekeleza kila kisanduku cha msimbo mwenyewe (usisome tu)
+- ✅ Jaribu vigezo na maagizo
+- ✅ Andika vidokezo kuhusu maarifa muhimu na mambo ya kuzingatia
+- ✅ Uliza maswali unapokwama (huenda wengine wana swali hilo hilo)
 
 **Makosa ya Kawaida ya Kuepuka**:
-- ❌ Kuruka mpangilio wa utekelezaji wa seli (endesha kwa mpangilio)
-- ❌ Kutokusoma ujumbe wa makosa kwa makini
-- ❌ Kukimbilia bila kuelewa
-- ❌ Kupuuza maelezo ya markdown
-- ❌ Kutohifadhi daftari zako zilizorekebishwa
+- ❌ Kuruka mpangilio wa kutekeleza visanduku (vitekeleze kwa mfuatano)
+- ❌ Kutokusoma kwa makini ujumbe wa hitilafu
+- ❌ Kuharakisha bila kuelewa
+- ❌ Kupuuza maelezo ya Markdown
+- ❌ Kutos保存 daftari ulizorekebisha
 
-**Vidokezo vya Kutatua Matatizo**:
-1. **Huduma Haifanyi Kazi**: Angalia `foundry service status`
-2. **Makosa ya Uingizaji**: Hakikisha mazingira ya kawaida yamewashwa
-3. **Mfano Haupatikani**: Endesha `foundry model ls` kuorodhesha mifano iliyopakiwa
-4. **Utendaji Polepole**: Angalia matumizi ya RAM, funga programu nyingine
-5. **Matokeo Yasiyotarajiwa**: Anzisha upya kernel na endesha seli zote kutoka mwanzo
+**Vidokezo vya Utatuzi wa Hitilafu**:
+1. **Huduma Haifanyi Kazi**: Angalia `foundry server status`
+2. **Hitilafu za Uingizaji**: Thibitisha kuwa mazingira pepe yamewashwa
+3. **Modeli Haijapatikana**: Tekeleza `foundry model list` ili kuorodhesha modeli zilizopakiwa
+4. **Utendaji wa Polepole**: Angalia matumizi ya RAM, funga programu nyingine
+5. **Matokeo Yasiyotarajiwa**: Anzisha upya kernel na utekeleze visanduku vyote kuanzia mwanzo
 
 ---
 
-## 🔗 Rasilimali za Ziada
+## 🔗 Nyenzo za Ziada
 
-### Vifaa vya Warsha
+### Nyenzo za Warsha
 
-- **[Mwongozo Mkuu wa Warsha](../Readme.md)** - Muhtasari, malengo ya kujifunza, matokeo ya kazi
-- **[Mifano ya Python](../../../../Workshop/samples)** - Mifano ya Python inayolingana na kila kikao
-- **[Miongozo ya Kikao](../../../../Workshop)** - Miongozo ya kina ya markdown (Session01-06)
+- **[Mwongozo Mkuu wa Warsha](../Readme.md)** - Muhtasari, malengo ya kujifunza, matokeo ya kikazi
+- **[Mifano ya Python](../../../../Workshop/samples)** - Skripti za Python zinazolingana na kila kipindi
+- **[Miongozo ya Vipindi](../../../../Workshop)** - Miongozo ya kina ya Markdown (Session01-06)
 - **[Skripti](../../../../Workshop/scripts)** - Zana za uthibitishaji na majaribio
-- **[Kutatua Matatizo](./TROUBLESHOOTING.md)** - Masuala ya kawaida na suluhisho
-- **[Mwongozo wa Haraka](./quickstart.md)** - Mwongozo wa kuanza haraka
+- **[Utatuzi wa Matatizo](./TROUBLESHOOTING.md)** - Matatizo ya kawaida na suluhu zake
+- **[Anza Haraka](./quickstart.md)** - Mwongozo wa kuanza kwa haraka
 
 ### Nyaraka
 
 - **[Nyaraka za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Nyaraka rasmi za Microsoft
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Marejeleo ya SDK ya OpenAI
-- **[Sentence Transformers](https://www.sbert.net/)** - Nyaraka za mifano ya embedding
-- **[Mfumo wa RAGAS](https://docs.ragas.io/)** - Vipimo vya tathmini ya RAG
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Marejeleo ya OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Nyaraka za modeli za embedding
+- **[RAGAS Framework](https://docs.ragas.io/)** - Vipimo vya tathmini ya RAG
 
-### Jamii
+### Jumuiya
 
 - **[Majadiliano ya GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Uliza maswali, shiriki miradi
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Msaada wa jamii kwa wakati halisi
+- **[Discord ya Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Usaidizi wa jumuiya wa wakati halisi
 - **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Maswali na majibu ya kiufundi
 
 ---
 
 ## 🎯 Mapendekezo ya Njia ya Kujifunza
 
-### Njia ya Kuanza (Anza Hapa)
+### Kiwango cha Mwanzo (Anza Hapa)
 
-1. **Kikao 01** - Chat Bootstrap
-2. **Kikao 02** - RAG Pipeline
-3. **Kikao 03** - Benchmark Models
+1. **Session 01** - Kuanzisha Mazungumzo
+2. **Session 02** - Mchakato wa RAG
+3. **Session 03** - Linganisha Modeli
 
-**Muda**: ~saa 2 | **Lengo**: Mifumo ya msingi
+**Muda**: ~saa 2 | **Lengo**: Miundo msingi
 
 ---
 
-### Njia ya Kati
+### Kiwango cha Kati
 
-1. Kamilisha Njia ya Kuanza
-2. **Kikao 02** - RAG Evaluation
-3. **Kikao 04** - Model Comparison
+1. Kamilisha Njia ya Mwanzo
+2. **Session 02** - Tathmini ya RAG
+3. **Session 04** - Ulinganisho wa Modeli
 
 **Muda**: ~saa 4 | **Lengo**: Ubora na uboreshaji
 
 ---
 
-### Njia ya Juu (Warsha Kamili)
+### Kiwango cha Juu (Warsha Kamili)
 
 1. Kamilisha Njia ya Kati
-2. **Kikao 05** - Multi-Agent Orchestrator
-3. **Kikao 06** - Model Router
-4. **Kikao 06** - Multi-Step Pipeline
+2. **Session 05** - Mratibu wa Mawakala Wengi
+3. **Session 06** - Kipanga Njia cha Modeli
+4. **Session 06** - Mchakato wa Hatua Nyingi
 
-**Muda**: ~saa 6 | **Lengo**: Mifumo ya uzalishaji
+**Muda**: ~saa 6 | **Lengo**: Miundo ya matumizi ya uzalishaji
 
 ---
 
 ### Njia ya Mradi Maalum
 
-1. Kamilisha Njia ya Kuanza (Vikao 01-03)
-2. Chagua kikao KIMOJA cha juu kulingana na lengo lako:
-   - **Unajenga programu ya RAG?** → Kikao 02 Evaluation
-   - **Unaboresha utendaji?** → Kikao 04 Comparison
-   - **Mchakato mgumu?** → Kikao 05 Orchestrator
-   - **Usanifu unaoweza kupanuka?** → Kikao 06 Router + Pipeline
+1. Kamilisha Njia ya Mwanzo (Vipindi 01-03)
+2. Chagua kipindi KIMOJA cha kiwango cha juu kulingana na lengo lako:
+   - **Kutengeneza programu ya RAG?** → Tathmini ya Session 02
+   - **Kuboresha utendaji?** → Ulinganisho wa Session 04
+   - **Mtiririko changamano wa kazi?** → Mratibu wa Session 05
+   - **Usanifu unaoweza kupanuka?** → Kipanga Njia + Mchakato wa Session 06
 
 **Muda**: ~saa 3 | **Lengo**: Ujuzi maalum wa mradi
 
@@ -534,16 +566,16 @@ print(response.choices[0].message.content)
 
 ## 📊 Vipimo vya Mafanikio
 
-Fuatilia maendeleo yako kwa hatua hizi:
+Fuatilia maendeleo yako kwa kutumia hatua hizi muhimu:
 
-- [ ] **Usanidi Umekamilika** - Foundry Local inafanya kazi, utegemezi wote umewekwa
-- [ ] **Mazungumzo ya Kwanza** - Kikao 01 kimekamilika, mazungumzo ya mtiririko yanafanya kazi
-- [ ] **RAG Imejengwa** - Kikao 02 kimekamilika, mfumo wa QA wa nyaraka unafanya kazi
-- [ ] **Mifano Imejaribiwa** - Kikao 03 kimekamilika, data ya utendaji imekusanywa
-- [ ] **Mafanikio Yamechambuliwa** - Kikao 04 kimekamilika, vigezo vya uteuzi wa mfano vimeandikwa
-- [ ] **Wakala Wamepangwa** - Kikao 05 kimekamilika, mfumo wa wakala wengi unafanya kazi
-- [ ] **Usambazaji Umetekelezwa** - Kikao 06 kimekamilika, uteuzi wa mfano wa akili unafanya kazi
-- [ ] **Mradi Maalum** - Mifumo ya warsha imetumika kwa kesi yako mwenyewe
+- [ ] **Usanidi Umekamilika** - Foundry Local inaendelea kufanya kazi, vitegemezi vyote vimesakinishwa
+- [ ] **Mazungumzo ya Kwanza** - Session 01 imekamilika, mazungumzo ya utiririshaji yanafanya kazi
+- [ ] **RAG Imejengwa** - Session 02 imekamilika, mfumo wa maswali na majibu kuhusu hati unafanya kazi
+- [ ] **Modeli Zimepimwa** - Session 03 imekamilika, data ya utendaji imekusanywa
+- [ ] **Mabadilishano Yamechanganuliwa** - Session 04 imekamilika, vigezo vya kuchagua modeli vimeandikwa
+- [ ] **Mawakala Wameratibiwa** - Session 05 imekamilika, mfumo wa mawakala wengi unafanya kazi
+- [ ] **Uelekezaji Umetekelezwa** - Session 06 imekamilika, uteuzi mahiri wa modeli unafanya kazi
+- [ ] **Mradi Maalum** - Tumia miundo ya warsha katika matumizi yako mwenyewe
 
 ---
 
@@ -551,26 +583,28 @@ Fuatilia maendeleo yako kwa hatua hizi:
 
 Umegundua tatizo au una pendekezo? Tunakaribisha michango!
 
-- **Ripoti Masuala**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Pendekeza Maboresho**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Tuma PRs**: Fuata [Miongozo ya Kuchangia](../../AGENTS.md)
+- **Ripoti Matatizo**: [Masuala ya GitHub](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Pendekeza Maboresho**: [Majadiliano ya GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Wasilisha PR**: Fuata [Mwongozo wa Kuchangia](../../AGENTS.md)
 
 ---
 
 ## 📄 Leseni
 
-Warsha hii ni sehemu ya hazina ya [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) na imesajiliwa chini ya [Leseni ya MIT](../../../../LICENSE).
+Warsha hii ni sehemu ya [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) hazina na imepewa leseni chini ya [Leseni ya MIT](../../../../LICENSE).
 
 ---
 
-**Uko tayari kujenga programu za Edge AI zinazofaa kwa uzalishaji?**  
-**Anza na [Kikao 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Uko tayari kutengeneza programu za Edge AI zinazofaa kwa matumizi ya uzalishaji?**  
+**Anza na [Session 01: Kuanzisha Mazungumzo](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Imesasishwa Mwisho: Oktoba 8, 2025 | Toleo la Warsha: 2.0*
+*Ilisasishwa Mara ya Mwisho: Oktoba 8, 2025 | Toleo la Warsha: 2.0*
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

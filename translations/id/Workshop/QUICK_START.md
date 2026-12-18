@@ -1,4 +1,4 @@
-# Panduan Cepat Workshop
+# Panduan Mulai Cepat Workshop
 
 ## Prasyarat
 
@@ -9,13 +9,13 @@ https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Instal Dependensi Python
@@ -38,7 +38,7 @@ pip install -r requirements.txt
 
 ## Menjalankan Contoh Workshop
 
-### Sesi 01: Chat Dasar
+### Sesi 01: Obrolan Dasar
 
 ```bash
 cd Workshop/samples
@@ -47,11 +47,11 @@ python -m session01.chat_bootstrap "What are the benefits of local AI?"
 
 **Variabel Lingkungan:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Sesi 02: RAG Pipeline
+### Sesi 02: Pipeline RAG
 
 ```bash
 cd Workshop/samples
@@ -60,7 +60,7 @@ python -m session02.rag_pipeline
 
 **Variabel Lingkungan:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,9 +72,9 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Catatan**: Membutuhkan dependensi tambahan yang diinstal melalui `requirements.txt`
+**Catatan**: Memerlukan dependensi tambahan yang diinstal melalui `requirements.txt`
 
-### Sesi 03: Benchmarking
+### Sesi 03: Benchmark
 
 ```bash
 cd Workshop/samples
@@ -83,13 +83,13 @@ python -m session03.benchmark_oss_models
 
 **Variabel Lingkungan:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Output**: JSON dengan metrik latensi, throughput, dan token pertama
+**Keluaran**: JSON dengan metrik latensi, throughput, dan token pertama
 
 ### Sesi 04: Perbandingan Model
 
@@ -100,12 +100,12 @@ python -m session04.model_compare
 
 **Variabel Lingkungan:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sesi 05: Orkestrasi Multi-Agent
+### Sesi 05: Orkestrasi Multi-Agen
 
 ```bash
 cd Workshop/samples
@@ -114,19 +114,19 @@ python -m session05.agents_orchestrator
 
 **Variabel Lingkungan:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sesi 06: Model Router
+### Sesi 06: Router Model
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Menguji logika routing** dengan berbagai intent (kode, ringkasan, klasifikasi)
+**Menguji logika perutean** dengan berbagai maksud (kode, ringkasan, klasifikasi)
 
 ### Sesi 06: Pipeline
 
@@ -143,32 +143,32 @@ python -m session06.models_pipeline
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Output**: Tabel Markdown + metrik JSON
+**Keluaran**: Tabel Markdown + metrik JSON
 
-### Lint Pola CLI Markdown
+### Pola CLI untuk Lint Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Tujuan**: Mendeteksi pola CLI yang sudah usang dalam dokumentasi
+**Tujuan**: Mendeteksi pola CLI usang dalam dokumentasi
 
 ## Pengujian
 
-### Pengujian Awal
+### Uji Asap
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Pengujian**: Fungsi dasar dari contoh utama
+**Menguji**: Fungsionalitas dasar contoh-contoh utama
 
 ## Pemecahan Masalah
 
@@ -176,13 +176,13 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Kesalahan Impor Modul
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Model Tidak Ditemukan
@@ -213,7 +213,7 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Referensi Variabel Lingkungan
@@ -221,66 +221,68 @@ foundry model run phi-4-mini
 ### Konfigurasi Inti
 | Variabel | Default | Deskripsi |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | Bervariasi | Alias model yang digunakan |
-| `FOUNDRY_LOCAL_ENDPOINT` | Otomatis | Menimpa endpoint layanan |
-| `SHOW_USAGE` | `0` | Menampilkan statistik penggunaan token |
-| `RETRY_ON_FAIL` | `1` | Mengaktifkan logika retry |
-| `RETRY_BACKOFF` | `1.0` | Penundaan retry awal (detik) |
+| `FOUNDRY_LOCAL_ALIAS` | Bervariasi | Alias model yang akan digunakan |
+| `FOUNDRY_LOCAL_ENDPOINT` | (kosong) | Terhubung ke layanan kompatibel OpenAI yang sudah ada |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL pengikatan layanan SDK lokal opsional |
+| `SHOW_USAGE` | `0` | Tampilkan statistik penggunaan token |
+| `RETRY_ON_FAIL` | `1` | Aktifkan logika percobaan ulang |
+| `RETRY_BACKOFF` | `1.0` | Jeda awal sebelum percobaan ulang (detik) |
 
-### Spesifik Sesi
+### Khusus Sesi
 | Variabel | Default | Deskripsi |
 |----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model embedding |
 | `RAG_QUESTION` | Lihat contoh | Pertanyaan uji RAG |
-| `BENCH_MODELS` | Bervariasi | Model yang dipisahkan dengan koma |
+| `BENCH_MODELS` | Bervariasi | Model yang dipisahkan koma |
 | `BENCH_ROUNDS` | `3` | Iterasi benchmark |
 | `BENCH_PROMPT` | Lihat contoh | Prompt benchmark |
-| `BENCH_STREAM` | `0` | Mengukur latensi token pertama |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Model agen utama |
+| `BENCH_STREAM` | `0` | Ukur latensi token pertama |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Model agen utama |
 | `AGENT_MODEL_EDITOR` | Utama | Model agen editor |
-| `SLM_ALIAS` | `phi-4-mini` | Model bahasa kecil |
+| `SLM_ALIAS` | `qwen3-0.6b` | Model bahasa kecil |
 | `LLM_ALIAS` | `qwen2.5-7b` | Model bahasa besar |
 | `COMPARE_PROMPT` | Lihat contoh | Prompt perbandingan |
 
 ## Model yang Direkomendasikan
 
 ### Pengembangan & Pengujian
-- **phi-4-mini** - Kualitas dan kecepatan seimbang
+- **qwen3-0.6b** - Titik awal kecil yang mampu berjalan di CPU
+- **phi-4-mini** - Keseimbangan kualitas dan kecepatan
 - **qwen2.5-0.5b** - Sangat cepat untuk klasifikasi
-- **gemma-2-2b** - Kualitas baik, kecepatan sedang
+- **qwen3-1.7b** - Opsi Qwen 3 yang lebih besar
 
 ### Skenario Produksi
-- **phi-4-mini** - Tujuan umum
-- **deepseek-coder-1.3b** - Generasi kode
+- **phi-4-mini** - Serbaguna
+- **qwen2.5-coder-0.5b** - Pembuatan kode
 - **qwen2.5-7b** - Respons berkualitas tinggi
 
 ## Dokumentasi SDK
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Mendapatkan Bantuan
 
-1. Periksa status layanan: `foundry service status`
+1. Periksa status layanan: `foundry server status`
 2. Lihat log: Periksa log layanan Foundry Local
-3. Periksa dokumen SDK: https://github.com/microsoft/Foundry-Local
-4. Tinjau kode contoh: Semua contoh memiliki docstring yang terperinci
+3. Periksa dokumentasi SDK: https://github.com/microsoft/Foundry-Local
+4. Tinjau kode contoh: Semua contoh memiliki docstring terperinci
 
-## Langkah Selanjutnya
+## Langkah Berikutnya
 
 1. Selesaikan semua sesi workshop secara berurutan
-2. Bereksperimen dengan berbagai model
-3. Modifikasi contoh untuk kasus penggunaan Anda
+2. Bereksperimenlah dengan berbagai model
+3. Ubah contoh sesuai kebutuhan Anda
 
 ---
 
 **Terakhir Diperbarui**: 2025-01-08  
 **Versi Workshop**: Terbaru  
-**SDK**: Foundry Local Python SDK
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang penting, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

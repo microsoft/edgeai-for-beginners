@@ -6,14 +6,10 @@ Dis sample dey show how coordinator + specialists pattern dey work wit Foundry L
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry model run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
-## Validate
-```cmd
-curl http://localhost:8000/v1/models
-```
+Di SDK dey download and load di default `qwen3-0.6b` model, den e start im optional HTTP service.
 
 ## Troubleshooting
 - If VS Code dey show `import specialists` as unresolved for `coordinator.py`, make sure say you dey run am as module and the interpreter dey point to `Module08/.venv`:
@@ -28,6 +24,6 @@ curl http://localhost:8000/v1/models
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say machine transleshion fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

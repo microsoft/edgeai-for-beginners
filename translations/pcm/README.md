@@ -1,37 +1,35 @@
 # EdgeAI for Beginners 
 
 
-![Course cover image](../../translated_images/pcm/cover.eb18d1b9605d754b.webp)
+![Image wey show course cover](../../translated_images/pcm/cover.eb18d1b9605d754b.webp)
 
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
+[![People wey contribute to GitHub](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
 [![GitHub issues](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
+[![We dey welcome pull requests](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
 [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
 
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Follow dis steps to start to use dis resources:
+Follow dis steps to start using dese resources:
 
 1. **Fork di Repository**: Click [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
 2. **Clone di Repository**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
-3. [**Join The Azure AI Foundry Discord and meet experts and fellow developers**](https://discord.com/invite/ByRwuEEgH4)
+3. [**Join di Azure AI Foundry Discord make you meet experts and other developers**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 Multi-Language Support
+### 🌐 Support for Plenty Languages
 
-#### Supported via GitHub Action (Automated & Always Up-to-Date)
+#### Translations wey [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](./README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
 
-> **You Wan Clone Am For Your Machine?**
+> **You prefer make you Clone am for Your Computer??**
 >
-> Dis repo get 50+ language translations wey dey make di download size big. To clone without translations, use sparse checkout:
+> Dis repository get more than 50 language translations, and e dey make download size big well-well. To clone am without translations, use sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -47,68 +45,68 @@ Follow dis steps to start to use dis resources:
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dis go give you everything wey you need to finish di course quick quick.
+> Dis one go give you everything wey you need to complete di course, and download go faster well-well.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**If you want make dem add more translations dey listed [here](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**If you want make dem support more translation languages, dem list am [here](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 ## Introduction
 
-Welcome to **EdgeAI for Beginners** – your full guide to di big big work wey Edge Artificial Intelligence fit do. Dis course go join di strong AI power with real practical use for edge devices, make you fit use AI power directly for where data dey come from and where decisions gats to happen.
+Welcome to **EdgeAI for Beginners** — your complete journey into di transformative world of Edge Artificial Intelligence. Dis course connect powerful AI abilities with practical, real-world deployment for edge devices, so you fit use AI potential directly where dem dey generate data and where dem need make decisions.
 
 ### Wetin You Go Learn
 
-Dis course go carry you from basic tori dem go go reach how to run am for production, e cover:
-- **Small Language Models (SLMs)** wey dem optimize for edge deploy
-- **Hardware-aware optimization** for different platform dem
-- **Real-time inference** with privacy protection
-- **Production deployment** way dem use for big company apps
+Dis course go carry you from basic concepts reach implementations wey ready for production, and cover:
+- **Small Language Models (SLMs)** wey dem optimize to deploy for edge devices
+- **Hardware-aware optimization** across different platforms
+- **Real-time inference** wey fit protect privacy
+- **Production deployment** strategies for enterprise applications
 
-### Why EdgeAI Important
+### Why EdgeAI Matter
 
-Edge AI na big change way dey solve important problem dem for now:
-- **Privacy & Security**: You fit process sensitive data for your machine without put am for cloud
-- **Real-time Performance**: No delay from network for apps wey time dey important
-- **Cost Efficiency**: Save money for bandwidth and cloud computing
-- **Resilient Operations**: System still dey work if network go down
-- **Regulatory Compliance**: E dey follow law wen dem talk about who get data
+Edge AI na new way of doing things wey dey solve important challenges for today:
+- **Privacy & Security**: Process sensitive data for local device without exposing am to cloud
+- **Real-time Performance**: Remove network delay for applications wey need quick response
+- **Cost Efficiency**: Reduce bandwidth and cloud computing costs
+- **Resilient Operations**: Make things continue to work when network no dey
+- **Regulatory Compliance**: Meet requirements for where data suppose stay
 
 ### Edge AI
 
-Edge AI mean say AI algorithm and language models dey run for local hardware, near where data come from, no need to dey depend on cloud for inference. E reduce delay, keep privacy safe, and fit make decisions sharp sharp.
+Edge AI mean to run AI algorithms and language models locally for hardware, near where dem generate data, without depending on cloud resources to do inference. E dey reduce delay, improve privacy, and make real-time decision-making possible.
 
-### Core Principles:
-- **On-device inference**: AI models dey run for edge devices (phone, routers, microcontrollers, industrial PC)
-- **Offline capability**: E fit work without internet wey dey constant
-- **Low latency**: Fast response wey go fit real-time systems
-- **Data sovereignty**: E keep sensitive data local, make security and compliance better
+### Main Principles:
+- **Inference for device**: AI models dey run for edge devices (phones, routers, microcontrollers, industrial PCs)
+- **Ability to work offline**: E dey work without steady internet connection
+- **Low latency**: Quick responses wey fit real-time systems
+- **Data sovereignty**: E dey keep sensitive data for local device, wey dey improve security and compliance
 
 ### Small Language Models (SLMs)
 
-SLMs like Phi-4, Mistral-7B, and Gemma na small versions wey dem optimize of big LLMs—wey dem train or distill for:
-- **Reduced memory footprint**: Make memory use small for edge devices
-- **Lower compute demand**: Optimized for CPU and edge GPU
-- **Faster startup times**: Quick to start so app go dey responsive
+SLMs like Phi-4, Mistral-7B, and Gemma na optimized versions of bigger LLMs—we train or distill dem for:
+- **Smaller memory size**: Make good use of small memory for edge devices
+- **Lower computing need**: Dem optimize am for CPU and edge GPU performance
+- **Faster startup time**: Quick initialization so applications fit respond fast
 
-Dem fit give you strong NLP power but still fit di limitation dem:
-- **Embedded systems**: IoT device and industrial controllers
+Dem make powerful NLP abilities possible while meeting di limits of:
+- **Embedded systems**: IoT devices and industrial controllers
 - **Mobile devices**: Smartphones and tablets wey fit work offline
-- **IoT Devices**: Sensors and smart devices wey get small resource
-- **Edge servers**: Local processing unit with small GPU power
-- **Personal Computers**: Desktop and laptop way dem fit deploy am
+- **IoT Devices**: Sensors and smart devices wey get small resources
+- **Edge servers**: Local processing units wey get small GPU resources
+- **Personal Computers**: Desktop and laptop deployment situations
 
 ## Course Modules & Navigation
 
-| Module | Topic | Focus Area | Key Content | Level | Duration |
+| Module | Topic | Main Area | Important Content | Level | Duration |
 |--------|-------|------------|-------------|--------|----------|
-| [📖 00 ](./introduction.md) | [Introduction to EdgeAI](./introduction.md) | Foundation & Context | EdgeAI Overview • Industry Applications • SLM Introduction • Learning Objectives | Beginner | 1-2 hrs |
-| [📚 01](../../Module01) | [EdgeAI Fundamentals](./Module01/README.md) | Cloud vs Edge AI comparison | EdgeAI Fundamentals • Real World Case Studies • Implementation Guide • Edge Deployment | Beginner | 3-4 hrs |
-| [🧠 02](../../Module02) | [SLM Model Foundations](./Module02/README.md) | Model families & architecture | Phi Family • Qwen Family • Gemma Family • BitNET • μModel • Phi-Silica | Beginner | 4-5 hrs |
-| [🚀 03](../../Module03) | [SLM Deployment Practice](./Module03/README.md) | Local & cloud deployment | Advanced Learning • Local Environment • Cloud Deployment | Intermediate | 4-5 hrs |
-| [⚙️ 04](../../Module04) | [Model Optimization Toolkit](./Module04/README.md) | Cross-platform optimization | Introduction • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Workflow Synthesis | Intermediate | 5-6 hrs |
-| [🔧 05](../../Module05) | [SLMOps Production](./Module05/README.md) | Production operations | SLMOps Introduction • Model Distillation • Fine-tuning • Production Deployment | Advanced | 5-6 hrs |
-| [🤖 06](../../Module06) | [AI Agents & Function Calling](./Module06/README.md) | Agent frameworks & MCP | Agent Introduction • Function Calling • Model Context Protocol | Advanced | 4-5 hrs |
-| [💻 07](../../Module07) | [Platform Implementation](./Module07/README.md) | Cross-platform samples | AI Toolkit • Foundry Local • Windows Development | Advanced | 3-4 hrs |
-| [🏭 08](../../Module08) | [Foundry Local Toolkit](./Module08/README.md) | Production-ready samples | Sample applications (see details below) | Expert | 8-10 hrs |
+| [📖 00 ](./introduction.md) | [Introduction to EdgeAI](./introduction.md) | Foundation & Context | EdgeAI overview • Industry applications • SLM introduction • Learning objectives | Beginner | 1–2 hours |
+| [📚 01](../../Module01) | [EdgeAI Fundamentals](./Module01/README.md) | Comparison between Cloud AI and Edge AI | EdgeAI fundamentals • Real-world case studies • Implementation guide • Edge deployment | Beginner | 3–4 hours |
+| [🧠 02](../../Module02) | [SLM Model Foundations](./Module02/README.md) | Model families & architecture | Phi family • Qwen family • Gemma family • BitNET • μModel • Phi-Silica | Beginner | 4–5 hours |
+| [🚀 03](../../Module03) | [SLM Deployment Practice](./Module03/README.md) | Local & cloud deployment | Advanced learning • Local environment • Cloud deployment | Intermediate | 4–5 hours |
+| [⚙️ 04](../../Module04) | [Model Optimization Toolkit](./Module04/README.md) | Optimization across platforms | Introduction • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Workflow synthesis | Intermediate | 5–6 hours |
+| [🔧 05](../../Module05) | [SLMOps Production](./Module05/README.md) | Production operations | SLMOps introduction • Model distillation • Fine-tuning • Production deployment | Advanced | 5–6 hours |
+| [🤖 06](../../Module06) | [AI Agents & Function Calling](./Module06/README.md) | Agent frameworks & MCP | Agent introduction • Function calling • Model Context Protocol | Advanced | 4–5 hours |
+| [💻 07](../../Module07) | [Platform Implementation](./Module07/README.md) | Samples across platforms | AI Toolkit • Foundry Local • Windows development | Advanced | 3–4 hours |
+| [🏭 08](../../Module08) | [Foundry Local Toolkit](./Module08/README.md) | Samples wey ready for production | Sample applications (see details below) | Expert | E go depend; see estimates for each section |
 
 ### 🏭 **Module 08: Sample Applications**
 
@@ -123,93 +121,93 @@ Dem fit give you strong NLP power but still fit di limitation dem:
 - [09: Advanced Multi-Agent System](./Module08/samples/09/README.md)
 - [10: Foundry Tools Framework](./Module08/samples/10/README.md)
 
-### 🎓 **Workshop: Hands-On Learning Path**
+### 🎓 **Workshop: Learn by Doing**
 
-Complete hands-on workshop materials with production-ready implementations:
+Complete workshop materials wey you fit use hands-on, plus implementations wey ready for production:
 
-- **[Workshop Guide](./Workshop/Readme.md)** - Complete learning objectives, outcomes, and resource navigation
-- **Python Samples** (6 sessions) - Updated with best practices, error handling, and full documentation
-- **Jupyter Notebooks** (8 interactive) - Step-by-step tutorials with benchmarks and performance monitoring
-- **Session Guides** - Detailed markdown guides for each workshop session
-- **Validation Tools** - Scripts to check code quality and run quick tests
+- **[Workshop Guide](./Workshop/Readme.md)** - Complete learning goals, results, and guide to resources
+- **Python Samples** (6 sessions) - Updated with best practices, error handling, and complete documentation
+- **Jupyter Notebooks** (8 wey you fit interact with) - Tutorials wey dey show each step, plus benchmarks and performance monitoring
+- **Session Guides** - Detailed Markdown guides for every workshop session
+- **Validation Tools** - Scripts to check code quality and run smoke tests
 
 **Wetin You Go Build:**
-- Local AI chat apps with streaming support
-- RAG pipelines with quality checks (RAGAS)
-- Multi-model benchmarking and comparison tools
+- Local AI chat applications wey support streaming
+- RAG pipelines wey get quality evaluation (RAGAS)
+- Tools to benchmark and compare plenty models
 - Multi-agent orchestration systems
-- Smart model routing with task-based selection
+- Smart model routing wey dey choose based on task
 
-### 🎙️ **Workshop For Agentic: Hands-On - The AI Podcast Studio**
-Build AI-powered podcast production pipeline from scratch! Dis workshop go teach you how to create complete multi-agent system wey go turn ideas to professional podcast episodes.
+### 🎙️ **Workshop for Agentic: Learn by Doing - The AI Podcast Studio**
+
+Build AI-powered podcast production pipeline from scratch! Dis immersive workshop go teach you how to create complete multi-agent system wey dey turn ideas into professional podcast episodes.
 
 **[🎬 Start The AI Podcast Studio Workshop](./WorkshopForAgentic/README.md)**
 
-**Your Mission**: Launch "Future Bytes" — tech podcast powered fully by AI agents wey you go build yourself. No cloud wahala, no API charges — everything dey run local for your machine.
+**Your Mission**: Launch "Future Bytes" — tech podcast wey AI agents go power completely, and na you go build dem. No cloud dependencies, no API costs — everything go run for your machine.
 
-**Wetin Make Dis Different:**
-- **🤖 Real Multi-Agent Orchestration** - Build special AI agents wey go do research, write, and produce audio
-- **🎯 Complete Production Pipeline** - From topic choice reach final podcast audio output
-- **💻 100% Local Deployment** - Use Ollama and local models (Qwen-3-8B) for full privacy and control
-- **🎤 Text-to-Speech Integration** - Change scripts to natural-sounding multi-speaker talks
-- **✋ Human-in-the-Loop Workflows** - Approval gates wey make sure quality dey while automation dey continue
+**Wetin Make Dis One Different:**
+- **🤖 Real Multi-Agent Orchestration** - Build specialized AI agents wey go research, write, and produce audio
+- **🎯 Complete Production Pipeline** - From choosing topic reach final podcast audio output
+- **💻 100% Local Deployment** - E dey use Ollama and local models (Qwen-3-8B) to give you complete privacy and control
+- **🎤 Text-to-Speech Integration** - Turn scripts into natural-sounding conversations wey get plenty speakers
+- **✋ Workflows Wey Human Dey Check** - Approval steps dey make sure say quality dey okay while automation still dey work
 
-**Three-Act Learning Journey:**
+**Learning Journey Wey Get Three Acts:**
 
-| Act | Focus | Key Skills | Duration |
+| Act | Focus | Main Skills | Time |
 |-----|-------|------------|----------|
 | **[Act 1: Meet Your AI Assistants](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Build your first AI agent | Tool integration • Web search • Problem-solving • Agentic reasoning | 2-3 hrs |
-| **[Act 2: Assemble Your Production Team](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Orchestrate multiple agents | Team coordination • Approval workflows • DevUI interface • Human oversight | 3-4 hrs |
+| **[Act 2: Assemble Your Production Team](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Coordinate plenty agents | Team coordination • Approval workflows • DevUI interface • Human oversight | 3-4 hrs |
 | **[Act 3: Bring Your Podcast to Life](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Generate podcast audio | Text-to-speech • Multi-speaker synthesis • Long-form audio • Full automation | 2-3 hrs |
 
-**Technologies We Dey Use:**
-- **Microsoft Agent Framework** - Multi-agent orchestration and coordination
-- **Ollama** - Local AI model runtime (no need cloud)
-- **Qwen-3-8B** - Open-source language model optimized for agentic tasks
-- **Text-to-Speech APIs** - Natural voice synthesis for podcast generation
+**Technologies Wey We Use:**
+- **Microsoft Agent Framework** - Arrange and coordinate plenty agents
+- **Ollama** - Local AI model runtime (cloud no dey needed)
+- **Qwen-3-8B** - Open-source language model wey dem optimize for agentic tasks
+- **Text-to-Speech APIs** - Natural voice synthesis to generate podcast
 
 **Hardware Support:**
-- ✅ **CPU Mode** - Fit run for any modern computer (8GB+ RAM recommended)
-- 🚀 **GPU Acceleration** - Much faster inference with NVIDIA/AMD GPUs
-- ⚡ **NPU Support** - Next-generation neural processing unit acceleration
+- ✅ **CPU Mode** - E dey work for any modern computer (Dem recommend 8GB+ RAM)
+- 🚀 **GPU Acceleration** - NVIDIA GPUs fit make inference much faster/AMD GPUs
+- ⚡ **NPU Support** - Acceleration from next-generation neural processing unit
 
-**Perfect For:**
+**E Good for:**
 - Developers wey dey learn multi-agent AI systems
-- Anybody wey interested for AI automation and workflows
+- Anybody wey get interest for AI automation and workflows
 - Content creators wey dey explore AI-assisted production
 - Students wey dey study practical AI orchestration patterns
 
-**Start Building**: [🎙️ The AI Podcast Studio Workshop →](./WorkshopForAgentic/README.md)
+**Start to Build**: [🎙️ AI Podcast Studio Workshop →](./WorkshopForAgentic/README.md)
 
-### 📊 **Learning Path Summary**
-- **Total Duration**: 36-45 hours
-- **Beginner Path**: Modules 01-02 (7-9 hours)  
-- **Intermediate Path**: Modules 03-04 (9-11 hours)
-- **Advanced Path**: Modules 05-07 (12-15 hours)
-- **Expert Path**: Module 08 (8-10 hours)
+### 📊 **Summary of Learning Path**
+- **Beginner Path**: Modules 01-02, wey cover Edge AI basics and SLM model families
+- **Intermediate Path**: Modules 03-04, wey cover local and cloud deployment plus model optimization
+- **Advanced Path**: Modules 05-07, wey cover SLMOps, AI agents, and platform implementation
+- **Expert Path**: Module 08, wey get ten Foundry Local samples
 
 ## Wetin You Go Build
 
-### 🎯 Core Competencies
-- **Edge AI Architecture**: Design local-first AI systems with cloud integration
-- **Model Optimization**: Quantize and compress models for edge deployment (85% speed boost, 75% size reduction)
-- **Multi-Platform Deployment**: Windows, mobile, embedded, and cloud-edge hybrid systems
-- **Production Operations**: Monitoring, scaling, and maintaining edge AI for production
+### 🎯 Main Skills
+- **Edge AI Architecture**: Design AI systems wey put local use first and connect to cloud
+- **Model Optimization**: Quantize and compress models for edge deployment, then measure quality and performance for the target device
+- **Deployment for Plenty Platforms**: Windows, mobile, embedded, and cloud-edge hybrid systems
+- **Production Operations**: Monitor, scale, and maintain edge AI for production
 
 ### 🏗️ Practical Projects
-- **Foundry Local Chat Apps**: Windows 11 native application wey fit switch models
-- **Multi-Agent Systems**: Coordinator with specialist agents for complex workflows  
-- **RAG Applications**: Local document processing with vector search
-- **Model Routers**: Smart selection between models based on task analysis
-- **API Frameworks**: Production-ready clients with streaming and health monitoring
-- **Cross-Platform Tools**: LangChain/Semantic Kernel integration patterns
+- **Foundry Local Chat Apps**: Native Windows 11 application wey fit switch models
+- **Multi-Agent Systems**: Coordinator wey get specialist agents for complex workflows  
+- **RAG Applications**: Process local documents with vector search
+- **Model Routers**: Intelligent selection between models based on task analysis
+- **API Frameworks**: Clients wey ready for production, with streaming and health monitoring
+- **Tools Wey Work for Plenty Platforms**: LangChain/Semantic Kernel integration patterns
 
-### 🏢 Industry Applications
+### 🏢 How Industries Dey Use Am
 **Manufacturing** • **Healthcare** • **Autonomous Vehicles** • **Smart Cities** • **Mobile Apps**
 
 ## Quick Start
 
-**Recommended Learning Path** (20-30 hours total):
+**Learning Path Wey We Recommend** (time go depend on the modules, samples, and exercises wey you choose):
 
 0. **📖 Introduction** ([Introduction.md](./introduction.md)): EdgeAI foundation + industry context + learning framework
 1. **📚 Foundation** (Modules 01-02): EdgeAI concepts + SLM model families
@@ -217,9 +215,9 @@ Build AI-powered podcast production pipeline from scratch! Dis workshop go teach
 3. **🚀 Production** (Modules 05-06): SLMOps + AI agents + function calling
 4. **💻 Implementation** (Modules 07-08): Platform samples + Foundry Local toolkit
 
-Every module get theory, hands-on exercises, and production-ready code samples.
+Every module get theory, practical exercises, and code samples wey ready for production.
 
-## Career Impact
+## Wetin E Fit Do for Your Career
 
 **Technical Roles**: EdgeAI Solutions Architect • ML Engineer (Edge) • IoT AI Developer • Mobile AI Developer
 
@@ -238,28 +236,28 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
 ## Course Highlights
 
-✅ **Progressive Learning**: Theory → Practice → Production deployment  
+✅ **Learning Wey Dey Build Small Small**: Theory → Practice → Production deployment  
 ✅ **Real Case Studies**: Microsoft, Japan Airlines, enterprise implementations  
-✅ **Hands-on Samples**: 50+ examples, 10 full Foundry Local demos  
-✅ **Performance Focus**: 85% speed improvements, 75% size reductions  
-✅ **Multi-Platform**: Windows, mobile, embedded, cloud-edge hybrid  
-✅ **Production Ready**: Monitoring, scaling, security, compliance frameworks
+✅ **Practical Samples**: 10 Foundry Local samples, 6 Workshop Python sessions, and 8 notebooks
+✅ **Focus for Performance**: Measure model quality, latency, and resource use for your target device
+✅ **Plenty Platforms**: Windows, mobile, embedded, cloud-edge hybrid  
+✅ **Ready for Production**: Monitoring, scaling, security, compliance frameworks
 
-📖 **[Study Guide Available](STUDY_GUIDE.md)**: Structured 20-hour learning path with time allocation and self-assessment tools.
+📖 **[Study Guide Dey Available](STUDY_GUIDE.md)**: Learning paths wey get structure and self-assessment tools; choose activities wey go fit the time wey you get.
 
 ---
 
-**EdgeAI na di future of AI deployment**: local-first, privacy-preserving, and efficient. Master dis skill to build next generation of smart apps.
+**EdgeAI na the future of how dem go deploy AI**: local-first, privacy-preserving, and efficient. Master these skills to build the next generation of intelligent applications.
 
 ## Other Courses
 
-Our team get other courses! Check am:
+Our team dey create other courses! Check am out:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -303,17 +301,17 @@ Our team get other courses! Check am:
 
 ## How to Get Help
 
-If you jam or get any question for how to build AI apps, make una join:
+If you get stuck or get any questions about how to build AI apps, join:
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-If you get feedback or you see any error wen you dey build, make you visit:
+If you get product feedback or notice errors as you dey build, visit:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don be translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am accurate, abeg make you sabi say automated translations fit get some errors or wahala. The original document wey dey for e own language na the main correct source. For important mata, e better make professional human translation do am. We no go responsible for any misunderstanding or wrong meaning wey fit come from dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

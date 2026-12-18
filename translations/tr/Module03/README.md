@@ -1,74 +1,76 @@
-# Bölüm 03: Küçük Dil Modellerinin (SLM) Dağıtımı
+# Bölüm 03: Küçük Dil Modellerini Dağıtma (SLM'ler)
 
-Bu kapsamlı bölüm, Küçük Dil Modellerinin (SLM) dağıtımının tam yaşam döngüsünü ele alır; teorik temellerden, pratik uygulama stratejilerine ve üretime hazır konteyner çözümlerine kadar. Bölüm, okuyucuları temel kavramlardan ileri düzey dağıtım senaryolarına taşıyan üç aşamalı bir yapıya sahiptir.
+Bu kapsamlı bölüm, Küçük Dil Modellerinin (SLM'lerin) dağıtımını ele alarak tüm yaşam döngülerini inceliyor; teorik temelleri, uygulamaya yönelik stratejileri ve üretime hazır kapsayıcı çözümlerini kapsıyor. Bölüm, okuyucuları temel kavramlardan gelişmiş dağıtım senaryolarına taşıyan üç aşamalı bölümden oluşuyor.
 
 ## Bölüm Yapısı ve Öğrenme Yolculuğu
 
-### **[Bölüm 1: SLM İleri Düzey Öğrenme - Temeller ve Optimizasyon](./01.SLMAdvancedLearning.md)**
-Açılış bölümü, Küçük Dil Modellerini anlamak ve bunların uç yapay zeka dağıtımlarındaki stratejik önemini kavramak için teorik temelleri oluşturur. Bu bölüm şunları kapsar:
+### **[Bölüm 1: SLM'lerle İleri Düzey Öğrenme - Temeller ve Optimizasyon](./01.SLMAdvancedLearning.md)**
+İlk bölüm, Küçük Dil Modellerini ve bunların uç yapay zekâ dağıtımlarındaki stratejik önemini anlamak için gereken teorik temeli oluşturuyor. Bu bölüm şunları kapsıyor:
 
-- **Parametre Sınıflandırma Çerçevesi**: Mikro SLM'lerden (100M-1.4B parametreler) Orta SLM'lere (14B-30B parametreler) kadar SLM kategorilerinin detaylı incelemesi, Phi-4-mini-3.8B, Qwen3 serisi ve Google Gemma3 gibi modellere özel odaklanma, her model seviyesinin donanım gereksinimleri ve bellek kullanım analizleri
-- **İleri Düzey Optimizasyon Teknikleri**: Llama.cpp, Microsoft Olive ve Apple MLX çerçevelerini kullanarak kuantizasyon yöntemlerinin kapsamlı bir şekilde ele alınması, BitNET 1-bit kuantizasyon gibi en son teknikler, kuantizasyon süreçlerini ve kıyaslama sonuçlarını gösteren pratik kod örnekleri
-- **Model Edinme Stratejileri**: Hugging Face ekosistemi ve Azure AI Foundry Model Catalog'un kurumsal düzeyde SLM dağıtımı için derinlemesine analizi, programatik model indirme, doğrulama ve format dönüştürme için kod örnekleri
-- **Geliştirici API'leri**: Modelleri yükleme, çıkarım yapma ve PyTorch, TensorFlow ve ONNX Runtime gibi popüler çerçevelerle entegrasyon gösteren Python, C++ ve C# kod örnekleri
+- **Parametre Sınıflandırma Çerçevesi**: Mikro SLM'lerden başlayan SLM kategorilerinin ayrıntılı incelemesi (100 M-1,4 B parametre) Orta Boy SLM'lere (14 B-30 B parametre)kadar; her model katmanı için donanım gereksinimleri ve bellek ayak izi analizleriyle birlikte Phi-4-mini-3.8B, Qwen3 serisi ve Google Gemma3 gibi modellere özellikle odaklanılıyor
+- **İleri Düzey Optimizasyon Teknikleri**: Llama.cpp, Microsoft Olive ve Apple MLX çerçevelerini kullanan kuantizasyon yöntemlerinin kapsamlı açıklaması; pratik kod örnekleriyle kuantizasyon işlem hatları ve karşılaştırma sonuçlarını gösteren en yeni BitNET 1 bit kuantizasyonu da buna dâhil
+- **Model Edinme Stratejileri**: Kurumsal düzeyde SLM dağıtımı için Hugging Face ekosisteminin ve Azure AI Foundry Model Catalog'un derinlemesine analizi; programatik model indirme, doğrulama ve biçim dönüştürme için kod örnekleriyle birlikte
+- **Geliştirici API'leri**: Python, C++ ve C dillerinde kod örnekleri# modellerin nasıl yükleneceğini, çıkarımın nasıl gerçekleştirileceğini ve PyTorch, TensorFlow ve ONNX Runtime gibi popüler çerçevelerle nasıl tümleştirileceğini gösteriyor
 
-Bu temel bölüm, SLM'leri uç bilişim senaryoları için ideal kılan operasyonel verimlilik, dağıtım esnekliği ve maliyet etkinliği arasındaki dengeyi vurgular ve geliştiricilerin projelerinde doğrudan uygulayabileceği pratik kod örnekleri sunar.
+Bu temel bölüm, SLM'leri uç bilişim senaryoları için ideal kılan operasyonel verimlilik, dağıtım esnekliği ve maliyet etkinliği arasındaki dengeyi vurguluyor; geliştiricilerin projelerinde doğrudan uygulayabileceği pratik kod örnekleri de sunuyor.
 
-### **[Bölüm 2: Yerel Ortamda Dağıtım - Gizlilik Öncelikli Çözümler](./02.DeployingSLMinLocalEnv.md)**
-İkinci bölüm, teoriden pratik uygulamaya geçiş yaparak veri egemenliğini ve operasyonel bağımsızlığı önceliklendiren yerel dağıtım stratejilerine odaklanır. Anahtar alanlar şunları içerir:
+### **[Bölüm 2: Yerel Ortamda Dağıtım - Gizliliği Önceleyen Çözümler](./02.DeployingSLMinLocalEnv.md)**
+İkinci bölüm, teoriden uygulamaya geçerek veri egemenliğine ve operasyonel bağımsızlığa öncelik veren yerel dağıtım stratejilerine odaklanıyor. Öne çıkan konular şunlar:
 
-- **Ollama Evrensel Platformu**: Geliştirici dostu iş akışlarına, model yaşam döngüsü yönetimine ve Modelfiles aracılığıyla özelleştirmeye vurgu yaparak çapraz platform dağıtımının kapsamlı bir şekilde incelenmesi, tam REST API entegrasyon örnekleri ve CLI otomasyon betikleri
-- **Microsoft Foundry Local**: ONNX tabanlı optimizasyon, Windows ML entegrasyonu ve kapsamlı güvenlik özellikleriyle kurumsal düzeyde dağıtım çözümleri, yerel uygulama entegrasyonu için C# ve Python kod örnekleri
-- **Karşılaştırmalı Analiz**: Teknik mimari, performans özellikleri ve kullanım senaryosu optimizasyon yönergelerini kapsayan detaylı çerçeve karşılaştırması, farklı donanımlarda çıkarım hızı ve bellek kullanımını değerlendirmek için kıyaslama kodu
-- **API Entegrasyonu**: Yerel SLM dağıtımları kullanarak web hizmetleri, sohbet uygulamaları ve veri işleme boru hatları oluşturmayı gösteren örnek uygulamalar, Node.js, Python Flask/FastAPI ve ASP.NET Core'da kod örnekleri
-- **Test Çerçeveleri**: Model kalite güvencesi için otomatik test yaklaşımları, SLM uygulamaları için birim ve entegrasyon test örnekleri
+- **Ollama Evrensel Platformu**: Geliştirici dostu iş akışlarına, model yaşam döngüsü yönetimine ve Modelfiles aracılığıyla özelleştirmeye vurgu yapan, platformlar arası dağıtımın kapsamlı incelemesi; eksiksiz REST API tümleştirme örnekleri ve CLI otomasyon betikleriyle birlikte
+- **Microsoft Foundry Local**: ONNX tabanlı optimizasyon, Windows ML tümleştirmesi ve kapsamlı güvenlik özellikleriyle kurumsal düzeyde dağıtım çözümleri; ayrıca C# yerel uygulama tümleştirmesine yönelik Python kodu örnekleri
+- **Karşılaştırmalı Analiz**: Teknik mimariyi, performans özelliklerini ve kullanım senaryolarına yönelik optimizasyon yönergelerini kapsayan ayrıntılı çerçeve karşılaştırması; farklı donanımlarda çıkarım hızını ve bellek kullanımını değerlendirmek için kıyaslama koduyla birlikte
+- **API Tümleştirmesi**: Yerel SLM dağıtımlarını kullanarak web hizmetleri, sohbet uygulamaları ve veri işleme işlem hatları oluşturmayı gösteren örnek uygulamalar; Node.js, Python Flask/FastAPI ve ASP.NET Core'da kod örnekleriyle birlikte
+- **Test Çerçeveleri**: SLM uygulamalarında birim ve tümleştirme testleri örnekleri de dâhil olmak üzere, model kalitesini güvence altına almaya yönelik otomatik test yaklaşımları
 
-Bu bölüm, gizlilik koruyan yapay zeka çözümleri uygulamak isteyen kuruluşlara, dağıtım ortamları üzerinde tam kontrol sağlarken pratik rehberlik sunar ve geliştiricilerin özel gereksinimlerine uyarlayabileceği hazır kod örnekleri içerir.
+Bu bölüm, kuruluşların dağıtım ortamları üzerinde tam denetimi korurken gizliliği güvence altına alan yapay zekâ çözümlerini uygulamalarına yönelik pratik rehberlik ve geliştiricilerin kendi gereksinimlerine uyarlayabileceği kullanıma hazır kod örnekleri sunuyor.
 
-### **[Bölüm 3: Konteynerleştirilmiş Bulut Dağıtımı - Üretim Ölçekli Çözümler](./03.DeployingSLMinCloud.md)**
-Son bölüm, Microsoft'un Phi-4-mini-instruct modelini birincil vaka çalışması olarak öne çıkaran ileri düzey konteynerleştirilmiş dağıtım stratejileriyle sonuçlanır. Bu bölüm şunları kapsar:
+### **[Bölüm 3: Bulutta Kapsayıcılarla Dağıtım - Üretim Ölçeğinde Çözümler](./03.DeployingSLMinCloud.md)**
+Son bölüm, Microsoft'un Phi-4-mini-instruct modelini başlıca örnek olay olarak ele alarak gelişmiş kapsayıcılı dağıtım stratejilerine odaklanıyor. Bu bölüm şunları kapsıyor:
 
-- **vLLM Dağıtımı**: OpenAI uyumlu API'ler, gelişmiş GPU hızlandırma ve üretim ölçekli yapılandırma ile yüksek performanslı çıkarım optimizasyonu, tam Dockerfile'lar, Kubernetes manifestleri ve performans ayar parametreleri
-- **Ollama Konteyner Orkestrasyonu**: Docker Compose ile basitleştirilmiş dağıtım iş akışları, model optimizasyon varyantları ve web UI entegrasyonu, otomatik dağıtım ve test için CI/CD boru hattı örnekleri
-- **ONNX Runtime Uygulaması**: Kapsamlı model dönüştürme, kuantizasyon stratejileri ve çapraz platform uyumluluğu ile uç optimizasyonlu dağıtım, model optimizasyonu ve dağıtımı için detaylı kod örnekleri
-- **İzleme ve Gözlemlenebilirlik**: SLM performans izleme için özel metriklerle Prometheus/Grafana panolarının uygulanması, uyarı yapılandırmaları ve günlük toplama
-- **Yük Dengeleme ve Ölçeklendirme**: CPU/GPU kullanımı ve istek desenlerine dayalı otomatik ölçeklendirme yapılandırmaları ile yatay ve dikey ölçeklendirme stratejilerinin pratik örnekleri
-- **Güvenlik Güçlendirme**: API anahtarları ve model erişim kimlik bilgileri için ayrıcalık azaltma, ağ politikaları ve gizli bilgiler yönetimi gibi konteyner güvenliği en iyi uygulamaları
+- **vLLM Dağıtımı**: OpenAI uyumlu API'lerle yüksek performanslı çıkarım optimizasyonu, gelişmiş GPU hızlandırması ve üretim düzeyinde yapılandırma; eksiksiz Dockerfile'lar, Kubernetes bildirimleri ve performans ayarlama parametreleriyle birlikte
+- **Ollama Kapsayıcı Orkestrasyonu**: Docker Compose, model optimizasyonu çeşitleri ve web arayüzü tümleştirmesiyle basitleştirilmiş dağıtım iş akışları; otomatik dağıtım ve test için CI/CD işlem hattı örnekleriyle birlikte
+- **ONNX Runtime Uygulaması**: Kapsamlı model dönüştürme, kuantizasyon stratejileri ve platformlar arası uyumlulukla uç için optimize edilmiş dağıtım; model optimizasyonu ve dağıtımına yönelik ayrıntılı kod örnekleriyle birlikte
+- **İzleme ve Gözlemlenebilirlik**: Prometheus'un uygulanması/Özel ölçümler içeren Grafana panolarıyla SLM performansının izlenmesi; uyarı yapılandırmaları ve günlük toplama dâhil
+- **Yük Dengeleme ve Ölçeklendirme**: CPU/kullanımı ve istek örüntülerine dayalı otomatik ölçeklendirme yapılandırmalarıyla yatay ve dikey ölçeklendirme stratejilerinin pratik örnekleri
+- **Güvenliği Sıkılaştırma**: Ayrıcalıkların azaltılması, ağ ilkeleri ve API anahtarlarıyla modele erişim kimlik bilgilerinin yönetimi dâhil kapsayıcı güvenliği için en iyi uygulamalar
 
-Her dağıtım yaklaşımı, tam yapılandırma örnekleri, test prosedürleri, üretim hazırlık kontrol listeleri ve geliştiricilerin dağıtım iş akışlarına doğrudan uygulayabileceği altyapı kodu şablonları ile sunulmaktadır.
+Her dağıtım yaklaşımı, geliştiricilerin dağıtım iş akışlarında doğrudan uygulayabileceği eksiksiz yapılandırma örnekleri, test prosedürleri, üretime hazırlık kontrol listeleri ve altyapı kodu şablonlarıyla sunuluyor.
 
 ## Temel Öğrenme Çıktıları
 
-Bu bölümü tamamlayan okuyucular şunları öğrenecek:
+Okuyucular bu bölümü tamamladıklarında şu konularda yetkinlik kazanacak:
 
-1. **Stratejik Model Seçimi**: Kaynak kısıtlamaları ve performans gereksinimlerine dayalı olarak uygun SLM'leri seçme
-2. **Optimizasyon Uzmanlığı**: Farklı çerçevelerde ileri düzey kuantizasyon tekniklerini uygulayarak optimal performans-verimlilik dengesine ulaşma
-3. **Dağıtım Esnekliği**: Kurumsal ihtiyaçlara göre yerel gizlilik odaklı çözümler ve ölçeklenebilir konteynerleştirilmiş dağıtımlar arasında seçim yapma
-4. **Üretim Hazırlığı**: Kurumsal düzeyde SLM dağıtımları için izleme, güvenlik ve ölçeklendirme sistemlerini yapılandırma
+1. **Stratejik Model Seçimi**: Parametre sınırlarını anlama ve kaynak kısıtlamalarıyla performans gereksinimlerine göre uygun SLM'leri seçme
+2. **Optimizasyonda Uzmanlaşma**: Performans ile verimlilik arasında en uygun dengeye ulaşmak için farklı çerçevelerde gelişmiş kuantizasyon tekniklerini uygulama
+3. **Dağıtım Esnekliği**: Kuruluşun gereksinimlerine göre gizlilik odaklı yerel çözümlerle ölçeklenebilir kapsayıcılı dağıtımlar arasından seçim yapma
+4. **Üretime Hazırlık**: Kurumsal düzeyde SLM dağıtımları için izleme, güvenlik ve ölçeklendirme sistemlerini yapılandırma
 
-## Pratik Odak ve Gerçek Dünya Uygulamaları
+## Uygulamaya Yönelik Odak ve Gerçek Dünya Uygulamaları
 
-Bölüm boyunca güçlü bir pratik odak korunur ve şunları içerir:
+Bölüm boyunca güçlü bir uygulama odaklılık korunuyor ve şu konular ele alınıyor:
 
-- **Uygulamalı Örnekler**: Tam yapılandırma dosyaları, API test prosedürleri ve dağıtım betikleri
-- **Performans Kıyaslaması**: Çıkarım hızı, bellek kullanımı ve kaynak gereksinimlerinin detaylı karşılaştırmaları
+- **Uygulamalı Örnekler**: Eksiksiz yapılandırma dosyaları, API test prosedürleri ve dağıtım betikleri
+- **Performans Kıyaslaması**: Çıkarım hızı, bellek kullanımı ve kaynak gereksinimlerinin ayrıntılı karşılaştırmaları
 - **Güvenlik Hususları**: Kurumsal düzeyde güvenlik uygulamaları, uyumluluk çerçeveleri ve veri koruma stratejileri
-- **En İyi Uygulamalar**: İzleme, ölçeklendirme ve bakım için üretimde kanıtlanmış yönergeler
+- **En İyi Uygulamalar**: İzleme, ölçeklendirme ve bakım için üretimde başarısı kanıtlanmış yönergeler
 
-## Geleceğe Hazır Perspektif
+## Geleceğe Hazır Bakış Açısı
 
-Bölüm, şu gibi ortaya çıkan eğilimlere yönelik ileriye dönük bilgilerle sona erer:
+Bölüm, aşağıdakiler dâhil olmak üzere gelişmekte olan eğilimlere yönelik ileriye dönük değerlendirmelerle sona eriyor:
 
-- Geliştirilmiş verimlilik oranlarına sahip ileri model mimarileri
-- Özel yapay zeka hızlandırıcıları ile daha derin donanım entegrasyonu
-- Standardizasyon ve birlikte çalışabilirlik yönünde ekosistem evrimi
-- Gizlilik ve uyumluluk gereksinimleri tarafından yönlendirilen kurumsal benimseme modelleri
+- Verimlilik oranları iyileştirilmiş gelişmiş model mimarileri
+- Uzmanlaşmış yapay zekâ hızlandırıcılarıyla daha derin donanım tümleştirmesi
+- Standartlaşma ve birlikte çalışabilirliğe doğru gelişen ekosistem
+- Gizlilik ve uyumluluk gereksinimlerinin yön verdiği kurumsal benimseme örüntüleri
 
-Bu kapsamlı yaklaşım, okuyucuların hem mevcut SLM dağıtım zorluklarını hem de gelecekteki teknolojik gelişmeleri aşmak için iyi donanımlı olmasını sağlar. Okuyucular, özel kurumsal gereksinimlerine ve kısıtlamalarına uygun kararlar alarak bilinçli seçimler yapabilir.
+Bu kapsamlı yaklaşım, okuyucuların hem güncel SLM dağıtım zorluklarıyla hem de gelecekteki teknolojik gelişmelerle başa çıkmaya hazır olmasını sağlar; özel kurumsal gereksinim ve kısıtlamalarıyla uyumlu, bilinçli kararlar almalarına yardımcı olur.
 
-Bölüm, hem hemen uygulanabilir pratik bir rehber hem de uzun vadeli yapay zeka dağıtım planlaması için stratejik bir kaynak olarak hizmet eder ve başarılı SLM dağıtımlarını tanımlayan yetenek, verimlilik ve operasyonel mükemmellik arasındaki kritik dengeyi vurgular.
+Bu bölüm, hem hemen uygulanabilecek pratik bir rehber hem de uzun vadeli yapay zekâ dağıtım planlaması için stratejik bir kaynak işlevi görüyor. Başarılı SLM dağıtımlarını tanımlayan yetenek, verimlilik ve operasyonel mükemmellik arasındaki kritik dengeyi vurguluyor.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

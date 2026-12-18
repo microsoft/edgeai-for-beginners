@@ -43,11 +43,11 @@ Sinusuportahan ng workshop na ito ang iba't ibang hardware environment:
 ## What You'll Need
 
 ### Software Checklist ✅
-- **Python 3.10+** (Ang wika mo sa pag-code)
-- **Ollama** (Nagpapatakbo ng AI models sa iyong makina)
-- **VS Code** (Ang iyong code editor)
-- **Python Extension** (Ginagawang mas matalino ang VS Code)
-- **Git** (Para kuhanin ang code)
+- **Python 3.11+** (Wika mo sa pagko-code)
+- **Ollama** (Nagpapatakbo ng mga AI model sa iyong makina)
+- **VS Code** (Iyong code editor)
+- **Python Extension** (Pinapatalino ang VS Code)
+- **Git** (Para kumuha ng code)
 
 ### Hardware Check 💻
 - **Kakayanin ko ba ito patakbuhin?**: 8GB RAM, 10GB libreng space (gumagana, pero maaaring mabagal)
@@ -58,11 +58,11 @@ Sinusuportahan ng workshop na ito ang iba't ibang hardware environment:
 
 ### Step 1: Python Power-Up
 
-Siguraduhing may Python 3.10 o mas bago ka:
+Tiyaking mayroon kang Python 3.11 o mas bago:
 
 ```bash
 python --version
-# Dapat ipakita ang Python 3.10.x o mas mataas pa
+# Should show Python 3.11.x or higher
 ```
 
 Walang Python? I-download mula sa [python.org](https://python.org) — libre ito!
@@ -107,10 +107,19 @@ Seryoso, handa ka na. Simulan na natin ang pagbuo ng AI magic!
 I-install lahat ng kinakailangang dependencies para sa workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Ii-install nito ang Microsoft Agent Framework at lahat ng kailangang packages. Magkape habang naghihintay — unang setup ay maaaring tumagal ng ilang minuto! ☕*
+
+Patakbuhin ang command na ito mula sa root ng repository. Itinatakda ng requirements ang mga magkatugmang release ng Agent Framework
+at Ollama Python; mga preview package ang DevUI at ang integrasyon ng Ollama.
+Kopyahin `WorkshopForAgentic/code/.env.example` sa `WorkshopForAgentic/code/.env`
+at itakda ang `OLLAMA_CHAT_MODEL_ID` sa `qwen3:8b`, na nakalista sa
+[library ng mga modelo ng Ollama](https://ollama.com/library/qwen3). Kailangan din ng mga halimbawa sa paghahanap
+ng Ollama API key sa `OLLAMA_API_KEY`: isang naka-host na
+serbisyo ito at ipinapadala ang mga query sa paghahanap sa Ollama, kahit lokal na tumatakbo ang chat.
+Huwag kailanman i-commit ang iyong key. Simulan ang Ollama server bago patakbuhin ang mga halimbawa.
 
 ## Workshop Instructions
 
@@ -144,6 +153,6 @@ Nakakita ng bug? May ideya? Mag-drop ng Issue o PR! Gustung-gusto namin ang comm
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagaman nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaintindihan o maling interpretasyon na nagmumula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

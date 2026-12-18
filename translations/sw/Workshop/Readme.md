@@ -1,128 +1,128 @@
-# EdgeAI kwa Kompyuta - Warsha
+# EdgeAI kwa Wanaoanza - Warsha
 
-> **Njia ya Kujifunza kwa Vitendo ya Kujenga Programu za Edge AI Tayari kwa Uzalishaji**
+> **Njia ya Kujifunza kwa Vitendo ya Kuunda Programu za Edge AI Zilizo Tayari kwa Matumizi ya Uzalishaji**
 >
-> Jifunze jinsi ya kupeleka AI kwa vifaa vya ndani kwa kutumia Microsoft Foundry Local, kutoka kwa mazungumzo ya kwanza hadi uratibu wa mawakala wengi katika vipindi 6 vya maendeleo.
+> Bobea katika usambazaji wa AI ya ndani ukitumia Microsoft Foundry Local, kuanzia ukamilishaji wa kwanza wa gumzo hadi uratibu wa mawakala wengi katika vipindi 6 vinavyoendelea hatua kwa hatua.
 
 ---
 
 ## 🎯 Utangulizi
 
-Karibu kwenye **Warsha ya EdgeAI kwa Kompyuta** - mwongozo wako wa vitendo wa kujenga programu za akili zinazofanya kazi kikamilifu kwenye vifaa vya ndani. Warsha hii inabadilisha dhana za nadharia za Edge AI kuwa ujuzi wa ulimwengu wa kweli kupitia mazoezi ya changamoto yanayoongezeka kwa kutumia Microsoft Foundry Local na Small Language Models (SLMs).
+Karibu kwenye **Warsha ya EdgeAI kwa Wanaoanza** - mwongozo wako wa vitendo wa kuunda programu mahiri zinazotumia maunzi ya ndani pekee. Warsha hii hubadilisha dhana za kinadharia za Edge AI kuwa ujuzi wa ulimwengu halisi kupitia mazoezi yanayozidi kuwa magumu, kwa kutumia Microsoft Foundry Local na Miundo Midogo ya Lugha (SLM).
 
 ### Kwa Nini Warsha Hii?
 
 **Mapinduzi ya Edge AI Yamefika**
 
-Mashirika kote ulimwenguni yanahamia kutoka AI inayotegemea wingu hadi kompyuta ya ukingo kwa sababu tatu muhimu:
+Mashirika kote ulimwenguni yanahama kutoka AI inayotegemea wingu kwenda kompyuta ya ukingoni kwa sababu tatu muhimu:
 
-1. **Faragha na Uzingatiaji Sheria** - Kusindika data nyeti ndani bila kupeleka kwenye wingu (HIPAA, GDPR, kanuni za kifedha)
-2. **Utendaji** - Ondoa ucheleweshaji wa mtandao (50-500ms ndani dhidi ya 500-2000ms safari ya wingu)
-3. **Udhibiti wa Gharama** - Ondoa gharama za API kwa kila tokeni na kupanua bila gharama za wingu
+1. **Faragha na Uzingatiaji wa Kanuni** - Chakata data nyeti ndani ya kifaa bila kuituma kwenye wingu (HIPAA, GDPR, kanuni za kifedha)
+2. **Utendaji** - Ondoa ucheleweshaji wa mtandao (Muda wa ndani wa 50-500ms dhidi ya mzunguko wa wingu wa 500-2000ms)
+3. **Udhibiti wa Gharama** - Ondoa gharama za API kwa kila tokeni na panua bila gharama za wingu
 
 **Lakini Edge AI ni Tofauti**
 
-Kuendesha AI ndani ya vifaa kunahitaji ujuzi mpya:
-- Uchaguzi wa modeli na uboreshaji kwa vikwazo vya rasilimali
-- Usimamizi wa huduma za ndani na kasi ya vifaa
-- Uhandisi wa maelekezo kwa modeli ndogo
-- Mifumo ya kupeleka uzalishaji kwa vifaa vya ukingo
+Kuendesha AI ndani ya eneo lako kunahitaji ujuzi mpya:
+- Uteuzi na uboreshaji wa modeli kwa kuzingatia ukomo wa rasilimali
+- Usimamizi wa huduma za ndani na uharakishaji wa maunzi
+- Uhandisi wa vidokezo kwa modeli ndogo
+- Miundo ya usambazaji wa uzalishaji kwa vifaa vya ukingoni
 
-**Warsha Hii Inatoa Ujuzi Huo**
+**Warsha Hii Inakupa Ujuzi Huo**
 
-Katika vipindi 6 vilivyolenga (~saa 3 kwa jumla), utapiga hatua kutoka "Hello World" hadi kupeleka mifumo ya mawakala wengi tayari kwa uzalishaji - yote yakifanya kazi kikamilifu kwenye mashine yako.
+Katika vipindi sita vyenye mada maalumu, utapiga hatua kutoka sampuli rahisi ya gumzo la ndani hadi ulinganishaji wa modeli, urejeshaji na miundo ya mawakala wengi. Chagua mazoezi ya hiari kulingana na usanidi wako na muda ulio nao.
 
 ---
 
 ## 📚 Malengo ya Kujifunza
 
-Kwa kukamilisha warsha hii, utaweza:
+Ukikamilisha warsha hii, utaweza:
 
-### Ujuzi wa Msingi
-1. **Kusimamia na Kupeleka Huduma za AI za Ndani**
-   - Kusakinisha na kusanidi Microsoft Foundry Local
-   - Kuchagua modeli zinazofaa kwa kupeleka kwenye ukingo
-   - Kusimamia mzunguko wa maisha wa modeli (kupakua, kupakia, kuhifadhi)
-   - Kufuatilia matumizi ya rasilimali na kuboresha utendaji
+### Umahiri wa Msingi
+1. **Sambaza na Dhibiti Huduma za AI za Ndani**
+   - Sakinisha na usanidi Microsoft Foundry Local
+   - Chagua modeli zinazofaa kwa usambazaji wa ukingoni
+   - Dhibiti mzunguko wa maisha wa modeli (kupakua, kupakia, kuweka akiba)
+   - Fuatilia matumizi ya rasilimali na uboreshe utendaji
 
-2. **Kujenga Programu Zinazotumia AI**
-   - Kutekeleza mazungumzo yanayolingana na OpenAI ndani
-   - Kubuni maelekezo bora kwa Small Language Models
-   - Kushughulikia majibu ya mtiririko kwa UX bora
-   - Kujumuisha modeli za ndani kwenye programu zilizopo
+2. **Unda Programu Zinazoendeshwa na AI**
+   - Tekeleza ukamilishaji wa gumzo unaooana na OpenAI ndani ya kifaa
+   - Buni vidokezo bora kwa Miundo Midogo ya Lugha
+   - Shughulikia majibu ya mtiririko kwa matumizi bora zaidi
+   - Unganisha modeli za ndani katika programu zilizopo
 
-3. **Kuunda Mifumo ya RAG (Retrieval Augmented Generation)**
-   - Kujenga utafutaji wa semantiki kwa kutumia embeddings
-   - Kuweka majibu ya LLM katika maarifa maalum ya sekta
-   - Kutathmini ubora wa RAG kwa kutumia vipimo vya kawaida vya sekta
-   - Kupanua kutoka mfano hadi uzalishaji
+3. **Unda RAG (Uzalishaji Ulioongezewa kwa Urejeshaji) Mifumo**
+   - Jenga utafutaji wa kisemantiki kwa kutumia embeddings
+   - Weka msingi wa majibu ya LLM katika maarifa mahususi ya kikoa
+   - Tathmini ubora wa RAG kwa vipimo vya kiwango cha tasnia
+   - Panua kutoka mfano wa awali hadi uzalishaji
 
-4. **Kuboresha Utendaji wa Modeli**
-   - Kufanya majaribio ya modeli nyingi kwa matumizi yako
-   - Kupima ucheleweshaji, kasi, na muda wa tokeni ya kwanza
-   - Kuchagua modeli bora kulingana na uwiano wa kasi/ubora
-   - Kulinganisha faida na hasara za SLM dhidi ya LLM katika hali halisi
+4. **Boresha Utendaji wa Modeli**
+   - Pima modeli nyingi kwa matumizi yako
+   - Pima ucheleweshaji, upitishaji na muda wa tokeni ya kwanza
+   - Chagua modeli bora kulingana na kasi/mabadilishano ya ubora
+   - Linganisha mabadilishano ya SLM dhidi ya LLM katika hali halisi
 
-5. **Kuratibu Mifumo ya Mawakala Wengi**
-   - Kubuni mawakala maalum kwa kazi tofauti
-   - Kutekeleza kumbukumbu ya mawakala na usimamizi wa muktadha
-   - Kuratibu mawakala katika mtiririko wa kazi ngumu
-   - Kusambaza maombi kwa busara kati ya modeli nyingi
+5. **Ratibu Mifumo ya Mawakala Wengi**
+   - Buni mawakala maalumu kwa kazi tofauti
+   - Tekeleza kumbukumbu ya mawakala na usimamizi wa muktadha
+   - Ratibu mawakala katika mtiririko changamano wa kazi
+   - Elekeza maombi kwa akili katika modeli nyingi
 
-6. **Kupeleka Suluhisho Tayari kwa Uzalishaji**
-   - Kutekeleza utunzaji wa makosa na mantiki ya kujaribu tena
-   - Kufuatilia matumizi ya tokeni na rasilimali za mfumo
-   - Kujenga miundombinu inayoweza kupanuka kwa mifumo ya modeli-kama-vifaa
-   - Kupanga njia za uhamiaji kutoka ukingo hadi mseto (ukingo + wingu)
+6. **Sambaza Suluhisho Zilizo Tayari kwa Uzalishaji**
+   - Tekeleza ushughulikiaji wa hitilafu na mantiki ya kujaribu tena
+   - Fuatilia matumizi ya tokeni na rasilimali za mfumo
+   - Jenga usanifu unaopanuka kwa kutumia miundo ya modeli kama zana
+   - Panga njia za uhamishaji kutoka ukingoni hadi mseto (ukingo + wingu)
 
 ---
 
 ## 🎓 Matokeo ya Kujifunza
 
-### Kile Utakachojenga
+### Utakachounda
 
 Mwisho wa warsha hii, utakuwa umeunda:
 
-| Kipindi | Kazi | Ujuzi Uliodhihirishwa |
-|---------|------|-----------------------|
-| **1** | Programu ya mazungumzo na mtiririko | Usanidi wa huduma, mazungumzo ya msingi, UX ya mtiririko |
-| **2** | Mfumo wa RAG na tathmini | Embeddings, utafutaji wa semantiki, vipimo vya ubora |
-| **3** | Suite ya majaribio ya modeli nyingi | Upimaji wa utendaji, kulinganisha modeli |
-| **4** | Kifaa cha kulinganisha SLM vs LLM | Uchambuzi wa faida na hasara, mikakati ya uboreshaji |
-| **5** | Mratibu wa mawakala wengi | Ubunifu wa mawakala, usimamizi wa kumbukumbu, uratibu |
-| **6** | Mfumo wa usambazaji wa akili | Utambuzi wa nia, uteuzi wa modeli, upanuzi |
+| Kipindi | Kitu Kitakachowasilishwa | Ujuzi Unaodhihirishwa |
+|---------|-------------|---------------------|
+| **1** | Programu ya gumzo yenye majibu ya mtiririko | Usanidi wa huduma, ukamilishaji wa msingi, matumizi bora ya mtiririko |
+| **2** | Mfumo wa RAG wenye tathmini | Embeddings, utafutaji wa kisemantiki, vipimo vya ubora |
+| **3** | Kifurushi cha kulinganisha modeli nyingi | Upimaji wa utendaji, ulinganishaji wa modeli |
+| **4** | Kilinganishi cha SLM dhidi ya LLM | Uchambuzi wa mabadilishano, mikakati ya uboreshaji |
+| **5** | Kiratibu cha mawakala wengi | Ubunifu wa mawakala, usimamizi wa kumbukumbu, uratibu |
+| **6** | Mfumo wa uelekezaji mahiri | Utambuzi wa nia, uteuzi wa modeli, uwezo wa kupanuka |
 
-### Matokeo ya Ujuzi
+### Jedwali la Umahiri
 
 | Kiwango cha Ujuzi | Kipindi 1-2 | Kipindi 3-4 | Kipindi 5-6 |
-|-------------------|-------------|-------------|-------------|
-| **Kompyuta** | ✅ Usanidi & misingi | ⚠️ Changamoto | ❌ Ngumu sana |
-| **Wastani** | ✅ Mapitio ya haraka | ✅ Kujifunza msingi | ⚠️ Malengo ya kupanua |
-| **Mtaalamu** | ✅ Rahisi | ✅ Uboreshaji | ✅ Mifumo ya uzalishaji |
+|-------------|-------------|-------------|-------------|
+| **Mwanzo** | ✅ Usanidi na misingi | ⚠️ Changamoto | ❌ Juu mno |
+| **Wastani** | ✅ Mapitio ya haraka | ✅ Mafunzo ya msingi | ⚠️ Malengo ya ziada |
+| **Juu** | ✅ Pitia kwa urahisi | ✅ Uboreshaji | ✅ Miundo ya uzalishaji |
 
-### Ujuzi Tayari kwa Kazi
+### Ujuzi Unaokutayarisha kwa Kazi
 
 **Baada ya warsha hii, utakuwa tayari:**
 
-✅ **Kujenga Programu Zinazoheshimu Faragha**
-- Programu za afya zinazoshughulikia PHI/PII ndani
-- Huduma za kifedha zenye mahitaji ya uzingatiaji
-- Mifumo ya serikali yenye mahitaji ya uhuru wa data
+✅ **Kuunda Programu Zinazotanguliza Faragha**
+- Programu za afya zinazoshughulikia PHI/PII ndani ya kifaa
+- Huduma za kifedha zenye mahitaji ya uzingatiaji wa kanuni
+- Mifumo ya serikali inayohitaji uhuru wa data
 
-✅ **Kuboresha Mazingira ya Ukingo**
-- Vifaa vya IoT vyenye rasilimali ndogo
-- Programu za simu zinazofanya kazi nje ya mtandao
+✅ **Boresha kwa Mazingira ya Ukingoni**
+- Vifaa vya IoT vyenye rasilimali chache
+- Programu za simu zinazofanya kazi hata bila mtandao
 - Mifumo ya wakati halisi yenye ucheleweshaji mdogo
 
-✅ **Kubuni Miundombinu ya Akili**
-- Mifumo ya mawakala wengi kwa mtiririko wa kazi ngumu
-- Uhamiaji wa mseto wa ukingo-wingu
-- Miundombinu ya AI yenye gharama nafuu
+✅ **Buni Usanifu Mahiri**
+- Mifumo ya mawakala wengi kwa mtiririko changamano wa kazi
+- Usambazaji mseto wa ukingo na wingu
+- Miundombinu ya AI iliyoboreshwa kwa gharama
 
-✅ **Kuongoza Miradi ya Edge AI**
-- Kutathmini uwezekano wa Edge AI kwa miradi
-- Kuchagua modeli na mifumo inayofaa
-- Kubuni suluhisho za AI za ndani zinazoweza kupanuka
+✅ **Ongoza Miradi ya Edge AI**
+- Tathmini uwezekano wa Edge AI kwa miradi
+- Chagua modeli na mifumo inayofaa
+- Buni suluhisho za AI za ndani zinazoweza kupanuka
 
 ---
 
@@ -131,30 +131,30 @@ Mwisho wa warsha hii, utakuwa umeunda:
 ### Muhtasari wa Vipindi (Vipindi 6 × Dakika 30 = Saa 3)
 
 | Kipindi | Mada | Lengo | Muda |
-|---------|------|-------|------|
-| **1** | Kuanza na Foundry Local | Usakinishaji, uthibitishaji, mazungumzo ya kwanza | Dakika 30 |
-| **2** | Kujenga Suluhisho za AI na RAG | Uhandisi wa maelekezo, embeddings, tathmini | Dakika 30 |
-| **3** | Modeli za Chanzo Huria | Ugunduzi wa modeli, upimaji, uteuzi | Dakika 30 |
-| **4** | Modeli za Kisasa | SLM vs LLM, uboreshaji, mifumo | Dakika 30 |
-| **5** | Mawakala Wanaotumia AI | Ubunifu wa mawakala, uratibu, kumbukumbu | Dakika 30 |
-| **6** | Modeli kama Vifaa | Usambazaji, mnyororo, mikakati ya upanuzi | Dakika 30 |
+|---------|-------|-------|----------|
+| **1** | Kuanza na Foundry Local | Sakinisha, thibitisha, ukamilishaji wa kwanza | Dakika 30 |
+| **2** | Kuunda Suluhisho za AI kwa RAG | Uhandisi wa vidokezo, embeddings, tathmini | Dakika 30 |
+| **3** | Modeli za Chanzo Wazi | Ugunduzi wa modeli, upimaji linganishi, uteuzi | Dakika 30 |
+| **4** | Modeli za Kisasa Zaidi | SLM dhidi ya LLM, uboreshaji, mifumo | Dakika 30 |
+| **5** | Mawakala Wanaoendeshwa na AI | Ubunifu wa mawakala, uratibu, kumbukumbu | Dakika 30 |
+| **6** | Modeli kama Zana | Uelekezaji, uunganishaji, mikakati ya upanuzi | Dakika 30 |
 
 ---
 
-## 🚀 Kuanza Haraka
+## 🚀 Anza Haraka
 
-### Mahitaji
+### Mahitaji ya Awali
 
 **Mahitaji ya Mfumo:**
-- **OS**: Windows 10/11, macOS 11+, au Linux (Ubuntu 20.04+)
-- **RAM**: Angalau 8GB, inapendekezwa 16GB+
-- **Hifadhi**: Angalau 10GB nafasi ya bure kwa modeli
-- **CPU**: Prosesa ya kisasa yenye msaada wa AVX2
-- **GPU** (hiari): CUDA-compatible au Qualcomm NPU kwa kasi
+- **Mfumo wa uendeshaji**: Windows 10/11, macOS 11+, au Linux (Ubuntu 20.04+)
+- **RAM**: 8GB kiwango cha chini, 16GB+ inapendekezwa
+- **Hifadhi**: Nafasi isiyotumika ya 10GB+ kwa modeli
+- **CPU**: Kichakataji cha kisasa chenye usaidizi wa AVX2
+- **GPU** (si lazima): Inaoana na CUDA au Qualcomm NPU kwa ajili ya uharakishaji
 
 **Mahitaji ya Programu:**
-- **Python 3.8+** ([Pakua](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Mwongozo wa Usakinishaji](../../../Workshop))
+- **Python 3.11+** ([Pakua](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Mwongozo wa Usakinishaji](#1-install-foundry-local))
 - **Git** ([Pakua](https://git-scm.com/downloads))
 - **Visual Studio Code** (inapendekezwa) ([Pakua](https://code.visualstudio.com/))
 
@@ -176,29 +176,29 @@ brew install foundrylocal
 **Thibitisha Usakinishaji:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Hakikisha Azure AI Foundry Local inafanya kazi na bandari iliyowekwa**
+**Anzisha Foundry Local kwa mfano huu kwa kutumia port iliyoainishwa**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**Thibitisha inafanya kazi:**
+**Thibitisha kuwa inafanya kazi:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
 **Kutafuta Modeli Zinazopatikana**
-Ili kuona modeli zinazopatikana katika Foundry Local yako, unaweza kuuliza endpoint ya modeli:
+Ili kuona modeli zinazopatikana katika instansi yako ya Foundry Local, unaweza kuuliza endpoint ya modeli:
 
 ```bash
 # cmd/bash/powershell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Clone Repository & Sakinisha Vitegemezi
+#### 2. Nakili Hazina na Sakinisha Vitegemezi
 
 ```bash
 # Clone repository
@@ -235,18 +235,18 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Endesha Mfano Wako wa Kwanza
+#### 3. Endesha Sampuli Yako ya Kwanza
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Mafanikio!** Unapaswa kuona majibu ya mtiririko kuhusu edge AI.
+**✅ Mafanikio!** Unapaswa kuona jibu la mtiririko kuhusu Edge AI.
 
 ---
 
@@ -254,91 +254,91 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ### Sampuli za Python
 
-Mifano ya vitendo inayoonyesha kila dhana:
+Mifano ya vitendo inayoendelea hatua kwa hatua, inayoonyesha kila dhana:
 
-| Kipindi | Sampuli | Maelezo | Muda wa Kukimbia |
-|---------|---------|---------|------------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Mazungumzo ya msingi & mtiririko | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG na embeddings | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Tathmini ya ubora wa RAG | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Upimaji wa modeli nyingi | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Kulinganisha SLM vs LLM | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Mfumo wa mawakala wengi | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Usambazaji wa nia | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Mnyororo wa hatua nyingi | ~60s |
+| Kipindi | Sampuli | Maelezo | Muda wa Kuendesha |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Gumzo la msingi na la mtiririko | ~sekunde 30 |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG yenye embeddings | ~sekunde 45 |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Tathmini ya ubora wa RAG | ~sekunde 60 |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Upimaji linganishi wa modeli nyingi | ~dakika 2-3 |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Ulinganisho wa SLM dhidi ya LLM | ~sekunde 45 |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Mfumo wa mawakala wengi | ~sekunde 60 |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Uelekezaji unaotegemea nia | ~sekunde 45 |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Mchakato wa hatua nyingi | ~sekunde 60 |
 
-### Notebooks za Jupyter
+### Daftari za Jupyter
 
-Uchunguzi wa maingiliano na maelezo na taswira:
+Uchunguzi shirikishi wenye maelezo na taswira:
 
-| Kipindi | Notebook | Maelezo | Ugumu |
-|---------|----------|---------|-------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Misingi ya mazungumzo & mtiririko | ⭐ Kompyuta |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Kujenga mfumo wa RAG | ⭐⭐ Wastani |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Kutathmini ubora wa RAG | ⭐⭐ Wastani |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Upimaji wa modeli | ⭐⭐ Wastani |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Kulinganisha modeli | ⭐⭐ Wastani |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Uratibu wa mawakala | ⭐⭐⭐ Mtaalamu |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Usambazaji wa nia | ⭐⭐⭐ Mtaalamu |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Uratibu wa mnyororo | ⭐⭐⭐ Mtaalamu |
+| Kipindi | Daftari | Maelezo | Ugumu |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Misingi ya gumzo na majibu ya mtiririko | ⭐ Mwanzo |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Jenga mfumo wa RAG | ⭐⭐ Wastani |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Tathmini ubora wa RAG | ⭐⭐ Wastani |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Upimaji linganishi wa modeli | ⭐⭐ Wastani |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Ulinganisho wa modeli | ⭐⭐ Wastani |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Uratibu wa mawakala | ⭐⭐⭐ Juu |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Uelekezaji wa nia | ⭐⭐⭐ Juu |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Uratibu wa mchakato | ⭐⭐⭐ Juu |
 
 ### Nyaraka
 
-Mwongozo wa kina na marejeleo:
+Miongozo na marejeleo ya kina:
 
-| Nyaraka | Maelezo | Tumia Wakati |
-|---------|---------|-------------|
-| [QUICK_START.md](./QUICK_START.md) | Mwongozo wa usakinishaji wa haraka | Kuanza kutoka mwanzo |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Muhtasari wa amri & API | Unapohitaji majibu ya haraka |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Mifumo ya SDK & mifano | Kuandika msimbo |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Mwongozo wa mabadiliko ya mazingira | Kusakinisha sampuli |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Masuala ya kawaida & suluhisho | Kutatua matatizo |
+| Hati | Maelezo | Itumie Wakati |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Mwongozo wa usanidi wa haraka | Unapoanza kutoka mwanzo |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Karatasi ya marejeleo ya haraka ya amri na API | Unapohitaji majibu ya haraka |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Miundo na mifano ya SDK | Unapoandika msimbo |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Mwongozo wa vigezo vya mazingira | Unaposanidi sampuli |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Matatizo ya kawaida na suluhisho | Unapotatua matatizo |
 
 ---
 
 ## 🎓 Mapendekezo ya Njia ya Kujifunza
 
-### Kwa Kompyuta (Saa 3-4)
-1. ✅ Kipindi cha 1: Kuanza (lenga usanidi na mazungumzo ya msingi)
+### Kwa Wanaoanza (saa 3-4)
+1. ✅ Kipindi cha 1: Kuanza (lenga usanidi na gumzo la msingi)
 2. ✅ Kipindi cha 2: Misingi ya RAG (ruka tathmini mwanzoni)
-3. ✅ Kipindi cha 3: Upimaji rahisi (modeli 2 tu)
-4. ⏭️ Ruka Vipindi 4-6 kwa sasa
-5. 🔄 Rudi kwenye Vipindi 4-6 baada ya kujenga programu ya kwanza
+3. ✅ Kipindi cha 3: Upimaji Linganishi Rahisi (modeli 2 pekee)
+4. ⏭️ Ruka Vipindi vya 4-6 kwa sasa
+5. 🔄 Rudi kwenye Vipindi vya 4-6 baada ya kuunda programu ya kwanza
 
-### Kwa Waendelezaji wa Kati (Saa 3)
-1. ⚡ Kipindi cha 1: Uthibitishaji wa haraka wa usanidi
-2. ✅ Kipindi cha 2: Kukamilisha mfumo wa RAG na tathmini
-3. ✅ Kipindi cha 3: Suite kamili ya upimaji
+### Kwa Wasanidi Programu wa Kiwango cha Wastani (saa 3)
+1. ⚡ Kipindi cha 1: Thibitisha usanidi haraka
+2. ✅ Kipindi cha 2: Bomba kamili la RAG lenye tathmini
+3. ✅ Kipindi cha 3: Kifurushi kamili cha upimaji linganishi
 4. ✅ Kipindi cha 4: Uboreshaji wa modeli
-5. ✅ Vipindi 5-6: Lenga mifumo ya usanifu
+5. ✅ Vipindi vya 5-6: Lenga miundo ya usanifu
 
-### Kwa Wataalamu (Saa 2-3)
-1. ⚡ Vipindi 1-3: Mapitio ya haraka na uthibitishaji
-2. ✅ Kipindi cha 4: Uchunguzi wa kina wa uboreshaji
-3. ✅ Kipindi cha 5: Miundombinu ya mawakala wengi
-4. ✅ Kipindi cha 6: Mifumo ya uzalishaji na upanuzi
-5. 🚀 Panua: Jenga mantiki ya usambazaji maalum na uhamiaji wa mseto
+### Kwa Wataalamu Wenye Uzoefu (saa 2-3)
+1. ⚡ Vipindi vya 1-3: Mapitio na uthibitishaji wa haraka
+2. ✅ Kipindi cha 4: Uchambuzi wa kina wa uboreshaji
+3. ✅ Kipindi cha 5: Usanifu wa mawakala wengi
+4. ✅ Kipindi cha 6: Miundo ya uzalishaji na upanuzi
+5. 🚀 Panua: Jenga mantiki maalumu ya uelekezaji na usambazaji mseto
 
 ---
 
-## Kifurushi cha Vipindi vya Warsha (Maabara ya Dakika 30)
+## Kifurushi cha Vipindi vya Warsha (Mafunzo Elekezi ya Dakika 30)
 
-Ikiwa unafuata muundo wa warsha ya vipindi 6 vilivyofupishwa, tumia miongozo hii maalum (kila moja inalingana na na inakamilisha nyaraka za moduli pana zilizo hapo juu):
+Ikiwa unafuata muundo wa warsha ya vipindi 6 iliyofupishwa, tumia miongozo hii maalumu (kila moja inalingana na na kukamilisha nyaraka pana za moduli zilizo hapo juu):
 
 | Kipindi cha Warsha | Mwongozo | Lengo Kuu |
-|--------------------|----------|-----------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Usakinishaji, uthibitishaji, kuendesha phi & GPT-OSS-20B, kasi |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Uhandisi wa maelekezo, mifumo ya RAG, CSV & msingi wa hati, uhamiaji |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Ushirikiano wa Hugging Face, upimaji, uteuzi wa modeli |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, Chainlit RAG, kasi ya ONNX |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Sakinisha, thibitisha, endesha phi na GPT-OSS-20B, uharakishaji |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Uhandisi wa vidokezo, miundo ya RAG, uwekeaji msingi wa CSV na hati, uhamishaji |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Muunganisho wa Hugging Face, upimaji linganishi, uteuzi wa modeli |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM dhidi ya LLM, WebGPU, RAG ya Chainlit, uharakishaji wa ONNX |
 | 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Majukumu ya mawakala, kumbukumbu, zana, uratibu |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Njia ya usambazaji, kuunganisha, na kupanua hadi Azure |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Uelekezaji, uunganishaji, njia ya upanuzi hadi Azure |
 
-Kila faili ya kikao inajumuisha: muhtasari, malengo ya kujifunza, mtiririko wa demo wa dakika 30, mradi wa kuanzia, orodha ya uthibitishaji, utatuzi wa matatizo, na marejeleo ya SDK rasmi ya Foundry Local Python.
+Kila faili la kipindi linajumuisha: muhtasari, malengo ya kujifunza, mtiririko wa onyesho la dakika 30, mradi wa kuanzia, orodha hakiki ya uthibitishaji, utatuzi wa matatizo na marejeleo ya SDK rasmi ya Foundry Local Python.
 
-### Skripti za Mfano
+### Hati za Mfano
 
-Sakinisha mahitaji ya warsha (Windows):
+Sakinisha vitegemezi vya warsha (Windows):
 
 ```powershell
 cd Workshop
@@ -356,200 +356,203 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Ikiwa unatumia huduma ya Foundry Local kwenye mashine tofauti (Windows) au VM kutoka macOS, toa endpoint:
+Ikiwa unaendesha huduma ya Foundry Local kwenye mashine au VM tofauti (Windows) na macOS, hamisha endpoint kwa kutumia export:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Kikao | Skripti | Maelezo |
-|-------|---------|---------|
-| 1 | `samples/session01/chat_bootstrap.py` | Huduma ya kuanzisha & mazungumzo ya mtiririko |
-| 2 | `samples/session02/rag_pipeline.py` | RAG ya msingi (embeddings za ndani ya kumbukumbu) |
-|   | `samples/session02/rag_eval_ragas.py` | Tathmini ya RAG kwa kutumia vipimo vya ragas |
-| 3 | `samples/session03/benchmark_oss_models.py` | Upimaji wa latency na throughput wa modeli nyingi |
-| 4 | `samples/session04/model_compare.py` | Ulinganisho wa SLM vs LLM (latency & matokeo ya sampuli) |
+| Kipindi | Hati(i) | Maelezo |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Kuanzisha huduma na gumzo la utiririshaji |
+| 2 | `samples/session02/rag_pipeline.py` | RAG ndogo kabisa (embeddings za kumbukumbu ya muda mfupi) |
+|   | `samples/session02/rag_eval_ragas.py` | Tathmini ya RAG kwa vipimo vya ragas |
+| 3 | `samples/session03/benchmark_oss_models.py` | Upimaji wa ulinganishi wa ucheleweshaji na kasi ya modeli nyingi |
+| 4 | `samples/session04/model_compare.py` | Ulinganisho wa SLM dhidi ya LLM (ucheleweshaji na matokeo ya sampuli) |
 | 5 | `samples/session05/agents_orchestrator.py` | Utafiti wa mawakala wawili → mchakato wa uhariri |
-| 6 | `samples/session06/models_router.py` | Demo ya usambazaji kulingana na nia |
-|   | `samples/session06/models_pipeline.py` | Mnyororo wa hatua nyingi wa kupanga/utekelezaji/urekebishaji |
+| 6 | `samples/session06/models_router.py` | Onyesho la uelekezaji kulingana na nia |
+|   | `samples/session06/models_pipeline.py` | Mpango wa hatua nyingi/tekeleza/mnyororo wa uboreshaji |
 
-### Vigezo vya Mazingira (Pamoja kwa Sampuli Zote)
+### Vigeu vya Mazingira (Vinavyotumika Katika Sampuli Zote)
 
-| Kigezo | Kusudi | Mfano |
-|--------|--------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Alias ya modeli moja ya msingi kwa sampuli za msingi | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | SLM wazi vs modeli kubwa kwa ulinganisho | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Orodha ya alias za modeli za kupima | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Marudio ya upimaji kwa kila modeli | `3` |
-| `BENCH_PROMPT` | Swali linalotumika katika upimaji | `Explain retrieval augmented generation briefly.` |
+| Kigeu | Kusudi | Mfano |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Jina mbadala la modeli moja chaguomsingi kwa sampuli za msingi | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | SLM mahususi dhidi ya modeli kubwa kwa ajili ya ulinganisho | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Orodha ya majina mbadala yaliyotenganishwa kwa koma ili kuyafanyia upimaji wa ulinganishi | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Marudio ya upimaji wa ulinganishi kwa kila modeli | `3` |
+| `BENCH_PROMPT` | Kidokezo kinachotumika kwenye upimaji wa ulinganishi | `Explain retrieval augmented generation briefly.` |
 | `EMBED_MODEL` | Modeli ya embedding ya sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Swali la majaribio kwa mchakato wa RAG | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Swali la mchakato wa mawakala | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Alias ya modeli kwa wakala wa utafiti | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Alias ya modeli kwa wakala wa uhariri (inaweza kutofautiana) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Wakati `1`, inaonyesha matumizi ya tokeni kwa kila kukamilisha | `1` |
-| `RETRY_ON_FAIL` | Wakati `1`, jaribu tena mara moja kwa makosa ya mazungumzo ya muda mfupi | `1` |
+| `RAG_QUESTION` | Badilisha hoja ya jaribio ya pipeline ya RAG | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Badilisha hoja ya pipeline ya mawakala | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Jina mbadala la modeli kwa wakala wa utafiti | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Jina mbadala la modeli kwa wakala wa uhariri (zinaweza kutofautiana) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Wakati `1`, huchapisha matumizi ya tokeni kwa kila ukamilishaji | `1` |
+| `RETRY_ON_FAIL` | Wakati `1`, jaribu tena mara moja iwapo hitilafu za muda za gumzo zitatokea | `1` |
 | `RETRY_BACKOFF` | Sekunde za kusubiri kabla ya kujaribu tena | `1.0` |
 
-Ikiwa kigezo hakijawekwa, skripti zitarudi kwenye chaguo-msingi zinazofaa. Kwa demo za modeli moja, kawaida unahitaji tu `FOUNDRY_LOCAL_ALIAS`.
+Ikiwa kigeu hakijawekwa, hati hutumia thamani chaguomsingi zinazofaa. Kwa maonyesho ya modeli moja, kwa kawaida unahitaji tu `FOUNDRY_LOCAL_ALIAS`.
 
-### Moduli ya Huduma
+### Moduli ya Zana
 
-Sampuli zote sasa zinashiriki msaidizi `samples/workshop_utils.py` unaotoa:
+Sampuli zote sasa zinatumia msaidizi wa pamoja `samples/workshop_utils.py` unaotoa:
 
-* Uundaji wa mteja wa `FoundryLocalManager` + OpenAI uliohifadhiwa
-* Msaidizi wa `chat_once()` na jaribio la hiari + uchapishaji wa matumizi
-* Ripoti rahisi ya matumizi ya tokeni (wezeshwa kupitia `SHOW_USAGE=1`)
+* Iliyohifadhiwa kwenye kashe `FoundryLocalManager` + uundaji wa mteja wa OpenAI
+* `chat_once()` msaidizi wenye chaguo la kujaribu tena na kuchapisha matumizi
+* Kuripoti matumizi rahisi ya tokeni (washa kwa kutumia `SHOW_USAGE=1`)
 
-Hii inapunguza marudio na inaonyesha mbinu bora za uratibu wa modeli za ndani kwa ufanisi.
+Hii hupunguza urudufu na kusisitiza mbinu bora za uratibu bora wa modeli za ndani.
 
-## Uboreshaji wa Hiari (Kikao cha Pamoja)
+## Maboresho ya Hiari (Katika Vipindi Vyote)
 
-| Mada | Uboreshaji | Vikao | Mazingira / Kubadili |
-|------|------------|-------|----------------------|
-| Uthabiti | Joto la kudumu + seti za maswali thabiti | 1–6 | Weka `temperature=0`, `top_p=1` |
-| Uonekano wa Matumizi ya Tokeni | Mafunzo thabiti ya gharama/ufanisi | 1–6 | `SHOW_USAGE=1` |
-| Mtiririko wa Tokeni ya Kwanza | Kipimo cha latency kinachoonekana | 1,3,4,6 | `BENCH_STREAM=1` (upimaji) |
-| Ustahimilivu wa Jaribio | Hushughulikia kuanza baridi kwa muda mfupi | Zote | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Mawakala wa Modeli Nyingi | Utaalamu wa majukumu tofauti | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Usambazaji wa Adaptive | Nia + heuristics za gharama | 6 | Panua router na mantiki ya kuongezeka |
-| Kumbukumbu ya Vector | Kumbukumbu ya muda mrefu ya semantiki | 2,5,6 | Jumuisha index ya embedding ya FAISS/Chroma |
-| Utoaji wa Ufuatiliaji | Ukaguzi & tathmini | 2,5,6 | Ongeza mistari ya JSON kwa kila hatua |
-| Rubrics za Ubora | Ufuatiliaji wa ubora wa kiufundi | 3–6 | Maswali ya upimaji wa sekondari |
-| Majaribio ya Haraka | Uthibitishaji wa haraka kabla ya warsha | Zote | `python Workshop/tests/smoke.py` |
+| Mada | Maboresho | Vipindi | Kigeu cha Mazingira / Kuwasha/Kuzima |
+|-------|-------------|----------|--------------|
+| Uamuzi Unaorudiwa | Halijoto isiyobadilika + seti thabiti za vidokezo | 1–6 | Weka `temperature=0`, `top_p=1` |
+| Mwonekano wa Matumizi ya Tokeni | Gharama thabiti/ufundishaji wa ufanisi | 1–6 | `SHOW_USAGE=1` |
+| Tokeni ya Kwanza ya Utiririshaji | Kipimo cha ucheleweshaji unaohisiwa | 1,3,4,6 | `BENCH_STREAM=1` (upimaji wa ulinganishi) |
+| Ustahimilivu wa Kujaribu Tena | Hushughulikia hali za kuanza kwa kuchelewa kwa muda | Zote | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Mawakala wa Modeli Nyingi | Utaalamu tofauti kulingana na jukumu | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Uelekezaji Unaobadilika | Vigezo vya nia + gharama | 6 | Panua kipanga njia kwa mantiki ya kupandisha kiwango |
+| Kumbukumbu ya Vekta | Kukumbuka maana kwa muda mrefu | 2,5,6 | Unganisha FAISS/Faharasa ya embedding ya Chroma |
+| Uhamishaji wa Rekodi za Ufuatiliaji | Ukaguzi na tathmini | 2,5,6 | Ongeza mistari ya JSON kwa kila hatua |
+| Vigezo vya Ubora | Ufuatiliaji wa ubora | 3–6 | Vidokezo vya ziada vya upimaji |
+| Majaribio ya Awali | Uthibitishaji wa haraka kabla ya warsha | Zote | `python Workshop/tests/smoke.py` |
 
-### Mwanzo wa Haraka wa Uthabiti
+### Mwanzo wa Haraka Unaorudiwa kwa Uthabiti
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Tegemea hesabu thabiti za tokeni kwa pembejeo zinazofanana zinazojirudia.
+Tarajia idadi thabiti ya tokeni katika marudio ya ingizo zilezile.
 
-### Tathmini ya RAG (Kikao cha 2)
+### Tathmini ya RAG (Kipindi cha 2)
 
-Tumia `rag_eval_ragas.py` kuhesabu umuhimu wa jibu, uaminifu, na usahihi wa muktadha kwenye seti ndogo ya data ya bandia:
+Tumia `rag_eval_ragas.py` kukokotoa umuhimu wa jibu, uaminifu na usahihi wa muktadha kwenye seti ndogo ya data ya sintetiki:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Panua kwa kutoa JSONL kubwa ya maswali, muktadha, na ukweli wa msingi, kisha ubadilishe kuwa `Dataset` ya Hugging Face.
+Panua kwa kutoa JSONL kubwa zaidi ya maswali, miktadha na majibu sahihi, kisha uibadilishe kuwa Hugging Face `Dataset`.
 
-## Kiambatisho cha Usahihi wa Amri ya CLI
+## Kiambatisho cha Usahihi wa Amri za CLI
 
-Warsha inatumia tu amri za CLI za Foundry Local zilizotangazwa / thabiti kwa sasa.
+Warsha hutumia kimakusudi tu amri za CLI za Foundry Local zilizoandikwa rasmi na thabiti kwa sasa. / amri za CLI za Foundry Local zilizoandikwa rasmi na thabiti kwa sasa.
 
 ### Amri Thabiti Zilizorejelewa
 
 | Kategoria | Amri | Kusudi |
-|-----------|------|--------|
+|----------|---------|---------|
 | Msingi | `foundry --version` | Onyesha toleo lililosakinishwa |
-| Huduma | `foundry service start` | Anzisha huduma ya ndani (ikiwa haijaanza kiotomatiki) |
-| Huduma | `foundry service status` | Onyesha hali ya huduma |
+| Huduma | `foundry server start` | Anzisha huduma ya ndani (ikiwa haijaanza kiotomatiki) |
+| Huduma | `foundry server status` | Onyesha hali ya huduma |
 | Modeli | `foundry model list` | Orodhesha katalogi / modeli zinazopatikana |
-| Modeli | `foundry model download <alias>` | Pakua uzito wa modeli kwenye cache |
-| Modeli | `foundry model run <alias>` | Zindua (pakia) modeli ndani; changanya na `--prompt` kwa mzunguko mmoja |
-| Modeli | `foundry model unload <alias>` / `foundry model stop <alias>` | Ondoa modeli kutoka kumbukumbu (ikiwa inasaidiwa) |
-| Cache | `foundry cache list` | Orodhesha modeli zilizohifadhiwa (zilizopakuliwa) |
+| Modeli | `foundry model download <alias>` | Pakua uzani wa modeli kwenye kashe |
+| Modeli | `foundry run <alias>` | Endesha modeli; CLI huipakua inapohitajika |
+| Modeli | `foundry model unload <alias>` | Ondoa modeli kwenye kumbukumbu |
+| Modeli | `foundry complete <model> "<prompt>"` | Tuma kidokezo cha mara moja |
+| Huduma | `foundry server stop` | Simamisha seva ya Foundry Local |
+| Kashe | `foundry cache remove <alias>` | Ondoa modeli iliyohifadhiwa kwenye kashe |
+| Kashe | `foundry cache list` | Orodhesha modeli zilizohifadhiwa kwenye kashe (zilizopakuliwa) modeli |
 
-### Muundo wa Swali la Mzunguko Mmoja
+### Muundo wa Kidokezo cha Mara Moja
 
-Badala ya amri ya `model chat` iliyopitwa na wakati, tumia:
+Badala ya amri ndogo iliyopitwa na wakati `model chat` tumia:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Hii inatekeleza mzunguko mmoja wa swali/jibu kisha inatoka.
+Hii hutekeleza mzunguko mmoja wa kidokezo na jibu/kisha hutoka.
 
-### Miundo Iliyotolewa / Kuepukwa
+### Mifumo Iliyoondolewa / Mifumo ya Kuepuka
 
-| Iliyopitwa na Wakati / Haijatangazwa | Mbadala / Mwongozo |
-|-------------------------------------|--------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Tumia `foundry model list` ya kawaida + shughuli za hivi karibuni / kumbukumbu |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Tumia skripti ya upimaji wa Python + zana za OS (Task Manager / `nvidia-smi`) |
+| Iliyopitwa na Wakati / Isiyoandikwa Rasmi | Mbadala / Mwongozo |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Tumia `foundry model list` |
+| `foundry model list --cached` | Tumia `foundry cache list` |
+| `foundry model stats <model>` | Tumia hati ya Python ya upimaji wa ulinganishi pamoja na zana za mfumo wa uendeshaji (Task Manager / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Upimaji & Telemetry
+### Upimaji wa Ulinganishi na Telemetria
 
-- Latency, p95, tokeni kwa sekunde: `samples/session03/benchmark_oss_models.py`
-- Latency ya tokeni ya kwanza (mtiririko): weka `BENCH_STREAM=1`
-- Matumizi ya rasilimali: vichunguzi vya OS (Task Manager, Activity Monitor, `nvidia-smi`).
+- Ucheleweshaji, p95, tokeni/sekunde: `samples/session03/benchmark_oss_models.py`
+- Ucheleweshaji wa tokeni ya kwanza (utiririshaji): weka `BENCH_STREAM=1`
+- Matumizi ya rasilimali: vidhibiti vya mfumo wa uendeshaji (Task Manager, Activity Monitor, `nvidia-smi`).
 
-Kadri amri mpya za telemetry za CLI zinavyothibitishwa, zinaweza kuingizwa kwa urahisi na mabadiliko madogo kwenye markdown za kikao.
+Amri mpya za telemetria za CLI zinapokuwa thabiti kwenye mradi wa juu, zinaweza kuongezwa kwa mabadiliko madogo kwenye faili za Markdown za vipindi.
 
-### Walinzi wa Lint ya Kiotomatiki
+### Kizuizi cha Ukaguzi Otomatiki wa Sintaksia
 
-Linter ya kiotomatiki inazuia kuanzishwa tena kwa miundo ya CLI iliyopitwa na wakati ndani ya vizuizi vya nambari vilivyofungwa vya faili za markdown:
+Kikagua kiotomatiki huzuia mifumo ya CLI iliyopitwa na wakati kurudishwa ndani ya vizuizi vya msimbo vilivyowekwa mipaka kwenye faili za Markdown:
 
-Skripti: `Workshop/scripts/lint_markdown_cli.py`
+Hati: `Workshop/scripts/lint_markdown_cli.py`
 
-Miundo iliyopitwa na wakati inazuiwa ndani ya vizuizi vya nambari.
+Mifumo iliyopitwa na wakati imezuiwa ndani ya vizuizi vya msimbo.
 
 Mbadala zinazopendekezwa:
 | Iliyopitwa na Wakati | Mbadala |
-|----------------------|---------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Skripti ya upimaji + zana za mfumo |
+| `model stats` | Hati ya upimaji wa ulinganishi + zana za mfumo |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
-Endesha ndani:
+Endesha ndani ya mashine:
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-Hatua ya GitHub: `.github/workflows/markdown-cli-lint.yml` inaendeshwa kwa kila push & PR.
+Kitendo cha GitHub: `.github/workflows/markdown-cli-lint.yml` huendeshwa kwa kila push na PR.
 
-Kipengele cha hiari cha pre-commit:
+Hook ya hiari ya pre-commit:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Jedwali la Uhamisho wa Haraka wa CLI → SDK
+## Jedwali la Uhamishaji wa Haraka kutoka CLI → SDK
 
-| Kazi | Amri ya CLI | Sawa ya SDK (Python) | Maelezo |
-|------|-------------|----------------------|---------|
-| Endesha modeli mara moja (swali) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK inazindua huduma & caching kiotomatiki |
-| Pakua (cache) modeli | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Meneja huchagua toleo bora ikiwa alias inahusiana na matoleo mengi |
-| Orodhesha katalogi | `foundry model list` | `# tumia meneja kwa kila alias au weka orodha inayojulikana` | CLI inajumuisha; SDK kwa sasa inasimamia alias moja moja |
-| Orodhesha modeli zilizohifadhiwa | `foundry cache list` | `manager.list_cached_models()` | Baada ya kuanzisha meneja (alias yoyote) |
-| Pata URL ya endpoint | (kimya) | `manager.endpoint` | Inatumika kuunda mteja anayelingana na OpenAI |
-| Pasha modeli | `foundry model run <alias>` kisha swali la kwanza | `chat_once(alias, messages=[...])` (huduma) | Huduma hushughulikia latency ya baridi ya awali |
-| Pima latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (au skripti mpya ya utoaji) | Pendelea skripti kwa vipimo thabiti |
-| Acha / ondoa modeli | `foundry model unload <alias>` | (Haijawekwa wazi – anzisha upya huduma / mchakato) | Kwa kawaida haitahitajika kwa mtiririko wa warsha |
-| Pata matumizi ya tokeni | (tazama matokeo) | `resp.usage.total_tokens` | Imetolewa ikiwa backend inarudisha kitu cha matumizi |
+| Kazi | Amri ya Mstari Mmoja ya CLI | SDK (Python) Sawa na | Maelezo |
+|------|---------------|-------------------------|-------|
+| Endesha modeli mara moja (kidokezo) | `foundry complete qwen3-0.6b "Hello"` | Anzisha `FoundryLocalManager` kwa kutumia `Configuration`, tumia `manager.catalog.get_model("qwen3-0.6b")`, pakua/ipakie, iite `manager.start_web_service()`, kisha tumia `manager.urls[0] + "/v1"` | singleton ya SDK 2.5.0 na muundo wa hiari wa huduma ya wavuti |
+| Pakua (kashe) modeli | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Pata modeli kutoka kwenye katalogi ya SDK |
+| Orodhesha katalogi | `foundry model list` | `# use manager for each alias or maintain known list` | CLI hukusanya matokeo; kwa sasa SDK huanzisha kila jina mbadala kivyake |
+| Orodhesha modeli zilizohifadhiwa kwenye kashe | `foundry cache list` | Tumia CLI ya Foundry Local kukagua modeli zilizopakuliwa | SDK 2.5.0 hudhibiti modeli kupitia katalogi |
+| Pata URL ya endpoint | (isiyo wazi) | `manager.urls[0] + "/v1"` | Inahitaji kusanidi huduma ya hiari ya wavuti |
+| Pasha modeli joto | `foundry run <alias>` kisha kidokezo cha kwanza | `chat_once(alias, messages=[...])` (zana) | Zana hushughulikia upashaji joto wa ucheleweshaji wa mwanzo wa kuanza kwa hali ya baridi |
+| Pima ucheleweshaji | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (au hati mpya ya kuhamisha data) | Pendelea hati kwa vipimo thabiti |
+| Simamisha / ondoa modeli kwenye kumbukumbu | `foundry model unload <alias>` | (Haipatikani – anzisha upya huduma / mchakato) | Kwa kawaida haihitajiki katika mtiririko wa warsha |
+| Pata matumizi ya tokeni | (tazama matokeo) | `resp.usage.total_tokens` | Hutolewa ikiwa mfumo wa nyuma unarudisha kipengee cha matumizi |
 
-## Utoaji wa Markdown wa Upimaji
+## Uhamishaji wa Matokeo ya Upimaji wa Ulinganishi kwenda Markdown
 
-Tumia skripti `Workshop/scripts/export_benchmark_markdown.py` kuendesha upimaji mpya (mantiki sawa na `samples/session03/benchmark_oss_models.py`) na kutoa jedwali la Markdown linalofaa kwa GitHub pamoja na JSON ghafi.
+Tumia hati `Workshop/scripts/export_benchmark_markdown.py` kuendesha upimaji mpya wa ulinganishi (mantiki sawa na `samples/session03/benchmark_oss_models.py`) na kutoa jedwali la Markdown linalofaa kwa GitHub pamoja na JSON ghafi.
 
 ### Mfano
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-Faili zilizotengenezwa:
+Faili zilizozalishwa:
 | Faili | Yaliyomo |
-|-------|----------|
-| `benchmark_report.md` | Jedwali la Markdown + vidokezo vya tafsiri |
-| `benchmark_report.json` | Array ya vipimo ghafi (kwa kulinganisha / ufuatiliaji wa mwenendo) |
+|------|----------|
+| `benchmark_report.md` | Jedwali la Markdown + vidokezo vya kutafsiri matokeo |
+| `benchmark_report.json` | Mkusanyiko wa vipimo ghafi (kwa kulinganisha tofauti / ufuatiliaji wa mwenendo) |
 
-Weka `BENCH_STREAM=1` kwenye mazingira ili kujumuisha latency ya tokeni ya kwanza ikiwa inasaidiwa.
+Weka `BENCH_STREAM=1` kwenye mazingira ili kujumuisha ucheleweshaji wa tokeni ya kwanza ikiwa unatumika.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

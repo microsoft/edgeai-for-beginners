@@ -27,22 +27,21 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 Quando si esegue il benchmarking da macOS contro un servizio host Windows, impostare:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
 
 ## Flusso Demo (30 min)
 
@@ -53,29 +52,28 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
-  
 
 ### 2. Eseguire & Sondare Velocemente (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-  
 
 ### 3. Script di Benchmark (8 min)
 
 Creare `samples/03-oss-models/benchmark_models.py`:  
+
 ```python
 #!/usr/bin/env python3
 """Lightweight benchmarking for open-source models in Foundry Local.
@@ -88,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -137,12 +135,12 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-  
+
 Eseguire:  
+
 ```powershell
 python samples/03-oss-models/benchmark_models.py
 ```
-  
 
 ### 4. Confrontare le Prestazioni (5 min)
 
@@ -164,10 +162,10 @@ Migliorare il campione esistente aggiungendo:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
-  
+
 Tutti i modelli target dovrebbero apparire e rispondere a una richiesta di chat di prova.
 
 ## Scenario di Esempio & Mappatura Workshop
@@ -177,11 +175,9 @@ Tutti i modelli target dovrebbero apparire e rispondere a una richiesta di chat 
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Team della piattaforma edge che seleziona SLM predefinito per il riassunto integrato | Produrre un confronto di latenza + p95 + token/sec tra modelli candidati | Variabile `PROMPT` inline + lista `BENCH_MODELS` dell'ambiente |
 
 ### Narrazione dello Scenario
-
 Il team di ingegneria del prodotto deve scegliere un modello di riassunto leggero predefinito per una funzione di note di riunione offline. Eseguono benchmark deterministici controllati (temperature=0) su un set di prompt fisso (vedi esempio sotto) e raccolgono metriche di latenza + throughput con e senza accelerazione GPU.
 
 ### Esempio di Set di Prompt JSON (espandibile)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -190,7 +186,7 @@ Il team di ingegneria del prodotto deve scegliere un modello di riassunto legger
     "Provide two scenarios where an SLM is preferable to an LLM."
 ]
 ```
-  
+
 Eseguire un ciclo su ogni prompt per modello, catturare la latenza per prompt per derivare metriche di distribuzione e rilevare outlier.
 
 ## Framework di Selezione dei Modelli
@@ -207,6 +203,7 @@ Eseguire un ciclo su ogni prompt per modello, catturare la latenza per prompt pe
 ## Estensione con Modello Personalizzato
 
 Pattern di alto livello (pseudo):  
+
 ```python
 # pseudo_adapter.py (conceptual)
 class CustomModelAdapter:
@@ -215,17 +212,17 @@ class CustomModelAdapter:
 
 # Register with local routing (future extensibility point)
 ```
-  
+
 Consultare il repository ufficiale per interfacce adapter in evoluzione:  
 https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
 
 ## Risoluzione dei Problemi
 
 | Problema | Causa | Soluzione |
-|----------|-------|-----------|
-| OOM su mistral-7b | RAM/GPU insufficiente | Fermare altri modelli; provare variante più piccola |
-| Risposta iniziale lenta | Caricamento a freddo | Mantenere caldo con un prompt leggero periodico |
-| Download bloccato | Instabilità di rete | Riprova; prefetch durante le ore di minor traffico |
+|-------|-------|-----|
+| OOM su mistral-7b-v0.2 | RAM insufficiente/GPU insufficiente | Interrompi gli altri modelli; prova una variante più piccola |
+| Prima risposta lenta | Caricamento a freddo | Mantieni il modello attivo con un prompt leggero periodico |
+| Download bloccato | Instabilità della rete | Riprova; precarica nelle ore non di punta |
 
 ## Riferimenti
 
@@ -260,7 +257,6 @@ with open("benchmark_report.md", "w") as f:
         for row in summary:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
-  
 
 #### Esempio di Set di Prompt Deterministico
 
@@ -271,12 +267,12 @@ with open("benchmark_report.md", "w") as f:
     "Explain when to choose an SLM over an LLM."
 ]
 ```
-  
+
 Eseguire il ciclo sulla lista statica invece di prompt casuali per metriche comparabili tra commit.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale umana. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

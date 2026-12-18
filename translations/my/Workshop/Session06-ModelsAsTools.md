@@ -1,30 +1,30 @@
-# အစည်းအဝေး ၆: Foundry Local – မော်ဒယ်များကို ကိရိယာများအဖြစ် အသုံးပြုခြင်း
+# Session 6: Foundry Local – ကိရိယာများအဖြစ် မော်ဒယ်များ
 
 ## အကျဉ်းချုပ်
 
-မော်ဒယ်များကို ဒေသခံ AI လုပ်ဆောင်မှုအလွှာအတွင်းတွင် ပေါင်းစပ်နိုင်သော ကိရိယာများအဖြစ် သတ်မှတ်ပါ။ ဒီအစည်းအဝေးမှာ အထူးပြု SLM/LLM ခေါ်ဆိုမှုများကို ချိတ်ဆက်ခြင်း၊ တာဝန်များကို ရွေးချယ်၍ လမ်းကြောင်းသတ်မှတ်ခြင်း၊ အက်ပလီကေးရှင်းများအတွက် SDK မျက်နှာပြင်ကို ပေါင်းစပ်ဖော်ထုတ်ခြင်း စသည်တို့ကို ပြသပါမည်။ သင်သည် အလွယ်တကူ မော်ဒယ်လမ်းကြောင်း + တာဝန်အစီအစဉ်ရေးဆွဲသူတစ်ခုကို တည်ဆောက်ပြီး၊ အက်ပလီကေးရှင်း script အတွင်းတွင် ပေါင်းစပ်ပြီး Azure AI Foundry သို့ ပရိုဒတ်ရှင်းလုပ်ငန်းများအတွက် အရွယ်အစားချဲ့ထွင်ခြင်းလမ်းကြောင်းကို အကြမ်းဖျင်းဖော်ပြပါမည်။
+မော်ဒယ်များကို ဒေသတွင်း AI လည်ပတ်မှုအလွှာအတွင်း ပေါင်းစပ်အသုံးပြုနိုင်သော ကိရိယာများအဖြစ် သတ်မှတ်ပါ။ ဤသင်ခန်းစာတွင် အထူးပြုထားသော SLM/LLM ခေါ်ဆိုမှုများစွာကို ချိတ်ဆက်အသုံးပြုပုံ၊ လုပ်ငန်းတာဝန်များကို ရွေးချယ်လမ်းကြောင်းပြောင်းပေးပုံနှင့် အက်ပ်များအတွက် တစ်စုတစ်စည်းတည်းသော SDK မျက်နှာပြင်ကို ဖော်ထုတ်ပေးပုံတို့ကို ပြသထားသည်။ ပေါ့ပါးသော မော်ဒယ်လမ်းကြောင်းရွေးချယ်စနစ် + လုပ်ငန်းတာဝန်စီစဉ်စနစ်ကို တည်ဆောက်ပြီး အက်ပ်စခရစ်တွင် ပေါင်းစပ်ကာ ထုတ်လုပ်မှုလုပ်ငန်းများအတွက် Azure AI Foundry သို့ တိုးချဲ့နိုင်မည့် လမ်းကြောင်းကို အကြမ်းဖျင်းတင်ပြမည်။
 
-## သင်ယူရမည့် ရည်ရွယ်ချက်များ
+## သင်ယူမှုရည်မှန်းချက်များ
 
-- **အယူအဆဖော်ဆောင်ခြင်း** မော်ဒယ်များကို အစိတ်အပိုင်းအဖြစ် သတ်မှတ်နိုင်သော ကိရိယာများအဖြစ်
-- **လမ်းကြောင်းသတ်မှတ်ခြင်း** ရည်ရွယ်ချက် / ဟေဋ္ဌာန်အဆင့်သတ်မှတ်မှုအပေါ် အခြေခံ၍ တောင်းဆိုမှုများ
-- **ချိတ်ဆက်ခြင်း** အဆင့်များစွာသော တာဝန်များအတွက် အထွေထွေထွက်ကုန်များ (ခွဲခြား → ဖြေရှင်း → ပြုပြင်)
-- **ပေါင်းစပ်ခြင်း** အောက်ခြေရှိ အက်ပလီကေးရှင်းများအတွက် client API တစ်ခုတည်း
-- **အရွယ်အစားချဲ့ထွင်ခြင်း** Cloud သို့ ဒီဇိုင်း (OpenAI-compatible contract တူညီမှု)
+- **အယူအဆဖော်ထုတ်ခြင်း** ကြေညာထားသော စွမ်းဆောင်ရည်များပါဝင်သည့် အခြေခံကိရိယာများအဖြစ် မော်ဒယ်များကို သဘောပေါက်နားလည်ခြင်း
+- **လမ်းကြောင်းရွေးချယ်ခြင်း** ရည်ရွယ်ချက်အပေါ်မူတည်၍ တောင်းဆိုချက်များကို / ဟျူရစ်စတစ် အမှတ်ပေးမှုဖြင့်
+- **ချိတ်ဆက်လုပ်ဆောင်ခြင်း** အဆင့်များစွာပါ လုပ်ငန်းတာဝန်များအတွင်း ရလဒ်များကို (ခွဲခြမ်း → ဖြေရှင်း → ပြန်လည်ပြင်ဆင်)
+- **ပေါင်းစပ်ခြင်း** နောက်ဆက်တွဲအက်ပ်များအတွက် တစ်စုတစ်စည်းတည်းသော client API
+- **တိုးချဲ့ခြင်း** ဒီဇိုင်းကို cloud သို့ (တူညီသော OpenAI-compatible စာချုပ်)
 
-## ကြိုတင်လိုအပ်ချက်များ
+## လိုအပ်ချက်များ
 
-- အစည်းအဝေး ၁–၅ ပြီးစီးထား
-- ဒေသခံမော်ဒယ်များစွာကို cache လုပ်ထား (ဥပမာ `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Sessions 1–5 ပြီးဆုံးထားရန်
+- ဒေသတွင်း မော်ဒယ်များစွာကို cache လုပ်ထားရန် (ဥပမာ `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Cross-Platform Environment Snippet
+### ပလက်ဖောင်းစုံ ပတ်ဝန်းကျင်အတွက် ကုဒ်အတိုအထွာ
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,20 +32,19 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Remote/VM service access from macOS:
+အဝေးရှိ/macOS မှ VM ဝန်ဆောင်မှုကို ဝင်ရောက်အသုံးပြုခြင်း:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## သရုပ်ပြအစီအစဉ် (မိနစ် ၃၀)
 
-## Demo Flow (၃၀ မိနစ်)
+### 1. ကိရိယာစွမ်းရည် ကြေညာခြင်း (၅ မိနစ်)
 
-### ၁. ကိရိယာစွမ်းရည်ကြေညာချက် (၅ မိနစ်)
-
-`samples/06-tools/models_catalog.py` ဖန်တီးပါ:
+ဖန်တီးရန် `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. ရည်ရွယ်ချက်သိရှိခြင်းနှင့် လမ်းကြောင်းရွေးချယ်ခြင်း (၈ မိနစ်)
 
-### ၂. ရည်ရွယ်ချက်ရှာဖွေခြင်းနှင့် လမ်းကြောင်းသတ်မှတ်ခြင်း (၈ မိနစ်)
-
-`samples/06-tools/router.py` ဖန်တီးပါ:
+ဖန်တီးရန် `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. အဆင့်များစွာပါ လုပ်ငန်းတာဝန် ချိတ်ဆက်ဆောင်ရွက်ခြင်း (၇ မိနစ်)
 
-### ၃. အဆင့်များစွာသော တာဝန်ချိတ်ဆက်ခြင်း (၇ မိနစ်)
-
-`samples/06-tools/pipeline.py` ဖန်တီးပါ:
+ဖန်တီးရန် `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
+### 4. စတင်အသုံးပြုရန် ပရောဂျက်ကို ပြင်ဆင်ရန် `06-models-as-tools` (၅ မိနစ်)
 
-### ၄. Starter Project: `06-models-as-tools` ကို အဆင့်မြှင့်တင်ခြင်း (၅ မိနစ်)
+တိုးမြှင့်ပြင်ဆင်မှုများ:
+- တိုကင်များကို အဆက်မပြတ်ထုတ်လွှင့်ပေးသည့် ပံ့ပိုးမှု ထည့်ရန် (တဖြည်းဖြည်း UI အပ်ဒိတ်လုပ်ခြင်း)
+- ယုံကြည်မှုအမှတ်ပေးစနစ် ထည့်ရန်: စကားလုံးဆိုင်ရာ ထပ်တူညီမှု သို့မဟုတ် prompt စံနှုန်း
+- ခြေရာခံမှတ်တမ်းကို JSON အဖြစ် ထုတ်ရန် (ရည်ရွယ်ချက် → မော်ဒယ် → latency → တိုကင်အသုံးပြုမှု)
+- ထပ်ခါတလဲလဲလုပ်ဆောင်သည့် အဆင့်ခွဲများအတွက် cache ပြန်လည်အသုံးပြုမှုကို အကောင်အထည်ဖော်ရန်
 
-တိုးတက်မှုများ:
-- Streaming token ပံ့ပိုးမှု ထည့်သွင်းပါ (UI အဆင့်ဆင့် update)
-- ယုံကြည်မှုအဆင့်သတ်မှတ်ခြင်း ထည့်သွင်းပါ: lexical overlap သို့မဟုတ် prompt rubric
-- trace JSON ကို export လုပ်ပါ (intent → model → latency → token usage)
-- ထပ်တလဲလဲ substeps များအတွက် cache ကို အသုံးပြုမှု ပြုလုပ်ပါ
+### 5. Azure သို့ တိုးချဲ့မည့်လမ်းကြောင်း (၅ မိနစ်)
 
-### ၅. Azure သို့ အရွယ်အစားချဲ့ထွင်ခြင်းလမ်းကြောင်း (၅ မိနစ်)
-
-| အလွှာ | ဒေသခံ (Foundry) | Cloud (Azure AI Foundry) | အပြောင်းအလဲ မဟာဗျူဟာ |
+| အလွှာ | ဒေသတွင်း (Foundry) | Cloud (Azure AI Foundry) | ကူးပြောင်းရေး မဟာဗျူဟာ |
 |-------|-----------------|--------------------------|---------------------|
-| Routing | Heuristic Python | Durable microservice | Containerize & deploy API |
-| Models | SLMs cached | Managed deployments | Map local names to deployment IDs |
-| Observability | CLI stats/manual | Central logging & metrics | Add structured trace events |
-| Security | Local host only | Azure auth / networking | Introduce key vault for secrets |
-| Cost | Device resource | Consumption billing | Add budget guardrails |
+| လမ်းကြောင်းရွေးချယ်ခြင်း | ဟျူရစ်စတစ် Python | တာရှည်ခံ မိုက်ခရိုဆားဗစ် | ကွန်တိန်နာအဖြစ် ထုပ်ပိုးပြီး API ကို ဖြန့်ချိရန် |
+| မော်ဒယ်များ | cache လုပ်ထားသော SLM များ | စီမံခန့်ခွဲထားသော ဖြန့်ချိမှုများ | ဒေသတွင်းအမည်များကို ဖြန့်ချိမှု ID များနှင့် ချိတ်ဆက်ရန် |
+| စောင့်ကြည့်လေ့လာနိုင်မှု | CLI စာရင်းအင်းများ/လက်ဖြင့် | ဗဟိုမှတ်တမ်းတင်ခြင်းနှင့် မက်ထရစ်များ | ဖွဲ့စည်းပုံကျသော trace ဖြစ်ရပ်များ ထည့်ရန် |
+| လုံခြုံရေး | ဒေသတွင်း host သာ | Azure အထောက်အထားစိစစ်ခြင်း / ကွန်ရက်ချိတ်ဆက်မှု | လျှို့ဝှက်ချက်များအတွက် key vault မိတ်ဆက်ရန် |
+| ကုန်ကျစရိတ် | စက်ပစ္စည်းရင်းမြစ် | သုံးစွဲမှုပေါ်မူတည်၍ ငွေတောင်းခံခြင်း | ဘတ်ဂျက်ကန့်သတ်ထိန်းချုပ်မှုများ ထည့်ရန် |
 
-## Validation Checklist
+## အတည်ပြုစစ်ဆေးရန် စာရင်း
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-ရည်ရွယ်ချက်အပေါ် မော်ဒယ်ရွေးချယ်မှုနှင့် နောက်ဆုံး ပြုပြင်ထားသော ထွက်ကုန်ကို မျှော်လင့်ပါ။
+ရည်ရွယ်ချက်အခြေပြု မော်ဒယ်ရွေးချယ်မှုနှင့် နောက်ဆုံးပြင်ဆင်ပြီး ရလဒ်ကို မျှော်လင့်ပါ။
 
-## Troubleshooting
+## ပြဿနာဖြေရှင်းခြင်း
 
 | ပြဿနာ | အကြောင်းရင်း | ဖြေရှင်းနည်း |
 |---------|-------|-----|
-| တာဝန်အားလုံးကို တစ်မော်ဒယ်တည်းသို့ လမ်းကြောင်းသတ်မှတ် | အချက်အလက်အနည်းငယ် | INTENT_RULES regex set ကို တိုးချဲ့ပါ |
-| Pipeline အလယ်အဆင့်တွင် မအောင်မြင် | မော်ဒယ်မတင်ထား | `foundry model run <model>` ကို run လုပ်ပါ |
-| ထွက်ကုန်အညီအမျှနည်း | ပြုပြင်ခြင်းအဆင့်မရှိ | စုစည်းခြင်း/အတည်ပြုခြင်းအဆင့် ထည့်ပါ |
+| လုပ်ငန်းတာဝန်အားလုံးကို မော်ဒယ်တစ်ခုတည်းသို့ လမ်းကြောင်းပြောင်းပေးနေသည် | စည်းမျဉ်းများ အားနည်းနေသည် | တိုးချဲ့ပါ INTENT_RULES regex အစု |
+| လုပ်ဆောင်မှုအစီအစဉ်သည် အဆင့်အလယ်တွင် ပျက်သွားသည် | လိုအပ်သော မော်ဒယ်ကို မတင်ထားပါ | လုပ်ဆောင်ပါ `foundry run <model>` |
+| ရလဒ်များ အချိတ်အဆက်မရှိခြင်း | ပြန်လည်ပြင်ဆင်သည့်အဆင့် မရှိခြင်း | အကျဉ်းချုပ်ရေးခြင်းကို ထည့်ရန်/အတည်ပြုစစ်ဆေးမှု အဆင့် |
 
-## References
+## ကိုးကားချက်များ
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry Docs: https://learn.microsoft.com/azure/ai-foundry
-- Prompt Quality Patterns: See Session 2
+- Azure AI Foundry စာရွက်စာတမ်းများ: https://learn.microsoft.com/azure/ai-foundry
+- Prompt အရည်အသွေးပုံစံများ: Session 2 ကိုကြည့်ပါ
 
 ---
 
-**အစည်းအဝေးကြာမြင့်ချိန်**: ၃၀ မိနစ်  
-**အဆင့်**: ကျွမ်းကျင်
+**Session ကြာချိန်**: မိနစ် ၃၀  
+**အခက်အခဲအဆင့်**: ကျွမ်းကျင်သူ
 
-## နမူနာအခြေအနေ & အလုပ်ရုံဆွေးနွေးမှု Mapping
+## နမူနာအခြေအနေနှင့် အလုပ်ရုံဆွေးနွေးပွဲ ချိတ်ဆက်မှု
 
-| Workshop Scripts / Notebooks | အခြေအနေ | ရည်ရွယ်ချက် | Dataset / Catalog Source |
+| အလုပ်ရုံဆွေးနွေးပွဲ စခရစ်များ / Notebook များ | အခြေအနေ | ရည်ရွယ်ချက် | ဒေတာအစု / Catalog ရင်းမြစ် |
 |------------------------------|----------|-----------|---------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Developer assistant အမျိုးမျိုးသော ရည်ရွယ်ချက် prompt များကို ကိုင်တွယ်ခြင်း (refactor, summarize, classify) | Heuristic intent → model alias routing with token usage | Inline `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | အဆင့်များစွာသော အစီအစဉ်ရေးဆွဲခြင်းနှင့် ပြုပြင်ခြင်း coding assistance task အတွက် | Decompose → specialized execution → summarization refine step | အတူတူသော `CATALOG`; steps derived from plan output |
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | ရည်ရွယ်ချက်ရောနှောနေသော prompt များကို ကိုင်တွယ်သည့် Developer assistant (ပြန်လည်ဖွဲ့စည်းခြင်း၊ အကျဉ်းချုပ်ခြင်း၊ အမျိုးအစားခွဲခြားခြင်း) | ဟျူရစ်စတစ် ရည်ရွယ်ချက် → မော်ဒယ်အမည်လွှဲ လမ်းကြောင်းရွေးချယ်ခြင်းနှင့် တိုကင်အသုံးပြုမှု | အတွင်းထည့်သွင်းထားသော `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | ရှုပ်ထွေးသော coding အကူအညီလုပ်ငန်းအတွက် အဆင့်များစွာ စီစဉ်ခြင်းနှင့် ပြန်လည်ပြင်ဆင်ခြင်း | ခွဲခြမ်းခြင်း → အထူးပြုလုပ်ဆောင်ခြင်း → အကျဉ်းချုပ်ပြီး ပြန်လည်ပြင်ဆင်သည့်အဆင့် | တူညီသော `CATALOG`; အဆင့်များကို အစီအစဉ်ရလဒ်မှ ရယူထားသည် |
 
-### အခြေအနေအကြောင်းအရာ
-Engineering productivity tool တစ်ခုသည် အမျိုးမျိုးသော တာဝန်များကို လက်ခံရရှိသည်: ကုဒ်ပြုပြင်ခြင်း၊ အဆောက်အအုံမှတ်စုများကို အကျဉ်းချုပ်ခြင်း၊ အကြံပြုချက်များကို အမျိုးအစားခွဲခြင်း။ latency နှင့် အရင်းအမြစ်အသုံးပြုမှုကို လျှော့ချရန်၊ အထွေထွေမော်ဒယ်ငယ်တစ်ခုသည် အစီအစဉ်ရေးဆွဲခြင်းနှင့် အကျဉ်းချုပ်ခြင်းကို လုပ်ဆောင်ပြီး၊ ကုဒ်အထူးပြုမော်ဒယ်သည် ပြုပြင်ခြင်းကို လုပ်ဆောင်ပြီး၊ classification စွမ်းရည်ရှိသော မော်ဒယ်ငယ်တစ်ခုသည် အကြံပြုချက်များကို label လုပ်သည်။ pipeline script သည် ချိတ်ဆက်ခြင်း + ပြုပြင်ခြင်းကို ပြသပြီး၊ router script သည် adaptive single‑prompt routing ကို ခွဲခြားပြသသည်။
+### အခြေအနေဇာတ်ကြောင်း
+အင်ဂျင်နီယာလုပ်ငန်း ထိရောက်မှုမြှင့်တင်ရေးကိရိယာတစ်ခုသည် ကုဒ်ပြန်လည်ဖွဲ့စည်းခြင်း၊ ဗိသုကာဆိုင်ရာမှတ်စုများကို အကျဉ်းချုပ်ခြင်း၊ တုံ့ပြန်ချက်များကို အမျိုးအစားခွဲခြားခြင်း စသည့် မတူညီသောလုပ်ငန်းများကို လက်ခံရရှိသည်။ latency နှင့် ရင်းမြစ်အသုံးပြုမှုကို လျှော့ချရန်၊ ယေဘုယျရည်ရွယ်ချက်သုံး မော်ဒယ်ငယ်တစ်ခုက အစီအစဉ်ရေးဆွဲပြီး အကျဉ်းချုပ်ပေးကာ၊ ကုဒ်အတွက် အထူးပြုထားသော မော်ဒယ်တစ်ခုက ကုဒ်ပြန်လည်ဖွဲ့စည်းခြင်းကို ကိုင်တွယ်ပြီး၊ ပေါ့ပါးသော အမျိုးအစားခွဲခြားနိုင်သည့် မော်ဒယ်တစ်ခုက တုံ့ပြန်ချက်များကို အညွှန်းတပ်ပေးသည်။ Pipeline စခရစ်က ချိတ်ဆက်လုပ်ဆောင်မှု + ပြန်လည်ပြင်ဆင်မှုကို သရုပ်ပြပြီး၊ router စခရစ်က လိုက်လျောညီထွေရှိသော prompt တစ်ခုတည်းအတွက် လမ်းကြောင်းရွေးချယ်မှုကို သီးခြားကိုင်တွယ်သည်။
 
-### Catalog Snapshot
+### Catalog အကျဉ်းချုပ်
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### နမူနာ စမ်းသပ် Prompt များ
+### စမ်းသပ်ရန် Prompt နမူနာများ
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Trace Extension (Optional)
-`models_pipeline.py` အတွက် အဆင့်တစ်ခုချင်းစီ trace JSON lines ထည့်ပါ:
+### Trace တိုးချဲ့မှု (ရွေးချယ်နိုင်သည်)
+အဆင့်တစ်ခုစီအတွက် trace JSON လိုင်းများ ထည့်ရန် `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
+### အဆင့်မြှင့်တင်ရန် ဟျူရစ်စတစ် (အကြံဉာဏ်)
+အစီအစဉ်တွင် "optimize", "security" ကဲ့သို့သော သော့ချက်စာလုံးများ ပါဝင်ခြင်း သို့မဟုတ် အဆင့်အလျား > စာလုံး ၂၈၀ → ပိုကြီးသော မော်ဒယ်သို့ အဆင့်မြှင့်ရန် (ဥပမာ `gpt-oss-20b`) ထိုအဆင့်အတွက်သာ။
 
-### Escalation Heuristic (Idea)
-အစီအစဉ်တွင် "optimize", "security" စသည့် keyword များပါဝင်ပါက သို့မဟုတ် အဆင့်အရှည် > 280 characters ဖြစ်ပါက → အကြီးမော်ဒယ် (ဥပမာ `gpt-oss-20b`) သို့ escalation လုပ်ပါ။
+### ရွေးချယ်နိုင်သော တိုးမြှင့်ပြင်ဆင်မှုများ
 
-### Optional Enhancements
-
-| အပိုင်း | အဆင့်မြှင့်တင်မှု | အကျိုးကျေးဇူး | အကြံပြုချက် |
+| ကဏ္ဍ | တိုးမြှင့်ပြင်ဆင်မှု | တန်ဖိုး | အကြံပြုချက် |
 |------|-------------|-------|------|
-| Caching | Reuse manager + client objects | latency လျှော့ချခြင်း၊ အလွယ်တကူ | `workshop_utils.get_client` ကို အသုံးပြုပါ |
-| Usage Metrics | tokens & per-step latency ကို ဖမ်းယူပါ | Profiling & optimization | Routed call တစ်ခုချင်းစီကို အချိန်တွက်ပါ; trace list တွင် သိမ်းဆည်းပါ |
-| Adaptive Routing | ယုံကြည်မှု / ကုန်ကျစရိတ်ကို သိရှိခြင်း | အရည်အသွေး-ကုန်ကျစရိတ် trade-off ကောင်းမွန်ခြင်း | Scoring ထည့်ပါ: prompt > N characters သို့မဟုတ် regex domain ကို တွေ့ပါက → မော်ဒယ်ကြီးသို့ escalation |
-| Dynamic Capability Registry | catalog ကို hot reload လုပ်ပါ | restart redeploy မလိုအပ် | runtime တွင် `catalog.json` ကို load လုပ်ပါ; file timestamp ကို စောင့်ကြည့်ပါ |
-| Fallback Strategy | Failures အောက်တွင် တည်ငြိမ်မှု | availability မြင့်မားခြင်း | Primary → exception ဖြစ်ပါက fallback alias |
-| Streaming Pipeline | အစောပိုင်း feedback | UX တိုးတက်မှု | အဆင့်တစ်ခုချင်းစီ stream လုပ်ပြီး နောက်ဆုံး refine input ကို buffer လုပ်ပါ |
-| Vector Intent Embeddings | Routing ပိုမိုသေချာမှု | ရည်ရွယ်ချက်တိကျမှု မြင့်မားခြင်း | Prompt ကို embed လုပ်ပြီး cluster & map centroid → capability |
-| Trace Export | Auditable chain | Compliance/reporting | JSON lines ထုတ်ပေးပါ: step, intent, model, latency_ms, tokens |
-| Cost Simulation | Pre-cloud estimation | Budget planning | မော်ဒယ်တစ်ခုချင်းစီအတွက် notional cost/token သတ်မှတ်ပြီး တာဝန်တစ်ခုချင်းစီအတွက် စုစုပေါင်း |
-| Deterministic Mode | Repro reproducibility | Stable benchmarking | Env: `temperature=0`, fixed steps count |
+| Cache လုပ်ခြင်း | မန်နေဂျာ + client အရာဝတ္ထုများကို ပြန်လည်အသုံးပြုရန် | latency နည်းပြီး အပိုဝန်ထုပ်ဝန်ပိုး လျော့နည်းခြင်း | အသုံးပြုပါ `workshop_utils.get_client` |
+| အသုံးပြုမှု မက်ထရစ်များ | တိုကင်များနှင့် အဆင့်တစ်ခုစီ၏ latency ကို မှတ်တမ်းတင်ရန် | စွမ်းဆောင်ရည်တိုင်းတာခြင်းနှင့် အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ခြင်း | လမ်းကြောင်းရွေးချယ်ထားသော ခေါ်ဆိုမှုတစ်ခုစီ၏ အချိန်ကိုတိုင်းပြီး trace စာရင်းတွင် သိမ်းရန် |
+| လိုက်လျောညီထွေသော လမ်းကြောင်းရွေးချယ်ခြင်း | ယုံကြည်မှု / ကုန်ကျစရိတ်ကို ထည့်သွင်းစဉ်းစားသော | အရည်အသွေးနှင့် ကုန်ကျစရိတ်အကြား ပိုမိုကောင်းမွန်သော အပေးအယူ | အမှတ်ပေးစနစ် ထည့်ရန်: prompt သည် > N စာလုံးရှိလျှင် သို့မဟုတ် regex သည် ဒိုမိန်းကို ကိုက်ညီလျှင် → ပိုကြီးသော မော်ဒယ်သို့ အဆင့်မြှင့်ရန် |
+| Dynamic Capability Registry | catalog ကို အလုပ်လုပ်နေစဉ် ပြန်တင်ရန် | ပြန်လည်စတင်ခြင်း သို့မဟုတ် ပြန်လည်ဖြန့်ချိခြင်း မလိုအပ် | တင်ရန် `catalog.json` အလုပ်လုပ်နေစဉ်; ဖိုင်အချိန်မှတ်တမ်းကို စောင့်ကြည့်ရန် |
+| အစားထိုးအသုံးပြုမှု မဟာဗျူဟာ | ချို့ယွင်းမှုများအတွင်း ခံနိုင်ရည်ရှိခြင်း | ရရှိနိုင်မှု ပိုမိုမြင့်မားခြင်း | မူလရွေးချယ်မှုကို စမ်းပါ → ခြွင်းချက်ဖြစ်လျှင် အစားထိုးအမည်လွှဲကို သုံးပါ |
+| Streaming Pipeline | စောစီးစွာ တုံ့ပြန်ချက် | UX တိုးတက်မှု | အဆင့်တစ်ခုစီကို stream လုပ်ပြီး နောက်ဆုံးပြင်ဆင်မှုအတွက် ထည့်သွင်းမှုကို buffer လုပ်ရန် |
+| Vector Intent Embeddings | ပိုမိုနက်ရှိုင်းသော လမ်းကြောင်းရွေးချယ်မှု | ရည်ရွယ်ချက်တိကျမှု ပိုမြင့်ခြင်း | prompt ကို embedding ပြုလုပ်၊ cluster ခွဲပြီး centroid ကို စွမ်းဆောင်ရည်နှင့် ချိတ်ဆက်ရန် |
+| Trace ထုတ်ယူခြင်း | စစ်ဆေးအတည်ပြုနိုင်သော လုပ်ဆောင်မှုကွင်းဆက် | လိုက်နာမှု/အစီရင်ခံခြင်း | JSON လိုင်းများ ထုတ်ပေးရန်: အဆင့်၊ ရည်ရွယ်ချက်၊ မော်ဒယ်၊ latency_ms, တိုကင်များ |
+| ကုန်ကျစရိတ် သရုပ်ဖော်ခြင်း | Cloud မတိုင်မီ ခန့်မှန်းချက် | ဘတ်ဂျက်စီမံကိန်းရေးဆွဲခြင်း | ခန့်မှန်းကုန်ကျစရိတ် သတ်မှတ်ရန်/မော်ဒယ်တစ်ခုစီအလိုက် တိုကင်ကုန်ကျစရိတ်နှင့် လုပ်ငန်းတာဝန်တစ်ခုစီအလိုက် စုစုပေါင်း |
+| အဆုံးအဖြတ်တိကျသော မုဒ် | ပြန်လည်ထုတ်လုပ်နိုင်မှုကို ပြန်လည်ထုတ်လုပ်နိုင်ခြင်း | တည်ငြိမ်သော စံနှုန်းတိုင်းတာမှု | Env: `temperature=0`, သတ်မှတ်ထားသော အဆင့်အရေအတွက် |
 
-#### Trace Structure နမူနာ
+#### Trace ဖွဲ့စည်းပုံ နမူနာ
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Adaptive Escalation Sketch
+#### လိုက်လျောညီထွေ အဆင့်မြှင့်တင်မှု အကြမ်းဖျဉ်း
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Model Catalog Hot Reload
+#### Model Catalog ကို အလုပ်လုပ်နေစဉ် ပြန်တင်ခြင်း
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

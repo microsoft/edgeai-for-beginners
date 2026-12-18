@@ -1,10 +1,10 @@
 # マルチエージェントオーケストレーションシステム - Foundry Local
 
-Microsoft Foundry Localによる高度なマルチエージェントシステムで、知的エージェントの連携、専門的なタスクの委任、協調的な問題解決パターンを実現します。
+Microsoft Foundry Local を活用した高度なマルチエージェントシステムです。インテリジェントなエージェント連携、専門的なタスクの委任、協調的な問題解決のパターンを紹介します。
 
 ## 概要
 
-このサンプルは、Foundry Localを使用して高度なAIエージェントシステムを構築する方法を示します。Microsoftの公式パターンを活用し、関数呼び出し、エージェントオーケストレーション、協調的なAIワークフローを実装しています。
+このサンプルでは、Foundry Local を使用して高度な AI エージェントシステムを構築する方法を紹介します。関数呼び出し、エージェントオーケストレーション、協調型 AI ワークフローに関する Microsoft 公式のパターンを実装しています。
 
 ## アーキテクチャ
 
@@ -31,57 +31,54 @@ Microsoft Foundry Localによる高度なマルチエージェントシステム
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## 主な特徴
+## 主な機能
 
-### 🤖 **知的エージェントの連携**
-- 動的なタスク分析とエージェント選択
-- 自動的な作業負荷分散
+### 🤖 <strong>インテリジェントなエージェント連携</strong>
+- 動的なタスク分析とエージェントの選択
+- ワークロードの自動分散
 - 結果の集約と統合
 - エージェント間の通信プロトコル
 
-### 🔧 **専門的なエージェントタイプ**
-- **コードエキスパート**: プログラミング、デバッグ、コードレビュー
-- **データアナリスト**: データ処理、可視化、洞察
-- **リサーチアシスタント**: 情報収集、要約
-- **ライティングスペシャリスト**: コンテンツ作成、編集、文書化
-- **問題解決者**: 複雑な推論、意思決定
+### 🔧 <strong>専門分野別エージェント</strong>
+- <strong>コードエキスパート</strong>: プログラミング、デバッグ、コードレビュー
+- <strong>データアナリスト</strong>: データ処理、可視化、分析
+- <strong>リサーチアシスタント</strong>: 情報収集、要約
+- <strong>ライティングスペシャリスト</strong>: コンテンツ作成、編集、ドキュメント作成
+- <strong>問題解決エージェント</strong>: 複雑な推論、意思決定
 
-### ⚡ **高度な関数呼び出し**
-- Microsoft Foundry Localの関数呼び出しパターン
+### ⚡ <strong>高度な関数呼び出し</strong>
+- Microsoft Foundry Local の関数呼び出しパターン
 - 型安全なツール定義
-- 自動パラメータ検証
-- エラー処理と回復
-- ツールの連鎖と構成
+- パラメーターの自動検証
+- エラー処理と復旧
+- ツールの連鎖と組み合わせ
 
-### 🎯 **スマートなタスクルーティング**
+### 🎯 <strong>スマートなタスク振り分け</strong>
 - 意図の分類と分析
-- エージェント能力のマッチング
+- エージェントの能力との照合
 - 負荷分散と最適化
-- フォールバックと冗長性の処理
+- フォールバックと冗長性への対応
 
-## 必要条件
+## 前提条件
 
 ### システム要件
-- **Python**: asyncio対応の3.9以上
-- **メモリ**: 複数エージェント用に推奨16GB以上
-- **ストレージ**: 複数モデル用に推奨15GB以上
-- **CPU/GPU**: マルチコアプロセッサ、GPU推奨
+- **Python**: asyncio サポートを備えた 3.11～3.13
+- <strong>メモリ</strong>: 複数のエージェントを使用する場合は 16GB 以上を推奨
+- <strong>ストレージ</strong>: 複数のモデルを使用する場合は 15GB 以上
+- **CPU/GPU**: マルチコアプロセッサー。GPU を推奨
 
 ### 依存関係
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Localのセットアップ
+### Foundry Local のセットアップ
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## クイックスタート
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## プロジェクト構造
+## プロジェクト構成
 
 ```
 09/
@@ -208,7 +205,7 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## エージェントタイプの詳細
+## エージェントの種類を詳しく見る
 
 ### 1. コードエキスパートエージェント
 ```python
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. 動的エージェント選択
+### 3. 動的なエージェント選択
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -320,7 +317,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ## 関数呼び出しの統合
 
-### Microsoft Foundry Localのパターン
+### Microsoft Foundry Local のパターン
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## 高度な連携機能
@@ -422,16 +431,16 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## パフォーマンス最適化
+## パフォーマンスの最適化
 
-### 1. モデル負荷分散
+### 1. モデルの負荷分散
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. 同時実行
+### 3. 並行実行
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## 使用例
 
-### 例1: ソフトウェア開発ワークフロー
+### 例 1: ソフトウェア開発ワークフロー
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### 例2: リサーチと分析
+### 例 2: 調査と分析
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### 例3: 問題解決セッション
+### 例 3: 問題解決セッション
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## 設定とカスタマイズ
+## 構成とカスタマイズ
 
-### エージェント設定
+### エージェントの構成
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## モニタリングと分析
+## 監視と分析
 
-### パフォーマンストラッキング
+### パフォーマンスの追跡
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## 学習成果
+## 学習内容
 
-このサンプルを完了すると、以下を理解できます：
+このサンプルを完了すると、次の内容を理解できます。
 
-1. **マルチエージェントシステムのアーキテクチャ**
-   - エージェント連携パターン
-   - タスク分配戦略
-   - 結果統合技術
+1. <strong>マルチエージェントシステムのアーキテクチャ</strong>
+   - エージェント連携のパターン
+   - タスク分散の戦略
+   - 結果を統合する手法
    - エージェント間のコンテキスト管理
 
-2. **Microsoft Foundry Localの統合**
+2. **Microsoft Foundry Local との統合**
    - 関数呼び出しの実装
-   - ツール統合パターン
+   - ツール統合のパターン
    - 複数モデルのオーケストレーション
-   - パフォーマンス最適化
+   - パフォーマンスの最適化
 
-3. **高度なAIオーケストレーション**
-   - ワークフロー設計と実行
-   - 品質保証メカニズム
-   - エラー処理と回復
-   - スケーラビリティの考慮
+3. **高度な AI オーケストレーション**
+   - ワークフローの設計と実行
+   - 品質保証の仕組み
+   - エラー処理と復旧
+   - スケーラビリティに関する考慮事項
 
-4. **プロダクションシステム設計**
-   - モニタリングと分析
-   - 設定管理
+4. <strong>本番システムの設計</strong>
+   - 監視と分析
+   - 構成管理
    - セキュリティのベストプラクティス
-   - パフォーマンス調整
+   - パフォーマンスのチューニング
 
 ## 次のステップ
 
-- **サンプル10**: Foundry Localをツール統合として活用
-- **高度なトピック**: カスタムエージェント開発
-- **スケーリング**: 分散型エージェントシステム
-- **統合**: エンタープライズワークフロー統合
+- **サンプル 10**: ツールとしての Foundry Local の統合
+- <strong>高度なトピック</strong>: カスタムエージェントの開発
+- <strong>スケーリング</strong>: 分散エージェントシステム
+- <strong>統合</strong>: エンタープライズワークフローとの統合
 
-## コントリビューション
+## 貢献
 
-コントリビューションの手順については、メインリポジトリのガイドラインを参照してください。
+貢献方法については、メインリポジトリのガイドラインを参照してください。
 
 ## ライセンス
 
-このサンプルは、Microsoft Foundry Localプロジェクトと同じライセンスに従います。
+このサンプルには、Microsoft Foundry Local プロジェクトと同じライセンスが適用されます。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Sitzung 5: Schnelle Entwicklung KI-gestützter Agenten mit Foundry Local
+# Sitzung 5: KI-gestützte Agenten mit Foundry Local schnell erstellen
 
 ## Zusammenfassung
 
-Entwerfen und orchestrieren Sie Multi-Rollen-KI-Agenten mit der latenzarmen und datenschutzfreundlichen Laufzeitumgebung von Foundry Local. Sie definieren Agentenrollen, Speicherstrategien, Muster für Werkzeugaufrufe und Ausführungsgraphen. Die Sitzung führt in Gerüstmuster ein, die Sie mit Chainlit oder LangGraph erweitern können. Das Starterprojekt erweitert die bestehende Agentenarchitektur, um Speicherpersistenz und Bewertungsmechanismen hinzuzufügen.
+Entwerfen und orchestrieren Sie KI-Agenten mit mehreren Rollen mithilfe der latenzarmen und datenschutzfreundlichen Laufzeitumgebung von Foundry Local. Sie definieren Agentenrollen, Speicherstrategien, Muster für Tool-Aufrufe und Ausführungsgraphen. Die Sitzung stellt Gerüst-Muster vor, die Sie mit Chainlit oder LangGraph erweitern können. Das Starterprojekt erweitert das vorhandene Beispiel für eine Agentenarchitektur um die persistente Speicherung von Erinnerungen und Evaluierungshooks.
 
 ## Lernziele
 
-- **Rollen definieren**: System-Prompts und Kompetenzgrenzen
+- **Rollen definieren**: System-Prompts und Fähigkeitsgrenzen
 - **Speicher implementieren**: Kurzfristig (Konversation), langfristig (Vektor / Datei), temporäre Notizblöcke
-- **Workflows strukturieren**: Sequentielle, verzweigte und parallele Agentenschritte
-- **Werkzeuge integrieren**: Leichtgewichtige Muster für Werkzeugaufrufe
-- **Bewerten**: Grundlegende Nachverfolgung + ergebnisorientierte Bewertung mit Rubriken
+- **Workflows als Gerüst erstellen**: Sequentielle, verzweigte und parallele Agentenschritte
+- **Tools integrieren**: Muster für leichtgewichtige Funktionsaufrufe von Tools
+- **Evaluieren**: Einfache Ablaufverfolgung und rubrikengestützte Bewertung der Ergebnisse
 
 ## Voraussetzungen
 
 - Sitzungen 1–4 abgeschlossen
 - Python mit `foundry-local-sdk`, `openai`, optional `chainlit`
-- Lokale Modelle laufen (mindestens `phi-4-mini`)
+- Lokal ausgeführte Modelle (mindestens `qwen3-0.6b`)
 
 ### Plattformübergreifender Umgebungs-Snippet
 
@@ -25,7 +25,7 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,18 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Falls Agenten von macOS aus gegen einen Remote-Windows-Hostdienst ausgeführt werden:
+Wenn Agenten unter macOS über einen Remote-Dienst auf einem Windows-Host ausgeführt werden:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Demo-Ablauf (30 Min.)
 
-## Demo-Ablauf (30 Minuten)
-
-### 1. Agentenrollen und Speicher definieren (7 Minuten)
+### 1. Agentenrollen und Speicher definieren (7 Min.)
 
 Erstellen Sie `samples/05-agents/agents_core.py`:
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,15 +111,13 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI-Gerüstmuster (3 Minuten)
+### 2. CLI-Muster zum Erstellen eines Gerüsts (3 Min.)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
-### 3. Werkzeugaufruf hinzufügen (7 Minuten)
+### 3. Tool-Aufruf hinzufügen (7 Min.)
 
 Erweitern Sie mit `samples/05-agents/tools.py`:
 
@@ -141,9 +138,9 @@ TOOLS = {
 }
 ```
 
-Ändern Sie `agents_core.py`, um eine einfache Werkzeugsyntax zu ermöglichen: Der Benutzer schreibt `#tool:get_time`, und der Agent erweitert die Werkzeugausgabe in den Kontext vor der Generierung.
+Ändern Sie `agents_core.py` so, dass eine einfache Tool-Syntax möglich ist: Der Benutzer schreibt `#tool:get_time` und der Agent fügt die Tool-Ausgabe vor der Generierung zum Kontext hinzu.
 
-### 4. Orchestrierter Workflow (6 Minuten)
+### 4. Orchestrierter Workflow (6 Min.)
 
 Erstellen Sie `samples/05-agents/orchestrator.py`:
 
@@ -152,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. Starterprojekt: Erweiterung der `05-agent-architecture` (7 Minuten)
+### 5. Starterprojekt: Erweitern `05-agent-architecture` (7 Min.)
 
 Hinzufügen:
-1. Persistente Speicherschicht (z. B. JSON-Zeilenanhang von Konversationen)
-2. Einfache Bewertungsrubrik: Platzhalter für Faktizität / Klarheit / Stil
-3. Optionales Chainlit-Frontend (zwei Tabs: Konversation & Nachverfolgungen)
-4. Optionaler LangGraph-Stil-Zustandsautomat (bei Hinzufügung der Abhängigkeit) für verzweigte Entscheidungen
+1. Persistente Speicherebene (z. B. Konversationen als JSON-Zeilen anhängen)
+2. Einfache Evaluierungsrubrik: Faktentreue / Klarheit / Platzhalter für Stil
+3. Optionales Chainlit-Frontend (zwei Tabs: Konversation und Ablaufverfolgungen)
+4. Optionale Zustandsmaschine im LangGraph-Stil (falls eine Abhängigkeit hinzugefügt wird) für Verzweigungsentscheidungen
 
-## Validierungs-Checkliste
+## Validierungscheckliste
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Erwarten Sie strukturierten Pipeline-Ausgang mit Hinweis auf Werkzeuginjektion.
+Erwarten Sie eine strukturierte Pipeline-Ausgabe mit einem Hinweis auf die Tool-Injektion.
 
-## Übersicht Speicherstrategien
+## Übersicht über Speicherstrategien
 
 | Ebene | Zweck | Beispiel |
-|-------|-------|----------|
+|-------|---------|---------|
 | Kurzfristig | Dialogkontinuität | Letzte N Nachrichten |
-| Episodisch | Sitzungsrückruf | JSON pro Sitzung |
-| Semantisch | Langfristige Abrufbarkeit | Vektorspeicher von Zusammenfassungen |
-| Notizblock | Argumentationsschritte | Inline-Kette von Gedanken (privat) |
+| Episodisch | Sitzungserinnerung | JSON pro Sitzung |
+| Semantisch | Langfristiger Abruf | Vektorspeicher mit Zusammenfassungen |
+| Notizblock | Denkschritte | Inline-Chain-of-Thought (privat) |
 
-## Bewertungshooks (Konzeptuell)
+## Evaluierungshooks (Konzeptionell)
 
 ```python
 evaluation = {
@@ -214,14 +210,13 @@ evaluation = {
 }
 ```
 
-
 ## Fehlerbehebung
 
 | Problem | Ursache | Lösung |
-|---------|---------|--------|
-| Wiederholte Antworten | Kontextfenster zu groß/klein | Speicherfensterparameter anpassen |
-| Werkzeug nicht aufgerufen | Falsche Syntax | Format `#tool:tool_name` verwenden |
-| Langsame Orchestrierung | Mehrere kalte Modelle | Vorab-Warmup-Prompts ausführen |
+|-------|------|------------|
+| Wiederholte Antworten | Kontextfenster zu groß/klein | Speicherfenster-Parameter anpassen |
+| Tool nicht aufgerufen | Falsche Syntax | Verwenden Sie das `#tool:tool_name` Format |
+| Langsame Orchestrierung | Mehrere nicht vorgewärmte Modelle | Aufwärm-Prompts vorab ausführen |
 
 ## Referenzen
 
@@ -231,29 +226,28 @@ evaluation = {
 
 ---
 
-**Sitzungsdauer**: 30 Minuten  
+**Sitzungsdauer**: 30 Min.  
 **Schwierigkeitsgrad**: Fortgeschritten
 
-## Beispiel-Szenario & Workshop-Zuordnung
+## Beispielszenario und Workshop-Zuordnung
 
 | Workshop-Skript | Szenario | Ziel | Beispiel-Prompt |
-|-----------------|----------|------|-----------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Wissensforschungs-Bot, der executive-freundliche Zusammenfassungen erstellt | Zwei-Agenten-Pipeline (Forschung → redaktionelle Überarbeitung) mit optional unterschiedlichen Modellen | Erklären Sie, warum Edge-Inferenz für Compliance wichtig ist. |
-| (Erweitertes) `tools.py` Konzept | Zeit- und Token-Schätzungswerkzeuge hinzufügen | Leichtgewichtiges Werkzeugaufrufmuster demonstrieren | #tool:get_time |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Recherche-Bot, der für Führungskräfte geeignete Zusammenfassungen erstellt | Pipeline mit zwei Agenten (Recherche → redaktionelle Überarbeitung) mit optional unterschiedlichen Modellen | Erklären Sie, warum Edge-Inferenz für die Compliance wichtig ist. |
+| (Erweitertes) `tools.py` Konzept | Tools zur Schätzung von Zeit und Token hinzufügen | Muster für leichtgewichtige Tool-Aufrufe demonstrieren | #tool:get_time |
 
-### Szenario-Erzählung
-Das Compliance-Dokumentationsteam benötigt schnelle interne Berichte, die aus lokalem Wissen stammen, ohne Entwürfe an Cloud-Dienste zu senden. Ein Forschungsagent sammelt prägnante Faktenpunkte; ein Redaktionsagent überarbeitet für executive Klarheit. Unterschiedliche Modell-Aliase können zugewiesen werden, um Latenz zu optimieren (schnelles SLM) vs stilistische Verfeinerung (größeres Modell nur bei Bedarf).
+### Szenarioerzählung
+Das Team für Compliance-Dokumentation benötigt schnelle interne Briefings auf Basis lokalen Wissens, ohne Entwürfe an Cloud-Dienste zu senden. Ein Recherche-Agent sammelt prägnante Fakten in Stichpunkten; ein Redaktions-Agent formuliert sie verständlicher für Führungskräfte um. Verschiedene Modell-Aliase können zugewiesen werden, um die Latenz zu optimieren (schnelles SLM) gegenüber stilistischer Überarbeitung (größeres Modell nur bei Bedarf).
 
-### Beispiel für Multi-Modell-Umgebung
+### Beispiel für eine Umgebung mit mehreren Modellen
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Struktur der Nachverfolgung (Optional)
+### Ablaufverfolgungsstruktur (Optional)
 ```json
 {
     "step": 1,
@@ -261,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Speichern Sie jeden Schritt in einer JSONL-Datei für spätere Bewertungsrubriken.
+Speichern Sie jeden Schritt zur späteren Bewertung anhand der Rubrik in einer JSONL-Datei.
 
-### Optionale Verbesserungen
+### Optionale Erweiterungen
 
-| Thema | Verbesserung | Vorteil | Implementierungsskizze |
-|-------|-------------|---------|------------------------|
-| Multi-Modell-Rollen | Unterschiedliche Modelle pro Agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Spezialisierung & Geschwindigkeit | Alias-Umgebungsvariablen auswählen, `chat_once` mit rollenbasiertem Alias aufrufen |
-| Strukturierte Nachverfolgungen | JSON-Nachverfolgung jedes Aktes (Werkzeug, Eingabe, Latenz, Tokens) | Debugging & Bewertung | Dikt zu einer Liste hinzufügen; `.jsonl` am Ende schreiben |
-| Speicherpersistenz | Wiederladbarer Dialogkontext | Sitzungsfortsetzung | `Agent.memory` in `sessions/<ts>.json` speichern |
-| Werkzeugregister | Dynamische Werkzeugerkennung | Erweiterbarkeit | `TOOLS`-Dikt pflegen & Namen/Beschreibungen introspektieren |
-| Wiederholungs- & Backoff-Strategien | Robuste lange Ketten | Reduzierung vorübergehender Fehler | `act` mit try/except + exponentiellem Backoff umwickeln |
-| Rubrik-Bewertung | Automatisierte qualitative Labels | Verbesserungen verfolgen | Sekundärer Durchgang, Modell auffordern: "Bewerten Sie Klarheit 1-5" |
-| Vektorspeicher | Semantischer Rückruf | Reichhaltiger Langzeitkontext | Zusammenfassungen einbetten, top-k in Systemnachricht abrufen |
-| Streaming-Antworten | Schnellere wahrgenommene Antwort | UX-Verbesserung | Streaming verwenden, sobald verfügbar, und partielle Tokens ausgeben |
-| Deterministische Tests | Regressionskontrolle | Stabile CI | Mit `temperature=0`, festen Prompt-Samen ausführen |
-| Parallele Verzweigung | Schnellere Exploration | Durchsatz | `concurrent.futures` für unabhängige Agentenschritte verwenden |
+| Thema | Erweiterung | Nutzen | Implementierungsskizze |
+|-------|------------|---------|-----------------------|
+| Rollen mit mehreren Modellen | Unterschiedliche Modelle pro Agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Spezialisierung und Geschwindigkeit | Alias über Umgebungsvariablen auswählen, aufrufen `chat_once` mit Alias pro Rolle |
+| Strukturierte Ablaufverfolgungen | JSON-Ablaufverfolgung jeder Aktion(Tool, Eingabe, Latenz, Token) | Debugging und Evaluierung | Dict an eine Liste anhängen; schreiben `.jsonl` am Ende |
+| Persistente Speicherung von Erinnerungen | Erneut ladbarer Dialogkontext | Sitzungskontinuität | Speichern Sie `Agent.memory` in `sessions/<ts>.json` |
+| Tool-Registry | Dynamische Tool-Erkennung | Erweiterbarkeit | Verwalten Sie `TOOLS` das Dict und ermitteln Sie Namen/Beschreibung |
+| Wiederholungsversuche und Backoff | Robuste lange Ketten | Vorübergehende Fehler reduzieren | Umschließen Sie `act` mit try/except und exponentiellem Backoff |
+| Bewertung anhand einer Rubrik | Automatisierte qualitative Kennzeichnungen | Verbesserungen nachverfolgen | Sekundärer Durchlauf mit Prompt an das Modell: „Bewerte die Klarheit mit 1–5“ |
+| Vektorspeicher für Erinnerungen | Semantische Erinnerung | Umfangreicher langfristiger Kontext | Zusammenfassungen einbetten und die Top-k-Ergebnisse in die Systemnachricht abrufen |
+| Streaming-Antworten | Schneller wahrgenommene Antwort | Verbesserung der UX | Streaming verwenden, sobald verfügbar, und Teil-Token ausgeben |
+| Deterministische Tests | Regressionskontrolle | Stabile CI | Ausführen mit `temperature=0`, festen Prompt-Seeds |
+| Parallele Verzweigung | Schnellere Exploration | Durchsatz | Verwenden Sie `concurrent.futures` für unabhängige Agentenschritte |
 
-#### Beispiel für Nachverfolgungsaufzeichnung
+#### Beispiel für einen Ablaufverfolgungseintrag
 
 ```python
 trace.append({
@@ -294,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Einfacher Bewertungs-Prompt
+#### Einfacher Evaluierungs-Prompt
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Speichern Sie (`answer`, `rating`)-Paare, um einen historischen Qualitätsgraphen zu erstellen.
+Speichern Sie (`answer`, `rating`) Paare, um einen historischen Qualitätsgraphen zu erstellen.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

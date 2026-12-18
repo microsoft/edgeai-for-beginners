@@ -1,97 +1,97 @@
-# Workshop Notebooks
+# Zápisníky workshopu
 
-> **Interaktívne Jupyter Notebooks pre praktické učenie Edge AI**
+> **Interaktívne zápisníky Jupyter na praktické učenie Edge AI**
 >
-> Postupné, samostatné tutoriály, ktoré sa rozvíjajú od základných chatovacích dokončení až po pokročilé systémy s viacerými agentmi pomocou Microsoft Foundry Local a Small Language Models.
+> Postupné výukové kurzy vlastným tempom, ktoré vás prevedú od základných dokončení chatu až po pokročilé systémy s viacerými agentmi pomocou Microsoft Foundry Local a malých jazykových modelov.
 
 ---
 
 ## 📖 Úvod
 
-Vitajte v kolekcii **EdgeAI for Beginners Workshop Notebooks**. Tieto interaktívne Jupyter Notebooks poskytujú praktickú skúsenosť, kde budete písať, vykonávať a experimentovať s kódom Edge AI v reálnom čase.
+Vitajte v kolekcii **Zápisníkov workshopu EdgeAI pre začiatočníkov** . Tieto interaktívne zápisníky Jupyter ponúkajú praktické vzdelávanie, pri ktorom budete v reálnom čase písať, spúšťať a experimentovať s kódom Edge AI.
 
-### Prečo Jupyter Notebooks?
+### Prečo zápisníky Jupyter?
 
-Na rozdiel od tradičných tutoriálov tieto notebooks ponúkajú:
+Na rozdiel od tradičných výukových kurzov tieto zápisníky ponúkajú:
 
-- **Interaktívne učenie**: Spúšťajte bunky s kódom a okamžite vidíte výsledky
+- **Interaktívne učenie**: Spúšťajte bunky s kódom a okamžite sledujte výsledky
 - **Experimentovanie**: Upravujte parametre a sledujte zmeny v reálnom čase
-- **Dokumentácia**: Vysvetlenia priamo v notebooku vás prevedú konceptmi
-- **Reprodukovateľnosť**: Kompletné funkčné príklady, ktoré môžete použiť znova
-- **Vizualizácia**: Zobrazte metriky výkonu, vkladania a výsledky priamo v notebooku
+- **Dokumentácia**: Vysvetlenia priamo v texte a bunky Markdown vás prevedú jednotlivými konceptmi
+- **Reprodukovateľnosť**: Kompletné funkčné príklady, na ktoré sa môžete odvolať a opätovne ich použiť
+- **Vizualizácia**: Zobrazujte metriky výkonu, vektory embeddings a výsledky priamo v zápisníku
 
-### Čo robí tieto notebooks výnimočnými?
+### Čím sú tieto zápisníky výnimočné?
 
-Každý notebook je navrhnutý podľa **najlepších praktík pripravených na produkciu**:
+Každý zápisník je navrhnutý podľa **osvedčených postupov pripravených na produkčné nasadenie**:
 
-✅ **Komplexné spracovanie chýb** - Elegantné degradovanie a informatívne chybové správy  
-✅ **Typové náznaky a dokumentácia** - Jasné podpisy funkcií a docstringy  
-✅ **Monitorovanie výkonu** - Sledovanie používania tokenov a meranie latencie  
-✅ **Modulárny dizajn** - Opakovane použiteľné vzory, ktoré môžete prispôsobiť svojim projektom  
-✅ **Postupná zložitosť** - Systematicky stavia na predchádzajúcich lekciách  
+✅ **Komplexné spracovanie chýb** – Plynulé znižovanie funkčnosti a informatívne chybové hlásenia  
+✅ **Typové anotácie a dokumentácia** – Prehľadné signatúry funkcií a docstringy  
+✅ **Monitorovanie výkonu** – Sledovanie využitia tokenov a meranie latencie  
+✅ **Modulárny návrh** – Opakovane použiteľné vzory, ktoré si môžete prispôsobiť svojim projektom  
+✅ **Postupne rastúca náročnosť** – Systematicky nadväzuje na predchádzajúce lekcie
 
 ---
 
-## 🎯 Ciele učenia
+## 🎯 Ciele vzdelávania
 
-### Základné zručnosti, ktoré si osvojíte
+### Kľúčové zručnosti, ktoré získate
 
-Prácou s týmito notebooks zvládnete:
+Pri práci s týmito zápisníkmi si osvojíte:
 
-1. **Správa lokálnych AI služieb**
+1. **Správa lokálnych služieb AI**
    - Konfigurácia a správa služieb Microsoft Foundry Local
    - Výber a načítanie vhodných modelov pre váš hardvér
    - Monitorovanie využitia zdrojov a optimalizácia výkonu
-   - Správa objavovania služieb a kontroly ich stavu
+   - Vyhľadávanie služieb a kontrola ich stavu
 
-2. **Vývoj AI aplikácií**
-   - Implementácia chatovacích dokončení kompatibilných s OpenAI lokálne
+2. **Vývoj aplikácií AI**
+   - Lokálna implementácia dokončovania chatu kompatibilného s OpenAI
    - Vytváranie streamovacích rozhraní pre lepší používateľský zážitok
-   - Návrh efektívnych promptov pre Small Language Models
+   - Návrh účinných promptov pre malé jazykové modely
    - Integrácia lokálnych modelov do aplikácií
 
-3. **Generácia s podporou vyhľadávania (RAG)**
-   - Vytváranie semantického vyhľadávania pomocou vektorových vkladov
+3. **Generovanie rozšírené o vyhľadávanie (RAG)**
+   - Vytváranie sémantického vyhľadávania pomocou vektorových embeddings
    - Ukotvenie odpovedí LLM v dokumentoch špecifických pre danú oblasť
    - Hodnotenie kvality RAG pomocou metrík RAGAS
-   - Škálovanie od prototypu po produkciu
+   - Škálovanie od prototypu po produkčné nasadenie
 
 4. **Optimalizácia výkonu**
    - Systematické porovnávanie viacerých modelov
-   - Meranie latencie, priepustnosti a času prvého tokenu
-   - Porovnávanie Small Language Models vs Large Language Models
-   - Výber optimálnych modelov na základe kompromisov výkonu/kvality
+   - Meranie latencie, priepustnosti a času do prvého tokenu
+   - Porovnávanie malých jazykových modelov a veľkých jazykových modelov
+   - Výber optimálnych modelov na základe kompromisov medzi výkonom/a kvalitou
 
 5. **Orchestrácia viacerých agentov**
-   - Návrh špecializovaných agentov pre rôzne úlohy
+   - Návrh špecializovaných agentov na rôzne úlohy
    - Implementácia pamäte agentov a správy kontextu
-   - Koordinácia viacerých agentov v komplexných pracovných postupoch
-   - Vytváranie vzorov koordinátorov pre spoluprácu agentov
+   - Koordinácia viacerých agentov v zložitých pracovných postupoch
+   - Vytváranie vzorov koordinátora na spoluprácu agentov
 
 6. **Inteligentné smerovanie modelov**
    - Implementácia detekcie zámerov a porovnávania vzorov
-   - Automatické smerovanie dotazov na vhodné modely
-   - Vytváranie viacstupňových pipeline (plán → vykonanie → zdokonalenie)
-   - Návrh škálovateľných architektúr modelov ako nástrojov
+   - Automatické smerovanie dopytov k vhodným modelom
+   - Vytváranie viacstupňových procesov (plán → vykonanie → spresnenie)
+   - Návrh škálovateľných architektúr, v ktorých modely slúžia ako nástroje
 
 ---
 
-## 🎓 Výsledky učenia
+## 🎓 Výsledky vzdelávania
 
 ### Čo vytvoríte
 
-| Notebook | Výstup | Demonštrované zručnosti | Obtiažnosť |
-|----------|--------|-------------------------|------------|
-| **Session 01** | Chatovacia aplikácia so streamovaním | Nastavenie služby, základné dokončenia, UX streamovania | ⭐ Začiatočník |
-| **Session 02 (RAG)** | RAG pipeline s hodnotením | Vklady, semantické vyhľadávanie, metriky kvality | ⭐⭐ Stredne pokročilý |
-| **Session 02 (Eval)** | Hodnotiteľ kvality RAG | Metriky RAGAS, systematické hodnotenie | ⭐⭐ Stredne pokročilý |
-| **Session 03** | Benchmark viacerých modelov | Meranie výkonu, porovnávanie modelov | ⭐⭐ Stredne pokročilý |
-| **Session 04** | Porovnávač SLM vs LLM | Analýza kompromisov, stratégie optimalizácie | ⭐⭐⭐ Pokročilý |
-| **Session 05** | Orchestrátor viacerých agentov | Návrh agentov, pamäť, koordinácia | ⭐⭐⭐ Pokročilý |
-| **Session 06 (Router)** | Inteligentný smerovací systém | Detekcia zámerov, výber modelov | ⭐⭐⭐ Pokročilý |
-| **Session 06 (Pipeline)** | Viacstupňová pipeline | Pracovné postupy plán/vykonanie/zdokonalenie | ⭐⭐⭐ Pokročilý |
+| Zápisník | Výstup | Preukázané zručnosti | Náročnosť |
+|----------|-------------|---------------------|------------|
+| **Lekcia 01** | Chatovacia aplikácia so streamovaním | Nastavenie služby, základné dokončovanie, používateľský zážitok so streamovaním | ⭐ Začiatočník |
+| **Lekcia 02 (RAG)** | Proces RAG s vyhodnocovaním | Vektory embeddings, sémantické vyhľadávanie, metriky kvality | ⭐⭐ Stredne pokročilý |
+| **Lekcia 02 (Vyhodnocovanie)** | Hodnotenie kvality RAG | Metriky RAGAS, systematické vyhodnocovanie | ⭐⭐ Stredne pokročilý |
+| **Lekcia 03** | Porovnávanie viacerých modelov | Meranie výkonu, porovnávanie modelov | ⭐⭐ Stredne pokročilý |
+| **Lekcia 04** | Porovnávač SLM a LLM | Analýza kompromisov, stratégie optimalizácie | ⭐⭐⭐ Pokročilý |
+| **Lekcia 05** | Orchestrátor viacerých agentov | Návrh agentov, pamäť, koordinácia | ⭐⭐⭐ Pokročilý |
+| **Lekcia 06 (Smerovač)** | Inteligentný systém smerovania | Detekcia zámerov, výber modelu | ⭐⭐⭐ Pokročilý |
+| **Lekcia 06 (Proces)** | Viackrokový proces | Plán/vykonanie/spresnenie pracovných postupov | ⭐⭐⭐ Pokročilý |
 
-### Postup kompetencií
+### Postupné rozvíjanie kompetencií
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -104,210 +104,224 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Harmonogram workshopu
+## 📅 Program workshopu
 
-### 🚀 Pol-dňový workshop (3,5 hodiny)
+### 🚀 Pol dňa workshopu (3,5 hodiny)
 
-**Ideálne pre: Tímové školenia, hackathony, konferenčné workshopy**
+**Ideálne pre: školenia tímov, hackatóny, konferenčné workshopy**
 
-| Čas | Trvanie | Session | Témy | Aktivity |
-|-----|---------|---------|------|----------|
-| **0:00** | 30 min | Nastavenie & Úvod | Nastavenie prostredia, inštalácia Foundry Local | Inštalácia závislostí, overenie nastavenia |
-| **0:30** | 30 min | Session 01 | Základné chatovacie dokončenia, streamovanie | Spustenie notebooku, úprava promptov |
-| **1:00** | 45 min | Session 02 | RAG pipeline, vklady, hodnotenie | Vytvorenie systému RAG, testovanie dotazov |
-| **1:45** | 15 min | Prestávka | ☕ Káva & otázky | — |
-| **2:00** | 30 min | Session 03 | Benchmark viacerých modelov | Porovnanie 3+ modelov |
-| **2:30** | 30 min | Session 04 | Kompromisy SLM vs LLM | Analýza výkonu/kvality |
-| **3:00** | 30 min | Session 05-06 | Systémy viacerých agentov & smerovanie | Preskúmanie pokročilých vzorov |
+| Čas | Trvanie | Lekcia | Témy | Aktivity |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 min | Nastavenie a úvod | Nastavenie prostredia, inštalácia Foundry Local | Inštalácia závislostí, overenie nastavenia |
+| **0:30** | 30 min | Lekcia 01 | Základné dokončovanie chatu, streamovanie | Spustenie zápisníka, úprava promptov |
+| **1:00** | 45 min | Lekcia 02 | Proces RAG, vektory embeddings, vyhodnocovanie | Vytvorenie systému RAG, testovanie dopytov |
+| **1:45** | 15 min | Prestávka | ☕ Káva a otázky | — |
+| **2:00** | 30 min | Lekcia 03 | Porovnávanie viacerých modelov | Porovnanie 3 alebo viacerých modelov |
+| **2:30** | 30 min | Lekcia 04 | Kompromisy medzi SLM a LLM | Analýza výkonu/kvalita |
+| **3:00** | 30 min | Lekcie 05 – 06 | Systémy s viacerými agentmi a smerovanie | Preskúmanie pokročilých vzorov |
 
-**Výstup**: Účastníci odchádzajú so 6 funkčnými Edge AI aplikáciami a vzormi kódu pripravenými na produkciu.
+**Výstup**: Účastníci odídu so 6 funkčnými aplikáciami Edge AI a vzormi kódu pripravenými na produkčné nasadenie.
 
 ---
 
 ### 🎓 Celodenný workshop (6 hodín)
 
-**Ideálne pre: Hĺbkové školenia, bootcampy, univerzitné kurzy**
+**Ideálne pre: hĺbkové školenia, intenzívne kurzy, univerzitné kurzy**
 
-| Čas | Trvanie | Session | Témy | Aktivity |
-|-----|---------|---------|------|----------|
-| **0:00** | 45 min | Nastavenie & Teória | Nastavenie prostredia, základy Edge AI | Inštalácia, overenie, diskusia o prípadoch použitia |
-| **0:45** | 45 min | Session 01 | Hĺbkový ponor do chatovacích dokončení | Implementácia základného & streamovacieho chatu |
-| **1:30** | 30 min | Prestávka | ☕ Káva & networking | — |
-| **2:00** | 60 min | Session 02 (Obe) | RAG pipeline + hodnotenie RAGAS | Vytvorenie kompletného systému RAG |
-| **3:00** | 30 min | Praktické cvičenie 1 | Vlastný RAG pre vašu oblasť | Aplikácia na vlastné dokumenty |
+| Čas | Trvanie | Lekcia | Témy | Aktivity |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 min | Nastavenie a teória | Nastavenie prostredia, základy Edge AI | Inštalácia, overenie, diskusia o prípadoch použitia |
+| **0:45** | 45 min | Lekcia 01 | Podrobný rozbor dokončovania chatu | Implementácia základného a streamovaného chatu |
+| **1:30** | 30 min | Prestávka | ☕ Káva a nadväzovanie kontaktov | — |
+| **2:00** | 60 min | Lekcia 02 (Oboje) | Proces RAG + vyhodnocovanie pomocou RAGAS | Vytvorenie kompletného systému RAG |
+| **3:00** | 30 min | Praktické cvičenie 1 | Vlastné RAG pre vašu oblasť | Použitie na vlastných dokumentoch |
 | **3:30** | 30 min | Obed | 🍽️ | — |
-| **4:00** | 45 min | Session 03 | Metodológia benchmarkingu | Systematické porovnávanie modelov |
-| **4:45** | 45 min | Session 04 | Stratégie optimalizácie | Analýza SLM vs LLM |
-| **5:30** | 60 min | Session 05-06 | Pokročilá orchestrácia | Systémy viacerých agentov, smerovanie |
+| **4:00** | 45 min | Lekcia 03 | Metodika porovnávania | Systematické porovnávanie modelov |
+| **4:45** | 45 min | Lekcia 04 | Stratégie optimalizácie | Analýza SLM a LLM |
+| **5:30** | 60 min | Lekcie 05 – 06 | Pokročilá orchestrácia | Systémy s viacerými agentmi, smerovanie |
 | **6:30** | 30 min | Praktické cvičenie 2 | Vytvorenie vlastného systému agentov | Návrh vlastného orchestrátora |
 
-**Výstup**: Hĺbkové pochopenie vzorov Edge AI plus 2 vlastné projekty.
+**Výstup**: Hlboké pochopenie vzorov Edge AI a 2 vlastné projekty.
 
 ---
 
-### 📚 Samostatné učenie (2 týždne)
+### 📚 Samostatné štúdium vlastným tempom (2 týždne)
 
-**Ideálne pre: Individuálnych študentov, online kurzy, samostatné štúdium**
+**Ideálne pre: individuálnych študentov, online kurzy, samoštúdium**
 
-#### Týždeň 1: Základy (6 hodín)
+#### 1. týždeň: Základy (6 hodín)
 
-| Deň | Zameranie | Trvanie | Notebooks | Domáca úloha |
-|-----|----------|---------|-----------|-------------|
-| **Po** | Nastavenie & Základy | 1,5 hod | Session 01 | Úprava promptov, testovanie streamovania |
-| **St** | Základy RAG | 2 hod | Session 02 (obe) | Pridanie vlastných dokumentov |
-| **Pi** | Benchmarking | 1,5 hod | Session 03 | Porovnanie ďalších modelov |
-| **So** | Prehľad & Prax | 1 hod | Všetky Týždeň 1 | Dokončenie cvičení, ladenie |
+| Deň | Zameranie | Trvanie | Zápisníky | Domáca úloha |
+|-----|-------|----------|-----------|----------|
+| **Po** | Nastavenie a základy | 1,5 hodiny | Lekcia 01 | Upravte prompty, otestujte streamovanie |
+| **St** | Základy RAG | 2 hodiny | Lekcia 02 (obe) | Pridajte vlastné dokumenty |
+| **Pi** | Porovnávanie | 1,5 hodiny | Lekcia 03 | Porovnajte ďalšie modely |
+| **So** | Opakovanie a precvičovanie | 1 hodina | Celý 1. týždeň | Dokončite cvičenia, odlaďte chyby |
 
-#### Týždeň 2: Pokročilé (5 hodín)
+#### 2. týždeň: Pokročilé témy (5 hodín)
 
-| Deň | Zameranie | Trvanie | Notebooks | Domáca úloha |
-|-----|----------|---------|-----------|-------------|
-| **Po** | Optimalizácia | 1,5 hod | Session 04 | Dokumentácia kompromisov |
-| **St** | Systémy viacerých agentov | 2 hod | Session 05 | Návrh vlastných agentov |
-| **Pi** | Inteligentné smerovanie | 1,5 hod | Session 06 (obe) | Vytvorenie logiky smerovania |
-| **So** | Záverečný projekt | 2 hod | Integrácia | Kombinácia viacerých vzorov |
+| Deň | Zameranie | Trvanie | Zápisníky | Domáca úloha |
+|-----|-------|----------|-----------|----------|
+| **Po** | Optimalizácia | 1,5 hodiny | Lekcia 04 | Zdokumentujte kompromisy |
+| **St** | Systémy s viacerými agentmi | 2 hodiny | Lekcia 05 | Navrhnite vlastných agentov |
+| **Pi** | Inteligentné smerovanie | 1,5 hodiny | Lekcia 06 (obe) | Vytvorte logiku smerovania |
+| **So** | Záverečný projekt | 2 hodiny | Integrácia | Skombinujte viacero vzorov |
 
-**Výstup**: Ovládnutie vzorov Edge AI plus projekt do portfólia.
+**Výstup**: Zvládnutie vzorov Edge AI a projekt do portfólia.
 
 ---
 
-## 📔 Popisy notebookov
+## 📔 Opisy zápisníkov
 
-### 📘 Session 01: Chat Bootstrap
+### 📘 Lekcia 01: Základná chatovacia aplikácia
 **Súbor**: `session01_chat_bootstrap.ipynb`  
-**Trvanie**: 20-30 minút  
+**Trvanie**: 20 – 30 minút  
 **Predpoklady**: Žiadne  
-**Obtiažnosť**: ⭐ Začiatočník
+**Náročnosť**: ⭐ Začiatočník
 
 **Čo sa naučíte**:
-- Inštalácia a konfigurácia Foundry Local Python SDK
-- Použitie `FoundryLocalManager` na automatické objavovanie služieb
-- Implementácia základných chatovacích dokončení s OpenAI-kompatibilným API
-- Vytvorenie streamovacích odpovedí pre lepší používateľský zážitok
-- Elegantné spracovanie chýb a nedostupnosti služieb
+- Inštalovať a konfigurovať Python SDK Foundry Local
+- Používať `FoundryLocalManager` na automatické vyhľadávanie služieb
+- Implementovať základné dokončovanie chatu pomocou API kompatibilného s OpenAI
+- Vytvárať streamované odpovede pre lepší používateľský zážitok
+- Bezproblémovo spracovať chyby a nedostupnosť služby
 
-**Kľúčové koncepty**: Správa služieb, chatovacie dokončenia, streamovanie, spracovanie chýb
+**Kľúčové koncepty**: Správa služieb, dokončovanie chatu, streamovanie, spracovanie chýb
 
 **Čo vytvoríte**: Interaktívna chatovacia aplikácia s podporou streamovania
 
 ---
 
-### 📗 Session 02: RAG Pipeline
+### 📗 Lekcia 02: Proces RAG
 **Súbor**: `session02_rag_pipeline.ipynb`  
-**Trvanie**: 30-45 minút  
-**Predpoklady**: Session 01  
-**Obtiažnosť**: ⭐⭐ Stredne pokročilý
+**Trvanie**: 30 – 45 minút  
+**Predpoklady**: Lekcia 01  
+**Náročnosť**: ⭐⭐ Stredne pokročilý
 
 **Čo sa naučíte**:
-- Implementácia vzoru Retrieval Augmented Generation (RAG)
-- Vytváranie vektorových vkladov pomocou sentence-transformers
-- Vytvorenie semantického vyhľadávania pomocou kosínovej podobnosti
-- Ukotvenie odpovedí LLM v dokumentoch špecifických pre danú oblasť
-- Elegantné spracovanie voliteľných závislostí pomocou import guards
+- Implementovať generovanie rozšírené o vyhľadávanie (RAG) vzor
+- Vytvárať vektorové embeddings pomocou sentence-transformers
+- Vytvárať sémantické vyhľadávanie pomocou kosínusovej podobnosti
+- Ukotviť odpovede LLM v dokumentoch z danej oblasti
+- Spracovať voliteľné závislosti pomocou ochranných podmienok pri importe
 
-**Kľúčové koncepty**: Architektúra RAG, vklady, semantické vyhľadávanie, vektorová podobnosť
+**Kľúčové koncepty**: Architektúra RAG, vektory embeddings, sémantické vyhľadávanie, vektorová podobnosť
 
-**Čo vytvoríte**: Systém otázok a odpovedí ukotvený v dokumentoch
+**Čo vytvoríte**: Systém otázok a odpovedí založený na dokumentoch
 
 ---
 
-### 📗 Session 02: Hodnotenie RAG pomocou RAGAS
+### 📗 Lekcia 02: Vyhodnocovanie RAG pomocou RAGAS
 **Súbor**: `session02_rag_eval_ragas.ipynb`  
-**Trvanie**: 30-45 minút  
-**Predpoklady**: Session 02 RAG Pipeline  
-**Obtiažnosť**: ⭐⭐ Stredne pokročilý
+**Trvanie**: 30 – 45 minút  
+**Predpoklady**: Lekcia 02: Proces RAG  
+**Náročnosť**: ⭐⭐ Stredne pokročilý
 
 **Čo sa naučíte**:
-- Hodnotenie kvality RAG pomocou štandardných metrík v odvetví
-- Meranie relevantnosti kontextu, relevantnosti odpovede, dôveryhodnosti
-- Použitie rámca RAGAS na systematické hodnotenie
-- Identifikácia a oprava problémov kvality RAG
-- Vytváranie hodnotiacich datasetov pre vašu oblasť
+- Hodnotiť kvalitu RAG pomocou štandardných metrík v odvetví
+- Merať relevantnosť kontextu, relevantnosť odpovede a vernosť
+- Používať rámec RAGAS na systematické vyhodnocovanie
+- Identifikovať a riešiť problémy s kvalitou RAG
+- Vytvárať súbory údajov na vyhodnocovanie pre vašu oblasť
 
-**Kľúčové koncepty**: Hodnotenie RAG, metriky RAGAS, meranie kvality, systematické testovanie
+**Kľúčové koncepty**: Vyhodnocovanie RAG, metriky RAGAS, meranie kvality, systematické testovanie
 
-**Čo vytvoríte**: Rámec na hodnotenie kvality RAG
+**Čo vytvoríte**: Rámec na vyhodnocovanie kvality RAG
 
 ---
 
-### 📙 Session 03: Benchmark OSS Models
+### 📙 Lekcia 03: Porovnávanie modelov OSS
 **Súbor**: `session03_benchmark_oss_models.ipynb`  
-**Trvanie**: 30-45 minút  
-**Predpoklady**: Session 01  
-**Obtiažnosť**: ⭐⭐ Stredne pokročilý
+**Trvanie**: 30 – 45 minút  
+**Predpoklady**: Lekcia 01  
+**Náročnosť**: ⭐⭐ Stredne pokročilý
 
 **Čo sa naučíte**:
-- Systematické porovnávanie viacerých modelov
-- Meranie latencie, priepustnosti, času prvého tokenu
-- Elegantné degradovanie pri zlyhaní modelov
-- Porovnávanie výkonu medzi rodinami modelov
-- Vizualizácia a analýza výsledkov benchmarku
+- Systematicky porovnávať viacero modelov
+- Merať latenciu, priepustnosť a čas do prvého tokenu
+- Zabezpečiť plynulé zníženie funkčnosti pri zlyhaní modelov
+- Porovnávať výkon naprieč rodinami modelov
+- Vizualizovať a analyzovať výsledky porovnávania
 
-**Kľúčové koncepty**: Benchmarking výkonu, meranie latencie, porovnávanie modelov, štatistická analýza
+**Kľúčové koncepty**: Porovnávanie výkonu, meranie latencie, porovnávanie modelov, štatistická analýza
 
-**Čo vytvoríte**: Sada na benchmark viacerých modelov
+**Čo vytvoríte**: Súprava na porovnávanie viacerých modelov
 
 ---
 
-### 📙 Session 04: Porovnanie modelov (SLM vs LLM)
+### 📙 Lekcia 04: Porovnávanie modelov (SLM a LLM)
 **Súbor**: `session04_model_compare.ipynb`  
-**Trvanie**: 30-45 minút  
-**Predpoklady**: Sessions 01, 03  
-**Obtiažnosť**: ⭐⭐⭐ Pokročilý
+**Trvanie**: 30 – 45 minút  
+**Predpoklady**: Lekcie 01, 03  
+**Náročnosť**: ⭐⭐⭐ Pokročilý
 
 **Čo sa naučíte**:
-- Porovnávanie Small Language Models vs Large Language Models
-- Analýza kompromisov výkonu vs kvality
-- Meranie metrík vhodnosti pre edge
-- Výber optimálnych modelov pre obmedzenia nasadenia
-- Dokumentácia kritérií rozhodovania pri výbere modelov
+- Porovnávať malé jazykové modely a veľké jazykové modely
+- Analyzovať kompromisy medzi výkonom a kvalitou
+- Merať metriky vhodnosti pre nasadenie na okrajových zariadeniach
+- Vyberať optimálne modely vzhľadom na obmedzenia nasadenia
+- Zdokumentovať kritériá výberu modelu
 
-**Kľúčové koncepty**: Výber modelov, analýza kompromisov, stratégie optimalizácie, plánovanie nasadenia
+**Kľúčové koncepty**: Výber modelu, analýza kompromisov, stratégie optimalizácie, plánovanie nasadenia
 
-**Čo vytvoríte**: Rámec na porovnanie SLM vs LLM
+**Čo vytvoríte**: Rámec na porovnávanie SLM a LLM
 
 ---
 
-### 📕 Session 05: Orchestrátor viacerých agentov
+### 📕 Lekcia 05: Orchestrátor viacerých agentov
 **Súbor**: `session05_agents_orchestrator.ipynb`  
-**Trvanie**: 45-60 minút  
-**Predpoklady**: Sessions 01-02  
-**Obtiažnosť**: ⭐⭐⭐ Pokročilý
+**Trvanie**: 45 – 60 minút  
+**Predpoklady**: Lekcie 01 – 02  
+**Náročnosť**: ⭐⭐⭐ Pokročilý
 
 **Čo sa naučíte**:
-- Návrh špecializovaných agentov pre rôzne úlohy
-- Implementácia pamäte agentov a správy kontextu
-- Vytváranie vzorov koordinátorov pre spoluprácu agentov
-- Správa komunikácie agentov a odovzdávania úloh
-- Monitorovanie výkonu systému viacerých agentov
+- Navrhovať špecializovaných agentov na rôzne úlohy
+- Implementovať pamäť agentov a správu kontextu
+- Vytvárať vzory koordinátora na spoluprácu agentov
+- Spracovať komunikáciu a odovzdávanie úloh medzi agentmi
+- Monitorovať výkon systému s viacerými agentmi
 
-**Kľúčové koncepty**: Architektúra agentov, vzory koordinátorov, správa pamäte, orchestrácia agentov
+**Kľúčové koncepty**: Architektúra agentov, vzory koordinátora, správa pamäte, orchestrácia agentov
 
-**Čo vytvoríte**: Systém viacerých agentov s koordinátorom a špecialistami
+**Čo vytvoríte**: Systém s viacerými agentmi, koordinátorom a špecialistami
 
 ---
 
-### 📕 Session 06: Smerovač modelov
+### 📕 Lekcia 06: Smerovač modelov
 **Súbor**: `session06_models_router.ipynb`  
-**Trvanie**: 30-45 minút  
-**Predpoklady**: Sessions 01, 03  
-**Obtiažnosť**: ⭐⭐⭐ Pokročilý
+**Trvanie**: 30 – 45 minút  
+**Predpoklady**: Lekcie 01, 03  
+**Náročnosť**: ⭐⭐⭐ Pokročilý
 
 **Čo sa naučíte**:
-- Implementácia detekcie zámerov a porovnávania vzorov
-- Vytváranie smerovania modelov na základe kľúčových slov
-- Automatické smerovanie dotazov na vhodné modely
-- Konfigurácia registrácií viacerých modelov
-- Monitorovanie rozhodnutí o smerovaní a výkonu
+- Implementovať detekciu zámerov a porovnávanie vzorov
+- Vytvárať smerovanie modelov na základe kľúčových slov
+- Automaticky smerovať dopyty k vhodným modelom
+- Konfigurovať registre viacerých modelov
+- Monitorovať rozhodnutia o smerovaní a výkon
 
 **Kľúčové koncepty**: Detekcia zámerov, smerovanie modelov, porovnávanie vzorov, inteligentný výber
 
-**Čo
-- Navrhnite škálovateľné architektúry modelov ako nástrojov
+**Čo vytvoríte**: Inteligentný systém smerovania modelov
 
-**Kľúčové koncepty**: Architektúra pipeline, viacstupňové spracovanie, obnova chýb, vzory škálovateľnosti
+---
 
-**Čo budete vytvárať**: Inteligentnú pipeline s viacerými krokmi a smerovaním
+### 📕 Lekcia 06: Viackrokový proces
+**Súbor**: `session06_models_pipeline.ipynb`  
+**Trvanie**: 30 – 45 minút  
+**Predpoklady**: Lekcie 01, 06: Smerovač  
+**Náročnosť**: ⭐⭐⭐ Pokročilý
+
+**Čo sa naučíte**:
+- Vytvárať viackrokové procesy AI (plán → vykonanie → spresnenie)
+- Integrovať smerovač na inteligentný výber modelov
+- Implementovať spracovanie chýb a obnovu v procesoch
+- Monitorovať výkon a jednotlivé fázy procesu
+- Navrhovať škálovateľné architektúry, v ktorých modely slúžia ako nástroje
+
+**Kľúčové koncepty**: Architektúra procesov, viacstupňové spracovanie, obnova po chybách, vzory škálovateľnosti
+
+**Čo vytvoríte**: Inteligentný viackrokový proces so smerovaním
 
 ---
 
@@ -316,18 +330,18 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 ### Predpoklady
 
 **Systémové požiadavky**:
-- **OS**: Windows 10/11, macOS 11+ alebo Linux (Ubuntu 20.04+)
-- **RAM**: Minimálne 8GB, odporúča sa 16GB+
-- **Úložisko**: Voľné miesto 10GB+ pre modely
+- **Operačný systém**: Windows 10/11, macOS 11+ alebo Linux (Ubuntu 20.04+)
+- **RAM**: minimálne 8 GB, odporúča sa 16 GB+
+- **Úložisko**: 10 GB+ voľného miesta na modely
 - **Hardvér**: CPU s AVX2; GPU (CUDA, Qualcomm NPU) voliteľné
 
 **Softvérové požiadavky**:
-- **Python 3.8+** s pip
+- **Python 3.11+** s pip
 - **Jupyter Notebook** alebo **VS Code** s rozšírením Jupyter
 - **Microsoft Foundry Local** nainštalovaný a nakonfigurovaný
 - **Git** (na klonovanie repozitára)
 
-### Kroky inštalácie
+### Postup inštalácie
 
 #### 1. Nainštalujte Foundry Local
 
@@ -347,7 +361,7 @@ brew install foundrylocal
 foundry --version
 ```
 
-#### 2. Nastavte Python prostredie
+#### 2. Nastavte prostredie Python
 
 ```bash
 # Navigate to Workshop directory
@@ -370,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Spustite Jupyter
@@ -388,80 +402,93 @@ code notebooks/
 
 ### Rýchle overenie
 
-Spustite tento kód v Python bunke na overenie nastavenia:
+Spustite toto v bunke Pythonu a overte nastavenie:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Očakávaný výstup**: Odpoveď s pozdravom od lokálneho modelu.
+**Očakávaný výstup**: Pozdravná odpoveď z lokálneho modelu.
 
 ---
 
-## 📝 Najlepšie praktiky pre workshop
+## 📝 Osvedčené postupy pre workshop
 
-### Pre inštruktorov
+### Pre lektorov
 
 **Pred workshopom**:
-- ✅ Pošlite inštalačné pokyny týždeň vopred
+- ✅ Odošlite pokyny na inštaláciu týždeň vopred
 - ✅ Otestujte všetky notebooky na cieľovom hardvéri
-- ✅ Pripravte príručku na riešenie bežných problémov
-- ✅ Majte pripravené záložné modely (phi-3.5-mini, ak phi-4-mini zlyhá)
-- ✅ Nastavte zdieľaný chatovací kanál na otázky
+- ✅ Pripravte sprievodcu riešením bežných problémov
+- ✅ Pripravte záložné modely (phi-3.5-mini pre prípad, že phi-4-mini nebude fungovať)
+- ✅ Vytvorte spoločný chatovací kanál na otázky
 
 **Počas workshopu**:
 - ✅ Začnite rýchlou kontrolou prostredia (5 minút)
-- ✅ Okamžite zdieľajte zdroje na riešenie problémov
-- ✅ Povzbudzujte experimentovanie a úpravy
-- ✅ Strategicky využívajte prestávky (po každých 2 sekciách)
-- ✅ Majte k dispozícii TAs na individuálnu pomoc
+- ✅ Ihneď zdieľajte zdroje na riešenie problémov
+- ✅ Podporujte experimentovanie a úpravy
+- ✅ Strategicky zaraďujte prestávky (po každých 2 lekciách)
+- ✅ Zabezpečte dostupnosť asistentov na individuálnu pomoc
 
 **Po workshope**:
 - ✅ Zdieľajte kompletné funkčné notebooky a riešenia
 - ✅ Poskytnite odkazy na ďalšie zdroje
-- ✅ Vytvorte dotazník na spätnú väzbu pre zlepšenie
-- ✅ Ponúknite konzultačné hodiny na následné otázky
+- ✅ Vytvorte dotazník spätnej väzby na zlepšenie
+- ✅ Ponúknite konzultačné hodiny na dodatočné otázky
 
 ### Pre účastníkov
 
-**Maximalizujte svoje učenie**:
+**Využite učenie naplno**:
 - ✅ Dokončite nastavenie pred začiatkom workshopu
-- ✅ Spustite každý kódový blok sami (nečítajte len)
-- ✅ Experimentujte s parametrami a promptami
-- ✅ Robte si poznámky o postrehoch a úskaliach
-- ✅ Pýtajte sa otázky, keď ste zmätení (pravdepodobne majú rovnakú otázku aj ostatní)
+- ✅ Sami spustite každú bunku kódu (nestačí ich len čítať)
+- ✅ Experimentujte s parametrami a promptmi
+- ✅ Zaznamenávajte si poznatky a záludnosti
+- ✅ Pýtajte sa, keď sa zaseknete (pravdepodobne majú rovnakú otázku aj ostatní)
 
 **Bežné chyby, ktorým sa treba vyhnúť**:
-- ❌ Preskakovanie poradia vykonávania buniek (spúšťajte postupne)
-- ❌ Nečítanie chybových hlásení pozorne
-- ❌ Príliš rýchle prechádzanie bez pochopenia
-- ❌ Ignorovanie vysvetlení v markdown
-- ❌ Neuloženie upravených notebookov
+- ❌ Preskakovanie poradia spúšťania buniek (spúšťajte ich postupne)
+- ❌ Nepozorné čítanie chybových hlásení
+- ❌ Ponáhľanie sa bez porozumenia
+- ❌ Ignorovanie vysvetlení v Markdown
+- ❌ Neukladanie upravených notebookov
 
 **Tipy na ladenie**:
-1. **Služba nebeží**: Skontrolujte `foundry service status`
-2. **Import chyby**: Overte, či je aktivované virtuálne prostredie
-3. **Model sa nenašiel**: Spustite `foundry model ls` na zobrazenie načítaných modelov
-4. **Pomalý výkon**: Skontrolujte využitie RAM, zatvorte ostatné aplikácie
-5. **Neočakávané výsledky**: Reštartujte kernel a spustite všetky bunky od začiatku
+1. **Služba nie je spustená**: Skontrolujte `foundry server status`
+2. **Chyby pri importe**: Overte, či je aktivované virtuálne prostredie
+3. **Model sa nenašiel**: Spustite `foundry model list` a vypíšte načítané modely
+4. **Pomalý výkon**: Skontrolujte využitie RAM a zatvorte ostatné aplikácie
+5. **Neočakávané výsledky**: Reštartujte jadro a spustite všetky bunky od začiatku
 
 ---
 
@@ -469,113 +496,115 @@ print(response.choices[0].message.content)
 
 ### Materiály workshopu
 
-- **[Hlavná príručka workshopu](../Readme.md)** - Prehľad, vzdelávacie ciele, kariérne výsledky
-- **[Python vzorky](../../../../Workshop/samples)** - Zodpovedajúce Python skripty pre každú sekciu
-- **[Príručky sekcií](../../../../Workshop)** - Podrobné markdown príručky (Session01-06)
-- **[Skripty](../../../../Workshop/scripts)** - Nástroje na validáciu a testovanie
-- **[Riešenie problémov](./TROUBLESHOOTING.md)** - Bežné problémy a riešenia
-- **[Rýchly štart](./quickstart.md)** - Príručka na rýchle začatie
+- **[Hlavná príručka workshopu](../Readme.md)** - Prehľad, ciele učenia, kariérne možnosti
+- **[Ukážky Pythonu](../../../../Workshop/samples)** - Zodpovedajúce skripty Pythonu pre jednotlivé lekcie
+- **[Príručky k lekciám](../../../../Workshop)** - Podrobné príručky v Markdown (Session01-06)
+- **[Skripty](../../../../Workshop/scripts)** - Pomôcky na overovanie a testovanie
+- **[Riešenie problémov](./TROUBLESHOOTING.md)** - Bežné problémy a ich riešenia
+- **[Rýchly začiatok](./quickstart.md)** - Stručná príručka na rýchle spustenie
 
 ### Dokumentácia
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Oficiálna dokumentácia Microsoftu
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Referencia SDK OpenAI
-- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentácia embedding modelov
-- **[RAGAS Framework](https://docs.ragas.io/)** - Metodika hodnotenia RAG
+- **[Dokumentácia Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Oficiálna dokumentácia Microsoftu
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Referenčná príručka OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentácia k modelom na tvorbu vektorových reprezentácií
+- **[Rámec RAGAS](https://docs.ragas.io/)** - Metriky na vyhodnocovanie RAG
 
 ### Komunita
 
-- **[GitHub Diskusie](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Pýtajte sa otázky, zdieľajte projekty
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Podpora komunity v reálnom čase
+- **[Diskusie na GitHube](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Pýtajte sa, zdieľajte projekty
+- **[Discord Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Podpora komunity v reálnom čase
 - **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Technické otázky a odpovede
 
 ---
 
-## 🎯 Odporúčania pre vzdelávaciu cestu
+## 🎯 Odporúčané učebné cesty
 
-### Začiatočnícka úroveň (Začnite tu)
+### Začiatočnícka cesta (Začnite tu)
 
-1. **Sekcia 01** - Chat Bootstrap
-2. **Sekcia 02** - RAG Pipeline
-3. **Sekcia 03** - Benchmark Modelov
+1. **Lekcia 01** - Základy chatovania
+2. **Lekcia 02** - Proces RAG
+3. **Lekcia 03** - Porovnávanie modelov
 
 **Čas**: ~2 hodiny | **Zameranie**: Základné vzory
 
 ---
 
-### Stredne pokročilá úroveň
+### Stredne pokročilá cesta
 
-1. Dokončite začiatočnícku úroveň
-2. **Sekcia 02** - Hodnotenie RAG
-3. **Sekcia 04** - Porovnanie modelov
+1. Dokončite začiatočnícku cestu
+2. **Lekcia 02** - Vyhodnocovanie RAG
+3. **Lekcia 04** - Porovnávanie modelov
 
 **Čas**: ~4 hodiny | **Zameranie**: Kvalita a optimalizácia
 
 ---
 
-### Pokročilá úroveň (Kompletný workshop)
+### Pokročilá cesta (Celý workshop)
 
-1. Dokončite stredne pokročilú úroveň
-2. **Sekcia 05** - Multi-Agent Orchestrator
-3. **Sekcia 06** - Model Router
-4. **Sekcia 06** - Pipeline s viacerými krokmi
+1. Dokončite stredne pokročilú cestu
+2. **Lekcia 05** - Orchestrátor viacerých agentov
+3. **Lekcia 06** - Smerovač modelov
+4. **Lekcia 06** - Viackrokový proces
 
 **Čas**: ~6 hodín | **Zameranie**: Produkčné vzory
 
 ---
 
-### Vlastný projektový track
+### Cesta vlastného projektu
 
-1. Dokončite začiatočnícku úroveň (Sekcie 01-03)
-2. Vyberte JEDNU pokročilú sekciu podľa vášho cieľa:
-   - **Budovanie RAG aplikácie?** → Sekcia 02 Hodnotenie
-   - **Optimalizácia výkonu?** → Sekcia 04 Porovnanie
-   - **Komplexné pracovné postupy?** → Sekcia 05 Orchestrator
-   - **Škálovateľná architektúra?** → Sekcia 06 Router + Pipeline
+1. Dokončite začiatočnícku cestu (Lekcie 01 – 03)
+2. Vyberte si JEDNU pokročilú lekciu podľa svojho cieľa:
+   - **Vytvorenie aplikácie RAG?** → Lekcia 02 Vyhodnocovanie
+   - **Optimalizácia výkonu?** → Lekcia 04 Porovnávanie
+   - **Zložité pracovné postupy?** → Lekcia 05 Orchestrátor
+   - **Škálovateľná architektúra?** → Lekcia 06 Smerovač + Proces
 
-**Čas**: ~3 hodiny | **Zameranie**: Zručnosti špecifické pre projekt
+**Čas**: ~3 hodiny | **Zameranie**: Zručnosti pre konkrétny projekt
 
 ---
 
-## 📊 Metriky úspechu
+## 📊 Ukazovatele úspechu
 
-Sledujte svoj pokrok pomocou týchto míľnikov:
+Sledujte svoj pokrok podľa týchto míľnikov:
 
-- [ ] **Dokončené nastavenie** - Foundry Local beží, všetky závislosti nainštalované
-- [ ] **Prvý chat** - Dokončená sekcia 01, funkčný streaming chat
-- [ ] **Postavený RAG** - Dokončená sekcia 02, funkčný systém QA dokumentov
-- [ ] **Benchmark modelov** - Dokončená sekcia 03, zozbierané údaje o výkone
-- [ ] **Analyzované kompromisy** - Dokončená sekcia 04, zdokumentované kritériá výberu modelov
-- [ ] **Orchestrácia agentov** - Dokončená sekcia 05, funkčný systém multi-agentov
-- [ ] **Implementované smerovanie** - Dokončená sekcia 06, funkčný inteligentný výber modelov
-- [ ] **Vlastný projekt** - Aplikované vzory workshopu na váš vlastný prípad použitia
+- [ ] **Dokončené nastavenie** - Foundry Local je spustený, všetky závislosti sú nainštalované
+- [ ] **Prvý chat** - Dokončená lekcia 01, streamovaný chat funguje
+- [ ] **Vytvorené RAG** - Dokončená lekcia 02, systém otázok a odpovedí nad dokumentmi funguje
+- [ ] **Porovnané modely** - Dokončená lekcia 03, zhromaždené údaje o výkone
+- [ ] **Analyzované kompromisy** - Dokončená lekcia 04, zdokumentované kritériá výberu modelu
+- [ ] **Zorganizovaní agenti** - Dokončená lekcia 05, systém viacerých agentov funguje
+- [ ] **Implementované smerovanie** - Dokončená lekcia 06, inteligentný výber modelu funguje
+- [ ] **Vlastný projekt** - Vzory z workshopu použité vo vlastnom prípade použitia
 
 ---
 
 ## 🤝 Prispievanie
 
-Našli ste problém alebo máte návrh? Uvítame príspevky!
+Našli ste problém alebo máte návrh? Príspevky sú vítané!
 
-- **Nahláste problémy**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Navrhnite vylepšenia**: [GitHub Diskusie](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Odosielajte PRs**: Postupujte podľa [Príručky prispievania](../../AGENTS.md)
+- **Nahlásiť problémy**: [Problémy na GitHube](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Navrhnúť zlepšenia**: [Diskusie na GitHube](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Odoslať žiadosti o stiahnutie**: Postupujte podľa [Pokynov na prispievanie](../../AGENTS.md)
 
 ---
 
 ## 📄 Licencia
 
-Tento workshop je súčasťou repozitára [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) a je licencovaný pod [MIT Licenciou](../../../../LICENSE).
+Tento workshop je súčasťou repozitára [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) a je licencovaný pod licenciou [MIT License](../../../../LICENSE).
 
 ---
 
-**Pripravení vytvárať produkčne pripravené Edge AI aplikácie?**  
-**Začnite s [Sekciou 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Ste pripravení vytvárať produkčne pripravené aplikácie Edge AI?**  
+**Začnite lekciou [Lekcia 01: Základy chatovania](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Posledná aktualizácia: 8. október 2025 | Verzia workshopu: 2.0*
+*Posledná aktualizácia: 8. októbra 2025 | Verzia workshopu: 2.0*
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

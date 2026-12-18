@@ -1,37 +1,37 @@
-# Foundry Local'ı Araç Olarak Entegrasyon
+# Foundry Local'ın Araçlar Olarak Entegrasyonu
 
-Microsoft Foundry Local'ı daha büyük uygulamalar içinde çağrılabilir araçlar olarak entegre etmek için Microsoft'un resmi araç tabanlı yapay zeka entegrasyon desenlerini takip eden kapsamlı bir çerçeve.
+Microsoft'un araç tabanlı yapay zekâ entegrasyonuna yönelik resmî kalıplarını izleyerek Microsoft Foundry Local'ı daha büyük uygulamalarda çağrılabilir araçlar olarak entegre etmeye yönelik kapsamlı bir çerçeve.
 
 ## Genel Bakış
 
-Bu örnek, Foundry Local modellerini mevcut uygulamalara, iş akışlarına ve geliştirme ortamlarına entegre edilebilen yeniden kullanılabilir araçlar olarak nasıl sunacağınızı gösterir. Microsoft'un araç entegrasyonu ve işlev çağrımı için önerilen desenlerini sergiler.
+Bu örnek, Foundry Local modellerinin mevcut uygulamalara, iş akışlarına ve geliştirme ortamlarına entegre edilebilen yeniden kullanılabilir araçlar olarak nasıl sunulacağını gösterir. Microsoft'un araç entegrasyonu ve işlev çağırma için önerdiği kalıpları sergiler.
 
 ## Temel Kavramlar
 
-### 🔧 **Araç-Öncelikli Mimari**
-- Foundry Local modelleri çağrılabilir fonksiyonlar olarak
+### 🔧 **Önce Araç Mimarisi**
+- Çağrılabilir işlevler olarak Foundry Local modelleri
 - Standartlaştırılmış araç arayüzleri ve şemaları
 - Mevcut kod tabanlarıyla sorunsuz entegrasyon
 - Tür güvenli araç tanımları ve doğrulama
 
-### ⚡ **Fonksiyon Çağrımı Desenleri**
-- Microsoft Foundry Local fonksiyon çağrımı uygulaması
+### ⚡ **İşlev Çağırma Kalıpları**
+- Microsoft Foundry Local işlev çağırma uygulaması
 - OpenAI uyumlu araç tanımları
 - Otomatik parametre doğrulama ve dönüştürme
-- Hata yönetimi ve yanıt formatlama
+- Hata işleme ve yanıt biçimlendirme
 
 ### 🔌 **Entegrasyon Çerçeveleri**
 - **LangChain Entegrasyonu**: Yerel LangChain araç desteği
-- **Semantic Kernel**: Microsoft Semantic Kernel fonksiyonları
+- **Semantic Kernel**: Microsoft Semantic Kernel işlevleri
 - **REST API**: HTTP tabanlı araç uç noktaları
-- **CLI Araçları**: Komut satırı arayüz entegrasyonu
+- **CLI Araçları**: Komut satırı arayüzü entegrasyonu
 - **Jupyter Notebooks**: Etkileşimli geliştirme araçları
 
-### 🎯 **Kullanım Senaryosu Desenleri**
-- Kod analizi ve üretim araçları
+### 🎯 **Kullanım Durumu Kalıpları**
+- Kod analizi ve oluşturma araçları
 - İçerik işleme ve özetleme
 - Veri analizi ve görselleştirme
-- Araştırma ve bilgi edinme
+- Araştırma ve bilgi erişimi
 - Karar destek sistemleri
 
 ## Mimari
@@ -69,20 +69,20 @@ Bu örnek, Foundry Local modellerini mevcut uygulamalara, iş akışlarına ve g
 ## Ön Koşullar
 
 ### Sistem Gereksinimleri
-- **Python**: 3.9+ asyncio desteği ile
+- **Python**: asyncio desteğiyle 3.11–3.13
 - **Node.js**: v18+ (JavaScript entegrasyonları için)
-- **Bellek**: 12GB+ önerilir
-- **Depolama**: Modeller ve araçlar için 10GB+
+- **Bellek**: 12 GB+ önerilir
+- **Depolama**: Modeller ve araçlar için 10 GB+
 
 ### Temel Bağımlılıklar
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Çerçeveye Özgü Bağımlılıklar
+### Çerçeveye Özel Bağımlılıklar
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. REST API Entegrasyonu
@@ -224,9 +228,9 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Temel Araç Desenleri
+## Temel Araç Kalıpları
 
-### 1. Fonksiyon Tabanlı Araçlar
+### 1. İşlev Tabanlı Araçlar
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### LangChain Entegrasyonu
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Semantic Kernel Entegrasyonu
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -561,7 +556,7 @@ if __name__ == "__main__":
     app()
 ```
 
-## İleri Düzey Desenler
+## Gelişmiş Kalıplar
 
 ### 1. Araç Bileşimi
 ```python
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Bağlam Farkındalığına Sahip Araçlar
+### 2. Bağlama Duyarlı Araçlar
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -632,7 +627,7 @@ result = await doc_processing_chain.execute({
 
 ## Performans Optimizasyonu
 
-### 1. Önbellek Stratejileri
+### 1. Önbelleğe Alma Stratejileri
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -659,8 +654,8 @@ from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -696,7 +691,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
 
 ## İzleme ve Gözlemlenebilirlik
 
-### 1. Araç Metrikleri
+### 1. Araç Ölçümleri
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Sağlık İzleme
+### 2. Sistem Durumu İzleme
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Öğrenim Çıktıları
+## Öğrenme Çıktıları
 
 Bu örneği tamamladıktan sonra şunları anlayacaksınız:
 
-1. **Araç Entegrasyon Desenleri**
-   - Fonksiyon tabanlı ve sınıf tabanlı araç tasarımı
-   - Microsoft Foundry Local entegrasyon desenleri
+1. **Araç Entegrasyonu Kalıpları**
+   - İşlev tabanlı ve sınıf tabanlı araç tasarımı
+   - Microsoft Foundry Local entegrasyon kalıpları
    - Şema doğrulama ve tür güvenliği
-   - Hata yönetimi ve kurtarma
+   - Hata işleme ve kurtarma
 
 2. **Çerçeve Entegrasyonu**
    - LangChain araç geliştirme
-   - Semantic Kernel fonksiyon entegrasyonu
-   - REST API çerçeve entegrasyonu
-   - CLI uygulama geliştirme
+   - Semantic Kernel işlev entegrasyonu
+   - REST API çerçevesi entegrasyonu
+   - CLI uygulaması geliştirme
 
-3. **Üretim Düşünceleri**
-   - Performans optimizasyon stratejileri
-   - Önbellek ve kaynak yönetimi
+3. **Üretim Ortamına Yönelik Hususlar**
+   - Performans optimizasyonu stratejileri
+   - Önbelleğe alma ve kaynak yönetimi
    - İzleme ve gözlemlenebilirlik
    - Güvenlik ve doğrulama
 
-4. **İleri Düzey Araç Desenleri**
+4. **Gelişmiş Araç Kalıpları**
    - Araç bileşimi ve zincirleme
-   - Bağlam farkındalığına sahip işleme
+   - Bağlama duyarlı işleme
    - Toplu ve akış işlemleri
    - Özel entegrasyon geliştirme
 
 ## Sonraki Adımlar
 
 - **Entegrasyon Projeleri**: Tercih ettiğiniz çerçevelerle özel entegrasyonlar oluşturun
-- **Araç Geliştirme**: Alanınıza özel araçlar oluşturun
-- **Performans Ayarı**: Özel kullanım senaryolarınıza göre optimize edin
-- **Üretim Dağıtımı**: Araçları kurumsal kullanım için ölçeklendirin
+- **Araç Geliştirme**: Alanınıza yönelik özel araçlar oluşturun
+- **Performans Ayarı**: Belirli kullanım durumlarınız için optimize edin
+- **Üretim Ortamına Dağıtım**: Kurumsal kullanım için araçları ölçeklendirin
 
 ## Katkıda Bulunma
 
-Katkı talimatları için ana depo yönergelerine bakın.
+Katkıda bulunma talimatları için ana depodaki yönergelere bakın.
 
 ## Lisans
 
-Bu örnek, Microsoft Foundry Local projesiyle aynı lisansı takip eder.
+Bu örnek, Microsoft Foundry Local projesiyle aynı lisans koşullarına tabidir.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

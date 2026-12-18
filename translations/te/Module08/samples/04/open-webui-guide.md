@@ -25,20 +25,20 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### మోడల్ లోడ్ చేయడం
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
 ## త్వరిత సెటప్ (సిఫార్సు చేయబడింది)
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -78,31 +78,31 @@ docker run -d `
 
 ### దశ 3: కనెక్షన్ పరీక్షించండి
 
-1. డ్రాప్‌డౌన్ నుండి మీ మోడల్ ఎంచుకోండి (ఉదా: "phi-4-mini")  
-2. ఒక పరీక్ష సందేశం టైప్ చేయండి: "హలో! మీరు మీ గురించి పరిచయం చేయగలరా?"  
-3. మీ స్థానిక మోడల్ నుండి స్ట్రీమింగ్ స్పందన కనిపించాలి  
+1. డ్రాప్‌డౌన్ నుండి మీ మోడల్‌ను ఎంచుకోండి (ఉదా., "qwen3-0.6b")
+2. పరీక్ష సందేశాన్ని టైప్ చేయండి: "హలో! మిమ్మల్ని మీరు పరిచయం చేసుకోగలరా?"
+3. మీ స్థానిక మోడల్ నుండి స్ట్రీమింగ్ ప్రతిస్పందనను చూడాలి
 
 ## అధునాతన కాన్ఫిగరేషన్
 
 ### ఎన్విరాన్‌మెంట్ వేరియబుల్స్
 
-| వేరియబుల్ | ప్రయోజనం | డిఫాల్ట్ | ఉదాహరణ |
+| వేరియబుల్ | ఉద్దేశ్యం | డిఫాల్ట్ | ఉదాహరణ |
 |----------|---------|---------|----------|
-| `OPENAI_API_BASE_URL` | Foundry Local ఎండ్‌పాయింట్ | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API కీ (స్థానికంగా ఉపయోగించబడదు కానీ అవసరం) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | సెషన్ ఎన్‌క్రిప్షన్ కీ | ఆటో-జనరేట్ | `your-secret-key` |
-| `ENABLE_SIGNUP` | కొత్త యూజర్ రిజిస్ట్రేషన్ అనుమతించు | `True` | `False` |
+| `OPENAI_API_BASE_URL` | Foundry Local ఎండ్‌పాయింట్ | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | API కీ (అవసరం, కానీ స్థానికంగా ఉపయోగించబడదు) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | సెషన్ ఎన్‌క్రిప్షన్ కీ | ఆటోమేటిక్‌గా రూపొందించబడుతుంది | `your-secret-key` |
+| `ENABLE_SIGNUP` | కొత్త వినియోగదారు నమోదును అనుమతించు | `True` | `False` |
 
 ### మాన్యువల్ కాన్ఫిగరేషన్ (వికల్పం)
 
 ఎన్విరాన్‌మెంట్ వేరియబుల్స్ పనిచేయకపోతే, మాన్యువల్‌గా సెటప్ చేయండి:
 
-1. **సెట్టింగ్స్ ఓపెన్ చేయండి**: సెట్టింగ్స్ (గేర్ ఐకాన్) క్లిక్ చేయండి  
-2. **కనెక్షన్స్‌కు వెళ్లండి**: సెట్టింగ్స్ → కనెక్షన్స్ → OpenAI  
-3. **API వివరాలు సెట్ చేయండి**:  
-   - API బేస్ URL: `http://host.docker.internal:51211/v1`  
-   - API కీ: `foundry-local-key` (ఏ విలువ సరిపోతుంది)  
-4. **సేవ్ చేసి పరీక్షించండి**: "సేవ్" క్లిక్ చేసి మోడల్‌తో పరీక్షించండి  
+1. **సెట్టింగ్‌లను తెరవండి**: సెట్టింగ్‌లను క్లిక్ చేయండి (గేర్ చిహ్నం)
+2. **కనెక్షన్‌లకు వెళ్లండి**: సెట్టింగ్‌లు → కనెక్షన్‌లు → OpenAI
+3. **API వివరాలను సెట్ చేయండి**:
+   - API బేస్ URL: `http://host.docker.internal:<port>/v1`
+   - API కీ: `foundry-local-key` (ఏ విలువైనా సరిపోతుంది)
+4. **సేవ్ చేసి పరీక్షించండి**: “సేవ్” క్లిక్ చేసి, ఆపై ఒక మోడల్‌తో పరీక్షించండి
 
 ### స్థిరమైన డేటా నిల్వ
 
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -131,11 +131,11 @@ docker run -d \
 **పరిష్కారాలు**:  
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -151,21 +151,21 @@ docker restart open-webui
 **డీబగ్గింగ్ దశలు**:  
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
 **పరిష్కారం**: మోడల్ సరిగ్గా లోడ్ అయ్యిందని నిర్ధారించండి:  
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
@@ -181,7 +181,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -190,15 +190,15 @@ docker run -d \
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### పనితీరు సమస్యలు
 
 **మందగతి స్పందనలు**:  
-1. మోడల్ GPU యాక్సిలరేషన్ ఉపయోగిస్తున్నదో చూడండి: `foundry service ps`  
-2. సరిపడా సిస్టమ్ వనరులు (RAM/GPU మెమరీ) ఉన్నాయో నిర్ధారించండి  
-3. పరీక్ష కోసం చిన్న మోడల్ ఉపయోగించండి  
+1. మోడల్ GPU acceleration‌ను ఉపయోగిస్తోందో లేదో తనిఖీ చేయండి: `foundry model ls`
+2. తగినంత సిస్టమ్ వనరులు ఉన్నాయో లేదో నిర్ధారించుకోండి (RAM/GPU మెమరీ)
+3. పరీక్ష కోసం చిన్న మోడల్‌ను ఉపయోగించడాన్ని పరిగణించండి
 
 **మెమరీ సమస్యలు**:  
 ```cmd
@@ -246,18 +246,18 @@ docker restart open-webui
 **డెవలప్‌మెంట్ వర్క్‌ఫ్లో**:  
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## ప్రొడక్షన్ డిప్లాయ్‌మెంట్
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -288,7 +288,7 @@ docker run -d \
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -351,6 +351,6 @@ docker rmi ghcr.io/open-webui/open-webui:main
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

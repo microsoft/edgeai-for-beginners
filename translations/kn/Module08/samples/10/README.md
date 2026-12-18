@@ -69,28 +69,28 @@
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
 ### ವ್ಯವಸ್ಥೆ ಅಗತ್ಯಗಳು
-- **Python**: 3.9+ asyncio ಬೆಂಬಲದೊಂದಿಗೆ
-- **Node.js**: v18+ (ಜಾವಾಸ್ಕ್ರಿಪ್ಟ್ ಇಂಟಿಗ್ರೇಶನ್‌ಗಳಿಗೆ)
+- **Python**: asyncio ಬೆಂಬಲದೊಂದಿಗೆ 3.11–3.13
+- **Node.js**: v18+ (JavaScript ಸಂಯೋಜನೆಗಳಿಗಾಗಿ)
 - **ಮೆಮೊರಿ**: 12GB+ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ
-- **ಸಂಗ್ರಹಣೆ**: ಮಾದರಿಗಳು ಮತ್ತು ಟೂಲ್ಸ್‌ಗಾಗಿ 10GB+
+- **ಸಂಗ್ರಹಣೆ**: ಮಾದರಿಗಳು ಮತ್ತು ಸಾಧನಗಳಿಗಾಗಿ 10GB+
 
 ### ಮೂಲ ಅವಲಂಬನೆಗಳು
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
 ### ಫ್ರೇಮ್ವರ್ಕ್-ನಿರ್ದಿಷ್ಟ ಅವಲಂಬನೆಗಳು
 ```bash
-# ಲಾಂಗ್‌ಚೈನ್ ಏಕೀಕರಣ
-pip install langchain-openai langchain-community
+# LangChain integration
+pip install langchain-openai
 
-# ಸೆಮ್ಯಾಂಟಿಕ್ ಕರ್ಣಲ್ ಏಕೀಕರಣ
+# Semantic Kernel integration  
 pip install semantic-kernel
 
-# ವೆಬ್ ಫ್ರೇಮ್ವರ್ಕ್ ಏಕೀಕರಣ
+# Web framework integration
 pip install fastapi uvicorn streamlit gradio
 
-# ಅಭಿವೃದ್ಧಿ ಸಾಧನಗಳು
+# Development tools
 pip install jupyter ipywidgets
 ```
 
@@ -100,17 +100,17 @@ pip install jupyter ipywidgets
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
-# ಸರಳ ವಿಶ್ಲೇಷಣಾ ಸಾಧನವನ್ನು ರಚಿಸಿ
+# Create a simple analysis tool
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
     pass
 
-# ಸಾಧನವನ್ನು ನೋಂದಾಯಿಸಿ ಮತ್ತು ಬಳಸಿ
+# Register and use the tool
 registry = FoundryToolRegistry()
 await registry.register(analyze_code)
 
@@ -125,11 +125,11 @@ result = await registry.call("code_analyzer", {
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
 
-# ಲಾಂಗ್‌ಚೈನ್-ಸಮ್ಮತ ಸಾಧನವನ್ನು ರಚಿಸಿ
+# Create LangChain-compatible tool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# ಲಾಂಗ್‌ಚೈನ್ ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಬಳಸಿ
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಬಳಸುತ್ತದೆ
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. REST API ಇಂಟಿಗ್ರೇಶನ್
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -248,18 +252,18 @@ async def summarize_content(
 ) -> Dict[str, Any]:
     """Summarize content using Foundry Local model."""
     
-    # ಡೆಕೊರೇಟರ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ವಹಿಸುತ್ತದೆ:
-    # - ಪ್ಯಾರಾಮೀಟರ್ ಮಾನ್ಯತೆ
-    # - ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಕ್ಲೈಂಟ್ ಸೆಟಪ್
-    # - ದೋಷ ನಿರ್ವಹಣೆ ಮತ್ತು ಲಾಗಿಂಗ್
-    # - ಪ್ರತಿಕ್ರಿಯೆ ಸ್ವರೂಪೀಕರಣ
+    # The decorator automatically handles:
+    # - Parameter validation
+    # - Foundry Local client setup
+    # - Error handling and logging
+    # - Response formatting
     
     system_prompt = f"""
     Summarize the following content into {max_points} key points.
     Use {style} format for the summary.
     """
     
-    # ಇದು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಫೌಂಡ್ರಿ ಲೋಕಲ್‌ಗೆ ಮಾರ್ಗದರ್ಶನ ಮಾಡಲಾಗುತ್ತದೆ
+    # This gets automatically routed to Foundry Local
     return {
         "summary": "Generated summary here...",
         "points": max_points,
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -292,19 +296,19 @@ class CodeAnalysisTool(BaseFoundryTool):
     async def execute(self, code: str, language: str, analysis_type: str = "full") -> Dict[str, Any]:
         """Execute code analysis."""
         
-        # ಕ್ಯಾಶೆ ಪರಿಶೀಲಿಸಿ
+        # Check cache
         cache_key = f"{hash(code)}_{language}_{analysis_type}"
         if cache_key in self.analysis_cache:
             return self.analysis_cache[cache_key]
         
-        # ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಬಳಸಿ ವಿಶ್ಲೇಷಣೆ ಮಾಡಿ
+        # Perform analysis using Foundry Local
         result = await self.foundry_call({
             "system_prompt": f"Analyze this {language} code for {analysis_type} analysis",
             "user_prompt": f"Code to analyze:\n\n```{language}\n{code}\n```",
             "max_tokens": 1000
         })
         
-        # ಫಲಿತಾಂಶವನ್ನು ಪ್ರಕ್ರಿಯೆ ಮಾಡಿ ಮತ್ತು ಕ್ಯಾಶೆ ಮಾಡಿ
+        # Process and cache result
         analysis_result = self.process_analysis_result(result, analysis_type)
         self.analysis_cache[cache_key] = analysis_result
         
@@ -312,7 +316,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     def process_analysis_result(self, raw_result: str, analysis_type: str) -> Dict[str, Any]:
         """Process the raw analysis result into structured data."""
-        # ಇಲ್ಲಿ ಅನುಷ್ಠಾನ
+        # Implementation here
         pass
 ```
 
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -333,7 +337,7 @@ async def generate_code(
 ) -> AsyncGenerator[Dict[str, Any], None]:
     """Generate code with streaming responses."""
     
-    # ಮೆಟಾಡೇಟಾವನ್ನು ಮೊದಲು ನೀಡಿರಿ
+    # Yield metadata first
     yield {
         "type": "metadata",
         "language": language,
@@ -341,7 +345,7 @@ async def generate_code(
         "estimated_lines": 50
     }
     
-    # ಸ್ಟ್ರೀಮ್ ಕೋಡ್ ಉತ್ಪಾದನೆ
+    # Stream code generation
     async for chunk in foundry_stream({
         "prompt": f"Generate {language} code: {specification}",
         "stream": True
@@ -352,7 +356,7 @@ async def generate_code(
             "complete": chunk.finish_reason is not None
         }
     
-    # ಅಂತಿಮ ಫಲಿತಾಂಶವನ್ನು ನೀಡಿರಿ
+    # Yield final result
     if include_tests:
         async for test_chunk in foundry_stream({
             "prompt": f"Generate unit tests for the above {language} code",
@@ -369,68 +373,59 @@ async def generate_code(
 
 ### ಲ್ಯಾಂಗ್‌ಚೈನ್ ಇಂಟಿಗ್ರೇಶನ್
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
-# ಫೌಂಡ್ರಿ ಚಾಲಿತ ಟೂಲ್ಕಿಟ್ ರಚಿಸಿ
+# Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# ಫೌಂಡ್ರಿ ಟೂಲ್ಸ್‌ನೊಂದಿಗೆ ಏಜೆಂಟ್ ರಚಿಸಿ
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # LLM ಆಗಿ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಬಳಸುತ್ತದೆ
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
-# ಏಜೆಂಟ್ ಅನ್ನು ಬಳಸಿ
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+# Use the agent
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### ಸೆಮ್ಯಾಂಟಿಕ್ ಕರ್ಣಲ್ ಇಂಟಿಗ್ರೇಶನ್
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
 
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್‌ನೊಂದಿಗೆ ಕರ್ಣಲ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
+# Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# ಚಾಟ್ ಸೇವೆಯಾಗಿ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಸೇರಿಸಿ
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
-# ಫೌಂಡ್ರಿ ಪ್ಲಗಿನ್ ಅನ್ನು ರಚಿಸಿ ಮತ್ತು ಸೇರಿಸಿ
+# Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
-# ಸೆಮ್ಯಾಂಟಿಕ್ ಕರ್ಣಲ್ ವರ್ಕ್‌ಫ್ಲೋಗಳಲ್ಲಿ ಬಳಸಿ
+# Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -659,15 +654,15 @@ from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
     health_check_interval=30
 )
 
-# ಪೂಲ್‌ನೊಂದಿಗೆ ಸಾಧನ ರಿಜಿಸ್ಟ್ರಿಯನ್ನು ಸಂರಚಿಸಿ
+# Configure tool registry with pool
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
@@ -781,6 +776,6 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ತಪ್ಪುಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,15 +1,15 @@
-# Kadi ya Marejeleo ya Haraka - Sampuli za Warsha
+# Kadi ya Marejeleo ya Haraka ya Sampuli za Warsha
 
-**Imesasishwa Mwisho**: Oktoba 8, 2025
+**Ilisasishwa Mwisho**: Oktoba 8, 2025
 
 ---
 
-## 🚀 Kuanza Haraka
+## 🚀 Anza Haraka
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -24,49 +24,52 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ## 📂 Muhtasari wa Sampuli
 
 | Kipindi | Sampuli | Kusudi | Muda |
-|---------|---------|--------|------|
-| 01 | `chat_bootstrap.py` | Mazungumzo ya msingi + utiririshaji | ~30s |
-| 02 | `rag_pipeline.py` | RAG na embeddings | ~45s |
-| 02 | `rag_eval_ragas.py` | Tathmini ya RAG | ~60s |
-| 03 | `benchmark_oss_models.py` | Upimaji wa mifano | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Mfumo wa mawakala wengi | ~60s |
-| 06 | `models_router.py` | Uelekezaji wa nia | ~45s |
-| 06 | `models_pipeline.py` | Njia ya hatua nyingi | ~60s |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Gumzo la msingi + utiririshaji | ~sekunde 30 |
+| 02 | `rag_pipeline.py` | RAG yenye embeddings | ~sekunde 45 |
+| 02 | `rag_eval_ragas.py` | Tathmini ya RAG | ~sekunde 60 |
+| 03 | `benchmark_oss_models.py` | Ulinganishaji wa modeli | ~dakika 2 |
+| 04 | `model_compare.py` | SLM dhidi ya LLM | ~sekunde 45 |
+| 05 | `agents_orchestrator.py` | Mfumo wa mawakala wengi | ~sekunde 60 |
+| 06 | `models_router.py` | Uelekezaji wa dhamira | ~sekunde 45 |
+| 06 | `models_pipeline.py` | Mchakato wa hatua nyingi | ~sekunde 60 |
 
 ---
 
-## 🛠️ Vigezo vya Mazingira
+## 🛠️ Vigeu vya Mazingira
 
 ### Muhimu
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### Maalum kwa Kipindi
+### Mahususi kwa Kipindi
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Uthibitishaji na Upimaji
+## ✅ Uthibitishaji na Majaribio
 
 ```bash
 # Validate syntax and imports
@@ -98,35 +101,35 @@ python scripts/test_samples.py --verbose
 ### Hitilafu ya Muunganisho
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Hitilafu ya Uingizaji
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Mfano Haujapatikana
+### Modeli Haipatikani
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Utendaji Polepole
+### Utendaji wa Polepole
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,9 +137,9 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 Mifumo ya Kawaida
+## 📖 Miundo ya Kawaida
 
-### Mazungumzo ya Msingi
+### Gumzo la Msingi
 ```python
 from workshop_utils import chat_once
 
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### Kupata Mteja
+### Pata Mteja
 ```python
 from workshop_utils import get_client
 
@@ -158,13 +161,13 @@ manager, client, model_id = get_client(
 )
 ```
 
-### Kushughulikia Hitilafu
+### Utunzaji wa Hitilafu
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -183,37 +186,38 @@ for chunk in stream:
 
 ---
 
-## 📊 Uchaguzi wa Mfano
+## 📊 Uteuzi wa Modeli
 
-| Mfano | Ukubwa | Bora Kwa | Kasi |
-|-------|-------|----------|------|
+| Modeli | Ukubwa | Inafaa kwa | Kasi |
+|-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | Uainishaji wa haraka | ⚡⚡⚡ |
 | `qwen2.5-coder-0.5b` | 0.5B | Uzalishaji wa haraka wa msimbo | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Uandishi wa ubunifu | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Msimbo, urekebishaji | ⚡⚡ |
-| `phi-4-mini` | 4B | Jumla ya jumla | ⚡⚡ |
-| `qwen2.5-7b` | 7B | Ufikiri wa hali ngumu | ⚡ |
+| `qwen3-1.7b` | 1.7B | Uandishi bunifu | ⚡⚡ |
+| `phi-3.5-mini` | 3.5B | Msimbo, urekebishaji wa msimbo | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | Matumizi ya jumla, muhtasari | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Matumizi ya jumla, muhtasari | ⚡⚡ |
+| `qwen2.5-7b` | 7B | Uwezo changamano wa kufikiri | ⚡ |
 
 ---
 
 ## 🔗 Rasilimali
 
-- **SDK Docs**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Hati za SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Marejeleo ya Haraka**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Vidokezo
 
-1. **Hifadhi wateja**: `workshop_utils` inahifadhi kwa ajili yako
-2. **Tumia mifano midogo**: Anza na `qwen2.5-0.5b` kwa majaribio
-3. **Wezesha takwimu za matumizi**: Weka `SHOW_USAGE=1` kufuatilia tokeni
-4. **Usindikaji wa kundi**: Shughulikia maelekezo mengi mfululizo
-5. **Punguza max_tokens**: Inapunguza muda wa kusubiri kwa majibu ya haraka
+1. **Weka wateja kwenye akiba**: `workshop_utils` huwahifadhi kwenye akiba kwa ajili yako
+2. **Tumia modeli ndogo**: Anza na `qwen3-0.6b` kwa majaribio
+3. **Wezesha takwimu za matumizi**: Weka `SHOW_USAGE=1` ili kufuatilia tokeni
+4. **Uchakataji wa kundi**: Chakata vidokezo vingi mfululizo
+5. **Punguza max_tokens max_tokens**: Hupunguza ucheleweshaji kwa majibu ya haraka
 
 ---
 
-## 🎯 Mifumo ya Sampuli
+## 🎯 Mitiririko ya Kazi ya Sampuli
 
 ### Jaribu Kila Kitu
 ```bash
@@ -221,15 +225,15 @@ python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Pima Mifano
+### Linganisha Modeli
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### Njia ya RAG
+### Mchakato wa RAG
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Msaada wa Haraka**: Endesha sampuli yoyote kwa `--help` kutoka kwenye saraka ya `samples` au angalia docstring:
+**Msaada wa Haraka**: Endesha sampuli yoyote kwa kutumia `--help` kutoka kwenye `samples` saraka au angalia docstring:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Sampuli zote zimesasishwa Oktoba 2025 na mbinu bora za Foundry Local SDK** ✨
+**Sampuli zote zilisasaishwa Oktoba 2025 kwa kufuata mbinu bora za Foundry Local SDK** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

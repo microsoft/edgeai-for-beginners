@@ -10,7 +10,7 @@
 
 ## نظرة عامة
 
-مجموعة أدوات الذكاء الاصطناعي لـ Visual Studio Code هي إضافة قوية تُبسط تطوير الوكيل وإنشاء تطبيقات الذكاء الاصطناعي. توفر المجموعة إمكانيات شاملة لاستكشاف وتقييم ونشر نماذج الذكاء الاصطناعي من مجموعة واسعة من المزودين — بما في ذلك Anthropic وOpenAI وGitHub وGoogle — مع دعم تشغيل النماذج محليًا باستخدام ONNX وOllama.
+مجموعة أدوات الذكاء الاصطناعي لـ Visual Studio Code هي إضافة قوية تُبسّط تطوير الوكلاء وإنشاء تطبيقات الذكاء الاصطناعي. توفر مجموعة الأدوات إمكانات شاملة لاستكشاف نماذج الذكاء الاصطناعي وتقييمها ونشرها من موفّرين مثل Microsoft Foundry Models وAnthropic وOpenAI وGoogle، مع دعم تشغيل النماذج محليًا باستخدام ONNX وOllama.
 
 ما يميز مجموعة أدوات الذكاء الاصطناعي هو نهجها الشامل لدورة حياة تطوير الذكاء الاصطناعي بأكملها. وعلى عكس أدوات التطوير التقليدية التي تركز على جوانب منفردة، توفر مجموعة الأدوات بيئة متكاملة تغطي اكتشاف النماذج، والتجريب، وتطوير الوكلاء، والتقييم، والنشر — كلها ضمن بيئة VS Code المألوفة.
 
@@ -53,10 +53,10 @@
 ## الميزات الرئيسية لتطوير الذكاء الاصطناعي على الحافة
 
 ### 1. كتالوج النماذج واكتشافها
-- **دعم مزودين متعددين**: تصفح والوصول إلى نماذج الذكاء الاصطناعي من Anthropic وOpenAI وGitHub وGoogle وغيرهم
-- **تكامل النماذج المحلية**: اكتشاف مبسط لنماذج ONNX وOllama للنشر على الحافة
-- **نماذج GitHub**: تكامل مباشر مع استضافة النماذج في GitHub للوصول المبسط
-- **مقارنة النماذج**: مقارنة النماذج جنبًا إلى جنب لإيجاد التوازن الأمثل مع قيود أجهزة الحافة
+- **دعم مزوّدين متعددين**: استعرض نماذج الذكاء الاصطناعي من Microsoft Foundry Models وAnthropic وOpenAI وGoogle ومزوّدين آخرين، وتمكّن من الوصول إليها
+- **التكامل مع النماذج المحلية**: تبسيط اكتشاف نماذج ONNX وOllama للنشر على الأجهزة الطرفية
+- **Microsoft Foundry Models**: اتصل بالنماذج المنشورة باستخدام نقطة نهاية مشروع Foundry ومفتاح API أو مصادقة Microsoft Entra
+- **مقارنة النماذج**: قارن النماذج جنبًا إلى جنب للعثور على التوازن الأمثل لقيود الأجهزة الطرفية
 
 ### 2. ملعب التفاعل
 - **بيئة اختبار تفاعلية**: تجارب سريعة مع قدرات النموذج في بيئة مراقبة
@@ -190,11 +190,11 @@
 - **أدوات تسريع الأجهزة**: CUDA، OpenVINO، أو معجلات خاصة بالمنصة
 
 ### الإعداد الأولي
-1. **تفعيل الإضافة**: افتح VS Code وتحقق من ظهور مجموعة أدوات الذكاء الاصطناعي في شريط النشاط
-2. **إعداد موفر النماذج**: قم بتكوين الوصول إلى GitHub، OpenAI، Anthropic، أو مزودين آخرين للنماذج
-3. **البيئة المحلية**: إعداد بيئة بايثون وتثبيت الحزم المطلوبة
-4. **تسريع الأجهزة**: تكوين تسريع GPU/NPU إذا كان متاحًا
-5. **تكامل MCP**: إعداد خوادم بروتوكول سياق النموذج إذا لزم الأمر
+1. **تنشيط الامتداد**: افتح VS Code وتحقق من ظهور AI Toolkit في شريط النشاط
+2. **إعداد موفّر النماذج**: تكوين الوصول إلى Microsoft Foundry Models وOpenAI وAnthropic أو موفّري نماذج آخرين
+3. **البيئة المحلية**: إعداد بيئة Python وتثبيت الحزم المطلوبة
+4. **تسريع الأجهزة**: تكوين GPU/تسريع NPU إذا كان متاحًا
+5. **تكامل MCP**: إعداد خوادم Model Context Protocol عند الحاجة
 
 ### قائمة تحقق الإعداد لأول مرة
 - [ ] تم تثبيت وتفعيل إضافة مجموعة أدوات الذكاء الاصطناعي
@@ -208,27 +208,64 @@
 
 ### دليل البدء السريع
 
-نوصي بالبدء بالنماذج المستضافة من GitHub لأكثر تجربة مُبسطة:
+يُعد Microsoft Foundry Models المسار الموصى به للنماذج السحابية في هذا الدليل. أُوقفت GitHub Models في 30 يوليو 2026، لذا لم تعد ساحة التجربة والكتالوج وواجهة استدلال API متاحة. استخدم نقطة نهاية مشروع Foundry ومفتاح API أو مصادقة Microsoft Entra بدلًا من ذلك.
 
-1. **التثبيت**: اتبع [دليل التثبيت](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) لإعداد مجموعة أدوات الذكاء الاصطناعي لجهازك
-2. **اكتشاف النماذج**: من عرض شجرة الإضافة، اختر **CATALOG > Models** لاستكشاف النماذج المتاحة
-3. **نماذج GitHub**: ابدأ بالنماذج المستضافة على GitHub للحصول على تكامل مثالي
-4. **اختبار في الملعب**: من أي بطاقة نموذج، اختر **Try in Playground** لبدء التجربة مع قدرات النموذج
+1. **التثبيت**: اتبع [دليل التثبيت](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) لإعداد AI Toolkit على جهازك
+2. **استكشاف النماذج**: من عرض شجرة الامتدادات، اختر **الكتالوج > النماذج** لاستكشاف النماذج المتاحة
+3. **الاتصال بـ Foundry**: في عرض الدردشة، اختر **إدارة نماذج اللغة**, اختر **إضافة نماذج** > **Azure**, وأدخل نقطة نهاية مشروع Foundry ومفتاح API كما هو موضح في دليل الترحيل.
+4. **الاختبار في ساحة اللعب**: من بطاقة أي نموذج، اختر **جرّب في ساحة اللعب** لبدء تجربة إمكانات النموذج
+
+يختلف عنوان URL لنقطة نهاية مشروع Foundry عن عنوان URL لنقطة نهاية المورد المتوافقة مع OpenAI. وتكون نقطة نهاية المشروع على الشكل `https://<resource>.services.ai.azure.com/api/projects/<project>` ويُستخدم مع SDK الخاص بمشروع Foundry. أما OpenAI SDK فيتصل بدلًا من ذلك بـ `https://<resource>.openai.azure.com/openai/v1/`.
+
+على سبيل المثال، يمكن لـ SDK لمشروع Foundry استخدام مصادقة Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+بالنسبة إلى التطبيقات التي تستخدم OpenAI SDK مباشرةً، اضبط `model` على اسم النشر. اضبط `AZURE_INFERENCE_CREDENTIAL` على مفتاح واجهة Foundry، أو استخدم بدلاً من ذلك موفّر رموز Microsoft Entra.
+
+**سياسة مراجعة النشر:** تتطلب هذه المراجعة فترة تشغيل متبقية لا تقل عن ثمانية أشهر اعتبارًا من 12 ديسمبر 2026. لا تنشر إلا نموذج Microsoft Foundry محددًا بدقة من GA/الإصدار/والعرض/والمنطقة عندما تُظهر أدلة دورة الحياة الرسمية أنه لن يتم إيقافه قبل 12 أغسطس 2027. تحقّق من [الجدول المباشر لتقاعد نماذج Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) و [توفر المنطقة](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). لا يثبت تاريخ تقاعد يلي الموعد النهائي وجود تاريخ إيقاف لاحق. إذا لم تثبت المصادر فترة التشغيل المتبقية المطلوبة، فاترك النشر عنصرًا نائبًا ولا تدّعِ الامتثال.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+يحافظ هذا على سير العمل المألوف لمجموعة أدوات تطوير البرامج (SDK) من OpenAI: إذ تحدد نقطة نهاية المورد مورد Foundry، ويوفر متغير البيئة المفتاح، بينما `model` يحدد اسم النشر. للاطلاع على تفاصيل الترحيل، راجع [الترحيل من GitHub Models إلى Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [البدء باستخدام مجموعة أدوات تطوير البرامج (SDK) من Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)، و [الترحيل إلى مجموعة أدوات تطوير البرامج (SDK) من OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### تطوير الذكاء الاصطناعي على الحافة خطوة بخطوة
 
 #### الخطوة 1: استكشاف النموذج واختياره
-1. افتح عرض مجموعة أدوات الذكاء الاصطناعي في شريط نشاط VS Code
-2. تصفح كتالوج النماذج للعثور على نماذج مناسبة للنشر على الحافة
-3. صنّف حسب المزود (GitHub، ONNX، Ollama) بناءً على متطلبات الحافة الخاصة بك
-4. استخدم **Try in Playground** لاختبار قدرات النموذج فورًا
+1. افتح طريقة عرض AI Toolkit في شريط الأنشطة في VS Code
+2. استعرض كتالوج النماذج للعثور على نماذج مناسبة للنشر على الأجهزة الطرفية
+3. صفِّ حسب موفّر الخدمة (Microsoft Foundry Models وONNX وOllama) بناءً على متطلباتك للأجهزة الطرفية
+4. استخدم **جرّبه في ساحة اللعب** لاختبار إمكانات النموذج فورًا
 
 #### الخطوة 2: تطوير الوكيل
 1. استخدم **منشئ المطالبات (الوكيل)** لإنشاء وكلاء ذكاء اصطناعي محسنين للحافة
 2. أنشئ مطالبات بدء باستخدام أوصاف اللغة الطبيعية
 3. كرر وحسّن المطالبات بناءً على استجابات النموذج
 4. دمج أدوات MCP لتعزيز قدرات الوكلاء
-
 
 #### الخطوة 3: الاختبار والتقييم
 1. استخدم **التشغيل بالجملة** لاختبار مطالبات متعددة عبر النماذج المختارة
@@ -260,8 +297,9 @@
 المتطلبات الأساسية
 
 - Visual Studio Code
-- أدوات الذكاء الاصطناعي لـ Visual Studio Code
-- رمز وصول شخصي دقيق النطاق (PAT) على GitHub
+- مجموعة أدوات الذكاء الاصطناعي لـ Visual Studio Code
+- نقطة نهاية مشروع Microsoft Foundry
+- مفتاح API لـ Foundry أو المصادقة باستخدام Microsoft Entra
 - Foundry Local
 
 ## أفضل ممارسات تطوير الذكاء الاصطناعي على الحافة
@@ -359,10 +397,15 @@
 ## الموارد والخطوات التالية
 
 ### التوثيق الرسمي
-- [توثيق مطوري أدوات الذكاء الاصطناعي](https://aka.ms/AIToolkit/doc)
+- [وثائق المطوّرين لمجموعة أدوات الذكاء الاصطناعي](https://aka.ms/AIToolkit/doc)
 - [دليل التثبيت والإعداد](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [توثيق تطبيقات VS Code الذكية](https://code.visualstudio.com/docs/intelligentapps)
-- [توثيق بروتوكول سياق النموذج (MCP)](https://modelcontextprotocol.io/)
+- [وثائق التطبيقات الذكية في VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [الترحيل من نماذج GitHub إلى نماذج Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [نقاط نهاية نماذج Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [جدول إيقاف نماذج Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [الترحيل من Azure AI Inference SDK إلى OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [ابدأ باستخدام Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [بروتوكول سياق النموذج (MCP) الوثائق](https://modelcontextprotocol.io/)
 
 ### المجتمع والدعم
 - [مستودع أدوات الذكاء الاصطناعي على GitHub](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@
 
 ## الخلاصة
 
-تمثل أدوات الذكاء الاصطناعي لـ Visual Studio Code منصة شاملة لتطوير الذكاء الاصطناعي الحديث، توفر قدرات تطوير الوكلاء المبسطة والتي هي ذات قيمة خاصة لتطبيقات الذكاء الاصطناعي على الحافة. مع كتالوجها الموسع للنماذج التي تدعم مزودين مثل Anthropic وOpenAI وGitHub وGoogle، جنبًا إلى جنب مع التنفيذ المحلي عبر ONNX وOllama، تقدم الأدوات المرونة اللازمة لسيناريوهات النشر المتنوعة على الحافة.
+تمثّل AI Toolkit for Visual Studio Code منصة شاملة لتطوير الذكاء الاصطناعي الحديث، إذ توفر إمكانات مبسطة لتطوير الوكلاء، وهي قيّمة بشكل خاص لتطبيقات الذكاء الاصطناعي الطرفي. وبفضل كتالوج النماذج الذي يدعم مزودين مثل Microsoft Foundry Models وAnthropic وOpenAI وGoogle، إلى جانب التنفيذ المحلي عبر ONNX وOllama، توفر مجموعة الأدوات المرونة اللازمة لمختلف سيناريوهات النشر الطرفي.
 
 يكمن قوة الأدوات في نهجها المتكامل — من اكتشاف النماذج والتجريب في الملعب إلى تطوير الوكلاء المعقد باستخدام منشئ المطالبات، والقدرات الشاملة للتقييم، والتكامل السلس مع أدوات MCP. بالنسبة لمطوري الذكاء الاصطناعي على الحافة، يعني هذا إنشاء نماذج أولية سريعة واختبار الوكلاء قبل النشر على الحافة، مع القدرة على التكرار السريع والتحسين للبيئات المحدودة الموارد.
 

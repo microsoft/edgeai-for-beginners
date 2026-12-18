@@ -1,57 +1,57 @@
-# Kapitola 06: SLM Agentické Systémy: Komplexný Prehľad
+# Kapitola 06: Agentické systémy SLM: komplexný prehľad
 
-Oblasť umelej inteligencie prechádza zásadnou transformáciou, keď sa posúvame od jednoduchých chatbotov k sofistikovaným AI agentom poháňaným Malými Jazykovými Modelmi (SLM). Tento komplexný sprievodca skúma tri kľúčové aspekty moderných agentických systémov SLM: základné koncepty a stratégie nasadenia, schopnosti volania funkcií a revolučnú integráciu Model Context Protocol (MCP).
+Táto kapitola predstavuje agentov AI a malé jazykové modely (SLM) prostredníctvom troch lekcií: koncepty agentov a zdokumentovanú lokálnu integráciu, volanie funkcií a Model Context Protocol (MCP). Príklady rozlišujú medzi spustiteľným kódom v Pythone a koncepčnými porovnaniami, aby ste mohli každé API overiť podľa jeho aktuálnej dokumentácie.
 
-## [Sekcia 1: Základy AI Agentov a Malých Jazykových Modelov](./01.IntroduceAgent.md)
+## [Časť 1: Základy agentov AI a malých jazykových modelov](./01.IntroduceAgent.md)
 
-Prvá sekcia vytvára základné pochopenie AI agentov a Malých Jazykových Modelov, pričom rok 2025 označuje ako rok AI agentov po ére chatbotov v roku 2023 a boomu copilotov v roku 2024. Táto sekcia predstavuje **agentické AI systémy**, ktoré myslia, uvažujú, plánujú, používajú nástroje a vykonávajú úlohy s minimálnym zásahom človeka.
+Prvá časť predstavuje koncepty agentov, malé modely a kompromisy pri nasadzovaní na okrajových zariadeniach. Obsahuje jeden zdokumentovaný príklad v Pythone, ktorý využíva Microsoft Agent Framework s Foundry Local. Porovnania s inými prostrediami sú koncepčné, nejde o pokyny na inštaláciu ani o overené ukážky API.
 
-### Kľúčové Koncepty:
-- **Rámec Klasifikácie Agentov**: Od jednoduchých reflexných agentov po učiace sa agentov, poskytujúci komplexnú taxonómiu pre rôzne výpočtové scenáre
-- **Základy SLM**: Definovanie Malých Jazykových Modelov ako modelov s menej ako 10 miliardami parametrov, ktoré dokážu vykonávať praktické inferencie na spotrebiteľských zariadeniach
-- **Pokročilé Optimalizačné Strategie**: Pokrytie nasadenia vo formáte GGUF, techniky kvantizácie (Q4_K_M, Q5_K_S, Q8_0) a rámce optimalizované pre edge, ako Llama.cpp a Apple MLX
-- **Porovnanie SLM vs LLM**: Ukázanie 10-30× zníženia nákladov pri SLM, pričom si zachovávajú efektívnosť pre 70-80% typických úloh agentov
+### Preberané kľúčové koncepty:
+- **Koncepty agentov**: Ako modely, nástroje a aplikácie spolupracujú
+- **Základy SLM**: Ako veľkosť a schopnosti lokálneho modelu ovplyvňujú požiadavky na zariadenie
+- **Kompromisy pri nasadzovaní na okrajových zariadeniach**: Aspekty formátov modelov, hardvéru a lokálneho odvodzovania
+- **Zdokumentovaná integrácia**: Príklad v Pythone na pripojenie agenta k Foundry Local
 
-Sekcia končí praktickými stratégiami nasadenia pomocou Ollama, VLLM a riešení od Microsoftu pre edge, čím sa SLM stávajú budúcnosťou nákladovo efektívneho a súkromie zachovávajúceho nasadenia agentických AI.
+Lekcia opisuje ďalšie prístupy k prostrediam na koncepčnej úrovni. Netvrdí, že samotné lokálne spracovanie zaručuje súkromie, bezpečnosť ani fungovanie bez pripojenia.
 
-## [Sekcia 2: Volanie Funkcií v Malých Jazykových Modeloch](./02.FunctionCalling.md)
+## [Časť 2: Volanie funkcií v malých jazykových modeloch](./02.FunctionCalling.md)
 
-Druhá sekcia sa podrobne zaoberá **schopnosťami volania funkcií**, mechanizmom, ktorý transformuje statické jazykové modely na dynamické AI agenty schopné interakcie s reálnym svetom. Táto technická analýza pokrýva kompletný pracovný postup od detekcie zámeru po integráciu odpovedí.
+Druhá časť sa podrobne venuje **možnostiam volania funkcií**, — mechanizmu, ktorý premieňa statické jazykové modely na dynamických agentov AI schopných interakcie s reálnym svetom. Tento podrobný technický rozbor pokrýva celý pracovný postup od rozpoznania zámeru až po integráciu odpovede.
 
-### Hlavné Oblasti Implementácie:
-- **Systematický Pracovný Postup**: Detailné preskúmanie integrácie nástrojov, definície funkcií, detekcie zámeru, generovania JSON výstupu a externého vykonania
-- **Implementácie Špecifické pre Platformu**: Komplexné návody pre Phi-4-mini s Ollama, Qwen3 volanie funkcií a integráciu Microsoft Foundry Local
-- **Pokročilé Príklady**: Systémy spolupráce viacerých agentov, dynamický výber nástrojov a vzory integrácie pre podniky s komplexným spracovaním chýb
-- **Produkčné Úvahy**: Obmedzovanie rýchlosti, auditovanie, bezpečnostné opatrenia a stratégie optimalizácie výkonu
+### Kľúčové oblasti implementácie:
+- **Systematický pracovný postup**: Podrobný rozbor integrácie nástrojov, definovania funkcií, rozpoznávania zámeru, generovania výstupu JSON a externého vykonávania
+- **Integrácia s Foundry Local**: Príklad v Pythone využívajúci aktuálne SDK a formát požiadavky na volanie nástrojov kompatibilný s OpenAI
+- **Koncepčné vzory**: Príklady vlastných nástrojov, viacstupňových pracovných postupov a overovania na strane aplikácie
+- **Aspekty produkčného nasadenia**: Obmedzovanie počtu požiadaviek, protokolovanie auditov, bezpečnostné opatrenia a stratégie optimalizácie výkonu
 
-Táto sekcia poskytuje teoretické pochopenie aj praktické vzory implementácie, umožňujúce vývojárom budovať robustné systémy volania funkcií, ktoré zvládnu všetko od jednoduchých API volaní po komplexné viacstupňové pracovné postupy pre podniky.
+Lekcia rozlišuje spustiteľný príklad s Foundry Local od koncepčných integrácií alebo integrácií hostovaných externe, ktoré si vyžadujú vlastné aktuálne nastavenie balíkov a služieb.
 
-## [Sekcia 3: Integrácia Model Context Protocol (MCP)](./03.IntroduceMCP.md)
+## [Časť 3: Model Context Protocol (MCP) – integrácia](./03.IntroduceMCP.md)
 
-Posledná sekcia predstavuje **Model Context Protocol (MCP)**, revolučný rámec, ktorý štandardizuje, ako jazykové modely interagujú s externými nástrojmi a systémami. Táto sekcia ukazuje, ako MCP vytvára most medzi AI modelmi a reálnym svetom prostredníctvom dobre definovaných protokolov.
+Záverečná časť predstavuje **Model Context Protocol (MCP)**, otvorený štandard na prepájanie aplikácií AI s nástrojmi a údajmi. V príkladoch sa používa oficiálne Python SDK `mcp` vo verzii 2.3.0 a príklady pokrývajú prenosy stdio a aktuálny Streamable HTTP.
 
-### Hlavné Body Integrácie:
-- **Architektúra Protokolu**: Vrstvený dizajn systému pokrývajúci aplikačnú vrstvu, klienta LLM, klienta MCP a vrstvu spracovania nástrojov
-- **Podpora Viacerých Backendov**: Flexibilná implementácia podporujúca Ollama (lokálny vývoj) aj vLLM (produkcia) backendy
-- **Protokoly Pripojenia**: STDIO režim pre priamu komunikáciu procesov a SSE režim pre HTTP streamovanie
-- **Aplikácie v Reálnom Svete**: Automatizácia webu, spracovanie dát a príklady integrácie API s komplexným spracovaním chýb
+### Prehľad integrácie:
+- **Architektúra protokolu**: Hostitelia, klienti, servery a nástroje, zdroje a výzvy, ktoré sprístupňujú
+- **Aktuálny tok protokolu**: Metadáta zisťovania, bezstavové požiadavky HTTP POST a odpovede viazané na konkrétnu požiadavku
+- **Prenosy**: stdio pre lokálne podprocesy a Streamable HTTP na sieťový prístup; starý prenosový prúd GET je zastaraný
+- **Bezpečnosť**: Overovanie pôvodu, lokálne viazanie, autentifikácia, nedôveryhodný výstup nástrojov a izolované prostredie
 
-Integrácia MCP ukazuje, ako môžu byť SLM rozšírené o externé schopnosti, kompenzujúc ich menší počet parametrov prostredníctvom zvýšenej funkčnosti, pričom si zachovávajú výhody lokálneho nasadenia a efektívneho využívania zdrojov.
+MCP nezávisí od veľkosti modelu ani od poskytovateľa. Pripojenie servera automaticky nezaručuje bezpečnosť jeho nástrojov; hostiteľská aplikácia musí overovať výstupy a riadiť povolenia.
 
-## Strategické Dôsledky
+## Strategické dôsledky
 
-Tieto tri sekcie spoločne predstavujú komplexný rámec pre pochopenie a implementáciu agentických systémov SLM. Evolúcia od základných konceptov cez volanie funkcií až po integráciu MCP demonštruje jasnú cestu k demokratizovanému nasadeniu AI, kde:
+Tieto tri časti spolu postupujú od základov agentov cez volanie funkcií až po interoperabilitu prostredníctvom MCP:
 
-- **Efektivita sa stretáva so schopnosťou** vďaka optimalizovaným malým modelom
-- **Nákladová efektívnosť** umožňuje široké prijatie
-- **Štandardizované protokoly** zabezpečujú interoperabilitu
-- **Lokálne nasadenie** zachováva súkromie a znižuje latenciu
+- **Výber modelu** vyvažuje kvalitu plnenia úloh a obmedzenia zariadenia
+- **Nástroje riadené aplikáciou** môžu rozšíriť schopnosti modelu
+- **MCP** poskytuje spoločný protokol na prepájanie klientov a serverov
+- **Bezpečnostné opatrenia** zostávajú zodpovednosťou aplikácie a servera
 
-Tento pokrok predstavuje nielen technologický posun, ale aj zmenu paradigmy smerom k prístupnejším, efektívnejším a praktickejším AI systémom, ktoré dokážu efektívne fungovať v prostrediach s obmedzenými zdrojmi a zároveň poskytovať sofistikované agentické schopnosti.
-
-Kombinácia SLM s pokročilými stratégiami nasadenia, robustným volaním funkcií a štandardizovanými protokolmi integrácie nástrojov pozicionuje tieto systémy ako základ pre ďalšiu generáciu AI agentov, ktorí transformujú spôsob, akým interagujeme s umelou inteligenciou a využívame jej výhody naprieč odvetviami a aplikáciami.
+Lekcie využívajú zdokumentovanú lokálnu integráciu tam, kde je k dispozícii, a neoverené vzory kódu jasne označujú ako koncepčné. Pred prispôsobením príkladov aplikácii overte verzie balíkov, schopnosti modelu a bezpečnostné správanie.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

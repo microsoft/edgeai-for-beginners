@@ -43,11 +43,11 @@
 ## 준비물
 
 ### 소프트웨어 체크리스트 ✅
-- **Python 3.10+** (개발 언어)
-- **Ollama** (로컬에서 AI 모델 실행)
+- **Python 3.11+** (코딩 언어)
+- **Ollama** (컴퓨터에서 AI 모델 실행)
 - **VS Code** (코드 편집기)
-- **Python 확장기능** (VS Code를 더 똑똑하게)
-- **Git** (코드 다운로드용)
+- **Python Extension** (VS Code를 더 스마트하게)
+- **Git** (코드를 가져올 때 사용)
 
 ### 하드웨어 체크 💻
 - **실행 가능 여부**: 8GB RAM, 10GB 여유 공간 (작동하지만 느릴 수 있음)
@@ -58,13 +58,13 @@
 
 ### 1단계: Python 준비
 
-Python 3.10 이상이 설치되어 있는지 확인하세요:
+Python 3.11 이상이 설치되어 있는지 확인하세요:
 
 ```bash
 python --version
-# Python 3.10.x 이상을 표시해야 합니다
+# Should show Python 3.11.x or higher
 ```
-  
+
 Python이 없다면 무료인 [python.org](https://python.org)에서 다운로드하세요!
 
 ### 2단계: Ollama 설치 (AI 모델 러너)
@@ -76,7 +76,7 @@ Python이 없다면 무료인 [python.org](https://python.org)에서 다운로�
 ```bash
 ollama --version
 ```
-  
+
 ### 3단계: AI 뇌 다운로드 🧠
 
 Qwen-3-8B 모델을 다운로드할 차례입니다 (첫 AI 어시스턴트 고용하는 셈입니다):
@@ -84,7 +84,7 @@ Qwen-3-8B 모델을 다운로드할 차례입니다 (첫 AI 어시스턴트 고�
 ```bash
 ollama pull qwen3:8b
 ```
-  
+
 *몇 분 걸릴 수 있습니다. 커피 타임 딱 좋네요! ☕*
 
 ### 4단계: VS Code 설치
@@ -107,10 +107,19 @@ VS Code에서:
 필요한 모든 의존 패키지를 설치하세요:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
-  
+
 *Microsoft Agent Framework와 필수 패키지를 설치합니다. 처음 설치에는 시간이 걸리니 커피 한 잔 하세요! ☕*
+
+저장소 루트에서 이 명령을 실행하세요. requirements는 호환되는 Agent Framework
+및 Ollama Python 버전을 고정하며, DevUI와 Ollama 통합은 프리뷰 패키지입니다.
+복사 `WorkshopForAgentic/code/.env.example` 로 `WorkshopForAgentic/code/.env`
+그리고 설정 `OLLAMA_CHAT_MODEL_ID` 로 `qwen3:8b`. 이는 다음에 나와 있는
+[Ollama 모델 라이브러리](https://ollama.com/library/qwen3)입니다. 검색 예제에는
+또한 Ollama API 키가 필요합니다: `OLLAMA_API_KEY`웹 검색은 호스팅되는
+서비스이며, 채팅은 로컬에서 실행되더라도 검색 쿼리를 Ollama로 전송합니다.
+키를 커밋하지 마세요. 예제를 실행하기 전에 Ollama 서버를 시작하세요.
 
 ## 워크숍 안내
 
@@ -144,6 +153,6 @@ MIT 라이선스 — 멋진 작품을 만들고 공유하며 세상을 더 나�
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있음을 알려드립니다. 원문은 해당 언어의 원본 문서를 권위 있는 출처로 간주해야 합니다. 중요한 정보의 경우 전문 인간 번역을 권장합니다. 이 번역 사용으로 인한 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,113 +1,115 @@
-# Bab 02: Asas Model Bahasa Kecil
+# Bab 02: Asas Model Bahasa Kecil 
 
-Bab asas yang komprehensif ini menyediakan penerokaan penting tentang Model Bahasa Kecil (SLM), merangkumi prinsip teori, strategi pelaksanaan praktikal, dan penyelesaian penyebaran yang sedia untuk pengeluaran. Bab ini membina asas pengetahuan kritikal untuk memahami seni bina AI moden yang cekap dan penyebarannya secara strategik dalam pelbagai persekitaran pengkomputeran.
+Bab asas yang komprehensif ini memberikan penerokaan penting tentang Model Bahasa Kecil (SLM), merangkumi prinsip teori, strategi pelaksanaan praktikal dan penyelesaian penggunaan sedia produksi. Bab ini membina asas pengetahuan penting untuk memahami seni bina AI cekap moden dan penggunaannya secara strategik merentas pelbagai persekitaran pengkomputeran.
 
-## Seni Bina Bab dan Kerangka Pembelajaran Progresif
+## Seni Bina Bab dan Rangka Kerja Pembelajaran Berperingkat
 
 ### **[Bahagian 1: Asas Keluarga Model Microsoft Phi](./01.PhiFamily.md)**
-Bahagian pembukaan memperkenalkan keluarga model Phi yang inovatif dari Microsoft, menunjukkan bagaimana model yang padat dan cekap mencapai prestasi luar biasa sambil mengekalkan keperluan pengkomputeran yang jauh lebih rendah. Bahagian asas ini merangkumi:
+Bahagian pembukaan memperkenalkan keluarga model Phi Microsoft yang berwawasan, dan menunjukkan bagaimana model yang padat dan cekap mencapai prestasi luar biasa sambil mengurangkan keperluan pengkomputeran dengan ketara. Bahagian asas ini merangkumi:
 
-- **Evolusi Falsafah Reka Bentuk**: Penerokaan menyeluruh tentang pembangunan keluarga Phi dari Phi-1 hingga Phi-4, menekankan metodologi latihan "kualiti buku teks" yang revolusioner dan penskalaan semasa inferens
-- **Seni Bina Kecekapan Pertama**: Analisis terperinci tentang pengoptimuman kecekapan parameter, keupayaan integrasi multi-modal, dan pengoptimuman khusus perkakasan merentasi CPU, GPU, dan peranti tepi
-- **Keupayaan Khusus**: Liputan mendalam tentang varian khusus domain termasuk Phi-4-mini-reasoning untuk tugas matematik, Phi-4-multimodal untuk pemprosesan penglihatan-bahasa, dan Phi-3-Silica untuk penyebaran terbina dalam Windows 11
+- **Evolusi Falsafah Reka Bentuk**: Penerokaan menyeluruh tentang pembangunan keluarga Phi Microsoft, daripada Phi-1 hingga Phi-4, dengan penekanan pada metodologi latihan "kualiti buku teks" yang revolusioner dan penskalaan pada masa inferens
+- **Seni Bina yang Mengutamakan Kecekapan**: Analisis terperinci tentang pengoptimuman kecekapan parameter, keupayaan integrasi multimodal dan pengoptimuman khusus perkakasan merentas CPU, GPU dan peranti pinggir
+- **Keupayaan Khusus**: Liputan mendalam tentang varian model Phi, serta pengenalan berasingan kepada Phi Silica dan Windows API yang disokongnya
 
-Bahagian ini menetapkan prinsip asas bahawa kecekapan model dan keupayaan boleh wujud bersama melalui metodologi latihan inovatif dan pengoptimuman seni bina.
+Bahagian ini menetapkan prinsip asas bahawa kecekapan dan keupayaan model dapat wujud bersama melalui metodologi latihan yang inovatif dan pengoptimuman seni bina.
 
 ### **[Bahagian 2: Asas Keluarga Qwen](./02.QwenFamily.md)**
-Bahagian kedua beralih kepada pendekatan sumber terbuka yang komprehensif dari Alibaba, menunjukkan bagaimana model yang telus dan boleh diakses dapat mencapai prestasi kompetitif sambil mengekalkan fleksibiliti penyebaran. Fokus utama termasuk:
+Bahagian kedua memperkenalkan keluarga model Qwen Alibaba dan pelbagai pemberat yang tersedia. Semak lesen bagi varian model tertentu sebelum menggunakannya atau mengedarkannya semula. Bidang tumpuan utama termasuk:
 
-- **Kecemerlangan Sumber Terbuka**: Penerokaan menyeluruh tentang evolusi Qwen dari Qwen 1.0 hingga Qwen3, menekankan latihan berskala besar (36 trilion token) dan keupayaan pelbagai bahasa merentasi 119 bahasa
-- **Seni Bina Penalaran Lanjutan**: Liputan terperinci tentang keupayaan "mod berfikir" inovatif Qwen3, pelaksanaan campuran pakar, dan varian khusus untuk pengkodan (Qwen-Coder) dan matematik (Qwen-Math)
-- **Pilihan Penyebaran Boleh Skala**: Analisis mendalam tentang julat parameter dari 0.5B hingga 235B parameter, membolehkan senario penyebaran dari peranti mudah alih hingga kluster perusahaan
+- **Gambaran Keseluruhan Keluarga Model**: Pengenalan kepada generasi Qwen terpilih dan keupayaannya yang didokumenkan
+- **Seni Bina Penaakulan Lanjutan**: Liputan terperinci tentang keupayaan "mod berfikir" inovatif Qwen3, pelaksanaan campuran pakar dan varian khusus untuk pengekodan (Qwen-Coder) dan matematik (Qwen-Math)
+- **Pilihan Penggunaan Berskala**: Analisis mendalam tentang julat parameter daripada 0.5B hingga 235B, yang membolehkan senario penggunaan daripada peranti mudah alih hingga gugusan perusahaan
 
-Bahagian ini menekankan pendemokrasian teknologi AI melalui aksesibiliti sumber terbuka sambil mengekalkan ciri prestasi kompetitif.
+Bahagian ini menekankan pemilihan model, pilihan penggunaan dan kepentingan menyemak kad model serta lesen setiap varian.
 
 ### **[Bahagian 3: Asas Keluarga Gemma](./03.GemmaFamily.md)**
-Bahagian ketiga meneroka pendekatan komprehensif Google terhadap AI multimodal sumber terbuka, mempamerkan bagaimana pembangunan berasaskan penyelidikan dapat memberikan keupayaan AI yang boleh diakses tetapi berkuasa. Bahagian ini merangkumi:
+Bahagian ketiga memperkenalkan model berpemberat terbuka Gemma Google, yang tersedia di bawah Syarat Gemma Google. Bahagian ini merangkumi:
 
-- **Inovasi Berasaskan Penyelidikan**: Liputan menyeluruh tentang seni bina Gemma 3 dan Gemma 3n, menampilkan teknologi Per-Layer Embeddings (PLE) yang inovatif dan strategi pengoptimuman mudah alih
-- **Kecemerlangan Multimodal**: Penerokaan terperinci tentang integrasi penglihatan-bahasa, keupayaan pemprosesan audio, dan ciri panggilan fungsi yang membolehkan pengalaman AI yang menyeluruh
-- **Seni Bina Mudah Alih Pertama**: Analisis mendalam tentang pencapaian kecekapan revolusioner Gemma 3n, memberikan prestasi parameter 2B-4B yang efektif dengan jejak memori serendah 2-3GB
+- **Inovasi Berteraskan Penyelidikan**: Liputan menyeluruh tentang seni bina Gemma 3 dan Gemma 3n, yang menampilkan teknologi Terbenam Per Lapisan yang canggih (PLE) serta strategi pengoptimuman yang mengutamakan peranti mudah alih
+- **Kecemerlangan Multimodal**: Penerokaan terperinci tentang integrasi penglihatan-bahasa, keupayaan pemprosesan audio dan ciri panggilan fungsi yang membolehkan pengalaman AI menyeluruh
+- **Model Berorientasikan Peranti Mudah Alih**: Gambaran keseluruhan varian Gemma 3n dan peringatan untuk menyemak keperluan memori khusus masa jalan
 
-Bahagian ini menunjukkan bagaimana penyelidikan terkini dapat diterjemahkan kepada penyelesaian AI praktikal dan boleh diakses yang membolehkan kategori aplikasi baharu.
+Bahagian ini menunjukkan bagaimana penyelidikan termaju dapat diterjemahkan menjadi penyelesaian AI praktikal dan mudah diakses yang membolehkan kategori aplikasi baharu.
 
 ### **[Bahagian 4: Asas Keluarga BitNET](./04.BitNETFamily.md)**
-Bahagian keempat mempersembahkan pendekatan revolusioner Microsoft terhadap kuantisasi 1-bit, mewakili sempadan penyebaran AI yang sangat cekap. Bahagian lanjutan ini merangkumi:
+Bahagian keempat membentangkan pendekatan revolusioner Microsoft terhadap pengkuantitian 1-bit, yang mewakili barisan terdepan penggunaan AI yang amat cekap. Bahagian lanjutan ini merangkumi:
 
-- **Kuantisasi Revolusioner**: Penerokaan menyeluruh tentang kuantisasi 1.58-bit menggunakan berat ternari {-1, 0, +1}, mencapai kelajuan 1.37x hingga 6.17x dengan pengurangan tenaga 55-82%
-- **Kerangka Inferens Optimum**: Liputan terperinci tentang pelaksanaan bitnet.cpp dari [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), kernel khusus, dan pengoptimuman merentas platform yang memberikan peningkatan kecekapan yang belum pernah terjadi sebelumnya
-- **Kepimpinan AI Lestari**: Analisis mendalam tentang manfaat alam sekitar, keupayaan penyebaran yang didemokrasikan, dan senario aplikasi baharu yang didayakan oleh kecekapan yang melampau
+- **Pengkuantitian Revolusioner**: Penerokaan menyeluruh tentang pengkuantitian 1.58-bit menggunakan pemberat ternari {-1, 0, +1}, yang mencapai peningkatan kelajuan 1.37x hingga 6.17x dengan pengurangan tenaga sebanyak 55-82%
+- **Rangka Kerja Inferens Dioptimumkan**: Liputan terperinci tentang pelaksanaan bitnet.cpp daripada [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), kernel khusus dan pengoptimuman merentas platform yang memberikan peningkatan kecekapan belum pernah dicapai
+- **Kepimpinan AI Mampan**: Analisis mendalam tentang manfaat alam sekitar, keupayaan pendemokrasian penggunaan dan senario aplikasi baharu yang dibolehkan oleh kecekapan ekstrem
 
-Bahagian ini menunjukkan bagaimana teknik kuantisasi revolusioner dapat meningkatkan kecekapan AI secara dramatik sambil mengekalkan prestasi kompetitif.
+Bahagian ini menunjukkan bagaimana teknik pengkuantitian revolusioner dapat meningkatkan kecekapan AI dengan ketara sambil mengekalkan prestasi yang kompetitif.
 
 ### **[Bahagian 5: Asas Model Microsoft Mu](./05.mumodel.md)**
-Bahagian kelima meneroka model Mu yang inovatif dari Microsoft, direka khusus untuk penyebaran pada peranti dalam Windows. Bahagian khusus ini merangkumi:
+Bahagian kelima meneroka model Mu Microsoft yang berwawasan, direka khusus untuk penggunaan pada peranti dalam Windows. Bahagian khusus ini merangkumi:
 
-- **Seni Bina Peranti Pertama**: Penerokaan menyeluruh tentang model khusus peranti Microsoft yang terbina dalam peranti Windows 11
-- **Integrasi Sistem**: Analisis terperinci tentang integrasi mendalam Windows 11, mempamerkan bagaimana AI dapat meningkatkan fungsi sistem melalui pelaksanaan asli
-- **Reka Bentuk Pemeliharaan Privasi**: Liputan mendalam tentang operasi luar talian, pemprosesan tempatan, dan seni bina pertama privasi yang menyimpan data pengguna pada peranti
+- **Seni Bina yang Mengutamakan Peranti**: Penerokaan menyeluruh tentang model khusus pada peranti Microsoft yang terbina dalam peranti Windows 11
+- **Integrasi Sistem**: Analisis terperinci tentang integrasi mendalam dengan Windows 11, yang menunjukkan bagaimana AI dapat meningkatkan fungsi sistem melalui pelaksanaan natif
+- **Reka Bentuk yang Memelihara Privasi**: Liputan mendalam tentang operasi luar talian, pemprosesan setempat dan seni bina yang mengutamakan privasi, yang mengekalkan data pengguna pada peranti
 
-Bahagian ini menunjukkan bagaimana model khusus dapat meningkatkan fungsi sistem operasi Windows 11 sambil mengekalkan privasi dan prestasi.
+Bahagian ini memperkenalkan Phi Silica untuk pembangunan Windows. Ketersediaan dan pecutan bergantung pada versi Windows dan peranti yang disokong; rujuk dokumentasi rasmi sebelum memilih sasaran penggunaan.
 
 ### **[Bahagian 6: Asas Phi-Silica](./06.phisilica.md)**
-Bahagian penutup mengkaji Phi-Silica dari Microsoft, model bahasa yang sangat cekap yang terbina dalam Windows 11 untuk PC Copilot+ dengan perkakasan NPU. Bahagian lanjutan ini merangkumi:
+Bahagian penutup memperkenalkan Phi Silica Microsoft, iaitu model pada peranti yang tersedia melalui Windows AI APIs pada peranti yang disokong. Bahagian ini merangkumi:
 
-- **Metrik Kecekapan Luar Biasa**: Analisis komprehensif tentang keupayaan prestasi Phi-Silica yang luar biasa, memberikan 650 token sesaat dengan hanya penggunaan kuasa 1.5 watt
-- **Pengoptimuman NPU**: Penerokaan terperinci tentang seni bina khusus yang direka untuk Unit Pemprosesan Neural dalam PC Copilot+ Windows 11
-- **Integrasi Pembangun**: Liputan mendalam tentang integrasi Windows App SDK, teknik kejuruteraan prompt, dan amalan terbaik untuk melaksanakan Phi-Silica dalam aplikasi Windows 11
+- **Sokongan Peranti**: Cara menyemak keperluan Windows dan perkakasan semasa
+- **Prestasi**: Sebab ukuran bergantung pada peranti, beban kerja dan sama ada inferens menggunakan NPU atau GPU
+- **Integrasi Pembangun**: Pautan ke Windows AI API yang disokong dan contoh terkini
 
-Bahagian ini menetapkan sempadan seni bina model bahasa yang dioptimumkan perkakasan pada peranti, mempamerkan bagaimana seni bina model khusus yang digabungkan dengan perkakasan neural khusus dapat memberikan prestasi AI yang luar biasa pada peranti pengguna Windows 11.
+Bahagian ini merujuk dokumentasi Windows semasa dan bukannya menganggap kelajuan, angka kuasa atau permukaan API sebagai tetap.
 
-## Hasil Pembelajaran Komprehensif
+## Hasil Pembelajaran Menyeluruh
 
-Setelah menyelesaikan bab asas ini, pembaca akan mencapai penguasaan dalam:
+Setelah menamatkan bab asas ini, pembaca akan menguasai:
 
-1. **Pemahaman Seni Bina**: Pemahaman mendalam tentang falsafah reka bentuk SLM yang berbeza dan implikasinya untuk senario penyebaran
+1. **Pemahaman Seni Bina**: Pemahaman mendalam tentang falsafah reka bentuk SLM yang berbeza dan implikasinya terhadap senario penggunaan
 2. **Keseimbangan Prestasi-Kecekapan**: Keupayaan membuat keputusan strategik untuk memilih seni bina model yang sesuai berdasarkan kekangan pengkomputeran dan keperluan prestasi
-3. **Fleksibiliti Penyebaran**: Memahami pertukaran antara pengoptimuman proprietari (Phi), aksesibiliti sumber terbuka (Qwen), inovasi berasaskan penyelidikan (Gemma), dan kecekapan revolusioner (BitNET)
-4. **Perspektif Sedia Masa Depan**: Wawasan tentang trend yang muncul dalam seni bina AI yang cekap dan implikasinya untuk strategi penyebaran generasi akan datang
+3. **Fleksibiliti Penggunaan**: Membandingkan keupayaan model, keperluan perkakasan dan syarat lesen merentas keluarga Phi, Qwen, Gemma, BitNet dan μModel
+4. **Perspektif Sedia Masa Hadapan**: Pemahaman tentang trend baharu dalam seni bina AI cekap dan implikasinya terhadap strategi penggunaan generasi seterusnya
 
 ## Fokus Pelaksanaan Praktikal
 
-Bab ini mengekalkan orientasi praktikal yang kuat sepanjang, menampilkan:
+Bab ini mengekalkan orientasi praktikal yang kukuh sepanjang kandungannya, dengan merangkumi:
 
-- **Contoh Kod Lengkap**: Contoh pelaksanaan sedia pengeluaran untuk setiap keluarga model, termasuk prosedur penalaan halus, strategi pengoptimuman, dan konfigurasi penyebaran
-- **Penanda Aras Komprehensif**: Perbandingan prestasi terperinci merentasi seni bina model yang berbeza, termasuk metrik kecekapan, penilaian keupayaan, dan pengoptimuman kes penggunaan
-- **Keselamatan Perusahaan**: Pelaksanaan keselamatan gred pengeluaran, strategi pemantauan, dan amalan terbaik untuk penyebaran yang boleh dipercayai
-- **Integrasi Kerangka**: Panduan praktikal untuk integrasi dengan kerangka popular termasuk Hugging Face Transformers, vLLM, ONNX Runtime, dan alat pengoptimuman khusus
+- **Contoh Kod Lengkap**: Contoh pelaksanaan sedia produksi untuk setiap keluarga model, termasuk prosedur penalaan halus, strategi pengoptimuman dan konfigurasi penggunaan
+- **Penanda Aras Menyeluruh**: Perbandingan prestasi terperinci merentas seni bina model yang berbeza, termasuk metrik kecekapan, penilaian keupayaan dan pengoptimuman kes penggunaan
+- **Keselamatan Perusahaan**: Pelaksanaan keselamatan bertaraf produksi, strategi pemantauan dan amalan terbaik untuk penggunaan yang boleh dipercayai
+- **Integrasi Rangka Kerja**: Panduan praktikal untuk integrasi dengan rangka kerja popular termasuk Hugging Face Transformers, vLLM, ONNX Runtime dan alat pengoptimuman khusus
 
-## Peta Jalan Teknologi Strategik
+## Pelan Hala Tuju Teknologi Strategik
 
-Bab ini diakhiri dengan analisis yang berpandangan ke depan tentang:
+Bab ini diakhiri dengan analisis berorientasikan masa hadapan tentang:
 
-- **Evolusi Seni Bina**: Trend yang muncul dalam reka bentuk model yang cekap dan pengoptimuman
-- **Integrasi Perkakasan**: Kemajuan dalam pemecut AI khusus dan kesannya terhadap strategi penyebaran
-- **Pembangunan Ekosistem**: Usaha standardisasi dan penambahbaikan interoperabiliti merentasi keluarga model yang berbeza
-- **Adopsi Perusahaan**: Pertimbangan strategik untuk perancangan penyebaran AI organisasi
+- **Evolusi Seni Bina**: Trend baharu dalam reka bentuk dan pengoptimuman model cekap
+- **Integrasi Perkakasan**: Kemajuan dalam pemecut AI khusus dan kesannya terhadap strategi penggunaan
+- **Pembangunan Ekosistem**: Usaha penstandardan dan peningkatan kesalingoperasian merentas keluarga model yang berbeza
+- **Penggunaan Perusahaan**: Pertimbangan strategik untuk perancangan penggunaan AI organisasi
 
-## Senario Aplikasi Dunia Nyata
+## Senario Aplikasi Dunia Sebenar
 
-Setiap bahagian menyediakan liputan komprehensif tentang aplikasi praktikal:
+Setiap bahagian memberikan liputan menyeluruh tentang aplikasi praktikal:
 
-- **Pengkomputeran Mudah Alih dan Tepi**: Strategi penyebaran yang dioptimumkan untuk persekitaran yang terhad sumber
-- **Aplikasi Perusahaan**: Penyelesaian boleh skala untuk kecerdasan perniagaan, automasi, dan perkhidmatan pelanggan
-- **Teknologi Pendidikan**: AI yang boleh diakses untuk pembelajaran peribadi dan penjanaan kandungan
-- **Penyebaran Global**: Aplikasi AI pelbagai bahasa dan silang budaya
+- **Pengkomputeran Mudah Alih dan Pinggir**: Strategi penggunaan yang dioptimumkan untuk persekitaran dengan sumber terhad
+- **Aplikasi Perusahaan**: Penyelesaian berskala untuk risikan perniagaan, automasi dan perkhidmatan pelanggan
+- **Teknologi Pendidikan**: AI yang mudah diakses untuk pembelajaran diperibadikan dan penjanaan kandungan
+- **Penggunaan Global**: Aplikasi AI berbilang bahasa dan rentas budaya
 
 ## Piawaian Kecemerlangan Teknikal
 
-Bab ini menekankan pelaksanaan sedia pengeluaran melalui:
+Bab ini menekankan pelaksanaan sedia produksi melalui:
 
-- **Penguasaan Pengoptimuman**: Teknik kuantisasi lanjutan, pengoptimuman inferens, dan pengurusan sumber
-- **Pemantauan Prestasi**: Pengumpulan metrik yang komprehensif, sistem amaran, dan analitik prestasi
-- **Pelaksanaan Keselamatan**: Langkah keselamatan gred perusahaan, perlindungan privasi, dan kerangka pematuhan
-- **Perancangan Skalabiliti**: Strategi penskalaan mendatar dan menegak untuk memenuhi permintaan pengkomputeran yang semakin meningkat
+- **Penguasaan Pengoptimuman**: Teknik pengkuantitian lanjutan, pengoptimuman inferens dan pengurusan sumber
+- **Pemantauan Prestasi**: Pengumpulan metrik menyeluruh, sistem amaran dan analitik prestasi
+- **Pelaksanaan Keselamatan**: Langkah keselamatan bertaraf perusahaan, perlindungan privasi dan rangka kerja pematuhan
+- **Perancangan Kebolehskalaan**: Strategi penskalaan mendatar dan menegak untuk memenuhi permintaan pengkomputeran yang meningkat
 
-Bab asas ini berfungsi sebagai prasyarat penting untuk strategi penyebaran SLM lanjutan, membina pemahaman teori dan keupayaan praktikal yang diperlukan untuk pelaksanaan yang berjaya. Liputan yang komprehensif memastikan pembaca dilengkapi dengan baik untuk membuat keputusan seni bina yang bermaklumat dan melaksanakan penyelesaian AI yang kukuh dan cekap yang memenuhi keperluan organisasi khusus mereka sambil bersedia untuk perkembangan teknologi masa depan.
+Bab asas ini berfungsi sebagai prasyarat penting bagi strategi penggunaan SLM lanjutan, dengan membina pemahaman teori dan keupayaan praktikal yang diperlukan untuk pelaksanaan yang berjaya. Liputan menyeluruh ini memastikan pembaca bersedia membuat keputusan seni bina yang termaklum dan melaksanakan penyelesaian AI yang teguh serta cekap, memenuhi keperluan khusus organisasi mereka di samping bersedia menghadapi perkembangan teknologi pada masa hadapan.
 
-Bab ini merapatkan jurang antara penyelidikan AI terkini dan realiti penyebaran praktikal, menekankan bahawa seni bina SLM moden dapat memberikan prestasi luar biasa sambil mengekalkan kecekapan operasi, keberkesanan kos, dan kelestarian alam sekitar.
+Bab ini merapatkan jurang antara penyelidikan AI termaju dengan realiti penggunaan praktikal, sambil menekankan bahawa seni bina SLM moden dapat memberikan prestasi luar biasa sambil mengekalkan kecekapan operasi, keberkesanan kos dan kemampanan alam sekitar.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

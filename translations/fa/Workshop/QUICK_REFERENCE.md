@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -24,15 +24,15 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ## 📂 نمای کلی نمونه‌ها
 
 | جلسه | نمونه | هدف | زمان |
-|------|-------|------|------|
-| ۰۱ | `chat_bootstrap.py` | چت پایه + استریم | ~۳۰ ثانیه |
-| ۰۲ | `rag_pipeline.py` | RAG با تعبیه‌ها | ~۴۵ ثانیه |
-| ۰۲ | `rag_eval_ragas.py` | ارزیابی RAG | ~۶۰ ثانیه |
-| ۰۳ | `benchmark_oss_models.py` | ارزیابی مدل‌ها | ~۲ دقیقه |
-| ۰۴ | `model_compare.py` | مقایسه SLM و LLM | ~۴۵ ثانیه |
-| ۰۵ | `agents_orchestrator.py` | سیستم چند عاملی | ~۶۰ ثانیه |
-| ۰۶ | `models_router.py` | مسیریابی هدف | ~۴۵ ثانیه |
-| ۰۶ | `models_pipeline.py` | خط لوله چند مرحله‌ای | ~۶۰ ثانیه |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | گفت‌وگوی پایه + پخش جریانی | ~۳۰ ثانیه |
+| 02 | `rag_pipeline.py` | RAG با تعبیه‌ها | ~۴۵ ثانیه |
+| 02 | `rag_eval_ragas.py` | ارزیابی RAG | ~۶۰ ثانیه |
+| 03 | `benchmark_oss_models.py` | معیارسنجی مدل | ~۲ دقیقه |
+| 04 | `model_compare.py` | SLM در برابر LLM | ~۴۵ ثانیه |
+| 05 | `agents_orchestrator.py` | سامانهٔ چندعاملی | ~۶۰ ثانیه |
+| 06 | `models_router.py` | مسیریابی قصد | ~۴۵ ثانیه |
+| 06 | `models_pipeline.py` | خط لولهٔ چندمرحله‌ای | ~۶۰ ثانیه |
 
 ---
 
@@ -41,32 +41,35 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### ضروری
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### مخصوص جلسه
+### ویژهٔ هر جلسه
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -93,22 +96,22 @@ python scripts/test_samples.py --verbose
 
 ---
 
-## 🐛 رفع اشکال
+## 🐛 عیب‌یابی
 
 ### خطای اتصال
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### خطای وارد کردن
+### خطای درون‌ریزی
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
@@ -117,16 +120,16 @@ pip install -r Workshop/requirements.txt
 ### مدل پیدا نشد
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### عملکرد کند
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -136,7 +139,7 @@ set BENCH_ROUNDS=1
 
 ## 📖 الگوهای رایج
 
-### چت پایه
+### گفت‌وگوی پایه
 ```python
 from workshop_utils import chat_once
 
@@ -164,11 +167,11 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### استریم
+### پخش جریانی
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -185,13 +188,14 @@ for chunk in stream:
 
 ## 📊 انتخاب مدل
 
-| مدل | اندازه | بهترین کاربرد | سرعت |
-|-----|--------|--------------|-------|
-| `qwen2.5-0.5b` | ۰.۵B | طبقه‌بندی سریع | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | ۰.۵B | تولید سریع کد | ⚡⚡⚡ |
-| `gemma-2-2b` | ۲B | نوشتن خلاقانه | ⚡⚡ |
-| `phi-3.5-mini` | ۳.۵B | کدنویسی، بازسازی | ⚡⚡ |
-| `phi-4-mini` | ۴B | عمومی، خلاصه‌سازی | ⚡⚡ |
+| مدل | اندازه | مناسب برای | سرعت |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | ۰٫۵B | دسته‌بندی سریع | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | ۰٫۵B | تولید سریع کد | ⚡⚡⚡ |
+| `qwen3-1.7b` | ۱٫۷B | نوشتن خلاقانه | ⚡⚡ |
+| `phi-3.5-mini` | ۳٫۵B | کدنویسی، بازآرایی | ⚡⚡ |
+| `qwen3-0.6b` | ۰٫۶B | کاربرد عمومی، خلاصه‌سازی | ⚡⚡⚡ |
+| `phi-4-mini` | ۴B | کاربرد عمومی، خلاصه‌سازی | ⚡⚡ |
 | `qwen2.5-7b` | ۷B | استدلال پیچیده | ⚡ |
 
 ---
@@ -203,40 +207,40 @@ for chunk in stream:
 
 ---
 
-## 💡 نکات
+## 💡 نکته‌ها
 
-1. **کلاینت‌ها را کش کنید**: `workshop_utils` این کار را برای شما انجام می‌دهد
-2. **از مدل‌های کوچک‌تر استفاده کنید**: برای آزمایش با `qwen2.5-0.5b` شروع کنید
-3. **آمار استفاده را فعال کنید**: `SHOW_USAGE=1` را تنظیم کنید تا توکن‌ها را ردیابی کنید
-4. **پردازش دسته‌ای**: چندین درخواست را به صورت متوالی پردازش کنید
-5. **کاهش max_tokens**: زمان پاسخ‌دهی را برای پاسخ‌های سریع کاهش دهید
+1. **کلاینت‌ها را در حافظهٔ پنهان نگه دارید**: `workshop_utils` را برایتان در حافظهٔ پنهان نگه می‌دارد
+2. **از مدل‌های کوچک‌تر استفاده کنید**: با این مدل شروع کنید `qwen3-0.6b` برای آزمایش
+3. **آمار مصرف را فعال کنید**: تنظیم کنید `SHOW_USAGE=1` تا توکن‌ها را ردیابی کنید
+4. **پردازش دسته‌ای**: چندین درخواست را به‌ترتیب پردازش کنید
+5. **مقدار را کاهش دهید max_tokens**: برای پاسخ‌های سریع، تأخیر را کاهش می‌دهد
 
 ---
 
 ## 🎯 جریان‌های کاری نمونه
 
-### آزمایش همه چیز
+### همه‌چیز را آزمایش کنید
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### ارزیابی مدل‌ها
+### مدل‌ها را معیارسنجی کنید
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### خط لوله RAG
+### خط لولهٔ RAG
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### سیستم چند عاملی
+### سامانهٔ چندعاملی
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**راهنمای سریع**: هر نمونه را با `--help` از دایرکتوری `samples` اجرا کنید یا مستندات داخلی را بررسی کنید:
+**راهنمای سریع**: هر نمونه‌ای را با این دستور اجرا کنید `--help` از پوشهٔ `samples` یا توضیحات مستندات را بررسی کنید:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**همه نمونه‌ها در اکتبر ۲۰۲۵ با بهترین روش‌های Foundry Local SDK به‌روزرسانی شده‌اند** ✨
+**همهٔ نمونه‌ها در اکتبر ۲۰۲۵ با بهترین شیوه‌های Foundry Local SDK به‌روزرسانی شدند ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

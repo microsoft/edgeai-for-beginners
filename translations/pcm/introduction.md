@@ -15,11 +15,11 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Dis new way dey remove di waka go cloud, e dey make:
-- **Quick response** (sub-millisecond latency)
-- **Better privacy** (data no dey comot from di device)
-- **Reliable operation** (e dey work even if internet no dey)
-- **Lower cost** (small bandwidth and cloud compute usage)
+When an application dey perform inference locally instead of calling a cloud service, e fit avoid that network round-trip:
+- **Latency wey dey lower** when di model and di data wey e need dey available for di device; di actual response time depend on di device and di work wey e dey do
+- **More control over data** because app fit process am for di device instead of sending am go cloud service
+- **Operation without internet** when di app, model, and di things wey e depend on no need network connection
+- **Less data transfer** and e fit also use cloud computing less, but you need balance dis against di cost of local hardware, energy, and maintenance
 
 ## Why Edge AI dey important now
 
@@ -27,16 +27,16 @@ Dis new way dey remove di waka go cloud, e dey make:
 
 Three big technology trend don join hand make Edge AI no just possible, but e don turn to wetin we need:
 
-1. **Hardware Revolution**: Di new chipsets (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) don pack AI power inside small, energy-efficient package
-2. **Model Optimization**: Small Language Models (SLMs) like Phi-4, Gemma, and Mistral dey give 80-90% of big model performance but na only 10-20% of di size
-3. **Real-World Demand**: Industries dey need fast, private, and reliable AI wey cloud no fit provide
+1. **Hardware wey change plenty**: Modern chipsets (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) dey now pack AI acceleration inside small packages wey dey use power well
+2. **Model Optimization**: Small Language Models (SLMs) fit reduce wetin deployment need, but quality and resource use depend on the model, task, hardware, and optimization method
+3. **Demand for real-world use**: Industries need AI wey dey work sharp-sharp, keep things private, and dey reliable—wey cloud solutions no fit provide
 
 ### Di Business Reasons
 
 **Privacy & Compliance**
-- Healthcare: Patient data gatz stay for di place (HIPAA compliance)
-- Finance: Transaction processing need data sovereignty
-- Manufacturing: Proprietary process need protection make e no leak
+- Healthcare: Protect information about patients and follow the requirements wey apply to the organisation and deployment
+- Finance: Apply data-governance and data-residency requirements to how transactions dey processed
+- Manufacturing: Protect operational and proprietary data from access wey no get permission
 
 **Performance Requirements**
 - Autonomous vehicles: Life-critical decision wey gatz happen in milliseconds
@@ -56,7 +56,7 @@ Three big technology trend don join hand make Edge AI no just possible, but e do
 - **Safety Monitoring**: Immediate hazard detection and response
 - **Supply Chain**: Smart inventory management for every node
 
-**Real-World Impact**: Siemens dey use Edge AI for predictive maintenance, e don reduce downtime by 30-50% and maintenance cost by 25%.
+**Example wey show how to use am**: One local model fit analyze data from equipment sensors and help point out conditions wey maintenance team suppose investigate.
 
 ### 🏥 **Healthcare & Medical Devices**
 - **Diagnostic Imaging**: AI-powered X-ray and MRI analysis for point of care
@@ -64,7 +64,7 @@ Three big technology trend don join hand make Edge AI no just possible, but e do
 - **Surgical Assistance**: Real-time guidance during surgery
 - **Drug Discovery**: Local processing of molecular simulations
 
-**Real-World Impact**: Philips' Edge AI dey help radiologists diagnose conditions 40% faster and e still dey accurate 99%.
+**Misali amfani**: Imaging workflow fit run model nearside device to help arrange images wey need clinical review first. Any clinical use need proper validation and oversight.
 
 ### 🚗 **Autonomous Systems & Transportation**
 - **Self-Driving Vehicles**: Quick decision making for navigation and safety
@@ -72,7 +72,7 @@ Three big technology trend don join hand make Edge AI no just possible, but e do
 - **Fleet Operations**: Real-time route optimization and vehicle health monitoring
 - **Logistics**: Autonomous warehouse robots and delivery systems
 
-**Real-World Impact**: Tesla's Full Self-Driving system dey process sensor data locally, e dey make 40+ decisions per second for safe autonomous navigation.
+**Example way to use am**: Motor fit process sensor data locally to support navigation and driver-assistance features. Systems wey safety depend on need proper validation.
 
 ### 🏙️ **Smart Cities & Infrastructure**
 - **Public Safety**: Real-time threat detection and emergency response
@@ -80,7 +80,7 @@ Three big technology trend don join hand make Edge AI no just possible, but e do
 - **Environmental Monitoring**: Air quality, noise pollution, and climate tracking
 - **Urban Planning**: Traffic flow analysis and infrastructure optimization
 
-**Real-World Impact**: Singapore's smart city project dey use 100,000+ Edge AI sensors for traffic management, e don reduce commute time by 25%.
+**Example way we fit use am**: Traffic system fit process camera or sensor data for local side and share only the information wey traffic management need.
 
 ### 📱 **Consumer Technology & Mobile**
 - **Smartphone AI**: Better photography, voice assistants, and personalization
@@ -88,38 +88,35 @@ Three big technology trend don join hand make Edge AI no just possible, but e do
 - **Wearable Devices**: Health monitoring and fitness optimization
 - **Gaming**: Real-time graphics improvement and gameplay optimization
 
-**Real-World Impact**: Apple's Neural Engine dey process 15.8 trillion operations per second locally, e dey make features like real-time language translation and computational photography possible.
+**Example of how to use am**: Phones and PCs fit run image and language models locally for things like improving images or translation.
 
 ## Small Language Models: Di Engine of Edge AI
 
 ### Wetin be Small Language Models (SLMs)?
 
-SLMs na **compressed, optimized version** of big language models, dem dey specially design am for edge deployment:
+Small Language Models (SLMs) na language models wey dem design or adapt to use fewer resources pass plenty big language models. Dem size and wetin dem fit do dey different from one model to another:
 
-- **Phi-4**: 14B parameters, e dey good for reasoning and code generation
-- **Gemma 2B/7B**: Google's efficient models for different NLP tasks
-- **Mistral-7B**: High-performance model wey dey good for commercial use
-- **Qwen Series**: Alibaba's multilingual models wey dem optimize for mobile deployment
+- **Phi-4**: One member of model family wey get 14B parameters, dem design am for reasoning and language tasks
+- **Gemma 3**: Google model family, wey get different sizes and abilities across variants
+- **Mistral**: A family of language models; check the licence and deployment requirements for the model wey you select
+- **Qwen**: A multilingual model family wey abilities and licences dey vary by version
 
 ### Di SLM Advantage
 
-| Capability | Big Language Models | Small Language Models |
+| Wetin e fit do | Big Language Models | Small Language Models |
 |------------|----------------------|----------------------|
-| **Size** | 70B-405B parameters | 1B-14B parameters |
-| **Memory** | 40-200GB RAM | 2-16GB RAM |
-| **Inference Speed** | 2-10 seconds | 50-500ms |
-| **Deployment** | High-end servers | Smartphones, embedded devices |
-| **Cost** | $1000s/month | One-time hardware cost |
-| **Privacy** | Data dey go cloud | Processing dey local |
+| **Size** | E dey often big, but e dey vary by model | E dey often small, but e dey vary by model |
+| **Memory** | E depend on model, context, and how dem set am up to serve | E depend on model, quantisation, context, and runtime |
+| **Inference speed** | Measure am for the model and workload | Measure am for the device wey dem go use and the workload |
+| **Deployment** | Dem dey commonly host am for servers | E fit run for PCs, phones, or embedded devices wey meet wetin e need |
+| **Cost** | E fit include ongoing hosting and usage costs | E dey avoid some cloud-inference costs, but e still dey use local hardware and energy |
+| **Privacy** | How dem handle data dey depend on the service and configuration | Local processing fit keep data for the device when dem configure the application that way |
 
 ### Performance Reality Check
 
-Modern SLMs dey do amazing things:
-- **90% of GPT-3.5 performance** for many tasks
-- **Real-time conversation** ability
-- **Code generation and debugging** 
-- **Multilingual translation**
-- **Document analysis and summarization**
+SLMs fit do useful work for hardware wey get limits, but no be one performance figure go work for all models and tasks. Compare candidates with prompts wey represent the real use, and measure latency, quality, and how dem use resources for the hardware wey you plan to deploy.
+
+Depending on di model and runtime, SLM applications fit support conversation, help with code, translation, and document summarisation.
 
 ## Learning Objectives
 
@@ -154,10 +151,10 @@ If you finish dis EdgeAI for Beginners course, you go:
 When you finish di course, you go fit:
 
 ### **Technical Mastery**
-✅ **Deploy production-ready Edge AI solutions** for Windows, mobile, and embedded platforms  
-✅ **Optimize AI models for edge constraints** reduce size by 75% but still keep 85% performance  
-✅ **Build smart agent systems** with function calling and multi-model orchestration  
-✅ **Create scalable edge-cloud hybrid architecture** for enterprise applications
+✅ **Deploy Edge AI solutions wey ready for production** across Windows, mobile, and embedded platforms  
+✅ **Check model optimisation for edge constraints**, including how e dey affect size, latency, and task quality
+✅ **Build smart agent systems** wey get function calling and multi-model orchestration  
+✅ **Create edge-cloud hybrid architectures wey fit scale** for enterprise applications
 
 ### **Industry Applications**
 ✅ **Design manufacturing solutions** for predictive maintenance and quality control  
@@ -191,10 +188,10 @@ Platform-specific implementation and complete samples
 
 Use dis outcomes track your progress:
 
-- **Portfolio Projects**: 10+ production-ready applications for different industries
-- **Performance Benchmarks**: Models wey dey run with <500ms inference time for edge devices
-- **Deployment Targets**: Applications wey dey work for Windows, mobile, and embedded platforms
-- **Enterprise Readiness**: Solutions wey get monitoring, scaling, and security frameworks
+- **Portfolio Project dem**: Complete and document one or more sample application
+- **Performance Benchmark dem**: Measure model latency and resource use for the edge device wey you choose
+- **Deployment Target dem**: Application wey dey run for Windows, mobile, and embedded platform dem
+- **Enterprise Readiness**: Solution wey get monitoring, scaling, and security framework dem
 
 ## Getting Started
 
@@ -209,6 +206,6 @@ Ready to change how you sabi AI deployment? Di journey start with **[Module 01: 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,19 +1,19 @@
 # Foundry Local kaip API pavyzdys
 
-Šis pavyzdys parodo, kaip naudoti Microsoft Foundry Local kaip REST API paslaugą, nesiremiant OpenAI SDK. Jis demonstruoja tiesioginio HTTP integracijos modelius, siekiant maksimalaus valdymo ir pritaikymo.
+Šiame pavyzdyje naudojamas Foundry Local v2 Python SDK katalogo modeliams įkelti ir pasirinktinei HTTP paslaugai paleisti, o tada parodomi tiesioginės integracijos per HTTP būdai.
 
 ## Apžvalga
 
-Remiantis oficialiais Microsoft Foundry Local modeliais, šis pavyzdys suteikia:
-- Tiesioginę REST API integraciją su FoundryLocalManager
-- Individualų HTTP kliento įgyvendinimą
-- Modelių valdymą ir būklės stebėjimą
-- Srautinių ir nesrautinių atsakymų apdorojimą
-- Gamybai paruoštą klaidų tvarkymą ir pakartojimo logiką
+Remiantis oficialiais Microsoft Foundry Local šablonais, šiame pavyzdyje pateikiama:
+- Tiesioginė integracija su REST API naudojant FoundryLocalManager
+- Pasirinktinė HTTP kliento realizacija
+- Modelių valdymas ir veikimo būklės stebėjimas
+- Srautinių ir ne srautinių atsakymų apdorojimas
+- Paruoštas naudoti produkcinėje aplinkoje klaidų apdorojimas ir pakartojimo logika
 
-## Reikalavimai
+## Būtinosios sąlygos
 
-1. **Foundry Local diegimas**
+1. **Foundry Local įdiegimas**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
@@ -21,8 +21,9 @@ Remiantis oficialiais Microsoft Foundry Local modeliais, šis pavyzdys suteikia:
 
 2. **Python priklausomybės**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Naudokite Python 3.11–3.13 ir bendrąsias Module08 priklausomybes.
 
 ## Architektūra
 
@@ -36,57 +37,56 @@ Remiantis oficialiais Microsoft Foundry Local modeliais, šis pavyzdys suteikia:
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## Pagrindinės savybės
+## Pagrindinės funkcijos
 
-### 1. **Tiesioginė HTTP integracija**
-- Gryni REST API skambučiai be SDK priklausomybių
-- Individualus autentifikavimas ir antraštės
+### 1. **Tiesioginė integracija per HTTP**
+- Tiesioginiai REST API iškvietimai be SDK priklausomybių
+- Pasirinktinis autentifikavimas ir antraštės
 - Visiška užklausų/atsakymų apdorojimo kontrolė
 
 ### 2. **Modelių valdymas**
 - Dinaminis modelių įkėlimas ir iškėlimas
-- Būklės stebėjimas ir patikrinimai
+- Veikimo būklės stebėjimas ir būsenos tikrinimas
 - Našumo metrikų rinkimas
 
-### 3. **Gamybiniai modeliai**
-- Pakartojimo mechanizmai su eksponentiniu atidėjimu
-- Apsauginis mechanizmas gedimų tolerancijai
-- Išsamus žurnalinimas ir stebėjimas
+### 3. **Produkcinei aplinkai skirti šablonai**
+- Pakartojimo mechanizmai su eksponentiniu laukimu
+- Atsparumą gedimams užtikrinantis grandinės pertraukiklis
+- Išsamus registravimas ir stebėjimas
 
 ### 4. **Lankstus atsakymų apdorojimas**
-- Srautiniai atsakymai realaus laiko programoms
-- Partijų apdorojimas didelio pralaidumo scenarijams
-- Individualus atsakymų analizavimas ir tikrinimas
+- Srautiniai atsakymai realiojo laiko programoms
+- Paketinis apdorojimas didelio pralaidumo scenarijams
+- Pasirinktinis atsakymų analizavimas ir tikrinimas
 
 ## Naudojimo pavyzdžiai
 
-### Pagrindinė API integracija
+### Pagrindinė integracija su API
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### Srautinė integracija
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### Būklės stebėjimas
+### Veikimo būklės stebėjimas
 ```python
 # Check service health
 health = await client.health_check()
@@ -113,17 +113,17 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Microsoft Foundry Local integracija
+## Integracija su Microsoft Foundry Local
 
-Šis pavyzdys laikosi oficialių Microsoft modelių:
+Šiame pavyzdyje laikomasi Foundry Local v2.5.0 Python SDK šablono:
 
-1. **SDK integracija**: Naudojamas `FoundryLocalManager` paslaugų valdymui
-2. **REST galiniai taškai**: Tiesioginiai skambučiai į `/v1/chat/completions` ir kitus galinius taškus
-3. **Autentifikavimas**: Tinkamas API raktų tvarkymas vietinėms paslaugoms
-4. **Modelių valdymas**: Katalogo sąrašų sudarymas, atsisiuntimas ir įkėlimo modeliai
-5. **Klaidų tvarkymas**: Microsoft rekomenduojami klaidų kodai ir atsakymai
+1. **Integracija su SDK**: Inicializuoja `Configuration` ir naudoja `FoundryLocalManager` singletoną
+2. **REST galiniai punktai**: Tiesioginiai iškvietimai į `/v1/chat/completions` ir kitus galinius punktus
+3. **Autentifikavimas**: Naudojama vietinės paslaugos API rakto reikšmė `none`
+4. **Modelių valdymas**: Modelių paieška kataloge, atsisiuntimas, įkėlimas ir iškėlimas naudojant modelių nuorodas
+5. **Klaidų apdorojimas**: Microsoft rekomenduojami klaidų kodai ir atsakymai
 
-## Pradžia
+## Darbo pradžia
 
 1. **Įdiekite priklausomybes**
    ```bash
@@ -135,80 +135,76 @@ print(f"Memory Usage: {health.memory_usage}")
    python examples/basic_usage.py
    ```
 
-3. **Išbandykite srautą**
+3. **Išbandykite srautinį apdorojimą**
    ```bash
    python examples/streaming.py
    ```
 
-4. **Gamybinė sąranka**
+4. **Paruošimas produkcinei aplinkai**
    ```bash
    python examples/production.py
    ```
 
 ## Konfigūracija
 
-Aplinkos kintamieji pritaikymui:
-- `FOUNDRY_MODEL`: Numatytoji naudojama modelis (numatyta: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Užklausos laiko limitas sekundėmis (numatyta: 30)
-- `FOUNDRY_RETRIES`: Pakartojimų bandymų skaičius (numatyta: 3)
-- `FOUNDRY_LOG_LEVEL`: Žurnalinimo lygis (numatyta: "INFO")
+Tinkinti skirtieji aplinkos kintamieji:
+- `FOUNDRY_MODEL`: Numatytojo naudojamo modelio pavadinimas (numatytoji reikšmė: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Užklausos skirtasis laikas sekundėmis (numatytoji reikšmė: 30)
+- `FOUNDRY_RETRIES`: Pakartotinių bandymų skaičius (numatytoji reikšmė: 3)
+- `FOUNDRY_LOG_LEVEL`: Registravimo lygis (numatytoji reikšmė: "INFO")
 
-## Geriausios praktikos
+## Geriausia praktika
 
-1. **Ryšių valdymas**: Pakartotinai naudokite HTTP ryšius, kad pagerintumėte našumą
-2. **Klaidų tvarkymas**: Įgyvendinkite tinkamą pakartojimo logiką su eksponentiniu atidėjimu
-3. **Išteklių stebėjimas**: Sekite modelio atminties naudojimą ir našumą
-4. **Saugumas**: Naudokite tinkamą autentifikavimą net vietinėms paslaugoms
-5. **Testavimas**: Įtraukite tiek vienetinius, tiek integracinius testus
+1. **Ryšių valdymas**: Kad našumas būtų geresnis, pakartotinai naudokite HTTP ryšius
+2. **Klaidų apdorojimas**: Įdiekite tinkamą pakartojimo logiką su eksponentiniu laukimu
+3. **Išteklių stebėjimas**: Stebėkite modelio atminties naudojimą ir našumą
+4. **Sauga**: Tinkamai autentifikuokite net ir vietines paslaugas
+5. **Testavimas**: Įtraukite ir vienetų, ir integravimo testus
 
 ## Trikčių šalinimas
 
-### Dažnos problemos
+### Dažniausios problemos
 
-**Paslauga neveikia**
+**Paslauga neatsako**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Modelio įkėlimo problemos**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Ryšio klaidos**
-- Patikrinkite, ar Foundry Local veikia tinkamu prievadu
+- Patikrinkite, ar pasirinktas modelio slapyvardis yra SDK kataloge
 - Patikrinkite užkardos nustatymus
 - Įsitikinkite, kad naudojamos tinkamos autentifikavimo antraštės
 
 ## Našumo optimizavimas
 
-1. **Ryšių telkimas**: Naudokite sesijos objektus kelioms užklausoms
+1. **Ryšių telkinio naudojimas**: Kelioms užklausoms naudokite seanso objektus
 2. **Asinchroninės operacijos**: Naudokite asyncio lygiagrečioms užklausoms
-3. **Kešavimas**: Kešuokite modelio atsakymus, kur tai tinkama
-4. **Stebėjimas**: Sekite atsakymo laikus ir koreguokite laiko limitus
+3. **Podėliavimas**: Kai tinka, įrašykite modelio atsakymus į podėlį
+4. **Stebėjimas**: Stebėkite atsakymų laiką ir atitinkamai koreguokite skirtuosius laikus
 
-## Mokymosi rezultatai
+## Ko išmoksite
 
-Baigę šį pavyzdį, suprasite:
-- Tiesioginę REST API integraciją su Foundry Local
-- Individualius HTTP kliento įgyvendinimo modelius
-- Gamybai paruoštą klaidų tvarkymą ir stebėjimą
-- Microsoft Foundry Local paslaugų architektūrą
-- Našumo optimizavimo metodus vietinėms AI paslaugoms
+Baigę šį pavyzdį suprasite:
+- Tiesioginę integraciją su Foundry Local REST API
+- Pasirinktinio HTTP kliento realizavimo šablonus
+- Produkcinei aplinkai skirtą klaidų apdorojimą ir stebėjimą
+- Microsoft Foundry Local paslaugos architektūrą
+- Vietinių DI paslaugų našumo optimizavimo būdus
 
-## Kiti žingsniai
+## Tolesni veiksmai
 
-- Išbandykite 08 pavyzdį: Windows 11 pokalbių programa
-- Išbandykite 09 pavyzdį: Daugiaagentinė orkestracija
-- Sužinokite 10 pavyzdį: Foundry Local kaip įrankių integracija
+- Išnagrinėkite 08 pavyzdį: „Windows 11“ pokalbių programa
+- Išbandykite 09 pavyzdį: kelių agentų orkestravimas
+- Išmokite pagal 10 pavyzdį: Foundry Local integravimas kaip įrankių
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

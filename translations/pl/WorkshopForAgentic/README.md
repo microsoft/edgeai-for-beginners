@@ -43,10 +43,10 @@ Te warsztaty wspierają różne środowiska sprzętowe:
 ## Czego Będziesz Potrzebować
 
 ### Lista oprogramowania ✅
-- **Python 3.10+** (Twój język programowania)
+- **Python 3.11+** (Twój język programowania)
 - **Ollama** (Uruchamia modele AI na Twoim komputerze)
 - **VS Code** (Twój edytor kodu)
-- **Rozszerzenie Python** (Ulepsza VS Code)
+- **Rozszerzenie Python** (Ułatwia korzystanie z VS Code)
 - **Git** (Do pobierania kodu)
 
 ### Sprawdzenie sprzętu 💻
@@ -58,11 +58,11 @@ Te warsztaty wspierają różne środowiska sprzętowe:
 
 ### Krok 1: Python Power-Up
 
-Upewnij się, że masz Pythona 3.10 lub nowszego:
+Upewnij się, że masz zainstalowanego Pythona 3.11 lub nowszego:
 
 ```bash
 python --version
-# Powinno pokazywać Python 3.10.x lub wyższą wersję
+# Should show Python 3.11.x or higher
 ```
 
 Nie masz Pythona? Pobierz go ze [strony python.org](https://python.org) — jest darmowy!
@@ -107,10 +107,19 @@ Na serio, jesteś gotowy do działania. Zbudujmy trochę magii AI!
 Zainstaluj wszystkie potrzebne zależności do warsztatów:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *To zainstaluje Microsoft Agent Framework i wszystkie niezbędne pakiety. Zaparz sobie kawę — pierwsza instalacja może chwilę potrwać! ☕*
+
+Uruchom to polecenie z katalogu głównego repozytorium. Wymagania określają zgodne wersje Agent Framework
+i Ollama Python; DevUI i integracja z Ollama to pakiety w wersji zapoznawczej.
+Skopiuj `WorkshopForAgentic/code/.env.example` do `WorkshopForAgentic/code/.env`
+i ustaw `OLLAMA_CHAT_MODEL_ID` na `qwen3:8b`, który jest wymieniony w
+[bibliotece modeli Ollama](https://ollama.com/library/qwen3). Przykłady wyszukiwania
+również wymagają klucza API Ollama w `OLLAMA_API_KEY`: wyszukiwanie w sieci jest hostowaną
+usługą i wysyła zapytania do Ollama, mimo że czat działa lokalnie.
+Nigdy nie umieszczaj swojego klucza w repozytorium. Uruchom serwer Ollama przed uruchomieniem przykładów.
 
 ## Instrukcje Warsztatowe
 
@@ -144,6 +153,6 @@ Znalazłeś błąd? Masz pomysł? Zgłoś Issue lub PR! Kochamy społeczność. 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony przy użyciu automatycznej usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy starań, aby tłumaczenie było jak najdokładniejsze, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym powinien być uznawany za źródło wiarygodne. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,16 @@
-Speaker 1: Welcome to dis episode podcast! Na me be host Lucy, today we get beta chance to talk with AI expert Ken, make we yarn about dis recent hot topic, Ollama. Ken, you fit first give us small gist about wetin Ollama be?  
-Speaker 2: Sure! Ollama na tool wey fit allow users run and manage big language models (LLM) for their local machine. E no need cloud service, e focus on privacy, control, and customization. For developers and business people, e provide flexible and privacy-friendly alternative to cloud services like ChatGPT.  
-Speaker 1: E sound very interesting. So wetin be the main advantage wey Ollama get?  
-Speaker 2: Three main advantages dey. First na privacy and security. User data dey always remain for local device, e prevent third-party cloud service leak, this one mean well for medical, finance, and any industry wey sensitive to data. Second na offline access, you fit use am even if network no dey, good for areas wey network dey waka waka. Last one na customization, user fit use Modelfile system adjust parameters, even fine-tune model to fit special task or industry needs.  
-Speaker 1: These features really useful well well. So where dem fit use Ollama for real life?  
-Speaker 2: Like company fit develop local chatbot, reduce delay and adjust am for specific industry language; research institute fit run data experiment for privacy sensitive environment; law and medical field fit build AI tool like contract analysis or compliance check without exposing sensitive info. Also, e fit join existing system like CMS or CRM without to rebuild infrastructure.  
-Speaker 1: Compared to ChatGPT, wetin make Ollama stand out?  
-Speaker 2: ChatGPT advantage na cloud service scalability and global model training data, but Ollama focus more on privacy and local control. If your project need strict data protection or offline use, Ollama better choice; but if you need large scale deployment and global language support, ChatGPT fit better.  
-Speaker 1: I understand. So, for normal users, e get how pesin go take start with Ollama?  
-Speaker 2: E no hard as dat. Installing and configuring Ollama na like Docker, e good for people wey sabi some tech work. E get detailed docs and community support so even beginners fit learn step by step. But for people wey no too sabi AI model at all, e go need small time to learn.  
-Speaker 1: Thank you very much for your explanation! Lastly, any advice you get for our listeners?  
-Speaker 2: If your project get sensitive data or need offline function, try Ollama. Also, start with simple tasks like local text generation, then slowly explore customization. Remember say privacy and flexibility na Ollama strong points but choose tool based on your actual need.  
-Speaker 1: Thanks Ken for your correct talk! Today’s sharing make us sabi more about Ollama power. If you like AI tools, no forget follow our channel, next time we go talk how AI fit improve your day-to-day work efficiency. Na me be Lucy, we go see next time!
+Speaker 1: Welcome to Future Bytes! Na me be Lucy, and today Ken, our AI expert wey dey here with us, join me. Ken, make we yarn about Ollama. Wetin e be, for simple words?
+Speaker 2: Thanks, Lucy. Ollama na tool wey let you download and run language models for your own computer, so your prompts no need comot from your machine.
+Speaker 1: Why person go choose am instead of cloud service?
+Speaker 2: Privacy na the main reason. Your data dey your device, and that one matter for areas like healthcare and finance. E still dey work offline, and you fit tune models for your own tasks.
+Speaker 1: E hard to start?
+Speaker 2: No too hard. You install am, pull one model with one command, then start to chat. If you don use Docker before, e go feel familiar.
+Speaker 1: Any advice for listeners wey wan try am?
+Speaker 2: Start small. Choose one small model, try simple task like to summarize your notes, then build from there.
+Speaker 1: Na better advice be that. Thanks, Ken, and thanks to everybody wey dey listen to Future Bytes. See una next time!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don get translate wit AI translation service wey dem call [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make e correct, abeg no forget say automated translations fit get some mistake or wrong waka. Di original document wey dem write for im own language na di correct one. If na serious matter, make person wey sabi translation do am. We no go take any blame if person knack wahala or no understand because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,55 +1,55 @@
-# Modul 08: Praktik Langsung dengan Microsoft Foundry Local - Toolkit Pengembang Lengkap
+# Modul 08: Praktik Langsung dengan Microsoft Foundry Local - Toolkit Developer Lengkap
 
-## Ikhtisar
+## Gambaran Umum
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) adalah generasi terbaru pengembangan AI di edge, memberikan alat yang kuat bagi pengembang untuk membangun, menerapkan, dan meningkatkan aplikasi AI secara lokal sambil tetap terintegrasi dengan Azure AI Foundry. Modul ini mencakup Foundry Local secara menyeluruh, mulai dari instalasi hingga pengembangan agen tingkat lanjut.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) mewakili generasi berikutnya dari pengembangan AI edge, menyediakan alat canggih bagi developer untuk membangun, menerapkan, dan menskalakan aplikasi AI secara lokal sambil mempertahankan integrasi yang lancar dengan Azure AI Foundry. Modul ini membahas Foundry Local secara menyeluruh, mulai dari instalasi hingga pengembangan agen tingkat lanjut.
 
 **Teknologi Utama:**
-- Microsoft Foundry Local CLI dan SDK
+- CLI dan SDK Microsoft Foundry Local
 - Integrasi Azure AI Foundry
 - Inferensi model di perangkat
-- Caching dan optimasi model lokal
+- Penyimpanan cache dan pengoptimalan model lokal
 - Arsitektur berbasis agen
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan modul ini, Anda akan:
+Setelah menyelesaikan modul ini, Anda akan mampu:
 
-- **Menguasai Foundry Local**: Instal, konfigurasi, dan optimalkan untuk pengembangan di Windows 11
-- **Menerapkan Berbagai Model**: Jalankan model phi, qwen, deepseek, dan GPT secara lokal dengan perintah CLI
-- **Membangun Solusi Produksi**: Buat aplikasi AI dengan teknik prompt engineering dan integrasi data tingkat lanjut
-- **Memanfaatkan Ekosistem Open-Source**: Integrasikan model Hugging Face dan kontribusi komunitas
-- **Mengembangkan Agen AI**: Bangun agen cerdas dengan kemampuan grounding dan orkestrasi
-- **Menerapkan Pola Perusahaan**: Ciptakan solusi AI modular dan skalabel untuk penerapan produksi
+- **Menguasai Foundry Local**: Menginstal, mengonfigurasi, dan mengoptimalkannya untuk pengembangan Windows 11
+- **Menerapkan Beragam Model**: Menjalankan model phi, qwen, deepseek, dan GPT secara lokal dengan perintah CLI
+- **Membangun Solusi Siap Produksi**: Membuat aplikasi AI dengan rekayasa prompt tingkat lanjut dan integrasi data
+- **Memanfaatkan Ekosistem Sumber Terbuka**: Mengintegrasikan model Hugging Face dan kontribusi komunitas
+- **Mengembangkan Agen AI**: Membangun agen cerdas dengan kemampuan grounding dan orkestrasi
+- **Menerapkan Pola Perusahaan**: Membuat solusi AI modular dan skalabel untuk penerapan produksi
 
 ## Struktur Sesi
 
 ### [1: Memulai dengan Foundry Local](./01.FoundryLocalSetup.md)
-**Fokus**: Instalasi, pengaturan CLI, penerapan model, dan optimasi perangkat keras
+**Fokus**: Instalasi, penyiapan CLI, penerapan model, dan pengoptimalan perangkat keras
 
-**Topik Utama**: Instalasi lengkap • Perintah CLI • Caching model • Akselerasi perangkat keras • Penerapan multi-model
+**Topik Utama**: Instalasi lengkap • Perintah CLI • Cache model • Akselerasi perangkat keras • Penerapan multi-model
 
-**Contoh**: [REST Chat Quickstart](./samples/01/README.md) • [Integrasi OpenAI SDK](./samples/02/README.md) • [Penemuan & Benchmarking Model](./samples/03/README.md)
+**Contoh**: [Panduan Cepat REST Chat](./samples/01/README.md) • [Integrasi OpenAI SDK](./samples/02/README.md) • [Penemuan & Pembandingan Model](./samples/03/README.md)
 
 **Durasi**: 2-3 jam | **Tingkat**: Pemula
 
 ---
 
 ### [2: Membangun Solusi AI dengan Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Fokus**: Teknik prompt engineering tingkat lanjut, integrasi data, dan konektivitas cloud
+**Fokus**: Rekayasa prompt tingkat lanjut, integrasi data, dan konektivitas cloud
 
-**Topik Utama**: Prompt engineering • Integrasi data • Alur kerja Azure • Optimasi kinerja • Pemantauan
+**Topik Utama**: Rekayasa prompt • Integrasi data • Alur kerja Azure • Pengoptimalan performa • Pemantauan
 
-**Contoh**: [Aplikasi Chainlit RAG](./samples/04/README.md)
+**Contoh**: [Aplikasi RAG Chainlit](./samples/04/README.md)
 
 **Durasi**: 2-3 jam | **Tingkat**: Menengah
 
 ---
 
-### [3: Model Open-Source di Foundry Local](./03.OpenSourceModels.md)
+### [3: Model Sumber Terbuka di Foundry Local](./03.OpenSourceModels.md)
 **Fokus**: Integrasi Hugging Face, strategi BYOM, dan model komunitas
 
-**Topik Utama**: Integrasi HuggingFace • Bring-your-own-model • Wawasan Model Mondays • Kontribusi komunitas • Pemilihan model
+**Topik Utama**: Integrasi HuggingFace • Bawa model Anda sendiri • Wawasan Model Mondays • Kontribusi komunitas • Pemilihan model
 
 **Contoh**: [Orkestrasi Multi-Agen](./samples/05/README.md)
 
@@ -57,21 +57,21 @@ Dengan menyelesaikan modul ini, Anda akan:
 
 ---
 
-### [4: Jelajahi Model Terkini](./04.CuttingEdgeModels.md)
+### [4: Menjelajahi Model Mutakhir](./04.CuttingEdgeModels.md)
 **Fokus**: LLM vs SLM, implementasi EdgeAI, dan demo tingkat lanjut
 
-**Topik Utama**: Perbandingan model • Inferensi edge vs cloud • Phi + ONNX Runtime • Aplikasi Chainlit RAG • Optimasi WebGPU
+**Topik Utama**: Perbandingan model • Inferensi edge vs cloud • Phi + ONNX Runtime • Aplikasi RAG Chainlit • Pengoptimalan WebGPU
 
-**Contoh**: [Router Model-as-Tools](./samples/06/README.md)
+**Contoh**: [Router Models-as-Tools](./samples/06/README.md)
 
 **Durasi**: 3-4 jam | **Tingkat**: Lanjutan
 
 ---
 
-### [5: Bangun Agen AI dengan Cepat](./05.AIPoweredAgents.md)
-**Fokus**: Arsitektur agen, sistem prompt, grounding, dan orkestrasi
+### [5: Membangun Agen Berbasis AI dengan Cepat](./05.AIPoweredAgents.md)
+**Fokus**: Arsitektur agen, prompt sistem, grounding, dan orkestrasi
 
-**Topik Utama**: Pola desain agen • Teknik prompt sistem • Teknik grounding • Sistem multi-agen • Penerapan produksi
+**Topik Utama**: Pola desain agen • Rekayasa prompt sistem • Teknik grounding • Sistem multi-agen • Penerapan produksi
 
 **Contoh**: [Orkestrasi Multi-Agen](./samples/05/README.md) • [Sistem Multi-Agen Tingkat Lanjut](./samples/09/README.md)
 
@@ -80,20 +80,20 @@ Dengan menyelesaikan modul ini, Anda akan:
 ---
 
 ### [6: Foundry Local - Model sebagai Alat](./06.ModelsAsTools.md)
-**Fokus**: Solusi AI modular, skalabilitas perusahaan, dan pola produksi
+**Fokus**: Solusi AI modular, penskalaan perusahaan, dan pola produksi
 
-**Topik Utama**: Model sebagai alat • Penerapan di perangkat • Integrasi SDK/API • Arsitektur perusahaan • Strategi skalabilitas
+**Topik Utama**: Model sebagai alat • Penerapan di perangkat • SDK/Integrasi API • Arsitektur perusahaan • Strategi penskalaan
 
-**Contoh**: [Router Model-as-Tools](./samples/06/README.md) • [Kerangka Alat Foundry](./samples/10/README.md)
+**Contoh**: [Router Models-as-Tools](./samples/06/README.md) • [Kerangka Kerja Foundry Tools](./samples/10/README.md)
 
 **Durasi**: 3-4 jam | **Tingkat**: Ahli
 
 ---
 
 ### [7: Pola Integrasi API Langsung](./samples/07/README.md)
-**Fokus**: Integrasi API REST murni tanpa ketergantungan SDK untuk kontrol maksimal
+**Fokus**: Integrasi API REST murni tanpa dependensi SDK untuk kontrol maksimal
 
-**Topik Utama**: Implementasi klien HTTP • Autentikasi kustom • Pemantauan kesehatan model • Respon streaming • Penanganan kesalahan produksi
+**Topik Utama**: Implementasi klien HTTP • Autentikasi kustom • Pemantauan kesehatan model • Respons streaming • Penanganan kesalahan produksi
 
 **Contoh**: [Klien API Langsung](./samples/07/README.md)
 
@@ -104,7 +104,7 @@ Dengan menyelesaikan modul ini, Anda akan:
 ### [8: Aplikasi Chat Native Windows 11](./samples/08/README.md)
 **Fokus**: Membangun aplikasi chat native modern dengan integrasi Foundry Local
 
-**Topik Utama**: Pengembangan Electron • Fluent Design System • Integrasi native Windows • Streaming real-time • Desain antarmuka chat
+**Topik Utama**: Pengembangan Electron • Fluent Design System • Integrasi native Windows • Streaming waktu nyata • Desain antarmuka chat
 
 **Contoh**: [Aplikasi Chat Windows 11](./samples/08/README.md)
 
@@ -113,9 +113,9 @@ Dengan menyelesaikan modul ini, Anda akan:
 ---
 
 ### [9: Orkestrasi Multi-Agen Tingkat Lanjut](./samples/09/README.md)
-**Fokus**: Koordinasi agen yang canggih, delegasi tugas khusus, dan alur kerja AI kolaboratif
+**Fokus**: Koordinasi agen yang canggih, pendelegasian tugas khusus, dan alur kerja AI kolaboratif
 
-**Topik Utama**: Koordinasi agen cerdas • Pola pemanggilan fungsi • Komunikasi antar-agen • Orkestrasi alur kerja • Mekanisme jaminan kualitas
+**Topik Utama**: Koordinasi agen cerdas • Pola pemanggilan fungsi • Komunikasi lintas agen • Orkestrasi alur kerja • Mekanisme jaminan kualitas
 
 **Contoh**: [Sistem Multi-Agen Tingkat Lanjut](./samples/09/README.md)
 
@@ -123,65 +123,69 @@ Dengan menyelesaikan modul ini, Anda akan:
 
 ---
 
-### [10: Foundry Local sebagai Kerangka Alat](./samples/10/README.md)
-**Fokus**: Arsitektur berbasis alat untuk mengintegrasikan Foundry Local ke dalam aplikasi dan kerangka kerja yang ada
+### [10: Foundry Local sebagai Kerangka Kerja Tools](./samples/10/README.md)
+**Fokus**: Arsitektur yang mengutamakan tool untuk mengintegrasikan Foundry Local ke aplikasi dan kerangka kerja yang sudah ada
 
-**Topik Utama**: Integrasi LangChain • Fungsi Semantic Kernel • Kerangka kerja API REST • Alat CLI • Integrasi Jupyter • Pola penerapan produksi
+**Topik Utama**: Integrasi LangChain • Fungsi Semantic Kernel • Kerangka kerja REST API • Tool CLI • Integrasi Jupyter • Pola penerapan produksi
 
-**Contoh**: [Kerangka Alat Foundry](./samples/10/README.md)
+**Contoh**: [Kerangka Kerja Foundry Tools](./samples/10/README.md)
 
 **Durasi**: 4-5 jam | **Tingkat**: Ahli
 
 ## Prasyarat
 
+Secara default, Foundry Local menetapkan port dinamis. Contoh Python yang menggunakan
+SDK v2 `manager.urls`akan memulai layanan HTTP opsional dan membaca URL-nya dari
+; klien eksternal mungkin memerlukan port yang ditampilkan oleh `foundry server status`.
+
 ### Persyaratan Sistem
-- **Sistem Operasi**: Windows 11 (22H2 atau lebih baru)
-- **Memori**: RAM 16GB (32GB direkomendasikan untuk model yang lebih besar)
-- **Penyimpanan**: Ruang kosong 50GB untuk caching model
-- **Perangkat Keras**: Perangkat dengan NPU direkomendasikan (Copilot+ PC), GPU opsional
-- **Jaringan**: Internet berkecepatan tinggi untuk unduhan model awal
+- **Sistem Operasi**: Windows 11 (22H2 atau yang lebih baru)
+- **Memori**: RAM 16 GB (32 GB direkomendasikan untuk model yang lebih besar)
+- **Penyimpanan**: Ruang kosong 50 GB untuk cache model
+- **Perangkat Keras**: Perangkat yang mendukung NPU direkomendasikan (PC Copilot+), GPU opsional
+- **Jaringan**: Internet berkecepatan tinggi untuk mengunduh model pertama kali
 
 ### Lingkungan Pengembangan
 - Visual Studio Code dengan ekstensi AI Toolkit
-- Python 3.10+ dan pip
+- Python 3.11–3.13 dan pip (kompatibel dengan persyaratan Module08 bersama)
 - Git untuk kontrol versi
 - PowerShell atau Command Prompt
 - Azure CLI (opsional untuk integrasi cloud)
 
-### Pengetahuan Prasyarat
-- Pemahaman dasar tentang konsep AI/ML
-- Familiaritas dengan baris perintah
+### Prasyarat Pengetahuan
+- Pemahaman dasar tentang AI/konsep ML
+- Keakraban dengan baris perintah
 - Dasar-dasar pemrograman Python
-- Konsep API REST
+- Konsep REST API
 - Pengetahuan dasar tentang prompting dan inferensi model
 
-## Garis Waktu Modul
+## Linimasa Modul
 
-**Total Waktu Perkiraan**: 30-38 jam
+**Perkiraan total bagian**: 28-38 jam jika menjumlahkan perkiraan untuk kesepuluh bagian. Beberapa bagian menggunakan kembali contoh yang sama, sehingga jumlah ini tidak mencerminkan waktu yang diperlukan untuk menyelesaikan setiap contoh unik satu kali.
 
 | Sesi | Area Fokus | Contoh | Waktu | Kompleksitas |
-|------|------------|--------|-------|--------------|
-|  1 | Pengaturan & Dasar | 01, 02, 03 | 2-3 jam | Pemula |
+|---------|------------|---------|------|------------|
+|  1 | Penyiapan & Dasar-Dasar | 01, 02, 03 | 2-3 jam | Pemula |
 |  2 | Solusi AI | 04 | 2-3 jam | Menengah |
-|  3 | Open Source | 05 | 2-3 jam | Menengah |
-|  4 | Model Lanjutan | 06 | 3-4 jam | Lanjutan |
+|  3 | Sumber Terbuka | 05 | 2-3 jam | Menengah |
+|  4 | Model Tingkat Lanjut | 06 | 3-4 jam | Lanjutan |
 |  5 | Agen AI | 05, 09 | 3-4 jam | Lanjutan |
-|  6 | Alat Perusahaan | 06, 10 | 3-4 jam | Ahli |
+|  6 | Tools Perusahaan | 06, 10 | 3-4 jam | Ahli |
 |  7 | Integrasi API Langsung | 07 | 2-3 jam | Menengah |
 |  8 | Aplikasi Chat Windows 11 | 08 | 3-4 jam | Lanjutan |
 |  9 | Multi-Agen Tingkat Lanjut | 09 | 4-5 jam | Ahli |
-| 10 | Kerangka Alat | 10 | 4-5 jam | Ahli |
+| 10 | Kerangka Kerja Tools | 10 | 4-5 jam | Ahli |
 
 ## Sumber Daya Utama
 
 **Dokumentasi Resmi:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Kode sumber dan contoh resmi
-- [Dokumentasi Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Panduan pengaturan dan penggunaan lengkap
-- [Seri Model Mondays](https://aka.ms/model-mondays) - Sorotan model mingguan dan tutorial
+- [GitHub Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Kode sumber dan contoh resmi
+- [Dokumentasi Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Panduan penyiapan dan penggunaan lengkap
+- [Seri Model Mondays](https://aka.ms/model-mondays) - Sorotan model dan tutorial mingguan
 
 **Komunitas & Dukungan:**
 - [Diskusi Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Tanya jawab komunitas dan permintaan fitur
-- [Komunitas Pengembang AI Microsoft](https://techcommunity.microsoft.com/category/artificialintelligence) - Berita terbaru dan praktik terbaik
+- [Komunitas Developer Microsoft AI](https://techcommunity.microsoft.com/category/artificialintelligence) - Berita terbaru dan praktik terbaik
 
 ## Hasil Pembelajaran
 
@@ -189,63 +193,63 @@ Setelah menyelesaikan modul ini, Anda akan mampu:
 
 ### Penguasaan Teknis
 - **Menerapkan dan Mengelola**: Instalasi Foundry Local di lingkungan pengembangan dan produksi
-- **Mengintegrasikan Model**: Bekerja dengan berbagai keluarga model dari Microsoft, Hugging Face, dan sumber komunitas
-- **Membangun Aplikasi**: Membuat aplikasi AI siap produksi dengan fitur dan optimasi tingkat lanjut
-- **Mengembangkan Agen**: Mengimplementasikan agen AI canggih dengan grounding, penalaran, dan integrasi alat
+- **Mengintegrasikan Model**: Bekerja dengan lancar menggunakan beragam keluarga model dari Microsoft, Hugging Face, dan sumber komunitas
+- **Membangun Aplikasi**: Membuat aplikasi AI siap produksi dengan fitur dan pengoptimalan tingkat lanjut
+- **Mengembangkan Agen**: Menerapkan agen AI canggih dengan grounding, penalaran, dan integrasi tool
 
 ### Pemahaman Strategis
-- **Keputusan Arsitektur**: Membuat pilihan yang tepat antara penerapan lokal vs cloud
-- **Optimasi Kinerja**: Mengoptimalkan kinerja inferensi di berbagai konfigurasi perangkat keras
-- **Skalabilitas Perusahaan**: Merancang aplikasi yang dapat diskalakan dari prototipe lokal hingga penerapan perusahaan
-- **Privasi dan Keamanan**: Mengimplementasikan solusi AI yang menjaga privasi dengan inferensi lokal
+- **Keputusan Arsitektur**: Memilih dengan tepat antara penerapan lokal dan cloud
+- **Pengoptimalan Performa**: Mengoptimalkan performa inferensi di berbagai konfigurasi perangkat keras
+- **Penskalaan Perusahaan**: Merancang aplikasi yang dapat diskalakan dari prototipe lokal hingga penerapan perusahaan
+- **Privasi dan Keamanan**: Menerapkan solusi AI yang menjaga privasi dengan inferensi lokal
 
-### Kemampuan Inovasi
-- **Prototipe Cepat**: Dengan cepat membangun dan menguji konsep aplikasi AI di semua 10 pola contoh
-- **Integrasi Komunitas**: Memanfaatkan model open-source dan berkontribusi pada ekosistem
-- **Pola Lanjutan**: Mengimplementasikan pola AI terkini termasuk RAG, agen, dan integrasi alat
+### Kapabilitas Inovasi
+- **Pembuatan Prototipe Cepat**: Membangun dan menguji konsep aplikasi AI dengan cepat menggunakan seluruh 10 pola contoh
+- **Integrasi Komunitas**: Memanfaatkan model sumber terbuka dan berkontribusi pada ekosistem
+- **Pola Tingkat Lanjut**: Menerapkan pola AI mutakhir, termasuk RAG, agen, dan integrasi tool
 - **Penguasaan Kerangka Kerja**: Integrasi tingkat ahli dengan LangChain, Semantic Kernel, Chainlit, dan Electron
-- **Penerapan Produksi**: Menerapkan solusi AI yang skalabel dari prototipe lokal hingga sistem perusahaan
-- **Pengembangan Siap Masa Depan**: Membangun aplikasi yang siap untuk teknologi dan pola AI yang sedang berkembang
+- **Penerapan Produksi**: Menerapkan solusi AI skalabel dari prototipe lokal hingga sistem perusahaan
+- **Pengembangan Siap Masa Depan**: Membangun aplikasi yang siap menghadapi teknologi dan pola AI baru
 
 ## Memulai
 
-1. **Pengaturan Lingkungan**: Pastikan Windows 11 dengan perangkat keras yang direkomendasikan (lihat Prasyarat)
+1. **Penyiapan Lingkungan**: Pastikan menggunakan Windows 11 dengan perangkat keras yang direkomendasikan (lihat Prasyarat)
 2. **Instal Foundry Local**: Ikuti Sesi 1 untuk instalasi dan konfigurasi lengkap
-3. **Jalankan Contoh 01**: Mulai dengan integrasi API REST dasar untuk memverifikasi pengaturan
-4. **Lanjutkan Melalui Contoh**: Selesaikan contoh 01-10 untuk penguasaan menyeluruh
+3. **Jalankan Contoh 01**: Mulai dengan integrasi REST API dasar untuk memverifikasi penyiapan
+4. **Lanjutkan Mengerjakan Contoh**: Selesaikan contoh 01-10 untuk penguasaan menyeluruh
 
 ## Metrik Keberhasilan
 
-Lacak kemajuan Anda melalui semua 10 contoh komprehensif:
+Pantau kemajuan Anda melalui seluruh 10 contoh komprehensif:
 
-### Tingkat Dasar (Contoh 01-03)
+### Tingkat Fondasi (Contoh 01-03)
 - [ ] Berhasil menginstal dan mengonfigurasi Foundry Local
-- [ ] Menyelesaikan integrasi API REST (Contoh 01)
-- [ ] Mengimplementasikan kompatibilitas OpenAI SDK (Contoh 02)
-- [ ] Melakukan penemuan dan benchmarking model (Contoh 03)
+- [ ] Menyelesaikan integrasi REST API (Contoh 01)
+- [ ] Menerapkan kompatibilitas OpenAI SDK (Contoh 02)
+- [ ] Melakukan penemuan dan pembandingan model (Contoh 03)
 
 ### Tingkat Aplikasi (Contoh 04-06)
-- [ ] Menerapkan dan menjalankan setidaknya 4 keluarga model berbeda
+- [ ] Menerapkan dan menjalankan setidaknya 4 keluarga model yang berbeda
 - [ ] Membangun aplikasi chat RAG yang berfungsi (Contoh 04)
 - [ ] Membuat sistem orkestrasi multi-agen (Contoh 05)
-- [ ] Mengimplementasikan routing model cerdas (Contoh 06)
+- [ ] Menerapkan perutean model cerdas (Contoh 06)
 
 ### Tingkat Integrasi Lanjutan (Contoh 07-10)
 - [ ] Membangun klien API siap produksi (Contoh 07)
 - [ ] Mengembangkan aplikasi chat native Windows 11 (Contoh 08)
-- [ ] Mengimplementasikan sistem multi-agen tingkat lanjut (Contoh 09)
-- [ ] Membuat kerangka alat yang komprehensif (Contoh 10)
+- [ ] Menerapkan sistem multi-agen tingkat lanjut (Contoh 09)
+- [ ] Membuat kerangka kerja tools yang komprehensif (Contoh 10)
 
 ### Indikator Penguasaan
 - [ ] Berhasil menjalankan semua 10 contoh tanpa kesalahan
-- [ ] Menyesuaikan setidaknya 3 contoh untuk kasus penggunaan spesifik
-- [ ] Menerapkan 2+ contoh di lingkungan seperti produksi
-- [ ] Berkontribusi pada peningkatan atau ekstensi kode contoh
-- [ ] Mengintegrasikan pola Foundry Local ke dalam proyek pribadi/profesional
+- [ ] Menyesuaikan setidaknya 3 contoh untuk kebutuhan penggunaan tertentu
+- [ ] Menerapkan 2+ contoh di lingkungan yang menyerupai produksi
+- [ ] Berkontribusi dengan perbaikan atau ekstensi pada kode contoh
+- [ ] Mengintegrasikan pola Foundry Local ke dalam proyek/pribadi dan profesional
 
-## Panduan Cepat - Semua 10 Contoh
+## Panduan Mulai Cepat - Semua 10 Contoh
 
-### Pengaturan Lingkungan (Diperlukan untuk Semua Contoh)
+### Penyiapan Lingkungan (Wajib untuk Semua Contoh)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,50 +265,41 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Contoh Dasar Inti (01-06)
+### Contoh Fondasi Inti (01-06)
 
-**Contoh 01: REST Chat Quickstart**
+**Contoh 01: Panduan Cepat REST Chat**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
 **Contoh 02: Integrasi OpenAI SDK**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Contoh 03: Penemuan & Benchmarking Model**
+**Contoh 03: Penemuan & Pembandingan Model**
 ```powershell
 # Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Contoh 04: Aplikasi Chainlit RAG**
+**Contoh 04: Aplikasi RAG Chainlit**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
 **Contoh 05: Orkestrasi Multi-Agen**
@@ -316,12 +311,11 @@ python -m samples.05.agents.coordinator
 python samples/05/examples/specialists_demo.py
 ```
 
-**Contoh 06: Router Model-as-Tools**
+**Contoh 06: Router Models-as-Tools**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
@@ -380,7 +374,7 @@ python examples/complex_workflow.py
 python examples/interactive_demo.py
 ```
 
-**Contoh 10: Kerangka Alat Foundry**
+**Contoh 10: Framework Foundry Tools**
 ```powershell
 # Navigate to sample directory
 cd samples/10
@@ -410,30 +404,22 @@ python examples/langchain_demo.py
 **Kesalahan Koneksi Foundry Local**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 **Masalah Pemuatan Model**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
-**Masalah Ketergantungan**
+**Masalah Dependensi**
 ```powershell
 # Upgrade pip and reinstall
 python -m pip install --upgrade pip
@@ -445,16 +431,19 @@ npm install
 ```
 
 ## Ringkasan
-Modul ini mewakili teknologi terkini dalam pengembangan AI di edge, menggabungkan alat kelas enterprise dari Microsoft dengan fleksibilitas dan inovasi ekosistem open-source. Dengan menguasai Foundry Local melalui 10 sampel komprehensif, Anda akan berada di garis depan pengembangan aplikasi AI.
+
+Modul ini merepresentasikan perkembangan paling mutakhir dalam pengembangan AI edge, dengan memadukan alat Microsoft berstandar perusahaan dan fleksibilitas serta inovasi ekosistem sumber terbuka. Dengan menguasai Foundry Local melalui seluruh 10 contoh komprehensif, Anda akan berada di garis depan pengembangan aplikasi AI.
 
 **Jalur Pembelajaran Lengkap:**
-- **Dasar** (Sampel 01-03): Integrasi API dan manajemen model
-- **Aplikasi** (Sampel 04-06): RAG, agen, dan pengaturan rute cerdas
-- **Lanjutan** (Sampel 07-10): Kerangka kerja produksi dan integrasi enterprise
+- **Dasar** (Contoh 01-03): integrasi API dan pengelolaan model
+- **Aplikasi** (Contoh 04-06): RAG, agen, dan perutean cerdas 
+- **Lanjutan** (Contoh 07-10): framework produksi dan integrasi perusahaan
 
-Untuk integrasi Azure OpenAI (Sesi 2), lihat file README masing-masing sampel untuk variabel lingkungan yang diperlukan dan pengaturan versi API.
+Untuk integrasi Azure OpenAI (Sesi 2), lihat file README masing-masing contoh untuk mengetahui variabel lingkungan yang diperlukan dan pengaturan versi API.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

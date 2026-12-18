@@ -1,47 +1,54 @@
-# Modulo 08 Esempi: Guida allo Sviluppo Locale di Foundry
+# Modulo 08 Esempi: Guida allo sviluppo locale con Foundry
 
 ## Panoramica
 
-Questa raccolta completa dimostra sia l'approccio con **Foundry Local SDK** che quello con **Comandi Shell** per costruire applicazioni AI pronte per la produzione. Ogni esempio mette in evidenza diversi aspetti dello sviluppo AI edge, dall'integrazione REST di base ai sistemi multi-agente avanzati.
+Questa raccolta completa illustra sia gli approcci con **Foundry Local SDK** sia quelli con i **comandi shell** per creare applicazioni IA pronte per la produzione. Ogni esempio mostra diversi aspetti dello sviluppo di IA edge, dalla semplice integrazione REST ai sistemi multi-agente avanzati.
 
-## Approccio di Sviluppo: SDK vs Comandi Shell
+Gli esempi Python usano Foundry Local Python SDK 2.5.0. Inizializzano
+`FoundryLocalManager`, scaricano esplicitamente/e caricano un modello dal catalogo, avviano il
+servizio HTTP opzionale e usano `manager.urls[0]` per le richieste compatibili con OpenAI.
+I client esterni possono usare l'endpoint indicato da `foundry server status`.
 
-### Usa Foundry Local SDK Quando:
+## Approccio di sviluppo: SDK o comandi shell
 
-- **Controllo Programmatico**: Hai bisogno di pieno controllo sul ciclo di vita degli agenti, sui flussi di valutazione o di distribuzione
-- **Strumenti Personalizzati**: Creazione di automazioni attorno a Foundry Local (integrazione CI/CD, orchestrazione multi-agente)
-- **Accesso Dettagliato**: Necessità di metadati dettagliati degli agenti, versionamento o controllo del runner di valutazione
-- **Integrazione con Python**: Lavori in ambienti fortemente basati su Python o incorpori la logica di Foundry in applicazioni più ampie
-- **Flussi di Lavoro Aziendali**: Implementazione di flussi modulari e pipeline di valutazione riproducibili allineati alle architetture di riferimento Microsoft
+### Usa Foundry Local SDK quando:
 
-### Usa Comandi Shell Quando:
+- **Controllo programmatico**: Hai bisogno del pieno controllo sul ciclo di vita degli agenti, sulla valutazione o sui flussi di lavoro di distribuzione
+- **Strumenti personalizzati**: Crei automazioni basate su Foundry Local (CI/Integrazione CD, orchestrazione multi-agente)
+- **Accesso granulare**: Richiedi metadati dettagliati degli agenti, controllo delle versioni o controllo dell'esecutore di valutazione
+- **Integrazione con Python**: Lavori in ambienti incentrati su Python o incorpori la logica di Foundry in applicazioni più ampie
+- **Flussi di lavoro aziendali**: Implementi flussi di lavoro modulari e pipeline di valutazione riproducibili, in linea con le architetture di riferimento Microsoft
 
-- **Test Rapidi**: Esegui test locali rapidi, avvii manuali di agenti o verifiche di configurazione
-- **Semplicità CLI**: Hai bisogno di operazioni CLI semplici per avviare/fermare agenti, controllare i log o eseguire valutazioni di base
-- **Automazione Leggera**: Script per automazioni semplici senza necessità di integrazione completa con l'SDK
-- **Iterazione Rapida**: Cicli di debug e sviluppo, specialmente in ambienti limitati o distribuzioni a livello di gruppo di risorse
-- **Configurazione e Validazione**: Configurazione iniziale dell'ambiente e attività di verifica rapide
+### Usa i comandi shell quando:
 
-## Migliori Pratiche e Flusso di Lavoro Raccomandato
+- **Test rapidi**: Esegui test locali rapidi, avvii manualmente gli agenti o verifichi la configurazione
+- **Semplicità della CLI**: Hai bisogno di semplici operazioni CLI per avviare/e arrestare gli agenti, controllare i log o eseguire valutazioni di base
+- **Automazione leggera**: Crei script per semplici automazioni senza dover integrare completamente l'SDK
+- **Iterazione rapida**: Esegui cicli di debug e sviluppo, soprattutto in ambienti con risorse limitate o distribuzioni a livello di gruppo di risorse
+- **Configurazione e convalida**: Configurazione iniziale dell'ambiente e verifiche rapide
 
-Basato sulla gestione del ciclo di vita degli agenti, il tracciamento delle dipendenze e i principi di riproducibilità con privilegi minimi:
+## Procedure consigliate e flusso di lavoro raccomandato
 
-### Fase 1: Fondazione e Configurazione
-1. **Inizia con i Comandi Shell** per la configurazione iniziale e la validazione rapida
-2. **Verifica l'Ambiente** utilizzando strumenti CLI e distribuzione di modelli di base
-3. **Testa la Connettività** con chiamate REST semplici e controlli di stato
+In base ai principi di gestione del ciclo di vita degli agenti, tracciamento delle dipendenze e riproducibilità con privilegi minimi:
 
-### Fase 2: Sviluppo e Integrazione
+### Fase 1: Fondamenti e configurazione
+1. **Inizia con i comandi shell** per la configurazione iniziale e una convalida rapida
+2. **Verifica l'ambiente** usando gli strumenti CLI e una distribuzione di base del modello
+3. **Verifica la connettività** con semplici chiamate REST e controlli di integrità
+
+### Fase 2: Sviluppo e integrazione
 1. **Passa all'SDK** per flussi di lavoro scalabili e tracciabili
-2. **Implementa il Controllo Programmatico** per interazioni complesse tra agenti
-3. **Crea Strumenti Personalizzati** per modelli pronti per la comunità e integrazione con Azure OpenAI
+2. **Implementa il controllo programmatico** per interazioni complesse con gli agenti
+3. **Crea strumenti personalizzati** per modelli pronti per la community e l'integrazione con Azure OpenAI
 
-### Fase 3: Produzione e Scalabilità
-1. **Approccio Ibrido** combinando CLI per operazioni e SDK per la logica applicativa
-2. **Integrazione Aziendale** con monitoraggio, logging e pipeline di distribuzione
-3. **Contributo alla Comunità** attraverso modelli riutilizzabili e migliori pratiche
+### Fase 3: Produzione e scalabilità
+1. **Approccio ibrido** combinando la CLI per le operazioni e l'SDK per la logica dell'applicazione
+2. **Integrazione aziendale** con pipeline di monitoraggio, registrazione e distribuzione
+3. **Contributo alla community** tramite modelli riutilizzabili e procedure consigliate
 
 ---
 
-**Clausola di esclusione della responsabilità**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

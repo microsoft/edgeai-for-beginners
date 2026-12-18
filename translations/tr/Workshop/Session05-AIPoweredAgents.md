@@ -1,31 +1,31 @@
-# Oturum 5: Foundry Local ile Hızlı AI Destekli Ajanlar Oluşturma
+# Oturum 5: Foundry Local ile Yapay Zekâ Destekli Ajanları Hızla Oluşturma
 
 ## Özet
 
-Foundry Local’ın düşük gecikmeli, gizlilik koruyucu çalışma zamanı ile çok rollü AI ajanları tasarlayın ve yönetin. Ajan rolleri, hafıza stratejileri, araç çağırma desenleri ve yürütme grafikleri tanımlayacaksınız. Oturum, Chainlit veya LangGraph ile genişletebileceğiniz iskele desenlerini tanıtır. Başlangıç projesi, mevcut ajan mimarisi örneğini hafıza kalıcılığı ve değerlendirme kancaları eklemek için genişletir.
+Foundry Local’ın düşük gecikmeli, gizliliği koruyan çalışma zamanından yararlanarak çok rollü yapay zekâ ajanları tasarlayın ve düzenleyin. Ajan rollerini, bellek stratejilerini, araç çağırma kalıplarını ve yürütme grafiklerini tanımlayacaksınız. Oturumda, Chainlit veya LangGraph ile genişletebileceğiniz iskelet oluşturma kalıpları tanıtılır. Başlangıç projesi, bellek kalıcılığı ve değerlendirme kancaları eklemek için mevcut ajan mimarisi örneğini genişletir.
 
 ## Öğrenme Hedefleri
 
-- **Rolleri Tanımlayın**: Sistem istemleri ve yetenek sınırları
-- **Hafızayı Uygulayın**: Kısa vadeli (konuşma), uzun vadeli (vektör / dosya), geçici not defterleri
-- **İş Akışlarını Oluşturun**: Sıralı, dallanma ve paralel ajan adımları
-- **Araçları Entegre Edin**: Hafif işlev araç çağırma deseni
-- **Değerlendirin**: Temel izleme + rubrik odaklı sonuç puanlama
+- **Rolleri Tanımlama**: Sistem istemleri ve yetenek sınırları
+- **Belleği Uygulama**: Kısa süreli (konuşma), uzun süreli (vektör / dosya), geçici karalama defterleri
+- **İş Akışlarını İskelet Olarak Oluşturma**: Sıralı, dallanan ve paralel ajan adımları
+- **Araçları Entegre Etme**: Hafif işlev aracı çağırma kalıbı
+- **Değerlendirme**: Temel izleme ve ölçüt odaklı sonuç puanlama
 
 ## Ön Koşullar
 
-- Oturumlar 1–4 tamamlanmış olmalı
+- 1–4. oturumları tamamlamış olmak
 - Python ile `foundry-local-sdk`, `openai`, isteğe bağlı `chainlit`
-- Yerel modeller çalışıyor (en az `phi-4-mini`)
+- Yerel modellerin çalışıyor olması (en az `qwen3-0.6b`)
 
-### Platformlar Arası Ortam Kod Parçası
+### Platformlar Arası Ortam Parçacığı
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,20 +33,19 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-macOS'tan uzak bir Windows ana bilgisayar hizmetine karşı ajan çalıştırıyorsanız:
+Ajanları macOS üzerinden uzak bir Windows ana makine hizmetine bağlanarak çalıştırıyorsanız:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Akışı (30 dk)
 
-### 1. Ajan Rolleri ve Hafızayı Tanımlayın (7 dk)
+### 1. Ajan Rollerini ve Belleği Tanımlama (7 dk)
 
-`samples/05-agents/agents_core.py` oluşturun:
+Oluştur `samples/05-agents/agents_core.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI İskele Deseni (3 dk)
+### 2. CLI İskelet Oluşturma Kalıbı (3 dk)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
+### 3. Araç Çağırma Ekleme (7 dk)
 
-### 3. Araç Çağırma Ekleyin (7 dk)
-
-`samples/05-agents/tools.py` ile genişletin:
+Şununla genişletin: `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,18 +138,18 @@ TOOLS = {
 }
 ```
 
-`agents_core.py` dosyasını, basit araç sözdizimini destekleyecek şekilde değiştirin: kullanıcı `#tool:get_time` yazar ve ajan, araç çıktısını üretimden önce bağlama genişletir.
+Şunu değiştirin: `agents_core.py` basit araç sözdizimine izin vermek için: kullanıcı şunu yazar `#tool:get_time` ve ajan, oluşturmadan önce araç çıktısını bağlama ekler.
 
-### 4. Orkestrasyon İş Akışı (6 dk)
+### 4. Düzenlenmiş İş Akışı (6 dk)
 
-`samples/05-agents/orchestrator.py` oluşturun:
+Oluştur `samples/05-agents/orchestrator.py`:
 
 ```python
 from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,32 +172,31 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
+### 5. Başlangıç Projesini Genişletme `05-agent-architecture` (7 dk)
 
-### 5. Başlangıç Projesi: `05-agent-architecture` Genişletin (7 dk)
-
-Ekleyin:
-1. Kalıcı hafıza katmanı (örneğin, konuşmaların JSON satırlarına eklenmesi)
-2. Basit değerlendirme rubriği: gerçeklik / açıklık / stil yer tutucuları
+Ekle:
+1. Kalıcı bellek katmanı (ör. konuşmaları JSON satırları olarak ekleme)
+2. Basit değerlendirme ölçütleri: olgusal doğruluk / netlik / üslup yer tutucuları
 3. İsteğe bağlı Chainlit ön yüzü (iki sekme: konuşma ve izler)
-4. İsteğe bağlı LangGraph tarzı durum makinesi (bağımlılık eklenirse) için dallanma kararları
+4. İsteğe bağlı LangGraph tarzı durum makinesi (bağımlılık eklenirse) dallanma kararları için
 
 ## Doğrulama Kontrol Listesi
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Araç enjeksiyon notu ile yapılandırılmış bir boru hattı çıktısı bekleyin.
+Araç ekleme notunu içeren yapılandırılmış işlem hattı çıktısı bekleyin.
 
-## Hafıza Stratejileri Genel Bakış
+## Bellek Stratejilerine Genel Bakış
 
 | Katman | Amaç | Örnek |
-|-------|------|-------|
-| Kısa vadeli | Diyalog sürekliliği | Son N mesaj |
-| Epizodik | Oturum hatırlama | Her oturum için JSON |
-| Semantik | Uzun vadeli geri çağırma | Özetlerin vektör deposu |
-| Not Defteri | Akıl yürütme adımları | Zincirleme düşünce (özel) |
+|-------|---------|---------|
+| Kısa süreli | Diyalog sürekliliği | Son N mesaj |
+| Epizodik | Oturum hatırlama | Oturum başına JSON |
+| Anlamsal | Uzun süreli bilgi erişimi | Özetlerin vektör deposu |
+| Karalama defteri | Akıl yürütme adımları | Satır içi düşünce zinciri (özel) |
 
 ## Değerlendirme Kancaları (Kavramsal)
 
@@ -214,46 +210,44 @@ evaluation = {
 }
 ```
 
-
 ## Sorun Giderme
 
-| Sorun | Sebep | Çözüm |
-|------|-------|-------|
-| Tekrarlayan cevaplar | Bağlam penceresi çok büyük/küçük | Hafıza pencere parametresini ayarlayın |
-| Araç çağrılmadı | Yanlış sözdizimi | `#tool:tool_name` formatını kullanın |
-| Yavaş orkestrasyon | Birden fazla soğuk model | Önceden çalıştırma ısınma istemlerini kullanın |
+| Sorun | Neden | Çözüm |
+|-------|------|------------|
+| Tekrarlayan yanıtlar | Bağlam penceresi çok büyük/küçük | Bellek penceresi parametresini ayarlayın |
+| Araç çağrılmıyor | Yanlış sözdizimi | Şunu kullanın: `#tool:tool_name` biçimi |
+| Yavaş düzenleme | Birden fazla soğuk model | Önceden ısıtma istemlerini önceden çalıştırın |
 
-## Referanslar
+## Kaynaklar
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- LangGraph (isteğe bağlı konsept): https://github.com/langchain-ai/langgraph
+- LangGraph (isteğe bağlı kavram): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
 ---
 
 **Oturum Süresi**: 30 dk  
-**Zorluk**: İleri Düzey
+**Zorluk**: İleri
 
-## Örnek Senaryo ve Atölye Eşleştirmesi
+## Örnek Senaryo ve Atölye Eşlemesi
 
-| Atölye Scripti | Senaryo | Amaç | Örnek İstem |
-|----------------|---------|------|-------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Yönetici dostu özetler üreten bilgi araştırma botu | İki ajanlı boru hattı (araştırma → editoryal düzenleme) isteğe bağlı farklı modellerle | Kenar çıkarımın uyumluluk için neden önemli olduğunu açıklayın. |
-| (Genişletilmiş) `tools.py` konsepti | Zaman ve token tahmin araçları ekleyin | Hafif araç çağırma desenini gösterin | #tool:get_time |
+| Atölye Metni | Senaryo | Amaç | Örnek İstem |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Yönetici dostu özetler hazırlayan bilgi araştırma botu | İki ajanlı işlem hattı (araştırma → editoryal iyileştirme) isteğe bağlı olarak farklı modellerle | Uyumluluk açısından uçta çıkarımın neden önemli olduğunu açıklayın. |
+| (Genişletilmiş) `tools.py` kavram | Zaman ve belirteç tahmini araçları ekleyin | Hafif araç çağırma kalıbını gösterin | #araç:get_time |
 
-### Senaryo Anlatımı
-Uyumluluk dokümantasyon ekibinin, taslakları bulut hizmetlerine göndermeden yerel bilgiden hızlı iç özetlere ihtiyacı var. Bir araştırmacı ajan kısa ve gerçekçi maddeler toplar; bir editör ajanı ise yöneticiler için netlik sağlayacak şekilde yeniden yazar. Gecikmeyi optimize etmek için farklı model takma adları atanabilir (hızlı SLM) ve stilistik düzenleme için yalnızca gerektiğinde daha büyük model kullanılabilir.
+### Senaryo Anlatısı
+Uyumluluk belgeleri ekibinin, taslakları bulut hizmetlerine göndermeden yerel bilgiden yararlanarak hızlı iç bilgilendirme notları hazırlaması gerekiyor. Bir araştırmacı ajan kısa ve olgusal maddeler toplar; bir editör ajan bunları yöneticiler için açık bir dille yeniden yazar. Gecikmeyi iyileştirmek için farklı model takma adları atanabilir (hızlı SLM) üslup iyileştirmesine kıyasla (yalnızca gerektiğinde daha büyük model).
 
-### Örnek Çoklu Model Ortamı
+### Çok Modelli Ortam Örneği
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### İz Yapısı (İsteğe Bağlı)
+### İz Yapısı (İsteğe bağlı)
 ```json
 {
     "step": 1,
@@ -261,26 +255,26 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Her adımı daha sonra rubrik puanlaması için bir JSONL dosyasına kaydedin.
+Ölçütlerle daha sonra puanlama yapmak için her adımı bir JSONL dosyasına kaydedin.
 
-### İsteğe Bağlı Geliştirmeler
+### İsteğe Bağlı İyileştirmeler
 
-| Tema | Geliştirme | Fayda | Uygulama Taslağı |
-|------|-----------|-------|------------------|
-| Çoklu Model Rolleri | Her ajan için farklı modeller (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Uzmanlaşma ve hız | Takma ad ortam değişkenlerini seçin, her rol için takma ad ile `chat_once` çağırın |
-| Yapılandırılmış İzler | Her eylemin JSON izi (araç, giriş, gecikme, tokenlar) | Hata ayıklama ve değerlendirme | Listeye sözlük ekleyin; sonunda `.jsonl` yazın |
-| Hafıza Kalıcılığı | Yeniden yüklenebilir diyalog bağlamı | Oturum sürekliliği | `Agent.memory`'yi `sessions/<ts>.json` olarak dökün |
-| Araç Kaydı | Dinamik araç keşfi | Genişletilebilirlik | `TOOLS` sözlüğünü koruyun ve adları/açıklamaları inceleyin |
-| Yeniden Deneme ve Geri Çekilme | Sağlam uzun zincirler | Geçici hataları azaltın | `act`i try/except + üstel geri çekilme ile sarın |
-| Rubrik Puanlama | Otomatik nitel etiketler | İyileştirmeleri takip edin | İkinci geçiş modeline istem: "Açıklığı 1-5 arasında değerlendir" |
-| Vektör Hafıza | Semantik geri çağırma | Zengin uzun vadeli bağlam | Özetleri gömün, sistem mesajına en iyi k'yi geri çağırın |
-| Akış Yanıtları | Algılanan yanıt süresini hızlandırır | UX iyileştirme | Akış kullanılabilir olduğunda kullanın ve kısmi tokenları temizleyin |
-| Deterministik Testler | Regresyon kontrolü | Kararlı CI | `temperature=0`, sabit istem tohumları ile çalıştırın |
-| Paralel Dallanma | Daha hızlı keşif | Verimlilik | Bağımsız ajan adımları için `concurrent.futures` kullanın |
+| Tema | İyileştirme | Avantaj | Uygulama Taslağı |
+|-------|------------|---------|-----------------------|
+| Çok Modelli Roller | Her ajan için farklı modeller (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Uzmanlaşma ve hız | Ortam değişkenlerinden takma ad seçin, çağırın `chat_once` role özel takma adla |
+| Yapılandırılmış İzler | Her eylemin JSON izi(araç, girdi, gecikme, belirteçler) | Hata ayıklama ve değerlendirme | Bir listeye sözlük ekleyin; yazın `.jsonl` sonunda |
+| Bellek Kalıcılığı | Yeniden yüklenebilir diyalog bağlamı | Oturum sürekliliği | Dökümünü alın `Agent.memory` şuraya `sessions/<ts>.json` |
+| Araç Kaydı | Dinamik araç keşfi | Genişletilebilirlik | Şunu tutun: `TOOLS` sözlüğü kullanın ve adları iç gözlemle inceleyin/açıklama |
+| Yeniden Deneme ve Geri Çekilme | Sağlam, uzun zincirler | Geçici hataları azaltın | Şunu sarmalayın: `act` şununla try/except ve üstel geri çekilme |
+| Ölçüt Puanlama | Otomatik nitel etiketler | İyileşmeleri izleyin | İkincil geçişte modele şu istemi gönderin: "Netliği 1-5 arasında puanla" |
+| Vektör Bellek | Anlamsal hatırlama | Zengin, uzun süreli bağlam | Özetleri gömün, en iyi k öğesini alıp sistem mesajına ekleyin |
+| Akışlı Yanıtlar | Yanıtın daha hızlı algılanması | Kullanıcı deneyimi iyileştirmesi | Kullanıma sunulduğunda akışı kullanın ve kısmi belirteçleri aktarın |
+| Deterministik Testler | Regresyon denetimi | Kararlı CI | Şununla çalıştırın: `temperature=0`, sabit istem tohumlarıyla |
+| Paralel Dallanma | Daha hızlı keşif | İş hacmi | Şunu kullanın: `concurrent.futures` bağımsız ajan adımları için |
 
 #### İz Kaydı Örneği
 
@@ -294,7 +288,6 @@ trace.append({
 })
 ```
 
-
 #### Basit Değerlendirme İstemi
 
 ```python
@@ -302,9 +295,11 @@ score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-(`answer`, `rating`) çiftlerini kalıcı hale getirerek geçmiş kalite grafiği oluşturun.
+Kalıcı olarak saklayın (`answer`, `rating`) geçmiş kalite grafiği oluşturmak için çiftleri.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

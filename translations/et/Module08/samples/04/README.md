@@ -1,32 +1,32 @@
-# Näidis 04: Tootmiskõlblikud vestlusrakendused Chainlitiga
+# Näidis 04: tootmiskeskkonna vestlusrakendused Chainlitiga
 
-Põhjalik näidis, mis demonstreerib mitmeid lähenemisviise tootmiskõlblike vestlusrakenduste loomiseks, kasutades Microsoft Foundry Locali. Sisaldab kaasaegseid veebiliideseid, voogesituse vastuseid ja tipptasemel brauseritehnoloogiaid.
+Põhjalik näidis, mis tutvustab mitut lähenemist Microsoft Foundry Locali abil tootmiskeskkonnaks valmis vestlusrakenduste loomisele ning hõlmab tänapäevaseid veebiliideseid, voogvastuseid ja tipptasemel brauseritehnoloogiaid.
 
-## Mis on kaasas
+## Mida näidis sisaldab
 
-- **🚀 Chainlit vestlusrakendus** (`app.py`): Tootmiskõlblik vestlusrakendus voogesitusega
-- **🌐 WebGPU demo** (`webgpu-demo/`): Brauseripõhine AI järeldamine riistvarakiirendusega
-- **🎨 Open WebUI integratsioon** (`open-webui-guide.md`): Professionaalne ChatGPT-laadne liides
-- **📚 Õppematerjalid** (`chainlit_app.ipynb`): Interaktiivsed õppematerjalid
+- **🚀 Chainliti vestlusrakendus** (`app.py`): tootmiskeskkonnaks valmis vestlusrakendus voogedastusega
+- **🌐 WebGPU demo** (`webgpu-demo/`): riistvarakiirendusega tehisintellekti järeldamine brauseris
+- **🎨 Open WebUI integratsioon** (`open-webui-guide.md`): professionaalne ChatGPT-laadne liides
+- **📚 Õppematerjalide märkmik** (`chainlit_app.ipynb`): interaktiivsed õppematerjalid
 
-## Kiire alustamine
+## Kiirjuhend
 
-### 1. Chainlit vestlusrakendus
+### 1. Chainliti vestlusrakendus
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
-  
+
 Avaneb aadressil: `http://localhost:8080`
 
-### 2. WebGPU brauseri demo
+### 2. WebGPU brauseridemo
 
 ```cmd
 # Navigate to WebGPU demo
@@ -35,7 +35,7 @@ cd Module08\samples\04\webgpu-demo
 # Serve the demo
 python -m http.server 5173
 ```
-  
+
 Avaneb aadressil: `http://localhost:5173`
 
 ### 3. Open WebUI seadistamine
@@ -43,45 +43,46 @@ Avaneb aadressil: `http://localhost:5173`
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
-  
+
 Avaneb aadressil: `http://localhost:3000`
 
 ## Arhitektuurimustrid
 
-### Kohalik vs pilve otsustusmaatriks
+### Kohaliku ja pilvelahenduse valikumaatriks
 
 | Stsenaarium | Soovitus | Põhjus |
-|-------------|----------|--------|
-| **Privaatsustundlikud andmed** | 🏠 Kohalik (Foundry) | Andmed ei lahku seadmest |
-| **Kompleksne arutlemine** | ☁️ Pilv (Azure OpenAI) | Juurdepääs suurematele mudelitele |
-| **Reaalajas vestlus** | 🏠 Kohalik (Foundry) | Madalam latentsus, kiirem vastus |
-| **Dokumendianalüüs** | 🔄 Hübriid | Kohalik ekstraheerimiseks, pilv analüüsiks |
-| **Koodi genereerimine** | 🏠 Kohalik (Foundry) | Privaatsus + spetsialiseeritud mudelid |
-| **Uurimistööd** | ☁️ Pilv (Azure OpenAI) | Vajalik lai teadmistebaas |
+|----------|----------------|--------|
+| **Privaatsustundlikud andmed** | 🏠 Kohalik (Foundry) | Andmed ei lahku kunagi seadmest |
+| **Keerukas arutlus** | ☁️ Pilv (Azure OpenAI) | Juurdepääs suurematele mudelitele |
+| **Reaalajas vestlus** | 🏠 Kohalik (Foundry) | Väiksem latentsus ja kiiremad vastused |
+| **Dokumentide analüüs** | 🔄 Hübriidne | Kohalik eraldamiseks, pilv analüüsiks |
+| **Koodi genereerimine** | 🏠 Kohalik (Foundry) | Privaatsus ja spetsialiseeritud mudelid |
+| **Uurimisülesanded** | ☁️ Pilv (Azure OpenAI) | Vaja on laia teadmistebaasi |
 
-### Tehnoloogia võrdlus
+### Tehnoloogiate võrdlus
 
-| Tehnoloogia | Kasutusjuht | Plussid | Miinused |
-|-------------|------------|---------|----------|
-| **Chainlit** | Python arendajad, kiire prototüüpimine | Lihtne seadistamine, voogesituse tugi | Ainult Python |
-| **WebGPU** | Maksimaalne privaatsus, võrguühenduseta stsenaariumid | Brauseripõhine, serverit pole vaja | Piiratud mudeli suurus |
-| **Open WebUI** | Tootmiskasutus, meeskonnad | Professionaalne liides, kasutajahaldus | Vajab Dockeri kasutamist |
+| Tehnoloogia | Kasutusjuht | Eelised | Puudused |
+|------------|----------|------|------|
+| **Chainlit** | Pythoni arendajad, kiire prototüüpimine | Lihtne seadistamine, voogedastuse tugi | Ainult Python |
+| **WebGPU** | Maksimaalne privaatsus, võrguühenduseta kasutus | Brauseripõhine, serverit pole vaja | Piiratud mudelisuurus |
+| **Open WebUI** | Tootmiskeskkonda juurutamine, meeskonnad | Professionaalne kasutajaliides, kasutajahaldus | Vajab Dockerit |
 
 ## Eeltingimused
 
 - **Foundry Local**: Paigaldatud ja käivitatud ([Laadi alla](https://aka.ms/foundry-local-installer))
-- **Python**: Versioon 3.10+ koos virtuaalse keskkonnaga
-- **Mudel**: Vähemalt üks laaditud (`foundry model run phi-4-mini`)
-- **Brauser**: Chrome/Edge WebGPU toetusega demode jaoks
+- **Python**: 3.11–3.13 koos virtuaalkeskkonnaga
+- **Chainlit**: 2.12.0, paigaldatud käsuga `Module08/requirements.txt`
+- **Mudel**: Ühilduv kohalik mudel, näiteks `qwen3-0.6b`
+- **Brauser**: Chrome/Edge WebGPU toega demode jaoks
 - **Docker**: Open WebUI jaoks (valikuline)
 
 ## Paigaldamine ja seadistamine
 
-### 1. Python keskkonna seadistamine
+### 1. Pythoni keskkonna seadistamine
 
 ```cmd
 # Navigate to Module08 directory
@@ -94,35 +95,35 @@ py -m venv .venv
 # Install dependencies
 pip install -r requirements.txt
 ```
-  
-### 2. Foundry Local seadistamine
+
+### 2. Foundry Locali seadistamine
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
-  
+
 ## Näidisrakendused
 
-### Chainlit vestlusrakendus
+### Chainliti vestlusrakendus
 
-**Omadused:**
-- 🚀 **Reaalajas voogesitus**: Tokenid ilmuvad nende genereerimise ajal
-- 🛡️ **Tõhus veakäsitlus**: Sujuv degradeerumine ja taastumine
-- 🎨 **Kaasaegne liides**: Professionaalne vestlusliides kohe kasutamiseks
-- 🔧 **Paindlik konfiguratsioon**: Keskkonnamuutujad ja automaatne tuvastamine
-- 📱 **Responsiivne disain**: Töötab nii lauaarvutites kui mobiilseadmetes
+**Funktsioonid:**
+- 🚀 **Reaalajas voogedastus**: Märgid ilmuvad genereerimise ajal
+- 🛡️ **Töökindel veakäsitlus**: Sujuv jätkamine ja taastamine
+- 🎨 **Tänapäevane kasutajaliides**: Professionaalne vestlusliides kohe kasutamiseks valmis
+- 🔧 **Paindlik seadistamine**: Keskkonnamuutujad ja automaattuvastus
+- 📱 **Kohanduv kujundus**: Töötab nii lauaarvutites kui ka mobiilseadmetes
 
-**Kiire alustamine:**  
+**Kiirjuhend:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,71 +133,71 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
-  
-### WebGPU brauseri demo
 
-**Omadused:**
-- 🌐 **Brauseripõhine AI**: Serverit pole vaja, töötab täielikult brauseris
-- ⚡ **WebGPU kiirendus**: Riistvarakiirendus, kui saadaval
-- 🔒 **Maksimaalne privaatsus**: Andmed ei lahku kunagi seadmest
-- 🎯 **Null paigaldust**: Töötab igas ühilduvas brauseris
-- 🔄 **Sujuv varulahendus**: Lülitub CPU-le, kui WebGPU pole saadaval
+### WebGPU brauseridemo
 
-**Käivitamine:**  
+**Funktsioonid:**
+- 🌐 **Brauseripõhine tehisintellekt**: Serverit pole vaja, töötab täielikult brauseris
+- ⚡ **WebGPU kiirendus**: Riistvarakiirendus, kui see on saadaval
+- 🔒 **Maksimaalne privaatsus**: Andmed ei lahku kunagi sinu seadmest
+- 🎯 **Paigaldamist pole vaja**: Töötab mis tahes ühilduvas brauseris
+- 🔄 **Sujuv varulahendus**: WebGPU puudumisel kasutatakse protsessorit
+
+**Käivitamine:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
 # Open http://localhost:5173
 ```
-  
+
 ### Open WebUI integratsioon
 
-**Omadused:**
+**Funktsioonid:**
 - 🎨 **ChatGPT-laadne liides**: Professionaalne ja tuttav kasutajaliides
-- 👥 **Mitme kasutaja tugi**: Kasutajakontod ja vestlusajalugu
-- 📁 **Failide töötlemine**: Dokumentide üleslaadimine ja analüüs
-- 🔄 **Mudelite vahetamine**: Lihtne vahetus erinevate mudelite vahel
-- 🐳 **Dockeri kasutamine**: Tootmiskõlblik konteineriseeritud seadistus
+- 👥 **Mitme kasutaja tugi**: Kasutajakontod ja vestluste ajalugu
+- 📁 **Failide töötlemine**: Dokumentide üleslaadimine ja analüüsimine
+- 🔄 **Mudeli vahetamine**: Lihtne eri mudelite vahel vahetamine
+- 🐳 **Dockeriga juurutamine**: Tootmiskeskkonnaks valmis konteinerlahendus
 
-**Kiire seadistamine:**  
+**Kiirseadistus:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
-  
-## Konfiguratsiooni viited
+
+## Seadistuse teatmik
 
 ### Keskkonnamuutujad
 
-| Muutuja | Kirjeldus | Vaikimisi | Näide |
-|---------|-----------|-----------|-------|
-| `MODEL` | Kasutatava mudeli alias | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Locali lõpp-punkt | Automaatne tuvastamine | `http://localhost:51211` |
-| `API_KEY` | API võti (kohaliku jaoks valikuline) | `""` | `your-api-key` |
+| Muutuja | Kirjeldus | Vaikeväärtus | Näide |
+|----------|-------------|---------|----------|
+| `MODEL` | Kasutatav mudeli alias | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Foundry Locali lõpp-punkt | Tuvastatakse automaatselt | `http://localhost:<port>` |
+| `API_KEY` | API-võti (kohalikus kasutuses valikuline) | `""` | `your-api-key` |
 
 ## Tõrkeotsing
 
 ### Levinud probleemid
 
-**Chainlit rakendus:**
+**Chainliti rakendus:**
 
-1. **Teenust pole saadaval:**  
+1. **Teenus pole saadaval:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
-  
-2. **Portide konfliktid:**  
+
+2. **Pordikonfliktid:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -204,8 +205,8 @@ docker run -d --name open-webui -p 3000:8080 \
    # Use different port if needed
    chainlit run samples\04\app.py -w --port 3000
    ```
-  
-3. **Python keskkonna probleemid:**  
+
+3. **Probleemid Pythoni keskkonnaga:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -214,23 +215,23 @@ docker run -d --name open-webui -p 3000:8080 \
    # Reinstall dependencies
    pip install -r requirements.txt
    ```
-  
+
 **WebGPU demo:**
 
-1. **WebGPU pole toetatud:**
-   - Uuenda Chrome/Edge versioonile 113+
+1. **WebGPU-d ei toetata:**
+   - Uuenda Chrome'ile/Edge 113 või uuem
    - Luba WebGPU: `chrome://flags/#enable-unsafe-webgpu`
-   - Kontrolli GPU staatust: `chrome://gpu`
-   - Demo lülitub automaatselt CPU-le
+   - Kontrolli GPU olekut: `chrome://gpu`
+   - Demo kasutab vajaduse korral automaatselt protsessorit
 
-2. **Mudeli laadimise vead:**
-   - Veendu, et internetiühendus on mudeli allalaadimiseks olemas
-   - Kontrolli brauseri konsooli CORS vigade osas
-   - Veendu, et teenust pakutakse HTTP kaudu (mitte file://)
+2. **Probleemid mudeli laadimisega:**
+   - Veendu, et mudeli allalaadimiseks oleks internetiühendus
+   - Kontrolli brauseri konsoolist CORS-vigu
+   - Veendu, et kasutad HTTP kaudu serveerimist (mitte file://)
 
 **Open WebUI:**
 
-1. **Ühendus keelatud:**  
+1. **Ühendusest keelduti:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -241,24 +242,24 @@ docker run -d --name open-webui -p 3000:8080 \
    # View container logs
    docker logs open-webui
    ```
-  
-2. **Mudelid ei ilmu:**  
+
+2. **Mudeleid ei kuvata:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
-  
-### Kontroll-loend
+
+### Valideerimise kontrollnimekiri
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -270,32 +271,32 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test WebGPU demo at localhost:5173
 # Test Open WebUI at localhost:3000
 ```
-  
-## Täiustatud kasutamine
+
+## Täpsem kasutus
 
 ### Jõudluse optimeerimine
 
 **Chainlit:**
-- Kasuta voogesitust parema tajutava jõudluse jaoks
-- Rakenda ühenduste ühendamist suure koormuse korral
-- Vahemälu mudeli vastused korduvate päringute jaoks
-- Jälgi mälu kasutust suurte vestlusajaloode korral
+- Kasuta vooedastust, et jõudlus tunduks parem
+- Suure samaaegse koormuse korral kasuta ühenduste puhverdamist
+- Vahemällu salvesta korduvate päringute mudelivastused
+- Jälgi mälukasutust pikkade vestlusajalugude puhul
 
 **WebGPU:**
-- Kasuta WebGPU-d maksimaalse privaatsuse ja kiiruse jaoks
-- Rakenda mudeli kvantiseerimist väiksemate mudelite jaoks
-- Kasuta Web Workereid tausttöötluseks
-- Vahemälu kompileeritud mudelid brauseri salvestuses
+- Kasuta WebGPU-d maksimaalse privaatsuse ja kiiruse saavutamiseks
+- Kasuta väiksemate mudelite jaoks mudelite kvantimist
+- Kasuta taustatöötluseks Web Workereid
+- Salvesta kompileeritud mudelid brauseri salvestusruumi vahemällu
 
 **Open WebUI:**
-- Kasuta püsivaid mahtusid vestlusajaloo jaoks
-- Konfigureeri ressursipiirangud Dockeri konteinerile
-- Rakenda varundusstrateegiaid kasutajaandmete jaoks
-- Seadista pöördproksi SSL-i lõpetamiseks
+- Kasuta vestlusajaloo jaoks püsiköiteid
+- Määra Dockeri konteineri ressursipiirangud
+- Rakenda kasutajaandmete varundusstrateegiad
+- Seadista SSL-i lõpetamiseks pöördproksi
 
 ### Integratsioonimustrid
 
-**Hübriid kohalik/pilv:**  
+**Hübriidne kohalik lahendus/Pilv:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -306,8 +307,8 @@ async def intelligent_routing(prompt: str, metadata: dict):
     else:
         return await foundry_local_completion(prompt)  # Default local
 ```
-  
-**Multimodaalne torustik:**  
+
+**Multimodaalne töötlusahel:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -323,43 +324,45 @@ async def analyze_document(file_path: str):
     
     return summary
 ```
-  
-## Tootmiskasutus
 
-### Turvalisuse kaalutlused
+## Tootmiskeskkonda juurutamine
 
-- **API võtmed**: Kasuta keskkonnamuutujaid, ära kunagi kõvasta koodi
-- **Võrk**: Kasuta HTTPS-i tootmises, kaalu VPN-i meeskonna ligipääsuks
-- **Juurdepääsukontroll**: Rakenda autentimine Open WebUI jaoks
+### Turvalisusega seotud kaalutlused
+
+- **API-võtmed**: Kasuta keskkonnamuutujaid, ära kunagi kirjuta võtmeid otse koodi
+- **Võrk**: Kasuta tootmiskeskkonnas HTTPS-i; kaalu meeskonna juurdepääsuks VPN-i
+- **Juurdepääsu kontroll**: Rakenda Open WebUI jaoks autentimine
 - **Andmete privaatsus**: Auditeeri, millised andmed jäävad kohalikuks ja millised lähevad pilve
-- **Uuendused**: Hoia Foundry Local ja konteinerid ajakohased
+- **Uuendused**: Hoia Foundry Local ja konteinerid ajakohasena
 
-### Jälgimine ja hooldus
+### Seire ja hooldus
 
-- **Tervisekontrollid**: Rakenda lõpp-punktide jälgimist
-- **Logimine**: Keskusta logid kõigist komponentidest
-- **Mõõdikud**: Jälgi vastuseaegu, veamäärasid, ressursikasutust
-- **Varundus**: Regulaarne vestlusandmete ja konfiguratsioonide varundamine
+- **Tervisekontrollid**: Rakenda lõpp-punktide seire
+- **Logimine**: Koonda kõigi komponentide logid
+- **Mõõdikud**: Jälgi vastuseaegu, veamäärasid ja ressursikasutust
+- **Varundamine**: Varunda regulaarselt vestlusandmeid ja seadistusi
 
 ## Viited ja ressursid
 
 ### Dokumentatsioon
-- [Chainlit dokumentatsioon](https://docs.chainlit.io/) - Täielik raamistikujuhend
-- [Foundry Local dokumentatsioon](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsofti ametlik dokumentatsioon
+- [Chainliti dokumentatsioon](https://docs.chainlit.io/) - Täielik raamistiku juhend
+- [Foundry Locali dokumentatsioon](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsofti ametlik dokumentatsioon
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU integratsioon
-- [Open WebUI dokumentatsioon](https://docs.openwebui.com/) - Täiustatud konfiguratsioon
+- [Open WebUI dokumentatsioon](https://docs.openwebui.com/) - Täpsem seadistamine
 
 ### Näidisfailid
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Tootmiskõlblik Chainlit rakendus
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Õppematerjalid
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Brauseripõhine AI järeldamine
-- [`open-webui-guide.md`](./open-webui-guide.md) - Täielik Open WebUI seadistus
+- [`app.py`](../../../../../Module08/samples/04/app.py) - Tootmiskeskkonna Chainliti rakendus
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Õppematerjalide märkmik
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Brauseripõhine tehisintellekti järeldamine
+- [`open-webui-guide.md`](./open-webui-guide.md) - Open WebUI täielik seadistamine
 
-### Seotud näidised
-- [Sessioon 4 dokumentatsioon](../../04.CuttingEdgeModels.md) - Täielik sessioonijuhend
-- [Foundry Local näidised](https://github.com/microsoft/foundry-local/tree/main/samples) - Ametlikud näidised
+### Seotud näited
+- [4. sessiooni dokumentatsioon](../../04.CuttingEdgeModels.md) - Sessiooni täielik juhend
+- [Foundry Locali näited](https://github.com/microsoft/foundry-local/tree/main/samples) - Ametlikud näited
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

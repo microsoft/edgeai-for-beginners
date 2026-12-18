@@ -1,412 +1,458 @@
-# Kit de Ferramentas de IA para Visual Studio Code - Guia de Desenvolvimento de IA na Edge
+# Kit de ferramentas de IA para Visual Studio Code — Guia de desenvolvimento de IA na periferia
 
 ## Introdução
 
-Bem-vindo ao guia completo para usar o Kit de Ferramentas de IA no Visual Studio Code no desenvolvimento de IA na Edge. À medida que a inteligência artificial migra da computação centralizada na nuvem para dispositivos distribuídos na edge, os desenvolvedores precisam de ferramentas poderosas e integradas que possam lidar com os desafios únicos do deployment na edge - desde restrições de recursos até requisitos de operação offline.
+Bem-vindo ao guia completo sobre a utilização do Kit de ferramentas de IA para Visual Studio Code no desenvolvimento de IA na periferia. À medida que a inteligência artificial passa da computação centralizada na nuvem para dispositivos distribuídos na periferia, os programadores precisam de ferramentas integradas e poderosas que consigam lidar com os desafios específicos da implementação na periferia — desde as limitações de recursos aos requisitos de funcionamento offline.
 
-O Kit de Ferramentas de IA para Visual Studio Code preenche essa lacuna ao fornecer um ambiente de desenvolvimento completo, especificamente projetado para construir, testar e otimizar aplicações de IA que funcionem eficientemente em dispositivos na edge. Seja você desenvolvendo para sensores IoT, dispositivos móveis, sistemas embarcados ou servidores na edge, este kit simplifica todo o seu fluxo de trabalho de desenvolvimento dentro do ambiente familiar do VS Code.
+O Kit de ferramentas de IA para Visual Studio Code colmata esta lacuna, disponibilizando um ambiente de desenvolvimento completo, concebido especificamente para criar, testar e otimizar aplicações de IA que funcionem de forma eficiente em dispositivos periféricos. Quer esteja a desenvolver para sensores IoT, dispositivos móveis, sistemas incorporados ou servidores na periferia, este kit de ferramentas simplifica todo o seu fluxo de trabalho de desenvolvimento no ambiente familiar do VS Code.
 
-Este guia irá conduzi-lo pelos conceitos essenciais, ferramentas e melhores práticas para aproveitar o Kit de Ferramentas de IA em seus projetos de IA na Edge, desde a seleção inicial de modelos até o deployment em produção.
+Este guia apresenta-lhe os conceitos essenciais, as ferramentas e as melhores práticas para tirar partido do Kit de ferramentas de IA nos seus projetos de IA na periferia, desde a seleção inicial do modelo até à implementação em produção.
 
-## Visão Geral
+## Descrição geral
 
-O Kit de Ferramentas de IA para Visual Studio Code é uma extensão poderosa que simplifica o desenvolvimento de agentes e a criação de aplicações de IA. O kit oferece capacidades abrangentes para explorar, avaliar e implementar modelos de IA de uma ampla gama de provedores — incluindo Anthropic, OpenAI, GitHub, Google — enquanto suporta a execução de modelos locais usando ONNX e Ollama.
+O Kit de ferramentas de IA para Visual Studio Code é uma extensão poderosa que simplifica o desenvolvimento de agentes e a criação de aplicações de IA. O kit de ferramentas oferece capacidades abrangentes para explorar, avaliar e implementar modelos de IA de fornecedores como Microsoft Foundry Models, Anthropic, OpenAI e Google, além de permitir a execução local de modelos com ONNX e Ollama.
 
-O que diferencia o Kit de Ferramentas de IA é sua abordagem abrangente para todo o ciclo de vida do desenvolvimento de IA. Diferentemente das ferramentas tradicionais de desenvolvimento de IA que se concentram em aspectos isolados, o Kit de Ferramentas de IA fornece um ambiente integrado que cobre descoberta de modelos, experimentação, desenvolvimento de agentes, avaliação e deployment — tudo dentro do ambiente familiar do VS Code.
+O que distingue o Kit de ferramentas de IA é a sua abordagem abrangente a todo o ciclo de vida do desenvolvimento de IA. Ao contrário das ferramentas tradicionais de desenvolvimento de IA, que se centram em aspetos isolados, o Kit de ferramentas de IA oferece um ambiente integrado que abrange a descoberta de modelos, a experimentação, o desenvolvimento de agentes, a avaliação e a implementação — tudo no ambiente familiar do VS Code.
 
-A plataforma é projetada especificamente para prototipagem rápida e deployment em produção, com recursos como geração de prompts, iniciadores rápidos, integrações perfeitas com ferramentas MCP (Model Context Protocol) e capacidades extensivas de avaliação. Para o desenvolvimento de IA na Edge, isso significa que você pode desenvolver, testar e otimizar aplicações de IA para cenários de deployment na edge de forma eficiente, enquanto mantém todo o fluxo de trabalho de desenvolvimento dentro do VS Code.
+A plataforma foi concebida especificamente para a prototipagem rápida e a implementação em produção, com funcionalidades como a geração de prompts, os guias de iniciação rápida, integrações MCP (Protocolo de Contexto do Modelo) e amplas capacidades de avaliação. No desenvolvimento de IA na periferia, isto significa que pode desenvolver, testar e otimizar aplicações de IA de forma eficiente para cenários de implementação na periferia, mantendo todo o fluxo de trabalho de desenvolvimento no VS Code.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Ao final deste guia, você será capaz de:
+No final deste guia, será capaz de:
 
-### Competências Principais
-- **Instalar e configurar** o Kit de Ferramentas de IA para Visual Studio Code para fluxos de trabalho de desenvolvimento de IA na Edge
-- **Navegar e utilizar** a interface do Kit de Ferramentas de IA, incluindo o Catálogo de Modelos, Playground e Construtor de Agentes
-- **Selecionar e avaliar** modelos de IA adequados para deployment na edge com base em desempenho e restrições de recursos
-- **Converter e otimizar** modelos usando o formato ONNX e técnicas de quantização para dispositivos na edge
+### Competências essenciais
+- **Instalar e configurar** o Kit de ferramentas de IA para Visual Studio Code para fluxos de trabalho de desenvolvimento de IA na periferia
+- **Navegar na interface do Kit de ferramentas de IA e utilizá-la,** incluindo o Catálogo de modelos, o Playground e o Construtor de agentes
+- **Selecionar e avaliar** modelos de IA adequados à implementação na periferia, com base no desempenho e nas limitações de recursos
+- **Converter e otimizar** modelos com o formato ONNX e técnicas de quantização para dispositivos periféricos
 
-### Habilidades de Desenvolvimento de IA na Edge
-- **Projetar e implementar** aplicações de IA na Edge usando o ambiente de desenvolvimento integrado
-- **Realizar testes de modelos** em condições semelhantes à edge usando inferência local e monitoramento de recursos
-- **Criar e personalizar** agentes de IA otimizados para cenários de deployment na edge
-- **Avaliar o desempenho de modelos** usando métricas relevantes para computação na edge (latência, uso de memória, precisão)
+### Competências de desenvolvimento de IA na periferia
+- **Conceber e implementar** aplicações de IA na periferia utilizando o ambiente de desenvolvimento integrado
+- **Testar modelos** em condições semelhantes às da periferia, utilizando inferência local e monitorização de recursos
+- **Criar e personalizar** agentes de IA otimizados para cenários de implementação na periferia
+- **Avaliar o desempenho dos modelos** utilizando métricas relevantes para a computação na periferia (latência, utilização de memória, precisão)
 
-### Otimização e Deployment
-- **Aplicar técnicas de quantização e poda** para reduzir o tamanho do modelo enquanto mantém um desempenho aceitável
-- **Otimizar modelos** para plataformas de hardware específicas na edge, incluindo aceleração por CPU, GPU e NPU
-- **Implementar melhores práticas** para desenvolvimento de IA na edge, incluindo gerenciamento de recursos e estratégias de fallback
-- **Preparar modelos e aplicações** para deployment em dispositivos na edge
+### Otimização e implementação
+- **Aplicar técnicas de quantização e poda** para reduzir o tamanho dos modelos mantendo um desempenho aceitável
+- **Otimizar modelos** para plataformas de hardware periférico específicas, incluindo aceleração por CPU, GPU e NPU
+- **Implementar melhores práticas** de desenvolvimento de IA na periferia, incluindo gestão de recursos e estratégias de contingência
+- **Preparar modelos e aplicações** para implementação em produção em dispositivos periféricos
 
-### Conceitos Avançados de IA na Edge
-- **Integrar com frameworks de IA na edge** incluindo ONNX Runtime, Windows ML e TensorFlow Lite
-- **Implementar arquiteturas multi-modelo** e cenários de aprendizado federado para ambientes na edge
-- **Solucionar problemas comuns de IA na edge** incluindo restrições de memória, velocidade de inferência e compatibilidade de hardware
-- **Projetar estratégias de monitoramento e registro** para aplicações de IA na edge em produção
+### Conceitos avançados de IA na periferia
+- **Integrar com estruturas de IA na periferia** incluindo ONNX Runtime, Windows ML e TensorFlow Lite
+- **Implementar arquiteturas multimodelo** e cenários de aprendizagem federada para ambientes periféricos
+- **Resolver problemas comuns de IA na periferia** incluindo limitações de memória, velocidade de inferência e compatibilidade de hardware
+- **Conceber estratégias de monitorização e registo** para aplicações de IA na periferia em produção
 
-### Aplicação Prática
-- **Construir soluções completas de IA na Edge** desde a seleção de modelos até o deployment
-- **Demonstrar proficiência** em fluxos de trabalho de desenvolvimento específicos para a edge e técnicas de otimização
-- **Aplicar conceitos aprendidos** em casos de uso reais de IA na edge, incluindo IoT, dispositivos móveis e aplicações embarcadas
-- **Avaliar e comparar** diferentes estratégias de deployment de IA na edge e seus trade-offs
+### Aplicação prática
+- **Criar soluções completas de IA na periferia** desde a seleção do modelo até à implementação
+- **Demonstrar proficiência** em fluxos de trabalho de desenvolvimento específicos da periferia e técnicas de otimização
+- **Aplicar os conceitos aprendidos** a casos de utilização de IA na periferia do mundo real, incluindo IoT, aplicações móveis e incorporadas
+- **Avaliar e comparar** diferentes estratégias de implementação de IA na periferia e as respetivas vantagens e desvantagens
 
-## Principais Recursos para Desenvolvimento de IA na Edge
+## Principais funcionalidades para o desenvolvimento de IA na periferia
 
-### 1. Catálogo de Modelos e Descoberta
-- **Suporte Multi-Provedor**: Navegue e acesse modelos de IA de Anthropic, OpenAI, GitHub, Google e outros provedores
-- **Integração de Modelos Locais**: Descoberta simplificada de modelos ONNX e Ollama para deployment na edge
-- **Modelos do GitHub**: Integração direta com o hosting de modelos do GitHub para acesso simplificado
-- **Comparação de Modelos**: Compare modelos lado a lado para encontrar o equilíbrio ideal para as restrições de dispositivos na edge
+### 1. Catálogo e descoberta de modelos
+- **Suporte para vários fornecedores**: Explore e aceda a modelos de IA da Microsoft Foundry Models, Anthropic, OpenAI, Google e outros fornecedores
+- **Integração de modelos locais**: Descubra facilmente modelos ONNX e Ollama para implementação na periferia
+- **Microsoft Foundry Models**: Ligue-se a modelos implementados utilizando um ponto final de projeto do Foundry e uma chave de API ou a autenticação Microsoft Entra
+- **Comparação de modelos**: Compare modelos lado a lado para encontrar o equilíbrio ideal face às limitações dos dispositivos periféricos
 
-### 2. Playground Interativo
-- **Ambiente de Teste Interativo**: Experimentação rápida com capacidades de modelos em um ambiente controlado
-- **Suporte Multi-modal**: Teste com imagens, texto e outros inputs típicos em cenários na edge
-- **Experimentação em Tempo Real**: Feedback imediato sobre respostas e desempenho dos modelos
-- **Otimização de Parâmetros**: Ajuste fino dos parâmetros do modelo para requisitos de deployment na edge
+### 2. Playground interativo
+- **Ambiente de teste interativo**: Experimente rapidamente as capacidades dos modelos num ambiente controlado
+- **Suporte multimodal**: Teste com imagens, texto e outros tipos de entrada comuns em cenários de periferia
+- **Experimentação em tempo real**: Obtenha feedback imediato sobre as respostas e o desempenho dos modelos
+- **Otimização de parâmetros**: Ajuste os parâmetros dos modelos às necessidades de implementação na periferia
 
-### 3. Construtor de Prompts (Agentes)
-- **Geração de Linguagem Natural**: Gere prompts iniciais usando descrições em linguagem natural
-- **Refinamento Iterativo**: Melhore os prompts com base nas respostas e desempenho dos modelos
-- **Decomposição de Tarefas**: Divida tarefas complexas com encadeamento de prompts e outputs estruturados
-- **Suporte a Variáveis**: Use variáveis em prompts para comportamento dinâmico dos agentes
-- **Geração de Código para Produção**: Gere código pronto para produção para desenvolvimento rápido de aplicações
+### 3. Construtor de (Agente) de prompts
+- **Geração em linguagem natural**: Gere prompts iniciais com descrições em linguagem natural
+- **Refinamento iterativo**: Melhore os prompts com base nas respostas e no desempenho dos modelos
+- **Decomposição de tarefas**: Divida tarefas complexas com encadeamento de prompts e resultados estruturados
+- **Suporte para variáveis**: Utilize variáveis nos prompts para obter um comportamento dinâmico dos agentes
+- **Geração de código para produção**: Gere código pronto para produção para acelerar o desenvolvimento de aplicações
 
-### 4. Execução em Massa e Avaliação
-- **Teste Multi-Modelo**: Execute múltiplos prompts em modelos selecionados simultaneamente
-- **Teste Eficiente em Escala**: Teste vários inputs e configurações de forma eficiente
-- **Casos de Teste Personalizados**: Execute agentes com casos de teste para validar funcionalidades
-- **Comparação de Desempenho**: Compare resultados entre diferentes modelos e configurações
+### 4. Execução em lote e avaliação
+- **Testes com vários modelos**: Execute simultaneamente vários prompts nos modelos selecionados
+- **Testes eficientes em grande escala**: Teste diferentes entradas e configurações de forma eficiente
+- **Casos de teste personalizados**: Execute agentes com casos de teste para validar a respetiva funcionalidade
+- **Comparação do desempenho**: Compare resultados entre diferentes modelos e configurações
 
-### 5. Avaliação de Modelos com Conjuntos de Dados
-- **Métricas Padrão**: Teste modelos de IA usando avaliadores integrados (pontuação F1, relevância, similaridade, coerência)
-- **Avaliadores Personalizados**: Crie suas próprias métricas de avaliação para casos de uso específicos
-- **Integração de Conjuntos de Dados**: Teste modelos contra conjuntos de dados abrangentes
-- **Medida de Desempenho**: Quantifique o desempenho do modelo para decisões de deployment na edge
+### 5. Avaliação de modelos com conjuntos de dados
+- **Métricas normalizadas**: Teste modelos de IA com avaliadores incorporados (Pontuação F1, relevância, semelhança, coerência)
+- **Avaliadores personalizados**: Crie as suas próprias métricas de avaliação para casos de utilização específicos
+- **Integração de conjuntos de dados**: Teste modelos com conjuntos de dados abrangentes
+- **Medição do desempenho**: Quantifique o desempenho dos modelos para tomar decisões de implementação na periferia
 
-### 6. Capacidades de Fine-tuning
-- **Customização de Modelos**: Personalize modelos para casos de uso e domínios específicos
-- **Adaptação Especializada**: Adapte modelos para requisitos e domínios especializados
-- **Otimização para Edge**: Ajuste modelos especificamente para restrições de deployment na edge
-- **Treinamento Específico por Domínio**: Crie modelos adaptados para casos de uso específicos na edge
+### 6. Capacidades de afinação fina
+- **Personalização de modelos**: Personalize modelos para casos de utilização e domínios específicos
+- **Adaptação especializada**: Adapte modelos a domínios e requisitos especializados
+- **Otimização para a periferia**: Afine modelos especificamente para as limitações da implementação na periferia
+- **Treino específico do domínio**: Crie modelos adaptados a casos de utilização específicos na periferia
 
-### 7. Integração com Ferramentas MCP
-- **Conectividade com Ferramentas Externas**: Conecte agentes a ferramentas externas por meio de servidores Model Context Protocol
-- **Ações no Mundo Real**: Permita que agentes consultem bases de dados, acessem APIs ou executem lógica personalizada
-- **Servidores MCP Existentes**: Use ferramentas de comando (stdio) ou protocolos HTTP (eventos enviados pelo servidor)
-- **Desenvolvimento de MCP Personalizado**: Construa e teste novos servidores MCP no Construtor de Agentes
+### 7. Integração de ferramentas MCP
+- **Ligação a ferramentas externas**: Ligue agentes a ferramentas externas através de servidores do Protocolo de Contexto do Modelo
+- **Ações no mundo real**: Permita que os agentes consultem bases de dados, acedam a APIs ou executem lógica personalizada
+- **Servidores MCP existentes**: Utilize ferramentas através dos protocolos (stdio) ou HTTP (de eventos enviados pelo servidor) protocolos
+- **Desenvolvimento de MCP personalizado**: Crie e gere a estrutura de novos servidores MCP, com testes no Construtor de agentes
 
-### 8. Desenvolvimento e Teste de Agentes
-- **Suporte a Chamadas de Função**: Permita que agentes invoquem funções externas dinamicamente
-- **Teste de Integração em Tempo Real**: Teste integrações com execuções em tempo real e uso de ferramentas
-- **Versionamento de Agentes**: Controle de versão para agentes com capacidades de comparação de resultados de avaliação
-- **Depuração e Rastreamento**: Capacidades locais de rastreamento e depuração para desenvolvimento de agentes
+### 8. Desenvolvimento e teste de agentes
+- **Suporte para chamadas de funções**: Permita que os agentes invoquem funções externas dinamicamente
+- **Testes de integração em tempo real**: Teste integrações com execuções em tempo real e utilização de ferramentas
+- **Controlo de versões de agentes**: Controle as versões dos agentes e compare os resultados da avaliação
+- **Depuração e rastreio**: Capacidades locais de rastreio e depuração para o desenvolvimento de agentes
 
-## Fluxo de Trabalho de Desenvolvimento de IA na Edge
+## Fluxo de trabalho de desenvolvimento de IA na periferia
 
-### Fase 1: Descoberta e Seleção de Modelos
-1. **Explore o Catálogo de Modelos**: Use o catálogo de modelos para encontrar modelos adequados para deployment na edge
-2. **Compare Desempenho**: Avalie modelos com base em tamanho, precisão e velocidade de inferência
-3. **Teste Localmente**: Use modelos Ollama ou ONNX para testar localmente antes do deployment na edge
-4. **Avalie Requisitos de Recursos**: Determine as necessidades de memória e computação para dispositivos na edge
+### Fase 1: descoberta e seleção de modelos
+1. **Explorar o Catálogo de modelos**: Utilize o catálogo de modelos para encontrar modelos adequados à implementação na periferia
+2. **Comparar o desempenho**: Avalie os modelos com base no tamanho, na precisão e na velocidade de inferência
+3. **Testar localmente**: Utilize modelos Ollama ou ONNX para testar localmente antes da implementação na periferia
+4. **Avaliar os requisitos de recursos**: Determine os requisitos de memória e computação dos dispositivos periféricos de destino
 
-### Fase 2: Otimização de Modelos
-1. **Converta para ONNX**: Converta modelos selecionados para o formato ONNX para compatibilidade na edge
-2. **Aplique Quantização**: Reduza o tamanho do modelo por meio de quantização INT8 ou INT4
-3. **Otimização de Hardware**: Otimize para hardware específico na edge (ARM, x86, aceleradores especializados)
-4. **Validação de Desempenho**: Valide se os modelos otimizados mantêm precisão aceitável
+### Fase 2: otimização de modelos
+1. **Converter para ONNX**: Converta os modelos selecionados para o formato ONNX, para garantir a compatibilidade com a periferia
+2. **Aplicar quantização**: Reduza o tamanho dos modelos através da quantização INT8 ou INT4
+3. **Otimização de hardware**: Otimize para o hardware periférico de destino (ARM, x86, aceleradores especializados)
+4. **Validação do desempenho**: Valide se os modelos otimizados mantêm uma precisão aceitável
 
-### Fase 3: Desenvolvimento de Aplicações
-1. **Design de Agentes**: Use o Construtor de Agentes para criar agentes de IA otimizados para a edge
-2. **Engenharia de Prompts**: Desenvolva prompts que funcionem efetivamente com modelos menores na edge
-3. **Teste de Integração**: Teste agentes em condições simuladas da edge
-4. **Geração de Código**: Gere código de produção otimizado para deployment na edge
+### Fase 3: desenvolvimento de aplicações
+1. **Conceção de agentes**: Utilize o Construtor de agentes para criar agentes de IA otimizados para a periferia
+2. **Engenharia de prompts**: Desenvolva prompts que funcionem eficazmente com modelos periféricos mais pequenos
+3. **Testes de integração**: Teste agentes em condições periféricas simuladas
+4. **Geração de código**: Gere código de produção otimizado para implementação na periferia
 
-### Fase 4: Avaliação e Teste
-1. **Avaliação em Massa**: Teste múltiplas configurações para encontrar as melhores definições na edge
-2. **Perfil de Desempenho**: Analise velocidade de inferência, uso de memória e precisão
-3. **Simulação na Edge**: Teste em condições semelhantes ao ambiente de deployment na edge
-4. **Teste de Estresse**: Avalie o desempenho sob várias condições de carga
+### Fase 4: avaliação e testes
+1. **Avaliação em lote**: Teste várias configurações para encontrar as definições ideais para a periferia
+2. **Análise de desempenho**: Analise a velocidade de inferência, a utilização de memória e a precisão
+3. **Simulação da periferia**: Teste em condições semelhantes às do ambiente de implementação na periferia de destino
+4. **Testes de esforço**: Avalie o desempenho em várias condições de carga
 
-### Fase 5: Preparação para Deployment
-1. **Otimização Final**: Aplique otimizações finais com base nos resultados dos testes
-2. **Empacotamento para Deployment**: Empacote modelos e código para deployment na edge
-3. **Documentação**: Documente os requisitos e configurações de deployment
-4. **Configuração de Monitoramento**: Prepare monitoramento e registro para deployment na edge
+### Fase 5: preparação da implementação
+1. **Otimização final**: Aplique otimizações finais com base nos resultados dos testes
+2. **Preparação do pacote de implementação**: Prepare modelos e código para a implementação na periferia
+3. **Documentação**: Documente os requisitos e a configuração da implementação
+4. **Configuração da monitorização**: Prepare a monitorização e o registo para a implementação na periferia
 
-## Público-Alvo para Desenvolvimento de IA na Edge
+## Público-alvo do desenvolvimento de IA na periferia
 
-### Desenvolvedores de IA na Edge
-- Desenvolvedores de aplicações que criam dispositivos na edge e soluções IoT com IA
-- Desenvolvedores de sistemas embarcados que integram capacidades de IA em dispositivos com restrições de recursos
-- Desenvolvedores móveis criando aplicações de IA on-device para smartphones e tablets
+### Programadores de IA na periferia
+- Programadores de aplicações que criam dispositivos periféricos com IA e soluções IoT
+- Programadores de sistemas incorporados que integram capacidades de IA em dispositivos com recursos limitados
+- Programadores de aplicações móveis que criam aplicações de IA executadas em smartphones e tablets
 
-### Engenheiros de IA na Edge
-- Engenheiros de IA otimizando modelos para deployment na edge e gerenciando pipelines de inferência
-- Engenheiros de DevOps implementando e gerenciando modelos de IA em infraestrutura distribuída na edge
-- Engenheiros de desempenho otimizando cargas de trabalho de IA para restrições de hardware na edge
+### Engenheiros de IA na periferia
+- Engenheiros de IA que otimizam modelos para implementação na periferia e gerem pipelines de inferência
+- Engenheiros de DevOps que implementam e gerem modelos de IA em infraestruturas periféricas distribuídas
+- Engenheiros de desempenho que otimizam cargas de trabalho de IA para as limitações do hardware periférico
 
-### Pesquisadores e Educadores
-- Pesquisadores de IA desenvolvendo modelos e algoritmos eficientes para computação na edge
-- Educadores ensinando conceitos de IA na edge e demonstrando técnicas de otimização
-- Estudantes aprendendo sobre os desafios e soluções no deployment de IA na edge
+### Investigadores e educadores
+- Investigadores de IA que desenvolvem modelos e algoritmos eficientes para a computação na periferia
+- Educadores que ensinam conceitos de IA na periferia e demonstram técnicas de otimização
+- Estudantes que aprendem sobre os desafios e as soluções da implementação de IA na periferia
 
-## Casos de Uso de IA na Edge
+## Casos de utilização de IA na periferia
 
-### Dispositivos IoT Inteligentes
-- **Reconhecimento de Imagens em Tempo Real**: Implementação de modelos de visão computacional em câmeras e sensores IoT
-- **Processamento de Voz**: Implementação de reconhecimento de fala e processamento de linguagem natural em alto-falantes inteligentes
-- **Manutenção Preditiva**: Execução de modelos de detecção de anomalias em dispositivos industriais na edge
-- **Monitoramento Ambiental**: Deployment de modelos de análise de dados de sensores para aplicações ambientais
+### Dispositivos IoT inteligentes
+- **Reconhecimento de imagens em tempo real**: Implemente modelos de visão computacional em câmaras e sensores IoT
+- **Processamento de voz**: Implemente reconhecimento de voz e processamento de linguagem natural em colunas inteligentes
+- **Manutenção preditiva**: Execute modelos de deteção de anomalias em dispositivos industriais na periferia
+- **Monitorização ambiental**: Implemente modelos de análise de dados de sensores para aplicações ambientais
 
-### Aplicações Móveis e Embarcadas
-- **Tradução On-device**: Implementação de modelos de tradução de linguagem que funcionam offline
-- **Realidade Aumentada**: Deployment de reconhecimento e rastreamento de objetos em tempo real para aplicações de RA
-- **Monitoramento de Saúde**: Execução de modelos de análise de saúde em dispositivos vestíveis e equipamentos médicos
-- **Sistemas Autônomos**: Implementação de modelos de tomada de decisão para drones, robôs e veículos
+### Aplicações móveis e incorporadas
+- **Tradução no dispositivo**: Implemente modelos de tradução de idiomas que funcionem offline
+- **Realidade aumentada**: Implemente reconhecimento e seguimento de objetos em tempo real para aplicações de realidade aumentada
+- **Monitorização da saúde**: Execute modelos de análise de saúde em dispositivos vestíveis e equipamento médico
+- **Sistemas autónomos**: Implemente modelos de tomada de decisões para drones, robôs e veículos
 
-### Infraestrutura de Computação na Edge
-- **Data Centers na Edge**: Deployment de modelos de IA em data centers na edge para aplicações de baixa latência
-- **Integração com CDN**: Integração de capacidades de processamento de IA em redes de entrega de conteúdo
-- **Edge 5G**: Aproveitamento da computação na edge com 5G para aplicações com IA
-- **Computação em Névoa**: Implementação de processamento de IA em ambientes de computação em névoa
+### Infraestrutura de computação na periferia
+- **Centros de dados na periferia**: Implemente modelos de IA em centros de dados na periferia para aplicações de baixa latência
+- **Integração com CDN**: Integre capacidades de processamento de IA em redes de distribuição de conteúdos
+- **Periferia 5G**: Tire partido da computação na periferia 5G para aplicações baseadas em IA
+- **Computação em névoa**: Implemente processamento de IA em ambientes de computação em névoa
 
-## Instalação e Configuração
+## Instalação e configuração
 
-### Instalação da Extensão
-Instale a extensão do Kit de Ferramentas de IA diretamente do Visual Studio Code Marketplace:
+### Instalação da extensão
+Instale a extensão do Kit de ferramentas de IA diretamente a partir do Visual Studio Code Marketplace:
 
-**ID da Extensão**: `ms-windows-ai-studio.windows-ai-studio`
+**ID da extensão**: `ms-windows-ai-studio.windows-ai-studio`
 
-**Métodos de Instalação**:
-1. **Marketplace do VS Code**: Pesquise por "AI Toolkit" na visualização de Extensões
-2. **Linha de Comando**: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
-3. **Instalação Direta**: Baixe do [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+**Métodos de instalação**:
+1. **Visual Studio Code Marketplace**: Procure por AI Toolkit na vista Extensões
+2. **Linha de comandos**: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
+3. **Instalação direta**: Transferir a partir do [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
-### Pré-requisitos para Desenvolvimento de IA na Edge
-- **Visual Studio Code**: Versão mais recente recomendada
-- **Ambiente Python**: Python 3.8+ com bibliotecas de IA necessárias
+### Pré-requisitos para o desenvolvimento de IA na periferia
+- **Visual Studio Code**: Recomenda-se a versão mais recente
+- **Ambiente Python**: Python 3.8+ com as bibliotecas de IA necessárias
 - **ONNX Runtime** (Opcional): Para inferência de modelos ONNX
 - **Ollama** (Opcional): Para servir modelos localmente
-- **Ferramentas de Aceleração de Hardware**: CUDA, OpenVINO ou aceleradores específicos da plataforma
+- **Ferramentas de aceleração de hardware**: CUDA, OpenVINO ou aceleradores específicos da plataforma
 
-### Configuração Inicial
-1. **Ativação da Extensão**: Abra o VS Code e verifique se o Kit de Ferramentas de IA aparece na Barra de Atividades
-2. **Configuração de Provedores de Modelos**: Configure acesso ao GitHub, OpenAI, Anthropic ou outros provedores de modelos
-3. **Ambiente Local**: Configure o ambiente Python e instale os pacotes necessários
-4. **Aceleração de Hardware**: Configure aceleração por GPU/NPU, se disponível
-5. **Integração MCP**: Configure servidores Model Context Protocol, se necessário
+### Configuração inicial
+1. **Ativação da extensão**: Abra o VS Code e confirme que o Kit de ferramentas de IA aparece na barra de atividades
+2. **Configuração dos fornecedores de modelos**: Configure o acesso a Microsoft Foundry Models, OpenAI, Anthropic ou outros fornecedores de modelos
+3. **Ambiente local**: Configure o ambiente Python e instale os pacotes necessários
+4. **Aceleração de hardware**: Configure a aceleração por GPU/Aceleração por NPU, se disponível
+5. **Integração MCP**: Configure servidores do Protocolo de Contexto do Modelo, se necessário
 
-### Lista de Verificação para Configuração Inicial
-- [ ] Extensão do Kit de Ferramentas de IA instalada e ativada
-- [ ] Catálogo de modelos acessível e modelos descobertos
-- [ ] Playground funcional para teste de modelos
-- [ ] Construtor de Agentes acessível para desenvolvimento de prompts
-- [ ] Ambiente de desenvolvimento local configurado
-- [ ] Aceleração de hardware (se disponível) configurada corretamente
+### Lista de verificação da configuração inicial
+- [ ] A extensão do Kit de ferramentas de IA está instalada e ativada
+- [ ] O catálogo de modelos está acessível e permite descobrir modelos
+- [ ] O Playground está operacional para testar modelos
+- [ ] O Construtor de agentes está acessível para desenvolver prompts
+- [ ] O ambiente de desenvolvimento local está configurado
+- [ ] A aceleração de hardware (se disponível,) está corretamente configurada
 
-## Começando com o Kit de Ferramentas de IA
+## Começar a utilizar o Kit de ferramentas de IA
 
-### Guia de Início Rápido
+### Guia de início rápido
 
-Recomendamos começar com modelos hospedados pelo GitHub para uma experiência mais simplificada:
+Para este guia, recomenda-se utilizar Microsoft Foundry Models para aceder a modelos na nuvem. O GitHub Models foi descontinuado a 30 de julho de 2026, pelo que o respetivo Playground, catálogo e API de inferência já não estão disponíveis. Utilize antes o ponto final do projeto do Foundry e uma chave de API ou a autenticação Microsoft Entra.
 
-1. **Instalação**: Siga o [guia de instalação](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) para configurar o Kit de Ferramentas de IA no seu dispositivo
-2. **Descoberta de Modelos**: Na visualização da extensão, selecione **CATALOG > Models** para explorar os modelos disponíveis
-3. **Modelos do GitHub**: Comece com modelos hospedados pelo GitHub para integração ideal
-4. **Teste no Playground**: Em qualquer cartão de modelo, selecione **Try in Playground** para começar a experimentar as capacidades do modelo
+1. **Instalação**: Siga o [guia de instalação](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) para configurar o Kit de ferramentas de IA no seu dispositivo
+2. **Descoberta de modelos**: Na vista de árvore da extensão, selecione **CATÁLOGO > Modelos** para explorar os modelos disponíveis
+3. **Ligar ao Foundry**: Na vista Chat, selecione **Gerir modelos de linguagem**, e escolha **Adicionar modelos** > **Azure**, e introduza o ponto final do projeto do Foundry e a chave de API, conforme descrito no guia de migração.
+4. **Testes no Playground**: Em qualquer cartão de modelo, selecione **Experimentar no Playground** para começar a experimentar as capacidades dos modelos
 
-### Desenvolvimento de IA na Edge Passo a Passo
+O ponto final do projeto do Foundry e o ponto final do recurso compatível com OpenAI são URLs diferentes. Um ponto final de projeto tem o formato `https://<resource>.services.ai.azure.com/api/projects/<project>` e é utilizado com o SDK do projeto do Foundry. Em vez disso, o SDK do OpenAI liga-se a `https://<resource>.openai.azure.com/openai/v1/`.
 
-#### Passo 1: Exploração e Seleção de Modelos
-1. Abra a visualização do Kit de Ferramentas de IA na Barra de Atividades do VS Code
-2. Navegue pelo Catálogo de Modelos para encontrar modelos adequados para deployment na edge
-3. Filtre por provedor (GitHub, ONNX, Ollama) com base nos seus requisitos na edge
-4. Use **Try in Playground** para testar as capacidades do modelo imediatamente
+Por exemplo, o SDK do projeto do Foundry pode utilizar a autenticação Microsoft Entra:
 
-#### Passo 2: Desenvolvimento de Agentes
-1. Use o **Construtor de Prompts (Agentes)** para criar agentes de IA otimizados para a edge
-2. Gerar prompts iniciais usando descrições em linguagem natural  
-3. Iterar e refinar prompts com base nas respostas do modelo  
-4. Integrar ferramentas MCP para capacidades avançadas de agentes  
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
 
-#### Passo 3: Teste e Avaliação  
-1. Utilize **Bulk Run** para testar múltiplos prompts em modelos selecionados  
-2. Execute agentes com casos de teste para validar a funcionalidade  
-3. Avalie precisão e desempenho usando métricas integradas ou personalizadas  
-4. Compare diferentes modelos e configurações  
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
 
-#### Passo 4: Ajuste e Otimização  
-1. Personalize modelos para casos de uso específicos  
-2. Aplique ajustes específicos para o domínio  
-3. Otimize para restrições de implantação em dispositivos de borda  
-4. Versione e compare diferentes configurações de agentes  
+Para aplicações que utilizem diretamente o SDK do OpenAI, defina `model` com o nome da implementação. Defina `AZURE_INFERENCE_CREDENTIAL` com a chave da API do Foundry ou utilize, em alternativa, um fornecedor de tokens do Microsoft Entra.
 
-#### Passo 5: Preparação para Implantação  
-1. Gere código pronto para produção usando o Agent Builder  
-2. Configure conexões de servidor MCP para uso em produção  
-3. Prepare pacotes de implantação para dispositivos de borda  
-4. Configure métricas de monitorização e avaliação  
+**Política de revisão da implementação:** Esta revisão exige pelo menos oito meses de autonomia a partir de 12 de dezembro de 2026. Implemente apenas um modelo do Microsoft Foundry GA exato/versão/oferta/região quando as provas oficiais do ciclo de vida mostrarem que não será preterido antes de 12 de agosto de 2027. Consulte a [agenda de descontinuação dos modelos do Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) e a [disponibilidade por região](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Uma data de descontinuação posterior à data-limite não comprova uma data de preterição posterior. Se as fontes não comprovarem a autonomia exigida, deixe a implementação como marcador de posição e não declare conformidade.
 
-## Exemplos para o AI Toolkit  
+```python
+import os
+from openai import OpenAI
 
-Experimente os nossos exemplos  
-Os [exemplos do AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) foram projetados para ajudar desenvolvedores e pesquisadores a explorar e implementar soluções de IA de forma eficaz.  
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
 
-Os nossos exemplos incluem:  
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
 
-Código de Exemplo: Exemplos pré-construídos para demonstrar funcionalidades de IA, como treinar, implantar ou integrar modelos em aplicações.  
-Documentação: Guias e tutoriais para ajudar os utilizadores a compreender as funcionalidades do AI Toolkit e como utilizá-las.  
-Pré-requisitos  
+Isto mantém o fluxo de trabalho familiar do SDK do OpenAI: o ponto final do recurso identifica o recurso do Foundry, a variável de ambiente fornece a chave e `model` identifica a implementação. Para obter detalhes sobre a migração, consulte [Migrar do GitHub Models para o Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Começar a utilizar o SDK do Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)e [Migrar para o SDK do OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
-- Visual Studio Code  
-- AI Toolkit para Visual Studio Code  
-- Token de acesso pessoal (PAT) detalhado do GitHub  
-- Foundry Local  
+### Desenvolvimento de IA de ponta, passo a passo
 
-## Melhores Práticas para Desenvolvimento de IA na Borda  
+#### Passo 1: Exploração e seleção de modelos
+1. Abra a vista AI Toolkit na barra de atividades do VS Code
+2. Explore o catálogo de modelos para encontrar modelos adequados à implementação de ponta
+3. Filtre por fornecedor (Microsoft Foundry Models, ONNX, Ollama) com base nos seus requisitos de ponta
+4. Utilize **Experimentar no Playground** para testar imediatamente as capacidades dos modelos
 
-### Seleção de Modelos  
-- **Restrições de Tamanho**: Escolha modelos que se ajustem às limitações de memória dos dispositivos alvo  
-- **Velocidade de Inferência**: Priorize modelos com tempos de inferência rápidos para aplicações em tempo real  
-- **Compromissos de Precisão**: Equilibre a precisão do modelo com as restrições de recursos  
-- **Compatibilidade de Formato**: Prefira formatos ONNX ou otimizados para hardware para implantação na borda  
+#### Passo 2: Desenvolvimento de agentes
+1. Utilize o **Construtor de (Agentes de) Pedidos** para criar agentes de IA otimizados para dispositivos de ponta
+2. Gere pedidos iniciais utilizando descrições em linguagem natural
+3. Itere e aperfeiçoe os pedidos com base nas respostas dos modelos
+4. Integre ferramentas MCP para melhorar as capacidades dos agentes
 
-### Técnicas de Otimização  
-- **Quantização**: Utilize quantização INT8 ou INT4 para reduzir o tamanho do modelo e melhorar a velocidade  
-- **Pruning**: Remova parâmetros desnecessários do modelo para reduzir os requisitos computacionais  
-- **Distilação de Conhecimento**: Crie modelos menores que mantenham o desempenho de modelos maiores  
-- **Aceleração de Hardware**: Aproveite NPUs, GPUs ou aceleradores especializados quando disponíveis  
+#### Passo 3: Testes e avaliação
+1. Utilize **Execução em lote** para testar vários pedidos em modelos selecionados
+2. Execute agentes com casos de teste para validar a funcionalidade
+3. Avalie a precisão e o desempenho utilizando métricas incorporadas ou personalizadas
+4. Compare diferentes modelos e configurações
 
-### Fluxo de Trabalho de Desenvolvimento  
-- **Testes Iterativos**: Teste frequentemente em condições semelhantes às da borda durante o desenvolvimento  
-- **Monitorização de Desempenho**: Monitore continuamente o uso de recursos e a velocidade de inferência  
-- **Controle de Versão**: Acompanhe versões de modelos e configurações de otimização  
-- **Documentação**: Documente todas as decisões de otimização e compromissos de desempenho  
+#### Passo 4: Ajuste fino e otimização
+1. Personalize modelos para casos de utilização específicos em dispositivos de ponta
+2. Aplique o ajuste fino específico do domínio
+3. Otimize para as limitações da implementação de ponta
+4. Crie versões e compare diferentes configurações de agentes
 
-### Considerações para Implantação  
-- **Monitorização de Recursos**: Monitore memória, CPU e uso de energia em produção  
-- **Estratégias de Contingência**: Implemente mecanismos de fallback para falhas de modelo  
-- **Mecanismos de Atualização**: Planeie atualizações de modelos e gestão de versões  
-- **Segurança**: Implemente medidas de segurança adequadas para aplicações de IA na borda  
+#### Passo 5: Preparação da implementação
+1. Gere código pronto para produção utilizando o Construtor de Agentes
+2. Configure ligações a servidores MCP para utilização em produção
+3. Prepare pacotes de implementação para dispositivos de ponta
+4. Configure métricas de monitorização e avaliação
 
-## Integração com Frameworks de IA na Borda  
+## Exemplos do AI Toolkit 
 
-### ONNX Runtime  
-- **Implantação Multiplataforma**: Implante modelos ONNX em diferentes plataformas de borda  
-- **Otimização de Hardware**: Aproveite as otimizações específicas de hardware do ONNX Runtime  
-- **Suporte Móvel**: Utilize ONNX Runtime Mobile para aplicações em smartphones e tablets  
-- **Integração IoT**: Implante em dispositivos IoT usando distribuições leves do ONNX Runtime  
+Experimente os nossos exemplos
+Os [exemplos do AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) foram concebidos para ajudar programadores e investigadores a explorar e implementar soluções de IA de forma eficaz. 
 
-### Windows ML  
-- **Dispositivos Windows**: Otimize para dispositivos de borda baseados em Windows e PCs  
-- **Aceleração NPU**: Aproveite as Unidades de Processamento Neural em dispositivos Windows  
-- **DirectML**: Utilize DirectML para aceleração de GPU em plataformas Windows  
-- **Integração UWP**: Integre com aplicações da Universal Windows Platform  
+Os nossos exemplos incluem:
 
-### TensorFlow Lite  
-- **Otimização Móvel**: Implante modelos TensorFlow Lite em dispositivos móveis e incorporados  
-- **Delegados de Hardware**: Utilize delegados de hardware especializados para aceleração  
-- **Microcontroladores**: Implante em microcontroladores usando TensorFlow Lite Micro  
-- **Suporte Multiplataforma**: Implante em Android, iOS e sistemas Linux incorporados  
+Código de exemplo: exemplos pré-criados que demonstram funcionalidades de IA, como a preparação, implementação ou integração de modelos em aplicações.
+Documentação: guias e tutoriais para ajudar os utilizadores a compreender as funcionalidades do AI Toolkit e a utilizá-las.
+Pré-requisitos
 
-### Azure IoT Edge  
-- **Híbrido Nuvem-Borda**: Combine treino na nuvem com inferência na borda  
-- **Implantação de Módulos**: Implante modelos de IA como módulos do IoT Edge  
-- **Gestão de Dispositivos**: Gerencie dispositivos de borda e atualizações de modelos remotamente  
-- **Telemetria**: Colete dados de desempenho e métricas de modelos das implantações na borda  
+- Visual Studio Code
+- AI Toolkit para Visual Studio Code
+- Ponto final do projeto do Microsoft Foundry
+- Chave da API do Foundry ou autenticação do Microsoft Entra
+- Foundry Local
 
-## Cenários Avançados de IA na Borda  
+## Práticas recomendadas para o desenvolvimento de IA de ponta
 
-### Implantação Multi-Modelo  
-- **Conjuntos de Modelos**: Implante múltiplos modelos para melhorar a precisão ou redundância  
-- **Testes A/B**: Teste diferentes modelos simultaneamente em dispositivos de borda  
-- **Seleção Dinâmica**: Escolha modelos com base nas condições atuais do dispositivo  
-- **Partilha de Recursos**: Otimize o uso de recursos entre múltiplos modelos implantados  
+### Seleção de modelos
+- **Limitações de tamanho**: Escolha modelos que caibam nas limitações de memória dos dispositivos de destino
+- **Velocidade de inferência**: Dê prioridade a modelos com tempos de inferência rápidos para aplicações em tempo real
+- **Compromissos de precisão**: Equilibre a precisão dos modelos com as limitações de recursos
+- **Compatibilidade de formatos**: Prefira formatos ONNX ou otimizados para hardware na implementação de ponta
 
-### Aprendizagem Federada  
-- **Treino Distribuído**: Treine modelos em múltiplos dispositivos de borda  
-- **Preservação de Privacidade**: Mantenha os dados de treino locais enquanto compartilha melhorias de modelos  
-- **Aprendizagem Colaborativa**: Permita que dispositivos aprendam com experiências coletivas  
-- **Coordenação Borda-Nuvem**: Coordene o aprendizado entre dispositivos de borda e infraestrutura de nuvem  
+### Técnicas de otimização
+- **Quantização**: Utilize a quantização INT8 ou INT4 para reduzir o tamanho dos modelos e melhorar a velocidade
+- **Poda**: Remova parâmetros desnecessários dos modelos para reduzir os requisitos computacionais
+- **Destilação de conhecimento**: Crie modelos mais pequenos que mantenham o desempenho dos modelos maiores
+- **Aceleração por hardware**: Tire partido de NPUs, GPUs ou aceleradores especializados, quando disponíveis
 
-### Processamento em Tempo Real  
-- **Processamento de Fluxo**: Processe fluxos contínuos de dados em dispositivos de borda  
-- **Inferência de Baixa Latência**: Otimize para latência mínima de inferência  
-- **Processamento em Lote**: Processe lotes de dados de forma eficiente em dispositivos de borda  
-- **Processamento Adaptativo**: Ajuste o processamento com base nas capacidades atuais do dispositivo  
+### Fluxo de trabalho de desenvolvimento
+- **Testes iterativos**: Teste frequentemente em condições semelhantes às de dispositivos de ponta durante o desenvolvimento
+- **Monitorização do desempenho**: Monitorize continuamente a utilização de recursos e a velocidade de inferência
+- **Controlo de versões**: Acompanhe as versões dos modelos e as definições de otimização
+- **Documentação**: Documente todas as decisões de otimização e os compromissos de desempenho
 
-## Resolução de Problemas no Desenvolvimento de IA na Borda  
+### Considerações sobre a implementação
+- **Monitorização de recursos**: Monitorize a utilização de memória, CPU e energia em produção
+- **Estratégias de contingência**: Implemente mecanismos de contingência para falhas dos modelos
+- **Mecanismos de atualização**: Planeie as atualizações dos modelos e a gestão de versões
+- **Segurança**: Implemente medidas de segurança adequadas para aplicações de IA de ponta
 
-### Problemas Comuns  
-- **Restrições de Memória**: Modelo muito grande para a memória do dispositivo alvo  
-- **Velocidade de Inferência**: Inferência do modelo muito lenta para requisitos em tempo real  
-- **Degradação de Precisão**: A otimização reduz a precisão do modelo de forma inaceitável  
-- **Compatibilidade de Hardware**: Modelo não compatível com o hardware alvo  
+## Integração com estruturas de IA de ponta
 
-### Estratégias de Depuração  
-- **Perfil de Desempenho**: Utilize os recursos de rastreamento do AI Toolkit para identificar gargalos  
-- **Monitorização de Recursos**: Monitore o uso de memória e CPU durante o desenvolvimento  
-- **Testes Incrementais**: Teste otimizações de forma incremental para isolar problemas  
-- **Simulação de Hardware**: Utilize ferramentas de desenvolvimento para simular o hardware alvo  
+### ONNX Runtime
+- **Implementação multiplataforma**: Implemente modelos ONNX em diferentes plataformas de ponta
+- **Otimização de hardware**: Tire partido das otimizações do ONNX Runtime específicas para cada hardware
+- **Suporte para dispositivos móveis**: Utilize o ONNX Runtime Mobile em aplicações para smartphones e tablets
+- **Integração com IoT**: Implemente em dispositivos IoT utilizando distribuições leves do ONNX Runtime
 
-### Soluções de Otimização  
-- **Quantização Adicional**: Aplique técnicas de quantização mais agressivas  
-- **Arquitetura de Modelo**: Considere diferentes arquiteturas de modelo otimizadas para borda  
-- **Otimização de Pré-processamento**: Otimize o pré-processamento de dados para restrições de borda  
-- **Otimização de Inferência**: Utilize otimizações de inferência específicas para hardware  
+### Windows ML
+- **Dispositivos Windows**: Otimize para dispositivos de ponta e PCs baseados em Windows
+- **Aceleração por NPU**: Tire partido das unidades de processamento neural em dispositivos Windows
+- **DirectML**: Utilize o DirectML para aceleração por GPU em plataformas Windows
+- **Integração com UWP**: Integre com aplicações da Plataforma Universal do Windows
 
-## Recursos e Próximos Passos  
+### TensorFlow Lite
+- **Otimização para dispositivos móveis**: Implemente modelos TensorFlow Lite em dispositivos móveis e incorporados
+- **Delegados de hardware**: Utilize delegados de hardware especializados para aceleração
+- **Microcontroladores**: Implemente em microcontroladores utilizando o TensorFlow Lite Micro
+- **Suporte multiplataforma**: Implemente em sistemas Android, iOS e Linux incorporado
 
-### Documentação Oficial  
-- [Documentação para Desenvolvedores do AI Toolkit](https://aka.ms/AIToolkit/doc)  
-- [Guia de Instalação e Configuração](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [Documentação de Apps Inteligentes do VS Code](https://code.visualstudio.com/docs/intelligentapps)  
-- [Documentação do Model Context Protocol (MCP)](https://modelcontextprotocol.io/)  
+### Azure IoT Edge
+- **Híbrido entre a cloud e a periferia**: Combine a preparação na cloud com a inferência na periferia
+- **Implementação de módulos**: Implemente modelos de IA como módulos do IoT Edge
+- **Gestão de dispositivos**: Faça a gestão remota de dispositivos de ponta e das atualizações dos modelos
+- **Telemetria**: Recolha dados de desempenho e métricas dos modelos a partir de implementações de ponta
 
-### Comunidade e Suporte  
-- [Repositório GitHub do AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)  
-- [Problemas e Solicitações de Funcionalidades no GitHub](https://aka.ms/AIToolkit/feedback)  
-- [Comunidade Discord do Azure AI Foundry](https://aka.ms/azureaifoundry/discord)  
-- [Marketplace de Extensões do VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)  
+## Cenários avançados de IA de ponta
 
-### Recursos Técnicos  
-- [Documentação do ONNX Runtime](https://onnxruntime.ai/)  
-- [Documentação do Ollama](https://ollama.ai/)  
-- [Documentação do Windows ML](https://docs.microsoft.com/en-us/windows/ai/)  
-- [Documentação do Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)  
+### Implementação de vários modelos
+- **Conjuntos de modelos**: Implemente vários modelos para melhorar a precisão ou a redundância
+- **Teste/A/B**: Teste diferentes modelos simultaneamente em dispositivos de ponta
+- **Seleção dinâmica**: Escolha modelos com base nas condições atuais do dispositivo
+- **Partilha de recursos**: Otimize a utilização de recursos entre vários modelos implementados
 
-### Caminhos de Aprendizagem  
-- [Curso de Fundamentos de IA na Borda](../Module01/README.md)  
-- [Guia de Modelos de Linguagem Pequenos](../Module02/README.md)  
-- [Estratégias de Implantação na Borda](../Module03/README.md)  
-- [Desenvolvimento de IA na Borda para Windows](./windowdeveloper.md)  
+### Aprendizagem federada
+- **Treino distribuído**: Treine modelos em vários dispositivos de ponta
+- **Preservação da privacidade**: Mantenha os dados de treino localmente enquanto partilha melhorias dos modelos
+- **Aprendizagem colaborativa**: Permita que os dispositivos aprendam com as experiências coletivas
+- **Coordenação entre a periferia e a cloud**: Coordene a aprendizagem entre dispositivos de ponta e a infraestrutura da cloud
 
-### Recursos Adicionais  
-- **Estatísticas do Repositório**: 1.8k+ estrelas, 150+ forks, 18+ contribuidores  
-- **Licença**: Licença MIT  
-- **Segurança**: Aplicam-se políticas de segurança da Microsoft  
-- **Telemetria**: Respeita as configurações de telemetria do VS Code  
+### Processamento em tempo real
+- **Processamento de fluxos**: Processe fluxos contínuos de dados em dispositivos de ponta
+- **Inferência de baixa latência**: Otimize para obter uma latência de inferência mínima
+- **Processamento em lote**: Processe lotes de dados de forma eficiente em dispositivos de ponta
+- **Processamento adaptativo**: Ajuste o processamento às capacidades atuais do dispositivo
 
-## Conclusão  
+## Resolução de problemas no desenvolvimento de IA de ponta
 
-O AI Toolkit para Visual Studio Code representa uma plataforma abrangente para o desenvolvimento moderno de IA, oferecendo capacidades de desenvolvimento de agentes simplificadas que são particularmente valiosas para aplicações de IA na borda. Com seu extenso catálogo de modelos que suporta fornecedores como Anthropic, OpenAI, GitHub e Google, combinado com execução local através de ONNX e Ollama, o toolkit oferece a flexibilidade necessária para diversos cenários de implantação na borda.  
+### Problemas comuns
+- **Limitações de memória**: O modelo é demasiado grande para a memória do dispositivo de destino
+- **Velocidade de inferência**: A inferência do modelo é demasiado lenta para os requisitos em tempo real
+- **Diminuição da precisão**: A otimização reduz a precisão do modelo de forma inaceitável
+- **Compatibilidade de hardware**: O modelo não é compatível com o hardware de destino
 
-A força do toolkit reside na sua abordagem integrada—desde a descoberta e experimentação de modelos no Playground até o desenvolvimento sofisticado de agentes com o Prompt Builder, capacidades abrangentes de avaliação e integração perfeita com ferramentas MCP. Para desenvolvedores de IA na borda, isso significa prototipagem rápida e teste de agentes de IA antes da implantação na borda, com a capacidade de iterar rapidamente e otimizar para ambientes com restrições de recursos.  
+### Estratégias de depuração
+- **Análise de desempenho**: Utilize as funcionalidades de rastreio do AI Toolkit para identificar estrangulamentos
+- **Monitorização de recursos**: Monitorize a utilização de memória e CPU durante o desenvolvimento
+- **Testes incrementais**: Teste as otimizações incrementalmente para isolar os problemas
+- **Simulação de hardware**: Utilize ferramentas de desenvolvimento para simular o hardware de destino
 
-Vantagens principais para o desenvolvimento de IA na borda incluem:  
-- **Experimentação Rápida**: Teste modelos e agentes rapidamente antes de comprometer-se com a implantação na borda  
-- **Flexibilidade Multi-Fornecedor**: Acesse modelos de várias fontes para encontrar soluções ideais para borda  
-- **Desenvolvimento Local**: Teste com ONNX e Ollama para desenvolvimento offline e preservação de privacidade  
-- **Pronto para Produção**: Gere código pronto para produção e integre com ferramentas externas via MCP  
-- **Avaliação Abrangente**: Utilize métricas integradas e personalizadas para validar o desempenho de IA na borda  
+### Soluções de otimização
+- **Quantização adicional**: Aplique técnicas de quantização mais agressivas
+- **Arquitetura do modelo**: Considere diferentes arquiteturas de modelos otimizadas para dispositivos de ponta
+- **Otimização do pré-processamento**: Otimize o pré-processamento de dados tendo em conta as limitações dos dispositivos de ponta
+- **Otimização da inferência**: Utilize otimizações de inferência específicas para o hardware
 
-À medida que a IA continua a avançar para cenários de implantação na borda, o AI Toolkit para VS Code fornece o ambiente de desenvolvimento e fluxo de trabalho necessários para construir, testar e otimizar aplicações inteligentes para ambientes com restrições de recursos. Seja desenvolvendo soluções IoT, aplicações de IA móvel ou sistemas de inteligência incorporada, o conjunto abrangente de recursos e fluxo de trabalho integrado do toolkit suporta todo o ciclo de vida do desenvolvimento de IA na borda.  
+## Recursos e próximos passos
 
-Com desenvolvimento contínuo e uma comunidade ativa (1.8k+ estrelas no GitHub), o AI Toolkit permanece na vanguarda das ferramentas de desenvolvimento de IA, evoluindo continuamente para atender às necessidades dos desenvolvedores modernos de IA que constroem para cenários de implantação na borda.  
+### Documentação oficial
+- [Documentação para programadores do AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Guia de instalação e configuração](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Documentação das aplicações inteligentes do VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Migrar do GitHub Models para o Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Pontos finais do Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Agenda de descontinuação dos modelos do Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migrar do SDK do Azure AI Inference para o SDK do OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Começar a utilizar o SDK do Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Model Context Protocol (MCP) Documentação](https://modelcontextprotocol.io/)
 
-[Próximo Foundry Local](./foundrylocal.md)  
+### Comunidade e suporte
+- [Repositório do AI Toolkit no GitHub](https://github.com/microsoft/vscode-ai-toolkit)
+- [Problemas e pedidos de funcionalidades no GitHub](https://aka.ms/AIToolkit/feedback)
+- [Comunidade do Azure AI Foundry no Discord](https://aka.ms/azureaifoundry/discord)
+- [Marketplace de extensões do VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+
+### Recursos técnicos
+- [Documentação do ONNX Runtime](https://onnxruntime.ai/)
+- [Documentação do Ollama](https://ollama.ai/)
+- [Documentação do Windows ML](https://docs.microsoft.com/en-us/windows/ai/)
+- [Documentação do Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)
+
+### Percursos de aprendizagem
+- [Curso de fundamentos da IA de ponta](../Module01/README.md)
+- [Guia de modelos de linguagem pequenos](../Module02/README.md)
+- [Estratégias de implementação de ponta](../Module03/README.md)
+- [Desenvolvimento de IA de ponta para Windows](./windowdeveloper.md)
+
+### Recursos adicionais
+- **Estatísticas do repositório**: Mais de 1,8 mil estrelas, mais de 150 forks, mais de 18 colaboradores
+- **Licença**: Licença MIT
+- **Segurança**: Aplicam-se as políticas de segurança da Microsoft
+- **Telemetria**: Respeita as definições de telemetria do VS Code
+
+## Conclusão
+
+O AI Toolkit para Visual Studio Code é uma plataforma abrangente para o desenvolvimento moderno de IA, que proporciona capacidades simplificadas de desenvolvimento de agentes particularmente valiosas para aplicações de IA de ponta. Com um catálogo de modelos que suporta fornecedores como Microsoft Foundry Models, Anthropic, OpenAI e Google, combinado com a execução local através de ONNX e Ollama, o conjunto de ferramentas oferece a flexibilidade necessária para diversos cenários de implementação de ponta.
+
+O ponto forte do conjunto de ferramentas reside na sua abordagem integrada — desde a descoberta e experimentação de modelos no Playground ao desenvolvimento sofisticado de agentes com o Construtor de Pedidos, às capacidades abrangentes de avaliação e à integração perfeita de ferramentas MCP. Para os programadores de IA de ponta, isto permite criar protótipos e testar rapidamente agentes de IA antes da implementação em dispositivos de ponta, com a possibilidade de iterar rapidamente e otimizar para ambientes com recursos limitados.
+
+As principais vantagens para o desenvolvimento de IA de ponta incluem:
+- **Experimentação rápida**: Teste modelos e agentes rapidamente antes de avançar para a implementação de ponta
+- **Flexibilidade de vários fornecedores**: Aceda a modelos de várias origens para encontrar soluções de ponta ideais
+- **Desenvolvimento local**: Teste com ONNX e Ollama para um desenvolvimento offline que preserva a privacidade
+- **Preparação para produção**: Gere código pronto para produção e integre ferramentas externas através de MCP
+- **Avaliação abrangente**: Utilize métricas incorporadas e personalizadas para validar o desempenho da IA de ponta
+
+À medida que a IA avança para cenários de implementação de ponta, o AI Toolkit para VS Code proporciona o ambiente de desenvolvimento e o fluxo de trabalho necessários para criar, testar e otimizar aplicações inteligentes destinadas a ambientes com recursos limitados. Quer esteja a desenvolver soluções IoT, aplicações de IA para dispositivos móveis ou sistemas de inteligência incorporados, o conjunto abrangente de funcionalidades e o fluxo de trabalho integrado do AI Toolkit dão suporte a todo o ciclo de vida do desenvolvimento de IA de ponta.
+
+Com o desenvolvimento contínuo e uma comunidade ativa (mais de 1,8 mil estrelas no GitHub), o AI Toolkit continua na vanguarda das ferramentas de desenvolvimento de IA, evoluindo continuamente para responder às necessidades dos programadores modernos de IA que desenvolvem soluções para cenários de implementação de ponta.
+
+[Próximo: Foundry Local](./foundrylocal.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

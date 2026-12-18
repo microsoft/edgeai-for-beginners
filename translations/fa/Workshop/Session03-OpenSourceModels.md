@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 هنگام ارزیابی عملکرد از macOS در مقابل سرویس میزبان ویندوز، تنظیم کنید:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## جریان دمو (۳۰ دقیقه)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### ۲. اجرا و بررسی سریع (۵ دقیقه)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### ۳. اسکریپت ارزیابی عملکرد (۸ دقیقه)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### ۴. مقایسه عملکرد (۵ دقیقه)
 
 بحث در مورد مبادلات: زمان بارگذاری، مصرف حافظه (مشاهده Task Manager / `nvidia-smi` / مانیتور منابع سیستم‌عامل)، کیفیت خروجی در مقابل سرعت. از اسکریپت ارزیابی عملکرد پایتون (جلسه ۳) برای تأخیر و سرعت پردازش استفاده کنید؛ پس از فعال‌سازی شتاب GPU تکرار کنید.
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 تمام مدل‌های هدف باید ظاهر شوند و به درخواست چت آزمایشی پاسخ دهند.
@@ -224,9 +220,9 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | مشکل | علت | راه‌حل |
 |-------|-------|-----|
-| OOM در mistral-7b | رم/GPU ناکافی | توقف سایر مدل‌ها؛ امتحان نسخه کوچک‌تر |
-| پاسخ اولیه کند | بارگذاری سرد | با یک پرسش سبک دوره‌ای گرم نگه دارید |
-| توقف دانلود | ناپایداری شبکه | تلاش مجدد؛ پیش‌بارگذاری در ساعات کم‌ترافیک |
+| OOM در mistral-7b-v0.2 | RAM ناکافی/GPU | مدل‌های دیگر را متوقف کنید؛ گونهٔ کوچک‌تری را امتحان کنید |
+| پاسخ اولیه کند | بارگذاری سرد | با یک درخواست سبک و دوره‌ای، مدل را آماده نگه دارید |
+| بارگیری متوقف می‌شود | ناپایداری شبکه | دوباره تلاش کنید؛ در ساعات خلوت پیشاپیش بارگیری کنید |
 
 ## منابع
 
@@ -262,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### مثال مجموعه پرسش تعیین‌کننده
 
 ```json
@@ -278,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

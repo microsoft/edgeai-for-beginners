@@ -1,17 +1,17 @@
-# דוגמת Foundry Local כ-API
+# Foundry Local כדוגמת API
 
-דוגמה זו מדגימה כיצד להשתמש ב-Microsoft Foundry Local כשירות REST API ללא תלות ב-SDK של OpenAI. היא מציגה דפוסי אינטגרציה ישירה באמצעות HTTP לצורך שליטה והתאמה מרבית.
+דוגמה זו משתמשת ב-SDK של Foundry Local v2 ל-Python כדי לטעון מודלים מהקטלוג ולהפעיל את שירות ה-HTTP האופציונלי שלו, ולאחר מכן מציגה דפוסי שילוב ישיר באמצעות HTTP.
 
 ## סקירה כללית
 
-בהתבסס על דפוסי Foundry Local הרשמיים של Microsoft, דוגמה זו מספקת:
-- אינטגרציה ישירה עם FoundryLocalManager באמצעות REST API
-- יישום מותאם אישית של לקוח HTTP
-- ניהול מודלים ומעקב בריאות
-- טיפול בתגובות סטרימינג ולא סטרימינג
-- טיפול בטעויות והגיון ניסיונות חוזרים ברמה מוכנה לייצור
+בהתבסס על הדפוסים הרשמיים של Foundry Local מבית Microsoft, דוגמה זו מספקת:
+- שילוב ישיר עם REST API באמצעות FoundryLocalManager
+- מימוש מותאם אישית של לקוח HTTP
+- ניהול מודלים וניטור תקינות
+- טיפול בתגובות זורמות ולא זורמות
+- טיפול בשגיאות ולוגיקת ניסיונות חוזרים המוכנים לשימוש בייצור
 
-## דרישות מקדימות
+## דרישות מוקדמות
 
 1. **התקנת Foundry Local**
    ```powershell
@@ -21,8 +21,9 @@
 
 2. **תלויות Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   יש להשתמש ב-Python 3.11–3.13 עם דרישות Module08 המשותפות.
 
 ## ארכיטקטורה
 
@@ -38,55 +39,54 @@
 
 ## תכונות עיקריות
 
-### 1. **אינטגרציה ישירה באמצעות HTTP**
-- קריאות REST API טהורות ללא תלות ב-SDK
-- אימות מותאם אישית וכותרות
-- שליטה מלאה על טיפול בבקשות/תגובות
+### 1. **שילוב ישיר באמצעות HTTP**
+- קריאות REST API בלבד, ללא תלות ב-SDK
+- אימות וכותרות מותאמים אישית
+- שליטה מלאה בבקשות/ובטיפול בתגובות
 
 ### 2. **ניהול מודלים**
-- טעינה ופריקה דינמית של מודלים
-- מעקב בריאות ובדיקות סטטוס
+- טעינה ופריקה דינמיות של מודלים
+- ניטור תקינות ובדיקות מצב
 - איסוף מדדי ביצועים
 
-### 3. **דפוסים מוכנים לייצור**
-- מנגנוני ניסיונות חוזרים עם backoff אקספוננציאלי
-- Circuit breaker לסבילות לתקלות
-- לוגים ומעקב מקיפים
+### 3. **דפוסים לשימוש בייצור**
+- מנגנוני ניסיונות חוזרים עם השהיה מעריכית
+- מפסק למניעת תקלות
+- רישום וניטור מקיפים
 
 ### 4. **טיפול גמיש בתגובות**
-- תגובות סטרימינג ליישומים בזמן אמת
-- עיבוד בקבוצות לתרחישים בעלי תפוקה גבוהה
-- ניתוח ואימות תגובות מותאמות אישית
+- תגובות זורמות ליישומים בזמן אמת
+- עיבוד באצווה לתרחישים הדורשים תפוקה גבוהה
+- ניתוח ואימות מותאמים אישית של תגובות
 
 ## דוגמאות שימוש
 
-### אינטגרציה בסיסית עם API
+### שילוב API בסיסי
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### אינטגרציה סטרימינג
+### שילוב של תגובות זורמות
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### מעקב בריאות
+### ניטור תקינות
 ```python
 # Check service health
 health = await client.health_check()
@@ -95,7 +95,7 @@ print(f"Active Models: {health.loaded_models}")
 print(f"Memory Usage: {health.memory_usage}")
 ```
 
-## מבנה קבצים
+## מבנה הקבצים
 
 ```
 07/
@@ -113,19 +113,19 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## אינטגרציה עם Microsoft Foundry Local
+## שילוב עם Microsoft Foundry Local
 
-דוגמה זו עוקבת אחר דפוסים רשמיים של Microsoft:
+דוגמה זו פועלת לפי דפוס ה-SDK של Foundry Local v2.5.0 ל-Python:
 
-1. **אינטגרציה עם SDK**: שימוש ב-`FoundryLocalManager` לניהול שירותים
-2. **נקודות קצה REST**: קריאות ישירות ל-`/v1/chat/completions` ונקודות קצה אחרות
-3. **אימות**: טיפול נכון במפתחות API לשירותים מקומיים
-4. **ניהול מודלים**: רישום קטלוג, הורדה ודפוסי טעינה
-5. **טיפול בטעויות**: קודי שגיאה ותגובות מומלצים על ידי Microsoft
+1. **שילוב עם SDK**: מאתחל `Configuration` ומשתמש ב- `FoundryLocalManager` יחיד
+2. **נקודות קצה של REST**: קריאות ישירות אל `/v1/chat/completions` ואל נקודות קצה אחרות
+3. **אימות**: משתמש בערך של מפתח ה-API של השירות המקומי `none`
+4. **ניהול מודלים**: חיפוש בקטלוג, הורדה, טעינה ופריקה באמצעות ידיות למודלים
+5. **טיפול בשגיאות**: קודי שגיאה ותגובות המומלצים על ידי Microsoft
 
-## התחלת עבודה
+## תחילת העבודה
 
-1. **התקנת תלויות**
+1. **התקנת התלויות**
    ```bash
    pip install -r requirements.txt
    ```
@@ -135,12 +135,12 @@ print(f"Memory Usage: {health.memory_usage}")
    python examples/basic_usage.py
    ```
 
-3. **ניסיון עם סטרימינג**
+3. **התנסות בתגובות זורמות**
    ```bash
    python examples/streaming.py
    ```
 
-4. **הגדרת ייצור**
+4. **הגדרת סביבת ייצור**
    ```bash
    python examples/production.py
    ```
@@ -148,67 +148,63 @@ print(f"Memory Usage: {health.memory_usage}")
 ## תצורה
 
 משתני סביבה להתאמה אישית:
-- `FOUNDRY_MODEL`: מודל ברירת מחדל לשימוש (ברירת מחדל: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: זמן קצוב לבקשה בשניות (ברירת מחדל: 30)
-- `FOUNDRY_RETRIES`: מספר ניסיונות חוזרים (ברירת מחדל: 3)
-- `FOUNDRY_LOG_LEVEL`: רמת לוגים (ברירת מחדל: "INFO")
+- `FOUNDRY_MODEL`: מודל ברירת המחדל לשימוש (ברירת מחדל: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: זמן קצוב לבקשה, בשניות (ברירת מחדל: 30)
+- `FOUNDRY_RETRIES`: מספר ניסיונות החזרה (ברירת מחדל: 3)
+- `FOUNDRY_LOG_LEVEL`: רמת הרישום (ברירת מחדל: "INFO")
 
-## שיטות עבודה מומלצות
+## שיטות מומלצות
 
-1. **ניהול חיבורים**: שימוש חוזר בחיבורי HTTP לשיפור ביצועים
-2. **טיפול בטעויות**: יישום הגיון ניסיונות חוזרים עם backoff אקספוננציאלי
-3. **מעקב משאבים**: מעקב אחר שימוש בזיכרון וביצועי מודלים
-4. **אבטחה**: שימוש באימות נכון גם לשירותים מקומיים
+1. **ניהול חיבורים**: שימוש חוזר בחיבורי HTTP לשיפור הביצועים
+2. **טיפול בשגיאות**: מימוש לוגיקה מתאימה לניסיונות חוזרים עם השהיה מעריכית
+3. **ניטור משאבים**: מעקב אחר השימוש של המודל בזיכרון ואחר ביצועיו
+4. **אבטחה**: שימוש באימות מתאים גם בשירותים מקומיים
 5. **בדיקות**: הכללת בדיקות יחידה ובדיקות אינטגרציה
 
 ## פתרון בעיות
 
 ### בעיות נפוצות
 
-**השירות לא פועל**
+**השירות אינו מגיב**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**בעיות טעינת מודלים**
+**בעיות בטעינת מודלים**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **שגיאות חיבור**
-- ודא ש-Foundry Local פועל על הפורט הנכון
-- בדוק הגדרות חומת אש
-- ודא כותרות אימות נכונות
+- יש לוודא שהכינוי של המודל שנבחר קיים בקטלוג ה-SDK
+- יש לבדוק את הגדרות חומת האש
+- יש לוודא שכותרות האימות מוגדרות כראוי
 
-## אופטימיזציית ביצועים
+## מיטוב ביצועים
 
-1. **Pooling חיבורים**: שימוש באובייקטי session לבקשות מרובות
+1. **איגום חיבורים**: שימוש באובייקטים של הפעלה עבור בקשות מרובות
 2. **פעולות אסינכרוניות**: ניצול asyncio לבקשות מקבילות
-3. **Caching**: שמירת תגובות מודלים במידת הצורך
-4. **מעקב**: מעקב אחר זמני תגובה והתאמת זמן קצוב
+3. **שמירה במטמון**: שמירת תגובות של מודלים במטמון במקרים המתאימים
+4. **ניטור**: מעקב אחר זמני תגובה והתאמת מגבלות הזמן
 
-## תוצאות למידה
+## תוצאות הלמידה
 
-לאחר השלמת דוגמה זו, תבינו:
-- אינטגרציה ישירה עם Foundry Local באמצעות REST API
-- דפוסי יישום מותאמים אישית של לקוח HTTP
-- טיפול בטעויות ומעקב ברמה מוכנה לייצור
-- ארכיטקטורת שירות Microsoft Foundry Local
-- טכניקות אופטימיזציית ביצועים לשירותי AI מקומיים
+לאחר השלמת הדוגמה הזו, תבינו:
+- שילוב ישיר עם REST API באמצעות Foundry Local
+- דפוסים למימוש לקוח HTTP מותאם אישית
+- טיפול בשגיאות וניטור המוכנים לשימוש בייצור
+- ארכיטקטורת השירות Microsoft Foundry Local
+- טכניקות למיטוב ביצועים של שירותי AI מקומיים
 
-## צעדים הבאים
+## השלבים הבאים
 
-- חקור דוגמה 08: אפליקציית צ'אט ל-Windows 11
-- נסה דוגמה 09: תזמור רב-סוכנים
-- למד דוגמה 10: Foundry Local כאינטגרציה עם כלים
+- עיינו בדוגמה 08: יישום צ'אט עבור Windows 11
+- נסו את דוגמה 09: תזמור מרובה סוכנים
+- למדו את דוגמה 10: שילוב Foundry Local ככלים
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

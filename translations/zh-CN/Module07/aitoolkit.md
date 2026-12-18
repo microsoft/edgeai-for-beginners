@@ -1,413 +1,458 @@
-# AI工具包适用于Visual Studio Code - 边缘AI开发指南
+# Visual Studio Code 的 AI Toolkit — Edge AI 开发指南
 
 ## 简介
 
-欢迎使用AI工具包的全面指南，帮助您在Visual Studio Code中进行边缘AI开发。随着人工智能从集中式云计算转向分布式边缘设备，开发者需要强大的集成工具来应对边缘部署的独特挑战——从资源限制到离线操作需求。
+欢迎阅读本指南，了解如何在 Edge AI 开发中使用 Visual Studio Code 的 AI Toolkit。随着人工智能从集中式云计算转向分布式边缘设备，开发者需要功能强大且集成度高的工具，以应对边缘部署的独特挑战——从资源限制到离线运行要求。
 
-AI工具包为Visual Studio Code提供了一个完整的开发环境，专门用于构建、测试和优化能够高效运行在边缘设备上的AI应用程序。无论您是为物联网传感器、移动设备、嵌入式系统还是边缘服务器开发，这款工具包都能在熟悉的VS Code环境中简化您的整个开发工作流程。
+Visual Studio Code 的 AI Toolkit 弥合了这一差距，提供专为构建、测试和优化可在边缘设备上高效运行的 AI 应用而设计的完整开发环境。无论你是为 IoT 传感器、移动设备、嵌入式系统还是边缘服务器开发应用，该工具包都能在熟悉的 VS Code 环境中简化整个开发工作流。
 
-本指南将带您了解如何在边缘AI项目中利用AI工具包的核心概念、工具和最佳实践，从初始模型选择到生产部署。
+本指南将带你了解在 Edge AI 项目中使用 AI Toolkit 所需的核心概念、工具和最佳实践，内容涵盖从初始模型选择到生产部署的全过程。
 
 ## 概述
 
-AI工具包是一个强大的扩展，能够简化智能体开发和AI应用程序创建。该工具包提供了全面的功能，用于探索、评估和部署来自多种提供商的AI模型，包括Anthropic、OpenAI、GitHub、Google，同时支持使用ONNX和Ollama进行本地模型执行。
+Visual Studio Code 的 AI Toolkit 是一个功能强大的扩展，可简化智能体开发和 AI 应用创建流程。该工具包提供全面的功能，可用于探索、评估和部署来自 Microsoft Foundry Models、Anthropic、OpenAI 和 Google 等提供商的 AI 模型，同时支持使用 ONNX 和 Ollama 在本地运行模型。
 
-AI工具包的独特之处在于其对整个AI开发生命周期的全面覆盖。与传统的AI开发工具仅关注单一方面不同，AI工具包提供了一个集成环境，涵盖了模型发现、实验、智能体开发、评估和部署——全部在熟悉的VS Code环境中完成。
+AI Toolkit 的独特之处在于它全面覆盖了整个 AI 开发生命周期。传统 AI 开发工具通常只关注单一环节，而 AI Toolkit 提供了集成环境，涵盖模型发现、实验、智能体开发、评估和部署——所有工作都可以在熟悉的 VS Code 环境中完成。
 
-该平台专为快速原型设计和生产部署而设计，具有提示生成、快速入门、无缝MCP（模型上下文协议）工具集成以及广泛的评估功能等特点。对于边缘AI开发，这意味着您可以高效地开发、测试和优化适用于边缘部署场景的AI应用程序，同时保持完整的开发工作流程。
+该平台专为快速原型设计和生产部署而设计，具备提示生成、快速入门、无缝的 MCP (模型上下文协议) 工具集成以及丰富的评估功能。对于 Edge AI 开发，这意味着你可以在 VS Code 中完成完整的开发工作流，高效地开发、测试和优化用于边缘部署场景的 AI 应用。
 
 ## 学习目标
 
-通过本指南，您将能够：
+完成本指南后，你将能够：
 
 ### 核心能力
-- **安装和配置** AI工具包以支持边缘AI开发工作流程
-- **导航和使用** AI工具包界面，包括模型目录、游乐场和智能体构建器
-- **选择和评估**适合边缘部署的AI模型，基于性能和资源限制
-- **转换和优化**模型，使用ONNX格式和量化技术以适配边缘设备
+- <strong>安装和配置</strong> Visual Studio Code 的 AI Toolkit，以支持 Edge AI 开发工作流
+- <strong>浏览并使用</strong> AI Toolkit 界面，包括模型目录、Playground 和智能体生成器
+- <strong>选择并评估</strong> 根据性能和资源限制，选择适合边缘部署的 AI 模型
+- <strong>转换和优化</strong> 使用 ONNX 格式和量化技术处理模型，使其适用于边缘设备
 
-### 边缘AI开发技能
-- **设计和实现**使用集成开发环境的边缘AI应用程序
-- **在边缘条件下进行模型测试**，使用本地推理和资源监控
-- **创建和定制**针对边缘部署场景优化的AI智能体
-- **使用与边缘计算相关的指标**（延迟、内存使用、准确性）评估模型性能
+### Edge AI 开发技能
+- <strong>设计并实现</strong> 使用集成开发环境开发 Edge AI 应用
+- <strong>执行模型测试</strong> 在类似边缘环境的条件下，使用本地推理和资源监控进行测试
+- <strong>创建和定制</strong> 针对边缘部署场景优化的 AI 智能体
+- <strong>评估模型性能</strong> 使用与边缘计算相关的指标 (延迟、内存使用量、准确率)
 
-### 优化和部署
-- **应用量化和剪枝技术**，在保持性能的同时减少模型大小
-- **优化模型**以适配特定的边缘硬件平台，包括CPU、GPU和NPU加速
-- **实施边缘AI开发的最佳实践**，包括资源管理和回退策略
-- **为边缘设备的生产部署**准备模型和应用程序
+### 优化与部署
+- <strong>应用量化和剪枝</strong> 技术，在保持可接受性能的同时缩小模型体积
+- <strong>优化模型</strong> 以适配特定边缘硬件平台，包括 CPU、GPU 和 NPU 加速
+- <strong>实施最佳实践</strong> 以支持 Edge AI 开发，包括资源管理和回退策略
+- <strong>准备模型和应用</strong> 以便部署到边缘设备的生产环境
 
-### 高级边缘AI概念
-- **与边缘AI框架集成**，包括ONNX Runtime、Windows ML和TensorFlow Lite
-- **实现多模型架构**和边缘环境中的联邦学习场景
-- **解决常见的边缘AI问题**，包括内存限制、推理速度和硬件兼容性
-- **设计监控和日志记录策略**，用于生产中的边缘AI应用程序
+### 高级 Edge AI 概念
+- **与边缘 AI 框架集成** 包括 ONNX Runtime、Windows ML 和 TensorFlow Lite
+- <strong>实现多模型架构</strong> 以及适用于边缘环境的联邦学习场景
+- **排查常见的边缘 AI 问题** 包括内存限制、推理速度和硬件兼容性
+- <strong>设计监控和日志记录</strong> 策略，以支持生产环境中的边缘 AI 应用
 
-### 实际应用
-- **构建端到端的边缘AI解决方案**，从模型选择到部署
-- **展示在边缘特定开发工作流程和优化技术方面的熟练程度**
-- **将学到的概念应用于实际的边缘AI用例**，包括物联网、移动和嵌入式应用
-- **评估和比较**不同的边缘AI部署策略及其权衡
+### 实践应用
+- **构建端到端的 Edge AI 解决方案** 涵盖从模型选择到部署的全过程
+- <strong>展示熟练掌握能力</strong> 包括边缘专属开发工作流和优化技术
+- <strong>应用所学概念</strong> 解决实际 Edge AI 用例，包括 IoT、移动设备和嵌入式应用
+- <strong>评估和比较</strong> 不同的边缘 AI 部署策略及其权衡
 
-## 边缘AI开发的关键功能
+## Edge AI 开发的主要功能
 
-### 1. 模型目录和发现
-- **多提供商支持**：浏览并访问来自Anthropic、OpenAI、GitHub、Google等提供商的AI模型
-- **本地模型集成**：简化ONNX和Ollama模型的发现以适配边缘部署
-- **GitHub模型**：与GitHub的模型托管直接集成，简化访问
-- **模型比较**：并排比较模型以找到适合边缘设备限制的最佳平衡
+### 1. 模型目录与发现
+- <strong>多提供商支持</strong>: 浏览并使用来自 Microsoft Foundry Models、Anthropic、OpenAI、Google 和其他提供商的 AI 模型
+- <strong>本地模型集成</strong>: 简化 ONNX 和 Ollama 模型的发现流程，以便用于边缘部署
+- **Microsoft Foundry Models**: 使用 Foundry 项目终结点和 API 密钥或 Microsoft Entra 身份验证连接到已部署的模型
+- <strong>模型比较</strong>: 并排比较模型，找到最适合边缘设备限制的平衡方案
 
-### 2. 交互式游乐场
-- **交互式测试环境**：在受控环境中快速实验模型功能
-- **多模态支持**：使用图像、文本和其他典型边缘场景输入进行测试
-- **实时实验**：即时反馈模型响应和性能
-- **参数优化**：针对边缘部署需求微调模型参数
+### 2. 交互式 Playground
+- <strong>交互式测试环境</strong>: 在受控环境中快速试验模型功能
+- <strong>多模态支持</strong>: 使用边缘场景中常见的图像、文本和其他输入进行测试
+- <strong>实时试验</strong>: 即时获取模型响应和性能反馈
+- <strong>参数优化</strong>: 微调模型参数以满足边缘部署要求
 
-### 3. 提示（智能体）构建器
-- **自然语言生成**：使用自然语言描述生成初始提示
-- **迭代优化**：根据模型响应和性能改进提示
-- **任务分解**：通过提示链和结构化输出分解复杂任务
-- **变量支持**：在提示中使用变量实现动态智能体行为
-- **生产代码生成**：生成生产就绪代码以快速开发应用程序
+### 3. 提示 (智能体) 生成器
+- <strong>自然语言生成</strong>: 使用自然语言描述生成初始提示
+- <strong>迭代优化</strong>: 根据模型响应和性能改进提示
+- <strong>任务分解</strong>: 通过提示链和结构化输出拆解复杂任务
+- <strong>变量支持</strong>: 在提示中使用变量，实现智能体的动态行为
+- <strong>生产代码生成</strong>: 生成可用于生产环境的代码，以加快应用开发
 
-### 4. 批量运行和评估
-- **多模型测试**：同时对选定模型执行多个提示
-- **高效规模化测试**：高效测试各种输入和配置
-- **自定义测试用例**：运行智能体以验证功能的测试用例
-- **性能比较**：比较不同模型和配置的结果
+### 4. 批量运行与评估
+- <strong>多模型测试</strong>: 同时在选定的多个模型上执行多个提示
+- <strong>高效的大规模测试</strong>: 高效测试各种输入和配置
+- <strong>自定义测试用例</strong>: 使用测试用例运行智能体，以验证其功能
+- <strong>性能比较</strong>: 比较不同模型和配置的结果
 
-### 5. 使用数据集进行模型评估
-- **标准指标**：使用内置评估器测试AI模型（F1分数、相关性、相似性、一致性）
-- **自定义评估器**：为特定用例创建自己的评估指标
-- **数据集集成**：使用全面的数据集测试模型
-- **性能测量**：量化模型性能以进行边缘部署决策
+### 5. 使用数据集评估模型
+- <strong>标准指标</strong>: 使用内置评估器测试 AI 模型 (F1 分数、相关性、相似度、一致性)
+- <strong>自定义评估器</strong>: 为特定用例创建自己的评估指标
+- <strong>数据集集成</strong>: 使用全面的数据集测试模型
+- <strong>性能测量</strong>: 量化模型性能，为边缘部署决策提供依据
 
 ### 6. 微调功能
-- **模型定制**：根据特定用例和领域定制模型
-- **专业化适配**：适配模型以满足专业领域和需求
-- **边缘优化**：专门针对边缘部署限制微调模型
-- **领域特定训练**：创建适合特定边缘用例的模型
+- <strong>模型定制</strong>: 针对特定用例和领域定制模型
+- <strong>专门适配</strong>: 使模型适应专业领域和特定要求
+- <strong>边缘优化</strong>: 针对边缘部署限制专门微调模型
+- <strong>领域专属训练</strong>: 创建针对特定边缘用例定制的模型
 
-### 7. MCP工具集成
-- **外部工具连接**：通过模型上下文协议服务器连接智能体到外部工具
-- **现实世界操作**：使智能体能够查询数据库、访问API或执行自定义逻辑
-- **现有MCP服务器**：使用命令（stdio）或HTTP（服务器发送事件）协议的工具
-- **自定义MCP开发**：在智能体构建器中构建和测试新的MCP服务器
+### 7. MCP 工具集成
+- <strong>外部工具连接</strong>: 通过模型上下文协议服务器将智能体连接到外部工具
+- <strong>实际操作</strong>: 使智能体能够查询数据库、访问 API 或执行自定义逻辑
+- **现有 MCP 服务器**: 使用基于命令 (stdio) 或 HTTP (服务器发送事件) 协议的工具
+- **自定义 MCP 开发**: 在智能体生成器中构建并搭建新的 MCP 服务器，同时进行测试
 
-### 8. 智能体开发和测试
-- **函数调用支持**：使智能体能够动态调用外部函数
-- **实时集成测试**：通过实时运行和工具使用测试集成
-- **智能体版本控制**：智能体的版本控制及评估结果的比较功能
-- **调试和追踪**：智能体开发的本地追踪和调试功能
+### 8. 智能体开发与测试
+- <strong>函数调用支持</strong>: 使智能体能够动态调用外部函数
+- <strong>实时集成测试</strong>: 通过实时运行和工具使用来测试集成
+- <strong>智能体版本控制</strong>: 对智能体进行版本控制，并支持比较评估结果
+- <strong>调试与跟踪</strong>: 为智能体开发提供本地跟踪和调试功能
 
-## 边缘AI开发工作流程
+## Edge AI 开发工作流
 
-### 阶段1：模型发现和选择
-1. **探索模型目录**：使用模型目录寻找适合边缘部署的模型
-2. **比较性能**：根据大小、准确性和推理速度评估模型
-3. **本地测试**：使用Ollama或ONNX模型在边缘部署前进行本地测试
-4. **评估资源需求**：确定目标边缘设备的内存和计算需求
+### 阶段 1：模型发现与选择
+1. <strong>探索模型目录</strong>: 使用模型目录查找适合边缘部署的模型
+2. <strong>比较性能</strong>: 根据大小、准确率和推理速度评估模型
+3. <strong>本地测试</strong>: 在部署到边缘设备之前，使用 Ollama 或 ONNX 模型进行本地测试
+4. <strong>评估资源需求</strong>: 确定目标边缘设备所需的内存和计算资源
 
-### 阶段2：模型优化
-1. **转换为ONNX**：将选定模型转换为ONNX格式以适配边缘兼容性
-2. **应用量化**：通过INT8或INT4量化减少模型大小
-3. **硬件优化**：针对目标边缘硬件（ARM、x86、专用加速器）进行优化
-4. **性能验证**：验证优化后的模型是否保持可接受的准确性
+### 阶段 2：模型优化
+1. **转换为 ONNX**: 将选定的模型转换为 ONNX 格式，以适配边缘设备
+2. <strong>应用量化</strong>: 通过 INT8 或 INT4 量化缩小模型体积
+3. <strong>硬件优化</strong>: 针对目标边缘硬件进行优化 (ARM、x86、专用加速器)
+4. <strong>性能验证</strong>: 验证优化后的模型是否仍能保持可接受的准确率
 
-### 阶段3：应用开发
-1. **智能体设计**：使用智能体构建器创建边缘优化的AI智能体
-2. **提示工程**：开发适合较小边缘模型的提示
-3. **集成测试**：在模拟边缘条件下测试智能体
-4. **代码生成**：生成适合边缘部署的生产代码
+### 阶段 3：应用开发
+1. <strong>智能体设计</strong>: 使用智能体生成器创建针对边缘优化的 AI 智能体
+2. <strong>提示工程</strong>: 开发可与较小型边缘模型有效配合的提示
+3. <strong>集成测试</strong>: 在模拟的边缘条件下测试智能体
+4. <strong>代码生成</strong>: 生成针对边缘部署优化的生产代码
 
-### 阶段4：评估和测试
-1. **批量评估**：测试多种配置以找到最佳边缘设置
-2. **性能分析**：分析推理速度、内存使用和准确性
-3. **边缘模拟**：在类似目标边缘部署环境的条件下测试
-4. **压力测试**：在各种负载条件下评估性能
+### 阶段 4：评估与测试
+1. <strong>批量评估</strong>: 测试多种配置，找出最佳边缘设置
+2. <strong>性能分析</strong>: 分析推理速度、内存使用量和准确率
+3. <strong>边缘模拟</strong>: 在类似目标边缘部署环境的条件下进行测试
+4. <strong>压力测试</strong>: 评估各种负载条件下的性能
 
-### 阶段5：部署准备
-1. **最终优化**：根据测试结果进行最终优化
-2. **部署打包**：打包模型和代码以进行边缘部署
-3. **文档编制**：记录部署需求和配置
-4. **监控设置**：为边缘部署准备监控和日志记录
+### 阶段 5：部署准备
+1. <strong>最终优化</strong>: 根据测试结果应用最终优化
+2. <strong>部署打包</strong>: 将模型和代码打包，以便部署到边缘设备
+3. <strong>文档</strong>: 记录部署要求和配置
+4. <strong>监控设置</strong>: 为边缘部署准备监控和日志记录
 
-## 边缘AI开发的目标受众
+## Edge AI 开发的目标受众
 
-### 边缘AI开发者
-- 构建AI驱动边缘设备和物联网解决方案的应用开发者
-- 将AI功能集成到资源受限设备中的嵌入式系统开发者
-- 为智能手机和平板电脑创建设备端AI应用的移动开发者
+### Edge AI 开发者
+- 构建 AI 驱动型边缘设备和 IoT 解决方案的应用开发者
+- 将 AI 功能集成到资源受限设备中的嵌入式系统开发者
+- 为智能手机和平板电脑创建设备端 AI 应用的移动开发者
 
-### 边缘AI工程师
-- 优化模型以进行边缘部署并管理推理管道的AI工程师
-- 在分布式边缘基础设施上部署和管理AI模型的DevOps工程师
-- 优化AI工作负载以适配边缘硬件限制的性能工程师
+### Edge AI 工程师
+- 针对边缘部署优化模型并管理推理管道的 AI 工程师
+- 在分布式边缘基础设施中部署和管理 AI 模型的 DevOps 工程师
+- 针对边缘硬件限制优化 AI 工作负载的性能工程师
 
-### 研究人员和教育工作者
-- 开发高效模型和算法以适配边缘计算的AI研究人员
-- 教授边缘AI概念并演示优化技术的教育工作者
-- 学习边缘AI部署中的挑战和解决方案的学生
+### 研究人员与教育工作者
+- 开发适用于边缘计算的高效模型和算法的 AI 研究人员
+- 教授 Edge AI 概念并演示优化技术的教育工作者
+- 学习 Edge AI 部署挑战和解决方案的学生
 
-## 边缘AI用例
+## Edge AI 用例
 
-### 智能物联网设备
-- **实时图像识别**：在物联网摄像头和传感器上部署计算机视觉模型
-- **语音处理**：在智能音箱上实现语音识别和自然语言处理
-- **预测性维护**：在工业边缘设备上运行异常检测模型
-- **环境监测**：部署传感器数据分析模型以进行环境应用
+### 智能 IoT 设备
+- <strong>实时图像识别</strong>: 在 IoT 摄像头和传感器上部署计算机视觉模型
+- <strong>语音处理</strong>: 在智能音箱上实现语音识别和自然语言处理
+- <strong>预测性维护</strong>: 在工业边缘设备上运行异常检测模型
+- <strong>环境监测</strong>: 为环境应用部署传感器数据分析模型
 
-### 移动和嵌入式应用
-- **设备端翻译**：实现离线工作的语言翻译模型
-- **增强现实**：为AR应用部署实时对象识别和跟踪
-- **健康监测**：在可穿戴设备和医疗设备上运行健康分析模型
-- **自主系统**：为无人机、机器人和车辆实现决策模型
+### 移动与嵌入式应用
+- <strong>设备端翻译</strong>: 实现可离线运行的语言翻译模型
+- <strong>增强现实</strong>: 为 AR 应用部署实时物体识别和跟踪功能
+- <strong>健康监测</strong>: 在可穿戴设备和医疗设备上运行健康分析模型
+- <strong>自主系统</strong>: 为无人机、机器人和车辆实现决策模型
 
 ### 边缘计算基础设施
-- **边缘数据中心**：在边缘数据中心部署AI模型以支持低延迟应用
-- **CDN集成**：将AI处理能力集成到内容分发网络中
-- **5G边缘**：利用5G边缘计算支持AI驱动的应用
-- **雾计算**：在雾计算环境中实现AI处理
+- <strong>边缘数据中心</strong>: 在边缘数据中心部署 AI 模型，以支持低延迟应用
+- **CDN 集成**: 将 AI 处理能力集成到内容分发网络中
+- **5G 边缘**: 利用 5G 边缘计算支持 AI 驱动型应用
+- <strong>雾计算</strong>: 在雾计算环境中实现 AI 处理
 
-## 安装和设置
+## 安装与设置
 
-### 扩展安装
-直接从Visual Studio Code市场安装AI工具包扩展：
+### 安装扩展
+直接从 Visual Studio Code Marketplace 安装 AI Toolkit 扩展：
 
-**扩展ID**：`ms-windows-ai-studio.windows-ai-studio`
+**扩展 ID**: `ms-windows-ai-studio.windows-ai-studio`
 
-**安装方法**：
-1. **VS Code市场**：在扩展视图中搜索“AI Toolkit”
-2. **命令行**：`code --install-extension ms-windows-ai-studio.windows-ai-studio`
-3. **直接安装**：从[VS Code市场](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)下载
+<strong>安装方式</strong>:
+1. **VS Code Marketplace**: 在扩展视图中搜索“AI Toolkit”
+2. <strong>命令行</strong>: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
+3. <strong>直接安装</strong>: 从以下位置下载： [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
-### 边缘AI开发的前提条件
-- **Visual Studio Code**：建议使用最新版本
-- **Python环境**：Python 3.8+，安装所需的AI库
-- **ONNX Runtime**（可选）：用于ONNX模型推理
-- **Ollama**（可选）：用于本地模型服务
-- **硬件加速工具**：CUDA、OpenVINO或平台特定加速器
+### Edge AI 开发的先决条件
+- **Visual Studio Code**: 建议使用最新版本
+- **Python 环境**: Python 3.8+ 及所需的 AI 库
+- **ONNX Runtime** (可选)：用于 ONNX 模型推理
+- **Ollama** (可选)：用于在本地提供模型服务
+- <strong>硬件加速工具</strong>: CUDA、OpenVINO 或平台专属加速器
 
 ### 初始配置
-1. **扩展激活**：打开VS Code并验证AI工具包是否出现在活动栏中
-2. **模型提供商设置**：配置访问GitHub、OpenAI、Anthropic或其他模型提供商
-3. **本地环境**：设置Python环境并安装所需的包
-4. **硬件加速**：如果可用，配置GPU/NPU加速
-5. **MCP集成**：根据需要设置模型上下文协议服务器
+1. <strong>激活扩展</strong>: 打开 VS Code，并确认 AI Toolkit 显示在活动栏中
+2. <strong>模型提供商设置</strong>: 配置对 Microsoft Foundry Models、OpenAI、Anthropic 或其他模型提供商的访问
+3. <strong>本地环境</strong>: 设置 Python 环境并安装所需的软件包
+4. <strong>硬件加速</strong>: 配置 GPU/如果可用，也可配置 NPU 加速
+5. **MCP 集成**: 如有需要，设置模型上下文协议服务器
 
-### 初次设置检查表
-- [ ] AI工具包扩展已安装并激活
-- [ ] 模型目录可访问且模型可发现
-- [ ] 游乐场功能正常，用于模型测试
-- [ ] 智能体构建器可访问，用于提示开发
-- [ ] 本地开发环境已配置
-- [ ] 硬件加速（如果可用）已正确配置
+### 首次设置检查清单
+- [ ] 已安装并激活 AI Toolkit 扩展
+- [ ] 可以访问模型目录并发现模型
+- [ ] Playground 可正常用于模型测试
+- [ ] 可以使用智能体生成器进行提示开发
+- [ ] 已配置本地开发环境
+- [ ] 硬件加速 (如果可用) 已正确配置
 
-## 使用AI工具包入门
+## 开始使用 AI Toolkit
 
 ### 快速入门指南
 
-我们建议从GitHub托管的模型开始，以获得最简化的体验：
+本指南推荐使用 Microsoft Foundry Models 作为云模型方案。GitHub Models 已于 2026 年 7 月 30 日退役，因此其 Playground、目录和推理 API 均已不可用。请改用 Foundry 项目终结点，并通过 API 密钥或 Microsoft Entra 身份验证进行身份验证。
 
-1. **安装**：按照[安装指南](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)设置您的设备上的AI工具包
-2. **模型发现**：在扩展树视图中选择**CATALOG > Models**以探索可用模型
-3. **GitHub模型**：从GitHub托管的模型开始，以实现最佳集成
-4. **游乐场测试**：从任何模型卡中选择**Try in Playground**以开始实验模型功能
+1. <strong>安装</strong>: 请按照 [安装指南](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) 为你的设备设置 AI Toolkit
+2. <strong>发现模型</strong>: 在扩展树视图中，选择 **目录 > 模型** 以探索可用模型
+3. **连接到 Foundry**: 在聊天视图中，选择 <strong>管理语言模型</strong>, 选择 <strong>添加模型</strong> > **Azure**, 并按照迁移指南中的说明输入 Foundry 项目终结点和 API 密钥。
+4. **在 Playground 中测试**: 在任意模型卡片中，选择 **在 Playground 中试用** 以开始试验模型功能
 
-### 边缘AI开发的分步指南
+Foundry 项目终结点和兼容 OpenAI 的资源终结点是不同的 URL。项目终结点的格式为 `https://<resource>.services.ai.azure.com/api/projects/<project>` ，并与 Foundry 项目 SDK 配合使用。而 OpenAI SDK 则连接到 `https://<resource>.openai.azure.com/openai/v1/`.
 
-#### 第一步：模型探索和选择
-1. 在VS Code活动栏中打开AI工具包视图
-2. 浏览模型目录以寻找适合边缘部署的模型
-3. 根据您的边缘需求按提供商（GitHub、ONNX、Ollama）筛选
-4. 使用**Try in Playground**立即测试模型功能
+例如，Foundry 项目 SDK 可以使用 Microsoft Entra 身份验证：
 
-#### 第二步：智能体开发
-1. 使用**提示（智能体）构建器**创建边缘优化的AI智能体
-2. 使用自然语言描述生成初始提示
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+对于直接使用 OpenAI SDK 的应用，将 `model` 设置为部署名称。将 `AZURE_INFERENCE_CREDENTIAL` 设置为 Foundry API 密钥，或改用 Microsoft Entra 令牌提供程序。
+
+**部署审核策略:** 本次审核要求从 2026 年 12 月 12 日起至少有八个月的运行时间。只有当官方生命周期证据表明，在 2027 年 8 月 12 日之前不会弃用时，才部署确切的 GA Microsoft Foundry 模型/版本/产品/服务/区域。请查看实时的 [Microsoft Foundry 模型退役计划](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) 和 [区域可用性](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)。退役日期晚于截止日期，并不能证明弃用日期会更晚。如果来源无法证明满足所需的运行时间，请将部署保留为占位项，不要声称符合要求。
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+这样即可沿用熟悉的 OpenAI SDK 工作流：资源终结点用于标识 Foundry 资源，环境变量用于提供密钥，而 `model` 用于指定部署。有关迁移详情，请参阅 [从 GitHub Models 迁移到 Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [开始使用 Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)，以及 [迁移到 OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
+
+### 逐步开发边缘 AI
+
+#### 步骤 1：模型探索与选择
+1. 在 VS Code 活动栏中打开 AI Toolkit 视图
+2. 在模型目录中浏览适合边缘部署的模型
+3. 按提供商筛选 (Microsoft Foundry Models、ONNX、Ollama) ，以满足边缘需求
+4. 使用 **在 Playground 中试用** ，立即测试模型能力
+
+#### 步骤 2：代理开发
+1. 使用 **提示 (代理) 生成器** 创建针对边缘优化的 AI 代理
+2. 使用自然语言描述生成起始提示
 3. 根据模型响应迭代并优化提示
-4. 集成MCP工具以增强代理功能
+4. 集成 MCP 工具以增强代理功能
 
-#### 第三步：测试与评估
-1. 使用**批量运行**测试多个提示在选定模型上的表现
+#### 步骤 3：测试与评估
+1. 使用 <strong>批量运行</strong> ，针对所选模型测试多个提示
 2. 使用测试用例运行代理以验证功能
 3. 使用内置或自定义指标评估准确性和性能
 4. 比较不同模型和配置
 
-#### 第四步：微调与优化
-1. 为特定边缘用例定制模型
-2. 应用领域特定的微调
-3. 针对边缘部署限制进行优化
+#### 步骤 4：微调与优化
+1. 针对特定边缘应用场景自定义模型
+2. 应用特定领域的微调
+3. 针对边缘部署约束进行优化
 4. 对不同的代理配置进行版本管理和比较
 
-#### 第五步：部署准备
-1. 使用Agent Builder生成生产级代码
-2. 设置MCP服务器连接以支持生产环境
+#### 步骤 5：部署准备
+1. 使用代理生成器生成可用于生产环境的代码
+2. 设置用于生产环境的 MCP 服务器连接
 3. 为边缘设备准备部署包
 4. 配置监控和评估指标
 
-## AI工具包示例
+## AI Toolkit 示例 
 
-试用我们的示例  
-[AI工具包示例](https://github.com/Azure-Samples/AI_Toolkit_Samples)旨在帮助开发者和研究人员有效地探索和实施AI解决方案。
+试用我们的示例
+这些 [AI Toolkit 示例](https://github.com/Azure-Samples/AI_Toolkit_Samples) 旨在帮助开发者和研究人员有效地探索和实现 AI 解决方案。 
 
 我们的示例包括：
 
-示例代码：预构建的示例，用于演示AI功能，例如训练、部署或将模型集成到应用程序中。  
-文档：指南和教程，帮助用户了解AI工具包的功能及其使用方法。  
+示例代码：预先构建的示例，用于演示 AI 功能，例如训练、部署模型或将模型集成到应用程序中。
+文档：帮助用户了解 AI Toolkit 功能及其使用方法的指南和教程。
+先决条件
 
-前提条件
+- Visual Studio Code
+- 适用于 Visual Studio Code 的 AI Toolkit
+- Microsoft Foundry 项目终结点
+- Foundry API 密钥或 Microsoft Entra 身份验证
+- Foundry Local
 
-- Visual Studio Code  
-- Visual Studio Code的AI工具包  
-- GitHub细粒度个人访问令牌（PAT）  
-- Foundry Local  
-
-## 边缘AI开发最佳实践
+## 边缘 AI 开发最佳实践
 
 ### 模型选择
-- **尺寸限制**：选择适合目标设备内存限制的模型  
-- **推理速度**：优先选择推理速度快的模型以支持实时应用  
-- **准确性权衡**：在模型准确性与资源限制之间找到平衡  
-- **格式兼容性**：优先选择ONNX或硬件优化格式以支持边缘部署  
+- <strong>大小限制</strong>: 选择适合目标设备内存限制的模型
+- <strong>推理速度</strong>: 对于实时应用，优先选择推理速度快的模型
+- <strong>准确性权衡</strong>: 在模型准确性与资源限制之间取得平衡
+- <strong>格式兼容性</strong>: 边缘部署时优先选择 ONNX 或针对硬件优化的格式
 
 ### 优化技术
-- **量化**：使用INT8或INT4量化以减少模型大小并提高速度  
-- **剪枝**：移除不必要的模型参数以降低计算需求  
-- **知识蒸馏**：创建较小的模型，同时保持较大模型的性能  
-- **硬件加速**：在可用时利用NPU、GPU或专用加速器  
+- <strong>量化</strong>: 使用 INT8 或 INT4 量化来缩小模型并提高速度
+- <strong>剪枝</strong>: 移除不必要的模型参数以降低计算需求
+- <strong>知识蒸馏</strong>: 创建性能接近大型模型的小型模型
+- <strong>硬件加速</strong>: 在可用时利用 NPU、GPU 或专用加速器
 
 ### 开发工作流
-- **迭代测试**：在开发过程中频繁在类似边缘的条件下测试  
-- **性能监控**：持续监控资源使用和推理速度  
-- **版本控制**：跟踪模型版本和优化设置  
-- **文档记录**：记录所有优化决策和性能权衡  
+- <strong>迭代测试</strong>: 开发期间经常在类似边缘设备的条件下进行测试
+- <strong>性能监控</strong>: 持续监控资源使用情况和推理速度
+- <strong>版本控制</strong>: 跟踪模型版本和优化设置
+- <strong>文档</strong>: 记录所有优化决策和性能权衡
 
 ### 部署注意事项
-- **资源监控**：在生产环境中监控内存、CPU和功耗使用  
-- **回退策略**：为模型故障实施回退机制  
-- **更新机制**：规划模型更新和版本管理  
-- **安全性**：为边缘AI应用实施适当的安全措施  
+- <strong>资源监控</strong>: 在生产环境中监控内存、CPU 和功耗
+- <strong>回退策略</strong>: 为模型故障实施回退机制
+- <strong>更新机制</strong>: 规划模型更新和版本管理
+- <strong>安全</strong>: 为边缘 AI 应用实施适当的安全措施
 
-## 与边缘AI框架的集成
+## 与边缘 AI 框架集成
 
 ### ONNX Runtime
-- **跨平台部署**：在不同的边缘平台上部署ONNX模型  
-- **硬件优化**：利用ONNX Runtime的硬件特定优化  
-- **移动支持**：使用ONNX Runtime Mobile支持智能手机和平板应用  
-- **物联网集成**：通过ONNX Runtime的轻量级分发在物联网设备上部署  
+- <strong>跨平台部署</strong>: 在不同边缘平台上部署 ONNX 模型
+- <strong>硬件优化</strong>: 利用 ONNX Runtime 针对特定硬件的优化
+- <strong>移动设备支持</strong>: 在智能手机和平板电脑应用中使用 ONNX Runtime Mobile
+- <strong>物联网集成</strong>: 使用 ONNX Runtime 的轻量级发行版在物联网设备上部署
 
 ### Windows ML
-- **Windows设备**：优化用于基于Windows的边缘设备和PC  
-- **NPU加速**：利用Windows设备上的神经处理单元  
-- **DirectML**：在Windows平台上使用DirectML进行GPU加速  
-- **UWP集成**：与通用Windows平台应用集成  
+- **Windows 设备**: 针对基于 Windows 的边缘设备和 PC 进行优化
+- **NPU 加速**: 利用 Windows 设备上的神经处理单元
+- **DirectML**: 在 Windows 平台上使用 DirectML 实现 GPU 加速
+- **UWP 集成**: 与通用 Windows 平台应用程序集成
 
 ### TensorFlow Lite
-- **移动优化**：在移动和嵌入式设备上部署TensorFlow Lite模型  
-- **硬件代理**：使用专用硬件代理进行加速  
-- **微控制器**：使用TensorFlow Lite Micro在微控制器上部署  
-- **跨平台支持**：在Android、iOS和嵌入式Linux系统上部署  
+- <strong>移动设备优化</strong>: 在移动设备和嵌入式设备上部署 TensorFlow Lite 模型
+- <strong>硬件委托</strong>: 使用专用硬件委托实现加速
+- <strong>微控制器</strong>: 使用 TensorFlow Lite Micro 在微控制器上部署
+- <strong>跨平台支持</strong>: 在 Android、iOS 和嵌入式 Linux 系统上部署
 
 ### Azure IoT Edge
-- **云-边缘混合**：结合云端训练与边缘推理  
-- **模块部署**：将AI模型作为IoT Edge模块部署  
-- **设备管理**：远程管理边缘设备和模型更新  
-- **遥测**：收集边缘部署的性能数据和模型指标  
+- <strong>云与边缘混合</strong>: 结合云端训练与边缘推理
+- <strong>模块部署</strong>: 将 AI 模型作为 IoT Edge 模块部署
+- <strong>设备管理</strong>: 远程管理边缘设备和模型更新
+- <strong>遥测</strong>: 收集边缘部署中的性能数据和模型指标
 
-## 高级边缘AI场景
+## 高级边缘 AI 场景
 
 ### 多模型部署
-- **模型集成**：部署多个模型以提高准确性或冗余性  
-- **A/B测试**：在边缘设备上同时测试不同模型  
-- **动态选择**：根据当前设备条件选择模型  
-- **资源共享**：优化多个部署模型的资源使用  
+- <strong>模型集成</strong>: 部署多个模型以提高准确性或实现冗余
+- **A/B 测试**: 在边缘设备上同时测试不同模型
+- <strong>动态选择</strong>: 根据当前设备状况选择模型
+- <strong>资源共享</strong>: 优化多个已部署模型之间的资源使用
 
 ### 联邦学习
-- **分布式训练**：在多个边缘设备上训练模型  
-- **隐私保护**：保持训练数据本地化，同时共享模型改进  
-- **协作学习**：使设备能够从集体经验中学习  
-- **边缘-云协调**：协调边缘设备与云基础设施之间的学习  
+- <strong>分布式训练</strong>: 在多个边缘设备上训练模型
+- <strong>隐私保护</strong>: 在本地保留训练数据，同时共享模型改进
+- <strong>协作学习</strong>: 让设备从集体经验中学习
+- <strong>边缘与云端协调</strong>: 协调边缘设备与云基础设施之间的学习
 
 ### 实时处理
-- **流处理**：在边缘设备上处理连续数据流  
-- **低延迟推理**：优化以实现最小推理延迟  
-- **批处理**：在边缘设备上高效处理数据批次  
-- **自适应处理**：根据当前设备能力调整处理方式  
+- <strong>流处理</strong>: 在边缘设备上处理连续数据流
+- <strong>低延迟推理</strong>: 优化以尽可能降低推理延迟
+- <strong>批处理</strong>: 在边缘设备上高效处理数据批次
+- <strong>自适应处理</strong>: 根据当前设备能力调整处理方式
 
-## 边缘AI开发故障排除
+## 边缘 AI 开发故障排除
 
 ### 常见问题
-- **内存限制**：模型过大，无法适应目标设备内存  
-- **推理速度**：模型推理速度过慢，无法满足实时需求  
-- **准确性下降**：优化导致模型准确性不可接受地降低  
-- **硬件兼容性**：模型与目标硬件不兼容  
+- <strong>内存限制</strong>: 模型对于目标设备的内存而言过大
+- <strong>推理速度</strong>: 模型推理速度无法满足实时要求
+- <strong>准确性下降</strong>: 优化导致模型准确性出现不可接受的下降
+- <strong>硬件兼容性</strong>: 模型与目标硬件不兼容
 
 ### 调试策略
-- **性能分析**：使用AI工具包的追踪功能识别瓶颈  
-- **资源监控**：在开发过程中监控内存和CPU使用情况  
-- **增量测试**：逐步测试优化以隔离问题  
-- **硬件模拟**：使用开发工具模拟目标硬件  
+- <strong>性能分析</strong>: 使用 AI Toolkit 的跟踪功能识别性能瓶颈
+- <strong>资源监控</strong>: 开发期间监控内存和 CPU 使用情况
+- <strong>增量测试</strong>: 逐步测试优化，以隔离问题
+- <strong>硬件模拟</strong>: 使用开发工具模拟目标硬件
 
 ### 优化解决方案
-- **进一步量化**：应用更激进的量化技术  
-- **模型架构**：考虑不同的模型架构以优化边缘性能  
-- **预处理优化**：优化数据预处理以适应边缘限制  
-- **推理优化**：使用硬件特定的推理优化  
+- <strong>进一步量化</strong>: 应用更激进的量化技术
+- <strong>模型架构</strong>: 考虑针对边缘优化的其他模型架构
+- <strong>预处理优化</strong>: 针对边缘限制优化数据预处理
+- <strong>推理优化</strong>: 使用针对特定硬件的推理优化
 
-## 资源与下一步
+## 资源与后续步骤
 
 ### 官方文档
-- [AI工具包开发者文档](https://aka.ms/AIToolkit/doc)  
-- [安装与设置指南](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [VS Code智能应用文档](https://code.visualstudio.com/docs/intelligentapps)  
-- [模型上下文协议（MCP）文档](https://modelcontextprotocol.io/)  
+- [AI Toolkit 开发人员文档](https://aka.ms/AIToolkit/doc)
+- [安装和设置指南](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [VS Code 智能应用文档](https://code.visualstudio.com/docs/intelligentapps)
+- [从 GitHub Models 迁移到 Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models 终结点](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Microsoft Foundry 模型退役计划](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [从 Azure AI Inference SDK 迁移到 OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [开始使用 Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [模型上下文协议 (MCP) 文档](https://modelcontextprotocol.io/)
 
 ### 社区与支持
-- [AI工具包GitHub仓库](https://github.com/microsoft/vscode-ai-toolkit)  
-- [GitHub问题与功能请求](https://aka.ms/AIToolkit/feedback)  
-- [Azure AI Foundry Discord社区](https://aka.ms/azureaifoundry/discord)  
-- [VS Code扩展市场](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)  
+- [AI Toolkit GitHub 存储库](https://github.com/microsoft/vscode-ai-toolkit)
+- [GitHub 问题和功能请求](https://aka.ms/AIToolkit/feedback)
+- [Azure AI Foundry Discord 社区](https://aka.ms/azureaifoundry/discord)
+- [VS Code 扩展市场](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ### 技术资源
-- [ONNX Runtime文档](https://onnxruntime.ai/)  
-- [Ollama文档](https://ollama.ai/)  
-- [Windows ML文档](https://docs.microsoft.com/en-us/windows/ai/)  
-- [Azure AI Foundry文档](https://learn.microsoft.com/en-us/azure/ai-foundry/)  
+- [ONNX Runtime 文档](https://onnxruntime.ai/)
+- [Ollama 文档](https://ollama.ai/)
+- [Windows ML 文档](https://docs.microsoft.com/en-us/windows/ai/)
+- [Azure AI Foundry 文档](https://learn.microsoft.com/en-us/azure/ai-foundry/)
 
 ### 学习路径
-- [边缘AI基础课程](../Module01/README.md)  
-- [小型语言模型指南](../Module02/README.md)  
-- [边缘部署策略](../Module03/README.md)  
-- [Windows边缘AI开发](./windowdeveloper.md)  
+- [边缘 AI 基础课程](../Module01/README.md)
+- [小型语言模型指南](../Module02/README.md)
+- [边缘部署策略](../Module03/README.md)
+- [Windows 边缘 AI 开发](./windowdeveloper.md)
 
 ### 其他资源
-- **仓库统计**：1.8k+星标，150+分叉，18+贡献者  
-- **许可证**：MIT许可证  
-- **安全性**：适用微软安全政策  
-- **遥测**：遵守VS Code遥测设置  
+- <strong>存储库统计数据</strong>: 1.8k+ 星标、150+ 个复刻、18+ 位贡献者
+- <strong>许可证</strong>: MIT 许可证
+- <strong>安全</strong>: 适用 Microsoft 安全策略
+- <strong>遥测</strong>: 遵循 VS Code 遥测设置
 
 ## 结论
 
-Visual Studio Code的AI工具包是一个现代AI开发的综合平台，提供了特别适合边缘AI应用的流线型代理开发能力。其广泛的模型目录支持Anthropic、OpenAI、GitHub和Google等提供商，并通过ONNX和Ollama实现本地执行，为多样化的边缘部署场景提供了所需的灵活性。
+适用于 Visual Studio Code 的 AI Toolkit 是一个全面的现代 AI 开发平台，提供精简的代理开发功能，对边缘 AI 应用尤其有价值。该工具包的模型目录支持 Microsoft Foundry Models、Anthropic、OpenAI 和 Google 等提供商，并可通过 ONNX 和 Ollama 在本地运行，从而为各种边缘部署场景提供所需的灵活性。
 
-该工具包的优势在于其集成方法——从Playground中的模型发现和实验，到Prompt Builder的复杂代理开发、全面的评估能力以及无缝的MCP工具集成。对于边缘AI开发者来说，这意味着在边缘部署之前快速原型设计和测试AI代理，并能够快速迭代和优化以适应资源受限的环境。
+该工具包的优势在于其集成式方法——从 Playground 中发现和试验模型，到使用提示生成器进行高级代理开发、全面的评估功能，以及无缝集成 MCP 工具。对于边缘 AI 开发者而言，这意味着可以在边缘部署之前快速构建 AI 代理原型并进行测试，还能快速迭代，并针对资源受限环境进行优化。
 
-边缘AI开发的关键优势包括：
-- **快速实验**：在边缘部署之前快速测试模型和代理  
-- **多提供商灵活性**：从多个来源访问模型以找到最佳边缘解决方案  
-- **本地开发**：使用ONNX和Ollama进行离线和隐私保护开发  
-- **生产准备**：生成生产级代码并通过MCP集成外部工具  
-- **全面评估**：使用内置和自定义指标验证边缘AI性能  
+边缘 AI 开发的主要优势包括：
+- <strong>快速试验</strong>: 在确定边缘部署方案之前快速测试模型和代理
+- <strong>多提供商灵活性</strong>: 访问来自各种来源的模型，以找到最佳边缘解决方案
+- <strong>本地开发</strong>: 使用 ONNX 和 Ollama 进行离线且保护隐私的开发测试
+- <strong>面向生产环境</strong>: 生成可用于生产环境的代码，并通过 MCP 与外部工具集成
+- <strong>全面评估</strong>: 使用内置和自定义指标验证边缘 AI 性能
 
-随着AI不断向边缘部署场景发展，VS Code的AI工具包提供了所需的开发环境和工作流，支持在资源受限环境中构建、测试和优化智能应用。无论您是在开发物联网解决方案、移动AI应用还是嵌入式智能系统，该工具包的全面功能集和集成工作流都支持整个边缘AI开发生命周期。
+随着 AI 不断转向边缘部署场景，适用于 VS Code 的 AI Toolkit 提供了所需的开发环境和工作流，帮助开发者为资源受限环境构建、测试和优化智能应用。无论您是在开发物联网解决方案、移动 AI 应用还是嵌入式智能系统，该工具包全面的功能集和集成工作流都能支持整个边缘 AI 开发生命周期。
 
-凭借持续的开发和活跃的社区（1.8k+ GitHub星标），AI工具包始终处于AI开发工具的前沿，不断发展以满足现代AI开发者在边缘部署场景中的需求。
+随着持续开发和活跃社区的发展 (GitHub 星标超过 1.8k)，AI Toolkit 仍处于 AI 开发工具的前沿，不断发展以满足现代 AI 开发者针对边缘部署场景进行构建的需求。
 
-[下一步 Foundry Local](./foundrylocal.md)
+[后续：Foundry Local](./foundrylocal.md)
 
 ---
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用此翻译而产生的任何误解或误读不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

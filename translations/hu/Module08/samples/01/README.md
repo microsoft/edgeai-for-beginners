@@ -1,24 +1,24 @@
-# Minta 01: Gyors csevegés az OpenAI SDK-val
+# 01. példa: Gyors csevegés az OpenAI SDK-val
 
-Egy egyszerű csevegési példa, amely bemutatja, hogyan használható az OpenAI SDK a Microsoft Foundry Local-lal helyi AI következtetéshez.
+Egyszerű csevegési példa, amely bemutatja az OpenAI SDK használatát a Microsoft Foundry Local szolgáltatással helyi AI-következtetéshez.
 
 ## Áttekintés
 
-Ez a minta bemutatja, hogyan kell:
-- Az OpenAI Python SDK-t használni a Foundry Local-lal
-- Kezelni az Azure OpenAI és a helyi Foundry konfigurációkat
-- Megvalósítani a megfelelő hibakezelést és tartalék stratégiákat
-- Használni a FoundryLocalManager-t a szolgáltatás kezeléséhez
+Ez a példa bemutatja, hogyan lehet:
+- A Foundry Local használata az OpenAI Python SDK-val
+- Az Azure OpenAI- és a helyi Foundry-konfigurációk kezelése
+- Megfelelő hibakezelési és tartalékstratégiák megvalósítása
+- A FoundryLocalManager használata a szolgáltatás kezeléséhez
 
 ## Előfeltételek
 
-- **Foundry Local**: Telepítve és elérhető az PATH-on
-- **Python**: 3.8 vagy újabb
-- **Modell**: Egy modell betöltve a Foundry Local-ba (pl. `phi-4-mini`)
+- **Foundry Local**: Telepítve van, és elérhető a PATH útvonalon
+- **Python**: 3.11–3.13 (a shared Module08 követelményei)
+- **Modell**: A Foundry Localban elérhető modellalias (alapértelmezett: `qwen3-0.6b`)
 
 ## Telepítés
 
-1. **Python környezet beállítása:**
+1. **Python-környezet beállítása:**
    ```cmd
    cd Module08
    py -m venv .venv
@@ -30,10 +30,7 @@ Ez a minta bemutatja, hogyan kell:
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local szolgáltatás indítása és modell betöltése:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Modell kiválasztása (nem kötelező):** állítsa be `MODEL` egy Foundry Local-katalógusaliasra. Az SDK letölti és betölti.
 
 ## Használat
 
@@ -43,97 +40,85 @@ Ez a minta bemutatja, hogyan kell:
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+A felhőalapú útvonal a Microsoft Foundry Models általánosan elérhető v1 API-ját használja a következő címen:
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; nincs szükség dátummal ellátott API-verzióbeállításra.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
 
-## Kód jellemzői
+## A kód jellemzői
 
-### FoundryLocalManager integráció
+### FoundryLocalManager-integráció
 
-A minta az hivatalos Foundry Local SDK-t használja a megfelelő szolgáltatáskezeléshez:
+A példa a hivatalos Foundry Local SDK-t használja a szolgáltatás megfelelő kezeléséhez:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### Hibakezelés
 
-Robusztus hibakezelés manuális konfigurációra való visszaeséssel:
-- Automatikus szolgáltatásfelismerés
-- Kíméletes degradáció, ha az SDK nem érhető el
-- Egyértelmű hibaüzenetek a hibaelhárításhoz
+A példa jelzi a modellbetöltési és kérési hibákat. Az Azure OpenAI továbbra is használható, ha be van állítva a végpontja és a kulcsa.
 
 ## Környezeti változók
 
 | Változó | Leírás | Alapértelmezett | Kötelező |
-|---------|--------|-----------------|----------|
-| `MODEL` | Modell alias vagy neve | `phi-4-mini` | Nem |
-| `BASE_URL` | Foundry Local alap URL | `http://localhost:8000` | Nem |
-| `API_KEY` | API kulcs (általában nem szükséges helyi használathoz) | `""` | Nem |
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI végpont | - | Azure esetén |
-| `AZURE_OPENAI_API_KEY` | Azure OpenAI API kulcs | - | Azure esetén |
-| `AZURE_OPENAI_API_VERSION` | Azure API verzió | `2024-08-01-preview` | Nem |
+|----------|-------------|---------|----------|
+| `MODEL` | Foundry Local-alias vagy Azure-üzembehelyezés neve | `qwen3-0.6b` | Nem |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI-erőforrás végpontja, a következő nélkül: `/openai/v1/` | - | Azure esetén |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API-kulcs | - | Azure esetén |
 
 ## Hibaelhárítás
 
 ### Gyakori problémák
 
-1. **"Nem sikerült használni a Foundry SDK-t" figyelmeztetés:**
-   - Telepítse a foundry-local-sdk-t: `pip install foundry-local-sdk`
-   - Vagy állítsa be a környezeti változókat manuális konfigurációhoz
+1. **SDK-importálási hiba:** Telepítse a rögzített Module08-követelményeket.
 
-2. **Kapcsolat megtagadva:**
-   - Ellenőrizze, hogy a Foundry Local fut-e: `foundry service status`
-   - Ellenőrizze, hogy egy modell betöltve van-e: `foundry service ps`
+2. **A kapcsolat visszautasítva:**
+   - Ellenőrizze, hogy a kiválasztott katalógusalias elérhető-e, és hogy telepítve van-e a helyi futtatókörnyezet.
 
-3. **Modell nem található:**
-   - Listázza a rendelkezésre álló modelleket: `foundry model list`
-   - Töltsön be egy modellt: `foundry model run phi-4-mini`
+3. **A modell nem található:**
+   - Az elérhető modellek listázása: `foundry model ls`
+   - Ellenőrizze az aliast ezzel: `manager.catalog.list_models()` majd próbálja meg újra a letöltést.
 
 ### Ellenőrzés
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## Hivatkozások
 
-- [Foundry Local Dokumentáció](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Foundry Local dokumentáció](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Foundry Local GitHub](https://github.com/microsoft/Foundry-Local)
-- [OpenAI-kompatibilis API Referencia](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
+- [Foundry Local a GitHubon](https://github.com/microsoft/Foundry-Local)
+- [OpenAI-kompatibilis API-referencia](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

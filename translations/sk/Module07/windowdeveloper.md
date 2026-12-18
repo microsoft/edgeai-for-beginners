@@ -1,643 +1,641 @@
-# Sprievodca vývojom Windows Edge AI
+# Sprievodca vývojom Edge AI pre Windows
 
 ## Úvod
 
-Vitajte vo Windows Edge AI Development – váš komplexný sprievodca tvorbou inteligentných aplikácií, ktoré využívajú silu AI priamo na zariadení pomocou platformy Windows AI Foundry od spoločnosti Microsoft. Tento sprievodca je špeciálne navrhnutý pre vývojárov Windows, ktorí chcú integrovať špičkové Edge AI funkcie do svojich aplikácií a zároveň využiť celú škálu hardvérovej akcelerácie Windows.
+Vitajte vo svete vývoja Edge AI pre Windows – v tomto komplexnom sprievodcovi tvorbou inteligentných aplikácií, ktoré využívajú výkon umelej inteligencie priamo v zariadení prostredníctvom platformy Microsoft Windows AI Foundry. Sprievodca je určený špeciálne vývojárom pre Windows, ktorí chcú do svojich aplikácií integrovať najmodernejšie možnosti Edge AI a zároveň naplno využívať akceleráciu hardvéru Windows.
 
-### Výhoda Windows AI
+### Výhody umelej inteligencie vo Windows
 
-Windows AI Foundry predstavuje jednotnú, spoľahlivú a bezpečnú platformu, ktorá podporuje celý životný cyklus vývoja AI – od výberu modelu a jeho doladenia až po optimalizáciu a nasadenie naprieč CPU, GPU, NPU a hybridnými cloudovými architektúrami. Táto platforma demokratizuje vývoj AI tým, že poskytuje:
+Windows AI Foundry predstavuje jednotnú, spoľahlivú a zabezpečenú platformu, ktorá podporuje celý životný cyklus vývoja umelej inteligencie – od výberu a dolaďovania modelov až po optimalizáciu a nasadenie v architektúrach CPU, GPU, NPU a hybridného cloudu. Táto platforma sprístupňuje vývoj umelej inteligencie všetkým tým, že ponúka:
 
-- **Hardvérovú abstrakciu**: Bezproblémové nasadenie na kremeňoch AMD, Intel, NVIDIA a Qualcomm
-- **Inteligenciu na zariadení**: AI zachovávajúcu súkromie, ktorá beží výhradne na lokálnom hardvéri
-- **Optimalizovaný výkon**: Modely predoptimalizované pre hardvérové konfigurácie Windows
-- **Pripravenosť pre podniky**: Bezpečnostné a súladové funkcie produkčnej úrovne
+- **Abstrakcia hardvéru**: Bezproblémové nasadenie na čipoch AMD, Intel, NVIDIA a Qualcomm
+- **Inteligencia priamo v zariadení**: Umelá inteligencia chrániaca súkromie, ktorá beží výhradne na lokálnom hardvéri
+- **Optimalizovaný výkon**: Modely vopred optimalizované pre hardvérové konfigurácie Windows
+- **Pripravené pre podniky**: Funkcie zabezpečenia a súladu s predpismi na produkčnej úrovni
 
 ### Windows ML 
-Windows Machine Learning (ML) umožňuje vývojárom v C#, C++ a Pythone spúšťať ONNX AI modely lokálne na počítačoch Windows prostredníctvom ONNX Runtime s automatickým riadením poskytovateľov vykonávania pre rôzny hardvér (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) možno používať s modelmi z PyTorch, Tensorflow/Keras, TFLite, scikit-learn a ďalších frameworkov.
+Windows Machine Learning (ML) umožňuje vývojárom v jazykoch C#, C++ a Python spúšťať lokálne na počítačoch s Windows modely umelej inteligencie ONNX prostredníctvom ONNX Runtime s automatickou správou poskytovateľov vykonávania pre rôzny hardvér (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) možno používať s modelmi z PyTorch, Tensorflow/Keras, TFLite, scikit-learn a ďalších frameworkov.
 
 
-![WindowsML Diagram ilustrujúci ONNX model prechádzajúci cez Windows ML až k NPUs, GPU a CPU.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML Diagram znázorňujúci, ako model ONNX prechádza cez Windows ML a následne sa dostáva do jednotiek NPU, GPU a CPU.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML poskytuje spoločnú systémovo zdieľanú kópiu ONNX Runtime, plus možnosť dynamicky sťahovať poskytovateľov vykonávania (EP).
+Windows ML poskytuje zdieľanú kópiu ONNX Runtime pre celý systém Windows a tiež možnosť dynamicky sťahovať poskytovateľov vykonávania (EP).
 
 ### Prečo Windows pre Edge AI?
 
 **Univerzálna podpora hardvéru**
-Windows ML zabezpečuje automatickú hardvérovú optimalizáciu v celom ekosystéme Windows, čo zaručuje optimálny výkon vašich AI aplikácií bez ohľadu na základnú architektúru kremíka.
+Windows ML automaticky optimalizuje hardvér v celom ekosystéme Windows a zaisťuje optimálny výkon aplikácií umelej inteligencie bez ohľadu na použitú architektúru čipu.
 
-**Integrované AI runtime**
-Vstavaný inferenčný motor Windows ML odstraňuje zložité požiadavky na nastavenie, čo umožňuje vývojárom sústrediť sa na logiku aplikácie namiesto infraštruktúry.
+**Integrované prostredie umelej inteligencie**
+Zabudovaný inferenčný modul Windows ML odstraňuje zložité požiadavky na nastavenie a umožňuje vývojárom sústrediť sa na logiku aplikácie namiesto riešenia infraštruktúry.
 
-**Optimalizácia Copilot+ PC**
-API špeciálne navrhnuté pre nové generácie Windows zariadení s vyhradenými Neural Processing Units (NPU), ktoré prinášajú výnimočný výkon na watt.
+**Optimalizácia pre Copilot+ PC**
+Účelovo vytvorené rozhrania API navrhnuté špeciálne pre zariadenia Windows novej generácie s vyhradenými neurónovými procesorovými jednotkami (NPU) ktoré poskytujú výnimočný výkon na watt.
 
-**Ekosystém vývojárov**
-Bohaté nástroje vrátane integrácie do Visual Studio, komplexnej dokumentácie a ukážkových aplikácií urýchľujúcich vývoj.
+**Ekosystém pre vývojárov**
+Rozsiahle nástroje vrátane integrácie s Visual Studio, komplexnej dokumentácie a ukážkových aplikácií, ktoré urýchľujú vývojové cykly.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Ukončením tohto sprievodcu vývojom Windows Edge AI zvládnete základné zručnosti potrebné na tvorbu produkčne pripravených AI aplikácií na platforme Windows.
+Po dokončení tohto sprievodcu vývojom Edge AI pre Windows si osvojíte základné zručnosti potrebné na tvorbu produkčne pripravených aplikácií umelej inteligencie na platforme Windows.
 
-### Hlavné technické kompetencie
+### Základné technické kompetencie
 
-**Majstrovstvo Windows AI Foundry**
-- Pochopiť architektúru a komponenty platformy Windows AI Foundry
-- Orientovať sa v celom životnom cykle vývoja AI v rámci ekosystému Windows
-- Implementovať bezpečnostné najlepšie praktiky pre AI aplikácie na zariadení
+**Ovládanie Windows AI Foundry**
+- Pochopiť architektúru a súčasti platformy Windows AI Foundry
+- Zvládnuť celý životný cyklus vývoja umelej inteligencie v ekosystéme Windows
+- Uplatňovať osvedčené postupy zabezpečenia v aplikáciách umelej inteligencie priamo v zariadení
 - Optimalizovať aplikácie pre rôzne hardvérové konfigurácie Windows
 
-**Odbornosť v integrácii API**
-- Ovládnuť Windows AI API pre textové, vizuálne a multimodálne aplikácie
-- Implementovať integráciu jazykového modelu Phi Silica pre generovanie textu a uvažovanie
-- Nasadiť počítačové videnie pomocou vstavaných API na spracovanie obrázkov
-- Prispôsobiť predtrénované modely pomocou techník LoRA (Low-Rank Adaptation)
+**Odborné znalosti integrácie rozhraní API**
+- Ovládať rozhrania API Windows AI pre textové, obrazové a multimodálne aplikácie
+- Integrovať jazykový model Phi Silica na generovanie textu a uvažovanie
+- Nasadzovať funkcie počítačového videnia pomocou vstavaných rozhraní API na spracovanie obrázkov
+- Prispôsobovať vopred trénované modely pomocou LoRA (techník Low-Rank Adaptation) techník
 
 **Implementácia Foundry Local**
-- Prezerať, hodnotiť a nasadzovať open-source jazykové modely pomocou Foundry Local CLI
-- Pochopiť optimalizáciu modelov a kvantizáciu pre lokálne nasadenie
-- Implementovať offline AI schopnosti, ktoré fungujú bez internetového pripojenia
-- Riadiť životný cyklus modelov a aktualizácie v produkčných prostrediach
+- Prehliadať, vyhodnocovať a nasadzovať jazykové modely s otvoreným zdrojovým kódom pomocou rozhrania CLI Foundry Local
+- Pochopiť optimalizáciu a kvantizáciu modelov na lokálne nasadenie
+- Implementovať funkcie umelej inteligencie offline, ktoré fungujú bez internetového pripojenia
+- Spravovať životný cyklus modelov a aktualizácie v produkčnom prostredí
 
 **Nasadenie Windows ML**
-- Priniesť vlastné ONNX modely do Windows aplikácií pomocou Windows ML
-- Využiť automatickú hardvérovú akceleráciu na CPU, GPU a NPU architektúrach
-- Implementovať inferenciu v reálnom čase s optimálnym využitím zdrojov
-- Navrhovať škálovateľné AI aplikácie pre rôzne kategórie Windows zariadení
+- Prinášať vlastné modely ONNX do aplikácií pre Windows pomocou Windows ML
+- Využívať automatickú hardvérovú akceleráciu naprieč architektúrami CPU, GPU a NPU
+- Implementovať inferenciu v reálnom čase s optimálnym využitím prostriedkov
+- Navrhovať škálovateľné aplikácie umelej inteligencie pre rôzne kategórie zariadení Windows
 
-### Zručnosti vývoja aplikácií
+### Zručnosti pri vývoji aplikácií
 
-**Vývoj Windows multiplatformových aplikácií**
-- Stavať AI poháňané aplikácie pomocou .NET MAUI pre univerzálne nasadenie na Windows
-- Integrovať AI funkcie do Win32, UWP a progresívnych webových aplikácií
-- Navrhnúť responzívne UI dizajny prispôsobujúce sa stavom AI spracovania
-- Spravovať asynchrónne AI operácie s vhodnými vzormi používateľského zážitku
+**Vývoj aplikácií pre viacero platforiem Windows**
+- Vytvárať aplikácie s umelou inteligenciou pomocou .NET MAUI na univerzálne nasadenie vo Windows
+- Integrovať funkcie umelej inteligencie do aplikácií Win32, UWP a progresívnych webových aplikácií
+- Implementovať responzívne návrhy používateľského rozhrania, ktoré sa prispôsobujú stavom spracovania umelej inteligencie
+- Spracúvať asynchrónne operácie umelej inteligencie podľa osvedčených postupov používateľského prostredia
 
 **Optimalizácia výkonu**
-- Profilovať a optimalizovať výkon AI inferencie na rôznych hardvérových konfiguráciách
+- Profilovať a optimalizovať výkon inferencie umelej inteligencie v rôznych hardvérových konfiguráciách
 - Implementovať efektívnu správu pamäte pre veľké jazykové modely
-- Navrhovať aplikácie, ktoré sa pekne degradujú podľa dostupných hardvérových schopností
-- Použiť cache stratégie pre často používané AI operácie
+- Navrhovať aplikácie, ktoré sa vhodne prispôsobia dostupným hardvérovým možnostiam
+- Uplatňovať stratégie ukladania do vyrovnávacej pamäte pri často používaných operáciách umelej inteligencie
 
-**Produkčná pripravenosť**
+**Pripravenosť na produkčné nasadenie**
 - Implementovať komplexné spracovanie chýb a záložné mechanizmy
-- Navrhovať telemetriu a monitorovanie výkonu AI aplikácií
-- Použiť bezpečnostné najlepšie praktiky pre lokálne ukladanie a spúšťanie AI modelov
-- Plánovať stratégie nasadenia pre podnikové a koncové používateľské aplikácie
+- Navrhovať telemetriu a monitorovanie výkonu aplikácií umelej inteligencie
+- Uplatňovať osvedčené postupy zabezpečenia pri lokálnom ukladaní a spúšťaní modelov umelej inteligencie
+- Plánovať stratégie nasadenia pre podnikové aj spotrebiteľské aplikácie
 
-### Podnikateľské a strategické porozumenie
+### Obchodné a strategické porozumenie
 
-**Architektúra AI aplikácií**
-- Navrhovať hybridné architektúry optimalizované medzi lokálnym a cloudovým AI spracovaním
-- Hodnotiť kompromisy medzi veľkosťou modelu, presnosťou a rýchlosťou inferencie
-- Plánovať architektúry tokov dát, ktoré zachovávajú súkromie a zároveň umožňujú inteligenciu
-- Implementovať nákladovo efektívne AI riešenia škálovateľné podľa požiadaviek používateľov
+**Architektúra aplikácií umelej inteligencie**
+- Navrhovať hybridné architektúry, ktoré optimalizujú spracovanie umelej inteligencie medzi lokálnym prostredím a cloudom
+- Vyhodnocovať kompromisy medzi veľkosťou modelu, presnosťou a rýchlosťou inferencie
+- Plánovať architektúry toku údajov, ktoré zachovávajú súkromie a zároveň umožňujú inteligentné spracovanie
+- Implementovať cenovo efektívne riešenia umelej inteligencie, ktoré sa škálujú podľa požiadaviek používateľov
 
-**Pozicionovanie na trhu**
-- Pochopiť konkurenčné výhody natívnych AI aplikácií pre Windows
-- Identifikovať prípady použitia, kde AI priamo na zariadení prináša lepšie používateľské zážitky
-- Vyvíjať stratégie vstupu na trh pre Windows aplikácie s AI rozšírením
-- Pozicionovať aplikácie tak, aby využívali výhody ekosystému Windows
+**Umiestnenie na trhu**
+- Pochopiť konkurenčné výhody aplikácií umelej inteligencie vytvorených natívne pre Windows
+- Identifikovať prípady použitia, v ktorých umelá inteligencia priamo v zariadení prináša lepšie používateľské prostredie
+- Vytvárať stratégie vstupu na trh pre aplikácie Windows rozšírené o umelú inteligenciu
+- Umiestňovať aplikácie tak, aby využívali výhody ekosystému Windows
 
-## Ukážky AI Windows App SDK
+## Ukážky umelej inteligencie pre Windows App SDK
 
-Windows App SDK poskytuje komplexné ukážky demonštrujúce AI integráciu cez viacero frameworkov a nasadzovacích scenárov. Tieto ukážky sú základným referenčným materiálom pre pochopenie vzorov vývoja AI na Windows.
+Windows App SDK poskytuje rozsiahle ukážky integrácie umelej inteligencie naprieč viacerými frameworkmi a scenármi nasadenia. Tieto ukážky sú dôležitými referenciami na pochopenie vzorov vývoja umelej inteligencie pre Windows.
 
-### Windows AI Foundry ukážky
+### Ukážky Windows AI Foundry
 
-| Ukážka | Framework | Zameranie | Kľúčové vlastnosti |
+| Ukážka | Framework | Oblasť zamerania | Kľúčové funkcie |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integrácia Windows AI API | Kompletná WinUI aplikácia demonštrujúca Windows AI API, ARM64 optimalizácia, balíčkové nasadenie |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integrácia rozhraní API Windows AI | Kompletná aplikácia WinUI demonštrujúca rozhrania API Windows AI, optimalizáciu ARM64 a nasadenie v balíku |
 
 **Kľúčové technológie:**
-- Windows AI API
-- WinUI 3 framework
-- Optimalizácia pre platformu ARM64
+- Rozhrania API Windows AI
+- Framework WinUI 3
+- Optimalizácia platformy ARM64
 - Kompatibilita s Copilot+ PC
-- Nasadenie balíčkovej aplikácie
+- Nasadenie aplikácie v balíku
 
 **Predpoklady:**
-- Windows 11 s odporúčaným Copilot+ PC
+- Odporúča sa Windows 11 a počítač Copilot+ PC
 - Visual Studio 2022
 - Konfigurácia zostavenia ARM64
-- Windows App SDK 1.8.1+
+- Windows App SDK 1.8.1 alebo novší
 
-### Windows ML Ukážky
+### Ukážky Windows ML
 
-#### C++ Ukážky
+#### Ukážky v jazyku C++
 
-| Ukážka | Typ | Zameranie | Kľúčové vlastnosti |
+| Ukážka | Typ | Oblasť zamerania | Kľúčové funkcie |
 |--------|------|------------|-------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolová aplikácia | Základné Windows ML | Objavovanie EP, príkazové riadkové možnosti, kompilácia modelov |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolová aplikácia | Nasadenie závislé na frameworku | Zdieľané runtime, menšia veľkosť nasadenia |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolová aplikácia | Samostatné nasadenie | Samostatné nasadenie bez závislostí na runtime |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Knižničné použitie | WindowsML v zdieľanej knižnici, správa pamäte |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | Návod ResNet | Konverzia modelu, kompilácia EP, Build 2025 návod |
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolová aplikácia | Základy Windows ML | Vyhľadávanie EP, možnosti príkazového riadka, kompilácia modelu |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolová aplikácia | Nasadenie frameworku | Zdieľané prostredie, menšie nároky na nasadenie |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolová aplikácia | Samostatné nasadenie | Samostatné nasadenie bez závislostí od prostredia |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Použitie knižnice | WindowsML v zdieľanej knižnici, správa pamäte |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Ukážka | Kurz ResNet | Konverzia modelu, kompilácia EP, kurz Build 2025 |
 
 #### C# Ukážky
 
 **Konzolové aplikácie**
 
-| Ukážka | Typ | Zameranie | Kľúčové vlastnosti |
+| Ukážka | Typ | Oblasť zamerania | Kľúčové funkcie |
 |--------|------|------------|-------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konzolová aplikácia | Základná integrácia C# | Použitie zdieľaných pomocníkov, rozhranie príkazového riadku |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | Návod ResNet | Konverzia modelu, kompilácia EP, Build 2025 návod |
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konzolová aplikácia | Základná integrácia# C# | Použitie zdieľaných pomocných funkcií, rozhranie príkazového riadka |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Ukážka | Kurz ResNet | Konverzia modelu, kompilácia EP, kurz Build 2025 |
 
-**GUI aplikácie**
+**Aplikácie s grafickým používateľským rozhraním**
 
-| Ukážka | Framework | Zameranie | Kľúčové vlastnosti |
+| Ukážka | Framework | Oblasť zamerania | Kľúčové funkcie |
 |--------|-----------|------------|-------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Desktop GUI | Klasifikácia obrázkov s WPF rozhraním |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Tradičné GUI | Klasifikácia obrázkov s Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Moderné GUI | Klasifikácia obrázkov s WinUI 3 rozhraním |
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Grafické používateľské rozhranie pre počítače | Klasifikácia obrázkov s rozhraním WPF |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Tradičné grafické používateľské rozhranie | Klasifikácia obrázkov s Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Moderné grafické používateľské rozhranie | Klasifikácia obrázkov s rozhraním WinUI 3 |
 
-#### Python Ukážky
+#### Ukážky v jazyku Python
 
-| Ukážka | Jazyk | Zameranie | Kľúčové vlastnosti |
+| Ukážka | Jazyk | Oblasť zamerania | Kľúčové funkcie |
 |--------|----------|------------|-------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Klasifikácia obrázkov | WinML Python väzby, dávkové spracovanie obrázkov |
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Klasifikácia obrázkov | Väzby WinML pre Python, dávkové spracovanie obrázkov |
 
 ### Predpoklady ukážok
 
 **Systémové požiadavky:**
-- Počítač Windows 11 so systémovou verziou 24H2 (build 26100) alebo vyššou
+- Počítač s Windows 11 verzie 24H2 (zostavenie 26100) alebo novšie
 - Visual Studio 2022 s pracovnými záťažami C++ a .NET
-- Windows App SDK 1.8.1 alebo novšie
-- Python 3.10-3.13 pre Python vzorky na x64 a ARM64 zariadeniach
+- Windows App SDK 1.8.1 alebo novší
+- Python 3.10 – 3.13 pre ukážky Pythonu na zariadeniach x64 a ARM64
 
-**Špecifické pre Windows AI Foundry:**
-- Odporúčaný Copilot+ PC pre optimálny výkon
-- Konfigurácia zostavenia ARM64 pre Windows AI ukážky
-- Vyžaduje sa identita balíka (balíčkové aplikácie, nesbalíčkované už nepodporované)
+**Špecifické požiadavky pre Windows AI Foundry:**
+- Na dosiahnutie optimálneho výkonu sa odporúča Copilot+ PC
+- Konfigurácia zostavenia ARM64 pre ukážky Windows AI
+- Vyžaduje sa identita balíka (nebalené aplikácie už nie sú podporované)
 
-### Bežný pracovný postup ukážok
+### Bežný postup práce s ukážkami
 
-Väčšina Windows ML ukážok nasleduje tento štandardný vzor:
+Väčšina ukážok Windows ML sa riadi týmto štandardným postupom:
 
-1. **Inicializácia prostredia** - Vytvorenie ONNX Runtime prostredia
-2. **Registrácia poskytovateľov vykonávania** - Zistenie a registrácia dostupných hardvérových akcelerátorov (CPU, GPU, NPU)
-3. **Načítanie modelu** - Načítanie ONNX modelu, voliteľne kompilácia pre cieľový hardvér
-4. **Predspracovanie vstupu** - Konverzia obrázkov/dát do formátu vstupu modelu
-5. **Spustenie inferencie** - Vykonanie modelu a získanie predpovedí
-6. **Spracovanie výsledkov** - Použitie softmax a zobrazenie najlepších predpovedí
+1. **Inicializácia prostredia** - Vytvorenie prostredia ONNX Runtime
+2. **Registrácia poskytovateľov vykonávania** - Vyhľadanie a registrácia dostupných hardvérových akcelerátorov (CPU, GPU, NPU)
+3. **Načítanie modelu** - Načítanie modelu ONNX a prípadná kompilácia pre cieľový hardvér
+4. **Predspracovanie vstupu** - Konverzia obrázkov/a údajov do vstupného formátu modelu
+5. **Spustenie inferencie** - Spustenie modelu a získanie predikcií
+6. **Spracovanie výsledkov** - Použitie funkcie softmax a zobrazenie najlepších predikcií
 
-### Použité modelové súbory
+### Používané súbory modelov
 
-| Model | Účel | Zaradený | Poznámky |
+| Model | Účel | Zahrnutý | Poznámky |
 |-------|---------|----------|-------|
-| SqueezeNet | Ľahká klasifikácia obrázkov | ✅ Zaradený | Predtrénovaný, pripravený na použitie |
-| ResNet-50 | Vysokopresná klasifikácia obrázkov | ❌ Vyžaduje konverziu | Použiť [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) na konverziu |
+| SqueezeNet | Ľahká klasifikácia obrázkov | ✅ Zahrnutý | Vopred natrénovaný, pripravený na použitie |
+| ResNet-50 | Vysoko presná klasifikácia obrázkov | ❌ Vyžaduje konverziu | Použite [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) na konverziu |
 
 ### Podpora hardvéru
 
-Všetky ukážky automaticky detekujú a využívajú dostupný hardvér:
-- **CPU** - Univerzálna podpora naprieč všetkými Windows zariadeniami
-- **GPU** - Automatická detekcia a optimalizácia pre dostupný grafický hardvér
-- **NPU** - Využíva Neural Processing Units na podporovaných zariadeniach (Copilot+ PC)
+Všetky ukážky automaticky rozpoznajú a využijú dostupný hardvér:
+- **CPU** - Univerzálna podpora na všetkých zariadeniach Windows
+- **GPU** - Automatické rozpoznanie a optimalizácia dostupného grafického hardvéru
+- **NPU** - Využíva neurónové procesorové jednotky v podporovaných zariadeniach (Copilot+ PC)
 
-## Komponenty platformy Windows AI Foundry
+## Súčasti platformy Windows AI Foundry
 
-### 1. Windows AI API
+### 1. Rozhrania API Windows AI
 
-Windows AI API poskytujú pripravené k použitiu AI funkcie poháňané modelmi priamo na zariadení, optimalizované pre efektivitu a výkon na zariadeniach Copilot+ PC s minimálnym nastavením.
+Rozhrania API Windows AI poskytujú pripravené funkcie umelej inteligencie využívajúce modely priamo v zariadení, optimalizované na efektívnosť a výkon v počítačoch Copilot+ PC s minimálnymi nárokmi na nastavenie.
 
-#### Hlavné kategórie API
+#### Základné kategórie rozhraní API
 
-**Phi Silica jazykový model**
-- Malý, ale výkonný jazykový model pre generovanie textu a uvažovanie
-- Optimalizovaný pre inferenciu v reálnom čase s minimálnou spotrebou energie
-- Podpora vlastného doladenia pomocou techník LoRA
-- Integrácia s Windows semantickým vyhľadávaním a získavaním znalostí
+**Jazykový model Phi Silica**
+- Malý, no výkonný jazykový model na generovanie textu a uvažovanie
+- Optimalizovaný na inferenciu v reálnom čase s minimálnou spotrebou energie
+- Podpora vlastného dolaďovania pomocou techník LoRA
+- Integrácia so sémantickým vyhľadávaním a vyhľadávaním znalostí vo Windows
 
-**API počítačového videnia**
-- **Rozpoznávanie textu (OCR)**: Vysoko presné extrahovanie textu z obrázkov
-- **Superrozlíšenie obrázkov**: Zvýšenie rozlíšenia obrázkov pomocou lokálnych AI modelov
-- **Segmentácia obrázkov**: Identifikácia a izolácia špecifických objektov na obrázkoch
-- **Popis obrázkov**: Generovanie detailných textových popisov vizuálneho obsahu
-- **Odstránenie objektov**: Odstránenie nežiadúcich objektov z obrázkov pomocou AI na inpainting
+**Rozhrania API počítačového videnia**
+- **Rozpoznávanie textu (OCR)**: Presné získavanie textu z obrázkov
+- **Zvýšenie rozlíšenia obrázkov**: Zväčšovanie obrázkov pomocou lokálnych modelov umelej inteligencie
+- **Segmentácia obrázkov**: Rozpoznávanie a izolovanie konkrétnych objektov v obrázkoch
+- **Popis obrázkov**: Generovanie podrobných textových opisov vizuálneho obsahu
+- **Odstránenie objektov**: Odstraňovanie nežiaducich objektov z obrázkov pomocou dopĺňania obrazu s podporou umelej inteligencie
 
-**Multimodálne schopnosti**
-- **Integrácia videnia a jazyka**: Kombinácia porozumenia textu a obrázkov
-- **Semantické vyhľadávanie**: Umožnenie prirodzených jazykových dotazov cez multimediálny obsah
-- **Získavanie znalostí**: Budovanie inteligentných vyhľadávacích zážitkov s lokálnymi dátami
+**Multimodálne funkcie**
+- **Integrácia obrazu a jazyka**: Kombinovanie porozumenia textu a obrázkov
+- **Sémantické vyhľadávanie**: Umožňuje dopyty v prirodzenom jazyku naprieč multimediálnym obsahom
+- **Vyhľadávanie znalostí**: Tvorba inteligentných vyhľadávacích funkcií s lokálnymi údajmi
 
 ### 2. Foundry Local
 
-Foundry Local poskytuje vývojárom rýchly prístup k pripraveným open-source jazykovým modelom pre Windows Silicon, ponúkajúc možnosť prezerať, testovať, interagovať a nasadzovať modely v lokálnych aplikáciách.
+Foundry Local poskytuje vývojárom rýchly prístup k pripraveným jazykovým modelom s otvoreným zdrojovým kódom na čipoch Windows a umožňuje modely prehliadať, testovať, používať a nasadzovať v lokálnych aplikáciách.
 
 #### Ukážkové aplikácie Foundry Local
 
-[Foundry Local repozitár](https://github.com/microsoft/Foundry-Local/tree/main/samples) poskytuje komplexné ukážky v rôznych programovacích jazykoch a frameworkoch, demonštrujúce rôzne vzory integrácie a prípady použitia.
+Úložisko [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) ponúka komplexné ukážky pre viaceré programovacie jazyky a frameworky, ktoré demonštrujú rôzne vzory integrácie a prípady použitia.
 
-| Ukážka | Jazyk/Framework | Zameranie | Kľúčové vlastnosti |
+| Ukážka | Jazyk/Framework | Oblasť zamerania | Kľúčové funkcie |
 |--------|-------------------|------------|-------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Implementácia RAG | Integrácia Semantic Kernel, Qdrant vektorový úložisko, JINA embeddings, ingestia dokumentov, streamovaný chat |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Desktop chat aplikácia | Multiplatformový chat, prepínanie modelov lokálne/cloud, integrácia OpenAI SDK, streamovanie v reálnom čase |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Základná integrácia | Jednoduché použitie SDK, inicializácia modelu, základná chat funkčnosť |
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Implementácia RAG | Integrácia so Semantic Kernel, vektorové úložisko Qdrant, vektorizácia JINA, príjem dokumentov, streamovaný chat |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Počítačová chatovacia aplikácia | Chatovanie naprieč platformami, prepínanie medzi lokálnymi a/cloudovými modelmi, integrácia OpenAI SDK, streamovanie v reálnom čase |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Základná integrácia | Jednoduché použitie SDK, inicializácia modelu, základné funkcie chatu |
 | [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Základná integrácia | Použitie Python SDK, streamované odpovede, API kompatibilné s OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrácia na úrovni systému | Použitie nízkoúrovňového SDK, asynchrónne operácie, HTTP klient reqwest |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrácia systémov | Použitie SDK na nízkej úrovni, asynchrónne operácie, HTTP klient reqwest |
+#### Kategórie ukážok podľa prípadu použitia
 
-#### Kategórie príkladov podľa prípadu použitia
+**RAG (Generovanie rozšírené o vyhľadávanie)**
+- **dotNET/rag**: Kompletná implementácia RAG pomocou Semantic Kernel, vektorovej databázy Qdrant a vektorizácie JINA
+- **Architektúra**: Príjem dokumentov → Delenie textu na časti → Vektorové reprezentácie → Vyhľadávanie podobnosti → Odpovede zohľadňujúce kontext
+- **Technológie**: Microsoft.SemanticKernel, Qdrant.Client, vektorové reprezentácie BERT ONNX, streamované dokončovanie chatu
 
-**RAG (Retrieval-Augmented Generation)**
-- **dotNET/rag**: Kompletná implementácia RAG pomocou Semantic Kernel, vektorovej databázy Qdrant a JINA embeddingov
-- **Architektúra**: Vkladanie dokumentov → Rozdelenie textu → Vektorové embeddingy → Vyhľadávanie podobnosti → Kontextovo-aware odpovede
-- **Technológie**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX embeddingy, streamovanie dokončenia chatu
-
-**Desktopové aplikácie**
-- **electron/foundry-chat**: Produkčne pripravená chat aplikácia s prepínaním medzi lokálnym a cloudovým modelom
-- **Funkcie**: Výber modelu, streamovanie odpovedí, spracovanie chýb, multiplatformové nasadenie
-- **Architektúra**: Hlavný proces Electron, komunikácia IPC, zabezpečené preload skripty
+**Počítačové aplikácie**
+- **electron/foundry-chat**: Chatovacia aplikácia pripravená na produkčné nasadenie s prepínaním medzi lokálnymi a/cloudovými modelmi
+- **Funkcie**: Výber modelu, streamované odpovede, spracovanie chýb, nasadenie naprieč platformami
+- **Architektúra**: Hlavný proces Electron, komunikácia IPC, zabezpečené skripty preload
 
 **Príklady integrácie SDK**
-- **JavaScript (Node.js)**: Základná interakcia s modelom a streamovanie odpovedí
+- **JavaScript (Node.js)**: Základná interakcia s modelom a streamované odpovede
 - **Python**: Použitie API kompatibilného s OpenAI s asynchrónnym streamovaním
-- **Rust**: Integrácia na nízkej úrovni s reqwest a tokio pre asynchrónne operácie
+- **Rust**: Nízkoúrovňová integrácia s reqwest a tokio na asynchrónne operácie
 
-#### Predpoklady pre príklady Foundry Local
+#### Predpoklady pre ukážky Foundry Local
 
 **Systémové požiadavky:**
 - Windows 11 s nainštalovaným Foundry Local
-- Node.js verzie 16+ pre príklady v JavaScripte/Electron
-- .NET verzie 8.0+ pre príklady v C#
-- Python verzia 3.10+ pre príklady v Pythone
-- Rust verzia 1.70+ pre Rust príklady
+- Node.js v16+ pre JavaScript/ukážky Electron
+- .NET 8.0+ pre C# ukážky
+- Python 3.10+ pre ukážky Pythonu
+- Rust 1.70+ pre ukážky Rustu
 
 **Inštalácia:**
 ```powershell
-# Inštalácia Foundry Local
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# Overenie inštalácie
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### Nastavenie špecifické pre príklady
+#### Nastavenie špecifické pre ukážku
 
-**dotNET RAG príklad:**
+**Ukážka RAG v dotNET:**
 ```powershell
-# Nainštalujte požadované balíčky cez NuGet
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Spustite vektorovú databázu Qdrant
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Spustite Jupyter notebook
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Electron Chat príklad:**
+**Ukážka chatu v Electron:**
 ```powershell
-# Nastavte premenné prostredia pre cloudový záložný režim
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# Nainštalujte závislosti a spustite
+# Install dependencies and run
 npm install
 npm start
 ```
 
-**JavaScript/Python/Rust príklady:**
+**JavaScript/Python/ukážky Rustu:**
 ```powershell
-# Stiahnite model (príklad s phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# Spustite príslušný príklad
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
 ```
 
-#### Kľúčové vlastnosti
+#### Kľúčové funkcie
 
 **Katalóg modelov**
-- Komplexná zbierka predoptimalizovaných open-source modelov
-- Modely optimalizované pre CPU, GPU a NPU na okamžité nasadenie
-- Podpora populárnych modelových rodín vrátane Llama, Mistral, Phi a špecializovaných doménových modelov
+- Rozsiahla kolekcia optimalizovaných modelov s otvoreným zdrojovým kódom
+- Modely optimalizované pre procesory CPU, GPU a NPU, pripravené na okamžité nasadenie
+- Podpora obľúbených rodín modelov vrátane Llama, Mistral, Phi a špecializovaných doménových modelov
 
-**Integrácia CLI**
-- Príkazové rozhranie pre správu a nasadenie modelov
-- Automatizované pracovné toky optimalizácie a kvantizácie
-- Integrácia s populárnymi vývojovými prostrediami a CI/CD pipeline-ami
+**Integrácia s CLI**
+- Rozhranie príkazového riadka na správu a nasadzovanie modelov
+- Automatizované pracovné postupy optimalizácie a kvantizácie
+- Integrácia s obľúbenými vývojovými prostrediami a kanálmi CI/CD
 
 **Lokálne nasadenie**
-- Kompletná prevádzka offline bez závislosti na cloude
+- Úplná prevádzka offline bez závislostí od cloudu
 - Podpora vlastných formátov a konfigurácií modelov
-- Efektívne podávanie modelov s automatickou hardvérovou optimalizáciou
+- Efektívne poskytovanie modelov s automatickou optimalizáciou hardvéru
 
 ### 3. Windows ML
 
-Windows ML slúži ako hlavná AI platforma a integrované runtime pre inferenciu na Windows, čo umožňuje vývojárom efektívne nasadzovať vlastné modely naprieč širokou hardvérovou ekosystémou Windows.
+Windows ML slúži ako základná platforma umelej inteligencie a integrované prostredie na inferenciu v systéme Windows. Vývojárom umožňuje efektívne nasadzovať vlastné modely v širokom ekosystéme hardvéru Windows.
 
 #### Výhody architektúry
 
 **Univerzálna podpora hardvéru**
-- Automatická optimalizácia pre AMD, Intel, NVIDIA a Qualcomm čipy
-- Podpora CPU, GPU a NPU vykonávania s transparentným prepínaním
-- Hardvérová abstrakcia, ktorá eliminuje prácu na platformovo-špecifickej optimalizácii
+- Automatická optimalizácia pre čipy AMD, Intel, NVIDIA a Qualcomm
+- Podpora vykonávania na CPU, GPU a NPU s transparentným prepínaním
+- Abstrakcia hardvéru, ktorá odstraňuje potrebu optimalizácie špecifickej pre jednotlivé platformy
 
 **Flexibilita modelov**
-- Podpora ONNX modelového formátu s automatickou konverziou z populárnych frameworkov
-- Nasadenie vlastných modelov s výkonom na produkčnej úrovni
-- Integrácia s existujúcimi architektúrami Windows aplikácií
+- Podpora formátu modelov ONNX s automatickým prevodom z obľúbených frameworkov
+- Nasadzovanie vlastných modelov s výkonom na úrovni produkčného prostredia
+- Integrácia s existujúcimi architektúrami aplikácií pre Windows
 
-**Podniková integrácia**
-- Kompatibilné s bezpečnostnými a súladovými rámcami Windows
-- Podpora nástrojov pre podnikovú správu a nasadenie
-- Integrácia so systémami správy a monitorovania zariadení Windows
+**Integrácia do podnikového prostredia**
+- Kompatibilita s rámcami zabezpečenia a súladu systému Windows
+- Podpora podnikových nástrojov na nasadzovanie a správu
+- Integrácia so systémami na správu a monitorovanie zariadení Windows
 
-## Vývojový pracovný postup
+## Pracovný postup vývoja
 
 ### Fáza 1: Nastavenie prostredia a konfigurácia nástrojov
 
 **Príprava vývojového prostredia**
-1. Nainštalujte Visual Studio 2022 s workloadmi C++ a .NET
-2. Nainštalujte Windows App SDK 1.8.1 alebo novší
-3. Nakonfigurujte Windows AI Foundry CLI nástroje
-4. Nastavte AI Toolkit rozšírenie pre Visual Studio Code
-5. Zaveste nástroje na profilovanie výkonu a monitorovanie
-6. Zabezpečte ARM64 konfiguračné nastavenie pre optimalizáciu PC Copilot+
+1. Nainštalujte Visual Studio 2022 s pracovnými záťažami C++ a .NET
+2. Nainštalujte Windows App SDK 1.8.1 alebo novšiu verziu
+3. Nakonfigurujte nástroje CLI Windows AI Foundry
+4. Nastavte rozšírenie AI Toolkit pre Visual Studio Code
+5. Pripravte nástroje na profilovanie a monitorovanie výkonu
+6. Nastavte konfiguráciu zostavenia ARM64 na optimalizáciu pre Copilot+ PC
 
-**Nastavenie repozitára príkladov**
-1. Klonujte [Windows App SDK Samples repository](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Prejdite na `Samples/WindowsAIFoundry/cs-winui` pre príklady Windows AI API
-3. Prejdite na `Samples/WindowsML` pre komplexné príklady Windows ML
-4. Skontrolujte [požiadavky na zostavenie](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) pre vaše cieľové platformy
+**Nastavenie úložiska ukážok**
+1. Naklonujte úložisko [Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Prejdite do `Samples/WindowsAIFoundry/cs-winui` s ukážkami rozhraní Windows AI API
+3. Prejdite do `Samples/WindowsML` s komplexnými ukážkami Windows ML
+4. Pozrite si [požiadavky na zostavenie](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) pre cieľové platformy
 
-**Preskúmanie AI Dev Galérie**
+**Preskúmanie AI Dev Gallery**
 - Preskúmajte ukážkové aplikácie a referenčné implementácie
-- Testujte Windows AI API prostredníctvom interaktívnych demonštrácií
-- Preštudujte zdrojový kód pre najlepšie praktiky a vzory
-- Identifikujte relevantné príklady pre váš konkrétny prípad použitia
+- Vyskúšajte rozhrania Windows AI API prostredníctvom interaktívnych ukážok
+- Pozrite si zdrojový kód a oboznámte sa s osvedčenými postupmi a vzormi
+- Nájdite ukážky relevantné pre váš konkrétny prípad použitia
 
 ### Fáza 2: Výber a integrácia modelu
 
 **Analýza požiadaviek**
-- Definujte funkčné požiadavky na AI schopnosti
+- Definujte funkčné požiadavky na možnosti umelej inteligencie
 - Stanovte výkonnostné obmedzenia a ciele optimalizácie
-- Vyhodnoťte požiadavky na súkromie a bezpečnosť
-- Naplánujte architektúru nasadenia a škálovania
+- Vyhodnoťte požiadavky na ochranu súkromia a zabezpečenie
+- Naplánujte architektúru nasadenia a stratégie škálovania
 
-**Hodnotenie modelov**
-- Použite Foundry Local na testovanie open-source modelov pre váš prípad použitia
-- Porovnajte Windows AI API s požiadavkami vlastných modelov
+**Vyhodnotenie modelu**
+- Pomocou Foundry Local otestujte modely s otvoreným zdrojovým kódom pre váš prípad použitia
+- Porovnajte rozhrania Windows AI API s požiadavkami na vlastné modely
 - Vyhodnoťte kompromisy medzi veľkosťou modelu, presnosťou a rýchlosťou inferencie
-- Prototypujte integračné prístupy s vybranými modelmi
+- Vytvorte prototypy prístupov k integrácii s vybranými modelmi
 
-### Fáza 3: Vývoj aplikácií
+### Fáza 3: Vývoj aplikácie
 
-**Jadrová integrácia**
-- Implementujte integráciu Windows AI API s riadnym spracovaním chýb
-- Navrhnite používateľské rozhrania, ktoré zohľadňujú pracovné toky AI spracovania
-- Implementujte cachovanie a optimalizačné stratégie pre inferenciu modelu
-- Pridajte telemetriu a monitorovanie výkonu AI operácií
+**Základná integrácia**
+- Implementujte integráciu s rozhraniami Windows AI API a správne ošetrenie chýb
+- Navrhnite používateľské rozhrania, ktoré zohľadňujú pracovné postupy spracovania pomocou AI
+- Implementujte stratégie ukladania do vyrovnávacej pamäte a optimalizácie inferencie modelov
+- Pridajte telemetriu a monitorovanie výkonu operácií AI
 
-**Testovanie a validácia**
-- Testujte aplikácie na rôznych hardvérových konfiguráciách Windows
-- Validujte výkonnostné metriky pri rôznych záťažiach
-- Implementujte automatizované testovanie spoľahlivosti AI funkcií
-- Vykonajte testovanie používateľskej skúsenosti s AI vylepšenými funkciami
+**Testovanie a overenie**
+- Otestujte aplikácie v rôznych hardvérových konfiguráciách Windows
+- Overte výkonnostné metriky pri rôznych podmienkach zaťaženia
+- Implementujte automatizované testovanie spoľahlivosti funkcií AI
+- Otestujte používateľskú skúsenosť s funkciami vylepšenými pomocou AI
 
 ### Fáza 4: Optimalizácia a nasadenie
 
 **Optimalizácia výkonu**
-- Profilujte výkon aplikácie na cieľových hardvérových konfiguráciách
-- Optimalizujte využitie pamäte a stratégie načítania modelov
-- Implementujte adaptívne správanie na základe dostupných hardvérových schopností
-- Vyladte používateľskú skúsenosť pre rôzne výkonnostné scenáre
+- Profilujte výkon aplikácie v cieľových hardvérových konfiguráciách
+- Optimalizujte využitie pamäte a stratégie načítavania modelov
+- Implementujte prispôsobivé správanie podľa dostupných hardvérových možností
+- Vylaďte používateľskú skúsenosť pre rôzne výkonnostné scenáre
 
-**Produkčné nasadenie**
-- Balenie aplikácií so správnymi závislosťami AI modelov
-- Implementujte mechanizmy aktualizácie modelov a aplikačnej logiky
-- Nakonfigurujte monitorovanie a analytiku pre produkčné prostredie
-- Plánujte stratégie uvedenia pre podnikové i spotrebiteľské nasadenia
+**Nasadenie do produkčného prostredia**
+- Zabaľte aplikácie spolu s príslušnými závislosťami modelov AI
+- Implementujte mechanizmy aktualizácie modelov a logiky aplikácie
+- Nakonfigurujte monitorovanie a analytiku pre produkčné prostredia
+- Naplánujte stratégie postupného zavádzania pre podnikové aj spotrebiteľské nasadenia
 
 ## Praktické príklady implementácie
 
-### Príklad 1: Inteligentná aplikácia na spracovanie dokumentov
+### Príklad 1: Aplikácia na inteligentné spracovanie dokumentov
 
-Vytvorte Windows aplikáciu, ktorá spracováva dokumenty pomocou viacerých AI schopností:
-
-**Použité technológie:**
-- Phi Silica pre sumarizáciu dokumentov a odpovedanie na otázky
-- OCR API na extrakciu textu zo skenovaných dokumentov
-- API pre popis obrázkov na analýzu grafov a diagramov
-- Vlastné ONNX modely pre klasifikáciu dokumentov
-
-**Prístup k implementácii:**
-- Navrhnite modulárnu architektúru s vymeniteľnými AI komponentmi
-- Implementujte asynchrónne spracovanie pre veľké dávky dokumentov
-- Pridajte indikátory priebehu a podporu zrušenia pre dlhé operácie
-- Zabezpečte offline funkčnosť pre spracovanie citlivých dokumentov
-
-### Príklad 2: Systém riadenia maloobchodných zásob
-
-Vytvorte AI-poháňaný inventárny systém pre maloobchodné aplikácie:
+Vytvorte aplikáciu pre Windows, ktorá spracúva dokumenty pomocou viacerých funkcií AI:
 
 **Použité technológie:**
-- Segmentácia obrázkov pre identifikáciu produktov
-- Vlastné vizuálne modely na klasifikáciu značiek a kategórií
-- Nasadenie Foundry Local so špecializovanými jazykovými modelmi pre maloobchod
-- Integrácia s existujúcimi POS a inventárnymi systémami
+- Phi Silica na sumarizáciu dokumentov a odpovedanie na otázky
+- Rozhrania OCR API na extrakciu textu z naskenovaných dokumentov
+- Rozhrania API na opis obrázkov na analýzu grafov a diagramov
+- Vlastné modely ONNX na klasifikáciu dokumentov
 
-**Prístup k implementácii:**
-- Vybudujte integráciu kamery pre skenovanie produktov v reálnom čase
-- Implementujte rozpoznávanie čiarových kódov a vizuálnych produktov
-- Pridajte dotazy v prirodzenom jazyku pre inventár pomocou lokálnych jazykových modelov
-- Navrhnite škálovateľnú architektúru pre nasadenie v rámci viacerých predajní
+**Postup implementácie:**
+- Navrhnite modulárnu architektúru s vymeniteľnými komponentmi AI
+- Implementujte asynchrónne spracovanie veľkých dávok dokumentov
+- Pridajte indikátory priebehu a podporu zrušenia dlhotrvajúcich operácií
+- Zahrňte možnosť prevádzky offline na spracovanie citlivých dokumentov
 
-### Príklad 3: Asistent dokumentácie v zdravotníctve
+### Príklad 2: Systém správy maloobchodných zásob
 
-Vyvinúť nástroj na tvorbu zdravotníckej dokumentácie s ochranou súkromia:
+Vytvorte systém správy zásob s podporou AI pre maloobchodné aplikácie:
 
 **Použité technológie:**
-- Phi Silica pre generovanie lekárskych poznámok a klinickú podporu rozhodovania
-- OCR pre digitalizáciu písaných lekárskych záznamov
-- Vlastné medicínske jazykové modely nasadené cez Windows ML
-- Lokálne ukladanie vektorov na získavanie medicínskych znalostí
+- Segmentácia obrázkov na identifikáciu produktov
+- Vlastné modely počítačového videnia na klasifikáciu značiek a kategórií
+- Nasadenie špecializovaných jazykových modelov pre maloobchod pomocou Foundry Local
+- Integrácia s existujúcimi systémami POS a systémami správy zásob
 
-**Prístup k implementácii:**
-- Zabezpečte úplnú offline prevádzku pre ochranu súkromia pacientov
-- Implementujte validáciu a návrhy lekárskej terminológie
-- Pridajte auditovanie pre súlad s reguláciami
-- Navrhnite integráciu so existujúcimi systémami elektronických zdravotných záznamov
+**Postup implementácie:**
+- Vytvorte integráciu s kamerou na skenovanie produktov v reálnom čase
+- Implementujte rozpoznávanie čiarových kódov a vizuálne rozpoznávanie produktov
+- Pridajte dotazy na zásoby v prirodzenom jazyku pomocou lokálnych jazykových modelov
+- Navrhnite škálovateľnú architektúru pre nasadenie vo viacerých predajniach
+
+### Príklad 3: Asistent na tvorbu zdravotnej dokumentácie
+
+Vyviňte nástroj na tvorbu zdravotnej dokumentácie, ktorý chráni súkromie:
+
+**Použité technológie:**
+- Phi Silica na generovanie lekárskych poznámok a podporu klinického rozhodovania
+- OCR na digitalizáciu ručne písaných zdravotných záznamov
+- Vlastné medicínske jazykové modely nasadené prostredníctvom Windows ML
+- Lokálne vektorové úložisko na vyhľadávanie medicínskych poznatkov
+
+**Postup implementácie:**
+- Zabezpečte úplnú prevádzku offline na ochranu súkromia pacientov
+- Implementujte overovanie a navrhovanie medicínskej terminológie
+- Pridajte protokolovanie auditu na zaistenie súladu s regulačnými požiadavkami
+- Navrhnite integráciu s existujúcimi systémami elektronických zdravotných záznamov
 
 ## Stratégie optimalizácie výkonu
 
 ### Vývoj s ohľadom na hardvér
 
 **Optimalizácia pre NPU**
-- Navrhnite aplikácie pre využitie NPU schopností na PC Copilot+
-- Implementujte hladký návrat na GPU/CPU na zariadeniach bez NPU
-- Optimalizujte formáty modelov pre špecifické akcelerácie NPU
-- Monitorujte využitie NPU a jeho tepelné charakteristiky
+- Navrhujte aplikácie tak, aby využívali možnosti NPU v počítačoch Copilot+ PC
+- Implementujte plynulé prepnutie na GPU/a CPU v zariadeniach bez NPU
+- Optimalizujte formáty modelov pre akceleráciu špecifickú pre NPU
+- Monitorujte využitie NPU a tepelné charakteristiky
 
 **Správa pamäte**
-- Implementujte efektívne načítanie modelov a cachovanie
-- Používajte mapovanie pamäte pre veľké modely na zníženie času spustenia
-- Navrhnite aplikácie šetrné k pamäti pre zariadenia s obmedzenými zdrojmi
-- Implementujte kvantizáciu modelov pre optimalizáciu pamäte
+- Implementujte efektívne stratégie načítavania modelov a ukladania do vyrovnávacej pamäte
+- Pri veľkých modeloch používajte mapovanie pamäte, aby ste skrátili čas spustenia
+- Navrhujte aplikácie s nízkymi nárokmi na pamäť pre zariadenia s obmedzenými zdrojmi
+- Implementujte kvantizáciu modelov na optimalizáciu pamäte
 
-**Úspora batérie**
-- Optimalizujte AI operácie pre minimálnu spotrebu energie
-- Implementujte adaptívne spracovanie podľa stavu batérie
-- Navrhnite efektívne pozadinské spracovanie pre kontinuálne AI operácie
-- Používajte nástroje na profilovanie spotreby energie pre optimalizáciu
+**Efektívne využitie batérie**
+- Optimalizujte operácie AI s cieľom minimalizovať spotrebu energie
+- Implementujte prispôsobivé spracovanie podľa stavu batérie
+- Navrhujte efektívne spracovanie na pozadí pre nepretržité operácie AI
+- Pomocou nástrojov na profilovanie spotreby energie optimalizujte jej využitie
 
-### Úvahy o škálovateľnosti
+### Aspekty škálovateľnosti
 
-**Viacvláknovosť**
-- Navrhnite vlákna bezpečné AI operácie na paralelné spracovanie
-- Implementujte efektívne rozdeľovanie práce medzi dostupné jadrá
-- Používajte async/await vzory pre neblokujúce AI operácie
-- Plánujte optimalizáciu poolu vlákien pre rôzne hardvérové konfigurácie
+**Viacvláknové spracovanie**
+- Navrhujte operácie AI bezpečné pre vlákna, aby podporovali súbežné spracovanie
+- Implementujte efektívne rozdeľovanie úloh medzi dostupné jadrá
+- Používajte async/a vzory await na neblokujúce operácie AI
+- Naplánujte optimalizáciu fondu vlákien pre rôzne hardvérové konfigurácie
 
-**Cache stratégie**
-- Implementujte inteligentné cachovanie často používaných AI operácií
-- Navrhnite stratégie invalidácie cache pri aktualizáciách modelov
-- Používajte perzistentné cachovanie pre nákladné predspracovania
-- Implementujte distribuované cachovanie pre viac používateľské scenáre
+**Stratégie ukladania do vyrovnávacej pamäte**
+- Implementujte inteligentné ukladanie často používaných operácií AI do vyrovnávacej pamäte
+- Navrhnite stratégie zneplatnenia vyrovnávacej pamäte pri aktualizáciách modelov
+- Pri náročných operáciách predspracovania používajte trvalú vyrovnávaciu pamäť
+- Implementujte distribuované ukladanie do vyrovnávacej pamäte pre scenáre s viacerými používateľmi
 
-## Najlepšie praktiky zabezpečenia a ochrany súkromia
+## Osvedčené postupy v oblasti zabezpečenia a ochrany súkromia
 
 ### Ochrana údajov
 
 **Lokálne spracovanie**
 - Zabezpečte, aby citlivé údaje nikdy neopustili lokálne zariadenie
-- Implementujte bezpečné ukladanie AI modelov a dočasných údajov
-- Využívajte bezpečnostné funkcie Windows pre sandboxovanie aplikácií
-- Aplikujte šifrovanie pre uložené modely a medzištádium spracovania
+- Implementujte zabezpečené úložisko pre modely AI a dočasné údaje
+- Používajte funkcie zabezpečenia systému Windows na izoláciu aplikácií
+- Šifrujte uložené modely a priebežné výsledky spracovania
 
-**Bezpečnosť modelov**
-- Validujte integritu modelov pred načítaním a vykonaním
-- Implementujte bezpečné mechanizmy aktualizácie modelov
-- Používajte podpísané modely na zabránenie manipulácii
-- Aplikujte prístupové kontroly pre súbory modelov a konfigurácie
+**Zabezpečenie modelov**
+- Pred načítaním a spustením overte integritu modelu
+- Implementujte zabezpečené mechanizmy aktualizácie modelov
+- Používajte podpísané modely, aby ste zabránili neoprávneným úpravám
+- Uplatňujte riadenie prístupu k súborom modelov a konfigurácii
 
-### Úvahy o súlade
+### Aspekty súladu s predpismi
 
-**Zladenie s predpismi**
-- Navrhnite aplikácie tak, aby vyhovovali GDPR, HIPAA a iným predpisom
-- Implementujte auditovanie AI rozhodovacích procesov
-- Poskytujte funkcie transparentnosti pre AI generované výsledky
-- Umožnite používateľom kontrolu nad spracovaním AI dát
+**Súlad s predpismi**
+- Navrhujte aplikácie tak, aby spĺňali požiadavky nariadení GDPR, HIPAA a ďalších predpisov
+- Implementujte protokolovanie auditu procesov rozhodovania AI
+- Poskytnite funkcie transparentnosti výsledkov generovaných AI
+- Umožnite používateľom kontrolovať spracovanie údajov pomocou AI
 
-**Podniková bezpečnosť**
-- Integrujte s Windows podnikateľskými bezpečnostnými politikami
-- Podporujte spravované nasadenie cez podnikové nástroje správy
-- Implementujte prístupové kontroly založené na rolách pre AI funkcie
-- Poskytujte administrátorské ovládanie AI funkčnosti
+**Podnikové zabezpečenie**
+- Integrujte aplikácie s podnikovými politikami zabezpečenia systému Windows
+- Podporujte spravované nasadzovanie prostredníctvom podnikových nástrojov na správu
+- Implementujte riadenie prístupu k funkciám AI na základe rolí
+- Poskytnite správcovské ovládacie prvky pre funkcie AI
 
 ## Riešenie problémov a ladenie
 
-### Bežné výzvy vo vývoji
+### Bežné vývojové problémy
 
 **Problémy s konfiguráciou zostavenia**
-- Zabezpečte ARM64 konfiguráciu platformy pre Windows AI API príklady
-- Overte kompatibilitu verzie Windows App SDK (vyžaduje sa 1.8.1+)
-- Skontrolujte správne nastavenie identity balíka (vyžadované pre Windows AI API)
-- Validujte, že nástroje zostavenia podporujú cieľovú verziu frameworku
+- V ukážkach rozhraní Windows AI API nastavte platformu ARM64
+- Overte kompatibilitu verzie Windows App SDK (Vyžaduje sa verzia 1.8.1 alebo novšia)
+- Skontrolujte, či je identita balíka správne nakonfigurovaná (vyžaduje sa pre rozhrania Windows AI API)
+- Overte, či nástroje na zostavovanie podporujú verziu cieľového frameworku
 
-**Problémy s načítaním modelov**
-- Validujte kompatibilitu ONNX modelov s Windows ML
-- Skontrolujte integritu súborov modelov a požiadavky na formát
-- Overte hardvérové požiadavky pre konkrétne modely
-- Ladenie problémov s alokáciou pamäte počas načítania modelu
-- Zabezpečte registráciu poskytovateľa vykonávania pre hardvérové zrýchlenie
+**Problémy s načítavaním modelov**
+- Overte kompatibilitu modelu ONNX so systémom Windows ML
+- Skontrolujte integritu súboru modelu a požiadavky na jeho formát
+- Overte požiadavky na hardvérové možnosti konkrétnych modelov
+- Ladte problémy s prideľovaním pamäte počas načítavania modelu
+- Zabezpečte registráciu poskytovateľa vykonávania na hardvérovú akceleráciu
 
-**Úvahy o režime nasadenia**
-- **Samostatný režim**: Plne podporovaný s väčšou veľkosťou nasadenia
-- **Režim závislý na frameworku**: Menšia stopa ale vyžaduje zdieľané runtime
-- **Nenabalené aplikácie**: Už nie sú podporované pre Windows AI API
-- Použite `dotnet run -p:Platform=ARM64 -p:SelfContained=true` pre samostatné ARM64 nasadenie
+**Aspekty režimu nasadenia**
+- **Samostatný režim**: Plne podporovaný, ale výsledkom je väčší balík nasadenia
+- **Režim závislý od frameworku**: Menšie nároky, ale vyžaduje zdieľané prostredie runtime
+- **Aplikácie bez balíka**: Rozhrania Windows AI API ich už nepodporujú
+- Použite `dotnet run -p:Platform=ARM64 -p:SelfContained=true` na samostatné nasadenie ARM64
 
 **Problémy s výkonom**
-- Profilujte výkon aplikácie na rôznych hardvérových konfiguráciách
-- Identifikujte úzke miesta v AI spracovateľských potrubiach
-- Optimalizujte operácie predspracovania a následného spracovania dát
-- Implementujte monitorovanie výkonu a upozornenia
+- Profilujte výkon aplikácie v rôznych hardvérových konfiguráciách
+- Identifikujte úzke miesta v kanáloch spracovania AI
+- Optimalizujte operácie predspracovania a následného spracovania údajov
+- Implementujte monitorovanie výkonu a upozorňovanie
 
 **Problémy s integráciou**
-- Ladenie problémov integrácie API s riadnym spracovaním chýb
-- Validujte vstupné dátové formáty a požiadavky na predspracovanie
-- Testujte hraničné prípady a chybové stavy dôkladne
-- Implementujte komplexné logovanie na ladenie produkčných problémov
+- Ladte problémy s integráciou rozhraní API a správne ošetrujte chyby
+- Overte formáty vstupných údajov a požiadavky na predspracovanie
+- Dôkladne otestujte okrajové prípady a chybové stavy
+- Implementujte komplexné protokolovanie na ladenie problémov v produkčnom prostredí
 
 ### Nástroje a techniky ladenia
 
-**Integrácia Visual Studio**
-- Používajte AI Toolkit debugger pre analýzu vykonávania modelov
-- Implementujte profilovanie výkonu pre AI operácie
-- Ladenie asynchrónnych AI operácií s riadnym spracovaním výnimiek
-- Používajte nástroje na profilovanie pamäte pre optimalizáciu
+**Integrácia s Visual Studio**
+- Pomocou nástroja na ladenie AI Toolkit analyzujte vykonávanie modelov
+- Implementujte profilovanie výkonu operácií AI
+- Ladte asynchrónne operácie AI so správnym ošetrením výnimiek
+- Na optimalizáciu používajte nástroje na profilovanie pamäte
 
 **Nástroje Windows AI Foundry**
-- Využívajte Foundry Local CLI na testovanie a validáciu modelov
-- Používajte nástroje na testovanie Windows AI API pre overenie integrácie
-- Implementujte vlastné logovanie pre monitorovanie AI operácií
-- Vytvorte automatizované testy pre spoľahlivosť AI funkcií
+- Na testovanie a overovanie modelov využívajte CLI Foundry Local
+- Na overenie integrácie používajte testovacie nástroje Windows AI API
+- Implementujte vlastné protokolovanie na monitorovanie operácií AI
+- Vytvorte automatizované testy spoľahlivosti funkcií AI
 
-## Budúca pripravenosť vašich aplikácií
+## Príprava aplikácií na budúcnosť
 
-### Vznikajúce technológie
+### Nové technológie
 
 **Hardvér novej generácie**
-- Navrhnite aplikácie na využitie budúcich NPU schopností
-- Plánujte pre zväčšovanie veľkosti a komplexnosti modelov
-- Implementujte adaptívne architektúry pre vývoj hardvéru
-- Zvážte algoritmy pripravené na kvantové výpočty pre budúcu kompatibilitu
+- Navrhujte aplikácie tak, aby využívali budúce možnosti NPU
+- Počítajte s väčšími modelmi a vyššou zložitosťou
+- Implementujte prispôsobivé architektúry pre vyvíjajúci sa hardvér
+- Zvážte algoritmy pripravené na kvantové výpočty, ktoré zaistia kompatibilitu v budúcnosti
 
-**Pokročilé AI schopnosti**
-- Pripravte sa na multimodálnu AI integráciu pre viac typov dát
-- Plánujte reálne časové spolupráce AI medzi viacerými zariadeniami
-- Navrhnite pre federované učenie
-- Zvážte hybridné architektúry edge-cloud inteligencie
+**Pokročilé možnosti AI**
+- Pripravte sa na integráciu multimodálnej AI s ďalšími typmi údajov
+- Počítajte s kolaboratívnou AI v reálnom čase medzi viacerými zariadeniami
+- Navrhujte aplikácie s podporou federovaného učenia
+- Zvážte architektúry kombinujúce inteligenciu na okraji siete a v cloude
 
-### Kontinuálne učenie a adaptácia
+### Neustále učenie a prispôsobovanie
 
 **Aktualizácie modelov**
 - Implementujte bezproblémové mechanizmy aktualizácie modelov
-- Navrhnite aplikácie tak, aby sa prispôsobili vylepšeným schopnostiam modelov
-- Plánujte spätnú kompatibilitu s existujúcimi modelmi
-- Implementujte A/B testovanie pre hodnotenie výkonnosti modelov
+- Navrhujte aplikácie tak, aby sa prispôsobovali vylepšeným možnostiam modelov
+- Zabezpečte spätnú kompatibilitu s existujúcimi modelmi
+- Implementujte testovanie/A/B na vyhodnotenie výkonu modelov
 
-**Evolúcia funkcií**
-- Navrhnite modulárne architektúry, ktoré umožňujú nové AI schopnosti
-- Plánujte integráciu vznikajúcich Windows AI API
-- Implementujte feature flagy pre postupné zavádzanie schopností
-- Navrhnite používateľské rozhrania, ktoré sa prispôsobujú vylepšeným AI funkciám
+**Vývoj funkcií**
+- Navrhujte modulárne architektúry, ktoré umožňujú pridávať nové funkcie AI
+- Plánujte integráciu nových rozhraní Windows AI API
+- Implementujte príznaky funkcií na postupné zavádzanie možností
+- Navrhujte používateľské rozhrania, ktoré sa prispôsobujú vylepšeným funkciám AI
 
 ## Záver
 
-Vývoj Windows Edge AI predstavuje konvergenciu výkonných AI schopností s robustnou, bezpečnou a škálovateľnou platformou Windows. Ovládnutím ekosystému Windows AI Foundry môžu vývojári vytvárať inteligentné aplikácie, ktoré poskytujú výnimočné používateľské zážitky pri zachovaní najvyšších štandardov ochrany súkromia, bezpečnosti a výkonu.
+Vývoj umelej inteligencie na okraji siete v systéme Windows spája výkonné funkcie AI s robustnou, bezpečnou a škálovateľnou platformou Windows. Vďaka zvládnutiu ekosystému Windows AI Foundry môžu vývojári vytvárať inteligentné aplikácie, ktoré poskytujú výnimočné používateľské skúsenosti a zároveň spĺňajú najvyššie štandardy ochrany súkromia, zabezpečenia a výkonu.
 
-Kombinácia Windows AI API, Foundry Local a Windows ML poskytuje bezkonkurenčný základ pre budovanie ďalšej generácie inteligentných Windows aplikácií. Ako AI pokračuje vo vývoji, platforma Windows zabezpečuje, že vaše aplikácie budú rásť s novými technológiami pri zachovaní kompatibility a výkonu naprieč rozmanitým hardvérovým ekosystémom Windows.
+Kombinácia rozhraní Windows AI API, Foundry Local a Windows ML poskytuje bezkonkurenčný základ na vytváranie novej generácie inteligentných aplikácií pre Windows. Platforma Windows zabezpečuje, že vaše aplikácie budú držať krok s vývojom AI a novými technológiami, pričom si zachovajú kompatibilitu a výkon v rozmanitom ekosystéme hardvéru Windows.
 
-Či už vytvárate spotrebiteľské aplikácie, podnikové riešenia alebo špecializované priemyselné nástroje, vývoj Windows Edge AI vám umožní vytvárať inteligentné, responzívne a hlboko integrované zážitky, ktoré využívajú plný potenciál moderných Windows zariadení.
+Či už vytvárate spotrebiteľské aplikácie, podnikové riešenia alebo špecializované nástroje pre konkrétne odvetvia, vývoj umelej inteligencie na okraji siete v systéme Windows vám umožňuje vytvárať inteligentné, pohotové a dôkladne integrované prostredia, ktoré naplno využívajú možnosti moderných zariadení Windows.
 
 ## Ďalšie zdroje
 
-### Dokumentácia a učenie
-- [Windows AI Foundry dokumentácia](https://learn.microsoft.com/windows/ai/)
-- [Referenčné Windows AI API](https://learn.microsoft.com/windows/ai/apis/)
-- [Začnite vytvárať aplikáciu s Windows AI API](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local Začíname](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+### Dokumentácia a vzdelávanie
+- [Dokumentácia Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
+- [Referenčná príručka Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/)
+- [Začnite vytvárať aplikáciu pomocou rozhraní Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Začíname s Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Prehľad Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Požiadavky systému Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
+- [Systémové požiadavky Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
 - [Nastavenie vývojového prostredia Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
 ### Ukážkové úložiská a kód
-- [Ukážky Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Ukážky Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+- [Windows App SDK Samples – Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples – Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
 - [Príklady inferencie ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Úložisko ukážok Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Úložisko Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### Vývojové nástroje
 - [AI Toolkit pre Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
@@ -649,18 +647,18 @@ Kombinácia Windows AI API, Foundry Local a Windows ML poskytuje bezkonkurenčn�
 - [Dokumentácia Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Dokumentácia ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Dokumentácia Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Nahlásiť problémy - Ukážky Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Nahlásenie problémov – Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Komunita a podpora
-- [Komunita vývojárov pre Windows](https://developer.microsoft.com/en-us/windows/)
+- [Komunita vývojárov Windows](https://developer.microsoft.com/en-us/windows/)
 - [Blog Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
-- [Vzdelávanie Microsoft Learn AI](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Školenia AI v Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Táto príručka je navrhnutá tak, aby sa vyvíjala spolu s rýchlo napredujúcim ekosystémom Windows AI. Pravidelné aktualizácie zabezpečujú súlad s najnovšími schopnosťami platformy a najlepšími vývojovými praktikami.*
+*Táto príručka sa bude vyvíjať spolu s rýchlym napredovaním ekosystému Windows AI. Pravidelné aktualizácie zabezpečujú súlad s najnovšími možnosťami platformy a osvedčenými postupmi vývoja.*
 
-[08. Praktická práca s Microsoft Foundry Local - Kompletný vývojársky nástrojový balík](../Module08/README.md)
+[08. Praktická práca s Microsoft Foundry Local – kompletná súprava nástrojov pre vývojárov](../Module08/README.md)
 
 ---
 

@@ -1,166 +1,166 @@
-# EdgeAI အတွက် မူလတန်း - Workshop
+# အစပြုသူများအတွက် EdgeAI - အလုပ်ရုံဆွေးနွေးပွဲ
 
-> **ထုတ်လုပ်မှုအဆင်သင့် Edge AI အက်ပလီကေးရှင်းများ တည်ဆောက်ရန် လက်တွေ့လေ့လာမှု လမ်းကြောင်း**
+> **ထုတ်လုပ်မှုပတ်ဝန်းကျင်သုံး Edge AI အက်ပ်များ တည်ဆောက်ရန် လက်တွေ့သင်ယူမှုလမ်းကြောင်း**
 >
-> Microsoft Foundry Local ကို အသုံးပြု၍ ပထမဆုံး chat completion မှ multi-agent orchestration အထိ ၆ ခုသော အဆင့်ဆင့် session များတွင် ဒေသခံ AI deployment ကို ကျွမ်းကျင်ပါ။
+> အဆင့်ဆင့်တိုးတက်သည့် သင်ခန်းစာ ၆ ခုတွင် ပထမဆုံး chat completion မှ multi-agent orchestration အထိ Microsoft Foundry Local ဖြင့် local AI အသုံးပြုမှုကို ကျွမ်းကျင်အောင် လေ့လာပါ။
 
 ---
 
-## 🎯 အဖွင့်
+## 🎯 မိတ်ဆက်
 
-**EdgeAI အတွက် မူလတန်း Workshop** မှ ကြိုဆိုပါသည်။ ဒေသခံ hardware ပေါ်တွင် အပြည့်အဝ လည်ပတ်နိုင်သော ဉာဏ်ရည်ရှိသော အက်ပလီကေးရှင်းများ တည်ဆောက်ရန် လက်တွေ့လမ်းညွှန်ဖြစ်သည်။ ဒီ workshop သည် Microsoft Foundry Local နှင့် Small Language Models (SLMs) ကို အသုံးပြု၍ Edge AI အကြောင်းအရာများကို လက်တွေ့ကျကျ ကျွမ်းကျင်မှုများအဖြစ် ပြောင်းလဲပေးပါသည်။
+မှ ကြိုဆိုပါသည် **အစပြုသူများအတွက် EdgeAI အလုပ်ရုံဆွေးနွေးပွဲ** — စက်တွင်း hardware ပေါ်တွင်သာ လုံးဝလုပ်ဆောင်သည့် ဉာဏ်ရည်ထက်မြက်သော အက်ပ်များ တည်ဆောက်ရန် လက်တွေ့လမ်းညွှန်ဖြစ်သည်။ ဤအလုပ်ရုံဆွေးနွေးပွဲတွင် Microsoft Foundry Local နှင့် Small Language Models များကို အသုံးပြု၍ တဖြည်းဖြည်းခက်ခဲလာသည့် လေ့ကျင့်ခန်းများမှတစ်ဆင့် သီအိုရီဆန်သော Edge AI အယူအဆများကို လက်တွေ့ကျွမ်းကျင်မှုများအဖြစ် ပြောင်းလဲပေးသည် (SLMs).
 
-### ဒီ Workshop ကို ဘာကြောင့် လိုအပ်သလဲ?
+### ဤအလုပ်ရုံဆွေးနွေးပွဲကို ဘာကြောင့် တက်ရောက်သင့်သလဲ။
 
-**Edge AI တိုးတက်မှုကာလ ရောက်ရှိနေပြီ**
+**Edge AI တော်လှန်ရေး စတင်နေပါပြီ**
 
-ကမ္ဘာတစ်ဝှမ်းရှိ အဖွဲ့အစည်းများသည် cloud မှာ အခြေခံထားသော AI မှ edge computing သို့ ပြောင်းရွှေ့နေကြသည်။ အဓိကအကြောင်းရင်း ၃ ခုမှာ -
+အဖွဲ့အစည်းများသည် အရေးကြီးသော အကြောင်းရင်း ၃ ခုကြောင့် cloud ကို မှီခိုသည့် AI မှ edge computing သို့ ကမ္ဘာတစ်ဝန်း ပြောင်းလဲနေကြသည်။
 
-1. **Privacy & Compliance** - အရေးကြီးသော ဒေတာများကို cloud သို့ ပို့ဆောင်ခြင်းမရှိဘဲ ဒေသတွင်းတွင် လုပ်ဆောင်ခြင်း (HIPAA, GDPR, ငွေကြေးဆိုင်ရာ စည်းမျဉ်းများ)
-2. **Performance** - network latency ကို ဖယ်ရှားခြင်း (ဒေသတွင်း 50-500ms vs cloud round-trip 500-2000ms)
-3. **Cost Control** - per-token API ကုန်ကျစရိတ်များကို ဖယ်ရှားပြီး cloud ကုန်ကျစရိတ်မရှိဘဲ scale လုပ်ခြင်း
+1. **ကိုယ်ရေးလုံခြုံမှုနှင့် စည်းမျဉ်းလိုက်နာမှု** — အရေးကြီးသောဒေတာများကို cloud သို့ မပို့ဘဲ စက်တွင်း၌ လုပ်ဆောင်ပါ (HIPAA၊ GDPR၊ ဘဏ္ဍာရေးဆိုင်ရာ စည်းမျဉ်းများ)
+2. **စွမ်းဆောင်ရည်** — ကွန်ရက်ကြန့်ကြာမှုကို ဖယ်ရှားပါ (စက်တွင်းတွင် 50-500ms၊ cloud အသွားအပြန်တွင် 500-2000ms)
+3. **ကုန်ကျစရိတ်ထိန်းချုပ်မှု** — token တစ်ခုချင်းစီအလိုက် API ကုန်ကျစရိတ်များကို ဖယ်ရှားပြီး cloud ကုန်ကျစရိတ်မရှိဘဲ ချဲ့ထွင်ပါ
 
-**Edge AI သည် ကွဲပြားခြားနားသည်**
+**သို့သော် Edge AI သည် ကွဲပြားသည်**
 
-AI ကို on-premises တွင် လည်ပတ်ရန် ကျွမ်းကျင်မှုအသစ်များလိုအပ်သည် -
-- အရင်းအမြစ်ကန့်သတ်မှုများအတွက် မော်ဒယ်ရွေးချယ်ခြင်းနှင့် အဆင့်မြှင့်တင်ခြင်း
-- ဒေသတွင်း service စီမံခန့်ခွဲမှုနှင့် hardware acceleration
-- Small Language Models အတွက် prompt engineering
-- edge devices များအတွက် ထုတ်လုပ်မှု deployment ပုံစံများ
+AI ကို ကိုယ်ပိုင်စနစ်တွင် လုပ်ဆောင်ရန် ကျွမ်းကျင်မှုအသစ်များ လိုအပ်သည်။
+- အရင်းအမြစ်ကန့်သတ်ချက်များအတွက် သင့်လျော်သော မော်ဒယ်ရွေးချယ်ခြင်းနှင့် အကောင်းဆုံးပြင်ဆင်ခြင်း
+- Local service များကို စီမံခန့်ခွဲခြင်းနှင့် hardware အရှိန်မြှင့်ခြင်း
+- သေးငယ်သော မော်ဒယ်များအတွက် prompt အင်ဂျင်နီယာပညာ
+- edge စက်များအတွက် ထုတ်လုပ်မှုပတ်ဝန်းကျင် ဖြန့်ချိမှုပုံစံများ
 
-**ဒီ Workshop သည် အဆိုပါ ကျွမ်းကျင်မှုများကို ပေးသည်**
+**ဤအလုပ်ရုံဆွေးနွေးပွဲက ထိုကျွမ်းကျင်မှုများကို ပေးစွမ်းသည်**
 
-6 ခုသော အာရုံစိုက် session များ (~3 နာရီ စုစုပေါင်း) တွင် "Hello World" မှ multi-agent systems များကို production-ready အဖြစ် deploy လုပ်ခြင်းအထိ တိုးတက်မှုရှိမည် - အားလုံးကို သင့်စက်ပေါ်တွင် ဒေသတွင်းတွင် လည်ပတ်စေမည်။
-
----
-
-## 📚 လေ့လာမှုရည်မှန်းချက်များ
-
-ဒီ workshop ကို ပြီးမြောက်ပြီးနောက် သင်သည် အောက်ပါများကို လုပ်နိုင်မည်ဖြစ်သည် -
-
-### အဓိက ကျွမ်းကျင်မှုများ
-1. **ဒေသတွင်း AI Services ကို Deploy နှင့် စီမံခန့်ခွဲခြင်း**
-   - Microsoft Foundry Local ကို install နှင့် configure လုပ်ခြင်း
-   - edge deployment အတွက် သင့်လျော်သော မော်ဒယ်များ ရွေးချယ်ခြင်း
-   - မော်ဒယ် lifecycle ကို စီမံခန့်ခွဲခြင်း (download, load, cache)
-   - အရင်းအမြစ်အသုံးပြုမှုကို စောင့်ကြည့်ပြီး performance ကို အဆင့်မြှင့်တင်ခြင်း
-
-2. **AI-Powered Applications တည်ဆောက်ခြင်း**
-   - OpenAI-compatible chat completions ကို ဒေသတွင်းတွင် အကောင်အထည်ဖော်ခြင်း
-   - Small Language Models အတွက် ထိရောက်သော prompts ကို ဒီဇိုင်းဆွဲခြင်း
-   - UX အတွက် streaming responses ကို ကိုင်တွယ်ခြင်း
-   - ဒေသတွင်းမော်ဒယ်များကို ရှိပြီးသား အက်ပလီကေးရှင်းများနှင့် ပေါင်းစည်းခြင်း
-
-3. **RAG (Retrieval Augmented Generation) Systems ဖန်တီးခြင်း**
-   - embeddings ဖြင့် semantic search တည်ဆောက်ခြင်း
-   - LLM responses ကို domain-specific knowledge တွင် အခြေခံခြင်း
-   - RAG quality ကို စက်မှုစံချိန် metrics ဖြင့် အကဲဖြတ်ခြင်း
-   - prototype မှ production အထိ scale လုပ်ခြင်း
-
-4. **မော်ဒယ် performance ကို အဆင့်မြှင့်တင်ခြင်း**
-   - သင့်အသုံးအတွက် မော်ဒယ်များကို benchmark လုပ်ခြင်း
-   - latency, throughput, first-token time ကို တိုင်းတာခြင်း
-   - speed/quality tradeoffs အပေါ် အကောင်းဆုံး မော်ဒယ်များ ရွေးချယ်ခြင်း
-   - SLM vs LLM trade-offs ကို လက်တွေ့အခြေအနေများတွင် နှိုင်းယှဉ်ခြင်း
-
-5. **Multi-Agent Systems ကို Orchestrate လုပ်ခြင်း**
-   - အလုပ်အမျိုးမျိုးအတွက် အထူး agent များကို ဒီဇိုင်းဆွဲခြင်း
-   - agent memory နှင့် context management ကို အကောင်အထည်ဖော်ခြင်း
-   - အလွန်ရှုပ်ထွေးသော workflows တွင် agent များကို စီမံခန့်ခွဲခြင်း
-   - မော်ဒယ်များစွာအကြား request များကို ဉာဏ်ရည်ရှိစွာ route လုပ်ခြင်း
-
-6. **ထုတ်လုပ်မှုအဆင်သင့်ဖြေရှင်းချက်များကို Deploy လုပ်ခြင်း**
-   - error handling နှင့် retry logic ကို အကောင်အထည်ဖော်ခြင်း
-   - token usage နှင့် system resources ကို စောင့်ကြည့်ခြင်း
-   - model-as-tools patterns ဖြင့် scalable architectures တည်ဆောက်ခြင်း
-   - edge မှ hybrid (edge + cloud) သို့ ပြောင်းရွှေ့မှုလမ်းကြောင်းများကို စီစဉ်ခြင်း
+ရည်ရွယ်ချက်ပြည့်ဝသော သင်ခန်းစာ ၆ ခုတွင် အခြေခံ local chat နမူနာမှ စတင်ကာ မော်ဒယ်နှိုင်းယှဉ်ခြင်း၊ retrieval နှင့် multi-agent ပုံစံများအထိ တိုးတက်လေ့လာနိုင်မည်။ သင့်တပ်ဆင်မှုနှင့် ရရှိနိုင်သောအချိန်အပေါ်မူတည်၍ ရွေးချယ်နိုင်သော လေ့ကျင့်ခန်းများကို ရွေးပါ။
 
 ---
 
-## 🎓 လေ့လာမှုရလဒ်များ
+## 📚 သင်ယူမှုရည်မှန်းချက်များ
+
+ဤအလုပ်ရုံဆွေးနွေးပွဲကို ပြီးဆုံးပါက အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်။
+
+### အဓိကကျွမ်းကျင်မှုများ
+1. **Local AI ဝန်ဆောင်မှုများ ဖြန့်ချိပြီး စီမံခန့်ခွဲခြင်း**
+   - Microsoft Foundry Local ကို ထည့်သွင်းပြီး ပြင်ဆင်သတ်မှတ်ခြင်း
+   - edge ဖြန့်ချိမှုအတွက် သင့်လျော်သော မော်ဒယ်များ ရွေးချယ်ခြင်း
+   - မော်ဒယ်၏ ဘဝစက်ဝန်းကို စီမံခန့်ခွဲခြင်း (ဒေါင်းလုဒ်လုပ်ခြင်း၊ တင်ခြင်း၊ cache ပြုလုပ်ခြင်း)
+   - အရင်းအမြစ်အသုံးပြုမှုကို စောင့်ကြည့်ပြီး စွမ်းဆောင်ရည်ကို အကောင်းဆုံးပြင်ဆင်ခြင်း
+
+2. **AI စွမ်းအားသုံး အက်ပ်များ တည်ဆောက်ခြင်း**
+   - OpenAI နှင့် ကိုက်ညီသော chat completion များကို စက်တွင်းတွင် အကောင်အထည်ဖော်ခြင်း
+   - Small Language Models အတွက် ထိရောက်သော prompt များ ရေးဆွဲခြင်း
+   - အသုံးပြုသူအတွေ့အကြုံ ပိုကောင်းစေရန် streaming တုံ့ပြန်မှုများ ကိုင်တွယ်ခြင်း
+   - လက်ရှိအက်ပ်များထဲသို့ local မော်ဒယ်များ ပေါင်းစည်းခြင်း
+
+3. **RAG စနစ်များ ဖန်တီးခြင်း (Retrieval Augmented Generation) စနစ်များ**
+   - embeddings ဖြင့် အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှု တည်ဆောက်ခြင်း
+   - LLM တုံ့ပြန်မှုများကို သီးခြားနယ်ပယ်ဆိုင်ရာ အသိပညာများဖြင့် အခြေခံခိုင်မာစေခြင်း
+   - လုပ်ငန်းနယ်ပယ်တွင် စံပြုထားသော မက်ထရစ်များဖြင့် RAG အရည်အသွေးကို အကဲဖြတ်ခြင်း
+   - နမူနာပုံစံမှ ထုတ်လုပ်မှုပတ်ဝန်းကျင်အထိ ချဲ့ထွင်ခြင်း
+
+4. **မော်ဒယ်စွမ်းဆောင်ရည်ကို အကောင်းဆုံးပြင်ဆင်ခြင်း**
+   - သင့်အသုံးပြုမှုအတွက် မော်ဒယ်အများအပြားကို benchmark လုပ်ခြင်း
+   - ကြန့်ကြာချိန်၊ throughput နှင့် ပထမဆုံး token ရရှိချိန်ကို တိုင်းတာခြင်း
+   - အမြန်နှုန်းအပေါ်အခြေခံ၍ အကောင်းဆုံးမော်ဒယ်များ ရွေးချယ်ခြင်း/အရည်အသွေးအကြား အပေးအယူများ
+   - လက်တွေ့အခြေအနေများတွင် SLM နှင့် LLM အကြား အပေးအယူများကို နှိုင်းယှဉ်ခြင်း
+
+5. **Multi-Agent စနစ်များကို စီမံညှိနှိုင်းခြင်း**
+   - မတူညီသော လုပ်ငန်းတာဝန်များအတွက် အထူးပြု agent များ ရေးဆွဲခြင်း
+   - agent မှတ်ဉာဏ်နှင့် context စီမံခန့်ခွဲမှုကို အကောင်အထည်ဖော်ခြင်း
+   - ရှုပ်ထွေးသော workflow များတွင် agent များကို ညှိနှိုင်းလုပ်ဆောင်စေခြင်း
+   - မော်ဒယ်အများအပြားအကြား တောင်းဆိုမှုများကို ထိရောက်စွာ လမ်းကြောင်းပို့ခြင်း
+
+6. **ထုတ်လုပ်မှုပတ်ဝန်းကျင်သုံး ဖြေရှင်းချက်များ ဖြန့်ချိခြင်း**
+   - အမှားကိုင်တွယ်မှုနှင့် ပြန်လည်ကြိုးစားမှု ယုတ္တိကို အကောင်အထည်ဖော်ခြင်း
+   - token အသုံးပြုမှုနှင့် စနစ်အရင်းအမြစ်များကို စောင့်ကြည့်ခြင်း
+   - model-as-tools ပုံစံများဖြင့် ချဲ့ထွင်နိုင်သော ဗိသုကာများ တည်ဆောက်ခြင်း
+   - edge မှ hybrid သို့ ပြောင်းရွှေ့မည့် လမ်းကြောင်းများ စီစဉ်ခြင်း (edge + cloud)
+
+---
+
+## 🎓 သင်ယူမှုရလဒ်များ
 
 ### သင်တည်ဆောက်မည့်အရာများ
 
-Workshop ပြီးဆုံးချိန်တွင် သင်သည် အောက်ပါများကို ဖန်တီးနိုင်မည် -
+ဤအလုပ်ရုံဆွေးနွေးပွဲအပြီးတွင် အောက်ပါတို့ကို ဖန်တီးပြီးဖြစ်မည်။
 
-| Session | Deliverable | ကျွမ်းကျင်မှုများ |
+| သင်ခန်းစာ | ပေးအပ်မည့်ရလဒ် | ပြသမည့်ကျွမ်းကျင်မှုများ |
 |---------|-------------|---------------------|
-| **1** | Streaming ဖြင့် Chat application | Service setup, basic completions, streaming UX |
-| **2** | RAG system with evaluation | Embeddings, semantic search, quality metrics |
-| **3** | Multi-model benchmark suite | Performance measurement, model comparison |
-| **4** | SLM vs LLM comparator | Trade-off analysis, optimization strategies |
-| **5** | Multi-agent orchestrator | Agent design, memory management, coordination |
-| **6** | Intelligent routing system | Intent detection, model selection, scalability |
+| **1** | streaming ပါဝင်သော chat အက်ပ် | ဝန်ဆောင်မှုတပ်ဆင်ခြင်း၊ အခြေခံ completion များ၊ streaming UX |
+| **2** | အကဲဖြတ်မှုပါဝင်သော RAG စနစ် | Embeddings၊ အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှု၊ အရည်အသွေးမက်ထရစ်များ |
+| **3** | မော်ဒယ်အများအပြားအတွက် benchmark အစု | စွမ်းဆောင်ရည်တိုင်းတာခြင်း၊ မော်ဒယ်နှိုင်းယှဉ်ခြင်း |
+| **4** | SLM နှင့် LLM နှိုင်းယှဉ်ကိရိယာ | အပေးအယူများကို ဆန်းစစ်ခြင်း၊ အကောင်းဆုံးပြင်ဆင်ရေး နည်းဗျူဟာများ |
+| **5** | Multi-agent စီမံညှိနှိုင်းကိရိယာ | Agent ဒီဇိုင်း၊ မှတ်ဉာဏ်စီမံခန့်ခွဲမှု၊ ညှိနှိုင်းလုပ်ဆောင်မှု |
+| **6** | ဉာဏ်ရည်ထက်မြက်သော လမ်းကြောင်းပို့စနစ် | ရည်ရွယ်ချက်သိရှိခြင်း၊ မော်ဒယ်ရွေးချယ်ခြင်း၊ ချဲ့ထွင်နိုင်မှု |
 
-### ကျွမ်းကျင်မှု Matrix
+### ကျွမ်းကျင်မှုဇယား
 
-| ကျွမ်းကျင်မှုအဆင့် | Session 1-2 | Session 3-4 | Session 5-6 |
+| ကျွမ်းကျင်မှုအဆင့် | သင်ခန်းစာ 1-2 | သင်ခန်းစာ 3-4 | သင်ခန်းစာ 5-6 |
 |-------------|-------------|-------------|-------------|
-| **Beginner** | ✅ Setup & basics | ⚠️ Challenging | ❌ Too advanced |
-| **Intermediate** | ✅ Quick review | ✅ Core learning | ⚠️ Stretch goals |
-| **Advanced** | ✅ Breeze through | ✅ Refinement | ✅ Production patterns |
+| **အစပြုသူ** | ✅ တပ်ဆင်မှုနှင့် အခြေခံများ | ⚠️ စိန်ခေါ်မှုရှိသည် | ❌ အဆင့်မြင့်လွန်းသည် |
+| **အလယ်အလတ်** | ✅ အမြန်ပြန်လည်သုံးသပ်ရန် | ✅ အဓိကသင်ယူမှု | ⚠️ ထပ်မံစိန်ခေါ်နိုင်သည့် ရည်မှန်းချက်များ |
+| **အဆင့်မြင့်** | ✅ လွယ်ကူစွာ ပြီးမြောက်နိုင်သည် | ✅ ပိုမိုကောင်းမွန်အောင် ပြင်ဆင်ခြင်း | ✅ ထုတ်လုပ်မှုပတ်ဝန်းကျင်သုံး ပုံစံများ |
 
-### အလုပ်အကိုင်အဆင်သင့် ကျွမ်းကျင်မှုများ
+### အလုပ်အကိုင်အတွက် အသင့်ဖြစ်စေမည့် ကျွမ်းကျင်မှုများ
 
-**ဒီ workshop ပြီးဆုံးပြီးနောက် သင်သည် အောက်ပါများကို ပြုလုပ်နိုင်မည် -**
+**ဤအလုပ်ရုံဆွေးနွေးပွဲပြီးနောက် သင်သည် အောက်ပါတို့ကို လုပ်ဆောင်ရန် အသင့်ဖြစ်မည်။:**
 
-✅ **Privacy-First Applications တည်ဆောက်ခြင်း**
-- PHI/PII ကို ဒေသတွင်းတွင် ကိုင်တွယ်သော Healthcare apps
-- စည်းမျဉ်းများနှင့်အညီ ငွေကြေးဝန်ဆောင်မှုများ
-- ဒေတာအာဏာပိုင်အရ အစိုးရစနစ်များ
+✅ **ကိုယ်ရေးလုံခြုံမှုကို ဦးစားပေးသော အက်ပ်များ တည်ဆောက်ခြင်း**
+- PHI ကို ကိုင်တွယ်သည့် ကျန်းမာရေးစောင့်ရှောက်မှုအက်ပ်များ/PII ကို စက်တွင်းတွင် ကိုင်တွယ်ခြင်း
+- စည်းမျဉ်းလိုက်နာမှုလိုအပ်ချက်များရှိသော ဘဏ္ဍာရေးဝန်ဆောင်မှုများ
+- ဒေတာအချုပ်အခြာအာဏာလိုအပ်ချက်ရှိသော အစိုးရစနစ်များ
 
-✅ **Edge ပတ်ဝန်းကျင်များအတွက် အဆင့်မြှင့်တင်ခြင်း**
-- အရင်းအမြစ်ကန့်သတ်ထားသော IoT devices
-- Offline-first mobile applications
-- အချိန်နှုန်းမြန်သော real-time systems
+✅ **Edge ပတ်ဝန်းကျင်များအတွက် အကောင်းဆုံးပြင်ဆင်ခြင်း**
+- အရင်းအမြစ်နည်းပါးသော IoT စက်များ
+- အော့ဖ်လိုင်းကို ဦးစားပေးသော မိုဘိုင်းအက်ပ်များ
+- ကြန့်ကြာချိန်နည်းသော အချိန်နှင့်တစ်ပြေးညီ စနစ်များ
 
-✅ **ဉာဏ်ရည်ရှိသော Architectures ကို ဒီဇိုင်းဆွဲခြင်း**
-- ရှုပ်ထွေးသော workflows များအတွက် Multi-agent systems
-- Hybrid edge-cloud deployments
-- ကုန်ကျစရိတ်အဆင့်မြှင့်တင်ထားသော AI infrastructure
+✅ **ဉာဏ်ရည်ထက်မြက်သော ဗိသုကာများ ရေးဆွဲခြင်း**
+- ရှုပ်ထွေးသော workflow များအတွက် multi-agent စနစ်များ
+- Hybrid edge-cloud ဖြန့်ချိမှုများ
+- ကုန်ကျစရိတ်အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ထားသော AI အခြေခံအဆောက်အအုံ
 
-✅ **Edge AI Initiatives ကို ဦးဆောင်ခြင်း**
-- Project များအတွက် Edge AI feasibility ကို အကဲဖြတ်ခြင်း
-- သင့်လျော်သော မော်ဒယ်များနှင့် frameworks ကို ရွေးချယ်ခြင်း
-- Scalable local AI solutions ကို Architect လုပ်ခြင်း
+✅ **Edge AI လုပ်ငန်းစဉ်များကို ဦးဆောင်ခြင်း**
+- ပရောဂျက်များအတွက် Edge AI ဖြစ်နိုင်ခြေကို အကဲဖြတ်ခြင်း
+- သင့်လျော်သော မော်ဒယ်များနှင့် framework များ ရွေးချယ်ခြင်း
+- ချဲ့ထွင်နိုင်သော local AI ဖြေရှင်းချက်များ၏ ဗိသုကာကို ရေးဆွဲခြင်း
 
 ---
 
-## 🗺️ Workshop ဖွဲ့စည်းမှု
+## 🗺️ အလုပ်ရုံဆွေးနွေးပွဲ ဖွဲ့စည်းပုံ
 
-### Session အကျဉ်းချုပ် (6 Sessions × 30 မိနစ် = 3 နာရီ)
+### သင်ခန်းစာအကျဉ်းချုပ် (သင်ခန်းစာ ၆ ခု × မိနစ် ၃၀ = ၃ နာရီ)
 
-| Session | ခေါင်းစဉ် | အာရုံစိုက်မှု | ကြာမြင့်ချိန် |
+| သင်ခန်းစာ | ခေါင်းစဉ် | အဓိကအကြောင်းအရာ | ကြာချိန် |
 |---------|-------|-------|----------|
-| **1** | Foundry Local ဖြင့် စတင်ခြင်း | Install, validate, first completions | 30 min |
-| **2** | RAG ဖြင့် AI Solutions တည်ဆောက်ခြင်း | Prompt engineering, embeddings, evaluation | 30 min |
-| **3** | Open Source Models | Model discovery, benchmarking, selection | 30 min |
-| **4** | Cutting Edge Models | SLM vs LLM, optimization, frameworks | 30 min |
-| **5** | AI-Powered Agents | Agent design, orchestration, memory | 30 min |
-| **6** | Models as Tools | Routing, chaining, scaling strategies | 30 min |
+| **1** | Foundry Local ဖြင့် စတင်ခြင်း | ထည့်သွင်းခြင်း၊ အတည်ပြုခြင်း၊ ပထမဆုံး completion များ | မိနစ် ၃၀ |
+| **2** | RAG ဖြင့် AI ဖြေရှင်းချက်များ တည်ဆောက်ခြင်း | Prompt အင်ဂျင်နီယာပညာ၊ embeddings၊ အကဲဖြတ်ခြင်း | မိနစ် ၃၀ |
+| **3** | Open Source မော်ဒယ်များ | မော်ဒယ်ရှာဖွေခြင်း၊ benchmark လုပ်ခြင်း၊ ရွေးချယ်ခြင်း | မိနစ် ၃၀ |
+| **4** | နောက်ဆုံးပေါ် မော်ဒယ်များ | SLM နှင့် LLM၊ အကောင်းဆုံးပြင်ဆင်ခြင်း၊ framework များ | မိနစ် ၃၀ |
+| **5** | AI စွမ်းအားသုံး Agent များ | Agent ဒီဇိုင်း၊ စီမံညှိနှိုင်းမှု၊ မှတ်ဉာဏ် | မိနစ် ၃၀ |
+| **6** | ကိရိယာများအဖြစ် မော်ဒယ်များ | လမ်းကြောင်းပို့ခြင်း၊ ဆက်စပ်ချိတ်ဆက်ခြင်း၊ ချဲ့ထွင်ရေးနည်းဗျူဟာများ | မိနစ် ၃၀ |
 
 ---
 
-## 🚀 အမြန်စတင်ခြင်း
+## 🚀 အမြန်စတင်ရန်
 
 ### လိုအပ်ချက်များ
 
-**System Requirements:**
-- **OS**: Windows 10/11, macOS 11+, or Linux (Ubuntu 20.04+)
-- **RAM**: အနည်းဆုံး 8GB, အကြံပြုချက် 16GB+
-- **Storage**: မော်ဒယ်များအတွက် 10GB+ အခမဲ့နေရာ
-- **CPU**: AVX2 support ပါသော နောက်ဆုံးပေါ် processor
-- **GPU** (optional): CUDA-compatible သို့မဟုတ် Qualcomm NPU for acceleration
+**စနစ်လိုအပ်ချက်များ:**
+- **လည်ပတ်မှုစနစ်**: Windows 10/11၊ macOS 11+ သို့မဟုတ် Linux (Ubuntu 20.04+)
+- **RAM**: အနည်းဆုံး 8GB၊ 16GB+ အကြံပြုသည်
+- **သိုလှောင်မှု**: မော်ဒယ်များအတွက် အနည်းဆုံး 10GB+ နေရာလွတ်
+- **CPU**: AVX2 ပံ့ပိုးမှုရှိသော ခေတ်မီပရိုဆက်ဆာ
+- **GPU** (ရွေးချယ်နိုင်သည်): အရှိန်မြှင့်ရန် CUDA နှင့်ကိုက်ညီသော GPU သို့မဟုတ် Qualcomm NPU
 
-**Software Requirements:**
-- **Python 3.8+** ([Download](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Installation Guide](../../../Workshop))
-- **Git** ([Download](https://git-scm.com/downloads))
-- **Visual Studio Code** (recommended) ([Download](https://code.visualstudio.com/))
+**ဆော့ဖ်ဝဲလိုအပ်ချက်များ:**
+- **Python 3.11+** ([ဒေါင်းလုဒ်လုပ်ရန်](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([တပ်ဆင်မှုလမ်းညွှန်](#1-install-foundry-local))
+- **Git** ([ဒေါင်းလုဒ်လုပ်ရန်](https://git-scm.com/downloads))
+- **Visual Studio Code** (အကြံပြုသည်) ([ဒေါင်းလုဒ်လုပ်ရန်](https://code.visualstudio.com/))
 
-### 3 အဆင့်ဖြင့် Setup
+### အဆင့် ၃ ဆင့်ဖြင့် တပ်ဆင်ရန်
 
-#### 1. Foundry Local ကို Install လုပ်ပါ
+#### 1. Foundry Local ကို ထည့်သွင်းပါ
 
 **Windows:**
 ```powershell
@@ -173,39 +173,39 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verify Installation:**
+**တပ်ဆင်မှုကို အတည်ပြုပါ:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Ensure Azure AI Foundry Local is running with a fixed port**
+**ဤနမူနာအတွက် သတ်မှတ်ထားသော port ဖြင့် Foundry Local ကို စတင်ပါ**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**Verify it's working:**
+**အလုပ်လုပ်ကြောင်း အတည်ပြုပါ:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**Available Models ရှာဖွေခြင်း**
-Foundry Local instance တွင် ရရှိနိုင်သော မော်ဒယ်များကို ကြည့်ရန် models endpoint ကို query လုပ်နိုင်သည်။
+**ရရှိနိုင်သော မော်ဒယ်များကို ရှာဖွေခြင်း**
+သင့် Foundry Local instance တွင် ရရှိနိုင်သော မော်ဒယ်များကို သိရှိရန် models endpoint ကို မေးမြန်းနိုင်သည်။
 
 ```bash
 # cmd/bash/powershell
 foundry model list
 ```
 
-Using Web Endpoint 
+Web Endpoint ကို အသုံးပြုခြင်း 
 
 ```bash
 # Windows PowerShell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Repository ကို Clone လုပ်ပြီး Dependencies ကို Install လုပ်ပါ
+#### 2. Repository ကို clone လုပ်ပြီး dependency များ ထည့်သွင်းပါ
 
 ```bash
 # Clone repository
@@ -235,107 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. သင့်ပထမဆုံး Sample ကို Run လုပ်ပါ
+#### 3. သင့်ပထမဆုံးနမူနာကို လုပ်ဆောင်ပါ
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ အောင်မြင်ပါပြီ!** သင်သည် edge AI အကြောင်း streaming response ကို မြင်ရမည်။
+**✅ အောင်မြင်ပါပြီ!** Edge AI အကြောင်း streaming တုံ့ပြန်မှုတစ်ခုကို မြင်ရပါမည်။
 
 ---
 
-## 📦 Workshop အရင်းအမြစ်များ
+## 📦 အလုပ်ရုံဆွေးနွေးပွဲ အရင်းအမြစ်များ
 
-### Python Samples
+### Python နမူနာများ
 
-အဓိကအကြောင်းအရာတစ်ခုစီကို ဖော်ပြသော လက်တွေ့ကျကျ နမူနာများ -
+အယူအဆတစ်ခုချင်းစီကို ရှင်းပြသည့် အဆင့်ဆင့် လက်တွေ့နမူနာများ။
 
-| Session | Sample | ဖော်ပြချက် | Run Time |
+| သင်ခန်းစာ | နမူနာ | ဖော်ပြချက် | လုပ်ဆောင်ချိန် |
 |---------|--------|-------------|----------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Basic & streaming chat | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG with embeddings | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG quality evaluation | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Multi-model benchmarking | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs LLM comparison | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Multi-agent system | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Intent-based routing | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Multi-step pipeline | ~60s |
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | အခြေခံနှင့် streaming chat | ~စက္ကန့် ၃၀ |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | embeddings ပါသော RAG | ~စက္ကန့် ၄၅ |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG အရည်အသွေး အကဲဖြတ်ခြင်း | ~စက္ကန့် ၆၀ |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | မော်ဒယ်အများအပြားကို benchmark လုပ်ခြင်း | ~၂-၃ မိနစ် |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM နှင့် LLM နှိုင်းယှဉ်ခြင်း | ~စက္ကန့် ၄၅ |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Multi-agent စနစ် | ~စက္ကန့် ၆၀ |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | ရည်ရွယ်ချက်အခြေပြု လမ်းကြောင်းပို့ခြင်း | ~စက္ကန့် ၄၅ |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | အဆင့်များစွာပါ pipeline | ~စက္ကန့် ၆၀ |
 
-### Jupyter Notebooks
+### Jupyter Notebook များ
 
-ရှင်းလင်းချက်များနှင့် ရှင်းလင်းရေးအတူ interactive exploration -
+ရှင်းလင်းချက်များနှင့် မြင်သာအောင်ပြသမှုများဖြင့် အပြန်အလှန် စူးစမ်းလေ့လာပါ။
 
-| Session | Notebook | ဖော်ပြချက် | အခက်အခဲအဆင့် |
+| သင်ခန်းစာ | Notebook | ဖော်ပြချက် | အခက်အခဲ |
 |---------|----------|-------------|------------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Chat basics & streaming | ⭐ Beginner |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Build RAG system | ⭐⭐ Intermediate |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Evaluate RAG quality | ⭐⭐ Intermediate |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Model benchmarking | ⭐⭐ Intermediate |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Model comparison | ⭐⭐ Intermediate |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agent orchestration | ⭐⭐⭐ Advanced |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Intent routing | ⭐⭐⭐ Advanced |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Pipeline orchestration | ⭐⭐⭐ Advanced |
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Chat အခြေခံနှင့် streaming | ⭐ အစပြုသူ |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG စနစ် တည်ဆောက်ခြင်း | ⭐⭐ အလယ်အလတ် |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG အရည်အသွေး အကဲဖြတ်ခြင်း | ⭐⭐ အလယ်အလတ် |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | မော်ဒယ် benchmark လုပ်ခြင်း | ⭐⭐ အလယ်အလတ် |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | မော်ဒယ်နှိုင်းယှဉ်ခြင်း | ⭐⭐ အလယ်အလတ် |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agent များကို စီမံညှိနှိုင်းခြင်း | ⭐⭐⭐ အဆင့်မြင့် |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | ရည်ရွယ်ချက်အခြေပြု လမ်းကြောင်းပို့ခြင်း | ⭐⭐⭐ အဆင့်မြင့် |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Pipeline များကို စီမံညှိနှိုင်းခြင်း | ⭐⭐⭐ အဆင့်မြင့် |
 
-### Documentation
+### စာရွက်စာတမ်းများ
 
-လမ်းညွှန်များနှင့် ရည်ညွှန်းချက်များ -
+ပြည့်စုံသော လမ်းညွှန်များနှင့် ကိုးကားချက်များ။
 
-| Document | ဖော်ပြချက် | အသုံးပြုရန်အချိန် |
+| စာရွက်စာတမ်း | ဖော်ပြချက် | အသုံးပြုရမည့်အချိန် |
 |----------|-------------|----------|
-| [QUICK_START.md](./QUICK_START.md) | Fast-track setup guide | Starting from scratch |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Command & API cheat sheet | Need quick answers |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK patterns & examples | Writing code |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Environment variable guide | Configuring samples |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Common issues & fixes | Debugging problems |
+| [QUICK_START.md](./QUICK_START.md) | လျင်မြန်စွာ စတင်တပ်ဆင်ရန် လမ်းညွှန် | အစမှ စတင်သည့်အခါ |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Command နှင့် API အမြန်ကိုးကားစာရွက် | အဖြေကို အမြန်လိုအပ်သည့်အခါ |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK ပုံစံများနှင့် နမူနာများ | ကုဒ်ရေးသားသည့်အခါ |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | ပတ်ဝန်းကျင် variable လမ်းညွှန် | နမူနာများကို ပြင်ဆင်သတ်မှတ်သည့်အခါ |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ | ပြဿနာများကို အမှားရှာသည့်အခါ |
 
 ---
 
-## 🎓 လေ့လာမှုလမ်းကြောင်း အကြံပြုချက်များ
+## 🎓 သင်ယူမှုလမ်းကြောင်း အကြံပြုချက်များ
 
-### မူလတန်းအတွက် (3-4 နာရီ)
-1. ✅ Session 1: Getting Started (setup နှင့် basic chat အပေါ် အာရုံစိုက်)
-2. ✅ Session 2: RAG Basics (evaluation ကို စတင်မလုပ်ပါနှင့်)
-3. ✅ Session 3: Simple Benchmarking (မော်ဒယ် 2 ခုသာ)
-4. ⏭️ Session 4-6 ကို ယာယီ ကျော်သွားပါ
-5. 🔄 ပထမဆုံး application တည်ဆောက်ပြီးနောက် Session 4-6 သို့ ပြန်လာပါ
+### အစပြုသူများအတွက် (၃-၄ နာရီ)
+1. ✅ သင်ခန်းစာ 1: စတင်ခြင်း (တပ်ဆင်မှုနှင့် အခြေခံ chat ကို အာရုံစိုက်ပါ)
+2. ✅ သင်ခန်းစာ 2: RAG အခြေခံများ (အစပိုင်းတွင် အကဲဖြတ်ခြင်းကို ကျော်ထားပါ)
+3. ✅ သင်ခန်းစာ 3: ရိုးရှင်းသော Benchmark လုပ်ခြင်း (မော်ဒယ် ၂ ခုသာ)
+4. ⏭️ ယခုအချိန်တွင် သင်ခန်းစာ 4-6 ကို ကျော်ပါ
+5. 🔄 ပထမဆုံးအက်ပ်ကို တည်ဆောက်ပြီးနောက် သင်ခန်းစာ 4-6 သို့ ပြန်လာပါ
 
-### အလယ်အလတ် Developer များအတွက် (3 နာရီ)
-1. ⚡ Session 1: Quick setup validation
-2. ✅ Session 2: Complete RAG pipeline with evaluation
-3. ✅ Session 3: Full benchmarking suite
-4. ✅ Session 4: Model optimization
-5. ✅ Session 5-6: Architecture patterns အပေါ် အာရုံစိုက်ပါ
+### အလယ်အလတ်အဆင့် Developer များအတွက် (၃ နာရီ)
+1. ⚡ သင်ခန်းစာ 1: တပ်ဆင်မှုကို အမြန်အတည်ပြုခြင်း
+2. ✅ သင်ခန်းစာ 2: အကဲဖြတ်ခြင်းပါဝင်သော RAG pipeline အပြည့်အစုံ
+3. ✅ သင်ခန်းစာ 3: Benchmark အစုံအလင်
+4. ✅ သင်ခန်းစာ 4: မော်ဒယ်အကောင်းဆုံးပြင်ဆင်ခြင်း
+5. ✅ သင်ခန်းစာ 5-6: ဗိသုကာပုံစံများကို အာရုံစိုက်ပါ
 
-### ကျွမ်းကျင် Practitioner များအတွက် (2-3 နာရီ)
-1. ⚡ Session 1-3: Quick review and validation
-2. ✅ Session 4: Optimization deep-dive
-3. ✅ Session 5: Multi-agent architecture
-4. ✅ Session 6: Production patterns and scaling
-5. 🚀 Extend: Custom routing logic နှင့် hybrid deployments တည်ဆောက်ပါ
+### အဆင့်မြင့် လက်တွေ့လုပ်ဆောင်သူများအတွက် (၂-၃ နာရီ)
+1. ⚡ သင်ခန်းစာ 1-3: အမြန်ပြန်လည်သုံးသပ်ပြီး အတည်ပြုခြင်း
+2. ✅ သင်ခန်းစာ 4: အကောင်းဆုံးပြင်ဆင်မှုကို နက်နက်ရှိုင်းရှိုင်း လေ့လာခြင်း
+3. ✅ သင်ခန်းစာ 5: Multi-agent ဗိသုကာ
+4. ✅ သင်ခန်းစာ 6: ထုတ်လုပ်မှုပုံစံများနှင့် ချဲ့ထွင်ခြင်း
+5. 🚀 ထပ်မံလေ့လာရန်: စိတ်ကြိုက်လမ်းကြောင်းပို့ယုတ္တိနှင့် hybrid ဖြန့်ချိမှုများ တည်ဆောက်ပါ
 
 ---
 
-## Workshop Session Pack (အာရုံစိုက် 30‑Minute Labs)
+## အလုပ်ရုံဆွေးနွေးပွဲ သင်ခန်းစာအစု (မိနစ် ၃၀ အာရုံစိုက် လက်တွေ့သင်ခန်းစာများ)
 
-သင် condensed 6-session workshop format ကို လိုက်နာနေပါက အောက်ပါ dedicated guides များကို အသုံးပြုပါ (တစ်ခုစီသည် module docs များနှင့် အပြည့်အဝ လိုက်ဖက်သည်) -
+အကျဉ်းချုပ်ထားသော သင်ခန်းစာ ၆ ခုပါ အလုပ်ရုံဆွေးနွေးပွဲပုံစံအတိုင်း လိုက်လုပ်နေပါက ဤသီးသန့်လမ်းညွှန်များကို အသုံးပြုပါ (တစ်ခုစီသည် အထက်ပါ ပိုမိုကျယ်ပြန့်သော မော်ဂျူးစာရွက်စာတမ်းများနှင့် ကိုက်ညီပြီး ဖြည့်စွက်ပေးသည်):
 
-| Workshop Session | Guide | အဓိက အာရုံစိုက်မှု |
+| အလုပ်ရုံဆွေးနွေးပွဲ သင်ခန်းစာ | လမ်းညွှန် | အဓိကအကြောင်းအရာ |
 |------------------|-------|------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Install, validate, run phi & GPT-OSS-20B, acceleration |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-B
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Azure သို့သွားရန်လမ်းကြောင်း၊ ချိတ်ဆက်မှုနှင့်အတိုင်းအတာ |
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | ထည့်သွင်းခြင်း၊ အတည်ပြုခြင်း၊ phi နှင့် GPT-OSS-20B ကို လုပ်ဆောင်ခြင်း၊ အရှိန်မြှင့်ခြင်း |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompt အင်ဂျင်နီယာပညာ၊ RAG ပုံစံများ၊ CSV နှင့် စာရွက်စာတမ်းများဖြင့် အခြေခံခိုင်မာစေခြင်း၊ ရွှေ့ပြောင်းခြင်း |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face ပေါင်းစည်းခြင်း၊ benchmark လုပ်ခြင်း၊ မော်ဒယ်ရွေးချယ်ခြင်း |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM နှင့် LLM၊ WebGPU၊ Chainlit RAG၊ ONNX အရှိန်မြှင့်ခြင်း |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Agent အခန်းကဏ္ဍများ၊ မှတ်ဉာဏ်၊ ကိရိယာများ၊ စီမံညှိနှိုင်းခြင်း |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | လမ်းကြောင်းပို့ခြင်း၊ ဆက်စပ်ချိတ်ဆက်ခြင်း၊ Azure သို့ ချဲ့ထွင်ရေးလမ်းကြောင်း |
 
-Session ဖိုင်တစ်ခုစီတွင် ပါဝင်သည်မှာ - အကျဉ်းချုပ်၊ သင်ယူရမည့်ရည်ရွယ်ချက်များ၊ ၃၀ မိနစ်အတွင်း ပြသမှုစဉ်၊ စတင်ရန်ပရောဂျက်၊ အတည်ပြုမှုစာရင်း၊ ပြဿနာဖြေရှင်းခြင်းနှင့် Foundry Local Python SDK အတွက် တရားဝင်ရင်းမြစ်များကို ရည်ညွှန်းခြင်းတို့ဖြစ်သည်။
+စက်ရှင်ဖိုင်တစ်ခုစီတွင် အကျဉ်းချုပ်၊ သင်ယူမှုရည်မှန်းချက်များ၊ မိနစ် ၃၀ သရုပ်ပြအစီအစဉ်၊ စတင်အသုံးပြုရန် ပရောဂျက်၊ အတည်ပြုစစ်ဆေးရန်စာရင်း၊ ပြဿနာဖြေရှင်းနည်းများနှင့် တရားဝင် Foundry Local Python SDK ကို ကိုးကားချက်များ ပါဝင်သည်။
 
-### နမူနာ Scripts
+### နမူနာစခရစ်များ
 
-Workshop အတွက်လိုအပ်သော dependencies ကိုထည့်သွင်းပါ (Windows):
+အလုပ်ရုံဆွေးနွေးပွဲအတွက် လိုအပ်သော မှီခိုမှုများကို ထည့်သွင်းပါ (Windows):
 
 ```powershell
 cd Workshop
@@ -353,200 +356,203 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Foundry Local service ကို macOS မှ Windows စက်သို့မဟုတ် VM အခြားတစ်ခုတွင် run လုပ်မည်ဆိုပါက endpoint ကို export လုပ်ပါ:
+Foundry Local ဝန်ဆောင်မှုကို အခြား (Windows) စက် သို့မဟုတ် VM တွင် macOS မှတစ်ဆင့် လုပ်ဆောင်နေပါက endpoint ကို export လုပ်ပါ:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Session | Script(s) | ဖော်ပြချက် |
+| စက်ရှင် | စခရစ်(များ) | ဖော်ပြချက် |
 |---------|-----------|-------------|
-| 1 | `samples/session01/chat_bootstrap.py` | Bootstrap service & streaming chat |
-| 2 | `samples/session02/rag_pipeline.py` | အနည်းဆုံး RAG (in-memory embeddings) |
-|   | `samples/session02/rag_eval_ragas.py` | RAG ကို ragas metrics ဖြင့် အကဲဖြတ်ခြင်း |
-| 3 | `samples/session03/benchmark_oss_models.py` | Multi-model latency & throughput benchmarking |
-| 4 | `samples/session04/model_compare.py` | SLM နှင့် LLM နှိုင်းယှဉ်ခြင်း (latency & sample output) |
-| 5 | `samples/session05/agents_orchestrator.py` | Two-agent research → editorial pipeline |
-| 6 | `samples/session06/models_router.py` | ရည်ရွယ်ချက်အခြေခံ routing demo |
-|   | `samples/session06/models_pipeline.py` | Multi-step plan/execute/refine chain |
+| 1 | `samples/session01/chat_bootstrap.py` | ဝန်ဆောင်မှုကို စတင်ပြင်ဆင်ခြင်းနှင့် streaming chat |
+| 2 | `samples/session02/rag_pipeline.py` | အနည်းဆုံး RAG (မှတ်ဉာဏ်အတွင်းရှိ embeddings) |
+|   | `samples/session02/rag_eval_ragas.py` | ragas မက်ထရစ်များဖြင့် RAG အကဲဖြတ်ခြင်း |
+| 3 | `samples/session03/benchmark_oss_models.py` | မော်ဒယ်များစွာ၏ latency နှင့် throughput ကို စံနှုန်းတိုင်းတာခြင်း |
+| 4 | `samples/session04/model_compare.py` | SLM နှင့် LLM နှိုင်းယှဉ်ခြင်း (latency နှင့် နမူနာရလဒ်) |
+| 5 | `samples/session05/agents_orchestrator.py` | အေးဂျင့်နှစ်ဦးပါ သုတေသန → အယ်ဒီတာလုပ်ငန်းစဉ် |
+| 6 | `samples/session06/models_router.py` | ရည်ရွယ်ချက်အခြေပြု လမ်းကြောင်းရွေးချယ်မှု သရုပ်ပြခြင်း |
+|   | `samples/session06/models_pipeline.py` | အဆင့်များစွာပါ အစီအစဉ်/လုပ်ဆောင်ရန်/ပြန်လည်ပြင်ဆင်သည့် ကွင်းဆက် |
 
-### Environment Variables (Common Across Samples)
+### ပတ်ဝန်းကျင် ကိန်းရှင်များ (နမူနာအားလုံးတွင် အများအားဖြင့် တူညီသည်)
 
-| Variable | ရည်ရွယ်ချက် | နမူနာ |
-|----------|-------------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | အခြေခံနမူနာများအတွက် default single model alias | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | SLM နှင့် LLM model ကြီးများကို တိုက်ရိုက်နှိုင်းယှဉ်ရန် | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | benchmark ပြုလုပ်ရန် aliases များစာရင်း | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | model တစ်ခုချင်းစီအတွက် benchmark ပြုလုပ်မှုအကြိမ်ရေ | `3` |
-| `BENCH_PROMPT` | benchmarking တွင်အသုံးပြုသော prompt | `Explain retrieval augmented generation briefly.` |
-| `EMBED_MODEL` | Sentence-transformers embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | RAG pipeline အတွက် test query ကို override | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | agents pipeline query ကို override | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | research agent အတွက် model alias | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | editor agent အတွက် model alias (ကွဲပြားနိုင်သည်) | `gpt-oss-20b` |
-| `SHOW_USAGE` | `1` ဖြစ်ပါက completion တစ်ခုစီအတွက် token usage ကို print ပြသည် | `1` |
-| `RETRY_ON_FAIL` | `1` ဖြစ်ပါက transient chat errors တွေ့ရှိပါက တစ်ကြိမ်ပြန်လည်ကြိုးစားသည် | `1` |
-| `RETRY_BACKOFF` | ပြန်လည်ကြိုးစားမည့်အချိန် (စက္ကန့်) | `1.0` |
+| ကိန်းရှင် | ရည်ရွယ်ချက် | ဥပမာ |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | အခြေခံနမူနာများအတွက် မူလတန်ဖိုးသတ်မှတ်ထားသော မော်ဒယ် alias တစ်ခုတည်း | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | နှိုင်းယှဉ်ရန် SLM နှင့် ပိုကြီးသော မော်ဒယ်ကို တိတိကျကျ သတ်မှတ်ခြင်း | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | စံနှုန်းတိုင်းတာရန် alias များ၏ ကော်မာဖြင့် ခွဲထားသောစာရင်း | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | မော်ဒယ်တစ်ခုစီအတွက် စံနှုန်းတိုင်းတာမှု အကြိမ်ရေ | `3` |
+| `BENCH_PROMPT` | စံနှုန်းတိုင်းတာမှုတွင် အသုံးပြုသော prompt | `Explain retrieval augmented generation briefly.` |
+| `EMBED_MODEL` | Sentence-transformers embedding မော်ဒယ် | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | RAG လုပ်ငန်းစဉ်အတွက် စမ်းသပ်မေးခွန်းကို အစားထိုးသတ်မှတ်ခြင်း | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | အေးဂျင့်လုပ်ငန်းစဉ် မေးခွန်းကို အစားထိုးသတ်မှတ်ခြင်း | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | သုတေသနအေးဂျင့်အတွက် မော်ဒယ် alias | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | အယ်ဒီတာအေးဂျင့်အတွက် မော်ဒယ် alias (မတူနိုင်သည်) | `gpt-oss-20b` |
+| `SHOW_USAGE` | အခါ `1`, ပြီးမြောက်မှုတစ်ခုစီအတွက် token အသုံးပြုမှုကို ပြသသည် | `1` |
+| `RETRY_ON_FAIL` | အခါ `1`, ယာယီ chat အမှားများဖြစ်ပါက တစ်ကြိမ် ပြန်ကြိုးစားသည် | `1` |
+| `RETRY_BACKOFF` | ပြန်ကြိုးစားမီ စောင့်ဆိုင်းရမည့် စက္ကန့် | `1.0` |
 
-Variable မရှိပါက script များသည် default အဆင်ပြေသော setting များကို fallback ပြုလုပ်သည်။ Single-model demos များအတွက် `FOUNDRY_LOCAL_ALIAS` သာလိုအပ်သည်။
+ကိန်းရှင်တစ်ခုကို မသတ်မှတ်ထားပါက စခရစ်များသည် သင့်လျော်သော မူလတန်ဖိုးများကို အသုံးပြုသည်။ မော်ဒယ်တစ်ခုတည်းပါ သရုပ်ပြမှုများအတွက် ပုံမှန်အားဖြင့် သင်လိုအပ်သည်မှာ `FOUNDRY_LOCAL_ALIAS`.
 
-### Utility Module
+### အသုံးဝင်ကိရိယာ မော်ဂျူး
 
-နမူနာများအားလုံးသည် `samples/workshop_utils.py` helper ကိုမျှဝေထားပြီး:
+နမူနာအားလုံးသည် ယခုအခါ အကူအညီပေးသည့် `samples/workshop_utils.py` ကို အသုံးပြု၍ ပေးစွမ်းသည်မှာ-
 
-* Cached `FoundryLocalManager` + OpenAI client ဖန်တီးခြင်း
-* `chat_once()` helper (optional retry + usage printing ပါဝင်သည်)
-* ရိုးရှင်းသော token usage report (enable via `SHOW_USAGE=1`)
+* ကက်ရှ်လုပ်ထားသော `FoundryLocalManager` + OpenAI client ဖန်တီးခြင်း
+* `chat_once()` ထပ်ကြိုးစားနိုင်သည့် ရွေးချယ်စရာနှင့် အသုံးပြုမှုကို ပြသခြင်းပါသော အကူအညီပေးကိရိယာ
+* ရိုးရှင်းသော token အသုံးပြုမှု အစီရင်ခံခြင်း (မှတစ်ဆင့် ဖွင့်နိုင်သည် `SHOW_USAGE=1`)
 
-ဤသည်သည် duplication ကိုလျှော့ချပြီး local model orchestration အတွက် အကောင်းဆုံးအလေ့အကျင့်များကို အထူးပြထားသည်။
+ဤနည်းဖြင့် ထပ်နေသောကုဒ်ကို လျှော့ချပြီး ထိရောက်သော local မော်ဒယ်များ စီမံညှိနှိုင်းခြင်းအတွက် အကောင်းဆုံးအလေ့အကျင့်များကို ထင်ရှားစေသည်။
 
-## Optional Enhancements (Cross-Session)
+## ရွေးချယ်နိုင်သော တိုးချဲ့မှုများ (စက်ရှင်များတစ်လျှောက်)
 
-| Theme | Enhancement | Sessions | Env / Toggle |
+| အကြောင်းအရာ | တိုးချဲ့မှု | စက်ရှင်များ | ပတ်ဝန်းကျင် / ဖွင့်/ပိတ်ခလုတ် |
 |-------|-------------|----------|--------------|
-| Determinism | Fixed temperature + stable prompt sets | 1–6 | Set `temperature=0`, `top_p=1` |
-| Token Usage Visibility | Consistent cost/efficiency teaching | 1–6 | `SHOW_USAGE=1` |
-| Streaming First Token | Perceived latency metric | 1,3,4,6 | `BENCH_STREAM=1` (benchmark) |
-| Retry Resilience | Handles transient cold-start | All | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Multi-Model Agents | Heterogeneous role specialization | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Adaptive Routing | Intent + cost heuristics | 6 | Extend router with escalation logic |
-| Vector Memory | Long-term semantic recall | 2,5,6 | Integrate FAISS/Chroma embedding index |
-| Trace Export | Auditing & evaluation | 2,5,6 | Append JSON lines per step |
-| Quality Rubrics | Qualitative tracking | 3–6 | Secondary scoring prompts |
-| Smoke Tests | Quick pre-workshop validation | All | `python Workshop/tests/smoke.py` |
+| တိကျသေချာမှု | သတ်မှတ်ထားသော temperature နှင့် တည်ငြိမ်သော prompt အစုများ | 1–6 | သတ်မှတ်ပါ `temperature=0`, `top_p=1` |
+| Token အသုံးပြုမှုကို မြင်နိုင်ခြင်း | တစ်သမတ်တည်းဖြစ်သော ကုန်ကျစရိတ်/ထိရောက်မှုဆိုင်ရာ သင်ကြားမှု | 1–6 | `SHOW_USAGE=1` |
+| ပထမဆုံး token ကို စတင်ထုတ်လွှင့်ခြင်း | ခံစားရသော latency မက်ထရစ် | 1,3,4,6 | `BENCH_STREAM=1` (စံနှုန်းတိုင်းတာမှု) |
+| ပြန်ကြိုးစားနိုင်မှု ခံနိုင်ရည် | ယာယီ cold-start ကို ကိုင်တွယ်နိုင်သည် | အားလုံး | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| မော်ဒယ်များစွာပါ အေးဂျင့်များ | ကွဲပြားသော အခန်းကဏ္ဍ အထူးပြုမှု | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| လိုက်လျောညီထွေ လမ်းကြောင်းရွေးချယ်ခြင်း | ရည်ရွယ်ချက်နှင့် ကုန်ကျစရိတ်အပေါ် အခြေခံသော ခန့်မှန်းချက်များ | 6 | အဆင့်မြှင့်တင်မှုဆိုင်ရာ ယုတ္တိကို ထည့်သွင်း၍ router ကို တိုးချဲ့ပါ |
+| ဗက်တာမှတ်ဉာဏ် | ရေရှည် အဓိပ္ပာယ်ဆိုင်ရာ ပြန်လည်မှတ်မိခြင်း | 2,5,6 | FAISS ကို ပေါင်းစည်းပါ/Chroma embedding အညွှန်း |
+| Trace တင်ပို့မှု | စစ်ဆေးခြင်းနှင့် အကဲဖြတ်ခြင်း | 2,5,6 | အဆင့်တစ်ခုစီအတွက် JSON လိုင်းများ ထပ်ဖြည့်ပါ |
+| အရည်အသွေး အကဲဖြတ်စံများ | အရည်အသွေးဆိုင်ရာ ခြေရာခံခြင်း | 3–6 | ဒုတိယအဆင့် အမှတ်ပေး prompt များ |
+| အခြေခံ လုပ်ဆောင်မှု စမ်းသပ်ချက်များ | အလုပ်ရုံမတိုင်မီ အမြန်အတည်ပြုခြင်း | အားလုံး | `python Workshop/tests/smoke.py` |
 
-### Deterministic Quick Start
+### အမြန်စတင်ရန် တိကျသေချာသောနည်း
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-တူညီသော input များကို ထပ်ခါတလဲလဲ run လုပ်ပါက stable token count များကို မျှော်လင့်ပါ။
+တူညီသော input များကို ထပ်ခါတလဲလဲ ပေးသည့်အခါ token အရေအတွက် တည်ငြိမ်နေမည်ဟု မျှော်လင့်နိုင်သည်။
 
-### RAG Evaluation (Session 2)
+### RAG အကဲဖြတ်ခြင်း (စက်ရှင် ၂)
 
-`rag_eval_ragas.py` ကိုအသုံးပြု၍ tiny synthetic dataset အပေါ် relevancy, faithfulness, နှင့် context precision ကိုတွက်ချက်ပါ:
+ကို အသုံးပြု၍ `rag_eval_ragas.py` သေးငယ်သော ဖန်တီးပြုလုပ်ထားသည့် ဒေတာအစုတစ်ခုတွင် အဖြေ၏ သက်ဆိုင်မှု၊ ယုံကြည်စိတ်ချရမှုနှင့် context တိကျမှုကို တွက်ချက်ပါ-
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-မေးခွန်းများ၊ contexts နှင့် ground truths များပါဝင်သော JSONL ကြီးကိုထည့်သွင်းပြီး Hugging Face `Dataset` သို့ပြောင်းလဲခြင်းဖြင့် တိုးချဲ့ပါ။
+ပိုကြီးသော မေးခွန်း၊ context နှင့် အဖြေမှန်များပါသည့် JSONL ဖိုင်ကို ပေးပြီးနောက် Hugging Face တစ်ခုအဖြစ် ပြောင်းလဲခြင်းဖြင့် တိုးချဲ့ပါ `Dataset`.
 
-## CLI Command Accuracy Appendix
+## CLI ညွှန်ကြားချက်များ၏ တိကျမှု နောက်ဆက်တွဲ
 
-Workshop သည် လက်ရှိ documented / stable Foundry Local CLI commands များကိုသာ အသုံးပြုသည်။
+အလုပ်ရုံဆွေးနွေးပွဲတွင် ရည်ရွယ်ချက်ရှိရှိ လက်ရှိမှတ်တမ်းတင်ထားသော / တည်ငြိမ်သော Foundry Local CLI ညွှန်ကြားချက်များကိုသာ အသုံးပြုသည်။
 
-### Stable Commands Referenced
+### ကိုးကားထားသော တည်ငြိမ်သည့် ညွှန်ကြားချက်များ
 
-| Category | Command | ရည်ရွယ်ချက် |
-|----------|---------|-------------|
-| Core | `foundry --version` | Installed version ကိုပြပါ |
-| Service | `foundry service start` | Local service ကိုစတင်ပါ (auto မဟုတ်ပါက) |
-| Service | `foundry service status` | Service status ကိုပြပါ |
-| Models | `foundry model list` | Catalog / available models များကိုစာရင်းပြုစုပါ |
-| Models | `foundry model download <alias>` | Model weights များကို cache ထဲသို့ download လုပ်ပါ |
-| Models | `foundry model run <alias>` | Model ကို locally launch (load) လုပ်ပါ; `--prompt` နှင့်ပေါင်းစပ်၍ one-shot |
-| Models | `foundry model unload <alias>` / `foundry model stop <alias>` | Model ကို memory မှ unload လုပ်ပါ (supported ဖြစ်ပါက) |
-| Cache | `foundry cache list` | Cached (downloaded) models များကိုစာရင်းပြုစုပါ |
+| အမျိုးအစား | ညွှန်ကြားချက် | ရည်ရွယ်ချက် |
+|----------|---------|---------|
+| အဓိက | `foundry --version` | ထည့်သွင်းထားသော ဗားရှင်းကို ပြသရန် |
+| ဝန်ဆောင်မှု | `foundry server start` | local ဝန်ဆောင်မှုကို စတင်ရန် (အလိုအလျောက် မဖြစ်ပါက) |
+| ဝန်ဆောင်မှု | `foundry server status` | ဝန်ဆောင်မှု အခြေအနေကို ပြသရန် |
+| မော်ဒယ်များ | `foundry model list` | ကတ်တလောက်စာရင်းကို ပြသရန် / ရရှိနိုင်သော မော်ဒယ်များ |
+| မော်ဒယ်များ | `foundry model download <alias>` | မော်ဒယ်အလေးချိန်များကို ကက်ရှ်ထဲသို့ ဒေါင်းလုဒ်လုပ်ရန် |
+| မော်ဒယ်များ | `foundry run <alias>` | မော်ဒယ်တစ်ခုကို လုပ်ဆောင်ရန်၊ လိုအပ်ပါက CLI က ဒေါင်းလုဒ်လုပ်ပေးသည် |
+| မော်ဒယ်များ | `foundry model unload <alias>` | မှတ်ဉာဏ်ထဲမှ မော်ဒယ်တစ်ခုကို ဖယ်ရှားရန် |
+| မော်ဒယ်များ | `foundry complete <model> "<prompt>"` | တစ်ကြိမ်သုံး prompt ပေးပို့ရန် |
+| ဝန်ဆောင်မှု | `foundry server stop` | Foundry Local ဆာဗာကို ရပ်တန့်ရန် |
+| ကက်ရှ် | `foundry cache remove <alias>` | ကက်ရှ်လုပ်ထားသော မော်ဒယ်တစ်ခုကို ဖယ်ရှားရန် |
+| ကက်ရှ် | `foundry cache list` | ကက်ရှ်လုပ်ထားသည်များကို စာရင်းပြရန် (ဒေါင်းလုဒ်လုပ်ထားသော) မော်ဒယ်များ |
 
-### One‑Shot Prompt Pattern
+### တစ်ကြိမ်သုံး Prompt ပုံစံ
 
-`model chat` subcommand ကိုမသုံးတော့ဘဲ:
+အသုံးမပြုတော့သည့် `model chat` subcommand အစား အောက်ပါအတိုင်း အသုံးပြုပါ-
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-ဤသည်သည် prompt/response cycle တစ်ခုကို run လုပ်ပြီးထွက်သွားသည်။
+၎င်းသည် prompt တစ်ခုတည်းနှင့်/တုံ့ပြန်မှုစက်ဝန်းကို လုပ်ဆောင်ပြီးနောက် ထွက်သည်။
 
-### Removed / Avoided Patterns
+### ဖယ်ရှားထားသော / ရှောင်ကြဉ်ရမည့် ပုံစံများ
 
-| Deprecated / Undocumented | Replacement / Guidance |
+| အသုံးမပြုတော့သော / မှတ်တမ်းတင်မထားသော | အစားထိုးနည်း / လမ်းညွှန်ချက် |
 |---------------------------|------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Plain `foundry model list` + recent activity / logs ကိုအသုံးပြုပါ |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Benchmark Python script + OS tools (Task Manager / `nvidia-smi`) ကိုအသုံးပြုပါ |
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | ရိုးရိုး `foundry model list` |
+| `foundry model list --cached` | ကို အသုံးပြုပါ `foundry cache list` |
+| `foundry model stats <model>` | စံနှုန်းတိုင်းတာရေး Python စခရစ်နှင့် OS ကိရိယာများကို အသုံးပြုပါ (Task Manager / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Benchmarking & Telemetry
+### စံနှုန်းတိုင်းတာခြင်းနှင့် တယ်လီမက်ထရီ
 
-- Latency, p95, tokens/sec: `samples/session03/benchmark_oss_models.py`
-- First-token latency (streaming): `BENCH_STREAM=1` ကို set လုပ်ပါ
-- Resource usage: OS monitors (Task Manager, Activity Monitor, `nvidia-smi`).
+- Latency၊ p95၊ တစ်စက္ကန့်လျှင် token/စက္ကန့်: `samples/session03/benchmark_oss_models.py`
+- ပထမဆုံး token ရောက်လာချိန်အထိ latency (ထုတ်လွှင့်မှု): သတ်မှတ်ပါ `BENCH_STREAM=1`
+- ရင်းမြစ်အသုံးပြုမှု: OS စောင့်ကြည့်ကိရိယာများ (Task Manager၊ Activity Monitor၊ `nvidia-smi`).
 
-CLI telemetry commands အသစ်များ upstream တွင် stable ဖြစ်လာသည်နှင့်အညီ session markdown များကို အနည်းငယ်ပြင်ဆင်ပြီး ထည့်သွင်းနိုင်သည်။
+အထက်ပိုင်းတွင် CLI တယ်လီမက်ထရီ ညွှန်ကြားချက်အသစ်များ တည်ငြိမ်လာသည်နှင့်အမျှ စက်ရှင် markdown ဖိုင်များကို အနည်းငယ်သာ ပြင်ဆင်၍ ၎င်းတို့ကို ထည့်သွင်းနိုင်သည်။
 
-### Automated Lint Guard
+### အလိုအလျောက် Lint ကာကွယ်စစ်ဆေးမှု
 
-Automated linter သည် markdown ဖိုင်များ၏ fenced code blocks အတွင်း deprecated CLI patterns များပြန်လည်ထည့်သွင်းခြင်းကိုတားဆီးသည်:
+အလိုအလျောက် linter တစ်ခုက markdown ဖိုင်များ၏ fenced code block များအတွင်း အသုံးမပြုတော့သော CLI ပုံစံများ ပြန်လည်ပါဝင်လာခြင်းကို တားဆီးပေးသည်-
 
-Script: `Workshop/scripts/lint_markdown_cli.py`
+စခရစ်: `Workshop/scripts/lint_markdown_cli.py`
 
-Deprecated patterns များကို code fences အတွင်းတွင် block လုပ်သည်။
+code fence များအတွင်းရှိ အသုံးမပြုတော့သော ပုံစံများကို ပိတ်ပင်ထားသည်။
 
-အကြံပြုထားသောအစားထိုးများ:
-| Deprecated | Replacement |
+အကြံပြုထားသော အစားထိုးနည်းများ:
+| အသုံးမပြုတော့သော | အစားထိုးနည်း |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Benchmark script + system tools |
+| `model stats` | စံနှုန်းတိုင်းတာရေး စခရစ် + စနစ်ကိရိယာများ |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
-Local တွင် run လုပ်ပါ:
+local တွင် လုပ်ဆောင်ရန်:
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` သည် push & PR တစ်ခုစီတွင် run လုပ်သည်။
+GitHub Action: `.github/workflows/markdown-cli-lint.yml` push နှင့် PR တိုင်းတွင် လုပ်ဆောင်သည်။
 
-Optional pre-commit hook:
+ရွေးချယ်နိုင်သော pre-commit hook:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Quick CLI → SDK Migration Table
+## CLI → SDK သို့ အမြန်ပြောင်းရွှေ့ရန် ဇယား
 
-| Task | CLI One-Liner | SDK (Python) Equivalent | Notes |
+| လုပ်ဆောင်ချက် | CLI တစ်ကြောင်းတည်းသော ညွှန်ကြားချက် | SDK (Python) ညီမျှသောနည်း | မှတ်ချက်များ |
 |------|---------------|-------------------------|-------|
-| Run a model once (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK သည် service & caching ကို auto bootstrap လုပ်သည် |
-| Download (cache) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager သည် alias များသည် builds များစွာကို map လုပ်ပါက အကောင်းဆုံး variant ကိုရွေးချယ်သည် |
-| List catalog | `foundry model list` | `# use manager for each alias or maintain known list` | CLI သည် aggregate လုပ်သည်; SDK သည်လက်ရှိတွင် per-alias instantiation |
-| List cached models | `foundry cache list` | `manager.list_cached_models()` | Manager init (alias မည်သည့်အရာမဆို) ပြုလုပ်ပြီးနောက် |
-| Get endpoint URL | (implicit) | `manager.endpoint` | OpenAI-compatible client ဖန်တီးရန်အသုံးပြုသည် |
-| Warm a model | `foundry model run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities သည် initial cold latency warmup ကို handle လုပ်သည် |
-| Measure latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (or new exporter script) | Consistent metrics အတွက် script ကို prefer လုပ်ပါ |
-| Stop / unload model | `foundry model unload <alias>` | (Not exposed – restart service / process) | Workshop flow အတွက် typically မလိုအပ်ပါ |
-| Retrieve token usage | (view output) | `resp.usage.total_tokens` | Backend သည် usage object ကို return ပြုလုပ်ပါကပေးထားသည် |
+| မော်ဒယ်တစ်ခုကို တစ်ကြိမ်လုပ်ဆောင်ရန် (prompt) | `foundry complete qwen3-0.6b "Hello"` | စတင်ပြင်ဆင်ပါ `FoundryLocalManager` နှင့် `Configuration`ကို အသုံးပြုပါ `manager.catalog.get_model("qwen3-0.6b")`၊ ဒေါင်းလုဒ်လုပ်ပါ/တင်ပြီး ၎င်းကို ခေါ်ပါ `manager.start_web_service()`၊ ထို့နောက် အသုံးပြုပါ `manager.urls[0] + "/v1"` | SDK 2.5.0 singleton နှင့် ရွေးချယ်နိုင်သော web ဝန်ဆောင်မှုပုံစံ |
+| ဒေါင်းလုဒ်လုပ်ရန် (ကက်ရှ်) မော်ဒယ် | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | SDK ကတ်တလောက်မှ မော်ဒယ်ကို ရှာဖွေသတ်မှတ်ပါ |
+| ကတ်တလောက်စာရင်းကို ပြသရန် | `foundry model list` | `# use manager for each alias or maintain known list` | CLI က အားလုံးကို ပေါင်းစည်းပြသသည်၊ SDK တွင် လက်ရှိ alias တစ်ခုစီအလိုက် instantiation လုပ်ရသည် |
+| ကက်ရှ်လုပ်ထားသော မော်ဒယ်များကို စာရင်းပြရန် | `foundry cache list` | ဒေါင်းလုဒ်လုပ်ထားသော မော်ဒယ်များကို စစ်ဆေးရန် Foundry Local CLI ကို အသုံးပြုပါ | SDK 2.5.0 သည် မော်ဒယ်များကို ကတ်တလောက်မှတစ်ဆင့် စီမံခန့်ခွဲသည် |
+| endpoint URL ကို ရယူရန် | (အလိုအလျောက် သတ်မှတ်သည်) | `manager.urls[0] + "/v1"` | ရွေးချယ်နိုင်သော web ဝန်ဆောင်မှုကို ပြင်ဆင်သတ်မှတ်ရန် လိုအပ်သည် |
+| မော်ဒယ်တစ်ခုကို ကြိုတင်နွေးထွေးစွာ ပြင်ဆင်ရန် | `foundry run <alias>` ထို့နောက် ပထမဆုံး prompt | `chat_once(alias, messages=[...])` (အသုံးဝင်ကိရိယာ) | အသုံးဝင်ကိရိယာများက အစပိုင်း cold latency ကို လျှော့ချရန် ကြိုတင်နွေးထွေးစေသည် |
+| latency ကို တိုင်းတာရန် | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (သို့မဟုတ် exporter စခရစ်အသစ်) | မက်ထရစ်များ တစ်သမတ်တည်းဖြစ်စေရန် စခရစ်ကို ဦးစားပေးပါ |
+| ရပ်ရန် / မော်ဒယ်ကို unload လုပ်ရန် | `foundry model unload <alias>` | (မရရှိနိုင်ပါ – ဝန်ဆောင်မှု / လုပ်ငန်းစဉ်ကို ပြန်လည်စတင်ပါ) | အလုပ်ရုံဆွေးနွေးပွဲ လုပ်ငန်းစဉ်တွင် ပုံမှန်အားဖြင့် မလိုအပ်ပါ |
+| token အသုံးပြုမှုကို ရယူရန် | (ရလဒ်ကို ကြည့်ရန်) | `resp.usage.total_tokens` | နောက်ခံစနစ်က usage object ပြန်ပေးပါက ပေးထားသည် |
 
-## Benchmark Markdown Export
+## စံနှုန်းတိုင်းတာမှုကို Markdown အဖြစ် တင်ပို့ခြင်း
 
-`Workshop/scripts/export_benchmark_markdown.py` script ကိုအသုံးပြု၍ fresh benchmark ကို run လုပ်ပြီး GitHub-friendly Markdown table နှင့် raw JSON ကိုထုတ်ပေးပါ။
+စခရစ်ကို အသုံးပြု၍ `Workshop/scripts/export_benchmark_markdown.py` စံနှုန်းတိုင်းတာမှုအသစ်ကို လုပ်ဆောင်ပါ (နှင့် တူညီသော ယုတ္တိကို အသုံးပြုပြီး `samples/session03/benchmark_oss_models.py`) GitHub တွင် အသုံးပြုရလွယ်ကူသော Markdown ဇယားနှင့် raw JSON ကို ထုတ်ပေးပါ။
 
-### Example
+### ဥပမာ
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-Generated files:
-| File | Contents |
+ထုတ်ပေးထားသော ဖိုင်များ:
+| ဖိုင် | အကြောင်းအရာများ |
 |------|----------|
-| `benchmark_report.md` | Markdown table + interpretation hints |
-| `benchmark_report.json` | Raw metrics array (for diffing / trend tracking) |
+| `benchmark_report.md` | Markdown ဇယား + အဓိပ္ပာယ်ဖော်ရန် အရိပ်အမြွက်များ |
+| `benchmark_report.json` | မူရင်း မက်ထရစ်အစု (ကွဲပြားချက်များကို နှိုင်းယှဉ်ရန် / လမ်းကြောင်းပြောင်းလဲမှုကို ခြေရာခံရန်) |
 
-Environment တွင် `BENCH_STREAM=1` ကို set လုပ်၍ first-token latency ကိုထည့်သွင်းပါ (supported ဖြစ်ပါက)။
+သတ်မှတ်ပါ `BENCH_STREAM=1` ပံ့ပိုးထားပါက ပထမဆုံး token latency ပါဝင်စေရန် ပတ်ဝန်းကျင်တွင်
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

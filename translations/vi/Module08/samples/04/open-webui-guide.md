@@ -1,21 +1,21 @@
-# Hướng Dẫn Tích Hợp Open WebUI + Foundry Local
+# Hướng dẫn tích hợp Open WebUI + Foundry Local
 
-Hướng dẫn này chỉ cách kết nối Open WebUI với Microsoft Foundry Local để tạo giao diện chuyên nghiệp giống ChatGPT, sử dụng các mô hình AI cục bộ của bạn.
+Hướng dẫn này trình bày cách kết nối Open WebUI với Microsoft Foundry Local để có giao diện chuyên nghiệp tương tự ChatGPT, chạy bằng các mô hình AI cục bộ của bạn.
 
-## Tổng Quan
+## Tổng quan
 
-Open WebUI cung cấp giao diện chat hiện đại, thân thiện với người dùng, có thể kết nối với bất kỳ API tương thích OpenAI nào. Khi kết nối với Foundry Local, bạn sẽ có:
+Open WebUI cung cấp giao diện trò chuyện hiện đại, thân thiện với người dùng và có thể kết nối với mọi API tương thích với OpenAI. Khi kết nối với Foundry Local, bạn sẽ có:
 
-- **Giao diện chuyên nghiệp**: Giao diện giống ChatGPT với thiết kế hiện đại
-- **Bảo mật cục bộ**: Tất cả xử lý diễn ra trên thiết bị của bạn
+- **Giao diện chuyên nghiệp**: Giao diện tương tự ChatGPT với thiết kế hiện đại
+- **Bảo mật cục bộ**: Mọi hoạt động xử lý đều diễn ra trên thiết bị của bạn
 - **Chuyển đổi mô hình**: Dễ dàng chuyển đổi giữa các mô hình cục bộ khác nhau
-- **Lịch sử hội thoại**: Lưu trữ lịch sử chat và ngữ cảnh
-- **Tải lên tệp**: Phân tích tài liệu và xử lý tệp
-- **Nhân vật tùy chỉnh**: Tùy chỉnh lời nhắc hệ thống và vai trò
+- **Lịch sử hội thoại**: Lịch sử trò chuyện và ngữ cảnh được lưu liên tục
+- **Tải tệp lên**: Khả năng phân tích tài liệu và xử lý tệp
+- **Tùy chỉnh vai trò**: Tùy chỉnh lời nhắc hệ thống và vai trò
 
-## Yêu Cầu
+## Điều kiện tiên quyết
 
-### Phần Mềm Cần Thiết
+### Phần mềm cần thiết
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### Tải Mô Hình
+### Tải mô hình
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Cài Đặt Nhanh (Khuyến Nghị)
+## Thiết lập nhanh (Được đề xuất)
 
-### Bước 1: Chạy Open WebUI với Docker
+### Bước 1: Chạy Open WebUI bằng Docker
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,49 +64,49 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Bước 2: Cài Đặt Ban Đầu
+### Bước 2: Thiết lập ban đầu
 
-1. **Mở Trình Duyệt**: Truy cập `http://localhost:3000`
-2. **Tạo Tài Khoản**: Thiết lập người dùng admin (người dùng đầu tiên sẽ trở thành admin)
-3. **Xác Minh Kết Nối**: Các mô hình sẽ tự động xuất hiện trong danh sách thả xuống
+1. **Mở trình duyệt**: Truy cập `http://localhost:3000`
+2. **Tạo tài khoản**: Thiết lập người dùng quản trị (người dùng đầu tiên sẽ trở thành quản trị viên)
+3. **Xác minh kết nối**: Các mô hình sẽ tự động xuất hiện trong danh sách thả xuống
 
-### Bước 3: Kiểm Tra Kết Nối
+### Bước 3: Kiểm tra kết nối
 
-1. Chọn mô hình từ danh sách thả xuống (ví dụ: "phi-4-mini")
-2. Nhập tin nhắn thử nghiệm: "Xin chào! Bạn có thể giới thiệu về mình không?"
-3. Bạn sẽ thấy phản hồi trực tuyến từ mô hình cục bộ của mình
+1. Chọn mô hình của bạn trong danh sách thả xuống (ví dụ: "qwen3-0.6b")
+2. Nhập tin nhắn thử nghiệm: "Xin chào! Bạn có thể tự giới thiệu không?"
+3. Bạn sẽ thấy phản hồi truyền trực tiếp từ mô hình cục bộ
 
-## Cấu Hình Nâng Cao
+## Cấu hình nâng cao
 
-### Biến Môi Trường
+### Biến môi trường
 
-| Biến | Mục Đích | Mặc Định | Ví Dụ |
-|------|----------|----------|-------|
-| `OPENAI_API_BASE_URL` | Endpoint Foundry Local | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API key (yêu cầu nhưng không sử dụng cục bộ) | - | `foundry-local-key` |
+| Biến | Mục đích | Mặc định | Ví dụ |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Điểm cuối Foundry Local | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | Khóa API (bắt buộc nhưng không được sử dụng cục bộ) | - | `foundry-local-key` |
 | `WEBUI_SECRET_KEY` | Khóa mã hóa phiên | tự động tạo | `your-secret-key` |
 | `ENABLE_SIGNUP` | Cho phép đăng ký người dùng mới | `True` | `False` |
 
-### Cấu Hình Thủ Công (Thay Thế)
+### Cấu hình thủ công (Phương án thay thế)
 
-Nếu biến môi trường không hoạt động, cấu hình thủ công:
+Nếu biến môi trường không hoạt động, hãy cấu hình thủ công:
 
-1. **Mở Cài Đặt**: Nhấp vào biểu tượng bánh răng
-2. **Đi Đến Kết Nối**: Cài đặt → Kết nối → OpenAI
-3. **Thiết Lập Chi Tiết API**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
-   - API Key: `foundry-local-key` (bất kỳ giá trị nào cũng được)
-4. **Lưu và Kiểm Tra**: Nhấp "Lưu" rồi kiểm tra với một mô hình
+1. **Mở Cài đặt**: Nhấp vào Cài đặt (biểu tượng bánh răng)
+2. **Đi tới Connections**: Cài đặt → Connections → OpenAI
+3. **Thiết lập thông tin API**:
+   - URL cơ sở API: `http://host.docker.internal:<port>/v1`
+   - Khóa API: `foundry-local-key` (giá trị bất kỳ đều dùng được)
+4. **Lưu và kiểm tra**: Nhấp vào "Lưu", sau đó kiểm tra bằng một mô hình
 
-### Lưu Trữ Dữ Liệu Bền Vững
+### Lưu trữ dữ liệu liên tục
 
-Để lưu trữ hội thoại và cài đặt:
+Để lưu lại các cuộc trò chuyện và cài đặt:
 
 ```cmd
 # Windows - Create data directory
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Xử Lý Sự Cố
+## Khắc phục sự cố
 
-### Vấn Đề Kết Nối
+### Sự cố kết nối
 
-**Vấn Đề**: "Connection refused" hoặc không tải được mô hình
+**Sự cố**: "Kết nối bị từ chối" hoặc không tải được mô hình
 
-**Giải Pháp**:
+**Giải pháp**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -144,63 +144,63 @@ docker logs open-webui
 docker restart open-webui
 ```
 
-### Mô Hình Không Xuất Hiện
+### Mô hình không xuất hiện
 
-**Vấn Đề**: Open WebUI không hiển thị mô hình trong danh sách thả xuống
+**Sự cố**: Open WebUI không hiển thị mô hình nào trong danh sách thả xuống
 
-**Các Bước Gỡ Lỗi**:
+**Các bước gỡ lỗi**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Khắc Phục**: Đảm bảo mô hình được tải đúng cách:
+**Khắc phục**: Đảm bảo mô hình đã được tải đúng cách:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Vấn Đề Mạng Docker
+### Sự cố mạng Docker
 
-**Vấn Đề**: `host.docker.internal` không hoạt động
+**Sự cố**: `host.docker.internal` không phân giải được
 
-**Giải Pháp Windows**:
+**Giải pháp cho Windows**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Thay Thế**: Tìm IP của máy:
+**Phương án thay thế**: Tìm địa chỉ IP của máy bạn:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### Vấn Đề Hiệu Suất
+### Sự cố hiệu năng
 
-**Phản Hồi Chậm**:
-1. Kiểm tra mô hình có sử dụng tăng tốc GPU: `foundry service ps`
-2. Xác minh tài nguyên hệ thống đủ (RAM/bộ nhớ GPU)
-3. Cân nhắc sử dụng mô hình nhỏ hơn để thử nghiệm
+**Phản hồi chậm**:
+1. Kiểm tra xem mô hình có đang sử dụng khả năng tăng tốc GPU hay không: `foundry model ls`
+2. Xác minh tài nguyên hệ thống có đủ hay không (RAM/bộ nhớ GPU)
+3. Cân nhắc dùng mô hình nhỏ hơn để kiểm tra
 
-**Vấn Đề Bộ Nhớ**:
+**Sự cố bộ nhớ**:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -209,60 +209,60 @@ docker stats open-webui
 docker restart open-webui
 ```
 
-## Hướng Dẫn Sử Dụng
+## Hướng dẫn sử dụng
 
-### Chat Cơ Bản
+### Trò chuyện cơ bản
 
-1. **Chọn Mô Hình**: Chọn từ danh sách thả xuống (hiển thị các mô hình Foundry Local)
-2. **Nhập Tin Nhắn**: Sử dụng ô nhập văn bản ở dưới cùng
-3. **Gửi**: Nhấn Enter hoặc nhấp nút Gửi
-4. **Xem Phản Hồi**: Xem phản hồi trực tuyến theo thời gian thực
+1. **Chọn mô hình**: Chọn trong danh sách thả xuống (hiển thị các mô hình Foundry Local)
+2. **Nhập tin nhắn**: Sử dụng ô nhập văn bản ở phía dưới
+3. **Gửi**: Nhấn Enter hoặc nhấp vào nút Gửi
+4. **Xem phản hồi**: Xem phản hồi truyền trực tiếp theo thời gian thực
 
-### Tính Năng Nâng Cao
+### Tính năng nâng cao
 
-**Tải Lên Tệp**:
+**Tải tệp lên**:
 1. Nhấp vào biểu tượng kẹp giấy
-2. Tải lên tài liệu (PDF, TXT, v.v.)
+2. Tải tài liệu lên (PDF, TXT, v.v.)
 3. Đặt câu hỏi về nội dung
 4. Mô hình sẽ phân tích và phản hồi dựa trên tài liệu
 
-**Lời Nhắc Hệ Thống Tùy Chỉnh**:
+**Lời nhắc hệ thống tùy chỉnh**:
 1. Cài đặt → Cá nhân hóa
-2. Thiết lập lời nhắc hệ thống tùy chỉnh
-3. Tạo tính cách/hành vi AI nhất quán
+2. Đặt lời nhắc hệ thống tùy chỉnh
+3. Tạo ra tính cách AI nhất quán/và hành vi
 
-**Quản Lý Hội Thoại**:
-- **Chat Mới**: Nhấp vào "+" để bắt đầu hội thoại mới
-- **Lịch Sử Chat**: Truy cập các hội thoại trước từ thanh bên
-- **Xuất**: Tải xuống lịch sử chat dưới dạng văn bản/JSON
+**Quản lý hội thoại**:
+- **Cuộc trò chuyện mới**: Nhấp vào "+" để bắt đầu cuộc trò chuyện mới
+- **Lịch sử trò chuyện**: Truy cập các cuộc trò chuyện trước đây từ thanh bên
+- **Xuất**: Tải lịch sử trò chuyện xuống dưới dạng văn bản/JSON
 
-**So Sánh Mô Hình**:
-1. Mở nhiều tab trình duyệt đến cùng Open WebUI
-2. Chọn các mô hình khác nhau trong mỗi tab
-3. So sánh phản hồi với cùng lời nhắc
+**So sánh mô hình**:
+1. Mở nhiều thẻ trình duyệt cùng truy cập một Open WebUI
+2. Chọn các mô hình khác nhau trong từng thẻ
+3. So sánh phản hồi cho cùng một lời nhắc
 
-### Mẫu Tích Hợp
+### Các mẫu tích hợp
 
-**Quy Trình Phát Triển**:
+**Quy trình phát triển**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## Triển Khai Sản Xuất
+## Triển khai môi trường sản xuất
 
-### Cài Đặt Bảo Mật
+### Thiết lập bảo mật
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Cài Đặt Nhiều Người Dùng
+### Thiết lập nhiều người dùng
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Giám Sát và Ghi Log
+### Giám sát và ghi nhật ký
 
 ```cmd
 # View real-time logs
@@ -309,7 +309,7 @@ docker stats open-webui
 docker inspect open-webui | grep -i health
 ```
 
-## Dọn Dẹp
+## Dọn dẹp
 
 ```cmd
 # Stop Open WebUI
@@ -325,28 +325,32 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## Các Bước Tiếp Theo
+## Các bước tiếp theo
 
-### Ý Tưởng Nâng Cấp
+### Ý tưởng cải tiến
 
-1. **Mô Hình Tùy Chỉnh**: Thêm các mô hình được tinh chỉnh của bạn vào Foundry Local
-2. **Tích Hợp API**: Kết nối với các API bên ngoài qua chức năng Open WebUI
-3. **Xử Lý Tài Liệu**: Thiết lập các pipeline RAG nâng cao
-4. **Đa Phương Thức**: Cấu hình mô hình thị giác để phân tích hình ảnh
+1. **Mô hình tùy chỉnh**: Thêm các mô hình đã tinh chỉnh của riêng bạn vào Foundry Local
+2. **Tích hợp API**: Kết nối với các API bên ngoài thông qua các hàm Open WebUI
+3. **Xử lý tài liệu**: Thiết lập các quy trình RAG nâng cao
+4. **Đa phương thức**: Cấu hình mô hình thị giác để phân tích hình ảnh
 
-### Cân Nhắc Về Quy Mô
+### Các yếu tố cần cân nhắc khi mở rộng quy mô
 
-- **Cân Bằng Tải**: Nhiều instance Foundry Local sau proxy ngược
-- **Định Tuyến Mô Hình**: Các mô hình khác nhau cho các trường hợp sử dụng khác nhau
-- **Quản Lý Tài Nguyên**: Tối ưu hóa bộ nhớ GPU cho người dùng đồng thời
-- **Chiến Lược Sao Lưu**: Sao lưu thường xuyên dữ liệu hội thoại và cấu hình
+- **Cân bằng tải**: Nhiều phiên bản Foundry Local nằm sau proxy ngược
+- **Định tuyến mô hình**: Các mô hình khác nhau cho từng trường hợp sử dụng
+- **Quản lý tài nguyên**: Tối ưu hóa bộ nhớ GPU cho nhiều người dùng đồng thời
+- **Chiến lược sao lưu**: Sao lưu thường xuyên dữ liệu hội thoại và cấu hình
 
-## Tài Liệu Tham Khảo
+## Tài liệu tham khảo
 
-- [Open WebUI Documentation](https://docs.openwebui.com/)
-- [Open WebUI GitHub Repository](https://github.com/open-webui/open-webui)
-- [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Docker Installation Guide](https://docs.docker.com/get-docker/)
+- [Tài liệu Open WebUI](https://docs.openwebui.com/)
+- [Kho lưu trữ GitHub của Open WebUI](https://github.com/open-webui/open-webui)
+- [Tài liệu Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Hướng dẫn cài đặt Docker](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

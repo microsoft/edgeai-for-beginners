@@ -1,74 +1,76 @@
-# Luku 03: Pienten kielimallien (SLM) käyttöönotto
+# Luku 03: Pienten kielimallien käyttöönotto (SLM:t)
 
-Tämä kattava luku käsittelee pienten kielimallien (SLM) käyttöönoton koko elinkaarta, sisältäen teoreettiset perusteet, käytännön toteutusstrategiat ja tuotantovalmiit konttipohjaiset ratkaisut. Luku on jaettu kolmeen edistyvään osioon, jotka vievät lukijan peruskäsitteistä kehittyneisiin käyttöönoton skenaarioihin.
+Tässä kattavassa luvussa tarkastellaan pienten kielimallien koko elinkaarta (SLM:ien) käyttöönotossa: mukana ovat teoreettiset perusteet, käytännön toteutusstrategiat ja tuotantovalmiit kontitettuihin ympäristöihin perustuvat ratkaisut. Luku jakautuu kolmeen etenevään osioon, jotka johdattavat lukijan peruskäsitteistä edistyneisiin käyttöönottoskenaarioihin.
 
 ## Luvun rakenne ja oppimispolku
 
-### **[Osa 1: SLM:n edistynyt oppiminen - perusteet ja optimointi](./01.SLMAdvancedLearning.md)**
-Ensimmäinen osa luo teoreettisen pohjan pienten kielimallien ymmärtämiselle ja niiden strategiselle merkitykselle edge AI -ratkaisuissa. Tämä osa käsittelee:
+### **[Osio 1: SLM:ien edistynyt oppiminen – perusteet ja optimointi](./01.SLMAdvancedLearning.md)**
+Ensimmäisessä osiossa luodaan teoreettinen perusta pienten kielimallien ja niiden strategisen merkityksen ymmärtämiselle reunalaskennan tekoälysovelluksissa. Osiossa käsitellään seuraavia aiheita:
 
-- **Parametrien luokittelukehys**: Yksityiskohtainen tarkastelu SLM-luokista, kuten Micro SLM:t (100M-1.4B parametriä) ja Medium SLM:t (14B-30B parametriä), keskittyen malleihin kuten Phi-4-mini-3.8B, Qwen3-sarja ja Google Gemma3, mukaan lukien laitteistovaatimukset ja muistinkäytön analyysi kullekin mallitasolle
-- **Edistyneet optimointitekniikat**: Laaja käsittely kvantisointimenetelmistä, kuten Llama.cpp, Microsoft Olive ja Apple MLX -kehykset, mukaan lukien huipputason BitNET 1-bittinen kvantisointi käytännön koodiesimerkeillä, jotka näyttävät kvantisointiputket ja vertailutulokset
-- **Mallien hankintastrategiat**: Syvällinen analyysi Hugging Face -ekosysteemistä ja Azure AI Foundry Model Catalogista yritystason SLM-käyttöönottoa varten, sisältäen koodiesimerkkejä ohjelmalliseen mallien lataamiseen, validointiin ja formaattimuunnokseen
-- **Kehittäjä-API:t**: Koodiesimerkkejä Pythonilla, C++:lla ja C#:lla, jotka näyttävät, miten malleja ladataan, suoritetaan inferenssiä ja integroidaan suosittuihin kehyksiin, kuten PyTorch, TensorFlow ja ONNX Runtime
+- **Parametrien luokittelukehys**: SLM-luokkien yksityiskohtainen tarkastelu mikro-SLM:istä (100 miljoonaa–1,4 miljardia parametria) keskikokoisiin SLM:iin (14–30 miljardia parametria), keskittyen erityisesti Phi-4-mini-3.8B-, Qwen3-sarjan ja Google Gemma3 -malleihin sekä kunkin malliluokan laitteistovaatimuksiin ja muistinkulutuksen analysointiin
+- **Edistyneet optimointitekniikat**: Kattava katsaus kvantisointimenetelmiin, joissa käytetään Llama.cpp-, Microsoft Olive- ja Apple MLX -kehyksiä. Mukana on myös huippuluokan BitNETin 1-bittinen kvantisointi sekä käytännön koodiesimerkkejä kvantisointiputkista ja vertailutestien tuloksista
+- **Mallien hankintastrategiat**: Perusteellinen analyysi Hugging Face -ekosysteemistä ja Azure AI Foundry Model Catalogista yritystason SLM-käyttöönottoa varten sekä koodiesimerkkejä mallien ohjelmalliseen lataamiseen, validointiin ja formaattimuunnoksiin
+- **Kehittäjien ohjelmointirajapinnat**: Koodiesimerkkejä Pythonilla, C++:lla ja C:llä# joista käy ilmi, miten malleja ladataan, päättelyä suoritetaan ja malleja integroidaan suosittuihin kehyksiin, kuten PyTorchiin, TensorFlow’hun ja ONNX Runtimeen
 
-Tämä perustavanlaatuinen osa korostaa operatiivisen tehokkuuden, käyttöönoton joustavuuden ja kustannustehokkuuden tasapainoa, joka tekee SLM:stä ihanteellisen edge-laskentaskenaarioihin, sisältäen käytännön koodiesimerkkejä, joita kehittäjät voivat suoraan hyödyntää projekteissaan.
+Tässä perustavassa osiossa painotetaan toiminnan tehokkuuden, käyttöönoton joustavuuden ja kustannustehokkuuden tasapainoa, jonka ansiosta SLM:t soveltuvat erinomaisesti reunalaskennan skenaarioihin. Mukana on käytännön koodiesimerkkejä, joita kehittäjät voivat ottaa suoraan käyttöön projekteissaan.
 
-### **[Osa 2: Paikallinen ympäristökäyttöönotto - yksityisyyttä korostavat ratkaisut](./02.DeployingSLMinLocalEnv.md)**
-Toinen osa siirtyy teoriasta käytännön toteutukseen, keskittyen paikallisiin käyttöönoton strategioihin, jotka painottavat datan suvereniteettia ja operatiivista riippumattomuutta. Keskeiset aiheet sisältävät:
+### **[Osio 2: Käyttöönotto paikallisessa ympäristössä – yksityisyys etusijalla](./02.DeployingSLMinLocalEnv.md)**
+Toisessa osiossa siirrytään teoriasta käytännön toteutukseen ja keskitytään paikallisen käyttöönoton strategioihin, joissa tietojen hallinta ja toiminnan riippumattomuus ovat etusijalla. Keskeisiä aiheita ovat:
 
-- **Ollama Universal Platform**: Kattava tarkastelu alustojen välisestä käyttöönotosta, painottaen kehittäjäystävällisiä työnkulkuja, mallien elinkaaren hallintaa ja räätälöintiä Modelfiles-tiedostojen avulla, sisältäen täydelliset REST API -integraatioesimerkit ja CLI-automaatioskriptit
-- **Microsoft Foundry Local**: Yritystason käyttöönoton ratkaisut ONNX-pohjaisella optimoinnilla, Windows ML -integraatiolla ja kattavilla tietoturvaominaisuuksilla, sisältäen C#- ja Python-koodiesimerkkejä natiivisovellusten integrointiin
-- **Vertailuanalyysi**: Yksityiskohtainen kehysten vertailu, joka kattaa teknisen arkkitehtuurin, suorituskykyominaisuudet ja käyttötapausoptimoinnin ohjeet, sisältäen vertailukoodin inferenssinopeuden ja muistinkäytön arviointiin eri laitteistoilla
-- **API-integraatio**: Esimerkkisovelluksia, jotka näyttävät, miten rakentaa verkkopalveluita, chat-sovelluksia ja datankäsittelyputkia paikallisia SLM-käyttöönottoja hyödyntäen, sisältäen koodiesimerkkejä Node.js:llä, Python Flask/FastAPI:lla ja ASP.NET Corella
-- **Testauskehykset**: Automatisoidut testauslähestymistavat mallien laadunvarmistukseen, sisältäen yksikkö- ja integraatiotestiesimerkkejä SLM-toteutuksille
+- **Ollama – yleiskäyttöinen alusta**: Kattava katsaus eri alustojen väliseen käyttöönottoon. Painopisteenä ovat kehittäjäystävälliset työnkulut, mallien elinkaaren hallinta ja mukauttaminen Modelfiles-tiedostojen avulla. Mukana on täydellisiä REST API -integraatioesimerkkejä ja CLI-automaatioskriptejä
+- **Microsoft Foundry Local**: Yritystason käyttöönottoratkaisut, joissa hyödynnetään ONNX-optimointia, Windows ML -integraatiota ja kattavia suojausominaisuuksia sekä C# - ja Python-koodiesimerkkejä sovellusten natiiviin integrointiin
+- **Vertaileva analyysi**: Yksityiskohtainen vertailu kehyksistä, niiden teknisestä arkkitehtuurista ja suorituskykyominaisuuksista sekä ohjeet optimointiin eri käyttötapauksissa. Mukana on vertailutestikoodia päättelyn nopeuden ja muistinkäytön arviointiin eri laitteistoilla
+- **API-integraatio**: Esimerkkisovelluksia, jotka havainnollistavat verkkopalveluiden, keskustelusovellusten ja tietojenkäsittelyputkien rakentamista paikallisten SLM-käyttöönottojen avulla. Mukana on koodiesimerkkejä Node.js:llä ja Python Flaskilla/sekä FastAPIlla ja ASP.NET Corella
+- **Testauskehykset**: Automaattiset testausmenetelmät mallien laadunvarmistukseen, mukaan lukien SLM-toteutusten yksikkö- ja integraatiotestiesimerkit
 
-Tämä osa tarjoaa käytännön ohjeita organisaatioille, jotka haluavat toteuttaa yksityisyyttä suojelevia AI-ratkaisuja samalla säilyttäen täyden hallinnan käyttöönottoympäristöstään, sisältäen valmiita koodiesimerkkejä, joita kehittäjät voivat mukauttaa omiin tarpeisiinsa.
+Tässä osiossa annetaan käytännön ohjeita organisaatioille, jotka haluavat toteuttaa yksityisyyttä suojaavia tekoälyratkaisuja ja säilyttää samalla täyden hallinnan käyttöympäristöönsä. Mukana on valmiita koodiesimerkkejä, joita kehittäjät voivat mukauttaa omiin tarpeisiinsa.
 
-### **[Osa 3: Konttipohjainen pilvikäyttöönotto - tuotantomittakaavan ratkaisut](./03.DeployingSLMinCloud.md)**
-Viimeinen osa huipentuu kehittyneisiin konttipohjaisiin käyttöönoton strategioihin, joissa Microsoftin Phi-4-mini-instruct toimii pääasiallisena tapaustutkimuksena. Tämä osa käsittelee:
+### **[Osio 3: Kontitettu käyttöönotto pilvessä – tuotantomittakaavan ratkaisut](./03.DeployingSLMinCloud.md)**
+Viimeisessä osiossa esitellään edistyneitä kontitettuja käyttöönottostrategioita, joiden keskeisenä tapaustutkimuksena on Microsoftin Phi-4-mini-instruct. Osiossa käsitellään seuraavia aiheita:
 
-- **vLLM-käyttöönotto**: Suorituskykyinen inferenssioptimointi OpenAI-yhteensopivilla API:illa, kehittyneellä GPU-kiihdytyksellä ja tuotantovalmiilla konfiguraatiolla, sisältäen täydelliset Dockerfile-tiedostot, Kubernetes-manifestit ja suorituskyvyn hienosäätöparametrit
-- **Ollama Container Orchestration**: Yksinkertaistetut käyttöönoton työnkulut Docker Compose -työkaluilla, mallien optimointivariaatiot ja verkkokäyttöliittymän integrointi, sisältäen CI/CD-putkiesimerkit automatisoituun käyttöönottoon ja testaukseen
-- **ONNX Runtime -toteutus**: Edge-optimoitu käyttöönotto kattavilla mallimuunnoksilla, kvantisointistrategioilla ja alustojen välisellä yhteensopivuudella, sisältäen yksityiskohtaiset koodiesimerkit mallien optimointiin ja käyttöönottoon
-- **Seuranta ja näkyvyys**: Prometheus/Grafana-hallintapaneelien toteutus mukautetuilla mittareilla SLM-suorituskyvyn seurantaan, sisältäen hälytyskonfiguraatiot ja lokien keräys
-- **Kuormituksen tasapainotus ja skaalaus**: Käytännön esimerkkejä horisontaalisista ja vertikaalisista skaalausstrategioista, sisältäen automaattisen skaalauksen konfiguraatiot CPU/GPU-käytön ja pyyntömallien perusteella
-- **Tietoturvan vahvistaminen**: Konttien tietoturvan parhaat käytännöt, mukaan lukien käyttöoikeuksien vähentäminen, verkon käytännöt ja salaisuuksien hallinta API-avaimille ja mallien käyttöoikeustiedoille
+- **vLLM-käyttöönotto**: Suorituskykyinen päättelyn optimointi OpenAI-yhteensopivilla ohjelmointirajapinnoilla, edistyneellä GPU-kiihdytyksellä ja tuotantotason määrityksillä. Mukana ovat täydelliset Dockerfile-tiedostot, Kubernetes-manifestit ja suorituskyvyn viritysparametrit
+- **Ollama-konttien orkestrointi**: Yksinkertaistetut käyttöönottotyönkulut Docker Composella, mallien optimointivariaatiot ja verkkokäyttöliittymän integrointi sekä CI/- ja CD-putkien esimerkit automaattista käyttöönottoa ja testausta varten
+- **ONNX Runtime -toteutus**: Reunalaitteille optimoitu käyttöönotto, jossa käsitellään kattavasti mallien muuntamista, kvantisointistrategioita ja alustojen välistä yhteensopivuutta. Mukana on yksityiskohtaisia koodiesimerkkejä mallien optimointiin ja käyttöönottoon
+- **Valvonta ja havainnoitavuus**: Prometheuksen käyttöönotto/Grafana-koontinäytöt SLM:ien suorituskyvyn valvontaan tarkoitetuilla mukautetuilla mittareilla sekä hälytysmääritykset ja lokien koostaminen
+- **Kuormantasaus ja skaalautuvuus**: Käytännön esimerkkejä vaaka- ja pystysuuntaisista skaalausstrategioista sekä automaattisesta skaalauksesta, jonka määritykset perustuvat suorittimen/ja GPU:n käyttöasteeseen sekä pyyntökuvioihin
+- **Suojauksen vahvistaminen**: Konttien suojauksen parhaat käytännöt, mukaan lukien käyttöoikeuksien rajoittaminen, verkkokäytännöt sekä API-avainten ja mallien käyttöoikeustunnusten salaisuuksien hallinta
 
-Jokainen käyttöönoton lähestymistapa esitetään täydellisten konfiguraatioesimerkkien, testausmenetelmien, tuotantovalmiuden tarkistuslistojen ja infrastruktuuri-koodina-mallien avulla, joita kehittäjät voivat suoraan soveltaa käyttöönoton työnkulkuihinsa.
+Kukin käyttöönottotapa esitellään täydellisten määritysesimerkkien, testausmenettelyjen, tuotantovalmiuden tarkistuslistojen ja infrastruktuurin koodina hallintaan tarkoitettujen mallipohjien avulla. Kehittäjät voivat ottaa ne suoraan käyttöön omissa käyttöönottotyönkuluissaan.
 
 ## Keskeiset oppimistulokset
 
-Luvun suorittamalla lukijat hallitsevat:
+Luvun suoritettuaan lukija hallitsee seuraavat asiat:
 
-1. **Strateginen mallivalinta**: Parametrirajojen ymmärtäminen ja sopivien SLM-mallien valinta resurssirajoitteiden ja suorituskykyvaatimusten perusteella
-2. **Optimoinnin hallinta**: Edistyneiden kvantisointitekniikoiden toteuttaminen eri kehyksissä optimaalisen suorituskyvyn ja tehokkuuden tasapainon saavuttamiseksi
-3. **Käyttöönoton joustavuus**: Valinta paikallisten yksityisyyttä korostavien ratkaisujen ja skaalautuvien konttipohjaisten käyttöönottojen välillä organisaation tarpeiden mukaan
-4. **Tuotantovalmius**: Seuranta-, tietoturva- ja skaalausjärjestelmien konfigurointi yritystason SLM-käyttöönottoja varten
+1. **Strateginen mallien valinta**: Parametrirajojen ymmärtäminen ja sopivien SLM:ien valinta resurssirajoitteiden ja suorituskykyvaatimusten perusteella
+2. **Optimoinnin hallinta**: Edistyneiden kvantisointitekniikoiden toteuttaminen eri kehyksissä, jotta suorituskyvyn ja tehokkuuden tasapaino olisi mahdollisimman hyvä
+3. **Joustava käyttöönotto**: Valinta paikallisten, yksityisyyttä painottavien ratkaisujen ja skaalautuvien kontitettujen käyttöönottojen välillä organisaation tarpeiden perusteella
+4. **Tuotantovalmius**: Valvonta-, suojaus- ja skaalausjärjestelmien määrittäminen yritystason SLM-käyttöönottoja varten
 
-## Käytännön painotus ja tosielämän sovellukset
+## Käytännönläheisyys ja tosielämän sovellukset
 
-Luku säilyttää vahvan käytännönläheisen otteen läpi koko sisällön, sisältäen:
+Luku on kauttaaltaan vahvasti käytännönläheinen ja sisältää muun muassa seuraavaa:
 
-- **Käytännön esimerkit**: Täydelliset konfiguraatiotiedostot, API-testauksen menetelmät ja käyttöönoton skriptit
-- **Suorituskyvyn vertailu**: Yksityiskohtaiset vertailut inferenssinopeudesta, muistinkäytöstä ja resurssivaatimuksista
-- **Tietoturvanäkökohdat**: Yritystason tietoturvakäytännöt, vaatimustenmukaisuuskehykset ja datan suojausstrategiat
-- **Parhaat käytännöt**: Tuotantotestatut ohjeet seurantaan, skaalaamiseen ja ylläpitoon
+- **Käytännön esimerkit**: Täydelliset määritystiedostot, API-testauksen menettelyt ja käyttöönottoskriptit
+- **Suorituskyvyn vertailutestaus**: Yksityiskohtaiset vertailut päättelyn nopeudesta, muistinkäytöstä ja resurssivaatimuksista
+- **Tietoturvanäkökohdat**: Yritystason tietoturvakäytännöt, vaatimustenmukaisuuskehykset ja tietosuojastrategiat
+- **Parhaat käytännöt**: Tuotannossa hyväksi todetut ohjeet valvontaan, skaalaukseen ja ylläpitoon
 
-## Tulevaisuuteen suuntautunut näkökulma
+## Katse tulevaisuuteen
 
-Luku päättyy tulevaisuuteen katsoviin näkemyksiin, jotka käsittelevät:
+Luvun päätteeksi tarkastellaan tulevaisuuteen suuntautuvia näkemyksiä nousevista suuntauksista, kuten seuraavista:
 
-- Kehittyneitä mallirakenteita parannetuilla tehokkuussuhteilla
-- Syvempää laitteistointegraatiota erikoistuneiden AI-kiihdyttimien kanssa
-- Ekosysteemin kehitystä kohti standardointia ja yhteentoimivuutta
-- Yritysten omaksumismalleja, joita ohjaavat yksityisyys- ja vaatimustenmukaisuusvaatimukset
+- Edistyneet malliarkkitehtuurit, joiden tehokkuussuhde on entistä parempi
+- Syvempi laitteistointegraatio erikoistuneiden tekoälykiihdyttimien kanssa
+- Ekosysteemin kehitys kohti standardointia ja yhteentoimivuutta
+- Yksityisyyden ja vaatimustenmukaisuuden tarpeiden vauhdittamat yritysten omaksumiskäytännöt
 
-Tämä kattava lähestymistapa varmistaa, että lukijat ovat hyvin valmistautuneita navigoimaan sekä nykyisissä SLM-käyttöönoton haasteissa että tulevissa teknologisissa kehityksissä, tehden tietoisia päätöksiä, jotka vastaavat heidän organisaationsa erityisiä tarpeita ja rajoitteita.
+Tämä kattava lähestymistapa varmistaa, että lukijoilla on hyvät valmiudet vastata sekä nykyisiin SLM-käyttöönoton haasteisiin että tulevaan teknologiseen kehitykseen ja tehdä tietoon perustuvia päätöksiä, jotka vastaavat heidän organisaatioidensa tarpeita ja rajoitteita.
 
-Luku toimii sekä käytännön oppaana välittömään toteutukseen että strategisena resurssina pitkän aikavälin AI-käyttöönoton suunnitteluun, korostaen kriittistä tasapainoa kyvykkyyden, tehokkuuden ja operatiivisen erinomaisuuden välillä, joka määrittää onnistuneet SLM-käyttöönotot.
+Luku toimii sekä käytännön oppaana välittömään käyttöönottoon että strategisena resurssina tekoälyn pitkän aikavälin käyttöönottosuunnitteluun. Siinä korostetaan kyvykkyyden, tehokkuuden ja toiminnan erinomaisuuden kriittistä tasapainoa, joka on onnistuneiden SLM-käyttöönottojen perusta.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

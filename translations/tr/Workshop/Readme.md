@@ -1,36 +1,36 @@
-# EdgeAI için Yeni Başlayanlar - Atölye Çalışması
+# Yeni Başlayanlar için EdgeAI - Atölye Çalışması
 
-> **Üretime Hazır Edge AI Uygulamaları Oluşturmak İçin Uygulamalı Öğrenme Yolu**
+> **Üretime Hazır Edge AI Uygulamaları Oluşturmaya Yönelik Uygulamalı Öğrenme Yolu**
 >
-> Microsoft Foundry Local ile yerel AI dağıtımını öğrenin; ilk sohbet tamamlama işleminden çoklu ajan düzenlemesine kadar 6 ilerleyici oturumda ustalaşın.
+> İlk sohbet tamamlamasından çoklu aracı düzenlemesine kadar, Microsoft Foundry Local ile yerel AI dağıtımında ustalaşın; bunu 6 aşamalı oturumda gerçekleştirin.
 
 ---
 
 ## 🎯 Giriş
 
-**EdgeAI için Yeni Başlayanlar Atölyesi**'ne hoş geldiniz - tamamen yerel donanımda çalışan akıllı uygulamalar oluşturmak için pratik, uygulamalı rehberiniz. Bu atölye, teorik Edge AI kavramlarını Microsoft Foundry Local ve Küçük Dil Modelleri (SLM'ler) kullanarak gerçek dünya becerilerine dönüştüren giderek zorlaşan alıştırmalar içerir.
+Hoş geldiniz **Yeni Başlayanlar için EdgeAI Atölye Çalışması'na** - tamamen yerel donanımda çalışan akıllı uygulamalar oluşturmak için hazırlanan pratik ve uygulamalı kılavuzunuz. Bu atölye, Microsoft Foundry Local ve Küçük Dil Modellerini kullanarak giderek zorlaşan alıştırmalarla kuramsal Edge AI kavramlarını gerçek dünya becerilerine dönüştürür (SLM'ler).
 
-### Neden Bu Atölye?
+### Bu Atölye Neden?
 
 **Edge AI Devrimi Başladı**
 
-Dünya çapındaki kuruluşlar, üç kritik nedenden dolayı bulut bağımlı AI'dan edge computing'e geçiş yapıyor:
+Dünya çapındaki kuruluşlar üç temel nedenle buluta bağımlı AI'dan uç bilişime geçiyor:
 
 1. **Gizlilik ve Uyumluluk** - Hassas verileri buluta aktarmadan yerel olarak işleyin (HIPAA, GDPR, finansal düzenlemeler)
-2. **Performans** - Ağ gecikmesini ortadan kaldırın (yerel 50-500ms vs bulut 500-2000ms gidiş-dönüş süresi)
-3. **Maliyet Kontrolü** - Token başına API maliyetlerini kaldırın ve bulut masrafları olmadan ölçeklendirin
+2. **Performans** - Ağ gecikmesini ortadan kaldırın (Yerelde 50-500 ms, buluta gidiş-dönüşte 500-2000 ms)
+3. **Maliyet Kontrolü** - Belirteç başına API maliyetlerini ortadan kaldırın ve bulut gideri olmadan ölçeklendirin
 
 **Ancak Edge AI Farklıdır**
 
-AI'ı yerel olarak çalıştırmak yeni beceriler gerektirir:
-- Kaynak kısıtlamaları için model seçimi ve optimizasyonu
+AI'yı şirket içinde çalıştırmak yeni beceriler gerektirir:
+- Kaynak kısıtlarına uygun model seçimi ve optimizasyonu
 - Yerel hizmet yönetimi ve donanım hızlandırma
-- Küçük modeller için prompt mühendisliği
-- Edge cihazları için üretim dağıtım desenleri
+- Daha küçük modeller için istem mühendisliği
+- Uç cihazlar için üretim dağıtım kalıpları
 
 **Bu Atölye Bu Becerileri Kazandırır**
 
-6 odaklanmış oturumda (~3 saat toplam), "Merhaba Dünya"dan üretime hazır çoklu ajan sistemlerini dağıtmaya kadar ilerleyeceksiniz - hepsi yerel olarak bilgisayarınızda çalışacak.
+Altı odaklı oturum boyunca basit bir yerel sohbet örneğinden model karşılaştırma, erişim artırma ve çoklu aracı kalıplarına ilerleyeceksiniz. Kurulumunuza ve ayırabileceğiniz zamana göre isteğe bağlı alıştırmaları seçin.
 
 ---
 
@@ -40,127 +40,127 @@ Bu atölyeyi tamamladığınızda şunları yapabileceksiniz:
 
 ### Temel Yetkinlikler
 1. **Yerel AI Hizmetlerini Dağıtma ve Yönetme**
-   - Microsoft Foundry Local'ı kurun ve yapılandırın
-   - Edge dağıtımı için uygun modelleri seçin
-   - Model yaşam döngüsünü yönetin (indirme, yükleme, önbellekleme)
-   - Kaynak kullanımını izleyin ve performansı optimize edin
+   - Microsoft Foundry Local'ı kurma ve yapılandırma
+   - Uç dağıtımı için uygun modelleri seçme
+   - Model yaşam döngüsünü yönetme (indirme, yükleme, önbelleğe alma)
+   - Kaynak kullanımını izleme ve performansı iyileştirme
 
 2. **AI Destekli Uygulamalar Oluşturma**
-   - OpenAI uyumlu sohbet tamamlama işlemlerini yerel olarak uygulayın
-   - Küçük Dil Modelleri için etkili promptlar tasarlayın
-   - Daha iyi kullanıcı deneyimi için akış yanıtlarını yönetin
-   - Yerel modelleri mevcut uygulamalara entegre edin
+   - OpenAI uyumlu sohbet tamamlamalarını yerel olarak uygulama
+   - Küçük Dil Modelleri için etkili istemler tasarlama
+   - Daha iyi kullanıcı deneyimi için akış yanıtlarını işleme
+   - Yerel modelleri mevcut uygulamalara entegre etme
 
-3. **RAG (Retrieval Augmented Generation) Sistemleri Oluşturma**
-   - Gömülü semantik arama oluşturun
-   - LLM yanıtlarını alan spesifik bilgiyle temellendirin
-   - Endüstri standart metriklerle RAG kalitesini değerlendirin
-   - Prototipten üretime ölçeklendirin
+3. **RAG (Erişim Artırımlı Üretim) sistemleri oluşturma**
+   - Gömüleri kullanarak anlamsal arama oluşturma
+   - LLM yanıtlarını alana özgü bilgilerle temellendirme
+   - RAG kalitesini sektör standardı ölçütlerle değerlendirme
+   - Prototipten üretime ölçeklendirme
 
-4. **Model Performansını Optimize Etme**
-   - Kullanım durumunuz için birden fazla modeli karşılaştırın
-   - Gecikme, işlem hacmi ve ilk token süresini ölçün
-   - Hız/kalite dengelerine göre optimal modelleri seçin
-   - Gerçek senaryolarda SLM ve LLM karşılaştırmalarını yapın
+4. **Model Performansını İyileştirme**
+   - Kullanım durumunuz için birden çok modeli karşılaştırma
+   - Gecikmeyi, verimi ve ilk belirteç süresini ölçme
+   - Hıza göre en uygun modelleri seçme/kalite ödünleşimleri
+   - Gerçek senaryolarda SLM ve LLM ödünleşimlerini karşılaştırma
 
-5. **Çoklu Ajan Sistemlerini Düzenleme**
-   - Farklı görevler için özel ajanlar tasarlayın
-   - Ajan hafızası ve bağlam yönetimini uygulayın
-   - Karmaşık iş akışlarında ajanları koordine edin
-   - Birden fazla model arasında istekleri akıllıca yönlendirin
+5. **Çoklu Aracı Sistemlerini Düzenleme**
+   - Farklı görevler için uzmanlaşmış aracılar tasarlama
+   - Aracı belleğini ve bağlam yönetimini uygulama
+   - Karmaşık iş akışlarında aracıları koordine etme
+   - İstekleri birden çok model arasında akıllıca yönlendirme
 
 6. **Üretime Hazır Çözümler Dağıtma**
-   - Hata işleme ve yeniden deneme mantığını uygulayın
-   - Token kullanımını ve sistem kaynaklarını izleyin
-   - Model-as-tools desenleriyle ölçeklenebilir mimariler oluşturun
-   - Edge'den hibrit (edge + bulut) geçiş yollarını planlayın
+   - Hata işleme ve yeniden deneme mantığı uygulama
+   - Belirteç kullanımını ve sistem kaynaklarını izleme
+   - Modeli araç olarak kullanma kalıplarıyla ölçeklenebilir mimariler oluşturma
+   - Uçtan hibrit yapıya geçiş yollarını planlama (uç + bulut)
 
 ---
 
 ## 🎓 Öğrenme Çıktıları
 
-### Neler Yapacaksınız?
+### Neler Oluşturacaksınız?
 
-Atölye sonunda şunları oluşturmuş olacaksınız:
+Bu atölyenin sonunda şunları oluşturmuş olacaksınız:
 
-| Oturum | Çıktı | Gösterilen Beceriler |
-|--------|-------|-----------------------|
-| **1** | Akışlı sohbet uygulaması | Hizmet kurulumu, temel tamamlama, akış UX |
-| **2** | Değerlendirme ile RAG sistemi | Gömülü semantik arama, kalite metrikleri |
+| Oturum | Teslim Edilecek Ürün | Gösterilen Beceriler |
+|---------|-------------|---------------------|
+| **1** | Akışlı sohbet uygulaması | Hizmet kurulumu, temel tamamlamalar, akış kullanıcı deneyimi |
+| **2** | Değerlendirmeli RAG sistemi | Gömüler, anlamsal arama, kalite ölçütleri |
 | **3** | Çoklu model karşılaştırma paketi | Performans ölçümü, model karşılaştırması |
-| **4** | SLM ve LLM karşılaştırıcı | Denge analizi, optimizasyon stratejileri |
-| **5** | Çoklu ajan düzenleyici | Ajan tasarımı, hafıza yönetimi, koordinasyon |
-| **6** | Akıllı yönlendirme sistemi | Niyet algılama, model seçimi, ölçeklenebilirlik |
+| **4** | SLM ve LLM karşılaştırıcısı | Ödünleşim analizi, optimizasyon stratejileri |
+| **5** | Çoklu aracı düzenleyicisi | Aracı tasarımı, bellek yönetimi, koordinasyon |
+| **6** | Akıllı yönlendirme sistemi | Amaç algılama, model seçimi, ölçeklenebilirlik |
 
 ### Yetkinlik Matrisi
 
-| Beceri Seviyesi | Oturum 1-2 | Oturum 3-4 | Oturum 5-6 |
-|-----------------|------------|------------|------------|
-| **Başlangıç** | ✅ Kurulum ve temel bilgiler | ⚠️ Zorlayıcı | ❌ Çok ileri düzey |
-| **Orta Seviye** | ✅ Hızlı gözden geçirme | ✅ Temel öğrenme | ⚠️ Zorlayıcı hedefler |
-| **İleri Seviye** | ✅ Kolayca geçer | ✅ İyileştirme | ✅ Üretim desenleri |
+| Beceri Düzeyi | 1.-2. Oturum | 3.-4. Oturum | 5.-6. Oturum |
+|-------------|-------------|-------------|-------------|
+| **Başlangıç** | ✅ Kurulum ve temel bilgiler | ⚠️ Zorlayıcı | ❌ Fazla ileri düzey |
+| **Orta** | ✅ Hızlı gözden geçirme | ✅ Temel öğrenme | ⚠️ İleri hedefler |
+| **İleri** | ✅ Kolayca tamamlayın | ✅ Derinleştirme | ✅ Üretim kalıpları |
 
-### Kariyer Hazırlığı Becerileri
+### Kariyere Hazırlayan Beceriler
 
-**Bu atölyeden sonra şunlara hazır olacaksınız:**
+**Bu atölyeden sonra şunları yapmaya hazır olacaksınız::**
 
-✅ **Gizlilik Odaklı Uygulamalar Oluşturma**
-- PHI/PII'yi yerel olarak işleyen sağlık uygulamaları
+✅ **Gizliliği Önceleyen Uygulamalar Oluşturma**
+- PHI işleyen sağlık uygulamaları/PII'yi yerel olarak
 - Uyumluluk gereksinimleri olan finansal hizmetler
-- Veri egemenliği gerektiren devlet sistemleri
+- Veri egemenliği gereksinimleri olan devlet sistemleri
 
-✅ **Edge Ortamları için Optimize Etme**
-- Sınırlı kaynaklara sahip IoT cihazları
-- Çevrimdışı öncelikli mobil uygulamalar
+✅ **Uç Ortamlar için Optimizasyon**
+- Kaynakları kısıtlı IoT cihazları
+- Önce çevrimdışı çalışan mobil uygulamalar
 - Düşük gecikmeli gerçek zamanlı sistemler
 
 ✅ **Akıllı Mimariler Tasarlama**
-- Karmaşık iş akışları için çoklu ajan sistemleri
-- Hibrit edge-bulut dağıtımları
-- Maliyet optimize edilmiş AI altyapısı
+- Karmaşık iş akışları için çoklu aracı sistemleri
+- Hibrit uç-bulut dağıtımları
+- Maliyet açısından optimize edilmiş AI altyapısı
 
-✅ **Edge AI Girişimlerine Liderlik Etme**
-- Projeler için Edge AI uygulanabilirliğini değerlendirme
-- Uygun modeller ve çerçeveler seçme
+✅ **Edge AI Girişimlerine Öncülük Etme**
+- Projeler için Edge AI uygunluğunu değerlendirme
+- Uygun modelleri ve çerçeveleri seçme
 - Ölçeklenebilir yerel AI çözümleri tasarlama
 
 ---
 
 ## 🗺️ Atölye Yapısı
 
-### Oturum Özeti (6 Oturum × 30 Dakika = 3 Saat)
+### Oturumlara Genel Bakış (6 Oturum × 30 Dakika = 3 Saat)
 
 | Oturum | Konu | Odak | Süre |
-|--------|------|------|------|
-| **1** | Foundry Local ile Başlangıç | Kurulum, doğrulama, ilk tamamlama | 30 dk |
-| **2** | RAG ile AI Çözümleri Oluşturma | Prompt mühendisliği, gömülü semantik arama, değerlendirme | 30 dk |
+|---------|-------|-------|----------|
+| **1** | Foundry Local'ı Kullanmaya Başlama | Kurulum, doğrulama, ilk tamamlamalar | 30 dk |
+| **2** | RAG ile AI Çözümleri Oluşturma | İstem mühendisliği, gömüler, değerlendirme | 30 dk |
 | **3** | Açık Kaynak Modeller | Model keşfi, karşılaştırma, seçim | 30 dk |
-| **4** | En Son Modeller | SLM ve LLM, optimizasyon, çerçeveler | 30 dk |
-| **5** | AI Destekli Ajanlar | Ajan tasarımı, düzenleme, hafıza | 30 dk |
-| **6** | Araç Olarak Modeller | Yönlendirme, zincirleme, ölçekleme stratejileri | 30 dk |
+| **4** | En Yeni Modeller | SLM ve LLM, optimizasyon, çerçeveler | 30 dk |
+| **5** | AI Destekli Aracılar | Aracı tasarımı, düzenleme, bellek | 30 dk |
+| **6** | Araç Olarak Modeller | Yönlendirme, zincirleme, ölçeklendirme stratejileri | 30 dk |
 
 ---
 
 ## 🚀 Hızlı Başlangıç
 
-### Ön Koşullar
+### Önkoşullar
 
 **Sistem Gereksinimleri:**
-- **OS**: Windows 10/11, macOS 11+, veya Linux (Ubuntu 20.04+)
-- **RAM**: Minimum 8GB, önerilen 16GB+
-- **Depolama**: Modeller için 10GB+ boş alan
+- **İşletim Sistemi**: Windows 10/11, macOS 11+ veya Linux (Ubuntu 20.04+)
+- **RAM**: En az 8 GB, 16 GB+ önerilir
+- **Depolama**: Modeller için 10 GB+ boş alan
 - **CPU**: AVX2 destekli modern işlemci
-- **GPU** (isteğe bağlı): CUDA uyumlu veya Qualcomm NPU hızlandırma için
+- **GPU** (isteğe bağlı): hızlandırma için CUDA uyumlu GPU veya Qualcomm NPU
 
 **Yazılım Gereksinimleri:**
-- **Python 3.8+** ([İndir](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Kurulum Kılavuzu](../../../Workshop))
+- **Python 3.11+** ([İndir](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Kurulum Kılavuzu](#1-install-foundry-local))
 - **Git** ([İndir](https://git-scm.com/downloads))
 - **Visual Studio Code** (önerilir) ([İndir](https://code.visualstudio.com/))
 
 ### 3 Adımda Kurulum
 
-#### 1. Foundry Local'ı Kurun
+#### 1. Foundry Local'ı yükleyin
 
 **Windows:**
 ```powershell
@@ -173,39 +173,39 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Kurulumu Doğrulama:**
+**Kurulumu Doğrulayın:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Azure AI Foundry Local'ın sabit bir port ile çalıştığından emin olun**
+**Bu örnek için Foundry Local'ı belirli bir bağlantı noktasıyla başlatın**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
 **Çalıştığını doğrulayın:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**Mevcut Modelleri Bulma**
-Foundry Local örneğinizde hangi modellerin mevcut olduğunu görmek için modeller uç noktasını sorgulayabilirsiniz:
+**Kullanılabilir Modelleri Bulma**
+Foundry Local örneğinizde hangi modellerin kullanılabildiğini görmek için modeller uç noktasını sorgulayabilirsiniz:
 
 ```bash
 # cmd/bash/powershell
 foundry model list
 ```
 
-Web Uç Noktası Kullanımı 
+Web Uç Noktasını Kullanma 
 
 ```bash
 # Windows PowerShell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Depoyu Klonlayın ve Bağımlılıkları Kurun
+#### 2. Depoyu Klonlayın ve Bağımlılıkları Yükleyin
 
 ```bash
 # Clone repository
@@ -239,7 +239,7 @@ pip install -r requirements.txt
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
@@ -254,91 +254,91 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ### Python Örnekleri
 
-Her kavramı gösteren ilerleyici uygulamalı örnekler:
+Her kavramı gösteren, aşamalı ve uygulamalı örnekler:
 
 | Oturum | Örnek | Açıklama | Çalışma Süresi |
-|--------|-------|----------|----------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Temel ve akışlı sohbet | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | Gömülü semantik arama ile RAG | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG kalite değerlendirmesi | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Çoklu model karşılaştırması | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM ve LLM karşılaştırması | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Çoklu ajan sistemi | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Niyet tabanlı yönlendirme | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Çok adımlı işlem hattı | ~60s |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Temel ve akışlı sohbet | ~30 sn |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | Gömülerle RAG | ~45 sn |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG kalite değerlendirmesi | ~60 sn |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Çoklu model karşılaştırması | ~2-3 dk |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM ve LLM karşılaştırması | ~45 sn |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Çoklu aracı sistemi | ~60 sn |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Amaca dayalı yönlendirme | ~45 sn |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Çok adımlı işlem hattı | ~60 sn |
 
-### Jupyter Notebooks
+### Jupyter Not Defterleri
 
-Açıklamalar ve görselleştirmelerle interaktif keşif:
+Açıklamalar ve görselleştirmelerle etkileşimli keşif:
 
-| Oturum | Notebook | Açıklama | Zorluk |
-|--------|----------|----------|--------|
+| Oturum | Not Defteri | Açıklama | Zorluk |
+|---------|----------|-------------|------------|
 | 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Sohbet temelleri ve akış | ⭐ Başlangıç |
 | 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG sistemi oluşturma | ⭐⭐ Orta |
 | 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG kalitesini değerlendirme | ⭐⭐ Orta |
 | 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Model karşılaştırması | ⭐⭐ Orta |
 | 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Model karşılaştırması | ⭐⭐ Orta |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Ajan düzenleme | ⭐⭐⭐ İleri |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Niyet yönlendirme | ⭐⭐⭐ İleri |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | İşlem hattı düzenleme | ⭐⭐⭐ İleri |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Aracı düzenlemesi | ⭐⭐⭐ İleri |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Amaç yönlendirmesi | ⭐⭐⭐ İleri |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | İşlem hattı düzenlemesi | ⭐⭐⭐ İleri |
 
-### Dokümantasyon
+### Belgeler
 
-Kapsamlı kılavuzlar ve referanslar:
+Kapsamlı kılavuzlar ve başvuru kaynakları:
 
-| Doküman | Açıklama | Kullanım Durumu |
-|---------|----------|-----------------|
+| Belge | Açıklama | Kullanım Zamanı |
+|----------|-------------|----------|
 | [QUICK_START.md](./QUICK_START.md) | Hızlı kurulum kılavuzu | Sıfırdan başlarken |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Komut ve API hızlı referansı | Hızlı cevaplara ihtiyaç duyduğunuzda |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK desenleri ve örnekleri | Kod yazarken |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Komut ve API kısa başvuru kılavuzu | Hızlı yanıtlara ihtiyaç duyduğunuzda |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK kalıpları ve örnekleri | Kod yazarken |
 | [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Ortam değişkeni kılavuzu | Örnekleri yapılandırırken |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Yaygın sorunlar ve çözümler | Sorun giderirken |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Yaygın sorunlar ve çözümleri | Sorun ayıklarken |
 
 ---
 
 ## 🎓 Öğrenme Yolu Önerileri
 
-### Yeni Başlayanlar İçin (3-4 saat)
-1. ✅ Oturum 1: Başlangıç (kurulum ve temel sohbet üzerine odaklanın)
-2. ✅ Oturum 2: RAG Temelleri (başlangıçta değerlendirmeyi atlayın)
-3. ✅ Oturum 3: Basit Karşılaştırma (sadece 2 model)
-4. ⏭️ Şimdilik Oturum 4-6'yı atlayın
-5. 🔄 İlk uygulamanızı oluşturduktan sonra Oturum 4-6'ya geri dönün
+### Yeni Başlayanlar için (3-4 saat)
+1. ✅ 1. Oturum: Başlangıç (kuruluma ve temel sohbete odaklanın)
+2. ✅ 2. Oturum: RAG Temelleri (başlangıçta değerlendirme adımını atlayın)
+3. ✅ 3. Oturum: Basit Karşılaştırma (yalnızca 2 model)
+4. ⏭️ Şimdilik 4.-6. Oturumları Atlayın
+5. 🔄 İlk uygulamanızı oluşturduktan sonra 4.-6. Oturumlara dönün
 
-### Orta Seviye Geliştiriciler İçin (3 saat)
-1. ⚡ Oturum 1: Hızlı kurulum doğrulaması
-2. ✅ Oturum 2: Tam RAG işlem hattı ve değerlendirme
-3. ✅ Oturum 3: Tam karşılaştırma paketi
-4. ✅ Oturum 4: Model optimizasyonu
-5. ✅ Oturum 5-6: Mimari desenlere odaklanın
+### Orta Düzey Geliştiriciler için (3 saat)
+1. ⚡ 1. Oturum: Hızlı kurulum doğrulaması
+2. ✅ 2. Oturum: Değerlendirmeli eksiksiz RAG işlem hattı
+3. ✅ 3. Oturum: Tam karşılaştırma paketi
+4. ✅ 4. Oturum: Model optimizasyonu
+5. ✅ 5.-6. Oturumlar: Mimari kalıplarına odaklanın
 
-### İleri Seviye Uygulayıcılar İçin (2-3 saat)
-1. ⚡ Oturum 1-3: Hızlı gözden geçirme ve doğrulama
-2. ✅ Oturum 4: Optimizasyon derinlemesine inceleme
-3. ✅ Oturum 5: Çoklu ajan mimarisi
-4. ✅ Oturum 6: Üretim desenleri ve ölçeklendirme
-5. 🚀 Genişletme: Özel yönlendirme mantığı ve hibrit dağıtımlar oluşturun
+### İleri Düzey Uygulayıcılar için (2-3 saat)
+1. ⚡ 1.-3. Oturumlar: Hızlı gözden geçirme ve doğrulama
+2. ✅ 4. Oturum: Derinlemesine optimizasyon
+3. ✅ 5. Oturum: Çoklu aracı mimarisi
+4. ✅ 6. Oturum: Üretim kalıpları ve ölçeklendirme
+5. 🚀 Genişletin: Özel yönlendirme mantığı ve hibrit dağıtımlar oluşturun
 
 ---
 
-## Atölye Oturum Paketi (Odaklanmış 30 Dakikalık Laboratuvarlar)
+## Atölye Oturum Paketi (Odaklı 30 Dakikalık Laboratuvarlar)
 
-Yoğunlaştırılmış 6 oturumluk atölye formatını takip ediyorsanız, bu özel kılavuzları kullanın (her biri yukarıdaki daha geniş modül dokümanlarıyla eşleşir ve tamamlar):
+Yoğunlaştırılmış 6 oturumluk atölye biçimini izliyorsanız bu özel kılavuzları kullanın (her biri yukarıdaki kapsamlı modül belgeleriyle eşleşir ve onları tamamlar):
 
 | Atölye Oturumu | Kılavuz | Temel Odak |
-|----------------|---------|------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Kurulum, doğrulama, phi & GPT-OSS-20B çalıştırma, hızlandırma |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompt mühendisliği, RAG desenleri, CSV ve belge temellendirme, geçiş |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Kurulum, doğrulama, phi ve GPT-OSS-20B'yi çalıştırma, hızlandırma |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | İstem mühendisliği, RAG kalıpları, CSV ve belge temellendirmesi, geçiş |
 | 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face entegrasyonu, karşılaştırma, model seçimi |
 | 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM ve LLM, WebGPU, Chainlit RAG, ONNX hızlandırma |
-| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Ajan rolleri, hafıza, araçlar, düzenleme |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Azure'a yönlendirme, zincirleme, ölçeklendirme yolu |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Aracı rolleri, bellek, araçlar, düzenleme |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Yönlendirme, zincirleme, Azure'a ölçeklendirme yolu |
 
-Her oturum dosyası şunları içerir: özet, öğrenme hedefleri, 30 dakikalık demo akışı, başlangıç projesi, doğrulama kontrol listesi, sorun giderme ve resmi Foundry Local Python SDK'ya referanslar.
+Her oturum dosyasında şunlar bulunur: özet, öğrenme hedefleri, 30 dakikalık demo akışı, başlangıç projesi, doğrulama kontrol listesi, sorun giderme ve resmi Foundry Local Python SDK başvuruları.
 
-### Örnek Scriptler
+### Örnek Betikler
 
-Workshop bağımlılıklarını yükleyin (Windows):
+Atölye bağımlılıklarını yükleyin (Windows):
 
 ```powershell
 cd Workshop
@@ -356,149 +356,152 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Foundry Local hizmetini macOS'tan farklı bir (Windows) makine veya VM'de çalıştırıyorsanız, uç noktayı dışa aktarın:
+Foundry Local hizmetini farklı bir (Windows) macOS'tan makine veya VM üzerinde çalıştırıyorsanız uç noktayı dışa aktarın:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Oturum | Script(ler) | Açıklama |
-|--------|-------------|----------|
-| 1 | `samples/session01/chat_bootstrap.py` | Hizmet başlatma ve akışlı sohbet |
-| 2 | `samples/session02/rag_pipeline.py` | Minimal RAG (hafızada gömülü veriler) |
-|   | `samples/session02/rag_eval_ragas.py` | RAG değerlendirmesi ragas metrikleriyle |
-| 3 | `samples/session03/benchmark_oss_models.py` | Çoklu model gecikme ve throughput kıyaslaması |
+| Oturum | Betik(ler) | Açıklama |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Hizmeti başlatma ve akışlı sohbet |
+| 2 | `samples/session02/rag_pipeline.py` | En temel RAG (bellek içi gömmeler) |
+|   | `samples/session02/rag_eval_ragas.py` | ragas metrikleriyle RAG değerlendirmesi |
+| 3 | `samples/session03/benchmark_oss_models.py` | Birden çok modelin gecikme ve iş hacmi kıyaslaması |
 | 4 | `samples/session04/model_compare.py` | SLM ve LLM karşılaştırması (gecikme ve örnek çıktı) |
-| 5 | `samples/session05/agents_orchestrator.py` | İki ajan araştırma → editoryal süreç |
-| 6 | `samples/session06/models_router.py` | Niyet tabanlı yönlendirme demosu |
-|   | `samples/session06/models_pipeline.py` | Çok adımlı planlama/uygulama/düzeltme zinciri |
+| 5 | `samples/session05/agents_orchestrator.py` | İki aracılı araştırma → editoryal iş akışı |
+| 6 | `samples/session06/models_router.py` | Niyete dayalı yönlendirme demosu |
+|   | `samples/session06/models_pipeline.py` | Çok adımlı plan/yürütme/iyileştirme zinciri |
 
-### Ortam Değişkenleri (Örnekler Arasında Ortak)
+### Ortam Değişkenleri (Örneklerin Tümünde Ortak)
 
 | Değişken | Amaç | Örnek |
-|----------|------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Temel örnekler için varsayılan tek model takma adı | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Karşılaştırma için açık SLM ve daha büyük model | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Kıyaslama için takma adların virgülle ayrılmış listesi | `qwen2.5-0.5b,mistral-7b` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Temel örnekler için varsayılan tek model takma adı | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Karşılaştırma için açıkça belirtilen SLM ve daha büyük model | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Kıyaslanacak takma adların virgülle ayrılmış listesi | `qwen2.5-0.5b,mistral-7b-v0.2` |
 | `BENCH_ROUNDS` | Model başına kıyaslama tekrarları | `3` |
 | `BENCH_PROMPT` | Kıyaslamada kullanılan istem | `Explain retrieval augmented generation briefly.` |
 | `EMBED_MODEL` | Sentence-transformers gömme modeli | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | RAG hattı için test sorgusunu geçersiz kıl | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Ajanlar hattı sorgusunu geçersiz kıl | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Araştırma ajanı için model takma adı | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Editör ajanı için model takma adı (farklı olabilir) | `gpt-oss-20b` |
-| `SHOW_USAGE` | `1` olduğunda, tamamlamalar başına token kullanımını yazdırır | `1` |
-| `RETRY_ON_FAIL` | `1` olduğunda, geçici sohbet hatalarında bir kez yeniden dener | `1` |
-| `RETRY_BACKOFF` | Yeniden denemeden önce bekleme süresi (saniye) | `1.0` |
+| `RAG_QUESTION` | RAG iş hattı için test sorgusunu geçersiz kılma | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Aracılar iş hattı sorgusunu geçersiz kılma | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Araştırma aracısı için model takma adı | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Editör aracısı için model takma adı (farklı olabilir) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Ne zaman `1`, her tamamlama için token kullanımını yazdırır | `1` |
+| `RETRY_ON_FAIL` | Ne zaman `1`, geçici sohbet hatalarında bir kez daha dener | `1` |
+| `RETRY_BACKOFF` | Yeniden denemeden önce beklenecek saniye | `1.0` |
 
-Bir değişken ayarlanmadığında, scriptler mantıklı varsayılanlara geri döner. Tek model demoları için genellikle sadece `FOUNDRY_LOCAL_ALIAS` gereklidir.
+Bir değişken ayarlanmamışsa betikler makul varsayılan değerleri kullanır. Tek model demolarında genellikle yalnızca şuna ihtiyacınız olur: `FOUNDRY_LOCAL_ALIAS`.
 
 ### Yardımcı Modül
 
-Tüm örnekler artık `samples/workshop_utils.py` adlı bir yardımcı dosyayı paylaşır ve şunları sağlar:
+Artık tüm örnekler ortak bir yardımcı kullanıyor `samples/workshop_utils.py` şunları sağlar:
 
-* Önbelleğe alınmış `FoundryLocalManager` + OpenAI istemci oluşturma
-* Opsiyonel yeniden deneme ve kullanım yazdırma ile `chat_once()` yardımcısı
-* Basit token kullanım raporlama (`SHOW_USAGE=1` ile etkinleştirin)
+* Önbelleğe alınmış `FoundryLocalManager` + OpenAI istemcisi oluşturma
+* `chat_once()` isteğe bağlı yeniden deneme ve kullanım yazdırma özellikli yardımcı
+* Basit token kullanım raporlaması (şu ayarla etkinleştirin: `SHOW_USAGE=1`)
 
-Bu, tekrarı azaltır ve yerel model düzenlemesi için en iyi uygulamaları vurgular.
+Bu, yinelenen kodu azaltır ve yerel modelleri verimli biçimde düzenlemeye yönelik en iyi uygulamaları öne çıkarır.
 
 ## İsteğe Bağlı Geliştirmeler (Oturumlar Arası)
 
-| Tema | Geliştirme | Oturumlar | Ortam / Anahtar |
-|------|-----------|-----------|-----------------|
-| Determinizm | Sabit sıcaklık + stabil istem setleri | 1–6 | `temperature=0`, `top_p=1` ayarla |
-| Token Kullanım Görünürlüğü | Tutarlı maliyet/verimlilik öğretimi | 1–6 | `SHOW_USAGE=1` |
+| Tema | Geliştirme | Oturumlar | Ortam / Geçiş |
+|-------|-------------|----------|--------------|
+| Belirlenimlilik | Sabit sıcaklık ve kararlı istem kümeleri | 1–6 | Ayarlayın `temperature=0`, `top_p=1` |
+| Token Kullanımının Görünürlüğü | Tutarlı maliyet/verimlilik öğretimi | 1–6 | `SHOW_USAGE=1` |
 | İlk Token Akışı | Algılanan gecikme metriği | 1,3,4,6 | `BENCH_STREAM=1` (kıyaslama) |
-| Yeniden Deneme Dayanıklılığı | Geçici soğuk başlangıcı ele alır | Tümü | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Çoklu Model Ajanlar | Heterojen rol uzmanlığı | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Uyarlanabilir Yönlendirme | Niyet + maliyet sezgileri | 6 | Yönlendiriciyi yükseltme mantığıyla genişletin |
-| Vektör Belleği | Uzun vadeli semantik hatırlama | 2,5,6 | FAISS/Chroma gömme indeksini entegre edin |
-| İzleme Dışa Aktarımı | Denetim ve değerlendirme | 2,5,6 | Her adım için JSON satırları ekleyin |
-| Kalite Ölçütleri | Niteliksel izleme | 3–6 | İkincil puanlama istemleri |
-| Hızlı Testler | Workshop öncesi hızlı doğrulama | Tümü | `python Workshop/tests/smoke.py` |
+| Yeniden Deneme Dayanıklılığı | Geçici soğuk başlangıç durumlarını yönetir | Tümü | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Çok Modelli Aracılar | Farklı rollerde uzmanlaşma | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Uyarlanabilir Yönlendirme | Niyet ve maliyet sezgiselleri | 6 | Yönlendiriciyi yükseltme mantığıyla genişletin |
+| Vektör Belleği | Uzun vadeli anlamsal hatırlama | 2,5,6 | FAISS'i entegre edin/Chroma gömme dizini |
+| İz Dışa Aktarımı | Denetim ve değerlendirme | 2,5,6 | Her adım için JSON satırları ekleyin |
+| Kalite Ölçütleri | Nitel izleme | 3–6 | İkincil puanlama istemleri |
+| Duman Testleri | Atölye öncesi hızlı doğrulama | Tümü | `python Workshop/tests/smoke.py` |
 
-### Deterministik Hızlı Başlangıç
+### Belirlenimci Hızlı Başlangıç
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Tekrarlanan aynı girdilerde sabit token sayıları bekleyin.
+Aynı girdiler tekrarlandığında token sayılarının tutarlı olmasını bekleyin.
 
 ### RAG Değerlendirmesi (Oturum 2)
 
-Cevap alaka düzeyini, doğruluğunu ve bağlam hassasiyetini küçük bir sentetik veri setinde hesaplamak için `rag_eval_ragas.py` kullanın:
+Kullanın `rag_eval_ragas.py` küçük bir sentetik veri kümesinde yanıt ilgililiğini, sadakati ve bağlam kesinliğini hesaplamak için:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Daha büyük bir JSONL dosyası sağlayarak soruları, bağlamları ve gerçekleri ekleyin, ardından Hugging Face `Dataset`'e dönüştürün.
+Daha büyük bir soru, bağlam ve gerçek yanıtlar JSONL dosyası sağlayıp bunu bir Hugging Face'e dönüştürerek genişletin `Dataset`.
 
-## CLI Komut Doğruluk Ekleri
+## CLI Komutlarının Doğruluğu Eki
 
-Workshop, yalnızca şu anda belgelenmiş / stabil Foundry Local CLI komutlarını kullanır.
+Atölyede kasıtlı olarak yalnızca belgelenmiş ve şu anda / kararlı Foundry Local CLI komutları kullanılır.
 
-### Referans Verilen Stabil Komutlar
+### Başvurulan Kararlı Komutlar
 
 | Kategori | Komut | Amaç |
-|----------|-------|------|
-| Çekirdek | `foundry --version` | Yüklü sürümü göster |
-| Hizmet | `foundry service start` | Yerel hizmeti başlat (otomatik değilse) |
-| Hizmet | `foundry service status` | Hizmet durumunu göster |
-| Modeller | `foundry model list` | Katalog / mevcut modelleri listele |
+|----------|---------|---------|
+| Temel | `foundry --version` | Yüklü sürümü göster |
+| Hizmet | `foundry server start` | Yerel hizmeti başlat (otomatik değilse) |
+| Hizmet | `foundry server status` | Hizmet durumunu göster |
+| Modeller | `foundry model list` | Kataloğu listele / kullanılabilir modelleri |
 | Modeller | `foundry model download <alias>` | Model ağırlıklarını önbelleğe indir |
-| Modeller | `foundry model run <alias>` | Bir modeli yerel olarak başlat (yükle); bir defalık için `--prompt` ile birleştir |
-| Modeller | `foundry model unload <alias>` / `foundry model stop <alias>` | Bir modeli bellekten çıkar (destekleniyorsa) |
-| Önbellek | `foundry cache list` | Önbelleğe alınmış (indirilmiş) modelleri listele |
+| Modeller | `foundry run <alias>` | Bir modeli çalıştır; gerekirse CLI modeli indirir |
+| Modeller | `foundry model unload <alias>` | Bellekteki bir modeli kaldır |
+| Modeller | `foundry complete <model> "<prompt>"` | Tek seferlik bir istem gönder |
+| Hizmet | `foundry server stop` | Foundry Local sunucusunu durdur |
+| Önbellek | `foundry cache remove <alias>` | Önbelleğe alınmış bir modeli kaldır |
+| Önbellek | `foundry cache list` | Önbelleğe alınmış modelleri listele (indirilmiş) modeller |
 
-### Tek Seferlik İstem Deseni
+### Tek Seferlik İstem Biçimi
 
-Eskimiş `model chat` alt komutu yerine şunu kullanın:
+Kullanımdan kaldırılmış bir alt komut yerine `model chat` şunu kullanın:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Bu, tek bir istem/yanıt döngüsünü yürütür ve ardından çıkar.
+Bu, tek bir istem/yanıt döngüsünü çalıştırıp ardından çıkar.
 
-### Kaldırılan / Kaçınılan Desenler
+### Kaldırılmış / Kaçınılması Gereken Kalıplar
 
-| Eskimiş / Belgelenmemiş | Yerine Geçen / Yönerge |
-|-------------------------|-----------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Düz `foundry model list` + son etkinlik / günlükler kullanın |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Kıyaslama Python scripti + OS araçları (Görev Yöneticisi / `nvidia-smi`) kullanın |
+| Kullanımdan Kaldırılmış / Belgelenmemiş | Alternatif / Kılavuz |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Düz metin kullanın `foundry model list` |
+| `foundry model list --cached` | Kullanın `foundry cache list` |
+| `foundry model stats <model>` | Kıyaslama Python betiğini ve işletim sistemi araçlarını kullanın (Görev Yöneticisi / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
 ### Kıyaslama ve Telemetri
 
 - Gecikme, p95, token/sn: `samples/session03/benchmark_oss_models.py`
-- İlk token gecikmesi (akış): `BENCH_STREAM=1` ayarla
-- Kaynak kullanımı: OS monitörleri (Görev Yöneticisi, Aktivite Monitörü, `nvidia-smi`).
+- İlk token gecikmesi (akış): ayarlayın `BENCH_STREAM=1`
+- Kaynak kullanımı: işletim sistemi izleme araçları (Görev Yöneticisi, Etkinlik Monitörü, `nvidia-smi`).
 
-Yeni CLI telemetri komutları yukarı akışta stabil hale geldikçe, oturum markdownlarına minimum düzenlemeyle entegre edilebilir.
+Yeni CLI telemetri komutları üst akışta kararlı hâle geldikçe, oturum Markdown dosyalarına en az düzeyde değişiklikle eklenebilirler.
 
-### Otomatik Lint Koruması
+### Otomatik Lint Denetimi
 
-Otomatik bir linter, markdown dosyalarının kod blokları içinde eskimiş CLI desenlerinin yeniden eklenmesini engeller:
+Otomatik bir lint aracı, Markdown dosyalarının çitle çevrili kod bloklarında kullanımdan kaldırılmış CLI kalıplarının yeniden eklenmesini önler:
 
-Script: `Workshop/scripts/lint_markdown_cli.py`
+Betik: `Workshop/scripts/lint_markdown_cli.py`
 
-Kod çitleri içinde eskimiş desenler engellenir.
+Kullanımdan kaldırılmış kalıpların kod çitleri içinde kullanılması engellenir.
 
-Önerilen değişiklikler:
-| Eskimiş | Yerine Geçen |
-|---------|--------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+Önerilen alternatifler:
+| Kullanımdan kaldırılmış | Alternatif |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Kıyaslama scripti + sistem araçları |
+| `model stats` | Kıyaslama betiği + sistem araçları |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
@@ -507,49 +510,49 @@ Yerel olarak çalıştırın:
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` her push ve PR'de çalışır.
+GitHub Action: `.github/workflows/markdown-cli-lint.yml` her push ve PR'da çalışır.
 
-İsteğe bağlı ön-commit kancası:
+İsteğe bağlı pre-commit kancası:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Hızlı CLI → SDK Geçiş Tablosu
+## CLI → SDK'ya Hızlı Geçiş Tablosu
 
-| Görev | CLI Tek Satır | SDK (Python) Eşdeğeri | Notlar |
-|-------|---------------|-----------------------|--------|
-| Bir modeli bir kez çalıştır (istem) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK hizmeti ve önbelleği otomatik olarak başlatır |
-| Modeli indir (önbelleğe al) | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Yöneticisi, takma ad birden fazla yapıya eşleşiyorsa en iyi varyantı seçer |
-| Katalog listele | `foundry model list` | `# use manager for each alias or maintain known list` | CLI toplar; SDK şu anda her takma ad için başlatma gerektirir |
-| Önbelleğe alınmış modelleri listele | `foundry cache list` | `manager.list_cached_models()` | Yöneticiyi başlattıktan sonra (herhangi bir takma ad) |
-| Uç nokta URL'sini al | (örtük) | `manager.endpoint` | OpenAI uyumlu istemci oluşturmak için kullanılır |
-| Bir modeli ısıt | `foundry model run <alias>` ardından ilk istem | `chat_once(alias, messages=[...])` (yardımcı) | Yardımcılar ilk soğuk gecikme ısınmasını ele alır |
-| Gecikmeyi ölç | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (veya yeni dışa aktarma scripti) | Tutarlı metrikler için scripti tercih edin |
-| Modeli durdur / bellekten çıkar | `foundry model unload <alias>` | (Açık değil – hizmeti / süreci yeniden başlatın) | Workshop akışı için genellikle gerekli değildir |
-| Token kullanımını al | (çıktıyı görüntüle) | `resp.usage.total_tokens` | Backend kullanım nesnesi döndürürse sağlanır |
+| Görev | CLI Tek Satırlık Komut | SDK (Python) Karşılığı | Notlar |
+|------|---------------|-------------------------|-------|
+| Bir modeli bir kez çalıştırma (istem) | `foundry complete qwen3-0.6b "Hello"` | Başlat `FoundryLocalManager` ile `Configuration`, kullan `manager.catalog.get_model("qwen3-0.6b")`, indir/yükle, çağır `manager.start_web_service()`, ardından kullan `manager.urls[0] + "/v1"` | SDK 2.5.0 tekil örneği ve isteğe bağlı web hizmeti kalıbı |
+| İndir (önbellek) model | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Modeli SDK kataloğundan bul |
+| Kataloğu listele | `foundry model list` | `# use manager for each alias or maintain known list` | CLI toplu olarak listeler; SDK şu anda takma ad başına örnek oluşturur |
+| Önbelleğe alınmış modelleri listele | `foundry cache list` | İndirilmiş modelleri incelemek için Foundry Local CLI'yi kullanın | SDK 2.5.0 modelleri katalog üzerinden yönetir |
+| Uç nokta URL'sini al | (örtük) | `manager.urls[0] + "/v1"` | İsteğe bağlı web hizmetinin yapılandırılmasını gerektirir |
+| Bir modeli ısıt | `foundry run <alias>` ardından ilk istem | `chat_once(alias, messages=[...])` (yardımcı) | Yardımcılar, soğuk başlangıçtaki ilk gecikmeyi ısıtma yoluyla giderir |
+| Gecikmeyi ölç | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (veya yeni dışa aktarıcı betiği) | Tutarlı metrikler için betiği tercih edin |
+| Durdur / modeli bellekten kaldır | `foundry model unload <alias>` | (Sunulmaz – hizmet sürecini yeniden başlatın / süreci) | Atölye akışında genellikle gerekmez |
+| Token kullanımını al | (çıktıyı görüntüle) | `resp.usage.total_tokens` | Arka uç bir kullanım nesnesi döndürüyorsa sağlanır |
 
 ## Kıyaslama Markdown Dışa Aktarımı
 
-`Workshop/scripts/export_benchmark_markdown.py` scriptini kullanarak yeni bir kıyaslama çalıştırın (aynı mantık `samples/session03/benchmark_oss_models.py` ile) ve GitHub uyumlu bir Markdown tablosu ile ham JSON oluşturun.
+Betik kullanın `Workshop/scripts/export_benchmark_markdown.py` yeni bir kıyaslama çalıştırmak için (ile aynı mantığı `samples/session03/benchmark_oss_models.py`) uygular ve GitHub'da kullanıma uygun bir Markdown tablosunun yanı sıra ham JSON çıktısı verir.
 
 ### Örnek
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Oluşturulan dosyalar:
 | Dosya | İçerik |
-|-------|--------|
+|------|----------|
 | `benchmark_report.md` | Markdown tablosu + yorumlama ipuçları |
-| `benchmark_report.json` | Ham metrik dizisi (karşılaştırma / trend takibi için) |
+| `benchmark_report.json` | Ham metrik dizisi (farkları karşılaştırmak / eğilimleri izlemek) |
 
-Destekleniyorsa ilk token gecikmesini dahil etmek için ortamda `BENCH_STREAM=1` ayarlayın.
+Ayarla `BENCH_STREAM=1` destekleniyorsa ilk token gecikmesini dahil etmek için ortamda
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çeviriler hata veya yanlışlıklar içerebilir. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan herhangi bir yanlış anlama veya yanlış yorumlama durumunda sorumluluk kabul edilmez.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

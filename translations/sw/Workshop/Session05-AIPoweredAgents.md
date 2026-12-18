@@ -1,31 +1,31 @@
-# Kipindi cha 5: Jenga Mawakala Wenye Nguvu za AI Haraka kwa Kutumia Foundry Local
+# Kipindi cha 5: Jenga Mawakala Wanaotumia AI Haraka kwa Foundry Local
 
 ## Muhtasari
 
-Buni na ratibu mawakala wa AI wenye majukumu mbalimbali kwa kutumia mazingira ya Foundry Local yenye kasi ya chini na uhifadhi wa faragha. Utaweza kufafanua majukumu ya mawakala, mikakati ya kumbukumbu, mifumo ya kuitisha zana, na grafu za utekelezaji. Kipindi hiki kinatambulisha mifumo ya msingi ambayo unaweza kupanua kwa kutumia Chainlit au LangGraph. Mradi wa kuanzia unapanua sampuli ya usanifu wa mawakala iliyopo ili kuongeza uhifadhi wa kumbukumbu + ndoano za tathmini.
+Buni na uratibu mawakala wa AI wenye majukumu tofauti kwa kutumia mazingira ya Foundry Local yenye ucheleweshaji mdogo na yanayolinda faragha. Utafafanua majukumu ya mawakala, mikakati ya kumbukumbu, mifumo ya kuita zana na grafu za utekelezaji. Kipindi hiki kinatambulisha mifumo ya kuanzishia miradi unayoweza kupanua kwa Chainlit au LangGraph. Mradi wa kuanzia unapanua sampuli iliyopo ya usanifu wa mawakala ili kuongeza uhifadhi wa kumbukumbu na vihaki vya tathmini.
 
 ## Malengo ya Kujifunza
 
-- **Fafanua Majukumu**: Maelekezo ya mfumo & mipaka ya uwezo
-- **Tekeleza Kumbukumbu**: Muda mfupi (mazungumzo), muda mrefu (vector / faili), scratchpads za muda mfupi
-- **Panga Mifumo ya Kazi**: Hatua za mawakala za mfululizo, matawi, na sambamba
-- **Unganisha Zana**: Mfano wa kuitisha zana kwa kazi nyepesi
-- **Tathmini**: Ufuatiliaji wa msingi + alama za matokeo zinazoongozwa na rubriki
+- **Fafanua Majukumu**: Vidokezo vya mfumo na mipaka ya uwezo
+- **Tekeleza Kumbukumbu**: Ya muda mfupi (ya mazungumzo), ya muda mrefu (ya vekta / ya faili), madokezo ya muda mfupi
+- **Anzisha Mitiririko ya Kazi**: Hatua za mawakala zinazofuatana, zenye matawi na zinazotekelezwa sambamba
+- **Unganisha Zana**: Mfumo rahisi wa kuita zana za vitendaji
+- **Tathmini**: Ufuatiliaji wa msingi pamoja na upimaji wa matokeo kwa kutumia rubriki
 
-## Mahitaji ya Awali
+## Masharti ya Awali
 
 - Vipindi 1–4 vimekamilika
-- Python na `foundry-local-sdk`, `openai`, `chainlit` ya hiari
-- Miundo ya ndani inayoendesha (angalau `phi-4-mini`)
+- Python na `foundry-local-sdk`, `openai`, kwa hiari `chainlit`
+- Miundo ya ndani inaendeshwa (angalau `qwen3-0.6b`)
 
-### Kipande cha Mazingira ya Msalaba-Jukwaa
+### Kipande cha Mazingira cha Majukwaa Mbalimbali
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,18 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Ikiwa unaendesha mawakala kutoka macOS dhidi ya huduma ya mwenyeji ya Windows ya mbali:
+Ikiwa unaendesha mawakala kutoka macOS dhidi ya huduma ya mbali ya mwenyeji wa Windows:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Mtiririko wa Onyesho (dakika 30)
 
-## Mtiririko wa Demo (Dakika 30)
-
-### 1. Fafanua Majukumu ya Mawakala & Kumbukumbu (Dakika 7)
+### 1. Fafanua Majukumu ya Mawakala na Kumbukumbu (dakika 7)
 
 Unda `samples/05-agents/agents_core.py`:
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. Mfano wa Msingi wa CLI (Dakika 3)
+### 2. Mfumo wa Kuanzisha Mradi kwa CLI (dakika 3)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
+### 3. Ongeza Utekelezaji wa Miito ya Zana (dakika 7)
 
-### 3. Ongeza Kuitisha Zana (Dakika 7)
-
-Panua na `samples/05-agents/tools.py`:
+Panua kwa `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,9 +138,9 @@ TOOLS = {
 }
 ```
 
-Badilisha `agents_core.py` ili kuruhusu sintaksia rahisi ya zana: mtumiaji aandike `#tool:get_time` na wakala aongeze matokeo ya zana kwenye muktadha kabla ya kizazi.
+Rekebisha `agents_core.py` ili kuruhusu sintaksia rahisi ya zana: mtumiaji anaandika `#tool:get_time` na wakala huongeza matokeo ya zana kwenye muktadha kabla ya kuzalisha matokeo.
 
-### 4. Mtiririko wa Kazi Ulioandaliwa (Dakika 6)
+### 4. Mtiririko wa Kazi Ulioratibiwa (dakika 6)
 
 Unda `samples/05-agents/orchestrator.py`:
 
@@ -152,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. Mradi wa Kuanzia: Panua `05-agent-architecture` (Dakika 7)
+### 5. Mradi wa Kuanzia: Panua `05-agent-architecture` (dakika 7)
 
 Ongeza:
-1. Tabaka la kumbukumbu ya kudumu (mfano, kuongeza mistari ya JSON ya mazungumzo)
-2. Rubriki rahisi ya tathmini: ukweli / uwazi / sehemu za mtindo
-3. Mbele ya hiari ya Chainlit (vichupo viwili: mazungumzo & ufuatiliaji)
-4. Mashine ya hali ya mtindo wa LangGraph ya hiari (ikiwa unaongeza utegemezi) kwa maamuzi ya matawi
+1. Tabaka la kumbukumbu endelevu (k.m., kuongeza mazungumzo mwishoni mwa faili ya JSON lines)
+2. Rubriki rahisi ya tathmini: usahihi wa ukweli / uwazi / nafasi za kujaza za mtindo
+3. Kiolesura cha mbele cha Chainlit kwa hiari (vichupo viwili: mazungumzo na ufuatiliaji)
+4. Mashine ya hali ya mtindo wa LangGraph kwa hiari (ikiwa unaongeza utegemezi) kwa maamuzi ya matawi
 
-## Orodha ya Ukaguzi wa Uthibitishaji
+## Orodha Hakiki ya Uthibitishaji
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Tegemea matokeo ya mtiririko wa bomba yaliyo na maelezo ya kuingiza zana.
+Tarajia matokeo ya mchakato yaliyopangwa, yakiwa na dokezo la uwekaji wa zana.
 
 ## Muhtasari wa Mikakati ya Kumbukumbu
 
-| Tabaka | Kusudi | Mfano |
+| Tabaka | Madhumuni | Mfano |
 |-------|---------|---------|
-| Muda mfupi | Mwendelezo wa mazungumzo | Ujumbe N za mwisho |
-| Kipindi | Kumbukumbu ya kikao | JSON kwa kila kikao |
-| Semantiki | Urejeshaji wa muda mrefu | Hifadhi ya vector ya muhtasari |
-| Scratchpad | Hatua za kufikiri | Mnyororo wa mawazo wa ndani (binafsi) |
+| Ya muda mfupi | Mwendelezo wa mazungumzo | Ujumbe N wa mwisho |
+| Ya matukio | Kukumbuka vipindi | JSON kwa kila kipindi |
+| Ya kisemantiki | Urejeshaji wa muda mrefu | Hifadhi ya vekta ya muhtasari |
+| Kumbukumbu ya muda mfupi | Hatua za hoja | Mlolongo wa mawazo uliojumuishwa (ya faragha) |
 
-## Ndoano za Tathmini (Kifalsafa)
+## Vihaki vya Tathmini (Dhana)
 
 ```python
 evaluation = {
@@ -214,46 +210,44 @@ evaluation = {
 }
 ```
 
-
 ## Utatuzi wa Matatizo
 
 | Tatizo | Sababu | Suluhisho |
 |-------|------|------------|
-| Majibu yanayojirudia | Dirisha la muktadha kubwa sana/ndogo sana | Rekebisha parameter ya dirisha la kumbukumbu |
-| Zana haijaitishwa | Sintaksia isiyo sahihi | Tumia muundo wa `#tool:tool_name` |
-| Uratibu wa polepole | Miundo mingi baridi | Endesha maelekezo ya joto kabla |
+| Majibu yanayojirudia | Dirisha la muktadha ni kubwa mno/dogo | Rekebisha kigezo cha dirisha la kumbukumbu |
+| Zana haikutumika | Sintaksia isiyo sahihi | Tumia `#tool:tool_name` umbizo |
+| Uratibu wa polepole | Miundo mingi ambayo haijapashwa joto | Endesha vidokezo vya kupasha joto kabla |
 
-## Marejeleo
+## Marejeo
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- SDK ya Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - LangGraph (dhana ya hiari): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
 ---
 
-**Muda wa Kipindi**: Dakika 30  
+**Muda wa Kipindi**: dakika 30  
 **Ugumu**: Juu
 
-## Mfano wa Hali & Ulinganisho wa Warsha
+## Mfano wa Hali na Ulinganifu wa Warsha
 
-| Hati ya Warsha | Hali | Lengo | Mfano wa Maelekezo |
+| Hati ya Warsha | Hali | Lengo | Mfano wa Kidokezo |
 |-----------------|----------|-----------|----------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot ya utafiti wa maarifa inayotoa muhtasari unaofaa kwa watendaji | Bomba la mawakala wawili (utafiti → uhariri wa kitaalamu) na miundo tofauti ya hiari | Eleza kwa nini uchambuzi wa makali ni muhimu kwa kufuata sheria. |
-| (Imepanuliwa) dhana ya `tools.py` | Ongeza zana za muda & makadirio ya tokeni | Onyesha mfano wa kuitisha zana nyepesi | #tool:get_time |
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Boti ya utafiti wa maarifa inayotoa muhtasari unaofaa kwa viongozi | Mchakato wa mawakala wawili (utafiti → uboreshaji wa uhariri) kwa miundo tofauti ya hiari | Eleza kwa nini ukokotoaji wa pembeni ni muhimu kwa uzingatiaji wa kanuni. |
+| (Iliyopanuliwa) `tools.py` dhana | Ongeza zana za kukadiria muda na tokeni | Onyesha mfumo rahisi wa kuita zana | #zana:get_time |
 
 ### Simulizi la Hali
-Timu ya nyaraka za kufuata inahitaji muhtasari wa haraka wa ndani uliochukuliwa kutoka kwa maarifa ya ndani bila kutuma rasimu kwa huduma za wingu. Wakala wa utafiti hukusanya pointi za ukweli kwa ufupi; wakala wa mhariri huandika upya kwa uwazi wa watendaji. Miundo tofauti ya wakala inaweza kutengwa ili kuboresha kasi (SLM ya haraka) dhidi ya uboreshaji wa mtindo (mfano mkubwa tu unahitajika).
+Timu ya nyaraka za uzingatiaji wa kanuni inahitaji muhtasari mfupi wa ndani unaotokana na maarifa ya ndani, bila kutuma rasimu kwenye huduma za wingu. Wakala mtafiti hukusanya hoja fupi za ukweli; wakala mhariri huzibandika upya ili ziwe wazi kwa viongozi. Majina tofauti ya utambulisho wa miundo yanaweza kupewa ili kuboresha ucheleweshaji (SLM ya haraka) dhidi ya uboreshaji wa mtindo (muundo mkubwa zaidi pale tu unapohitajika).
 
 ### Mfano wa Mazingira ya Miundo Mingi
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Muundo wa Ufuatiliaji (Hiari)
+### Muundo wa Ufuatiliaji (Kwa hiari)
 ```json
 {
     "step": 1,
@@ -261,25 +255,26 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Hifadhi kila hatua kwenye faili ya JSONL kwa alama za rubriki baadaye.
+Hifadhi kila hatua kwenye faili ya JSONL ili ipimwe baadaye kwa rubriki.
 
-### Uboreshaji wa Hiari
+### Maboresho ya Hiari
 
-| Mada | Uboreshaji | Faida | Mfano wa Utekelezaji |
+| Mandhari | Uboreshaji | Faida | Muhtasari wa Utekelezaji |
 |-------|------------|---------|-----------------------|
-| Majukumu ya Miundo Mingi | Miundo tofauti kwa kila wakala (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Utaalamu & kasi | Chagua env vars za alias, piga `chat_once` na alias kwa kila jukumu |
-| Ufuatiliaji Ulioandaliwa | Ufuatiliaji wa JSON wa kila kitendo (zana, pembejeo, latency, tokeni) | Ufuatiliaji & tathmini | Ongeza dict kwenye orodha; andika `.jsonl` mwishoni |
-| Uhifadhi wa Kumbukumbu | Muktadha wa mazungumzo unaoweza kupakiwa tena | Mwendelezo wa kikao | Dumisha `Agent.memory` kwa `sessions/<ts>.json` |
-| Usajili wa Zana | Ugunduzi wa zana wa nguvu | Uwezo wa kupanua | Dumisha dict ya `TOOLS` & angalia majina/maelezo |
-| Jaribu Tena & Rudisha Nyuma | Minyororo mirefu yenye nguvu | Punguza kushindwa kwa muda mfupi | Funga `act` na jaribu/except + rudisha nyuma kwa kasi |
-| Alama za Rubriki | Lebo za ubora za kiotomatiki | Fuatilia maboresho | Pasi ya pili ya kuhamasisha mfano: "Pima uwazi 1-5" |
-| Kumbukumbu ya Vector | Urejeshaji wa semantiki | Muktadha wa muda mrefu tajiri | Ingiza muhtasari, rejesha juu-k kwa ujumbe wa mfumo |
-| Majibu ya Kutiririka | Majibu ya haraka yanayoonekana | Uboreshaji wa UX | Tumia kutiririka mara tu inapatikana na safisha tokeni za sehemu |
-| Majaribio ya Kiamua | Udhibiti wa kurudi nyuma | CI thabiti | Endesha na `temperature=0`, mbegu za maelekezo zilizowekwa |
+| Majukumu ya Miundo Mingi | Miundo tofauti kwa kila wakala (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Utaalamu na kasi | Chagua vigezo vya mazingira vya majina ya utambulisho, kisha uite `chat_once` kwa jina la utambulisho la kila jukumu |
+| Ufuatiliaji Uliopangwa | Ufuatiliaji wa JSON wa kila kitendo(zana,ingizo,ucheleweshaji,tokeni) | Utatuzi na tathmini | Ongeza kamusi kwenye orodha; iandike `.jsonl` mwishoni |
+| Uhifadhi wa Kumbukumbu | Muktadha wa mazungumzo unaoweza kupakiwa upya | Mwendelezo wa kipindi | Tupa `Agent.memory` kwenye `sessions/<ts>.json` |
+| Sajili ya Zana | Ugunduzi wa zana unaobadilika | Uwezo wa kupanuka | Dumisha `TOOLS` kamusi na kagua majina/maelezo |
+| Jaribio Tena na Kusubiri | Minyororo mirefu inayotegemeka | Punguza hitilafu za muda mfupi | Funga `act` kwa kutumia try/except na kusubiri kwa muda unaoongezeka kwa kigawe |
+| Upimaji kwa Rubriki | Lebo za ubora zinazotolewa kiotomatiki | Fuatilia maboresho | Hatua ya pili ya kuuliza modeli: "Pima uwazi kwa alama 1–5" |
+| Kumbukumbu ya Vekta | Ukumbusho wa kisemantiki | Muktadha mpana wa muda mrefu | Pachika muhtasari, kisha urejeshe vipengee vya juu-k na uviweke kwenye ujumbe wa mfumo |
+| Majibu Yanayotiririka | Mwitikio unaoonekana kuwa wa haraka zaidi | Uboreshaji wa UX | Tumia utiririshaji unapopatikana na utoe tokeni kwa awamu |
+| Majaribio Yenye Matokeo Yasiyobadilika | Udhibiti wa urejeshaji wa hitilafu | CI thabiti | Endesha kwa kutumia `temperature=0`, mbegu zisizobadilika za vidokezo |
+| Matawi Sambamba | Uchunguzi wa haraka zaidi | Uwezo wa kushughulikia maombi | Tumia `concurrent.futures` kwa hatua huru za mawakala |
 
 #### Mfano wa Rekodi ya Ufuatiliaji
 
@@ -293,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Maelekezo Rahisi ya Tathmini
+#### Kidokezo Rahisi cha Tathmini
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Hifadhi jozi (`answer`, `rating`) ili kujenga grafu ya ubora wa kihistoria.
+Hifadhi (`answer`, `rating`) jozi ili kujenga grafu ya kihistoria ya ubora.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

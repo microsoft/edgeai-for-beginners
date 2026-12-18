@@ -15,8 +15,8 @@ Foundry Local ನ ಕಡಿಮೆ ವಿಳಂಬ, ಗೌಪ್ಯತೆ-ರಕ�
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
 - ಸೆಷನ್‌ಗಳು 1–4 ಪೂರ್ಣಗೊಂಡಿವೆ
-- Python ನಲ್ಲಿ `foundry-local-sdk`, `openai`, ಐಚ್ಛಿಕವಾಗಿ `chainlit`
-- ಸ್ಥಳೀಯ ಮಾದರಿಗಳು ಚಾಲನೆಯಲ್ಲಿವೆ (ಕನಿಷ್ಠ `phi-4-mini`)
+- Python ಜೊತೆಗೆ `foundry-local-sdk`, `openai`, ಐಚ್ಛಿಕ `chainlit`
+- ಸ್ಥಳೀಯ ಮಾದರಿಗಳು ಚಾಲನೆಯಲ್ಲಿವೆ (ಕನಿಷ್ಠ `qwen3-0.6b`)
 
 ### ಕ್ರಾಸ್-ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಪರಿಸರ ಸ্নಿಪೆಟ್
 
@@ -25,22 +25,22 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS ನಿಂದ ದೂರದ Windows ಹೋಸ್ಟ್ ಸೇವೆಗೆ ಏಜೆಂಟ್‌ಗಳನ್ನು ಚಾಲನೆ ಮಾಡುತ್ತಿದ್ದರೆ:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
+
 ## ಡೆಮೊ ಫ್ಲೋ (30 ನಿಮಿಷ)
 
 ### 1. ಏಜೆಂಟ್ ಪಾತ್ರಗಳು ಮತ್ತು ಮೆಮೊರಿ ವ್ಯಾಖ್ಯಾನಿಸಿ (7 ನಿಮಿಷ)
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -79,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -110,13 +110,13 @@ def demo():
 if __name__ == "__main__":
     demo()
 ```
-  
+
 ### 2. CLI ಸ್ಕಾಫೋಲ್ಡಿಂಗ್ ಮಾದರಿ (3 ನಿಮಿಷ)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
-  
+
 ### 3. ಉಪಕರಣ ಕರೆ ಸೇರಿಸಿ (7 ನಿಮಿಷ)
 
 `samples/05-agents/tools.py` ನೊಂದಿಗೆ ವಿಸ್ತರಿಸಿ:
@@ -137,7 +137,7 @@ TOOLS = {
     "estimate_tokens": tool_estimate_tokens
 }
 ```
-  
+
 ಸರಳ ಉಪಕರಣ ಸಿಂಟ್ಯಾಕ್ಸ್ ಅನುಮತಿಸಲು `agents_core.py` ಅನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಿ: ಬಳಕೆದಾರರು `#tool:get_time` ಅನ್ನು ಬರೆಯುತ್ತಾರೆ ಮತ್ತು ಏಜೆಂಟ್ ಉತ್ಪಾದನೆಯ ಮೊದಲು ಉಪಕರಣದ ಔಟ್‌ಪುಟ್ ಅನ್ನು ಸಂದರ್ಭದಲ್ಲಿ ವಿಸ್ತರಿಸುತ್ತದೆ.
 
 ### 4. ಸಂಯೋಜಿತ ಕಾರ್ಯಪ್ರವಾಹ (6 ನಿಮಿಷ)
@@ -149,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -171,7 +171,7 @@ if __name__ == '__main__':
     for k,v in result.items():
         print(f"== {k.upper()} ==\n{v}\n")
 ```
-  
+
 ### 5. ಸ್ಟಾರ್ಟರ್ ಪ್ರಾಜೆಕ್ಟ್: `05-agent-architecture` ವಿಸ್ತರಿಸಿ (7 ನಿಮಿಷ)
 
 ಸೇರಿಸಿ:  
@@ -183,10 +183,10 @@ if __name__ == '__main__':
 ## ಮಾನ್ಯತೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿಕೆ
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
-  
+
 ಉಪಕರಣ ಇಂಜೆಕ್ಷನ್ ಟಿಪ್ಪಣಿಯೊಂದಿಗೆ ರಚನಾತ್ಮಕ ಪೈಪ್‌ಲೈನ್ ಔಟ್‌ಪುಟ್ ನಿರೀಕ್ಷಿಸಿ.
 
 ## ಮೆಮೊರಿ ತಂತ್ರಗಳ ಅವಲೋಕನ
@@ -209,7 +209,7 @@ evaluation = {
   "model": model_used
 }
 ```
-  
+
 ## ಸಮಸ್ಯೆ ಪರಿಹಾರ
 
 | ಸಮಸ್ಯೆ | ಕಾರಣ | ಪರಿಹಾರ |
@@ -242,11 +242,11 @@ evaluation = {
 ### ಉದಾಹರಣಾ ಬಹು-ಮಾದರಿ ಪರಿಸರ  
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
-  
+
 ### ಟ್ರೇಸ್ ರಚನೆ (ಐಚ್ಛಿಕ)  
 ```json
 {
@@ -255,10 +255,10 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
-  
+
 ಪ್ರತಿ ಹಂತವನ್ನು JSONL ಫೈಲ್‌ಗೆ ಉಳಿಸಿ ನಂತರ ರೂಬ್ರಿಕ್ ಅಂಕನಕ್ಕೆ.
 
 ### ಐಚ್ಛಿಕ ಸುಧಾರಣೆಗಳು
@@ -287,19 +287,19 @@ trace.append({
     "tools_used": list(tool_calls)
 })
 ```
-  
+
 #### ಸರಳ ಮೌಲ್ಯಮಾಪನ ಪ್ರಾಂಪ್ಟ್
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
-  
+
 ಇತಿಹಾಸಾತ್ಮಕ ಗುಣಮಟ್ಟ ಗ್ರಾಫ್ ನಿರ್ಮಿಸಲು (`answer`, `rating`) ಜೋಡಿಗಳನ್ನು ಉಳಿಸಿ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

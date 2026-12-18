@@ -1,74 +1,76 @@
-# Chapter 03: How to Deploy Small Language Models (SLMs)
+# Chapter 03: Deploy SLMs Weh Small (SLMs)
 
-Dis chapter go show di full process wey dey involve for how to deploy Small Language Models (SLMs), e go cover di theory, how to do am practically, and how to use containerized solutions wey fit work for production. Di chapter get three sections wey dey build on top each oda, from di basic idea to di advanced way wey you fit deploy am.
+Dis chapter wey cover plenty things go explore di full life cycle of Small Language Models (SLMs) deployment, e go cover theory foundation, practical ways to implement am, and container solutions wey ready for production. Dem arrange di chapter into three sections wey dey build on each oda, to carry readers from basic ideas reach advanced deployment situations.
 
-## How Di Chapter Take Arrange and Wetin You Go Learn
+## Chapter Structure and Wetin You Go Learn
 
-### **[Section 1: SLM Advanced Learning - Di Basics and How to Make Am Better](./01.SLMAdvancedLearning.md)**
-Dis first section go explain di theory wey dey behind Small Language Models and why dem dey important for edge AI deployment. Wetin e cover:
+### **[Section 1: Advanced Learning for SLM - Foundation and Optimization](./01.SLMAdvancedLearning.md)**
+Di first section lay di theory foundation to understand Small Language Models and why dem important for edge AI deployment. Dis section cover:
 
-- **Parameter Classification Framework**: E go break down di different types of SLMs, from Micro SLMs (100M-1.4B parameters) to Medium SLMs (14B-30B parameters). E go talk about models like Phi-4-mini-3.8B, Qwen3 series, and Google Gemma3, plus di hardware wey dem need and di memory wey dem go use for each type.
-- **Advanced Optimization Techniques**: E go show di different ways wey you fit make di models better, like how to use Llama.cpp, Microsoft Olive, and Apple MLX frameworks. E go also show di latest BitNET 1-bit quantization with code examples wey dey show how to do am and di results wey e go give.
-- **Model Acquisition Strategies**: E go explain how to use Hugging Face ecosystem and Azure AI Foundry Model Catalog to get models wey fit work for enterprise. E go show code examples for how to download, check di model, and change di format.
-- **Developer APIs**: E go show Python, C++, and C# code examples for how to load di models, use am for inference, and connect am with frameworks like PyTorch, TensorFlow, and ONNX Runtime.
+- **Framework to Classify Parameters**: Detailed explanation of SLM categories, from Micro SLMs (100M-1.4B parameters) reach Medium SLMs (14B-30B parameters), with special focus on models like Phi-4-mini-3.8B, Qwen3 series, and Google Gemma3, including hardware requirements and analysis of memory use for each model level
+- **Advanced Optimization Techniques**: Full explanation of quantization methods wey use Llama.cpp, Microsoft Olive, and Apple MLX frameworks, including new BitNET 1-bit quantization with practical code examples wey show quantization processes and benchmark results
+- **Ways to Get Models**: Deep analysis of Hugging Face ecosystem and Azure AI Foundry Model Catalog for enterprise-level SLM deployment, with code samples to download models by program, validate dem, and convert formats
+- **Developer APIs**: Code examples for Python, C++, and C# wey show how to load models, run inference, and connect dem with popular frameworks like PyTorch, TensorFlow, and ONNX Runtime
 
-Dis section dey focus on how to balance efficiency, flexibility, and cost so dat SLMs go work well for edge computing. E go also give code examples wey developers fit use for dia projects.
+Dis foundation section stress di balance between how well operations dey run, deployment flexibility, and cost-effectiveness wey make SLMs ideal for edge computing situations, with practical code examples wey developers fit use direct for dia projects.
 
-### **[Section 2: How to Deploy Locally - Privacy-First Solutions](./02.DeployingSLMinLocalEnv.md)**
-Dis second section go move from di theory to di practical way wey you fit deploy di models locally, wey go make sure say your data dey safe and you dey in control. Wetin e cover:
+### **[Section 2: Deployment for Local Environment - Solutions Wey Put Privacy First](./02.DeployingSLMinLocalEnv.md)**
+Di second section move from theory go practical implementation, with focus on local deployment methods wey put data sovereignty and operational independence first. Important areas include:
 
-- **Ollama Universal Platform**: E go explain how to deploy di models across different platforms, how developers fit manage di models, and how to customize am with Modelfiles. E go also show REST API integration examples and CLI automation scripts.
-- **Microsoft Foundry Local**: E go show enterprise-level deployment solutions wey dey use ONNX-based optimization, Windows ML integration, and security features. E go also show C# and Python code examples for how to use am for native applications.
-- **Comparative Analysis**: E go compare different frameworks, talk about di technical architecture, performance, and di best way to use dem. E go also show benchmark code for how to check di speed and memory usage for different hardware.
-- **API Integration**: E go show examples of how to build web services, chat apps, and data processing pipelines using local SLM deployments. E go use code examples for Node.js, Python Flask/FastAPI, and ASP.NET Core.
-- **Testing Frameworks**: E go show how to test di models to make sure say dem dey work well, including unit and integration test examples.
+- **Ollama Universal Platform**: Full exploration of deployment across different platforms, with focus on workflows wey easy for developers, managing model life cycle, and customization through Modelfiles, including complete REST API integration examples and CLI automation scripts
+- **Microsoft Foundry Local**: Enterprise-level deployment solutions with ONNX-based optimization, Windows ML integration, and full security features, with C# and Python code examples for integration with native applications
+- **Comparison Analysis**: Detailed framework comparison wey cover technical architecture, performance features, and guidelines to optimize use cases, with benchmark code to check inference speed and memory use for different hardware
+- **API Integration**: Sample applications wey show how to build web services, chat applications, and data processing pipelines using local SLM deployments, with code examples for Node.js, Python Flask/FastAPI, and ASP.NET Core
+- **Testing Frameworks**: Automated testing methods to make sure model quality dey good, including examples of unit and integration tests for SLM implementations
 
-Dis section dey give practical advice for organizations wey wan deploy AI solutions wey dey protect privacy and give dem full control. E go also provide code wey developers fit use for dia own projects.
+Dis section give practical guidance to organizations wey wan implement AI solutions wey protect privacy, while dem still get full control over dia deployment environment, with ready-to-use code samples wey developers fit adapt for dia own needs.
 
-### **[Section 3: How to Deploy for Cloud - Big Scale Solutions](./03.DeployingSLMinCloud.md)**
-Dis last section go focus on advanced ways to deploy di models for cloud using containers. E go use Microsoft's Phi-4-mini-instruct as di main example. Wetin e cover:
+### **[Section 3: Cloud Deployment Inside Containers - Solutions for Production at Scale](./03.DeployingSLMinCloud.md)**
+Di final section reach advanced deployment methods using containers, with Microsoft's Phi-4-mini-instruct as di main case study. Dis section cover:
 
-- **vLLM Deployment**: E go show how to optimize inference with OpenAI-compatible APIs, GPU acceleration, and production-level configuration. E go include Dockerfiles, Kubernetes manifests, and di settings wey go make am work well.
-- **Ollama Container Orchestration**: E go show how to deploy di models easily with Docker Compose, different optimization options, and web UI integration. E go also show CI/CD pipeline examples for automated deployment and testing.
-- **ONNX Runtime Implementation**: E go show how to deploy di models for edge with optimization, quantization, and cross-platform compatibility. E go include code examples for how to optimize and deploy di models.
-- **Monitoring & Observability**: E go show how to use Prometheus/Grafana dashboards to monitor di models, set alerts, and collect logs.
-- **Load Balancing & Scaling**: E go show examples of how to scale di deployment horizontally and vertically, with autoscaling settings based on CPU/GPU usage and di number of requests.
-- **Security Hardening**: E go show di best way to secure di containers, reduce privileges, set network policies, and manage secrets like API keys and model credentials.
+- **vLLM Deployment**: High-performance inference optimization with APIs wey fit work with OpenAI, advanced GPU acceleration, and production-level configuration, including complete Dockerfiles, Kubernetes manifests, and performance tuning settings
+- **Ollama Container Orchestration**: Deployment workflows wey simple with Docker Compose, model optimization options, and web UI integration, with CI/CD pipeline examples for automated deployment and testing
+- **ONNX Runtime Implementation**: Deployment wey optimized for edge, with complete model conversion, quantization methods, and compatibility across platforms, including detailed code samples for model optimization and deployment
+- **Monitoring & Observability**: How to implement Prometheus/Grafana dashboards with custom metrics to monitor SLM performance, including alert settings and log collection
+- **Load Balancing & Scaling**: Practical examples of horizontal and vertical scaling methods, with autoscaling settings wey depend on CPU/GPU use and request patterns
+- **Security Hardening**: Best practices for container security, including reducing privileges, network policies, and managing secrets for API keys and credentials wey give access to models
 
-Each deployment method go come with full configuration examples, testing steps, production checklists, and templates wey developers fit use directly.
+Dem present each deployment method with complete configuration examples, testing processes, checklists to confirm say e ready for production, and infrastructure-as-code templates wey developers fit apply direct to dia deployment workflows.
 
-## Wetin You Go Learn
+## Main Things You Go Learn
 
-After you finish dis chapter, you go sabi:
+When readers complete dis chapter, dem go sabi well how to:
 
-1. **How to Choose Models**: You go understand di different types of SLMs and how to choose di one wey go work well for your resources and performance needs.
-2. **How to Optimize**: You go sabi how to use advanced techniques to make di models work better and balance performance and efficiency.
-3. **How to Deploy**: You go sabi di difference between local deployment wey dey protect privacy and cloud deployment wey fit scale well.
-4. **How to Prepare for Production**: You go sabi how to set up monitoring, security, and scaling for enterprise-level deployment.
+1. **Choose Model Strategically**: Understand parameter limits and choose SLMs wey fit resource limits and performance needs
+2. **Master Optimization**: Use advanced quantization methods across different frameworks to get di best balance between performance and efficiency
+3. **Deployment Flexibility**: Choose between local solutions wey focus on privacy and container deployments wey fit scale, based on wetin di organization need
+4. **Get Ready for Production**: Configure monitoring, security, and scaling systems for enterprise-level SLM deployments
 
-## Practical Examples and Real-Life Use
+## Practical Focus and Real-World Uses
 
-Dis chapter dey focus on practical things, like:
+Di chapter dey practical from beginning to end, and e include:
 
-- **Hands-on Examples**: E go give full configuration files, API testing steps, and deployment scripts.
-- **Performance Benchmarking**: E go compare di speed, memory usage, and resources wey di models dey need.
-- **Security Considerations**: E go show enterprise-level security practices, compliance frameworks, and how to protect data.
-- **Best Practices**: E go give guidelines wey don work for production for monitoring, scaling, and maintenance.
+- **Hands-on Examples**: Complete configuration files, API testing processes, and deployment scripts
+- **Performance Benchmarking**: Detailed comparisons of inference speed, memory use, and resource requirements
+- **Security Considerations**: Enterprise-level security practices, compliance frameworks, and ways to protect data
+- **Best Practices**: Guidelines wey dem don prove for production to monitor, scale, and maintain systems
 
-## Future Plans
+## Ready for Wetin Go Come
 
-Di chapter go end with ideas for di future, like:
+Di chapter end with ideas about wetin dey come next, including new trends like:
 
-- Better model designs wey go use less resources but still work well.
-- How to connect di models better with hardware wey dey specialize for AI.
-- How di ecosystem dey move towards standardization and making sure things fit work together.
-- How companies dey adopt AI because of privacy and compliance needs.
+- Advanced model architectures wey get better efficiency
+- Deeper hardware integration with specialized AI accelerators
+- How di ecosystem dey change toward standardization and interoperability
+- How enterprises dey adopt am because of privacy and compliance requirements
 
-Dis chapter dey give everything wey you need to sabi how to deploy SLMs now and for di future. E go help you make better decisions wey go fit your organization needs and di resources wey you get. E dey balance capability, efficiency, and operational excellence wey dey important for successful SLM deployment.
+Dis approach wey cover everything make sure say readers fit handle both present SLM deployment challenges and future technology changes, and make informed decisions wey match wetin dia organizations need and di limits dem get.
+
+Dis chapter work both as practical guide wey people fit use to implement things now and as strategic resource for long-term AI deployment planning. E stress di important balance between capability, efficiency, and excellent operations wey define successful SLM deployments.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg make you sabi say machine transle-shon fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

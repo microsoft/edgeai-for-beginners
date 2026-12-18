@@ -1,10 +1,10 @@
 # Sistem Orkestrasi Multi-Agen - Foundry Local
 
-Sistem multi-agen canggih yang didukung oleh Microsoft Foundry Local, menunjukkan koordinasi agen yang cerdas, delegasi tugas khusus, dan pola pemecahan masalah kolaboratif.
+Sistem multi-agen canggih yang didukung Microsoft Foundry Local, yang mendemonstrasikan koordinasi agen cerdas, pendelegasian tugas khusus, dan pola pemecahan masalah kolaboratif.
 
-## Gambaran Umum
+## Ikhtisar
 
-Contoh ini menunjukkan cara membangun sistem AI agen yang canggih menggunakan Foundry Local, dengan menerapkan pola resmi Microsoft untuk pemanggilan fungsi, orkestrasi agen, dan alur kerja AI kolaboratif.
+Contoh ini menunjukkan cara membangun sistem agen AI canggih menggunakan Foundry Local, dengan menerapkan pola resmi Microsoft untuk pemanggilan fungsi, orkestrasi agen, dan alur kerja AI kolaboratif.
 
 ## Arsitektur
 
@@ -36,55 +36,52 @@ Contoh ini menunjukkan cara membangun sistem AI agen yang canggih menggunakan Fo
 ### 🤖 **Koordinasi Agen Cerdas**
 - Analisis tugas dinamis dan pemilihan agen
 - Distribusi beban kerja otomatis
-- Penggabungan dan sintesis hasil
-- Protokol komunikasi antar agen
+- Agregasi dan sintesis hasil
+- Protokol komunikasi antaragen
 
 ### 🔧 **Jenis Agen Khusus**
-- **Code Expert**: Pemrograman, debugging, review kode
-- **Data Analyst**: Pemrosesan data, visualisasi, wawasan
-- **Research Assistant**: Pengumpulan informasi, ringkasan
-- **Writing Specialist**: Pembuatan konten, pengeditan, dokumentasi
-- **Problem Solver**: Penalaran kompleks, pengambilan keputusan
+- **Pakar Kode**: Pemrograman, debugging, peninjauan kode
+- **Analis Data**: Pemrosesan data, visualisasi, wawasan
+- **Asisten Riset**: Pengumpulan informasi, peringkasan
+- **Spesialis Penulisan**: Pembuatan konten, penyuntingan, dokumentasi
+- **Pemecah Masalah**: Penalaran kompleks, pengambilan keputusan
 
-### ⚡ **Pemanggilan Fungsi Lanjutan**
+### ⚡ **Pemanggilan Fungsi Tingkat Lanjut**
 - Pola pemanggilan fungsi Microsoft Foundry Local
-- Definisi alat yang aman tipe
+- Definisi alat yang aman terhadap tipe
 - Validasi parameter otomatis
-- Penanganan kesalahan dan pemulihan
-- Penggabungan dan komposisi alat
+- Penanganan dan pemulihan kesalahan
+- Perangkaian dan penggabungan alat
 
-### 🎯 **Pengarahan Tugas Cerdas**
-- Klasifikasi dan analisis niat
-- Pencocokan kemampuan agen
-- Penyeimbangan beban dan optimasi
+### 🎯 **Perutean Tugas Cerdas**
+- Klasifikasi dan analisis maksud
+- Pencocokan kapabilitas agen
+- Penyeimbangan dan pengoptimalan beban
 - Penanganan cadangan dan redundansi
 
 ## Prasyarat
 
 ### Persyaratan Sistem
-- **Python**: 3.9+ dengan dukungan asyncio
-- **Memori**: Disarankan 16GB+ untuk banyak agen
-- **Penyimpanan**: 15GB+ untuk banyak model
-- **CPU/GPU**: Prosesor multi-core, GPU disarankan
+- **Python**: 3.11–3.13 dengan dukungan asyncio
+- **Memori**: Disarankan 16 GB+ untuk beberapa agen
+- **Penyimpanan**: 15 GB+ untuk beberapa model
+- **CPU/GPU**: Prosesor multiinti, GPU disarankan
 
 ### Dependensi
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Pengaturan Foundry Local
+### Penyiapan Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Memulai Cepat
+## Mulai Cepat
 
 ### 1. Alur Kerja Multi-Agen Dasar
 ```python
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Pembuatan Agen Kustom
+### 2. Membuat Agen Kustom
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Penjelasan Mendalam Jenis Agen
+## Mendalami Jenis Agen
 
-### 1. Agen Code Expert
+### 1. Agen Pakar Kode
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Agen Research Assistant
+### 2. Agen Asisten Riset
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Agen Data Analysis
+### 3. Agen Analisis Data
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -355,29 +352,41 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Fitur Koordinasi Lanjutan
+## Fitur Koordinasi Tingkat Lanjut
 
-### 1. Manajemen Konteks
+### 1. Pengelolaan Konteks
 ```python
 class ContextManager:
     """Manages shared context across agents."""
@@ -422,16 +431,16 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## Optimasi Performa
+## Pengoptimalan Performa
 
 ### 1. Penyeimbangan Beban Model
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Contoh 2: Penelitian dan Analisis
+### Contoh 2: Riset dan Analisis
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -630,40 +639,44 @@ Setelah menyelesaikan contoh ini, Anda akan memahami:
    - Pola koordinasi agen
    - Strategi distribusi tugas
    - Teknik sintesis hasil
-   - Manajemen konteks antar agen
+   - Pengelolaan konteks antaragen
 
 2. **Integrasi Microsoft Foundry Local**
    - Implementasi pemanggilan fungsi
    - Pola integrasi alat
    - Orkestrasi multi-model
-   - Optimasi performa
+   - Pengoptimalan performa
 
-3. **Orkestrasi AI Lanjutan**
+3. **Orkestrasi AI Tingkat Lanjut**
    - Desain dan eksekusi alur kerja
    - Mekanisme jaminan kualitas
-   - Penanganan kesalahan dan pemulihan
+   - Penanganan dan pemulihan kesalahan
    - Pertimbangan skalabilitas
 
 4. **Desain Sistem Produksi**
    - Pemantauan dan analitik
-   - Manajemen konfigurasi
-   - Praktik keamanan terbaik
-   - Penyempurnaan performa
+   - Pengelolaan konfigurasi
+   - Praktik terbaik keamanan
+   - Penyetelan performa
 
-## Langkah Selanjutnya
+## Langkah Berikutnya
 
 - **Contoh 10**: Foundry Local sebagai Integrasi Alat
 - **Topik Lanjutan**: Pengembangan agen kustom
-- **Skalabilitas**: Sistem agen terdistribusi
+- **Penskalaan**: Sistem agen terdistribusi
 - **Integrasi**: Integrasi alur kerja perusahaan
 
 ## Kontribusi
 
-Lihat panduan repositori utama untuk instruksi kontribusi.
+Lihat panduan repositori utama untuk petunjuk kontribusi.
 
 ## Lisensi
 
-Contoh ini mengikuti lisensi yang sama dengan proyek Microsoft Foundry Local.
+Contoh ini menggunakan lisensi yang sama dengan proyek Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

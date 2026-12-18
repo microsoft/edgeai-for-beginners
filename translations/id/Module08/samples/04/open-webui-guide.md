@@ -1,21 +1,21 @@
 # Panduan Integrasi Open WebUI + Foundry Local
 
-Panduan ini menjelaskan cara menghubungkan Open WebUI ke Microsoft Foundry Local untuk mendapatkan antarmuka profesional seperti ChatGPT yang didukung oleh model AI lokal Anda.
+Panduan ini menunjukkan cara menghubungkan Open WebUI ke Microsoft Foundry Local untuk mendapatkan antarmuka profesional mirip ChatGPT yang didukung model AI lokal Anda.
 
-## Gambaran Umum
+## Ikhtisar
 
-Open WebUI menyediakan antarmuka chat modern yang ramah pengguna dan dapat terhubung ke API yang kompatibel dengan OpenAI. Dengan menghubungkannya ke Foundry Local, Anda mendapatkan:
+Open WebUI menyediakan antarmuka obrolan modern dan mudah digunakan yang dapat terhubung ke API apa pun yang kompatibel dengan OpenAI. Dengan menghubungkannya ke Foundry Local, Anda akan mendapatkan:
 
-- **UI Profesional**: Antarmuka seperti ChatGPT dengan desain modern
-- **Privasi Lokal**: Semua pemrosesan dilakukan di perangkat Anda
-- **Pergantian Model**: Mudah beralih antara berbagai model lokal
-- **Riwayat Percakapan**: Riwayat chat dan konteks yang tersimpan
-- **Unggah File**: Analisis dokumen dan kemampuan pemrosesan file
+- **Antarmuka Profesional**: Antarmuka mirip ChatGPT dengan desain modern
+- **Privasi Lokal**: Semua pemrosesan berlangsung di perangkat Anda
+- **Pergantian Model**: Beralih dengan mudah di antara berbagai model lokal
+- **Riwayat Percakapan**: Riwayat obrolan dan konteks yang tersimpan
+- **Unggahan File**: Kemampuan analisis dokumen dan pemrosesan file
 - **Persona Kustom**: Prompt sistem dan kustomisasi peran
 
 ## Prasyarat
 
-### Perangkat Lunak yang Dibutuhkan
+### Perangkat Lunak yang Diperlukan
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,23 +25,23 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### Memuat Model
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Pengaturan Cepat (Direkomendasikan)
+## Penyiapan Cepat (Disarankan)
 
 ### Langkah 1: Jalankan Open WebUI dengan Docker
 
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,21 +64,21 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Langkah 2: Pengaturan Awal
+### Langkah 2: Penyiapan Awal
 
-1. **Buka Browser**: Akses `http://localhost:3000`
-2. **Buat Akun**: Atur pengguna admin (pengguna pertama menjadi admin)
-3. **Verifikasi Koneksi**: Model akan muncul secara otomatis di dropdown
+1. **Buka Browser**: Buka `http://localhost:3000`
+2. **Buat Akun**: Siapkan pengguna admin (pengguna pertama akan menjadi admin)
+3. **Verifikasi Koneksi**: Model akan muncul secara otomatis di menu tarik-turun
 
 ### Langkah 3: Uji Koneksi
 
-1. Pilih model Anda dari dropdown (misalnya, "phi-4-mini")
+1. Pilih model Anda dari menu tarik-turun (misalnya, "qwen3-0.6b")
 2. Ketik pesan uji: "Halo! Bisakah Anda memperkenalkan diri?"
 3. Anda akan melihat respons streaming dari model lokal Anda
 
@@ -87,22 +87,22 @@ docker run -d `
 ### Variabel Lingkungan
 
 | Variabel | Tujuan | Default | Contoh |
-|----------|--------|---------|--------|
-| `OPENAI_API_BASE_URL` | Endpoint Foundry Local | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API key (dibutuhkan tetapi tidak digunakan secara lokal) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Kunci enkripsi sesi | auto-generated | `your-secret-key` |
-| `ENABLE_SIGNUP` | Mengizinkan pendaftaran pengguna baru | `True` | `False` |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Endpoint Foundry Local | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | Kunci API (wajib diisi tetapi tidak digunakan secara lokal) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | Kunci enkripsi sesi | dibuat secara otomatis | `your-secret-key` |
+| `ENABLE_SIGNUP` | Izinkan pendaftaran pengguna baru | `True` | `False` |
 
 ### Konfigurasi Manual (Alternatif)
 
-Jika variabel lingkungan tidak berfungsi, konfigurasikan secara manual:
+Jika variabel lingkungan tidak berfungsi, lakukan konfigurasi secara manual:
 
-1. **Buka Pengaturan**: Klik Pengaturan (ikon gear)
-2. **Navigasi ke Koneksi**: Pengaturan → Koneksi → OpenAI
+1. **Buka Pengaturan**: Klik Pengaturan (ikon roda gigi)
+2. **Buka Koneksi**: Pengaturan → Koneksi → OpenAI
 3. **Atur Detail API**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
-   - API Key: `foundry-local-key` (nilai apa pun dapat digunakan)
-4. **Simpan dan Uji**: Klik "Simpan" lalu uji dengan model
+   - URL Dasar API: `http://host.docker.internal:<port>/v1`
+   - Kunci API: `foundry-local-key` (nilai apa pun dapat digunakan)
+4. **Simpan dan Uji**: Klik "Simpan", lalu uji dengan sebuah model
 
 ### Penyimpanan Data Persisten
 
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -126,16 +126,16 @@ docker run -d \
 
 ### Masalah Koneksi
 
-**Masalah**: "Connection refused" atau model tidak muncul
+**Masalah**: "Koneksi ditolak" atau model tidak dimuat
 
 **Solusi**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,33 +146,33 @@ docker restart open-webui
 
 ### Model Tidak Muncul
 
-**Masalah**: Open WebUI tidak menunjukkan model di dropdown
+**Masalah**: Open WebUI tidak menampilkan model di menu tarik-turun
 
 **Langkah Debugging**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
 **Perbaikan**: Pastikan model telah dimuat dengan benar:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
 ### Masalah Jaringan Docker
 
-**Masalah**: `host.docker.internal` tidak dapat diakses
+**Masalah**: `host.docker.internal` tidak dapat diresolusikan
 
 **Solusi Windows**:
 ```cmd
@@ -181,7 +181,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -190,15 +190,15 @@ docker run -d \
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Masalah Performa
 
 **Respons Lambat**:
-1. Periksa apakah model menggunakan akselerasi GPU: `foundry service ps`
-2. Pastikan sumber daya sistem cukup (RAM/memori GPU)
-3. Pertimbangkan menggunakan model yang lebih kecil untuk pengujian
+1. Periksa apakah model menggunakan akselerasi GPU: `foundry model ls`
+2. Pastikan sumber daya sistem mencukupi (RAM/memori GPU)
+3. Pertimbangkan untuk menggunakan model yang lebih kecil untuk pengujian
 
 **Masalah Memori**:
 ```cmd
@@ -211,30 +211,30 @@ docker restart open-webui
 
 ## Panduan Penggunaan
 
-### Chat Dasar
+### Obrolan Dasar
 
-1. **Pilih Model**: Pilih dari dropdown (menampilkan model Foundry Local)
-2. **Ketik Pesan**: Gunakan input teks di bagian bawah
+1. **Pilih Model**: Pilih dari menu tarik-turun (menampilkan model Foundry Local)
+2. **Ketik Pesan**: Gunakan kolom input teks di bagian bawah
 3. **Kirim**: Tekan Enter atau klik tombol Kirim
-4. **Lihat Respons**: Lihat respons streaming secara real-time
+4. **Lihat Respons**: Lihat respons streaming secara langsung
 
 ### Fitur Lanjutan
 
 **Unggah File**:
 1. Klik ikon penjepit kertas
 2. Unggah dokumen (PDF, TXT, dll.)
-3. Ajukan pertanyaan tentang konten
+3. Ajukan pertanyaan tentang isinya
 4. Model akan menganalisis dan merespons berdasarkan dokumen
 
 **Prompt Sistem Kustom**:
 1. Pengaturan → Personalisasi
 2. Atur prompt sistem kustom
-3. Membuat kepribadian/perilaku AI yang konsisten
+3. Menciptakan kepribadian AI yang konsisten/perilaku
 
-**Manajemen Percakapan**:
-- **Chat Baru**: Klik "+" untuk memulai percakapan baru
-- **Riwayat Chat**: Akses percakapan sebelumnya dari sidebar
-- **Ekspor**: Unduh riwayat chat sebagai teks/JSON
+**Pengelolaan Percakapan**:
+- **Obrolan Baru**: Klik "+" untuk memulai percakapan baru
+- **Riwayat Obrolan**: Akses percakapan sebelumnya dari bilah sisi
+- **Ekspor**: Unduh riwayat obrolan sebagai teks/JSON
 
 **Perbandingan Model**:
 1. Buka beberapa tab browser ke Open WebUI yang sama
@@ -246,23 +246,23 @@ docker restart open-webui
 **Alur Kerja Pengembangan**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## Penerapan Produksi
 
-### Pengaturan Aman
+### Penyiapan Aman
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Pengaturan Multi-Pengguna
+### Penyiapan Multi-Pengguna
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Pemantauan dan Logging
+### Pemantauan dan Pencatatan Log
 
 ```cmd
 # View real-time logs
@@ -327,19 +327,19 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ## Langkah Berikutnya
 
-### Ide Peningkatan
+### Ide Pengembangan
 
-1. **Model Kustom**: Tambahkan model yang telah Anda fine-tune ke Foundry Local
+1. **Model Kustom**: Tambahkan model hasil fine-tuning Anda sendiri ke Foundry Local
 2. **Integrasi API**: Hubungkan ke API eksternal melalui fungsi Open WebUI
-3. **Pemrosesan Dokumen**: Atur pipeline RAG yang canggih
-4. **Multi-Modal**: Konfigurasikan model visi untuk analisis gambar
+3. **Pemrosesan Dokumen**: Siapkan pipeline RAG lanjutan
+4. **Multimodal**: Konfigurasikan model visi untuk analisis gambar
 
-### Pertimbangan Skalabilitas
+### Pertimbangan Penskalaan
 
-- **Load Balancing**: Beberapa instance Foundry Local di belakang reverse proxy
-- **Routing Model**: Model berbeda untuk kasus penggunaan yang berbeda
-- **Manajemen Sumber Daya**: Optimasi memori GPU untuk pengguna bersamaan
-- **Strategi Backup**: Backup reguler data percakapan dan konfigurasi
+- **Penyeimbangan Beban**: Beberapa instans Foundry Local di balik reverse proxy
+- **Perutean Model**: Model berbeda untuk kasus penggunaan yang berbeda
+- **Pengelolaan Sumber Daya**: Optimasi memori GPU untuk pengguna serentak
+- **Strategi Pencadangan**: Pencadangan rutin data percakapan dan konfigurasi
 
 ## Referensi
 
@@ -350,3 +350,7 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

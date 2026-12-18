@@ -1,74 +1,76 @@
-# Capítulo 03: Implementação de Modelos de Linguagem Pequenos (SLMs)
+# Capítulo 03: Implementação de modelos de linguagem pequenos (SLMs)
 
-Este capítulo abrangente explora o ciclo de vida completo da implementação de Modelos de Linguagem Pequenos (SLMs), cobrindo fundamentos teóricos, estratégias práticas de implementação e soluções containerizadas prontas para produção. O capítulo está estruturado em três secções progressivas que levam os leitores desde conceitos fundamentais até cenários avançados de implementação.
+Este capítulo abrangente explora todo o ciclo de vida dos modelos de linguagem pequenos (SLMs) desde a implementação, abrangendo os fundamentos teóricos, as estratégias práticas de implementação e as soluções contentorizadas prontas para produção. O capítulo está estruturado em três secções progressivas que conduzem os leitores dos conceitos fundamentais até aos cenários de implementação avançados.
 
-## Estrutura do Capítulo e Jornada de Aprendizagem
+## Estrutura do capítulo e percurso de aprendizagem
 
-### **[Secção 1: Aprendizagem Avançada de SLM - Fundamentos e Otimização](./01.SLMAdvancedLearning.md)**
-A secção inicial estabelece as bases teóricas para compreender os Modelos de Linguagem Pequenos e a sua importância estratégica em implementações de IA na periferia. Esta secção aborda:
+### **[Secção 1: Aprendizagem avançada de SLMs — fundamentos e otimização](./01.SLMAdvancedLearning.md)**
+A secção inicial estabelece as bases teóricas necessárias para compreender os modelos de linguagem pequenos e a sua importância estratégica nas implementações de IA na periferia. Esta secção aborda:
 
-- **Quadro de Classificação de Parâmetros**: Exploração detalhada das categorias de SLM, desde Micro SLMs (100M-1.4B parâmetros) até SLMs Médios (14B-30B parâmetros), com foco específico em modelos como Phi-4-mini-3.8B, série Qwen3 e Google Gemma3, incluindo requisitos de hardware e análise de consumo de memória para cada nível de modelo
-- **Técnicas Avançadas de Otimização**: Cobertura abrangente de métodos de quantização utilizando os frameworks Llama.cpp, Microsoft Olive e Apple MLX, incluindo a inovadora quantização BitNET de 1 bit com exemplos práticos de código mostrando pipelines de quantização e resultados de benchmarking
-- **Estratégias de Aquisição de Modelos**: Análise aprofundada do ecossistema Hugging Face e do Catálogo de Modelos da Azure AI Foundry para implementação de SLMs de nível empresarial, com exemplos de código para download programático de modelos, validação e conversão de formatos
-- **APIs para Desenvolvedores**: Exemplos de código em Python, C++ e C# mostrando como carregar modelos, realizar inferências e integrar com frameworks populares como PyTorch, TensorFlow e ONNX Runtime
+- **Estrutura de classificação de parâmetros**: Exploração detalhada das categorias de SLM, desde os micro SLMs (100M–1,4B de parâmetros) até aos SLMs médios (14B–30B de parâmetros), com especial atenção a modelos como Phi-4-mini-3.8B, a série Qwen3 e o Google Gemma3, incluindo os requisitos de hardware e a análise da memória ocupada por cada categoria de modelo
+- **Técnicas avançadas de otimização**: Abordagem abrangente dos métodos de quantização com as frameworks Llama.cpp, Microsoft Olive e Apple MLX, incluindo a quantização BitNET de 1 bit, de ponta, com exemplos práticos de código que mostram pipelines de quantização e resultados de benchmarking
+- **Estratégias de aquisição de modelos**: Análise aprofundada do ecossistema Hugging Face e do catálogo de modelos Azure AI Foundry para a implementação de SLMs de nível empresarial, com exemplos de código para transferir modelos por programação, validá-los e converter formatos
+- **APIs para programadores**: Exemplos de código em Python, C++ e C# que mostram como carregar modelos, executar inferências e integrá-los com frameworks populares como PyTorch, TensorFlow e ONNX Runtime
 
-Esta secção fundamental enfatiza o equilíbrio entre eficiência operacional, flexibilidade de implementação e rentabilidade, que torna os SLMs ideais para cenários de computação na periferia, com exemplos práticos de código que os desenvolvedores podem implementar diretamente nos seus projetos.
+Esta secção fundamental salienta o equilíbrio entre eficiência operacional, flexibilidade de implementação e rentabilidade que torna os SLMs ideais para cenários de computação na periferia, com exemplos práticos de código que os programadores podem implementar diretamente nos seus projetos.
 
-### **[Secção 2: Implementação em Ambiente Local - Soluções com Prioridade na Privacidade](./02.DeployingSLMinLocalEnv.md)**
-A segunda secção faz a transição da teoria para a implementação prática, focando em estratégias de implementação local que priorizam a soberania dos dados e a independência operacional. Áreas-chave incluem:
+### **[Secção 2: Implementação em ambiente local — soluções que privilegiam a privacidade](./02.DeployingSLMinLocalEnv.md)**
+A segunda secção passa da teoria à implementação prática, centrando-se em estratégias de implementação local que dão prioridade à soberania dos dados e à independência operacional. As principais áreas incluem:
 
-- **Plataforma Universal Ollama**: Exploração abrangente da implementação multiplataforma com ênfase em fluxos de trabalho amigáveis para desenvolvedores, gestão do ciclo de vida de modelos e personalização através de Modelfiles, incluindo exemplos completos de integração com REST API e scripts de automação CLI
-- **Microsoft Foundry Local**: Soluções de implementação de nível empresarial com otimização baseada em ONNX, integração com Windows ML e recursos de segurança abrangentes, com exemplos de código em C# e Python para integração nativa de aplicações
-- **Análise Comparativa**: Comparação detalhada de frameworks cobrindo arquitetura técnica, características de desempenho e diretrizes de otimização de casos de uso, com código de benchmark para avaliar a velocidade de inferência e o uso de memória em diferentes hardwares
-- **Integração de APIs**: Aplicações de exemplo mostrando como construir serviços web, aplicações de chat e pipelines de processamento de dados utilizando implementações locais de SLMs, com exemplos de código em Node.js, Python Flask/FastAPI e ASP.NET Core
-- **Frameworks de Teste**: Abordagens de teste automatizado para garantia de qualidade de modelos, incluindo exemplos de testes unitários e de integração para implementações de SLMs
+- **Plataforma universal Ollama**: Exploração abrangente da implementação multiplataforma, com ênfase em fluxos de trabalho intuitivos para programadores, gestão do ciclo de vida dos modelos e personalização através de Modelfiles, incluindo exemplos completos de integração com a API REST e scripts de automação da CLI
+- **Microsoft Foundry Local**: Soluções de implementação de nível empresarial com otimização baseada em ONNX, integração com Windows ML e funcionalidades de segurança abrangentes, com exemplos de código em C# e Python para integração com aplicações nativas
+- **Análise comparativa**: Comparação detalhada de frameworks que abrange a arquitetura técnica, as características de desempenho e as diretrizes para otimizar casos de utilização, com código de benchmarking para avaliar a velocidade de inferência e a utilização de memória em diferentes hardwares
+- **Integração de APIs**: Aplicações de exemplo que mostram como criar serviços Web, aplicações de conversação e pipelines de processamento de dados com implementações locais de SLMs, com exemplos de código em Node.js, Python Flask/FastAPI e ASP.NET Core
+- **Frameworks de testes**: Abordagens de testes automatizados para garantir a qualidade dos modelos, incluindo exemplos de testes unitários e de integração para implementações de SLMs
 
-Esta secção fornece orientações práticas para organizações que procuram implementar soluções de IA que preservem a privacidade, mantendo total controlo sobre o ambiente de implementação, com exemplos de código prontos para uso que os desenvolvedores podem adaptar às suas necessidades específicas.
+Esta secção fornece orientações práticas às organizações que procuram implementar soluções de IA que preservam a privacidade, mantendo o controlo total do seu ambiente de implementação, com exemplos de código prontos a utilizar que os programadores podem adaptar aos seus requisitos específicos.
 
-### **[Secção 3: Implementação Containerizada na Nuvem - Soluções em Escala de Produção](./03.DeployingSLMinCloud.md)**
-A secção final culmina em estratégias avançadas de implementação containerizada, apresentando o Phi-4-mini-instruct da Microsoft como estudo de caso principal. Esta secção aborda:
+### **[Secção 3: Implementação na cloud com contentores — soluções à escala de produção](./03.DeployingSLMinCloud.md)**
+A secção final culmina em estratégias avançadas de implementação com contentores, tendo como principal estudo de caso o Phi-4-mini-instruct da Microsoft. Esta secção aborda:
 
-- **Implementação vLLM**: Otimização de inferência de alto desempenho com APIs compatíveis com OpenAI, aceleração avançada por GPU e configuração de nível de produção, incluindo Dockerfiles completos, manifestos Kubernetes e parâmetros de ajuste de desempenho
-- **Orquestração de Containers Ollama**: Fluxos de trabalho de implementação simplificados com Docker Compose, variantes de otimização de modelos e integração com interface web, com exemplos de pipelines CI/CD para implementação e teste automatizados
-- **Implementação com ONNX Runtime**: Implementação otimizada para a periferia com conversão abrangente de modelos, estratégias de quantização e compatibilidade multiplataforma, incluindo exemplos detalhados de código para otimização e implementação de modelos
-- **Monitorização e Observabilidade**: Implementação de dashboards Prometheus/Grafana com métricas personalizadas para monitorização de desempenho de SLMs, incluindo configurações de alertas e agregação de logs
-- **Balanceamento de Carga e Escalabilidade**: Exemplos práticos de estratégias de escalabilidade horizontal e vertical com configurações de escalonamento automático baseadas na utilização de CPU/GPU e padrões de requisição
-- **Reforço de Segurança**: Melhores práticas de segurança para containers, incluindo redução de privilégios, políticas de rede e gestão de segredos para chaves de API e credenciais de acesso a modelos
+- **Implementação com vLLM**: Otimização de inferências de alto desempenho com APIs compatíveis com OpenAI, aceleração avançada por GPU e configuração de nível de produção, incluindo Dockerfiles completos, manifestos do Kubernetes e parâmetros de otimização do desempenho
+- **Orquestração de contentores Ollama**: Fluxos de trabalho de implementação simplificados com Docker Compose, variantes de otimização de modelos e integração com interfaces Web, com exemplos de CI/e CD para implementação e testes automatizados
+- **Implementação com ONNX Runtime**: Implementação otimizada para a periferia, com conversão abrangente de modelos, estratégias de quantização e compatibilidade multiplataforma, incluindo exemplos detalhados de código para otimizar e implementar modelos
+- **Monitorização e observabilidade**: Implementação de Prometheus/e painéis do Grafana com métricas personalizadas para monitorizar o desempenho dos SLMs, incluindo configurações de alertas e agregação de registos
+- **Balanceamento de carga e escalabilidade**: Exemplos práticos de estratégias de escalabilidade horizontal e vertical, com configurações de escalabilidade automática baseadas na utilização da CPU/e da GPU e nos padrões de pedidos
+- **Reforço da segurança**: Melhores práticas de segurança para contentores, incluindo redução de privilégios, políticas de rede e gestão de segredos para chaves de API e credenciais de acesso aos modelos
 
-Cada abordagem de implementação é apresentada com exemplos completos de configuração, procedimentos de teste, listas de verificação de prontidão para produção e templates de infraestrutura como código que os desenvolvedores podem aplicar diretamente aos seus fluxos de trabalho de implementação.
+Cada abordagem de implementação é apresentada com exemplos completos de configuração, procedimentos de teste, listas de verificação da prontidão para produção e modelos de infraestrutura como código que os programadores podem aplicar diretamente aos seus fluxos de trabalho de implementação.
 
-## Principais Resultados de Aprendizagem
+## Principais resultados de aprendizagem
 
-Ao concluir este capítulo, os leitores irão dominar:
+Ao concluir este capítulo, os leitores serão capazes de:
 
-1. **Seleção Estratégica de Modelos**: Compreender os limites de parâmetros e selecionar SLMs apropriados com base em restrições de recursos e requisitos de desempenho
-2. **Domínio de Otimização**: Implementar técnicas avançadas de quantização em diferentes frameworks para alcançar o equilíbrio ideal entre desempenho e eficiência
-3. **Flexibilidade de Implementação**: Escolher entre soluções locais focadas na privacidade e implementações containerizadas escaláveis com base nas necessidades organizacionais
-4. **Prontidão para Produção**: Configurar sistemas de monitorização, segurança e escalabilidade para implementações de SLMs de nível empresarial
+1. **Selecionar modelos de forma estratégica**: Compreender os limites dos parâmetros e selecionar SLMs adequados com base nas restrições de recursos e nos requisitos de desempenho
+2. **Dominar a otimização**: Implementar técnicas avançadas de quantização em diferentes frameworks para alcançar o equilíbrio ideal entre desempenho e eficiência
+3. **Flexibilidade de implementação**: Escolher entre soluções locais centradas na privacidade e implementações escaláveis com contentores, de acordo com as necessidades da organização
+4. **Preparação para produção**: Configurar sistemas de monitorização, segurança e escalabilidade para implementações de SLMs de nível empresarial
 
-## Foco Prático e Aplicações no Mundo Real
+## Abordagem prática e aplicações no mundo real
 
-O capítulo mantém uma forte orientação prática ao longo de todo o conteúdo, apresentando:
+O capítulo mantém uma forte orientação prática ao longo de todo o conteúdo, incluindo:
 
-- **Exemplos Práticos**: Ficheiros de configuração completos, procedimentos de teste de APIs e scripts de implementação
-- **Benchmarking de Desempenho**: Comparações detalhadas de velocidade de inferência, uso de memória e requisitos de recursos
-- **Considerações de Segurança**: Práticas de segurança de nível empresarial, frameworks de conformidade e estratégias de proteção de dados
-- **Melhores Práticas**: Diretrizes comprovadas para monitorização, escalabilidade e manutenção em produção
+- **Exemplos práticos**: Ficheiros de configuração completos, procedimentos de teste de APIs e scripts de implementação
+- **Benchmarking de desempenho**: Comparações detalhadas da velocidade de inferência, da utilização de memória e dos requisitos de recursos
+- **Considerações de segurança**: Práticas de segurança de nível empresarial, frameworks de conformidade e estratégias de proteção de dados
+- **Melhores práticas**: Diretrizes comprovadas em produção para monitorização, escalabilidade e manutenção
 
-## Perspetiva Preparada para o Futuro
+## Perspetiva orientada para o futuro
 
-O capítulo conclui com insights voltados para o futuro sobre tendências emergentes, incluindo:
+O capítulo termina com perspetivas sobre tendências emergentes, incluindo:
 
-- Arquiteturas de modelos avançadas com melhores rácios de eficiência
-- Integração mais profunda com aceleradores de IA especializados
-- Evolução do ecossistema em direção à padronização e interoperabilidade
-- Padrões de adoção empresarial impulsionados por privacidade e requisitos de conformidade
+- Arquiteturas avançadas de modelos com rácios de eficiência melhorados
+- Integração mais profunda com hardware, através de aceleradores de IA especializados
+- Evolução do ecossistema rumo à normalização e à interoperabilidade
+- Padrões de adoção empresarial impulsionados por requisitos de privacidade e conformidade
 
-Esta abordagem abrangente garante que os leitores estejam bem preparados para enfrentar os desafios atuais de implementação de SLMs e os desenvolvimentos tecnológicos futuros, tomando decisões informadas que se alinhem com os requisitos e restrições específicos das suas organizações.
+Esta abordagem abrangente garante que os leitores estão bem preparados para enfrentar tanto os desafios atuais da implementação de SLMs como os futuros desenvolvimentos tecnológicos, tomando decisões informadas e alinhadas com os requisitos e as restrições específicos da sua organização.
 
-O capítulo serve tanto como um guia prático para implementação imediata quanto como um recurso estratégico para planeamento de longo prazo de implementações de IA, enfatizando o equilíbrio crítico entre capacidade, eficiência e excelência operacional que define implementações bem-sucedidas de SLMs.
+O capítulo funciona tanto como guia prático para implementação imediata como recurso estratégico para o planeamento da implementação de IA a longo prazo, salientando o equilíbrio fundamental entre capacidade, eficiência e excelência operacional que caracteriza as implementações de SLMs bem-sucedidas.
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante ter em conta que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

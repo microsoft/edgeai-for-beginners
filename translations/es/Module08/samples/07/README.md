@@ -1,29 +1,29 @@
-# Ejemplo de Foundry Local como API
+# Foundry Local como ejemplo de API
 
-Este ejemplo demuestra cómo usar Microsoft Foundry Local como un servicio API REST sin depender del SDK de OpenAI. Muestra patrones de integración directa mediante HTTP para obtener el máximo control y personalización.
+Este ejemplo utiliza el SDK de Python de Foundry Local v2 para cargar modelos del catálogo e iniciar su servicio HTTP opcional; a continuación, muestra patrones de integración HTTP directa.
 
-## Descripción General
+## Descripción general
 
-Basado en los patrones oficiales de Microsoft Foundry Local, este ejemplo proporciona:
+Basado en los patrones oficiales de Foundry Local de Microsoft, este ejemplo ofrece:
 - Integración directa con la API REST de FoundryLocalManager
-- Implementación personalizada de cliente HTTP
-- Gestión de modelos y monitoreo de estado
-- Manejo de respuestas en streaming y no streaming
-- Lógica de manejo de errores y reintentos lista para producción
+- Implementación de un cliente HTTP personalizado
+- Administración de modelos y supervisión del estado
+- Gestión de respuestas en streaming y sin streaming
+- Gestión de errores y lógica de reintentos listas para producción
 
-## Requisitos Previos
+## Requisitos previos
 
-1. **Instalación de Foundry Local**  
+1. **Instalación de Foundry Local**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
-  
-2. **Dependencias de Python**  
+
+2. **Dependencias de Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
-  
+   Usa Python 3.11–3.13 con los requisitos compartidos de Module08.
 
 ## Arquitectura
 
@@ -36,61 +36,57 @@ Basado en los patrones oficiales de Microsoft Foundry Local, este ejemplo propor
 │ - Data Pipeline │    │ - Error Handling │    │ - Health Check  │
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
-  
 
-## Características Clave
+## Características principales
 
-### 1. **Integración Directa con HTTP**
-- Llamadas puras a la API REST sin dependencias del SDK
+### 1. **Integración HTTP directa**
+- Llamadas REST sin dependencias del SDK
 - Autenticación y encabezados personalizados
-- Control total sobre el manejo de solicitudes y respuestas
+- Control total de las solicitudes/y de la gestión de respuestas
 
-### 2. **Gestión de Modelos**
-- Carga y descarga dinámica de modelos
-- Monitoreo de estado y comprobaciones de salud
+### 2. **Administración de modelos**
+- Carga y descarga dinámicas de modelos
+- Supervisión del estado y comprobaciones de estado
 - Recopilación de métricas de rendimiento
 
-### 3. **Patrones de Producción**
+### 3. **Patrones para producción**
 - Mecanismos de reintento con retroceso exponencial
-- Circuit breaker para tolerancia a fallos
-- Registro y monitoreo exhaustivos
+- Disyuntor para tolerancia a errores
+- Registro y supervisión exhaustivos
 
-### 4. **Manejo Flexible de Respuestas**
+### 4. **Gestión flexible de respuestas**
 - Respuestas en streaming para aplicaciones en tiempo real
-- Procesamiento por lotes para escenarios de alto rendimiento
-- Análisis y validación personalizada de respuestas
+- Procesamiento por lotes para situaciones de alto rendimiento
+- Análisis y validación personalizados de respuestas
 
-## Ejemplos de Uso
+## Ejemplos de uso
 
-### Integración Básica con API  
+### Integración básica con la API
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
-  
 
-### Integración en Streaming  
+### Integración de streaming
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
-  
 
-### Monitoreo de Salud  
+### Supervisión del estado
 ```python
 # Check service health
 health = await client.health_check()
@@ -98,9 +94,8 @@ print(f"Service Status: {health.status}")
 print(f"Active Models: {health.loaded_models}")
 print(f"Memory Usage: {health.memory_usage}")
 ```
-  
 
-## Estructura de Archivos
+## Estructura de archivos
 
 ```
 07/
@@ -117,107 +112,99 @@ print(f"Memory Usage: {health.memory_usage}")
     ├── test_api_client.py    # Unit tests for API client
     └── test_integration.py   # Integration tests
 ```
-  
 
 ## Integración con Microsoft Foundry Local
 
-Este ejemplo sigue los patrones oficiales de Microsoft:
+Este ejemplo sigue el patrón del SDK de Python de Foundry Local v2.5.0:
 
-1. **Integración con SDK**: Utiliza `FoundryLocalManager` para la gestión del servicio  
-2. **Endpoints REST**: Llamadas directas a `/v1/chat/completions` y otros endpoints  
-3. **Autenticación**: Manejo adecuado de claves API para servicios locales  
-4. **Gestión de Modelos**: Listado de catálogo, descarga y patrones de carga  
-5. **Manejo de Errores**: Códigos de error y respuestas recomendadas por Microsoft  
+1. **Integración con el SDK**: Inicializa `Configuration` y usa el `FoundryLocalManager` singleton
+2. **Puntos de conexión REST**: Llamadas directas a `/v1/chat/completions` y otros puntos de conexión
+3. **Autenticación**: Usa el valor de la clave de API del servicio local `none`
+4. **Administración de modelos**: Búsqueda en el catálogo, descarga, carga y descarga mediante identificadores de modelo
+5. **Gestión de errores**: Códigos y respuestas de error recomendados por Microsoft
 
-## Primeros Pasos
+## Primeros pasos
 
-1. **Instalar Dependencias**  
+1. **Instalar dependencias**
    ```bash
    pip install -r requirements.txt
    ```
-  
-2. **Ejecutar Ejemplo Básico**  
+
+2. **Ejecutar el ejemplo básico**
    ```bash
    python examples/basic_usage.py
    ```
-  
-3. **Probar Streaming**  
+
+3. **Probar el streaming**
    ```bash
    python examples/streaming.py
    ```
-  
-4. **Configuración para Producción**  
+
+4. **Configuración para producción**
    ```bash
    python examples/production.py
    ```
-  
 
 ## Configuración
 
-Variables de entorno para personalización:
-- `FOUNDRY_MODEL`: Modelo predeterminado a usar (por defecto: "phi-4-mini")  
-- `FOUNDRY_TIMEOUT`: Tiempo de espera de solicitud en segundos (por defecto: 30)  
-- `FOUNDRY_RETRIES`: Número de intentos de reintento (por defecto: 3)  
-- `FOUNDRY_LOG_LEVEL`: Nivel de registro (por defecto: "INFO")  
+Variables de entorno para personalizar:
+- `FOUNDRY_MODEL`: Modelo predeterminado que se usará (valor predeterminado: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Tiempo de espera de las solicitudes en segundos (valor predeterminado: 30)
+- `FOUNDRY_RETRIES`: Número de intentos de reintento (valor predeterminado: 3)
+- `FOUNDRY_LOG_LEVEL`: Nivel de registro (valor predeterminado: "INFO")
 
-## Mejores Prácticas
+## Procedimientos recomendados
 
-1. **Gestión de Conexiones**: Reutilizar conexiones HTTP para mejorar el rendimiento  
-2. **Manejo de Errores**: Implementar lógica de reintento adecuada con retroceso exponencial  
-3. **Monitoreo de Recursos**: Rastrear el uso de memoria y rendimiento de los modelos  
-4. **Seguridad**: Usar autenticación adecuada incluso para servicios locales  
-5. **Pruebas**: Incluir pruebas unitarias y de integración  
+1. **Administración de conexiones**: Reutiliza las conexiones HTTP para mejorar el rendimiento
+2. **Gestión de errores**: Implementa una lógica de reintento adecuada con retroceso exponencial
+3. **Supervisión de recursos**: Haz un seguimiento del uso de memoria de los modelos y de su rendimiento
+4. **Seguridad**: Usa una autenticación adecuada incluso para los servicios locales
+5. **Pruebas**: Incluye pruebas unitarias y de integración
 
-## Solución de Problemas
+## Solución de problemas
 
-### Problemas Comunes
+### Problemas comunes
 
-**Servicio No Ejecutándose**  
+**El servicio no responde**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
-  
 
-**Problemas de Carga de Modelos**  
+**Problemas al cargar modelos**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
-  
 
-**Errores de Conexión**
-- Verificar que Foundry Local esté ejecutándose en el puerto correcto  
-- Revisar configuraciones de firewall  
-- Asegurarse de que los encabezados de autenticación sean correctos  
+**Errores de conexión**
+- Comprueba que el alias del modelo seleccionado exista en el catálogo del SDK
+- Comprueba la configuración del firewall
+- Asegúrate de que los encabezados de autenticación sean correctos
 
-## Optimización de Rendimiento
+## Optimización del rendimiento
 
-1. **Agrupación de Conexiones**: Usar objetos de sesión para múltiples solicitudes  
-2. **Operaciones Asíncronas**: Aprovechar asyncio para solicitudes concurrentes  
-3. **Caché**: Almacenar en caché las respuestas de los modelos cuando sea apropiado  
-4. **Monitoreo**: Rastrear tiempos de respuesta y ajustar los tiempos de espera  
+1. **Agrupación de conexiones**: Usa objetos de sesión para varias solicitudes
+2. **Operaciones asíncronas**: Aprovecha asyncio para realizar solicitudes simultáneas
+3. **Almacenamiento en caché**: Almacena en caché las respuestas del modelo cuando corresponda
+4. **Supervisión**: Haz un seguimiento de los tiempos de respuesta y ajusta los tiempos de espera
 
-## Resultados de Aprendizaje
+## Resultados de aprendizaje
 
-Después de completar este ejemplo, comprenderás:
-- Integración directa con la API REST de Foundry Local  
-- Patrones de implementación de clientes HTTP personalizados  
-- Manejo de errores y monitoreo listo para producción  
-- Arquitectura del servicio Microsoft Foundry Local  
-- Técnicas de optimización de rendimiento para servicios de IA locales  
+Al completar este ejemplo, comprenderás:
+- La integración directa con la API REST de Foundry Local
+- Los patrones de implementación de clientes HTTP personalizados
+- La gestión de errores y la supervisión listas para producción
+- La arquitectura del servicio Microsoft Foundry Local
+- Las técnicas de optimización del rendimiento para servicios locales de IA
 
-## Próximos Pasos
+## Pasos siguientes
 
-- Explorar el Ejemplo 08: Aplicación de Chat en Windows 11  
-- Probar el Ejemplo 09: Orquestación Multi-Agente  
-- Aprender del Ejemplo 10: Foundry Local como Integración de Herramientas  
+- Explora el ejemplo 08: aplicación de chat para Windows 11
+- Prueba el ejemplo 09: orquestación multiagente
+- Aprende con el ejemplo 10: integración de Foundry Local como herramientas
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

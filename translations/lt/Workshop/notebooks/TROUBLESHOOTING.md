@@ -1,140 +1,140 @@
-# Seminarų Užrašai - Trikčių Šalinimo Vadovas
+# Workshop užrašinės – trikčių šalinimo vadovas
 
 ## Turinys
 
-- [Dažnos problemos ir sprendimai](../../../../Workshop/notebooks)
-- [4-os sesijos specifinės problemos](../../../../Workshop/notebooks)
-- [5-os sesijos specifinės problemos](../../../../Workshop/notebooks)
-- [6-os sesijos specifinės problemos](../../../../Workshop/notebooks)
-- [Problemos, susijusios su aparatine įranga](../../../../Workshop/notebooks)
-- [Diagnostikos komandos](../../../../Workshop/notebooks)
-- [Pagalbos gavimas](../../../../Workshop/notebooks)
+- [Dažniausios problemos ir sprendimai](#common-issues-and-solutions)
+- [4 sesijos specifinės problemos](#session-04-specific-issues)
+- [5 sesijos specifinės problemos](#session-05-specific-issues)
+- [6 sesijos specifinės problemos](#session-06-specific-issues)
+- [Su aparatine įranga susijusios problemos](#hardware-specific-issues)
+- [Diagnostikos komandos](#diagnostic-commands)
+- [Kur kreiptis pagalbos](#getting-help)
 
 ---
 
-## Dažnos problemos ir sprendimai
+## Dažniausios problemos ir sprendimai
 
-### 🔴 CUDA atminties trūkumas
+### 🔴 CUDA atminties nepakanka
 
 **Klaidos pranešimas:**
 ```
 CUDA failure 2: out of memory
 ```
-  
-**Priežastis:** GPU neturi pakankamai VRAM, kad įkeltų modelį.
+
+**Pagrindinė priežastis:** GPU nepakanka VRAM modeliui įkelti.
 
 **Sprendimai:**
 
-#### 1 variantas: Naudokite CPU modelius (rekomenduojama)
+#### 1 parinktis: naudokite CPU variantus (Rekomenduojama)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-#### 2 variantas: Naudokite mažesnius modelius GPU
+
+#### 2 parinktis: naudokite mažesnius modelius GPU
 ```python
 # Use only the smallest model
 CATALOG = {
     'qwen2.5-0.5b': {'capabilities':['general','code','summarize','classification'],'priority':1},
 }
 ```
-  
-#### 3 variantas: Išvalykite GPU atmintį
+
+#### 3 parinktis: išvalykite GPU atmintį
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
-  
-#### 4 variantas: Padidinkite GPU atmintį (jei įmanoma)
-- Uždarykite naršyklės skirtukus, vaizdo redaktorius ar kitas GPU programas
-- Sumažinkite „Windows“ vizualinius efektus
-- Naudokite dedikuotą GPU, jei turite integruotą + dedikuotą
+
+#### 4 parinktis: padidinkite GPU atmintį (jei įmanoma)
+- Uždarykite naršyklės skirtukus, vaizdo įrašų redagavimo programas ir kitas GPU naudojančias programas
+- Sumažinkite „Windows“ vaizdo efektus
+- Jei turite integruotą ir atskirą GPU, naudokite atskirą
 
 ---
 
-### 🔴 APIConnectionError: Ryšio klaida
+### 🔴 APIConnectionError: ryšio klaida
 
 **Klaidos pranešimas:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
-  
-**Priežastis:** Foundry Local paslauga neveikia arba nėra pasiekiama.
+
+**Pagrindinė priežastis:** Foundry Local tarnyba neveikia arba yra nepasiekiama.
 
 **Sprendimai:**
 
-#### 1 žingsnis: Patikrinkite paslaugos būseną
+#### 1 veiksmas: patikrinkite tarnybos būseną
 ```bash
-foundry service status
+foundry server status
 ```
-  
-#### 2 žingsnis: Paleiskite paslaugą, jei ji sustabdyta
+
+#### 2 veiksmas: paleiskite sustabdytą tarnybą
 ```bash
-foundry service start
+foundry server start
 ```
-  
-#### 3 žingsnis: Patikrinkite galinį tašką
+
+#### 3 veiksmas: patikrinkite galinį punktą
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
-  
-#### 4 žingsnis: Įkelkite reikiamus modelius
+
+#### 4 veiksmas: įkelkite reikiamus modelius
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### 5 žingsnis: Paleiskite iš naujo užrašų knygelės branduolį  
-Po paslaugos paleidimo ir modelių įkėlimo, paleiskite iš naujo užrašų knygelės branduolį ir vykdykite visas ląsteles.
+
+#### 5 veiksmas: iš naujo paleiskite užrašinės branduolį
+Paleidę tarnybą ir įkėlę modelius, iš naujo paleiskite užrašinės branduolį ir vėl vykdykite visus langelius.
 
 ---
 
-### 🔴 Modelis nerastas kataloge
+### 🔴 Kataloge nerastas modelis
 
 **Klaidos pranešimas:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
-  
-**Priežastis:** Modelis nėra atsisiųstas arba įkeltas į Foundry Local.
+
+**Pagrindinė priežastis:** Modelis nėra atsisiųstas arba įkeltas į Foundry Local.
 
 **Sprendimai:**
 
-#### 1 variantas: Atsisiųskite ir įkelkite modelius
+#### 1 parinktis: atsisiųskite ir įkelkite modelius
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### 2 variantas: Naudokite automatinio pasirinkimo režimą  
-Atnaujinkite savo CATALOG, kad naudotumėte bazinius modelių pavadinimus (be `-cpu` priesagos):
+
+#### 2 parinktis: naudokite automatinio parinkimo režimą
+Atnaujinkite CATALOG, kad būtų naudojami bazinių modelių pavadinimai (be `-cpu` priesagos):
 
 ```python
 CATALOG = {
@@ -143,190 +143,191 @@ CATALOG = {
     'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-Foundry Local SDK automatiškai parinks geriausią variantą (CPU, GPU ar NPU) pagal jūsų aparatinę įrangą.
+
+Foundry Local SDK automatiškai parinks tinkamiausią variantą (CPU, GPU arba NPU) jūsų aparatinei įrangai.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Nepavyko įkelti modelio
+### 🔴 HttpResponseError: 500 – nepavyko įkelti modelio
 
 **Klaidos pranešimas:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
-  
-**Priežastis:** Modelio failas sugadintas arba nesuderinamas su aparatine įranga.
+
+**Pagrindinė priežastis:** Modelio failas sugadintas arba nesuderinamas su aparatine įranga.
 
 **Sprendimai:**
 
-#### Perkraukite modelį
+#### Atsisiųskite modelį iš naujo
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
-  
+
 #### Naudokite kitą variantą
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
-  
+
 ---
 
-### 🔴 ImportError: Modulis nerastas
+### 🔴 ImportError: nerastas modulis
 
 **Klaidos pranešimas:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
-  
-**Priežastis:** foundry-local-sdk paketas nėra įdiegtas.
+
+**Pagrindinė priežastis:** Nepa įdiegtas paketas foundry-local-sdk.
 
 **Sprendimai:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
-  
+
 ---
 
-### � Lėtas pirmasis užklausos vykdymas
+### � Lėta pirmoji užklausa
 
-**Simptomas:** Pirmasis užklausos vykdymas trunka 30+ sekundžių, vėlesnės užklausos vykdomos greitai.
+**Požymis:** Pirmasis atsakymas sugeneruojamas per 30 ar daugiau sekundžių, o kitos užklausos apdorojamos greitai.
 
-**Priežastis:** Tai normalu - paslauga pirmą kartą įkelia modelį į atmintį.
+**Pagrindinė priežastis:** Tai įprasta – pirmą kartą gavusi užklausą tarnyba įkelia modelį į atmintį.
 
 **Sprendimai:**
 
 #### Iš anksto įkelkite modelius
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-#### Palikite paslaugą veikti
+
+#### Palikite tarnybą veikiančią
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
-  
+
 ---
 
-## 4-os sesijos specifinės problemos
+## 4 sesijos specifinės problemos
 
-### Neteisinga prievado konfigūracija
+### Netinkama prievado konfigūracija
 
-**Problema:** Užrašų knygelė jungiasi prie neteisingo prievado (55769 vs 59959 vs 57127)
+**Problema:** Užrašinėje naudojamas pasenęs arba neteisingas galinis punktas.
 
 **Sprendimas:**
 
-1. Patikrinkite, kurį prievadą naudoja Foundry Local:
+1. Patikrinkite, kurį galinį punktą naudoja Foundry Local:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
-  
-2. Atnaujinkite 10-ąją ląstelę užrašų knygelėje:
+
+2. Atnaujinkite 10 langelį užrašinėje:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
-  
-3. Paleiskite branduolį iš naujo ir vykdykite ląsteles: 6, 8, 10, 12, 16, 20, 22
+
+3. Iš naujo paleiskite branduolį ir pakartotinai vykdykite 6, 8, 10, 12, 16, 20 ir 22 langelius
 
 ---
 
-### Neteisingas modelio pasirinkimas
+### Pasirinktas netinkamas modelis
 
-**Problema:** Užrašų knygelė rodo gpt-oss-20b arba qwen2.5-7b vietoj qwen2.5-3b
+**Problema:** Užrašinėje vietoj qwen2.5-1.5b rodomas gpt-oss-20b arba qwen2.5-7b
 
 **Sprendimas:**
 
-1. Paleiskite užrašų knygelės branduolį iš naujo (išvalo seną kintamųjų būseną)
-2. Vykdykite 10-ąją ląstelę (Nustatyti modelio aliasus)
-3. Vykdykite 12-ąją ląstelę (Rodyti konfigūraciją)
-4. **Patikrinkite:** 12-oji ląstelė turėtų rodyti `LLM Model: qwen2.5-3b`
+1. Iš naujo paleiskite užrašinės branduolį (taip išvaloma sena kintamųjų būsena)
+2. Pakartotinai vykdykite 10 langelį (Nustatykite modelių pseudonimus)
+3. Pakartotinai vykdykite 12 langelį (Rodyti konfigūraciją)
+4. **Patikrinkite:** 12 langelyje turėtų būti rodoma `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnostikos ląstelė neveikia
+### Diagnostikos langelio vykdymas nepavyksta
 
-**Problema:** 16-oji ląstelė rodo "❌ Foundry Local paslauga nerasta!"
+**Problema:** 16 langelyje rodoma „❌ Foundry Local tarnyba nerasta!"
 
 **Sprendimas:**
 
-1. Patikrinkite, ar paslauga veikia:
+1. Patikrinkite, ar tarnyba veikia:
 ```bash
-foundry service status
+foundry server status
 ```
-  
-2. Išbandykite galinį tašką rankiniu būdu:
+
+2. Patikrinkite galinį punktą rankiniu būdu:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
-  
-3. Jei curl veikia, bet užrašų knygelė neveikia:
-   - Paleiskite užrašų knygelės branduolį iš naujo
-   - Vykdykite ląsteles iš eilės: 6, 8, 10, 12, 14, 16
+
+3. Jei curl veikia, o užrašinė – ne:
+   - Iš naujo paleiskite užrašinės branduolį
+   - Pakartotinai vykdykite langelius iš eilės: 6, 8, 10, 12, 14, 16
 
 4. Jei curl neveikia:
-   - Paleiskite paslaugą: `foundry service start`
-   - Įkelkite modelius: `foundry model run phi-4-mini` ir `foundry model run qwen2.5-3b`
+   - Paleiskite tarnybą: `foundry server start`
+   - Įkelkite modelius: `foundry run phi-4-mini` ir `foundry run qwen2.5-1.5b`
 
 ---
 
-### Priešskrydžio patikra nepavyksta
+### Nepavyksta atlikti pirminės patikros
 
-**Problema:** 20-oji ląstelė rodo ryšio klaidas, nors diagnostika praėjo
+**Problema:** 20 langelyje rodomos ryšio klaidos, nors diagnostika buvo sėkminga
 
 **Sprendimas:**
 
 1. Patikrinkite, ar modeliai įkelti:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
-  
-2. Jei modelių trūksta:
+
+2. Jei trūksta modelių:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-3. Vykdykite 20-ąją ląstelę po modelių įkėlimo
+
+3. Įkėlę modelius, pakartotinai vykdykite 20 langelį
 
 ---
 
-### Palyginimas nepavyksta su None reikšmėmis
+### Palyginti nepavyksta, rodomos None reikšmės
 
-**Problema:** 22-oji ląstelė baigia vykdymą, bet rodo vėlinimą kaip None
+**Problema:** 22 langelio vykdymas baigtas, tačiau delsa rodoma kaip None
 
 **Sprendimas:**
 
-1. Patikrinkite, ar priešskrydžio patikra praėjo (20-oji ląstelė)
-2. Vykdykite 22-ąją ląstelę - modeliams gali reikėti sušilti pirmosios užklausos metu
-3. Patikrinkite, ar abu modeliai įkelti: `foundry model ls`
+1. Pirmiausia patikrinkite, ar pirminė patikra buvo sėkminga (20 langelis)
+2. Pakartotinai vykdykite 22 langelį – pirmą kartą pateikus užklausą modeliams gali reikėti įšilti
+3. Patikrinkite, ar įkelti abu modeliai: `foundry model list`
 
 ---
 
-## 5-os sesijos specifinės problemos
+## 5 sesijos specifinės problemos
 
-### Agentas naudoja neteisingą modelį
+### Agentas naudoja netinkamą modelį
 
-**Problema:** Agentas nenaudoja tikėtino modelio
+**Problema:** Agentas naudoja ne tą modelį, kurio tikimasi
 
 **Sprendimas:**
 
@@ -336,60 +337,60 @@ Patikrinkite konfigūraciją:
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
-  
-Paleiskite branduolį iš naujo, jei modeliai neteisingi.
+
+Jei modeliai neteisingi, iš naujo paleiskite branduolį.
 
 ---
 
-### Atminties konteksto perpildymas
+### Viršyta atminties konteksto talpa
 
-**Problema:** Agentų atsakymai blogėja laikui bėgant
+**Problema:** Laikui bėgant agento atsakymai prastėja
 
-**Sprendimas:** Jau automatiškai tvarkoma - agentai saugo tik paskutinius 6 pranešimus atmintyje.
+**Sprendimas:** Tai jau tvarkoma automatiškai – agentai atmintyje išsaugo tik paskutines 6 žinutes.
 
 ---
 
-## 6-os sesijos specifinės problemos
+## 6 sesijos specifinės problemos
 
-### CPU vs GPU modelių painiava
+### Painiojami CPU ir GPU modeliai
 
-**Problema:** Gaunate CUDA klaidas, kai naudojate numatytąją konfigūraciją
+**Problema:** Naudojant numatytąją konfigūraciją gaunamos CUDA klaidos
 
-**Sprendimas:** Numatytoji konfigūracija dabar naudoja CPU modelius. Jei matote CUDA klaidas:
+**Sprendimas:** Numatytojoje konfigūracijoje dabar naudojami CPU modeliai. Jei matote CUDA klaidų:
 
 1. Patikrinkite, ar naudojate numatytąjį CPU katalogą:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-2. Paleiskite branduolį iš naujo ir vykdykite visas ląsteles
+
+2. Iš naujo paleiskite branduolį ir pakartotinai vykdykite visus langelius
 
 ---
 
-### Ketinimų aptikimas neveikia
+### Neveikia ketinimų aptikimas
 
-**Problema:** Užklausos nukreipiamos į neteisingus modelius
+**Problema:** Raginimai nukreipiami netinkamiems modeliams
 
 **Sprendimas:**
 
-Išbandykite ketinimų aptikimą:
+Patikrinkite ketinimų aptikimą:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
     intent = detect_intent(prompt)
     print(f"{prompt[:50]}... → {intent}")
 ```
-  
-Atnaujinkite RULES, jei reikia koreguoti šablonus.
+
+Jei reikia pakoreguoti šablonus, atnaujinkite RULES.
 
 ---
 
-## Problemos, susijusios su aparatine įranga
+## Su aparatine įranga susijusios problemos
 
 ### NVIDIA GPU
 
@@ -397,11 +398,11 @@ Atnaujinkite RULES, jei reikia koreguoti šablonus.
 ```bash
 nvidia-smi
 ```
-  
-**Dažnos problemos:**
-- **Pasenę tvarkyklės:** Atnaujinkite NVIDIA tvarkykles
-- **CUDA versijos neatitikimas:** Iš naujo įdiekite Foundry Local
-- **GPU atmintis suskaidyta:** Paleiskite sistemą iš naujo
+
+**Dažniausios problemos:**
+- **Pasenusi tvarkyklė**: Atnaujinkite NVIDIA tvarkykles
+- **CUDA versijų nesuderinamumas**: Iš naujo įdiekite Foundry Local
+- **GPU atmintis suskaidyta**: Paleiskite sistemą iš naujo
 
 ### Qualcomm NPU
 
@@ -409,38 +410,38 @@ nvidia-smi
 ```bash
 foundry device info
 ```
-  
-**Dažnos problemos:**
-- **NPU tvarkyklės neįdiegtos:** Įdiekite Qualcomm NPU tvarkykles
-- **NPU variantas nepasiekiamas:** Naudokite CPU variantą
-- **Windows versija per sena:** Atnaujinkite į naujausią Windows 11
 
-### Tik CPU sistemos
+**Dažniausios problemos:**
+- **Neįdiegtos NPU tvarkyklės**: Įdiekite Qualcomm NPU tvarkykles
+- **NPU variantas nepasiekiamas**: Naudokite CPU variantą
+- **Per sena „Windows“ versija**: Atnaujinkite į naujausią „Windows 11“ versiją
+
+### Tik CPU turinčios sistemos
 
 **Rekomenduojami modeliai:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
-  
+
 **Našumo patarimai:**
 - Naudokite mažiausius modelius
 - Sumažinkite max_tokens
-- Būkite kantrūs pirmosios užklausos metu
+- Pirmajai užklausai skirkite daugiau laiko
 
 ---
 
 ## Diagnostikos komandos
 
-### Patikrinkite viską
+### Viską patikrinkite
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
-  
-### Python'e
+
+### Python aplinkoje
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,57 +466,57 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
     print(f'✗ Service not reachable: {e}')
 ```
-  
+
 ---
 
-## Pagalbos gavimas
+## Kur kreiptis pagalbos
 
 ### 1. Patikrinkite žurnalus
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
-  
-### 2. GitHub problemos
+
+### 2. „GitHub“ problemos
 - Ieškokite esamų problemų: https://github.com/microsoft/Foundry-Local/issues
-- Sukurkite naują problemą su:
-  - Klaidos pranešimu (pilnas tekstas)
-  - `foundry service status` išvestimi
-  - `foundry --version` išvestimi
-  - GPU/NPU informacija (nvidia-smi ir kt.)
-  - Žingsniais, kaip atkurti problemą
+- Pateikite naują problemą, nurodydami:
+  - Klaidos pranešimą (visą tekstą)
+  - Komandos `foundry server status`
+  - Komandos `foundry --version`
+  - GPU/NPU informaciją (nvidia-smi ir kt.)
+  - Veiksmus, kuriais galima atkurti problemą
 
 ### 3. Dokumentacija
-- **Pagrindinis saugykla:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI nuoroda:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Trikčių šalinimas:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Pagrindinė saugykla**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI nuoroda**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Trikčių šalinimas**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Greitų sprendimų kontrolinis sąrašas
+## Greitųjų pataisų kontrolinis sąrašas
 
-Kai kyla problemų, išbandykite šiuos veiksmus iš eilės:
+Jei iškyla problemų, bandykite šiuos veiksmus iš eilės:
 
-- [ ] Patikrinkite, ar paslauga veikia: `foundry service status`
-- [ ] Paleiskite paslaugą iš naujo: `foundry service stop && foundry service start`
-- [ ] Patikrinkite, ar modelis egzistuoja: `foundry model ls | grep phi-4-mini`
-- [ ] Įkelkite reikiamus modelius: `foundry model run phi-4-mini`
-- [ ] Patikrinkite GPU atmintį: `nvidia-smi` (jei NVIDIA)
-- [ ] Išbandykite CPU variantą: Naudokite `phi-4-mini-cpu` vietoj `phi-4-mini`
-- [ ] Paleiskite užrašų knygelės branduolį iš naujo
-- [ ] Išvalykite užrašų knygelės išvestis ir vykdykite visas ląsteles iš naujo
-- [ ] Iš naujo įdiekite SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Paleiskite sistemą iš naujo (paskutinė priemonė)
+- [ ] Patikrinkite, ar tarnyba veikia: `foundry server status`
+- [ ] Paleiskite tarnybą iš naujo: `foundry server stop && foundry server start`
+- [ ] Patikrinkite, ar modelis yra: `foundry model list | grep phi-4-mini`
+- [ ] Įkelkite reikiamus modelius: `foundry run phi-4-mini`
+- [ ] Patikrinkite GPU atmintį: `nvidia-smi` (jei naudojate NVIDIA)
+- [ ] Naudokite bazinį pseudonimą, suderinamą su CPU, pvz., `qwen3-0.6b`; leiskite katalogui parinkti variantą
+- [ ] Iš naujo paleiskite užrašinės branduolį
+- [ ] Išvalykite užrašinės išvestis ir pakartotinai vykdykite visus langelius
+- [ ] Iš naujo įdiekite SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Paleiskite sistemą iš naujo (kraštutinė priemonė)
 
 ---
 
@@ -523,45 +524,47 @@ Kai kyla problemų, išbandykite šiuos veiksmus iš eilės:
 
 ### Geriausia praktika
 
-1. **Visada pirmiausia patikrinkite paslaugą:**
+1. **Visada pirmiausia patikrinkite tarnybą:**
    ```bash
-   foundry service status
+   foundry server status
    ```
-  
-2. **Naudokite CPU variantus pagal numatymą:**
+
+2. **Pagal numatytuosius nustatymus naudokite CPU variantus:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
-  
-3. **Iš anksto įkelkite modelius prieš vykdant užrašų knygeles:**
+
+3. **Prieš paleisdami užrašines iš anksto įkelkite modelius:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
-  
-4. **Palikite paslaugą veikti:**
-   - Nenaudokite paslaugos sustabdymo/paleidimo be reikalo
-   - Leiskite jai veikti fone tarp sesijų
+
+4. **Palikite tarnybą veikiančią:**
+   - Be reikalo nestabdykite/ir nepaleiskite tarnybos
+   - Tarp sesijų palikite ją veikti fone
 
 5. **Stebėkite išteklius:**
-   - Patikrinkite GPU atmintį prieš vykdymą
-   - Uždarykite nereikalingas GPU programas
-   - Naudokite „Task Manager“ / nvidia-smi
+   - Prieš vykdydami patikrinkite GPU atmintį
+   - Uždarykite nereikalingas GPU naudojančias programas
+   - Naudokite Task Manager / nvidia-smi
 
 6. **Reguliariai atnaujinkite:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
-  
+
 ---
 
 **Paskutinį kartą atnaujinta:** 2025 m. spalio 8 d.
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

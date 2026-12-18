@@ -14,9 +14,9 @@
 
 ## លក្ខខណ្ឌមុនពេលចូលរួម
 
-- កិច្ចសម័យទី ១–៤ បានបញ្ចប់
-- Python ជាមួយ `foundry-local-sdk`, `openai` និងជម្រើស `chainlit`
-- ម៉ូឌែលមូលដ្ឋានដំណើរការជាផ្លូវការបណ្តុំ (យ៉ាងហោចណាស់ជា `phi-4-mini`)
+- វគ្គ 1–4 បានបញ្ចប់
+- Python ជាមួយ `foundry-local-sdk`, `openai`, ជាជម្រើស `chainlit`
+- ម៉ូដែលក្នុងតំបន់កំពុងដំណើរការ (យ៉ាងហោចណាស់ `qwen3-0.6b`)
 
 ### ខ្លឹមសារបរិស្ថានលើគុណភាពពហុវេទិកា
 
@@ -25,7 +25,7 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,12 +33,12 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 បើដំណើរការភ្នាក់ងារពី macOS ធ្វើប្រតិបត្តិការជាមួយសេវាកម្មម៉ាស៊ីនផ្ទាល់ពីចម្ងាយលើ Windows:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## សម្រង់ការបង្ហាញ (៣០ នាទី)
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -79,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -149,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -183,7 +183,7 @@ if __name__ == '__main__':
 ## បញ្ជីត្រួតពិនិត្យបញ្ជាក់
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
@@ -242,11 +242,11 @@ evaluation = {
 ### បរិស្ថានម៉ូឌែលច្រើនឧទាហរណ៍  
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
-  
+
 ### រចនាសម្ព័ន្ធការតាមដាន (ជាជម្រើស)  
 ```json
 {
@@ -255,10 +255,10 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
-  
+
 រក្សាទុកគ្រប់ជំហានទៅក្នុងឯកសារ JSONL សម្រាប់វាយតម្លៃក្រោយ។
 
 ### ការកែលម្អជាជម្រើស
@@ -287,19 +287,19 @@ trace.append({
     "tools_used": list(tool_calls)
 })
 ```
-  
+
 #### សំណើរសំរាប់វាយតម្លៃសាមញ្ញ
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
-  
+
 រក្សាទុកគូជា (`answer`, `rating`) ដើម្បីបង្កើតក្រាហ្វគុណភាពប្រវត្តិសាស្ត្រ។
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលយើងខំប្រឹងព្យាយាមឱ្យមានភាពត្រឹមត្រូវ សូមយល់ដឹងថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុសឬការបញ្ចូលមិនត្រឹមត្រូវ។ ឯកសារដើមផ្អែកលើភាសាមូលដ្ឋានគួរត្រូវបានយកជាឯកសារដើមដែលមានសិទ្ធិគ្រប់គ្រង។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែដោយមនុស្សដែលមានជំនាញគឺត្រូវបានណែនាំ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសខាតណាមួយដែលកើតចេញពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

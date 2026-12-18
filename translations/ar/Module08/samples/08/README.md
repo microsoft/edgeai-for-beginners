@@ -1,454 +1,222 @@
-# نموذج دردشة Windows 11 - Foundry Local
+# نموذج محادثة Windows 11 - Foundry Local
 
-تطبيق دردشة حديث لنظام Windows 11 يدمج Microsoft Foundry Local بواجهة أصلية جميلة. تم بناؤه باستخدام Electron ويتبع أنماط Foundry Local الرسمية من Microsoft.
+توفر هذه العينة المبنية على Electron واجهة محادثة مكتبية صغيرة لنموذج يعمل
+على جهازك. يجمع Electron بين واجهة ويب وتطبيق مكتبي.
+ابدأ من هنا لاستكشاف تحميل النماذج وطلبات المحادثة وجسر محدود
+بين الواجهة وعملية التطبيق الرئيسية.
 
-## نظرة عامة
-
-يوضح هذا النموذج كيفية إنشاء تطبيق دردشة جاهز للإنتاج يستفيد من نماذج الذكاء الاصطناعي المحلية عبر Foundry Local، مما يوفر للمستخدمين محادثات ذكاء اصطناعي تركز على الخصوصية دون الاعتماد على السحابة.
-
-## الميزات
-
-### 🎨 **تصميم أصلي لنظام Windows 11**
-- تكامل مع نظام التصميم Fluent
-- تأثيرات مادة Mica والشفافية
-- دعم التخصيص لنظام Windows 11
-- تصميم متجاوب لجميع أحجام الشاشات
-- التبديل التلقائي بين الوضع الداكن والفاتح
-
-### 🤖 **تكامل نماذج الذكاء الاصطناعي**
-- تكامل خدمة Foundry Local
-- دعم نماذج متعددة مع التبديل الفوري
-- استجابات متدفقة في الوقت الحقيقي
-- التبديل بين النماذج المحلية والسحابية
-- مراقبة صحة النماذج وحالتها
-
-### 💬 **تجربة الدردشة**
-- مؤشرات الكتابة في الوقت الحقيقي
-- حفظ تاريخ الرسائل
-- تصدير محادثات الدردشة
-- مطالبات نظام مخصصة
-- إدارة وتفرع المحادثات
-
-### ⚡ **ميزات الأداء**
-- التحميل الكسول والتصور الافتراضي
-- تحسين العرض للمحادثات الطويلة
-- تحميل النماذج في الخلفية
-- إدارة فعالة للذاكرة
-- انتقالات ورسوم متحركة سلسة
-
-## الهيكلية
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
+تستخدم العينة حزمة Foundry Local JavaScript SDK **2.5.0**. وتبدأ
+خدمة HTTP المحلية الاختيارية الخاصة بحزمة SDK، وترسل طلبات متوافقة مع OpenAI باستخدام **النموذج الذي تم
+حلّ معرّفه**, وليس الاسم المستعار في الفهرس. لا تستخدم نموذجًا سحابيًا ولا تتطلب مفتاحًا سحابيًا.
 
 ## المتطلبات الأساسية
 
-### متطلبات النظام
-- **نظام التشغيل**: Windows 11 (يفضل الإصدار 22H2 أو أحدث)
-- **الذاكرة العشوائية**: 8 جيجابايت كحد أدنى، يفضل 16 جيجابايت أو أكثر للنماذج الكبيرة
-- **التخزين**: مساحة خالية 10 جيجابايت أو أكثر للنماذج
-- **وحدة معالجة الرسومات (GPU)**: اختيارية ولكن يفضل استخدامها لتسريع الاستنتاج
+استخدم Windows 11 على أجهزة x64 أو ARM64، مع ذاكرة RAM لا تقل عن 8 GB ومساحة تخزين خالية لا تقل عن 10 GB
+تحتاج النماذج الأكبر إلى ذاكرة إضافية. يلزم الاتصال بالإنترنت لتثبيت
+التبعيات وتنزيل نموذج؛ أما الردود فتُنشأ محليًا.
 
-### متطلبات البرمجيات
-- **Node.js**: الإصدار 18.0.0 أو أحدث
-- **Foundry Local**: أحدث إصدار من Microsoft
-- **Git**: للنسخ والتطوير
+ثبّت [Node.js 26 LTS](https://nodejs.org/en/download) مع npm **الإصدار 11.21.3 أو أحدث**,
+وGit. استُخدم Node.js 26.15.0 وnpm 11.21.3 لإجراء عمليات التحقق أدناه. تدعم الحزمة
+Node.js 22.12 أو أحدث، لكن استخدم إصدار LTS مدعومًا بدلًا من إصدار
+انتهى عمره. إن Electron إحدى تبعيات المشروع، لذا لا تحتاج إلى تثبيت
+Electron عالميًا.
 
-## التثبيت
+لإجراء عمليات التحقق الاختيارية من الفهرس عبر سطر الأوامر، ثبّت Foundry Local **2.5.0**
+باتباع التعليمات في [Foundry Local](https://foundrylocal.ai).
+يستخدم التطبيق مدير SDK خاصًا به؛ لذا فإن تشغيل خادم CLI منفصل
+لا يضبط نقطة النهاية الخاصة بالتطبيق.
 
-### 1. تثبيت Foundry Local
+## الإعداد والتشغيل
+
+افتح PowerShell في المستودع المستنسخ، ثم انتقل إلى مجلد العينة.
+نفّذ الأوامر اللاحقة في هذا المجلد لكي تستخدم ملف بيان العينة.
+
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. النسخ والإعداد
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. تكوين البيئة
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. تشغيل التطبيق
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## هيكل المشروع
+`npm ci` يثبّت إصدارات التبعيات المحددة بدقة في `package-lock.json`. كما يسجل
+ملف البيان الموافقة التي جرت مراجعتها على برنامج التثبيت الأصلي لـ Foundry Local
+في إصدارات npm الحديثة. تنشئ هذه العينة مُثبّتات NSIS وملفات تنفيذية محمولة،
+لذا فهي لا تحتاج إلى حزم مُثبّت Squirrel الخاصة بـ electron-builder.
+يضبط `.npmrc` الخيار `legacy-peer-deps=true`، ما يمنع npm من تثبيت
+حزم النظير غير المستخدمة هذه تلقائيًا. نفّذ أوامر npm من هذا المجلد
+ليستخدم npm هذا الإعداد.
 
-```
+عند التشغيل لأول مرة، يُنزّل التطبيق `qwen3-0.6b` ويحمّله قبل فتح النافذة.
+قد يستغرق ذلك عدة دقائق. يعتمد توفر عناصر الفهرس على أجهزتك
+وقد يتغير؛ ووجود نموذج محلي في القائمة لا يضمن أي سياسة لدورة حياة سحابية
+أو للإيقاف.
+
+اختر **النموذج المحلي** و **تحميل النموذج** لتغيير النماذج. اكتب سؤالًا ثم
+اختر **إرسال الرسالة**. تظهر الردود عند اكتمال التوليد (هذه الواجهة
+لا تعرض الرموز أثناء تدفقها). **محادثة جديدة** يمسح سياق المحادثة الحالية.
+يؤدي تغيير النماذج أيضًا إلى بدء محادثة جديدة.
+
+### إصدارات التبعيات
+
+يسجل ملف القفل الإصدارات المختبرة أدناه (والتي جرى التحقق منها في 13 ديسمبر 2026).
+يستخدم Electron وOpenAI نطاقات الإصدارات التي تبدأ بعلامة الإقحام في ملف البيان، ما يسمح بالتحديثات ضمن
+الإصدار الرئيسي نفسه عند تحديث ملف القفل عمدًا. `npm ci`
+يستمر في استخدام الإصدارات المختبرة.
+
+| الحزمة | الإصدار المختبَر | أحدث إصدار GA جرى التحقق منه |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+لم يُتحقق بعد من أحدث إصداري GA، Electron 45.7.0 وOpenAI 7.74.0،
+باستخدام هذه العينة. لا حاجة إلى حزم المعاينة. يستخدم التطبيق
+الوظيفة المضمنة في Node.js `crypto.randomUUID()` بدلًا من تبعية UUID منفصلة.
+
+## آلية عمل العينة
+
+المُصيّر هو صفحة الويب المعروضة داخل Electron. لا يمكنه الوصول إلى Node.js أو
+النموذج مباشرةً. يتيح برنامج التحميل المسبق مجموعة صغيرة من أساليب
+الاتصال بين العمليات (IPC) ليتمكنَت الصفحة من طلب تحميل النموذج وإجراء المحادثة.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## استعراض الميزات الرئيسية
+تحل حزمة SDK الاسم المستعار في الفهرس، وتُنزّل النموذج المحدد وتحمّله، ثم
+تبدأ خدمة الويب المضمنة فيه. تمرر العملية الرئيسية `model.id` إلى عميل OpenAI.
+تبقى مقابض النماذج في العملية الرئيسية؛ ولا تعبر جسر IPC سوى
+معلومات النماذج القابلة للتسلسل.
 
-### تكامل Windows 11
+لا تزال حزمة OpenAI SDK تدعم `chat.completions.create()`، بما يتوافق مع نقطة نهاية
+Foundry Local. `/v1/chat/completions` ولا يتطلب تحديث العميل
+تحويل هذه العينة إلى واجهة API سحابية. `electron-store` يتيح الآن تصديرًا افتراضيًا لوحدة ES
+يمكن الوصول إليه بصفته `.default` من العملية الرئيسية CommonJS.
 
-**نظام التصميم Fluent**
-- مواد خلفية Mica
-- تأثيرات شفافية Acrylic
-- زوايا مستديرة وتباعد حديث
-- لوحة ألوان أصلية لنظام Windows 11
-- رموز ألوان دلالية لدعم الوصول
+## التطوير وإنشاء الحزم
 
-**ميزات Windows الأصلية**
-- تكامل قائمة القفز للمحادثات الأخيرة
-- إشعارات Windows للرسائل الجديدة
-- تقدم شريط المهام لعمليات النماذج
-- تكامل مع علبة النظام مع إجراءات سريعة
-- دعم المصادقة باستخدام Windows Hello
+استخدم وضع التطوير لفتح أدوات المطور في Electron. تستخدم اختبارات الوحدات
+مشغّل الاختبارات المضمن في Node.js ولا تتطلب إطار اختبار منفصلًا.
 
-### إدارة نماذج الذكاء الاصطناعي
-
-**النماذج المحلية**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**دعم السحابة/المحلية الهجينة**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### ميزات واجهة الدردشة
-
-**التدفق في الوقت الحقيقي**
-- عرض الاستجابة كلمة بكلمة
-- رسوم متحركة سلسة للكتابة
-- طلبات قابلة للإلغاء
-- مؤشرات الكتابة والحالة
-
-**إدارة المحادثات**
-- حفظ تاريخ الدردشة
-- تصدير واستيراد المحادثات
-- البحث والتصفية في الرسائل
-- تفرع المحادثات
-- مطالبات نظام مخصصة لكل محادثة
-
-**إمكانية الوصول**
-- التنقل الكامل باستخدام لوحة المفاتيح
-- توافق مع قارئات الشاشة
-- دعم وضع التباين العالي
-- أحجام خطوط قابلة للتخصيص
-- تكامل إدخال الصوت
-
-## أمثلة الاستخدام
-
-### تكامل الدردشة الأساسي
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### إدارة النماذج
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### الإعدادات والتخصيص
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## خيارات التكوين
-
-### إعدادات التطبيق
-- **التصميم**: تلقائي، الوضع الفاتح، الوضع الداكن
-- **النموذج**: اختيار النموذج الافتراضي
-- **الأداء**: إعدادات الاستنتاج
-- **الخصوصية**: سياسات الاحتفاظ بالبيانات
-- **الإشعارات**: تنبيهات الرسائل
-- **الاختصارات**: اختصارات لوحة المفاتيح
-
-### إعدادات الدردشة
-- **التدفق**: تمكين/تعطيل الاستجابات في الوقت الحقيقي
-- **طول السياق**: ذاكرة المحادثة
-- **درجة الحرارة**: إبداعية الاستجابة
-- **الحد الأقصى للكلمات**: حدود طول الاستجابة
-- **مطالبات النظام**: سلوك المساعد الافتراضي
-
-### إعدادات النموذج
-- **التنزيل التلقائي**: تحديثات النماذج تلقائيًا
-- **حجم التخزين المؤقت**: حدود تخزين النماذج المحلية
-- **وضع الأداء**: تفضيلات وحدة المعالجة المركزية مقابل وحدة معالجة الرسومات
-- **فحوصات الصحة**: فترات المراقبة
-
-## التطوير
-
-### البناء من المصدر
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+يفتح اختبار الدخان التطبيق الحقيقي باستخدام ملف تعريف إعدادات مؤقت،
+ويحمّل SDK الأصلية، ويتحقق من الفهرس وجسر التحميل المسبق، ثم ينهي التشغيل. وهو
+لا ينزّل نموذجًا ولا ينشئ ردًا، كما لا يغيّر المحادثات المحفوظة
+لديك. وترسل اختبارات الوحدات أيضًا طلبًا حقيقيًا من OpenAI SDK إلى خادم اختبار محلي؛
+ولا يُعد هذا الاختبار اختبارًا لاستدلال النموذج. لا يوجد أمر
+مُعدّ لفحص شيفرة JavaScript.
 
-# Create installer
+أنشئ الحزم على Windows لأهداف Windows، باستخدام البنية نفسها
+للجهاز الذي ثبّت التبعيات عليه (x64 على x64، وARM64 على ARM64). تجهّز خطوة التثبيت في SDK
+المكتبات الأصلية لذلك الجهاز؛ فلا تُعِد استخدام مجلدها
+`node_modules` لبنية مختلفة. يُستخدم رمز Electron الافتراضي؛
+ولا يلزم رمز مخصص أو أصول للمُثبّت. أرشيف تطبيق Electron
+(ASAR) معطّل في هذه العينة كي تشير مسارات المكتبات الأصلية في SDK إلى
+ملفات حقيقية على القرص.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### التصحيح
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+ملفات المُثبّت الناتجة غير موقعة، ولا تتضمن هذه العينة التعليمية خدمة
+لنشر التحديثات أو اعتمادًا على مُحدّث تلقائي. هذا ليس تطبيقًا
+جاهزًا للإنتاج.
 
-# View developer tools
-# Press F12 in the application
-```
+على Windows 11 x64، نجح التثبيت النظيف واختبارات/API الوحدات العشرة واختبار دخان Electron
+ونقطة نهاية HTTP الأصلية `/v1/models` والبناء غير المعبأ، وحزمتا NSIS
+والمحمولة. وبعد تحديث تبعيات أدوات البناء الموضح أدناه، نجح التثبيت النظيف
+واختبارات API الوحدات/واختبار الدخان والبناء غير المعبأ
+وحزمتا NSIS والمحمولة مجددًا. احتوى البناء غير المعبأ
+على الملفات نفسها التي احتواها قبل التحديث. لم يتم التحقق من تنزيل النموذج
+واستدلال المحادثة وتثبيت الملف التنفيذي الناتج وتشغيل ARM64
+حتى الآن.
 
-### الاختبار
-```bash
-# Run unit tests
-npm test
+### تجاوزات تبعيات أدوات البناء
 
-# Run integration tests
-npm run test:integration
+يعتمد electron-builder 26.18.1، أحدث إصدار مستقر، على إصدارات من
+`tar`, `glob` و `minimatch` توجد بشأنها تحذيرات أمنية. لا تُستخدم هذه الحزم إلا
+من أدوات البناء، لا من التطبيق أثناء تشغيله. ينقل الحقل `overrides` المسمى
+في `package.json` إصدار المُنشئ إلى الإصدارات الأحدث التي يستخدمها بالفعل الإصدار الرئيسي التالي من electron-builder:
+وهي:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| التجاوز | الأثر |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | يستبدل `glob` الإصدار 7 بـ `glob` الإصدار 14.0.6 أو أحدث |
+| `@electron/universal` `^3.0.6` | يستخدم ASAR 4؛ ولا يلزم إلا لإنشاء إصدارات macOS العالمية |
+| `minimatch` `^11.0.8` بدلًا من `app-builder-lib` | يستبدل إصدار `minimatch` 10 |
+| `tar` `^8.0.2` الخاص بالمُنشئ بـ `app-builder-lib` | يستخرج المُنشئ أدوات البناء المنزّلة باستخدام `tar` |
 
-## تحسين الأداء
+يحافظ إدخال `node-gyp` على بقاء `node-gyp` على الإصدار `tar` 7. لا يستطيع node-gyp 12.4.0، الذي يستخدمه
+`@electron/rebuild` 4.2.1، تنزيل ترويسات Node.js باستخدام `tar` 8.
+يضيف node-gyp 13.2.0 دعم `tar` 8. عندما يتوفر هذا الإصدار، أضف
+`node-gyp` `^13.2.0` تجاوزًا، وأزل إدخال `tar` 7، وارفع
+`engines.node` النطاق ليتوافق مع node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+تستخدم هذه العينة مكتبات أصلية مُنشأة مسبقًا، لذا لا يشغّل إنشاء الحزم node-gyp.
 
-### إدارة الذاكرة
-- تصور الرسائل بكفاءة
-- جمع القمامة تلقائيًا
-- مراقبة ذاكرة النموذج
-- تنظيف الموارد عند الإغلاق
+نفّذ `npm audit` للتحقق من التحذيرات المتعلقة بالتبعيات. في 13 ديسمبر 2026، أظهر
+التدقيق الكامل **مشكلة واحدة عالية الخطورة:** واحدة هي `tar` 7.5.24، المستخدمة فقط بواسطة `node-gyp`
+عبر `@electron/rebuild`. `npm audit --omit=dev` وأظهر **صفرًا**. لا
+تشغّل `npm audit fix --force` دون مراجعة: فقد يغيّر سلسلة الأدوات المختبرة.
 
-### تحسين العرض
-- التمرير الافتراضي للمحادثات الطويلة
-- التحميل الكسول لتاريخ الرسائل
-- تحسين تحديثات React/DOM
-- الرسوم المتحركة المسرعة بواسطة وحدة معالجة الرسومات
+## استكشاف الأخطاء وإصلاحها وتخزين البيانات
 
-### تحسين الشبكة
-- تجميع الاتصالات
-- تجميع الطلبات
-- منطق إعادة المحاولة التلقائي
-- دعم وضع عدم الاتصال
+إذا فشل بدء التشغيل، يعرض التطبيق مربع حوار للخطأ. تحقّق من الرسالة،
+ومساحة القرص المتاحة، وإمكانية الاتصال بالشبكة للتنزيل الأولي، وفهرس
+النماذج. يمكنك فحص الأسماء المستعارة المتاحة باستخدام `foundry model list` إذا كان
+CLI الاختياري مثبتًا. إذا لم يكن الاسم المستعار الافتراضي متاحًا، فحدّث القيمة الافتراضية
+`model` في `electron.js` قبل التشغيل الأول.
 
-## اعتبارات الأمان
+تُخزّن الإعدادات وسجل المحادثات بواسطة `electron-store` في مجلد بيانات المستخدم الخاص بـ Electron.
+هذا التخزين **غير مشفر**. يؤدي إغلاق
+التطبيق إلى إلغاء تحميل النموذج الحالي والتخلص من مدير SDK الخاص به.
+لا تُدخل معلومات حساسة في هذه العينة التعليمية.
 
-### خصوصية البيانات
-- هيكلية تعتمد على المحلية أولاً
-- عدم نقل البيانات إلى السحابة (وضع المحلي)
-- تخزين المحادثات مشفر
-- إدارة آمنة للمصادقات
+إذا سبق لك تشغيل إصدار أقدم، فلن يؤدي تغيير القيمة الافتراضية في المصدر إلى
+استبدال اختيار نموذج محفوظ. بعد إغلاق التطبيق، أنشئ نسخة احتياطية واحذف
+ملف `config.json` من مجلد `Foundry Local Chat` أو
+`foundry-local-chat-windows11` المجلد الموجود ضمن `%APPDATA%` لإعادة ضبط الإعدادات
+وسجل المحادثات. يعتمد اسم المجلد الدقيق على كيفية تشغيل Electron.
 
-### أمان التطبيق
-- عمليات العرض المعزولة
-- سياسة أمان المحتوى (CSP)
-- عدم تنفيذ التعليمات البرمجية عن بُعد
-- اتصال IPC آمن
+لا تنفّذ هذه العينة أو تهيّئ التبديل السحابي أو تصدير المحادثات أو تأثيرات
+Mica أو التحديثات التلقائية أو الاختبارات الشاملة. كما أن
+سياسة أمان المحتوى تمنع اتصالات الشبكة من المُصيّر؛ وتُرسل طلبات النماذج
+من العملية الرئيسية فقط.
 
-## استكشاف الأخطاء وإصلاحها
+## تابع التعلّم
 
-### المشكلات الشائعة
-
-**Foundry Local لا يبدأ**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**فشل تحميل النماذج**
-- تحقق من وجود مساحة كافية على القرص
-- تحقق من اتصال الإنترنت للتنزيلات
-- تأكد من تحديث برامج تشغيل وحدة معالجة الرسومات
-- جرب نماذج مختلفة
-
-**مشكلات الأداء**
-- مراقبة موارد النظام
-- ضبط إعدادات النموذج
-- تمكين تسريع الأجهزة
-- إغلاق التطبيقات الأخرى التي تستهلك الموارد
-
-### وضع التصحيح
-قم بتمكين تسجيل التصحيح عن طريق إعداد متغيرات البيئة:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## المساهمة
-
-### إعداد التطوير
-1. قم بعمل نسخة من المستودع
-2. أنشئ فرعًا للميزة
-3. قم بتثبيت التبعيات: `npm install`
-4. قم بإجراء التغييرات واختبرها
-5. قدم طلب دمج
-
-### نمط الكود
-- تم توفير تكوين ESLint
-- Prettier لتنسيق الكود
-- TypeScript لضمان النوعية
-- تعليقات JSDoc للتوثيق
-
-## نتائج التعلم
-
-بعد إكمال هذا النموذج، ستفهم:
-
-1. **تطوير Windows 11 الأصلي**
-   - تنفيذ نظام التصميم Fluent
-   - تكامل Windows الأصلي
-   - أفضل ممارسات أمان Electron
-
-2. **تكامل نماذج الذكاء الاصطناعي**
-   - هيكلية خدمة Foundry Local
-   - إدارة دورة حياة النموذج
-   - مراقبة الأداء وتحسينه
-
-3. **أنظمة الدردشة في الوقت الحقيقي**
-   - معالجة الاستجابات المتدفقة
-   - إدارة حالة المحادثة
-   - أنماط تجربة المستخدم
-
-4. **تطوير التطبيقات الإنتاجية**
-   - معالجة الأخطاء واستردادها
-   - تحسين الأداء
-   - اعتبارات الأمان
-   - استراتيجيات الاختبار
-
-## الخطوات التالية
-
-- **النموذج 09**: نظام تنسيق متعدد الوكلاء
-- **النموذج 10**: Foundry Local كتكامل أدوات
-- **مواضيع متقدمة**: تحسين النماذج المخصصة
-- **النشر**: أنماط النشر للمؤسسات
-
-## الترخيص
-
-يتبع هذا النموذج نفس الترخيص الخاص بمشروع Microsoft Foundry Local.
+استكشف [العينة 09](../09/README.md) لتنسيق الوكلاء المتعددين، أو
+[العينة 10](../10/README.md) لتكامل الأدوات. للاطلاع على واجهات API الخاصة بحزمة SDK، راجع
+[وثائق Foundry Local JavaScript SDK v2](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

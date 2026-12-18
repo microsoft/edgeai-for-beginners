@@ -1,21 +1,21 @@
-# Sezení 6: Foundry Local – Modely jako nástroje
+# Lekce 6: Foundry Local – modely jako nástroje
 
-## Abstrakt
+## Shrnutí
 
-Považujte modely za složitelné nástroje uvnitř lokální vrstvy AI. Toto sezení ukazuje, jak propojit více specializovaných SLM/LLM volání, selektivně směrovat úkoly a zpřístupnit jednotné SDK rozhraní aplikacím. Vytvoříte lehký router modelů + plánovač úkolů, integrujete jej do skriptu aplikace a nastíníte cestu ke škálování na Azure AI Foundry pro produkční zátěže.
+Modely SLM/a volání LLM můžete používat jako kombinovatelné nástroje v lokální vrstvě AI. Tato lekce ukazuje, jak řetězit volání několika specializovaných modelů SLM/LLM, selektivně směrovat úlohy a zpřístupnit aplikacím jednotné rozhraní SDK. Vytvoříte odlehčený směrovač modelů a plánovač úloh, začleníte je do skriptu aplikace a nastíníte cestu ke škálování na Azure AI Foundry pro produkční úlohy.
 
-## Cíle učení
+## Cíle výuky
 
 - **Pochopit** modely jako atomické nástroje s deklarovanými schopnostmi
-- **Směrovat** požadavky na základě záměru / heuristického skórování
-- **Propojovat** výstupy napříč vícekrokovými úkoly (rozložit → vyřešit → zpřesnit)
-- **Integrovat** jednotné API klienta pro aplikace
-- **Škálovat** návrh do cloudu (stejný OpenAI-kompatibilní kontrakt)
+- **Směrovat** požadavky podle záměru / pomocí heuristického skórování
+- **Řetězit** výstupy v rámci vícekrokových úloh (rozložit → vyřešit → upřesnit)
+- **Integrovat** jednotné klientské API pro navazující aplikace
+- **Škálovat** návrh do cloudu (stejná smlouva kompatibilní s OpenAI)
 
 ## Předpoklady
 
-- Dokončené sezení 1–5
-- Více lokálních modelů uložených (např. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Dokončené lekce 1–5
+- V mezipaměti uložených několik lokálních modelů (např. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Ukázka prostředí napříč platformami
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,14 +32,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Vzdálený přístup / přístup k VM službě z macOS:
+Vzdálený/přístup ke službě VM z macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Průběh ukázky (30 min)
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -63,7 +62,6 @@ CATALOG = {
   }
 }
 ```
-
 
 ### 2. Detekce záměru a směrování (8 min)
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Propojování vícekrokových úkolů (7 min)
+### 3. Řetězení vícekrokových úloh (7 min)
 
 Vytvořte `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Vytvořte `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,74 +176,72 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Startovací projekt: Adaptace `06-models-as-tools` (5 min)
+### 4. Úvodní projekt: upravte `06-models-as-tools` (5 min)
 
 Vylepšení:
-- Přidání podpory streamování tokenů (progresivní aktualizace UI)
-- Přidání skórování důvěryhodnosti: lexikální překryv nebo rubrika promptu
-- Export trace JSON (záměr → model → latence → využití tokenů)
-- Implementace opětovného využití cache pro opakované podkroky
+- Přidejte podporu streamování tokenů (průběžná aktualizace uživatelského rozhraní)
+- Přidejte skórování spolehlivosti: lexikální překryv nebo hodnoticí kritéria promptu
+- Exportujte JSON trasování (záměr → model → latence → využití tokenů)
+- Implementujte opětovné použití mezipaměti pro opakované dílčí kroky
 
 ### 5. Cesta ke škálování na Azure (5 min)
 
 | Vrstva | Lokální (Foundry) | Cloud (Azure AI Foundry) | Strategie přechodu |
-|--------|-------------------|--------------------------|---------------------|
-| Směrování | Heuristický Python | Odolný mikroslužba | Kontejnerizace & nasazení API |
-| Modely | Uložené SLM | Spravované nasazení | Mapování lokálních názvů na ID nasazení |
-| Pozorovatelnost | CLI statistiky / manuální | Centrální logování & metriky | Přidání strukturovaných trace událostí |
-| Bezpečnost | Pouze lokální host | Azure autentizace / síťování | Zavedení key vault pro tajné klíče |
-| Náklady | Zdroje zařízení | Účtování spotřeby | Přidání rozpočtových limitů |
+|-------|-----------------|--------------------------|---------------------|
+| Směrování | Heuristický Python | Trvalá mikroslužba | Zabalit do kontejneru a nasadit API |
+| Modely | Modely SLM v mezipaměti | Spravovaná nasazení | Namapovat lokální názvy na ID nasazení |
+| Pozorovatelnost | Statistiky CLI/ruční | Centralizované protokolování a metriky | Přidat strukturované události trasování |
+| Zabezpečení | Pouze místní hostitel | Ověřování Azure / síťování | Zavést trezor klíčů pro tajné údaje |
+| Náklady | Prostředky zařízení | Fakturace podle spotřeby | Přidat limity rozpočtu |
 
-## Kontrolní seznam validace
+## Kontrolní seznam ověření
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Očekávejte výběr modelu na základě záměru a finální zpřesněný výstup.
+Očekávejte výběr modelu na základě záměru a výsledný upřesněný výstup.
 
 ## Řešení problémů
 
-| Problém | Příčina | Řešení |
-|---------|---------|--------|
-| Všechny úkoly směrovány na stejný model | Slabá pravidla | Obohaťte regex sadu INTENT_RULES |
-| Pipeline selže uprostřed kroku | Chybějící načtený model | Spusťte `foundry model run <model>` |
-| Nízká soudržnost výstupu | Chybí fáze zpřesnění | Přidejte fázi sumarizace / validace |
+| Problém | Příčina | Oprava |
+|---------|-------|-----|
+| Všechny úlohy se směrují na stejný model | Slabá pravidla | Rozšiřte INTENT_RULES sadu regulárních výrazů |
+| Kanál selže uprostřed kroku | Model není načten | Spusťte `foundry run <model>` |
+| Nízká soudržnost výstupu | Chybí fáze upřesnění | Přidat shrnutí/ověřovací průchod |
 
 ## Reference
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - Dokumentace Azure AI Foundry: https://learn.microsoft.com/azure/ai-foundry
-- Vzory kvality promptů: Viz sezení 2
+- Vzory kvality promptů: viz lekce 2
 
 ---
 
-**Délka sezení**: 30 min  
-**Obtížnost**: Expert
+**Délka lekce**: 30 min  
+**Obtížnost**: Pokročilá
 
-## Ukázkový scénář & mapování workshopu
+## Ukázkový scénář a přiřazení k workshopu
 
-| Skripty workshopu / Notebooky | Scénář | Cíl | Zdroj datasetu / katalogu |
-|-------------------------------|--------|-----|----------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Asistent vývojáře zpracovávající smíšené záměry promptů (refaktorování, sumarizace, klasifikace) | Heuristické směrování záměru → alias modelu s využitím tokenů | Inline `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Vícekrokové plánování & zpřesnění pro komplexní úkol asistence při kódování | Rozložit → specializované provedení → krok zpřesnění sumarizace | Stejný `CATALOG`; kroky odvozené z výstupu plánu |
+| Skripty workshopu / Notebooky | Scénář | Cíl | Datová sada / Zdroj katalogu |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Vývojářský asistent zpracovávající prompty se smíšeným záměrem (refaktorizace, shrnutí, klasifikace) | Heuristické směrování záměr → alias modelu s využitím tokenů | Vložené `CATALOG` + regulární výraz `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Vícekrokové plánování a upřesňování pro složitou úlohu programátorské asistence | Rozklad → specializované provedení → krok upřesnění shrnutím | Stejné `CATALOG`; kroky odvozené z výstupu plánu |
 
-### Narativ scénáře
-Nástroj pro zvýšení produktivity inženýrů přijímá heterogenní úkoly: refaktorování kódu, sumarizace architektonických poznámek, klasifikace zpětné vazby. Pro minimalizaci latence & využití zdrojů malý obecný model plánuje a sumarizuje, model specializovaný na kód se stará o refaktorování a lehký model schopný klasifikace označuje zpětnou vazbu. Skript pipeline demonstruje propojení + zpřesnění; skript routeru izoluje adaptivní směrování jednoho promptu.
+### Popis scénáře
+Nástroj pro zvýšení produktivity vývojářů přijímá různorodé úlohy: refaktorizovat kód, shrnout architektonické poznámky a klasifikovat zpětnou vazbu. Aby se minimalizovala latence a využití prostředků, plánování a shrnutí zajišťuje malý univerzální model, refaktorizaci zpracovává model specializovaný na kód a zpětnou vazbu označuje odlehčený model schopný klasifikace. Skript kanálu ukazuje řetězení a upřesňování; skript směrovače odděluje adaptivní směrování jednotlivých promptů.
 
-### Snímek katalogu
+### Přehled katalogu
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-
 
 ### Ukázkové testovací prompty
 ```json
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Rozšíření trace (volitelné)
-Přidejte JSON řádky trace pro každý krok do `models_pipeline.py`:
+### Rozšíření trasování (Volitelné)
+Přidat řádky JSON trasování pro jednotlivé kroky pro `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
-
-### Heuristika eskalace (nápad)
-Pokud plán obsahuje klíčová slova jako "optimalizace", "bezpečnost" nebo délka kroku > 280 znaků → eskalujte na větší model (např. `gpt-oss-20b`) pouze pro tento krok.
+### Heuristika eskalace (Nápad)
+Pokud plán obsahuje klíčová slova jako „optimalizovat“, „zabezpečení“ nebo délka kroku > 280 znaků → přejít na větší model (např. `gpt-oss-20b`) pouze pro daný krok.
 
 ### Volitelná vylepšení
 
-| Oblast | Vylepšení | Hodnota | Nápověda |
-|--------|-----------|---------|----------|
-| Cache | Opětovné použití objektů manažera + klienta | Nižší latence, menší režie | Použijte `workshop_utils.get_client` |
-| Metriky využití | Zachycení tokenů & latence na krok | Profilování & optimalizace | Měřte každý směrovaný hovor; ukládejte do seznamu trace |
-| Adaptivní směrování | Důvěryhodnost / nákladová efektivita | Lepší poměr kvality a nákladů | Přidejte skórování: pokud prompt > N znaků nebo regex odpovídá doméně → eskalujte na větší model |
-| Dynamický registr schopností | Hot reload katalogu | Bez restartu / znovunasazení | Načtěte `catalog.json` za běhu; sledujte časovou značku souboru |
-| Strategie zálohy | Robustnost při selhání | Vyšší dostupnost | Zkuste primární → při výjimce záložní alias |
-| Streamovací pipeline | Rychlá zpětná vazba | Zlepšení UX | Streamujte každý krok a bufferujte vstup pro finální zpřesnění |
-| Vektorové embedování záměru | Jemnější směrování | Vyšší přesnost záměru | Embedujte prompt, seskupte & mapujte centroid → schopnost |
-| Export trace | Auditovatelný řetězec | Soulad / reportování | Emitujte JSON řádky: krok, záměr, model, latence_ms, tokeny |
-| Simulace nákladů | Odhad před nasazením do cloudu | Plánování rozpočtu | Přiřaďte nominální náklady/token na model & agregujte na úkol |
-| Deterministický režim | Reprodukovatelnost | Stabilní benchmarking | Env: `temperature=0`, pevný počet kroků |
+| Oblast | Vylepšení | Přínos | Nápověda |
+|------|-------------|-------|------|
+| Ukládání do mezipaměti | Opětovné použití správce a klientských objektů | Nižší latence, menší režie | Použijte `workshop_utils.get_client` |
+| Metriky využití | Zaznamenávat tokeny a latenci jednotlivých kroků | Profilování a optimalizace | Měřit čas každého směrovaného volání; ukládat do seznamu trasování |
+| Adaptivní směrování | Spolehlivost / zohlednění nákladů | Lepší kompromis mezi kvalitou a náklady | Přidat skórování: pokud prompt obsahuje > N znaků nebo odpovídá doméně regulárním výrazem → přejít na větší model |
+| Dynamický registr schopností | Opětovné načtení katalogu za běhu | Bez restartování a opětovného nasazení | Načíst `catalog.json` za běhu; sledovat časové razítko souboru |
+| Strategie záložního řešení | Odolnost při selhání | Vyšší dostupnost | Zkusit primární model → při výjimce použít záložní alias |
+| Streamovací kanál | Včasná zpětná vazba | Zlepšení UX | Streamovat každý krok a ukládat vstup pro závěrečné upřesnění do vyrovnávací paměti |
+| Vektorová vložení záměru | Nuancovanější směrování | Vyšší přesnost určení záměru | Vytvořit vektorové vložení promptu, seskupit a namapovat centroid → schopnost |
+| Export trasování | Řetězec kroků s možností auditu | Soulad s předpisy/vykazování | Emitovat řádky JSON: krok, záměr, model, latency_ms, tokeny |
+| Simulace nákladů | Odhad před přechodem do cloudu | Plánování rozpočtu | Přiřadit orientační náklady/za token pro každý model a sečíst je za úlohu |
+| Deterministický režim | Opakovatelnost reprodukování | Stabilní porovnávání výkonu | Proměnná prostředí: `temperature=0`, pevný počet kroků |
 
-#### Příklad struktury trace
+#### Příklad struktury trasování
 
 ```python
 trace.append({
@@ -289,7 +295,6 @@ trace.append({
 })
 ```
 
-
 #### Náčrt adaptivní eskalace
 
 ```python
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Hot reload katalogu modelů
+#### Opětovné načtení katalogu modelů za běhu
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

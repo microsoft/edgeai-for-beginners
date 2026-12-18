@@ -1,38 +1,38 @@
-# Foundry Local kaip įrankių integracija
+# Foundry Local integravimas kaip įrankių
 
-Išsamus pagrindas, skirtas Microsoft Foundry Local integravimui kaip kviečiamų įrankių į didesnes programas, laikantis oficialių Microsoft modelių, skirtų AI įrankių integracijai.
+Išsami sistema, skirta integruoti Microsoft Foundry Local kaip iškviečiamus įrankius į didesnes programas, laikantis oficialių Microsoft įrankiais pagrįstos DI integracijos šablonų.
 
 ## Apžvalga
 
-Šis pavyzdys parodo, kaip Foundry Local modelius pateikti kaip daugkartinio naudojimo įrankius, kuriuos galima integruoti į esamas programas, darbo eigas ir kūrimo aplinkas. Jame pristatomi Microsoft rekomenduojami įrankių integracijos ir funkcijų kvietimo modeliai.
+Šiame pavyzdyje parodoma, kaip pateikti Foundry Local modelius kaip pakartotinai naudojamus įrankius, kuriuos galima integruoti į esamas programas, darbo eigas ir kūrimo aplinkas. Čia pristatomi Microsoft rekomenduojami įrankių integravimo ir funkcijų iškvietimo šablonai.
 
 ## Pagrindinės sąvokos
 
-### 🔧 **Įrankių pirmumo architektūra**
-- Foundry Local modeliai kaip kviečiamos funkcijos
+### 🔧 **Įrankiais pagrįsta architektūra**
+- Foundry Local modeliai kaip iškviečiamos funkcijos
 - Standartizuotos įrankių sąsajos ir schemos
-- Sklandi integracija su esamais kodų pagrindais
-- Tipų saugūs įrankių apibrėžimai ir validacija
+- Sklandi integracija į esamas kodų bazes
+- Tipų saugos užtikrinantys įrankių aprašai ir tikrinimas
 
-### ⚡ **Funkcijų kvietimo modeliai**
-- Microsoft Foundry Local funkcijų kvietimo įgyvendinimas
-- OpenAI suderinami įrankių apibrėžimai
-- Automatinė parametrų validacija ir konvertavimas
-- Klaidų tvarkymas ir atsakymų formatavimas
+### ⚡ **Funkcijų iškvietimo šablonai**
+- Microsoft Foundry Local funkcijų iškvietimo įgyvendinimas
+- Su OpenAI suderinami įrankių aprašai
+- Automatinis parametrų tikrinimas ir konvertavimas
+- Klaidų apdorojimas ir atsakymų formatavimas
 
-### 🔌 **Integracijos pagrindai**
-- **LangChain integracija**: Natūrali LangChain įrankių palaikymas
+### 🔌 **Integravimo sistemos**
+- **Integracija su LangChain**: Vietinis LangChain įrankių palaikymas
 - **Semantic Kernel**: Microsoft Semantic Kernel funkcijos
-- **REST API**: HTTP pagrindu veikiantys įrankių galiniai taškai
+- **REST API**: HTTP pagrįsti įrankių galiniai taškai
 - **CLI įrankiai**: Komandinės eilutės sąsajos integracija
-- **Jupyter Notebooks**: Interaktyvūs kūrimo įrankiai
+- **Jupyter užrašinės**: Interaktyvūs kūrimo įrankiai
 
-### 🎯 **Naudojimo scenarijų modeliai**
+### 🎯 **Naudojimo atvejų šablonai**
 - Kodo analizės ir generavimo įrankiai
-- Turinio apdorojimas ir santrauka
-- Duomenų analizė ir vizualizacija
-- Tyrimai ir informacijos paieška
-- Sprendimų palaikymo sistemos
+- Turinio apdorojimas ir apibendrinimas
+- Duomenų analizė ir vizualizavimas
+- Tyrimai ir informacijos gavimas
+- Sprendimų priėmimo palaikymo sistemos
 
 ## Architektūra
 
@@ -66,23 +66,23 @@ Išsamus pagrindas, skirtas Microsoft Foundry Local integravimui kaip kviečiam�
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Reikalavimai
+## Būtinosios sąlygos
 
 ### Sistemos reikalavimai
-- **Python**: 3.9+ su asyncio palaikymu
+- **Python**: 3.11–3.13 su asyncio palaikymu
 - **Node.js**: v18+ (JavaScript integracijoms)
-- **Atmintis**: Rekomenduojama 12GB+
-- **Saugykla**: 10GB+ modeliams ir įrankiams
+- **Atmintis**: Rekomenduojama 12 GB ar daugiau
+- **Saugykla**: 10 GB ar daugiau modeliams ir įrankiams
 
 ### Pagrindinės priklausomybės
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Pagrindų specifinės priklausomybės
+### Konkrečioms sistemoms skirtos priklausomybės
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,7 +94,7 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## Greitas startas
+## Greita pradžia
 
 ### 1. Pagrindinio įrankio kūrimas
 ```python
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. LangChain integracija
+### 2. Integracija su LangChain
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. REST API integracija
@@ -224,7 +228,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Pagrindiniai įrankių modeliai
+## Pagrindiniai įrankių šablonai
 
 ### 1. Funkcijomis pagrįsti įrankiai
 ```python
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Srautiniai įrankiai
+### 3. Srautiniu būdu veikiantys įrankiai
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## Integracijos pavyzdžiai
+## Integravimo pavyzdžiai
 
-### LangChain integracija
+### Integracija su LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### Semantic Kernel integracija
+### Integracija su Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### FastAPI integracija
+### Integracija su FastAPI
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Komandinės eilutės integracija
+### Integracija su komandine eilute
 ```python
 import typer
 from rich.console import Console
@@ -561,9 +556,9 @@ if __name__ == "__main__":
     app()
 ```
 
-## Pažangūs modeliai
+## Pažangesni šablonai
 
-### 1. Įrankių sudėtis
+### 1. Įrankių komponavimas
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Kontekstui jautrūs įrankiai
+### 2. Kontekstą atsižvelgiantys įrankiai
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -632,7 +627,7 @@ result = await doc_processing_chain.execute({
 
 ## Našumo optimizavimas
 
-### 1. Talpyklos strategijos
+### 1. Spartinimo strategijos
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Modelių baseino valdymas
+### 2. Modelių telkinio valdymas
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Grupinis apdorojimas
+### 3. Paketinis apdorojimas
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Stebėjimas ir stebimumas
+## Stebėjimas ir būklės matomumas
 
-### 1. Įrankių metrika
+### 1. Įrankių metrikos
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Sveikatos stebėjimas
+### 2. Būklės stebėjimas
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -739,44 +734,48 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 Baigę šį pavyzdį, suprasite:
 
-1. **Įrankių integracijos modelius**
-   - Funkcijomis ir klasėmis pagrįstą įrankių dizainą
-   - Microsoft Foundry Local integracijos modelius
-   - Schemos validaciją ir tipų saugumą
-   - Klaidų tvarkymą ir atkūrimą
+1. **Įrankių integravimo šablonai**
+   - Funkcijomis ir klasėmis pagrįstų įrankių projektavimas
+   - Microsoft Foundry Local integravimo šablonai
+   - Schemos tikrinimas ir tipų sauga
+   - Klaidų apdorojimas ir atkūrimas
 
-2. **Pagrindų integraciją**
-   - LangChain įrankių kūrimą
-   - Semantic Kernel funkcijų integraciją
-   - REST API pagrindų integraciją
-   - CLI programų kūrimą
+2. **Integracija su sistemomis**
+   - LangChain įrankių kūrimas
+   - Funkcijų integravimas su Semantic Kernel
+   - Integravimas su REST API sistemomis
+   - CLI programų kūrimas
 
-3. **Produkcijos aspektus**
-   - Našumo optimizavimo strategijas
-   - Talpyklos ir išteklių valdymą
-   - Stebėjimą ir stebimumą
-   - Saugumą ir validaciją
+3. **Naudojimas gamybinėje aplinkoje**
+   - Našumo optimizavimo strategijos
+   - Spartinimas ir išteklių valdymas
+   - Stebėjimas ir būklės matomumas
+   - Sauga ir tikrinimas
 
-4. **Pažangius įrankių modelius**
-   - Įrankių sudėtį ir grandines
-   - Kontekstui jautrų apdorojimą
-   - Grupinius ir srautinius veiksmus
-   - Individualių integracijų kūrimą
+4. **Pažangesni įrankių šablonai**
+   - Įrankių komponavimas ir grandinės
+   - Kontekstą atsižvelgiantis apdorojimas
+   - Paketinis ir srautinis apdorojimas
+   - Pasirinktinių integracijų kūrimas
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
-- **Integracijos projektai**: Kurkite individualias integracijas su jūsų pasirinktais pagrindais
+- **Integravimo projektai**: Kurkite pasirinktines integracijas su pageidaujamomis sistemomis
 - **Įrankių kūrimas**: Kurkite specializuotus įrankius savo sričiai
-- **Našumo derinimas**: Optimizuokite pagal savo specifinius naudojimo scenarijus
-- **Produkcijos diegimas**: Skalizuokite įrankius verslo naudojimui
+- **Našumo derinimas**: Optimizuokite pagal konkrečius naudojimo atvejus
+- **Diegimas gamybinėje aplinkoje**: Pritaikykite įrankius įmonės poreikiams
 
 ## Prisidėjimas
 
-Žr. pagrindinio saugyklos gaires dėl prisidėjimo instrukcijų.
+Prisidėjimo instrukcijų ieškokite pagrindinio saugyklos projekto gairėse.
 
 ## Licencija
 
-Šis pavyzdys laikosi tos pačios licencijos kaip ir Microsoft Foundry Local projektas.
+Šiam pavyzdžiui taikoma ta pati licencija kaip ir Microsoft Foundry Local projektui.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

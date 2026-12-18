@@ -1,20 +1,20 @@
-# Εγχειρίδιο Γρήγορης Εκκίνησης - Workshop Notebooks
+# Σημειωματάρια Workshop - Οδηγός γρήγορης εκκίνησης
 
-## Πίνακας Περιεχομένων
+## Πίνακας περιεχομένων
 
-- [Προαπαιτούμενα](../../../../Workshop/notebooks)
-- [Αρχική Ρύθμιση](../../../../Workshop/notebooks)
-- [Συνεδρία 04: Σύγκριση Μοντέλων](../../../../Workshop/notebooks)
-- [Συνεδρία 05: Ορχηστρωτής Πολλαπλών Πρακτόρων](../../../../Workshop/notebooks)
-- [Συνεδρία 06: Δρομολόγηση Μοντέλων με Βάση την Πρόθεση](../../../../Workshop/notebooks)
-- [Μεταβλητές Περιβάλλοντος](../../../../Workshop/notebooks)
-- [Συχνές Εντολές](../../../../Workshop/notebooks)
+- [Προαπαιτούμενα](#prerequisites)
+- [Αρχική ρύθμιση](#initial-setup)
+- [Συνεδρία 04: Σύγκριση μοντέλων](#session-04-model-comparison)
+- [Συνεδρία 05: Ενορχηστρωτής πολλαπλών πρακτόρων](#session-05-multi-agent-orchestrator)
+- [Συνεδρία 06: Δρομολόγηση μοντέλων βάσει πρόθεσης](#session-06-intent-based-model-routing)
+- [Μεταβλητές περιβάλλοντος](#environment-variables)
+- [Συνήθεις εντολές](#common-commands)
 
 ---
 
 ## Προαπαιτούμενα
 
-### 1. Εγκατάσταση Foundry Local
+### 1. Εγκατάσταση του Foundry Local
 
 **Windows:**
 ```bash
@@ -27,120 +27,120 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Επαλήθευση Εγκατάστασης:**
+**Επαλήθευση εγκατάστασης:**
 ```bash
 foundry --version
 ```
 
-### 2. Εγκατάσταση Εξαρτήσεων Python
+### 2. Εγκατάσταση εξαρτήσεων Python
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-Ή εγκατάσταση ξεχωριστά:
+Ή εγκαταστήστε τα μεμονωμένα:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## Αρχική Ρύθμιση
+## Αρχική ρύθμιση
 
-### Εκκίνηση Υπηρεσίας Foundry Local
+### Εκκίνηση της υπηρεσίας Foundry Local
 
-**Απαραίτητο πριν την εκτέλεση οποιουδήποτε notebook:**
+**Απαιτείται πριν από την εκτέλεση οποιουδήποτε σημειωματαρίου:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
-Αναμενόμενο αποτέλεσμα:
+Αναμενόμενη έξοδος:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Λήψη και Φόρτωση Μοντέλων
+### Λήψη και φόρτωση μοντέλων
 
-Τα notebooks χρησιμοποιούν αυτά τα μοντέλα από προεπιλογή:
+Τα σημειωματάρια χρησιμοποιούν από προεπιλογή αυτά τα μοντέλα:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Επαλήθευση Ρύθμισης
+### Επαλήθευση ρύθμισης
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Συνεδρία 04: Σύγκριση Μοντέλων
+## Συνεδρία 04: Σύγκριση μοντέλων
 
 ### Σκοπός
-Σύγκριση απόδοσης μεταξύ Μικρών Γλωσσικών Μοντέλων (SLM) και Μεγάλων Γλωσσικών Μοντέλων (LLM).
+Σύγκριση επιδόσεων μεταξύ μικρών γλωσσικών μοντέλων (SLM) και μεγάλων γλωσσικών μοντέλων (LLM).
 
-### Γρήγορη Ρύθμιση
+### Γρήγορη ρύθμιση
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Εκτέλεση του Notebook
+### Εκτέλεση του σημειωματαρίου
 
-1. **Άνοιγμα** του `session04_model_compare.ipynb` στο VS Code ή Jupyter
-2. **Επανεκκίνηση πυρήνα** (Kernel → Restart Kernel)
+1. **Ανοίξτε το** `session04_model_compare.ipynb` στο VS Code ή στο Jupyter
+2. **Επανεκκίνηση πυρήνα** (Πυρήνας → Επανεκκίνηση πυρήνα)
 3. **Εκτέλεση όλων των κελιών** με τη σειρά
 
-### Βασική Ρύθμιση
+### Βασικές ρυθμίσεις
 
-**Προεπιλεγμένα Μοντέλα:**
-- **SLM:** `phi-4-mini` (~4GB RAM, γρηγορότερο)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, βελτιστοποιημένο για μνήμη)
+**Προεπιλεγμένα μοντέλα:**
+- **SLM:** `phi-4-mini` (~4 GB RAM, ταχύτερο)
+- **LLM:** `qwen2.5-1.5b` (~3 GB RAM, βελτιστοποιημένο για μνήμη)
 
-**Μεταβλητές Περιβάλλοντος (προαιρετικά):**
+**Μεταβλητές περιβάλλοντος (προαιρετικό):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Αναμενόμενο Αποτέλεσμα
+### Αναμενόμενη έξοδος
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -154,57 +154,57 @@ os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Προσαρμοσμένο prompt:**
+**Προσαρμοσμένη προτροπή:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Λίστα Ελέγχου Επικύρωσης
+### Λίστα ελέγχου επικύρωσης
 
-- [ ] Το Κελί 12 εμφανίζει σωστά μοντέλα (phi-4-mini, qwen2.5-3b)
-- [ ] Το Κελί 12 εμφανίζει σωστό endpoint (port 59959)
-- [ ] Το Κελί 16 διαγνωστικό περνάει (✅ Η υπηρεσία λειτουργεί)
-- [ ] Το Κελί 20 προ-έλεγχος περνάει (και τα δύο μοντέλα εντάξει)
-- [ ] Το Κελί 22 σύγκριση ολοκληρώνεται με τιμές καθυστέρησης
-- [ ] Το Κελί 24 επικύρωση δείχνει 🎉 ΟΛΟΙ ΟΙ ΕΛΕΓΧΟΙ ΠΕΡΑΣΑΝ!
+- [ ] Το κελί 12 εμφανίζει τα σωστά μοντέλα (phi-4-mini, qwen2.5-1.5b)
+- [ ] Το κελί 12 εμφανίζει το σωστό τελικό σημείο (θύρα <port>)
+- [ ] Ο διαγνωστικός έλεγχος του κελιού 16 επιτυγχάνει (✅ Η υπηρεσία εκτελείται)
+- [ ] Ο προκαταρκτικός έλεγχος του κελιού 20 επιτυγχάνει (και τα δύο μοντέλα είναι εντάξει)
+- [ ] Η σύγκριση του κελιού 22 ολοκληρώνεται με τιμές καθυστέρησης
+- [ ] Η επικύρωση του κελιού 24 εμφανίζει 🎉 ΟΛΟΙ ΟΙ ΕΛΕΓΧΟΙ ΕΠΙΤΥΧΗΚΑΝ!
 
-### Εκτίμηση Χρόνου
-- **Πρώτη εκτέλεση:** 5-10 λεπτά (συμπεριλαμβανομένων των λήψεων μοντέλων)
+### Εκτίμηση χρόνου
+- **Πρώτη εκτέλεση:** 5-10 λεπτά (συμπεριλαμβανομένης της λήψης μοντέλων)
 - **Επόμενες εκτελέσεις:** 1-2 λεπτά
 
 ---
 
-## Συνεδρία 05: Ορχηστρωτής Πολλαπλών Πρακτόρων
+## Συνεδρία 05: Ενορχηστρωτής πολλαπλών πρακτόρων
 
 ### Σκοπός
-Επίδειξη συνεργασίας πολλαπλών πρακτόρων χρησιμοποιώντας το Foundry Local SDK - οι πράκτορες συνεργάζονται για να παράγουν βελτιωμένα αποτελέσματα.
+Επίδειξη συνεργασίας πολλαπλών πρακτόρων με χρήση του Foundry Local SDK - οι πράκτορες συνεργάζονται για να παράγουν βελτιωμένα αποτελέσματα.
 
-### Γρήγορη Ρύθμιση
+### Γρήγορη ρύθμιση
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Εκτέλεση του Notebook
+### Εκτέλεση του σημειωματαρίου
 
-1. **Άνοιγμα** του `session05_agents_orchestrator.ipynb`
+1. **Ανοίξτε το** `session05_agents_orchestrator.ipynb`
 2. **Επανεκκίνηση πυρήνα**
 3. **Εκτέλεση όλων των κελιών** με τη σειρά
 
-### Βασική Ρύθμιση
+### Βασικές ρυθμίσεις
 
-**Προεπιλεγμένη Ρύθμιση (Ίδιο Μοντέλο για Όλους τους Πράκτορες):**
+**Προεπιλεγμένη ρύθμιση (Ίδιο μοντέλο και για τους δύο πράκτορες):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Προχωρημένη Ρύθμιση (Διαφορετικά Μοντέλα):**
+**Προηγμένη ρύθμιση (Διαφορετικά μοντέλα):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Αναμενόμενο Αποτέλεσμα
+### Αναμενόμενη έξοδος
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**Δοκιμή σε παρτίδες:**
+**Δοκιμές δέσμης:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,45 +270,45 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Εκτίμηση Χρόνου
+### Εκτίμηση χρόνου
 - **Πρώτη εκτέλεση:** 3-5 λεπτά
 - **Επόμενες εκτελέσεις:** 1-2 λεπτά ανά ερώτηση
 
 ---
 
-## Συνεδρία 06: Δρομολόγηση Μοντέλων με Βάση την Πρόθεση
+## Συνεδρία 06: Δρομολόγηση μοντέλων βάσει πρόθεσης
 
 ### Σκοπός
-Έξυπνη δρομολόγηση prompts σε εξειδικευμένα μοντέλα με βάση την ανιχνευθείσα πρόθεση.
+Έξυπνη δρομολόγηση προτροπών σε εξειδικευμένα μοντέλα, με βάση την πρόθεση που ανιχνεύεται.
 
-### Γρήγορη Ρύθμιση
+### Γρήγορη ρύθμιση
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Σημείωση:** Η Συνεδρία 06 χρησιμοποιεί προεπιλεγμένα μοντέλα CPU για μέγιστη συμβατότητα.
+**Σημείωση:** Η Συνεδρία 06 χρησιμοποιεί από προεπιλογή μοντέλα CPU για μέγιστη συμβατότητα.
 
-### Εκτέλεση του Notebook
+### Εκτέλεση του σημειωματαρίου
 
-1. **Άνοιγμα** του `session06_models_router.ipynb`
+1. **Ανοίξτε το** `session06_models_router.ipynb`
 2. **Επανεκκίνηση πυρήνα**
 3. **Εκτέλεση όλων των κελιών** με τη σειρά
 
-### Βασική Ρύθμιση
+### Βασικές ρυθμίσεις
 
-**Προεπιλεγμένος Κατάλογος (Μοντέλα CPU):**
+**Προεπιλεγμένος κατάλογος (Μοντέλα CPU):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Ανίχνευση Πρόθεσης
+### Ανίχνευση πρόθεσης
 
-Ο δρομολογητής χρησιμοποιεί μοτίβα regex για την ανίχνευση πρόθεσης:
+Ο δρομολογητής χρησιμοποιεί μοτίβα regex για να ανιχνεύει την πρόθεση:
 
-| Πρόθεση | Παραδείγματα Μοτίβων | Δρομολογείται Σε |
-|--------|---------------------|------------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Οτιδήποτε άλλο | phi-4-mini-cpu |
+| Πρόθεση | Παραδείγματα μοτίβων | Δρομολογείται σε |
+|--------|-----------------|-----------|
+| `code` | «refactor», «implement function» | phi-3.5-mini |
+| `classification` | «categorize», «classify this» | qwen2.5-0.5b |
+| `summarize` | «summarize», «tl;dr» | qwen3-0.6b |
+| `general` | Οτιδήποτε άλλο | qwen3-0.6b |
 
-### Αναμενόμενο Αποτέλεσμα
+### Αναμενόμενη έξοδος
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Ενεργοποίηση παρακολούθησης tokens:**
+**Ενεργοποίηση παρακολούθησης διακριτικών:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Εναλλαγή σε Μοντέλα GPU
+### Μετάβαση σε μοντέλα GPU
 
-Εάν έχετε 8GB+ VRAM:
+Αν διαθέτετε VRAM 8 GB ή περισσότερη:
 
 1. Στο **Κελί #6**, σχολιάστε τον κατάλογο CPU
-2. Ξεσχολιάστε τον κατάλογο GPU
-3. Φορτώστε μοντέλα GPU:
+2. Αφαιρέστε τον σχολιασμό από τον κατάλογο GPU
+3. Φορτώστε τα μοντέλα GPU:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Επανεκκινήστε τον πυρήνα και επανεκτελέστε το notebook
+4. Επανεκκινήστε τον πυρήνα και εκτελέστε ξανά το σημειωματάριο
 
-### Εκτίμηση Χρόνου
+### Εκτίμηση χρόνου
 - **Πρώτη εκτέλεση:** 5-10 λεπτά (φόρτωση μοντέλων)
 - **Επόμενες εκτελέσεις:** 30-60 δευτερόλεπτα ανά δοκιμή
 
 ---
 
-## Μεταβλητές Περιβάλλοντος
+## Μεταβλητές περιβάλλοντος
 
-### Γενική Ρύθμιση
+### Καθολική ρύθμιση
 
-Ορίστε πριν την εκκίνηση του Jupyter/VS Code:
+Ορίστε τις πριν από την εκκίνηση του Jupyter/VS Code:
 
-**Windows (Command Prompt):**
+**Windows (Γραμμή εντολών):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### Ρύθμιση Μέσα στο Notebook
+### Ρύθμιση μέσα στο σημειωματάριο
 
-Ορίστε στην αρχή οποιουδήποτε notebook:
+Ορίστε τις στην αρχή οποιουδήποτε σημειωματαρίου:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,75 +447,76 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## Συχνές Εντολές
+## Συνήθεις εντολές
 
-### Διαχείριση Υπηρεσίας
+### Διαχείριση υπηρεσίας
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### Διαχείριση Μοντέλων
+### Διαχείριση μοντέλων
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Δοκιμή Endpoints
+### Δοκιμή τελικών σημείων
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### Διαγνωστικές Εντολές
+### Διαγνωστικές εντολές
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## Καλές Πρακτικές
+## Βέλτιστες πρακτικές
 
-### Πριν την Εκκίνηση Οποιουδήποτε Notebook
+### Πριν ξεκινήσετε οποιοδήποτε σημειωματάριο
 
-1. **Ελέγξτε ότι η υπηρεσία λειτουργεί:**
+1. **Ελέγξτε ότι η υπηρεσία εκτελείται:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Επαληθεύστε ότι τα μοντέλα έχουν φορτωθεί:**
+2. **Επαληθεύστε ότι έχουν φορτωθεί τα μοντέλα:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Επανεκκινήστε τον πυρήνα του notebook** αν το εκτελείτε ξανά
+3. **Επανεκκινήστε τον πυρήνα του σημειωματαρίου** αν το εκτελείτε ξανά
 
-4. **Καθαρίστε όλα τα αποτελέσματα** για καθαρή εκτέλεση
+4. **Εκκαθαρίστε όλες τις εξόδους** για καθαρή εκτέλεση
 
-### Διαχείριση Πόρων
+### Διαχείριση πόρων
 
-1. **Χρησιμοποιήστε μοντέλα CPU από προεπιλογή** για συμβατότητα
-2. **Μεταβείτε σε μοντέλα GPU** μόνο αν έχετε 8GB+ VRAM
-3. **Κλείστε άλλες εφαρμογές GPU** πριν την εκτέλεση
-4. **Διατηρήστε την υπηρεσία ενεργή** μεταξύ των συνεδριών notebook
-5. **Παρακολουθήστε τη χρήση πόρων** με Task Manager / nvidia-smi
+1. **Χρησιμοποιείτε μοντέλα CPU από προεπιλογή** για συμβατότητα
+2. **Μεταβείτε σε μοντέλα GPU** μόνο αν διαθέτετε VRAM 8 GB ή περισσότερη
+3. **Κλείστε άλλες εφαρμογές GPU** πριν από την εκτέλεση
+4. **Διατηρείτε την υπηρεσία σε λειτουργία** μεταξύ των συνεδριών σημειωματαρίου
+5. **Παρακολουθείτε τη χρήση πόρων** με τη Διαχείριση Εργασιών / nvidia-smi
 
-### Αντιμετώπιση Προβλημάτων
+### Αντιμετώπιση προβλημάτων
 
-1. **Πάντα ελέγξτε την υπηρεσία πρώτα** πριν κάνετε debugging στον κώδικα
-2. **Επανεκκινήστε τον πυρήνα** αν δείτε παλιές ρυθμίσεις
-3. **Επανεκτελέστε τα διαγνωστικά κελιά** μετά από οποιαδήποτε αλλαγή
-4. **Ελέγξτε τα ονόματα μοντέλων** να ταιριάζουν με αυτά που έχουν φορτωθεί
-5. **Επαληθεύστε ότι η θύρα endpoint** ταιριάζει με την κατάσταση της υπηρεσίας
+1. **Ελέγχετε πάντα πρώτα την υπηρεσία** πριν από τον εντοπισμό σφαλμάτων στον κώδικα
+2. **Επανεκκινήστε τον πυρήνα** αν δείτε παρωχημένες ρυθμίσεις
+3. **Εκτελέστε ξανά τα διαγνωστικά κελιά** μετά από κάθε αλλαγή
+4. **Ελέγξτε τα ονόματα των μοντέλων** ώστε να αντιστοιχούν σε όσα έχουν φορτωθεί
+5. **Επαληθεύστε τη θύρα του τελικού σημείου** ώστε να αντιστοιχεί στην κατάσταση της υπηρεσίας
 
 ---
 
-## Γρήγορη Αναφορά: Ψευδώνυμα Μοντέλων
+## Γρήγορη αναφορά: Ψευδώνυμα μοντέλων
 
-### Συχνά Μοντέλα
+### Συνήθη μοντέλα
 
-| Ψευδώνυμο | Μέγεθος | Καλύτερο Για | RAM/VRAM | Παραλλαγές |
-|-----------|---------|--------------|----------|------------|
-| `phi-4-mini` | ~4B | Γενική συνομιλία, περίληψη | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Δημιουργία κώδικα, αναδιάρθρωση | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Γενικές εργασίες, αποδοτικό | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Γρήγορο, χαμηλοί πόροι | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Κατηγοριοποίηση, ελάχιστοι πόροι | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Ψευδώνυμο | Μέγεθος | Κατάλληλο για | RAM/VRAM | Παραλλαγές |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Γενική συνομιλία, σύνοψη | 4-6 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | Παραγωγή κώδικα, αναδιαμόρφωση | 3-5 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Γενικές εργασίες, αποδοτικό | 3-4 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Γρήγορο, χαμηλή χρήση πόρων | 2-3 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Ταξινόμηση, ελάχιστη χρήση πόρων | 1-2 GB | `-cpu`, `-cuda-gpu` |
 
-### Ονοματολογία Παραλλαγών
+### Ονομασία παραλλαγών
 
-- **Βασικό όνομα** (π.χ., `phi-4-mini`): Επιλέγει αυτόματα την καλύτερη παραλλαγή για το υλικό σας
+- **Βασικό όνομα** (π.χ., `phi-4-mini`): Επιλέγει αυτόματα την καταλληλότερη παραλλαγή για το υλικό σας
 - **`-cpu`**: Βελτιστοποιημένο για CPU, λειτουργεί παντού
-- **`-cuda-gpu`**: Βελτιστοποιημένο για NVIDIA GPU, απαιτεί 8GB+ VRAM
-- **`-npu`**: Βελτιστοποιημένο για Qualcomm NPU, απαιτεί drivers NPU
+- **`-cuda-gpu`**: Βελτιστοποιημένο για NVIDIA GPU, απαιτεί VRAM 8 GB ή περισσότερη
+- **`-npu`**: Βελτιστοποιημένο για Qualcomm NPU, απαιτεί προγράμματα οδήγησης NPU
 
-**Σύσταση:** Χρησιμοποιήστε βασικά ονόματα (χωρίς κατάληξη) και αφήστε το Foundry Local να επιλέξει αυτόματα την καλύτερη παραλλαγή.
-
----
-
-## Δείκτες Επιτυχίας
-
-Είστε έτοιμοι όταν βλέπετε:
-
-✅ Το `foundry service status` δείχνει "running"
-✅ Το `foundry model ls` δείχνει τα απαιτούμενα μοντέλα
-✅ Η υπηρεσία είναι προσβάσιμη στο σωστό endpoint
-✅ Ο έλεγχος υγείας επιστρέφει 200 OK
-✅ Τα διαγνωστικά κελιά του notebook περνούν
-✅ Δεν υπάρχουν σφάλματα σύνδεσης στα αποτελέσματα
+**Σύσταση:** Χρησιμοποιήστε τα βασικά ονόματα (χωρίς επίθημα) και αφήστε το Foundry Local να επιλέξει αυτόματα την καταλληλότερη παραλλαγή.
 
 ---
 
-## Λήψη Βοήθειας
+## Ενδείξεις επιτυχίας
+
+Είστε έτοιμοι όταν δείτε:
+
+✅ `foundry server status` εμφανίζει «running»
+✅ `foundry model list` εμφανίζει τα απαιτούμενα μοντέλα
+✅ Η υπηρεσία είναι προσβάσιμη στο σωστό τελικό σημείο
+✅ Ο έλεγχος εύρυθμης λειτουργίας επιστρέφει 200 OK
+✅ Τα διαγνωστικά κελιά του σημειωματαρίου επιτυγχάνουν
+✅ Δεν υπάρχουν σφάλματα σύνδεσης στην έξοδο
+
+---
+
+## Λήψη βοήθειας
 
 ### Τεκμηρίωση
-- **Κύριο Αποθετήριο**: https://github.com/microsoft/Foundry-Local
+- **Κύριο αποθετήριο**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Αναφορά CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Αντιμετώπιση Προβλημάτων**: Δείτε το `troubleshooting.md` σε αυτόν τον φάκελο
+- **Αντιμετώπιση προβλημάτων**: Δείτε το `troubleshooting.md` σε αυτόν τον κατάλογο
 
-### Ζητήματα GitHub
+### Ζητήματα στο GitHub
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**Τελευταία Ενημέρωση:** 8 Οκτωβρίου 2025
-**Έκδοση:** Workshop Notebooks 2.0
+**Τελευταία ενημέρωση:** 8 Οκτωβρίου 2025
+**Έκδοση:** Σημειωματάρια Workshop 2.0
 
 ---
 
-**Αποποίηση ευθύνης**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

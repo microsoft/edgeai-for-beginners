@@ -1,41 +1,41 @@
-# Workshop-muistikirjat - Vianmääritysopas
+# Työpajamuistikirjat – vianmääritysopas
 
 ## Sisällysluettelo
 
-- [Yleiset ongelmat ja ratkaisut](../../../../Workshop/notebooks)
-- [Istunto 04 -kohtaiset ongelmat](../../../../Workshop/notebooks)
-- [Istunto 05 -kohtaiset ongelmat](../../../../Workshop/notebooks)
-- [Istunto 06 -kohtaiset ongelmat](../../../../Workshop/notebooks)
-- [Laitteistokohtaiset ongelmat](../../../../Workshop/notebooks)
-- [Diagnostiikkakomennot](../../../../Workshop/notebooks)
-- [Apua ongelmatilanteisiin](../../../../Workshop/notebooks)
+- [Yleiset ongelmat ja ratkaisut](#common-issues-and-solutions)
+- [Istunnon 04 erityisongelmat](#session-04-specific-issues)
+- [Istunnon 05 erityisongelmat](#session-05-specific-issues)
+- [Istunnon 06 erityisongelmat](#session-06-specific-issues)
+- [Laitteistokohtaiset ongelmat](#hardware-specific-issues)
+- [Diagnostiikkakomennot](#diagnostic-commands)
+- [Ohjeen saaminen](#getting-help)
 
 ---
 
 ## Yleiset ongelmat ja ratkaisut
 
-### 🔴 CUDA-muisti täynnä
+### 🔴 CUDA-muisti loppui
 
 **Virheilmoitus:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Syy:** GPU:lla ei ole tarpeeksi VRAM-muistia mallin lataamiseen.
+**Syy:** Grafiikkasuorittimen VRAM-muisti ei riitä mallin lataamiseen.
 
 **Ratkaisut:**
 
-#### Vaihtoehto 1: Käytä CPU-versioita (suositeltu)
+#### Vaihtoehto 1: Käytä CPU-versioita (Suositeltu)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Vaihtoehto 2: Käytä pienempiä malleja GPU:lla
+#### Vaihtoehto 2: Käytä pienempiä malleja grafiikkasuorittimella
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,21 +43,21 @@ CATALOG = {
 }
 ```
 
-#### Vaihtoehto 3: Tyhjennä GPU-muisti
+#### Vaihtoehto 3: Vapauta grafiikkasuorittimen muistia
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Vaihtoehto 4: Lisää GPU-muistia (jos mahdollista)
-- Sulje selainvälilehdet, videoeditorit tai muut GPU:ta käyttävät sovellukset
+#### Vaihtoehto 4: Lisää grafiikkasuorittimen muistia (jos mahdollista)
+- Sulje selaimen välilehdet, videoeditorit ja muut grafiikkasuoritinta käyttävät sovellukset
 - Vähennä Windowsin visuaalisia tehosteita
-- Käytä erillistä GPU:ta, jos sinulla on sekä integroitu että erillinen GPU
+- Käytä erillistä grafiikkasuoritinta, jos käytössäsi on sekä integroitu että erillinen grafiikkasuoritin
 
 ---
 
@@ -69,72 +69,72 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Syy:** Foundry Local -palvelu ei ole käynnissä tai ei ole käytettävissä.
+**Syy:** Foundry Local -palvelu ei ole käynnissä tai siihen ei saada yhteyttä.
 
 **Ratkaisut:**
 
 #### Vaihe 1: Tarkista palvelun tila
 ```bash
-foundry service status
+foundry server status
 ```
 
 #### Vaihe 2: Käynnistä palvelu, jos se on pysäytetty
 ```bash
-foundry service start
+foundry server start
 ```
 
 #### Vaihe 3: Varmista päätepiste
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
 #### Vaihe 4: Lataa tarvittavat mallit
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 #### Vaihe 5: Käynnistä muistikirjan ydin uudelleen
-Kun palvelu on käynnistetty ja mallit ladattu, käynnistä muistikirjan ydin uudelleen ja suorita kaikki solut uudelleen.
+Kun olet käynnistänyt palvelun ja ladannut mallit, käynnistä muistikirjan ydin uudelleen ja suorita kaikki solut uudestaan.
 
 ---
 
-### 🔴 Mallia ei löydy katalogista
+### 🔴 Mallia ei löydy luettelosta
 
 **Virheilmoitus:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Syy:** Mallia ei ole ladattu tai se ei ole käytettävissä Foundry Localissa.
+**Syy:** Mallia ei ole ladattu tai otettu käyttöön Foundry Localissa.
 
 **Ratkaisut:**
 
-#### Vaihtoehto 1: Lataa ja lataa mallit
+#### Vaihtoehto 1: Lataa ja ota mallit käyttöön
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 #### Vaihtoehto 2: Käytä automaattista valintatilaa
-Päivitä CATALOG käyttämään perusmallien nimiä (ilman `-cpu`-päätettä):
+Päivitä CATALOG käyttämään mallien perusnimiä (ilman `-cpu` päätettä):
 
 ```python
 CATALOG = {
@@ -144,11 +144,11 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK valitsee automaattisesti parhaan version (CPU, GPU tai NPU) laitteistosi mukaan.
+Foundry Local SDK valitsee automaattisesti parhaan version (CPU:lle, GPU:lle tai NPU:lle) laitteistollesi.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Mallin lataus epäonnistui
+### 🔴 HttpResponseError: 500 – Mallin lataaminen epäonnistui
 
 **Virheilmoitus:**
 ```
@@ -162,16 +162,16 @@ HttpResponseError: 500 - Failed loading model
 #### Lataa malli uudelleen
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### Käytä eri versiota
+#### Käytä toista versiota
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
@@ -180,7 +180,7 @@ foundry model download phi-3.5-mini-cpu
 
 **Virheilmoitus:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
 **Syy:** foundry-local-sdk-pakettia ei ole asennettu.
@@ -189,140 +189,141 @@ ModuleNotFoundError: No module named 'foundry_local'
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Hidas ensimmäinen pyyntö
+### � Ensimmäinen pyyntö on hidas
 
-**Oire:** Ensimmäinen suoritus kestää yli 30 sekuntia, seuraavat pyynnöt ovat nopeampia.
+**Oire:** Ensimmäinen täydennys kestää yli 30 sekuntia, mutta seuraavat pyynnöt ovat nopeita.
 
-**Syy:** Tämä on normaalia - palvelu lataa mallin muistiin ensimmäisen pyynnön yhteydessä.
+**Syy:** Tämä on normaalia – palvelu lataa mallin muistiin ensimmäisen pyynnön yhteydessä.
 
 **Ratkaisut:**
 
-#### Lataa mallit etukäteen
+#### Esilataa mallit
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 #### Pidä palvelu käynnissä
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Istunto 04 -kohtaiset ongelmat
+## Istunnon 04 erityisongelmat
 
-### Väärä porttiasetus
+### Väärä porttimääritys
 
-**Ongelma:** Muistikirja yhdistää väärään porttiin (55769 vs 59959 vs 57127)
+**Ongelma:** Muistikirja käyttää vanhentunutta tai virheellistä päätepistettä.
 
 **Ratkaisu:**
 
-1. Tarkista, mitä porttia Foundry Local käyttää:
+1. Tarkista, mitä päätepistettä Foundry Local käyttää:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Päivitä solun 10 asetukset muistikirjassa:
+2. Päivitä muistikirjan solu 10:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Käynnistä ydin uudelleen ja suorita solut 6, 8, 10, 12, 16, 20, 22
+3. Käynnistä ydin uudelleen ja suorita solut 6, 8, 10, 12, 16, 20 ja 22 uudelleen
 
 ---
 
-### Väärä mallivalinta
+### Väärän mallin valinta
 
-**Ongelma:** Muistikirja näyttää gpt-oss-20b tai qwen2.5-7b mallin sijaan qwen2.5-3b
+**Ongelma:** Muistikirjassa näkyy qwen2.5-1.5b:n sijaan gpt-oss-20b tai qwen2.5-7b
 
 **Ratkaisu:**
 
-1. Käynnistä muistikirjan ydin uudelleen (tyhjentää vanhat muuttujat)
-2. Suorita solu 10 uudelleen (Aseta mallialiaset)
-3. Suorita solu 12 uudelleen (Näytä kokoonpano)
-4. **Varmista:** Solu 12 näyttää `LLM Model: qwen2.5-3b`
+1. Käynnistä muistikirjan ydin uudelleen (tyhjentää vanhan muuttujien tilan)
+2. Suorita solu 10 uudelleen (Määritä mallialiakset)
+3. Suorita solu 12 uudelleen (Näytä määritys)
+4. **Varmista:** Solussa 12 pitäisi näkyä `LLM Model: qwen2.5-1.5b`
 
 ---
 
 ### Diagnostiikkasolu epäonnistuu
 
-**Ongelma:** Solu 16 näyttää "❌ Foundry Local service not found!"
+**Ongelma:** Solussa 16 näkyy "❌ Foundry Local -palvelua ei löydy!"
 
 **Ratkaisu:**
 
 1. Varmista, että palvelu on käynnissä:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. Testaa päätepiste manuaalisesti:
+2. Testaa päätepistettä manuaalisesti:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. Jos curl toimii, mutta muistikirja ei:
+3. Jos curl toimii mutta muistikirja ei:
    - Käynnistä muistikirjan ydin uudelleen
-   - Suorita solut järjestyksessä: 6, 8, 10, 12, 14, 16
+   - Suorita solut järjestyksessä uudelleen: 6, 8, 10, 12, 14 ja 16
 
 4. Jos curl ei toimi:
-   - Käynnistä palvelu: `foundry service start`
-   - Lataa mallit: `foundry model run phi-4-mini` ja `foundry model run qwen2.5-3b`
+   - Käynnistä palvelu: `foundry server start`
+   - Lataa mallit: `foundry run phi-4-mini` ja `foundry run qwen2.5-1.5b`
 
 ---
 
-### Esitarkistus epäonnistuu
+### Ennakkotarkistus epäonnistuu
 
-**Ongelma:** Solu 20 näyttää yhteysvirheitä, vaikka diagnostiikka onnistui
+**Ongelma:** Solussa 20 näkyy yhteysvirheitä, vaikka diagnostiikka onnistui
 
 **Ratkaisu:**
 
 1. Tarkista, että mallit on ladattu:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. Jos mallit puuttuvat:
+2. Jos malleja puuttuu:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 3. Suorita solu 20 uudelleen, kun mallit on ladattu
 
 ---
 
-### Vertailu epäonnistuu None-arvoilla
+### Vertailu epäonnistuu None-arvojen vuoksi
 
-**Ongelma:** Solu 22 suoritetaan, mutta latenssi näkyy None-arvona
+**Ongelma:** Solu 22 suoritetaan loppuun, mutta viiveenä näkyy None
 
 **Ratkaisu:**
 
-1. Varmista, että esitarkistus onnistui ensin (solu 20)
-2. Suorita solu 22 uudelleen - mallien täytyy latautua ensimmäisen pyynnön yhteydessä
-3. Varmista, että molemmat mallit on ladattu: `foundry model ls`
+1. Varmista ensin, että ennakkotarkistus onnistui (solu 20)
+2. Suorita solu 22 uudelleen – mallien on ehkä lämmettävä ensimmäisen pyynnön yhteydessä
+3. Varmista, että molemmat mallit on ladattu: `foundry model list`
 
 ---
 
-## Istunto 05 -kohtaiset ongelmat
+## Istunnon 05 erityisongelmat
 
 ### Agentti käyttää väärää mallia
 
@@ -330,54 +331,54 @@ foundry model run qwen2.5-3b
 
 **Ratkaisu:**
 
-Varmista kokoonpano:
+Tarkista määritys:
 ```python
 # Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Käynnistä ydin uudelleen, jos mallit ovat väärin.
+Käynnistä ydin uudelleen, jos mallit ovat virheellisiä.
 
 ---
 
-### Muistikontekstin ylivuoto
+### Muistikonteksti ylittyy
 
 **Ongelma:** Agentin vastaukset heikkenevät ajan myötä
 
-**Ratkaisu:** Tämä on jo automaattisesti käsitelty - agentit säilyttävät vain viimeiset 6 viestiä muistissa.
+**Ratkaisu:** Tämä hoidetaan jo automaattisesti – agentit säilyttävät muistissa vain 6 viimeisintä viestiä.
 
 ---
 
-## Istunto 06 -kohtaiset ongelmat
+## Istunnon 06 erityisongelmat
 
-### CPU- vs GPU-mallien sekaannus
+### CPU- ja GPU-mallien sekoittuminen
 
-**Ongelma:** CUDA-virheitä oletusasetuksia käytettäessä
+**Ongelma:** CUDA-virheitä esiintyy oletusmääritystä käytettäessä
 
-**Ratkaisu:** Oletusasetukset käyttävät nyt CPU-malleja. Jos näet CUDA-virheitä:
+**Ratkaisu:** Oletusmääritys käyttää nyt CPU-malleja. Jos näet CUDA-virheitä:
 
-1. Varmista, että käytät oletus-CPU-katalogia:
+1. Varmista, että käytät oletusarvoista CPU-luetteloa:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. Käynnistä ydin uudelleen ja suorita kaikki solut uudelleen
+2. Käynnistä ydin uudelleen ja suorita kaikki solut uudestaan
 
 ---
 
-### Aikomusten tunnistus ei toimi
+### Tarkoituksen tunnistus ei toimi
 
-**Ongelma:** Kehotukset ohjautuvat väärille malleille
+**Ongelma:** Kehotteet ohjautuvat väärille malleille
 
 **Ratkaisu:**
 
-Testaa aikomusten tunnistus:
+Testaa tarkoituksen tunnistusta:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
@@ -385,23 +386,23 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Päivitä RULES, jos kaavat tarvitsevat säätöä.
+Päivitä RULES-sääntöjä, jos malleja on tarpeen muuttaa.
 
 ---
 
 ## Laitteistokohtaiset ongelmat
 
-### NVIDIA GPU
+### NVIDIA-grafiikkasuoritin
 
-**Tarkista GPU:n tila:**
+**Tarkista grafiikkasuorittimen tila:**
 ```bash
 nvidia-smi
 ```
 
 **Yleiset ongelmat:**
-- **Ajuri vanhentunut**: Päivitä NVIDIA-ajurit
-- **CUDA-versio ei täsmää**: Asenna Foundry Local uudelleen
-- **GPU-muisti pirstoutunut**: Käynnistä järjestelmä uudelleen
+- **Vanhentunut ohjain**: Päivitä NVIDIA-ohjaimet
+- **CUDA-version ristiriita**: Asenna Foundry Local uudelleen
+- **Grafiikkasuorittimen muisti pirstoutunut**: Käynnistä järjestelmä uudelleen
 
 ### Qualcomm NPU
 
@@ -411,24 +412,24 @@ foundry device info
 ```
 
 **Yleiset ongelmat:**
-- **NPU-ajurit eivät ole asennettu**: Asenna Qualcomm NPU -ajurit
-- **NPU-versio ei ole saatavilla**: Käytä CPU-versiota
-- **Windows-versio liian vanha**: Päivitä uusimpaan Windows 11 -versioon
+- **NPU-ohjaimia ei ole asennettu**: Asenna Qualcomm NPU -ohjaimet
+- **NPU-versiota ei ole saatavilla**: Käytä CPU-versiota
+- **Windows-versio on liian vanha**: Päivitä uusimpaan Windows 11 -versioon
 
-### Vain CPU-järjestelmät
+### Vain CPU:ta käyttävät järjestelmät
 
 **Suositellut mallit:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**Suorituskykyvinkit:**
+**Suorituskykyvinkkejä:**
 - Käytä pienimpiä malleja
-- Vähennä max_tokens-arvoa
-- Varaudu ensimmäisen pyynnön hitauteen
+- Vähennä max_tokens
+- Varaa enemmän aikaa ensimmäiselle pyynnölle
 
 ---
 
@@ -437,10 +438,10 @@ CATALOG = {
 ### Tarkista kaikki
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### Pythonissa
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,12 +475,12 @@ except Exception as e:
 
 ---
 
-## Apua ongelmatilanteisiin
+## Ohjeen saaminen
 
 ### 1. Tarkista lokit
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
@@ -487,16 +488,16 @@ foundry service logs
 
 ### 2. GitHub-ongelmat
 - Etsi olemassa olevia ongelmia: https://github.com/microsoft/Foundry-Local/issues
-- Luo uusi ongelma seuraavilla tiedoilla:
-  - Virheilmoitus (koko teksti)
-  - `foundry service status` -komennon tulos
-  - `foundry --version` -komennon tulos
-  - GPU/NPU-tiedot (nvidia-smi, jne.)
-  - Toistettavat vaiheet
+- Luo uusi ongelma ja lisää siihen:
+  - Virheilmoituksen (koko teksti)
+  - Tuloste komennosta `foundry server status`
+  - Tuloste komennosta `foundry --version`
+  - GPU- tai/NPU-tiedot (nvidia-smi jne.)
+  - Uudelleentuottamisen vaiheet
 
 ### 3. Dokumentaatio
-- **Pääsivusto**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Päävarasto**: https://github.com/microsoft/Foundry-Local
+- **Python-SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **CLI-viite**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
 - **Vianmääritys**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
@@ -504,57 +505,57 @@ foundry service logs
 
 ## Pikakorjausten tarkistuslista
 
-Kun ongelmia ilmenee, kokeile näitä järjestyksessä:
+Kun jokin menee pieleen, kokeile näitä järjestyksessä:
 
-- [ ] Tarkista, että palvelu on käynnissä: `foundry service status`
-- [ ] Käynnistä palvelu uudelleen: `foundry service stop && foundry service start`
-- [ ] Varmista, että malli on olemassa: `foundry model ls | grep phi-4-mini`
-- [ ] Lataa tarvittavat mallit: `foundry model run phi-4-mini`
-- [ ] Tarkista GPU-muisti: `nvidia-smi` (jos NVIDIA)
-- [ ] Kokeile CPU-versiota: Käytä `phi-4-mini-cpu` mallia `phi-4-mini` sijaan
+- [ ] Tarkista, että palvelu on käynnissä: `foundry server status`
+- [ ] Käynnistä palvelu uudelleen: `foundry server stop && foundry server start`
+- [ ] Varmista, että malli on olemassa: `foundry model list | grep phi-4-mini`
+- [ ] Lataa tarvittavat mallit: `foundry run phi-4-mini`
+- [ ] Tarkista grafiikkasuorittimen muisti: `nvidia-smi` (jos käytössä on NVIDIA)
+- [ ] Käytä CPU:ta tukevaa perusaliasta, kuten `qwen3-0.6b`; anna luettelon valita versio
 - [ ] Käynnistä muistikirjan ydin uudelleen
-- [ ] Tyhjennä muistikirjan tulosteet ja suorita kaikki solut uudelleen
-- [ ] Asenna SDK uudelleen: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Käynnistä järjestelmä uudelleen (viimeinen keino)
+- [ ] Tyhjennä muistikirjan tulosteet ja suorita kaikki solut uudestaan
+- [ ] Asenna SDK uudelleen: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Käynnistä järjestelmä uudelleen (viimeisenä keinona)
 
 ---
 
-## Ennaltaehkäisyvinkit
+## Ennaltaehkäisyvinkkejä
 
 ### Parhaat käytännöt
 
 1. **Tarkista aina ensin palvelu:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Käytä oletuksena CPU-versioita:**
+2. **Käytä oletusarvoisesti CPU-versioita:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Lataa mallit etukäteen ennen muistikirjojen suorittamista:**
+3. **Esilataa mallit ennen muistikirjojen suorittamista:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
 4. **Pidä palvelu käynnissä:**
-   - Älä pysäytä/käynnistä palvelua tarpeettomasti
-   - Anna sen pyöriä taustalla istuntojen välillä
+   - Älä pysäytä/äläkä käynnistä palvelua tarpeettomasti
+   - Anna sen toimia taustalla istuntojen välillä
 
 5. **Seuraa resursseja:**
-   - Tarkista GPU-muisti ennen suorittamista
-   - Sulje tarpeettomat GPU-sovellukset
-   - Käytä Tehtävienhallintaa / nvidia-smi
+   - Tarkista grafiikkasuorittimen muisti ennen suorittamista
+   - Sulje tarpeettomat grafiikkasuoritinta käyttävät sovellukset
+   - Käytä Tehtävienhallintaa / nvidia-smi:tä
 
 6. **Päivitä säännöllisesti:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
@@ -563,5 +564,7 @@ Kun ongelmia ilmenee, kokeile näitä järjestyksessä:
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

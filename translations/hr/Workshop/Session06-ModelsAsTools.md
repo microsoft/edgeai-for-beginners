@@ -1,30 +1,30 @@
-# Sesija 6: Foundry Local – Modeli kao alati
+# Sesija 6: Foundry Local – modeli kao alati
 
 ## Sažetak
 
-Tretirajte modele kao sastavljive alate unutar lokalnog AI operativnog sloja. Ova sesija pokazuje kako povezati više specijaliziranih SLM/LLM poziva, selektivno usmjeravati zadatke i izložiti objedinjenu SDK površinu aplikacijama. Izradit ćete lagani usmjerivač modela + planer zadataka, integrirati ga u skriptu aplikacije i izložiti put skaliranja prema Azure AI Foundry za produkcijske radne opterećenja.
+Tretirajte modele kao sastavljive alate unutar lokalnog operativnog sloja za AI. Ova sesija pokazuje kako povezati više specijaliziranih poziva modela SLM/i LLM, selektivno usmjeravati zadatke i aplikacijama izložiti objedinjeno sučelje SDK-a. Izradit ćete lagani usmjerivač modela i planer zadataka, integrirati ga u skriptu aplikacije te prikazati put skaliranja na Azure AI Foundry za produkcijska radna opterećenja.
 
 ## Ciljevi učenja
 
-- **Konceptualizirati** modele kao osnovne alate s deklariranim sposobnostima
+- **Pojmovno definirati** modele kao atomske alate s deklariranim mogućnostima
 - **Usmjeravati** zahtjeve na temelju namjere / heurističkog bodovanja
-- **Povezivati** izlaze kroz zadatke u više koraka (razložiti → riješiti → doraditi)
-- **Integrirati** objedinjeni klijentski API za aplikacije
-- **Skalirati** dizajn u oblak (isti ugovor kompatibilan s OpenAI)
+- **Povezivati** izlaze u višekoračnim zadacima (rastaviti → riješiti → doraditi)
+- **Integrirati** objedinjeni API klijenta za aplikacije nizvodno
+- **Skalirati** dizajn u oblak (isti ugovor kompatibilan s OpenAI-jem)
 
 ## Preduvjeti
 
-- Završene sesije 1–5
-- Više lokalnih modela predmemorirano (npr. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Dovršene sesije 1–5
+- Predmemorirano više lokalnih modela (npr. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Snippet za više platformi
+### Isječak za višeplatformsko okruženje
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,20 +32,19 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Pristup udaljenoj/VM usluzi s macOS-a:
+Udaljeni/pristup usluzi VM-a iz sustava macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Tijek demonstracije (30 min)
 
-### 1. Deklaracija sposobnosti alata (5 min)
+### 1. Deklariranje mogućnosti alata (5 min)
 
-Kreirajte `samples/06-tools/models_catalog.py`:
+Izradite `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. Otkrivanje namjere i usmjeravanje (8 min)
 
-### 2. Detekcija namjere i usmjeravanje (8 min)
-
-Kreirajte `samples/06-tools/router.py`:
+Izradite `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. Povezivanje višekoračnih zadataka (7 min)
 
-### 3. Povezivanje zadataka u više koraka (7 min)
-
-Kreirajte `samples/06-tools/pipeline.py`:
+Izradite `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ Kreirajte `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Početni projekt: Prilagodite `06-models-as-tools` (5 min)
+### 4. Početni projekt: prilagodite `06-models-as-tools` (5 min)
 
 Poboljšanja:
-- Dodajte podršku za tokene u stvarnom vremenu (progresivno ažuriranje UI-a)
-- Dodajte bodovanje povjerenja: leksičko preklapanje ili rubrika upita
-- Izvezite JSON trag (namjera → model → kašnjenje → korištenje tokena)
-- Implementirajte ponovno korištenje predmemorije za ponovljene podkorake
+- Dodajte podršku za strujanje tokena (postupno ažuriranje sučelja)
+- Dodajte bodovanje pouzdanosti: leksičko preklapanje ili kriteriji prompta
+- Izvezite JSON praćenja (namjera → model → latencija → upotreba tokena)
+- Implementirajte ponovnu upotrebu predmemorije za ponovljene potkorake
 
-### 5. Put skaliranja prema Azure (5 min)
+### 5. Put skaliranja na Azure (5 min)
 
 | Sloj | Lokalno (Foundry) | Oblak (Azure AI Foundry) | Strategija prijelaza |
-|------|--------------------|--------------------------|-----------------------|
-| Usmjeravanje | Heuristički Python | Trajni mikroservis | Kontejnerizirajte i implementirajte API |
-| Modeli | Predmemorirani SLM-ovi | Upravljane implementacije | Mapirajte lokalna imena na ID-ove implementacije |
-| Promatranje | CLI statistika/ručno | Centralizirano logiranje i metrike | Dodajte strukturirane događaje traga |
-| Sigurnost | Samo lokalni host | Azure autentifikacija / mreža | Uvedite ključni trezor za tajne |
-| Trošak | Resursi uređaja | Naplata po potrošnji | Dodajte ograničenja proračuna |
+|-------|-----------------|--------------------------|---------------------|
+| Usmjeravanje | Heuristički Python | Trajna mikrousluga | Pakirajte u spremnik i implementirajte API |
+| Modeli | Predmemorirani SLM-ovi | Upravljane implementacije | Mapirajte lokalne nazive na ID-jeve implementacija |
+| Promatranje | Statistika CLI-ja/ručno | Centralizirano bilježenje i metrike | Dodajte strukturirane događaje praćenja |
+| Sigurnost | Samo lokalno računalo | Azure autentifikacija / umrežavanje | Uvedite trezor ključeva za tajne |
+| Trošak | Resursi uređaja | Obračun prema potrošnji | Dodajte zaštitne mjere proračuna |
 
-## Popis za provjeru valjanosti
+## Kontrolni popis za provjeru valjanosti
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Očekujte odabir modela temeljen na namjeri i konačni doradeni izlaz.
+Očekuje se odabir modela na temelju namjere i konačni dorađeni izlaz.
 
 ## Rješavanje problema
 
 | Problem | Uzrok | Rješenje |
-|---------|-------|----------|
-| Svi zadaci usmjereni na isti model | Slaba pravila | Obogatite regex skup INTENT_RULES |
-| Neuspjeh cjevovoda u srednjem koraku | Nedostaje učitani model | Pokrenite `foundry model run <model>` |
-| Niska kohezija izlaza | Nema faze dorade | Dodajte fazu sažimanja/validacije |
+|---------|-------|-----|
+| Svi zadaci usmjereni su na isti model | Slaba pravila | Obogatite INTENT_RULES skup regex izraza |
+| Cjevovod ne uspijeva usred koraka | Nedostaje učitani model | Pokrenite `foundry run <model>` |
+| Slaba povezanost izlaza | Nema faze dorade | Dodajte sažimanje/prolaz provjere valjanosti |
 
 ## Reference
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry dokumentacija: https://learn.microsoft.com/azure/ai-foundry
-- Uzorci kvalitete upita: Pogledajte sesiju 2
+- Dokumentacija za Azure AI Foundry: https://learn.microsoft.com/azure/ai-foundry
+- Obrasci kvalitete prompta: pogledajte Sesiju 2
 
 ---
 
 **Trajanje sesije**: 30 min  
-**Težina**: Ekspert
+**Težina**: Stručno
 
-## Primjer scenarija i mapiranje radionice
+## Primjer scenarija i povezivanje s radionicom
 
-| Skripte / Bilježnice radionice | Scenarij | Cilj | Izvor podataka / kataloga |
-|--------------------------------|----------|------|---------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Asistent za razvoj koji obrađuje upite mješovite namjere (refaktoriranje, sažimanje, klasifikacija) | Heurističko usmjeravanje namjere → alias modela s korištenjem tokena | Inline `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planiranje u više koraka i dorada za složeni zadatak pomoći kodiranju | Razlaganje → specijalizirana izvedba → korak dorade sažimanja | Isti `CATALOG`; koraci izvedeni iz izlaza plana |
+| Skripte radionice / Bilježnice | Scenarij | Cilj | Skup podataka / Izvor kataloga |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Pomoćnik za razvojne programere koji obrađuje promptove s miješanim namjerama (refaktoriranje, sažimanje, klasifikacija) | Heurističko usmjeravanje namjere → pseudonim modela uz upotrebu tokena | Ugrađeno `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Višekoračno planiranje i dorada za složeni zadatak pomoći pri programiranju | Razlaganje → specijalizirano izvršavanje → korak dorade sažetka | Isto `CATALOG`; koraci izvedeni iz izlaza plana |
 
-### Narativ scenarija
-Alat za produktivnost inženjeringa prima heterogene zadatke: refaktoriranje koda, sažimanje bilješki o arhitekturi, klasifikacija povratnih informacija. Kako bi se smanjila latencija i korištenje resursa, mali opći model planira i sažima, model specijaliziran za kodiranje obrađuje refaktoriranje, a lagani model za klasifikaciju označava povratne informacije. Skripta cjevovoda demonstrira povezivanje + doradu; skripta usmjerivača izolira adaptivno usmjeravanje jednim upitom.
+### Opis scenarija
+Alat za povećanje inženjerske produktivnosti prima raznorodne zadatke: refaktorirati kod, sažeti arhitekturne bilješke, klasificirati povratne informacije. Da bi se smanjila latencija i potrošnja resursa, mali opći model planira i sažima, model specijaliziran za kod obrađuje refaktoriranje, a lagani model s mogućnošću klasifikacije označava povratne informacije. Skripta cjevovoda demonstrira povezivanje i doradu; skripta usmjerivača izdvaja prilagodljivo usmjeravanje pojedinačnih promptova.
 
-### Snimka kataloga
+### Pregled kataloga
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Primjeri testnih upita
+### Primjeri testnih promptova
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Proširenje traga (opcionalno)
-Dodajte linije JSON traga po koraku za `models_pipeline.py`:
+### Proširenje praćenja (Neobavezno)
+Dodajte JSON retke praćenja po koracima za `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
+### Heuristika eskalacije (Ideja)
+Ako plan sadrži ključne riječi kao što su „optimize”, „security” ili ako je duljina koraka > 280 znakova → eskalirajte na veći model (npr. `gpt-oss-20b`) samo za taj korak.
 
-### Heuristika eskalacije (ideja)
-Ako plan sadrži ključne riječi poput "optimizacija", "sigurnost" ili duljina koraka > 280 znakova → eskalirajte na veći model (npr. `gpt-oss-20b`) samo za taj korak.
+### Neobavezna poboljšanja
 
-### Opcionalna poboljšanja
+| Područje | Poboljšanje | Vrijednost | Napomena |
+|------|-------------|-------|------|
+| Predmemoriranje | Ponovno upotrijebite upravitelj i objekte klijenta | Manja latencija, manje opterećenje | Upotrijebite `workshop_utils.get_client` |
+| Mjerne vrijednosti upotrebe | Zabilježite tokene i latenciju po koraku | Profiliranje i optimizacija | Mjerite vrijeme svakog usmjerenog poziva; pohranite ga na popis praćenja |
+| Prilagodljivo usmjeravanje | Pouzdanost / uzimanje troška u obzir | Bolji kompromis između kvalitete i troška | Dodajte bodovanje: ako prompt sadrži > N znakova ili regex odgovara domeni → eskalirajte na veći model |
+| Dinamički registar mogućnosti | Ponovno učitajte katalog bez prekida rada | Nema ponovnog pokretanja ni ponovne implementacije | Učitajte `catalog.json` tijekom izvođenja; pratite vremensku oznaku datoteke |
+| Strategija zamjene | Otpornost na pogreške | Veća dostupnost | Pokušajte s primarnim modelom → u slučaju iznimke prijeđite na zamjenski pseudonim |
+| Cjevovod za strujanje | Rana povratna informacija | Poboljšanje UX-a | Strujite svaki korak i spremite ulaz za završnu doradu u međuspremnik |
+| Vektorska ugradnja namjere | Suptilnije usmjeravanje | Veća točnost namjere | Ugradite prompt, grupirajte i mapirajte centroid → mogućnost |
+| Izvoz praćenja | Lanac koji se može revidirati | Usklađenost/izvješćivanje | Ispisujte JSON retke: korak, namjera, model, latency_ms, tokeni |
+| Simulacija troškova | Procjena prije prelaska u oblak | Planiranje proračuna | Dodijelite nominalni trošak/po tokenu za svaki model i zbrojite po zadatku |
+| Deterministički način | Ponovljivost reprodukcije | Stabilno uspoređivanje rezultata | Okruženje: `temperature=0`, fiksni broj koraka |
 
-| Područje | Poboljšanje | Vrijednost | Savjet |
-|----------|-------------|------------|--------|
-| Predmemoriranje | Ponovno korištenje objekata upravitelja + klijenta | Niža latencija, manji trošak | Koristite `workshop_utils.get_client` |
-| Metrike korištenja | Snimite tokene i kašnjenje po koraku | Profiliranje i optimizacija | Mjerite svaki poziv usmjerenja; spremite u popis traga |
-| Adaptivno usmjeravanje | Svjesno povjerenja / troškova | Bolji omjer kvalitete i troškova | Dodajte bodovanje: ako upit > N znakova ili regex odgovara domeni → eskalirajte na veći model |
-| Dinamički registar sposobnosti | Vruće učitavanje kataloga | Bez ponovnog pokretanja implementacije | Učitajte `catalog.json` u vrijeme izvođenja; pratite vremensku oznaku datoteke |
-| Strategija povratka | Robusnost u slučaju neuspjeha | Veća dostupnost | Pokušajte primarno → u slučaju iznimke povratni alias |
-| Streaming cjevovod | Rani povratni podaci | Poboljšanje UX-a | Streamajte svaki korak i međuspremnik za konačni ulaz dorade |
-| Vektorske namjenske ugradnje | Preciznije usmjeravanje | Veća točnost namjere | Ugradite upit, grupirajte i mapirajte centroid → sposobnost |
-| Izvoz traga | Auditivni lanac | Sukladnost/izvještavanje | Emitirajte JSON linije: korak, namjera, model, kašnjenje_ms, tokeni |
-| Simulacija troškova | Procjena prije oblaka | Planiranje proračuna | Dodijelite nominalni trošak/token po modelu i agregirajte po zadatku |
-| Deterministički način | Reproducibilnost | Stabilno testiranje | Okruženje: `temperature=0`, fiksni broj koraka |
-
-#### Primjer strukture traga
+#### Primjer strukture praćenja
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Skica adaptivne eskalacije
+#### Skica prilagodljive eskalacije
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Vruće učitavanje kataloga modela
+#### Ponovno učitavanje kataloga modela tijekom rada
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

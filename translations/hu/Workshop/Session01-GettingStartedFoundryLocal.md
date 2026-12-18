@@ -1,56 +1,62 @@
-# 1. szekció: Első lépések a Foundry Local használatával
+# 1. alkalom: Ismerkedés a Foundry Local használatával
 
 ## Összefoglaló
 
-Tanulja meg, hogyan telepítse, konfigurálja és futtassa első AI modelljeit a Microsoft Foundry Local segítségével. Ez a gyakorlati szekció lépésről lépésre bemutatja a helyi inferencia folyamatát, a telepítéstől kezdve az első chat alkalmazás felépítéséig, olyan modellek használatával, mint a Phi-4, Qwen és DeepSeek.
+Ismerje meg, hogyan telepítheti, konfigurálhatja és futtathatja első AI-modelljeit a Microsoft Foundry Local használatával. Ez a gyakorlati alkalom lépésről lépésre mutatja be a helyi következtetést a telepítéstől az első csevegőalkalmazás elkészítéséig, olyan modellek használatával, mint a Phi-4, a Qwen és a DeepSeek.
+
+**Kiadási állapot:** A Foundry Local GA-termék, de a jelenlegi Python SDK
+csomag Alpha besorolású a PyPI-n, a CLI pedig Preview állapotú. Ez a workshop
+a jelenlegi SDK-csomagot használja a példákhoz; ellenőrizze a [csomag állapotát](https://pypi.org/project/foundry-local-sdk/)
+és a [CLI életciklusát](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+mielőtt éles környezetben használná ezeket a felületeket.
 
 ## Tanulási célok
 
-A szekció végére képes lesz:
+Az alkalom végére képes lesz a következőkre:
 
-- **Telepítés és konfiguráció**: A Foundry Local beállítása és a telepítés ellenőrzése
-- **CLI műveletek elsajátítása**: A Foundry Local CLI használata modellek kezelésére és telepítésére
-- **Első modell futtatása**: Helyi AI modell sikeres telepítése és interakciója
-- **Chat alkalmazás készítése**: Alapvető chat alkalmazás létrehozása a Foundry Local Python SDK segítségével
-- **Helyi AI megértése**: A helyi inferencia és modellkezelés alapjainak elsajátítása
+- **Telepítés és konfigurálás**: A Foundry Local beállítása a telepítés megfelelő ellenőrzésével
+- **A CLI-műveletek elsajátítása**: A Foundry Local CLI használata modellek kezelésére és üzembe helyezésére
+- **Az első modell futtatása**: Helyi AI-modell sikeres üzembe helyezése és használata
+- **Csevegőalkalmazás készítése**: Egyszerű csevegőalkalmazás létrehozása a Foundry Local Python SDK-val
+- **A helyi AI megértése**: A helyi következtetés és a modellkezelés alapjainak megismerése
 
 ## Előfeltételek
 
 ### Rendszerkövetelmények
 
-- **Windows**: Windows 11 (22H2 vagy újabb) VAGY **macOS**: macOS 11+ (korlátozott támogatás)
-- **RAM**: Minimum 8GB, ajánlott 16GB+
-- **Tárhely**: Legalább 10GB szabad hely a modellek számára
-- **Python**: Telepített 3.10 vagy újabb verzió
-- **Adminisztrátori hozzáférés**: Telepítéshez szükséges jogosultság
+- **Windows**: Windows 11 (22H2 vagy újabb verzió) VAGY **macOS**: macOS 11 vagy újabb (korlátozott támogatás)
+- **RAM**: Legalább 8 GB, 16 GB vagy több ajánlott
+- **Tárhely**: Legalább 10 GB szabad hely a modellek számára
+- **Python**: 3.11-es vagy újabb verzió telepítve
+- **Rendszergazdai hozzáférés**: Rendszergazdai jogosultságok a telepítéshez
 
 ### Fejlesztői környezet
 
-- Visual Studio Code Python kiterjesztéssel (ajánlott)
-- Parancssori hozzáférés (PowerShell Windows-on, Terminal macOS-en)
-- Git a repozitóriumok klónozásához (opcionális)
+- Visual Studio Code a Python-bővítménnyel (ajánlott)
+- Parancssori hozzáférés (PowerShell Windows rendszeren, Terminal macOS rendszeren)
+- Git a tárolók klónozásához (nem kötelező)
 
-## Workshop menete (30 perc)
+## A workshop menete (30 perc)
 
-### 1. lépés: Foundry Local telepítése (5 perc)
+### 1. lépés: A Foundry Local telepítése (5 perc)
 
-#### Windows telepítés
+#### Telepítés Windows rendszeren
 
-Telepítse a Foundry Local-t a Windows csomagkezelő segítségével:
+Telepítse a Foundry Local alkalmazást a Windows csomagkezelőjével:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-Alternatíva: Töltse le közvetlenül a [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install) oldalról.
+Másik lehetőség: Töltse le közvetlenül innen: [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### macOS telepítés (korlátozott támogatás)
+#### Telepítés macOS rendszeren (Korlátozott támogatás)
 
-> [!NOTE] 
-> A macOS támogatás jelenleg előzetes verzióban érhető el. Ellenőrizze a hivatalos dokumentációt a legfrissebb információkért.
+> [!NOTE]
+> A macOS támogatása jelenleg előzetes verzióban érhető el. A legfrissebb elérhetőségről tekintse meg a hivatalos dokumentációt.
 
-Ha elérhető, telepítse a Homebrew segítségével:
+Ha elérhető, telepítse a Homebrew használatával:
 
 ```bash
 # If Homebrew formula is available
@@ -63,13 +69,13 @@ tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**Alternatíva macOS felhasználók számára:**
-- Használjon Windows 11 virtuális gépet (Parallels/UTM) és kövesse a Windows lépéseit
-- Futtassa konténeren keresztül, ha elérhető, és konfigurálja a `FOUNDRY_LOCAL_ENDPOINT`-t
+**Alternatíva macOS-felhasználóknak:**
+- Használjon Windows 11 rendszerű virtuális gépet (Parallels/UTM) és kövesse a Windowsra vonatkozó lépéseket
+- Ha elérhető, futtassa konténerben, és konfigurálja `FOUNDRY_LOCAL_ENDPOINT`
 
-### 2. lépés: Telepítés ellenőrzése (3 perc)
+### 2. lépés: A telepítés ellenőrzése (3 perc)
 
-A telepítés után indítsa újra a terminált, és ellenőrizze, hogy a Foundry Local működik:
+A telepítés után indítsa újra a terminált, és ellenőrizze, hogy működik-e a Foundry Local:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-A várt kimenetnek tartalmaznia kell a verzióinformációkat és az elérhető parancsokat.
+A várt kimenetnek verzióinformációkat és az elérhető parancsokat kell megjelenítenie.
 
-### 3. lépés: Python környezet beállítása (5 perc)
+### 3. lépés: Python-környezet beállítása (5 perc)
 
-Hozzon létre egy dedikált Python környezetet ehhez a workshophoz:
+Hozzon létre egy külön Python-környezetet ehhez a workshophoz:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,108 +114,117 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### 4. lépés: Első modell futtatása (7 perc)
+### 4. lépés: Az első modell futtatása (7 perc)
 
-Most futtassuk az első AI modellt helyben!
+Most futtassuk helyben az első AI-modellünket!
 
-#### Kezdje a Phi-4 Mini modellel (ajánlott első modell)
+#### Kezdje a Phi-4 Mini modellel (Első modellként ajánlott)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
 > Ez a parancs letölti a modellt (első alkalommal) és automatikusan elindítja a Foundry Local szolgáltatást.
 
-#### Ellenőrizze, mi fut
+#### Az éppen futó folyamatok ellenőrzése
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
 ```
 
-#### Próbáljon ki más modelleket
+#### Próbáljon ki különböző modelleket
 
-Miután a phi-4-mini működik, kísérletezzen más modellekkel:
+Ha a phi-4-mini már működik, próbáljon ki más modelleket is:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### 5. lépés: Első chat alkalmazás készítése (10 perc)
+### 5. lépés: Az első csevegőalkalmazás elkészítése (10 perc)
 
-Most hozzunk létre egy Python alkalmazást, amely használja az éppen elindított modelleket.
+Most készítsünk egy Python-alkalmazást, amely az imént elindított modelleket használja.
 
-#### Chat script létrehozása
+#### A csevegőszkript létrehozása
 
-Hozzon létre egy új fájlt `my_first_chat.py` néven (vagy használja a mellékelt mintát):
+Hozzon létre egy új fájlt a következő néven: `my_first_chat.py` (vagy használja a mellékelt mintát):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Kapcsolódó példák**: További fejlett használathoz lásd:
+> **Kapcsolódó példák**: A részletesebb használati példákért tekintse meg a következőket:
 >
-> - **Python példa**: `Workshop/samples/session01/chat_bootstrap.py` - Streaming válaszokkal és hibakezeléssel
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktív verzió részletes magyarázatokkal
+> - **Python-minta**: `Workshop/samples/session01/chat_bootstrap.py` – Folyamatos válaszokat és hibakezelést is tartalmaz
+> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` – Interaktív változat részletes magyarázatokkal
 
-#### Chat alkalmazás tesztelése
+#### A csevegőalkalmazás tesztelése
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Alternatíva: Használja közvetlenül a mellékelt mintákat
+Másik lehetőség: használja közvetlenül a mellékelt mintákat
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,51 +271,51 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-Vagy fedezze fel az interaktív notebookot
-Nyissa meg a Workshop/notebooks/session01_chat_bootstrap.ipynb fájlt a VS Code-ban
+Vagy tekintse meg az interaktív jegyzetfüzetet
+Nyissa meg a workshop/notebooks/session01_chat_bootstrap.ipynb fájlját a VS Code-ban
 
-Próbálja ki ezeket a példabeszélgetéseket:
+Próbálja ki ezeket a mintabeszélgetéseket:
 
-- "Mi az a Microsoft Foundry Local?"
-- "Sorolj fel 3 előnyt a helyi AI modellek futtatásával kapcsolatban"
-- "Segíts megérteni az edge AI-t"
+- „Mi az a Microsoft Foundry Local?”
+- „Soroljon fel 3 előnyt, amelyet az AI-modellek helyi futtatása nyújt.”
+- „Segítsen megérteni az edge AI-t.”
 
 ## Amit elért
 
-Gratulálunk! Sikeresen:
+Gratulálunk! Sikeresen elvégezte a következőket:
 
-1. ✅ **Telepítette a Foundry Local-t** és ellenőrizte a működését
-2. ✅ **Elindította az első AI modellt** (phi-4-mini) helyben
-3. ✅ **Tesztelte különböző modelleket** parancssoron keresztül
-4. ✅ **Készített egy chat alkalmazást**, amely csatlakozik a helyi AI-hoz
-5. ✅ **Tapasztalatot szerzett a helyi AI inferenciában** felhőfüggőség nélkül
+1. ✅ **Telepítette a Foundry Local alkalmazást** és ellenőrizte, hogy működik
+2. ✅ **Elindította az első AI-modelljét** (qwen3-0.6b) helyben
+3. ✅ **Különböző modelleket tesztelt** a parancssoron keresztül
+4. ✅ **Csevegőalkalmazást készített** amely csatlakozik a helyi AI-hoz
+5. ✅ **Megtapasztalta a helyi AI-következtetést** felhőfüggőség nélkül
 
-## Mi történt?
+## A történtek megértése
 
-### Helyi AI inferencia
+### Helyi AI-következtetés
 
-- Az AI modellek teljes mértékben az Ön számítógépén futnak
+- Az AI-modellek teljes egészében a számítógépén futnak
 - Nem kerül adat a felhőbe
-- A válaszok helyben, a CPU/GPU segítségével generálódnak
-- A magánélet és a biztonság megőrzése biztosított
+- A válaszok helyben, a CPU használatával készülnek/GPU
+- Az adatvédelem és a biztonság megmarad
 
 ### Modellkezelés
 
-- A `foundry model run` letölti és elindítja a modelleket
-- A **FoundryLocalManager SDK** automatikusan kezeli a szolgáltatás indítását és a modellek betöltését
-- A modellek helyben tárolódnak a későbbi használatra
+- `foundry run` letölti és elindítja a modelleket
+- **Foundry Local SDK 2.5.0** inicializálja a kezelőt, az opcionális webszolgáltatást és a katalógusból származó modellt
+- A modellek a későbbi használathoz helyben gyorsítótárazódnak
 - Több modell is letölthető, de általában egyszerre csak egy fut
 - A szolgáltatás automatikusan kezeli a modellek életciklusát
 
-### SDK vs CLI megközelítések
+### SDK- és CLI-megközelítés
 
-- **CLI megközelítés**: Manuális modellkezelés a `foundry model run <model>` parancs segítségével
-- **SDK megközelítés**: Automatikus szolgáltatás- és modellkezelés a `FoundryLocalManager(alias)` használatával
-- **Ajánlás**: Használja az SDK-t alkalmazásokhoz, a CLI-t teszteléshez és felfedezéshez
+- **CLI-megközelítés**: Modellek kézi kezelése a következővel: `foundry run <model>`
+- **SDK-megközelítés**: Inicializálja a következőt: `FoundryLocalManager` a következővel: `Configuration`, majd töltse le a/katalógusból származó modell betöltése
+- **Javaslat**: Alkalmazásokhoz használja az SDK-t, teszteléshez és felfedezéshez pedig a CLI-t
 
 ## Gyakori parancsok referenciája
 
-### Alapvető CLI parancsok
+### Alapvető CLI-parancsok
 
 ```powershell
 # Installation & Setup
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
-### Modellajánlások
+### Ajánlott modellek
 
-- **phi-4-mini**: Legjobb kezdő modell - gyors, könnyű, jó minőségű
-- **qwen2.5-0.5b**: Leggyorsabb inferencia, minimális memóriahasználat
-- **gpt-oss-20b**: Magasabb minőségű válaszok, több erőforrást igényel
-- **deepseek-coder-1.3b**: Programozásra és kódolási feladatokra optimalizált
+- **qwen3-0.6b**: Kis méretű, CPU-val futtatható kezdőmodell
+- **phi-4-mini**: Nagyobb, általános célú modell
+- **qwen2.5-0.5b**: A leggyorsabb következtetés, minimális memóriahasználat
+- **gpt-oss-20b**: Jobb minőségű válaszok, nagyobb erőforrásigény
+- **qwen2.5-coder-0.5b**: Programozási és kódolási feladatokra optimalizálva
 
-## Hibakeresés
+## Hibaelhárítás
 
-### "Foundry parancs nem található"
+### „A Foundry parancs nem található”
 
 **Megoldás:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "A modell betöltése sikertelen"
+### „A modell betöltése nem sikerült”
 
 **Megoldás:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Kapcsolat megtagadva a localhoston"
+### „A kapcsolat visszautasítva a localhost címen”
 
 **Megoldás:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Következő lépések
 
 ### Azonnali teendők
 
-1. **Kísérletezzen** különböző modellekkel és kérdésekkel
-2. **Módosítsa** a chat alkalmazását, hogy különböző modelleket próbáljon ki
-3. **Hozzon létre** saját kérdéseket és tesztelje a válaszokat
-4. **Fedezze fel** a 2. szekciót: RAG alkalmazások építése
+1. **Kísérletezzen** különböző modellekkel és promptokkal
+2. **Módosítsa** a csevegőalkalmazását, és próbáljon ki benne különböző modelleket
+3. **Készítsen** saját promptokat, és tesztelje a válaszokat
+4. **Ismerkedjen meg** a 2. alkalommal: RAG-alkalmazások készítése
 
 ### Haladó tanulási útvonal
 
-1. **2. szekció**: AI megoldások építése RAG (Retrieval-Augmented Generation) segítségével
-2. **3. szekció**: Különböző nyílt forráskódú modellek összehasonlítása
-3. **4. szekció**: Legmodernebb modellek használata
-4. **5. szekció**: Többügynökös AI rendszerek építése
+1. **2. alkalom**: AI-megoldások készítése RAG használatával (visszakereséssel bővített generálás)
+2. **3. alkalom**: Különböző nyílt forráskódú modellek összehasonlítása
+3. **4. alkalom**: A legújabb modellek használata
+4. **5. alkalom**: Többügynökös AI-rendszerek készítése
 
-## Környezeti változók (opcionális)
+## Környezeti változók (Nem kötelező)
 
-Haladó használathoz beállíthatja ezeket a környezeti változókat:
+A haladóbb használathoz beállíthatja a következő környezeti változókat:
 
-| Változó | Cél | Példa |
+| Változó | Rendeltetés | Példa |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Alapértelmezett modell használata | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Végpont URL felülírása | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | A használni kívánt alapértelmezett modell | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | A végpont URL-címének felülbírálása | `http://localhost:<port>/v1` |
 
-Hozzon létre egy `.env` fájlt a projekt könyvtárában:
+Hozzon létre egy `.env` fájlt a projektkönyvtárában:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Cserélje le a `<port>` értékét a következő által megadott portra: `foundry server status`.
 
 ## További források
 
 ### Dokumentáció
 
-- [Foundry Local Python SDK Referencia](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local Telepítési Útmutató](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Foundry Local Python SDK – referencia](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Local telepítési útmutató](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [Modellkatalógus](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
-### Példakódok
+### Mintakód
 
-- **Session01 Python Minta**: `Workshop/samples/session01/chat_bootstrap.py` - Teljes chat alkalmazás streaminggel
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktív oktatóanyag  
-- [Module08 Sample 01](../Module08/samples/01/README.md) - REST Chat Gyorsindító
-- [Module08 Sample 02](../Module08/samples/02/README.md) - OpenAI SDK Integráció
-- [Module08 Sample 03](../Module08/samples/03/README.md) - Modell felfedezés és teljesítménytesztelés
+- **Session01 Python-minta**: `Workshop/samples/session01/chat_bootstrap.py` – Teljes csevegőalkalmazás folyamatos válaszokkal
+- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` – Interaktív oktatóanyag
+- [Module08 Sample 01](../Module08/samples/01/README.md) – REST-csevegés gyorsindítási útmutató
+- [Module08 Sample 02](../Module08/samples/02/README.md) – OpenAI SDK-integráció
+- [Module08 Sample 03](../Module08/samples/03/README.md) – Modellfelderítés és teljesítménymérés
 
 ### Közösség
 
-- [Foundry Local GitHub Discussions](https://github.com/microsoft/Foundry-Local/discussions)
-- [Azure AI Közösség](https://techcommunity.microsoft.com/category/artificialintelligence)
+- [Foundry Local – GitHub-beszélgetések](https://github.com/microsoft/Foundry-Local/discussions)
+- [Azure AI-közösség](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Szekció időtartama**: 30 perc gyakorlati rész + 15 perc kérdések és válaszok  
-**Nehézségi szint**: Kezdő  
-**Előfeltételek**: Windows 11/macOS 11+, Python 3.10+, Adminisztrátori hozzáférés
+**Az alkalom időtartama**: 30 perc gyakorlati foglalkozás + 15 perc kérdések és válaszok
+**Nehézségi szint**: Kezdő
+**Előfeltételek**: Windows 11/macOS 11 vagy újabb, Python 3.11 vagy újabb, rendszergazdai hozzáférés
 
-## Workshop példa szcenárió
+## Példaforgatókönyv a workshophoz
 
-### Valós életbeli kontextus
+### Valós környezetből vett háttér
 
-**Szcenárió**: Egy vállalati IT csapatnak értékelnie kell az eszközön futó AI inferenciát, hogy érzékeny munkavállalói visszajelzéseket dolgozzon fel anélkül, hogy adatokat küldene külső szolgáltatásoknak.
+**Forgatókönyv**: Egy vállalati IT-csapatnak azt kell felmérnie, hogy az eszközön futó AI-következtetés alkalmas-e az érzékeny dolgozói visszajelzések feldolgozására anélkül, hogy az adatokat külső szolgáltatásoknak küldené.
 
-**Célja**: Bizonyítsa be, hogy a helyi AI modellek minőségi válaszokat tudnak nyújtani másodpercek alatti késleltetéssel, miközben teljes adatvédelmet biztosítanak.
+**Az Ön célja**: Mutassa be, hogy a helyi AI-modellek egy másodperc alatti késleltetéssel képesek megfelelő válaszokat adni, miközben teljes körű adatvédelmet biztosítanak.
 
-### Tesztkérdések
+### Tesztpromptok
 
-Használja ezeket a kérdéseket a beállítás ellenőrzéséhez:
+A beállítás ellenőrzéséhez használja ezeket a promptokat:
 
 ```json
 [
@@ -446,18 +463,18 @@ Használja ezeket a kérdéseket a beállítás ellenőrzéséhez:
 ]
 ```
 
-### Sikerességi kritériumok
+### Sikerkritériumok
 
-- ✅ Minden kérdésre 2 másodpercen belül érkezik válasz
-- ✅ Nem kerül adat ki a helyi gépről
+- ✅ Minden prompt kevesebb mint 2 másodperc alatt választ kap
+- ✅ Egyetlen adat sem hagyja el a helyi gépet
 - ✅ A válaszok relevánsak és hasznosak
-- ✅ A chat alkalmazás zökkenőmentesen működik
+- ✅ A csevegőalkalmazás zökkenőmentesen működik
 
-Ez az ellenőrzés biztosítja, hogy a Foundry Local beállítása készen áll a 2-6. szekciók haladó workshopjaira.
+Ezzel az ellenőrzéssel meggyőződhet arról, hogy a Foundry Local beállítása készen áll a 2–6. alkalom haladó workshopjaira.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

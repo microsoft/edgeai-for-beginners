@@ -1,19 +1,19 @@
-# Open WebUI + Foundry Local integracijos vadovas
+# Open WebUI ir Foundry Local integravimo vadovas
 
-Šiame vadove paaiškinama, kaip sujungti Open WebUI su Microsoft Foundry Local, kad gautumėte profesionalią ChatGPT tipo sąsają, veikiančią su vietiniais AI modeliais.
+Šiame vadove parodyta, kaip prijungti Open WebUI prie Microsoft Foundry Local ir gauti profesionalią, į ChatGPT panašią sąsają, veikiančią su jūsų vietiniais DI modeliais.
 
 ## Apžvalga
 
-Open WebUI siūlo modernią, patogią pokalbių sąsają, kuri gali prisijungti prie bet kurio OpenAI suderinamo API. Sujungus ją su Foundry Local, gausite:
+Open WebUI suteikia modernią, patogią pokalbių sąsają, kurią galima prijungti prie bet kurios su OpenAI suderinamos API. Prijungę ją prie Foundry Local, gausite:
 
-- **Profesionali sąsaja**: ChatGPT tipo sąsaja su šiuolaikiniu dizainu
-- **Vietinis privatumas**: Visa apdorojimo veikla vyksta jūsų įrenginyje
-- **Modelių keitimas**: Lengvas perjungimas tarp skirtingų vietinių modelių
-- **Pokalbių istorija**: Nuolatinė pokalbių istorija ir kontekstas
+- **Profesionali sąsaja**: Į ChatGPT panaši sąsaja su moderniu dizainu
+- **Vietinis privatumas**: Visas apdorojimas vyksta jūsų įrenginyje
+- **Modelių perjungimas**: Lengva perjungti skirtingus vietinius modelius
+- **Pokalbių istorija**: Išsaugoma pokalbių istorija ir kontekstas
 - **Failų įkėlimas**: Dokumentų analizės ir failų apdorojimo galimybės
-- **Individualūs personažai**: Sistemos raginimai ir vaidmenų pritaikymas
+- **Tinkintos asmenybės**: Sistemos raginimų ir vaidmens tinkinimas
 
-## Reikalavimai
+## Būtinosios sąlygos
 
 ### Reikalinga programinė įranga
 
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### Įkelkite modelį
+### Įkelti modelį
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Greitas nustatymas (rekomenduojama)
+## Greitoji sąranka (Rekomenduojama)
 
-### 1 žingsnis: Paleiskite Open WebUI su Docker
+### 1 žingsnis: paleiskite Open WebUI naudodami Docker
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,49 +64,49 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### 2 žingsnis: Pradinis nustatymas
+### 2 žingsnis: pradinis nustatymas
 
-1. **Atidarykite naršyklę**: Eikite į `http://localhost:3000`
-2. **Sukurkite paskyrą**: Sukurkite administratoriaus vartotoją (pirmasis vartotojas tampa administratoriumi)
-3. **Patikrinkite ryšį**: Modeliai turėtų automatiškai pasirodyti išskleidžiamajame meniu
+1. **Atidarykite naršyklę**: Eikite adresu `http://localhost:3000`
+2. **Sukurkite paskyrą**: Sukurkite administratoriaus naudotoją (pirmasis naudotojas tampa administratoriumi)
+3. **Patikrinkite ryšį**: Modeliai turėtų būti automatiškai rodomi išskleidžiamajame sąraše
 
-### 3 žingsnis: Patikrinkite ryšį
+### 3 žingsnis: išbandykite ryšį
 
-1. Pasirinkite savo modelį iš išskleidžiamojo meniu (pvz., "phi-4-mini")
-2. Įveskite testinę žinutę: "Sveiki! Ar galite prisistatyti?"
-3. Turėtumėte matyti srautinį atsakymą iš vietinio modelio
+1. Išskleidžiamajame sąraše pasirinkite modelį (pvz., „qwen3-0.6b“)
+2. Įveskite bandomąją žinutę: „Sveiki! Ar galite prisistatyti?
+3. Turėtumėte matyti srautinį vietinio modelio atsakymą
 
-## Išplėstinis konfigūravimas
+## Išplėstinė konfigūracija
 
 ### Aplinkos kintamieji
 
-| Kintamasis | Paskirtis | Numatytasis | Pavyzdys |
-|------------|-----------|-------------|----------|
-| `OPENAI_API_BASE_URL` | Foundry Local galinis taškas | - | `http://host.docker.internal:51211/v1` |
+| Kintamasis | Paskirtis | Numatytoji reikšmė | Pavyzdys |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Foundry Local galinis punktas | - | `http://host.docker.internal:<port>/v1` |
 | `OPENAI_API_KEY` | API raktas (reikalingas, bet vietoje nenaudojamas) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Sesijos šifravimo raktas | automatiškai sugeneruotas | `your-secret-key` |
-| `ENABLE_SIGNUP` | Leidžia naujų vartotojų registraciją | `True` | `False` |
+| `WEBUI_SECRET_KEY` | Seanso šifravimo raktas | sugeneruojamas automatiškai | `your-secret-key` |
+| `ENABLE_SIGNUP` | Leisti registruoti naujus naudotojus | `True` | `False` |
 
-### Rankinis konfigūravimas (alternatyva)
+### Rankinė konfigūracija (Alternatyva)
 
 Jei aplinkos kintamieji neveikia, konfigūruokite rankiniu būdu:
 
-1. **Atidarykite nustatymus**: Spustelėkite nustatymų (krumpliaračio) piktogramą
-2. **Eikite į ryšius**: Nustatymai → Ryšiai → OpenAI
-3. **Nustatykite API duomenis**:
-   - API bazinis URL: `http://host.docker.internal:51211/v1`
-   - API raktas: `foundry-local-key` (bet kokia reikšmė tinka)
-4. **Išsaugokite ir patikrinkite**: Spustelėkite "Išsaugoti", tada patikrinkite su modeliu
+1. **Atidarykite nustatymus**: Spustelėkite „Settings“ (krumpliaračio piktograma)
+2. **Eikite į ryšių skiltį**: Nustatymai → Ryšiai → OpenAI
+3. **Nustatykite API informaciją**:
+   - API bazinis URL: `http://host.docker.internal:<port>/v1`
+   - API raktas: `foundry-local-key` (tinka bet kokia reikšmė)
+4. **Išsaugokite ir išbandykite**: Spustelėkite „Save“, tada išbandykite su modeliu
 
 ### Nuolatinis duomenų saugojimas
 
-Norėdami išsaugoti pokalbius ir nustatymus:
+Jei norite išsaugoti pokalbius ir nustatymus:
 
 ```cmd
 # Windows - Create data directory
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -126,16 +126,16 @@ docker run -d \
 
 ### Ryšio problemos
 
-**Problema**: "Ryšys atmestas" arba modeliai neįkeliami
+**Problema**: "Ryšys atmestas“ arba modeliai neįkeliami
 
 **Sprendimai**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -144,35 +144,35 @@ docker logs open-webui
 docker restart open-webui
 ```
 
-### Modelis nepasirodo
+### Modelis nerodomas
 
-**Problema**: Open WebUI nerodo modelių išskleidžiamajame meniu
+**Problema**: Open WebUI išskleidžiamajame sąraše nerodo jokių modelių
 
-**Diagnostikos veiksmai**:
+**Derinimo veiksmai**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
 **Sprendimas**: Įsitikinkite, kad modelis tinkamai įkeltas:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
 ### Docker tinklo problemos
 
-**Problema**: `host.docker.internal` neatsako
+**Problema**: `host.docker.internal` nepavyksta nustatyti
 
 **Windows sprendimas**:
 ```cmd
@@ -181,24 +181,24 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Alternatyva**: Suraskite savo kompiuterio IP adresą:
+**Alternatyva**: Sužinokite savo kompiuterio IP adresą:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Našumo problemos
 
 **Lėti atsakymai**:
-1. Patikrinkite, ar modelis naudoja GPU pagreitį: `foundry service ps`
-2. Įsitikinkite, kad yra pakankamai sistemos resursų (RAM/GPU atmintis)
-3. Bandymams naudokite mažesnį modelį
+1. Patikrinkite, ar modelis naudoja GPU spartinimą: `foundry model ls`
+2. Patikrinkite, ar pakanka sistemos išteklių (RAM/GPU atmintis)
+3. Bandymams apsvarstykite galimybę naudoti mažesnį modelį
 
 **Atminties problemos**:
 ```cmd
@@ -211,58 +211,58 @@ docker restart open-webui
 
 ## Naudojimo vadovas
 
-### Pagrindinis pokalbis
+### Paprastas pokalbis
 
-1. **Pasirinkite modelį**: Pasirinkite iš išskleidžiamojo meniu (rodomi Foundry Local modeliai)
-2. **Įveskite žinutę**: Naudokite teksto įvestį apačioje
-3. **Siųsti**: Paspauskite Enter arba spustelėkite Siųsti mygtuką
-4. **Peržiūrėkite atsakymą**: Matykite srautinį atsakymą realiu laiku
+1. **Pasirinkite modelį**: Pasirinkite iš išskleidžiamojo sąrašo (rodomi Foundry Local modeliai)
+2. **Įveskite žinutę**: Naudokite apačioje esantį teksto lauką
+3. **Siųsti**: Paspauskite Enter arba spustelėkite mygtuką „Siųsti“
+4. **Peržiūrėkite atsakymą**: Stebėkite atsakymą realiuoju laiku
 
 ### Išplėstinės funkcijos
 
-**Failų įkėlimas**:
+**Failo įkėlimas**:
 1. Spustelėkite sąvaržėlės piktogramą
 2. Įkelkite dokumentą (PDF, TXT ir kt.)
-3. Užduokite klausimus apie turinį
-4. Modelis analizuos ir atsakys remdamasis dokumentu
+3. Užduokite klausimų apie turinį
+4. Modelis išanalizuos dokumentą ir atsakys pagal jo turinį
 
-**Individualūs sistemos raginimai**:
+**Tinkinti sistemos raginimai**:
 1. Nustatymai → Personalizavimas
-2. Nustatykite individualų sistemos raginimą
-3. Sukuriamas nuoseklus AI asmenybė/elgesys
+2. Nustatykite tinkintą sistemos raginimą
+3. Sukuria nuoseklią DI asmenybę/elgseną
 
-**Pokalbių valdymas**:
-- **Naujas pokalbis**: Spustelėkite "+" pradėti naują pokalbį
-- **Pokalbių istorija**: Pasiekite ankstesnius pokalbius iš šoninės juostos
-- **Eksportas**: Atsisiųskite pokalbių istoriją kaip tekstą/JSON
+**Pokalbių tvarkymas**:
+- **Naujas pokalbis**: Spustelėkite „+“, kad pradėtumėte naują pokalbį
+- **Pokalbių istorija**: Ankstesnius pokalbius rasite šoninėje juostoje
+- **Eksportuoti**: Atsisiųskite pokalbių istoriją kaip tekstą/JSON
 
 **Modelių palyginimas**:
-1. Atidarykite kelis naršyklės skirtukus su tuo pačiu Open WebUI
-2. Pasirinkite skirtingus modelius kiekviename skirtuke
+1. Atidarykite kelis tos pačios Open WebUI egzemplioriaus naršyklės skirtukus
+2. Kiekviename skirtuke pasirinkite skirtingą modelį
 3. Palyginkite atsakymus į tuos pačius raginimus
 
-### Integracijos modeliai
+### Integravimo šablonai
 
-**Kūrimo darbo eiga**:
+**Kūrimo eiga**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## Produkcijos diegimas
+## Diegimas gamybinėje aplinkoje
 
-### Saugus nustatymas
+### Saugi sąranka
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Daugelio vartotojų nustatymas
+### Kelių naudotojų sąranka
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Stebėjimas ir registravimas
+### Stebėjimas ir žurnalų registravimas
 
 ```cmd
 # View real-time logs
@@ -325,21 +325,21 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
 ### Tobulinimo idėjos
 
-1. **Individualūs modeliai**: Pridėkite savo patobulintus modelius į Foundry Local
-2. **API integracija**: Prisijunkite prie išorinių API per Open WebUI funkcijas
-3. **Dokumentų apdorojimas**: Nustatykite pažangias RAG sistemas
-4. **Daugiarūšis**: Konfigūruokite vaizdo modelius vaizdų analizei
+1. **Tinkinti modeliai**: Pridėkite savo tiksliai suderintus modelius prie Foundry Local
+2. **API integravimas**: Prijunkite išorines API naudodami Open WebUI funkcijas
+3. **Dokumentų apdorojimas**: Sukonfigūruokite išplėstinius RAG procesus
+4. **Daugiarūšis apdorojimas**: Sukonfigūruokite vaizdo modelius vaizdams analizuoti
 
-### Skalavimo aspektai
+### Mastelio didinimo aspektai
 
-- **Krovos balansavimas**: Keli Foundry Local egzemplioriai už atvirkštinio tarpinio serverio
-- **Modelių maršrutizavimas**: Skirtingi modeliai skirtingiems naudojimo atvejams
-- **Resursų valdymas**: GPU atminties optimizavimas keliems vartotojams
-- **Atsarginės kopijos strategija**: Reguliarus pokalbių duomenų ir konfigūracijų atsarginis kopijavimas
+- **Apkrovos balansavimas**: Keli Foundry Local egzemplioriai už atvirkštinio tarpinio serverio
+- **Modelių parinkimas**: Skirtingi modeliai skirtingoms naudojimo situacijoms
+- **Išteklių valdymas**: GPU atminties optimizavimas, kai vienu metu naudojasi keli naudotojai
+- **Atsarginių kopijų strategija**: Reguliariai kurkite pokalbių duomenų ir konfigūracijų atsargines kopijas
 
 ## Nuorodos
 
@@ -350,3 +350,7 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# Onyesho la WebGPU + ONNX Runtime
 
-Demo hii inaonyesha jinsi ya kuendesha mifano ya AI moja kwa moja kwenye kivinjari kwa kutumia WebGPU kwa kasi ya vifaa na ONNX Runtime Web.
+Onyesho hili linaonyesha jinsi ya kuendesha modeli za AI moja kwa moja kwenye kivinjari kwa kutumia WebGPU ili kuongeza kasi ya maunzi na ONNX Runtime Web.
 
-## Kile Kinachoonyeshwa
+## Onyesho Hili Linaonyesha Nini
 
-- **AI kwenye Kivinjari**: Endesha mifano moja kwa moja kwenye kivinjari
-- **WebGPU Kasi**: Utoaji wa matokeo kwa kasi ya vifaa pale inapopatikana
-- **Faragha Kwanza**: Hakuna data inayotoka kwenye kifaa chako
-- **Hakuna Usakinishaji**: Inafanya kazi kwenye kivinjari chochote kinachofaa
-- **Urejeo wa Kawaida**: Inarudi kwa CPU ikiwa WebGPU haipatikani
+- **AI inayotumia kivinjari**: Endesha modeli kikamilifu ndani ya kivinjari
+- **Uongezaji Kasi wa WebGPU**: Uchanganuzi wa hitimisho unaoharakishwa na maunzi pale inapowezekana
+- **Faragha kwanza**: Hakuna data inayotoka kwenye kifaa chako
+- **Hakuna Usakinishaji**: Hufanya kazi katika kivinjari chochote kinachooana
+- **Ubadilishaji Mbadala Bila Usumbufu**: Hutumika badala yake na CPU ikiwa WebGPU haipatikani
 
 ## Mahitaji
 
-**Ulinganifu wa Kivinjari:**
-- Chrome/Edge 113+ na WebGPU imewezeshwa
+**Uoanifu wa Kivinjari:**
+- Chrome/Edge 113+ huku WebGPU ikiwa imewashwa
 - Angalia hali ya WebGPU: `chrome://gpu`
-- Wezesha WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+- Washa WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Kuendesha Demo
+## Kuendesha Onyesho
 
-### Chaguo 1: Seva ya Ndani (Inapendekezwa)
+### Chaguo la 1: Seva ya Ndani (Inapendekezwa)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Chaguo 2: Seva ya Moja kwa Moja ya VS Code
+### Chaguo la 2: VS Code Live Server
 
-1. Sakinisha kiendelezi cha "Live Server" kwenye VS Code
-2. Bofya kulia `index.html` → "Open with Live Server"
-3. Demo itafunguka moja kwa moja kwenye kivinjari
+1. Sakinisha kiendelezi cha "Live Server" katika VS Code
+2. Bofya kulia `index.html` → "Fungua kwa Live Server"
+3. Onyesho hufunguka kiotomatiki kwenye kivinjari
 
-## Kile Utakachokiona
+## Utakachoona
 
-1. **Uchunguzi wa WebGPU**: Hukagua ulinganifu wa kivinjari
-2. **Upakiaji wa Mfano**: Inapakua na kuanzisha MNIST classifier
-3. **Utekelezaji wa Utoaji Matokeo**: Inafanya utabiri kwenye data ya sampuli
-4. **Vipimo vya Utendaji**: Inaonyesha muda wa upakiaji na kasi ya utoaji matokeo
-5. **Onyesho la Matokeo**: Uhakika wa utabiri na matokeo ghafi
+1. **Ugunduzi wa WebGPU**: Hukagua uoanifu wa kivinjari
+2. **Kupakia Modeli**: Hupakua na kuanzisha kiainishaji cha MNIST
+3. **Utekelezaji wa Uchanganuzi wa Hitimisho**: Hufanya utabiri kwa kutumia data ya mfano
+4. **Vipimo vya Utendaji**: Huonyesha muda wa kupakia na kasi ya uchanganuzi wa hitimisho
+5. **Onyesho la Matokeo**: Kiwango cha uhakika cha utabiri na matokeo ghafi
 
 ## Utendaji Unaotarajiwa
 
-| Mtoa Huduma wa Utekelezaji | Upakiaji wa Mfano | Utoaji Matokeo | Maelezo |
+| Mtoa Utekelezaji | Upakiaji wa Modeli | Uchanganuzi wa Hitimisho | Maelezo |
 |-------------------|------------|-----------|-------|
-| **WebGPU** | ~2-5s | ~10-50ms | Kasi ya vifaa |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Urejeo wa programu |
+| **WebGPU** | ~sekunde 2-5 | ~ms 10-50 | Imeharakishwa na maunzi |
+| **CPU (WASM)** | ~sekunde 2-5 | ~ms 50-200 | Njia mbadala ya programu |
 
-## Kutatua Changamoto
+## Utatuzi wa Matatizo
 
 **WebGPU Haipatikani:**
 - Sasisha hadi Chrome/Edge 113+
-- Wezesha WebGPU kwenye `chrome://flags`
-- Hakikisha madereva ya GPU yako yamesasishwa
-- Demo itarudi kwa CPU moja kwa moja
+- Washa WebGPU katika `chrome://flags`
+- Hakikisha viendeshi vya GPU vimesasishwa
+- Onyesho litatumia CPU badala yake kiotomatiki
 
-**Hitilafu za Upakiaji:**
-- Hakikisha unatumia HTTP (sio file://)
-- Angalia muunganisho wa mtandao kwa upakuaji wa mfano
-- Hakikisha CORS haizuii mfano wa ONNX
+**Hitilafu za Kupakia:**
+- Hakikisha unaiendesha kupitia HTTP (si file://)
+- Angalia muunganisho wa mtandao ili kupakua modeli
+- Thibitisha kuwa CORS haizuii modeli ya ONNX
 
-**Masuala ya Utendaji:**
-- WebGPU inatoa kasi kubwa ikilinganishwa na CPU
-- Kwanza inaweza kuwa polepole kwa sababu ya upakuaji wa mfano
-- Uendeshaji wa baadaye hutumia akiba ya kivinjari
+**Matatizo ya Utendaji:**
+- WebGPU huongeza kasi kwa kiasi kikubwa ikilinganishwa na CPU
+- Uendeshaji wa kwanza unaweza kuwa wa polepole zaidi kutokana na upakuaji wa modeli
+- Uendeshaji unaofuata hutumia akiba ya kivinjari
 
-## Muunganisho na Foundry Local
+## Ujumuishaji na Foundry Local
 
-Demo hii ya WebGPU inakamilisha Foundry Local kwa kuonyesha:
+Onyesho hili la WebGPU linakamilisha Foundry Local kwa kuonyesha:
 
-- **Utoaji matokeo upande wa mteja** kwa faragha ya hali ya juu
-- **Uwezo wa nje ya mtandao** wakati mtandao haupatikani  
-- **Upelekaji wa ukingoni** kwa mazingira yenye rasilimali chache
-- **Miundombinu mseto** inayochanganya utoaji matokeo wa ndani na wa seva
+- **Uchanganuzi wa hitimisho upande wa mteja** kwa faragha ya hali ya juu
+- **Uwezo wa kufanya kazi bila mtandao** wakati intaneti haipatikani  
+- **Utekelezaji kwenye vifaa vya ukingoni** kwa mazingira yenye rasilimali chache
+- **Miundo mseto** inayounganisha uchanganuzi wa hitimisho wa ndani na wa seva
 
-Kwa matumizi ya uzalishaji, zingatia:
-- Tumia Foundry Local kwa utoaji matokeo wa upande wa seva
-- Tumia WebGPU kwa usindikaji wa awali/baada ya usindikaji upande wa mteja
-- Tekeleza njia ya akili kati ya utoaji matokeo wa ndani/kutoka kwa seva
+Kwa programu za uzalishaji, zingatia:
+- Tumia Foundry Local kwa uchanganuzi wa hitimisho upande wa seva
+- Tumia WebGPU kwa uchakataji wa awali upande wa mteja/uchakataji wa baadae
+- Tekeleza uelekezaji mahiri kati ya uchanganuzi wa hitimisho wa ndani/na wa mbali
 
 ## Maelezo ya Kiufundi
 
-**Mfano Unaotumika:**
-- MNIST classifier ya namba (muundo wa ONNX)
-- Ingizo: Picha za kijivu za 28x28
-- Matokeo: Usambazaji wa uwezekano wa darasa 10
+**Modeli Inayotumika:**
+- Kiainishaji cha tarakimu za MNIST (Muundo wa ONNX)
+- Ingizo: picha za kijivu za pikseli 28x28
+- Matokeo: mgawanyo wa uwezekano wa madarasa 10
 - Ukubwa: ~500KB (upakuaji wa haraka)
 
 **ONNX Runtime Web:**
-- Mtoa huduma wa utekelezaji wa WebGPU kwa kasi ya GPU
-- Mtoa huduma wa utekelezaji wa WASM kwa urejeo wa CPU
+- Mtoa utekelezaji wa WebGPU kwa ajili ya kuongeza kasi ya GPU
+- Mtoa utekelezaji wa WASM kwa ajili ya kutumia CPU badala yake
 - Uboreshaji wa kiotomatiki na uboreshaji wa grafu
 
 **API za Kivinjari:**
-- WebGPU kwa ufikiaji wa vifaa
-- Web Workers kwa usindikaji wa nyuma (uboreshaji wa baadaye)
-- WebAssembly kwa hesabu yenye ufanisi
+- WebGPU kwa ufikiaji wa maunzi
+- Web Workers kwa uchakataji wa chinichini (uboreshaji wa baadaye)
+- WebAssembly kwa ajili ya ukokotoaji bora
 
-## Hatua Zifuatazo
+## Hatua Zinazofuata
 
-- Jaribu na mifano ya ONNX ya kawaida
-- Tekeleza upakiaji wa picha halisi na uainishaji
-- Ongeza utoaji matokeo wa mtiririko kwa mifano mikubwa
-- Unganisha na ingizo la kamera/mikrofoni
+- Jaribu kutumia modeli maalum za ONNX
+- Tekeleza upakiaji na uainishaji halisi wa picha
+- Ongeza uchanganuzi wa hitimisho wa mtiririko kwa modeli kubwa zaidi
+- Unganisha na kamera/uingizaji wa maikrofoni
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

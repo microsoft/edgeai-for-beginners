@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 При проведенні бенчмаркінгу з macOS на хост-сервісі Windows встановіть:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Демонстраційний процес (30 хв)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Запуск та швидка перевірка (5 хв)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Скрипт бенчмаркінгу (8 хв)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Порівняння продуктивності (5 хв)
 
 Обговоріть компроміси: час завантаження, використання пам'яті (спостерігайте за Task Manager / `nvidia-smi` / монітором ресурсів ОС), якість вихідних даних у порівнянні зі швидкістю. Використовуйте Python-скрипт для бенчмаркінгу (Сесія 3) для затримки та пропускної здатності; повторіть після увімкнення прискорення GPU.
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Усі цільові моделі повинні з'явитися та відповідати на запит чату.
@@ -223,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Вирішення проблем
 
 | Проблема | Причина | Рішення |
-|----------|---------|---------|
-| OOM на mistral-7b | Недостатньо RAM/GPU | Зупиніть інші моделі; спробуйте менший варіант |
-| Повільна перша відповідь | Холодне завантаження | Підтримуйте активність за допомогою періодичних легких запитів |
-| Затримка завантаження | Нестабільність мережі | Повторіть спробу; попередньо завантажте в непіковий час |
+|-------|-------|-----|
+| Помилка нестачі пам’яті в mistral-7b-v0.2 | Недостатньо оперативної пам’яті/графічного процесора | Зупиніть інші моделі; спробуйте менший варіант |
+| Повільна перша відповідь | Холодне завантаження | Підтримуйте модель у теплому стані за допомогою періодичного легкого запиту |
+| Завантаження зависає | Нестабільність мережі | Повторіть спробу; завантажте попередньо в період низького навантаження |
 
 ## Ресурси
 
@@ -262,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Приклад детермінованого набору запитів
 
 ```json
@@ -278,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Відмова від відповідальності**:  
-Цей документ був перекладений за допомогою сервісу автоматичного перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ на його рідній мові слід вважати авторитетним джерелом. Для критичної інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникають внаслідок використання цього перекладу.
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

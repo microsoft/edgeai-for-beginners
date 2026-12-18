@@ -1,31 +1,31 @@
-# 5. szekció: AI-alapú ügynökök gyors létrehozása a Foundry Local segítségével
+# 5. alkalom: AI-alapú ügynökök gyors létrehozása a Foundry Local használatával
 
 ## Összefoglaló
 
-Tervezzen és irányítson több szerepkörű AI ügynököket a Foundry Local alacsony késleltetésű, adatvédelmet biztosító futtatási környezetével. Meghatározza az ügynökök szerepköreit, memória-stratégiákat, eszközhasználati mintákat és végrehajtási grafikonokat. A szekció bemutatja azokat a keretrendszereket, amelyeket kiterjeszthet a Chainlit vagy LangGraph segítségével. A kezdő projekt kiegészíti a meglévő ügynök-architektúra mintát memória-tárolással és értékelési horgokkal.
+Tervezzen és hangoljon össze több szerepkörű AI-ügynököket a Foundry Local alacsony késleltetésű, adatvédelmet biztosító futtatókörnyezetével. Határozza meg az ügynökszerepeket, a memóriakezelési stratégiákat, az eszközhívási mintákat és a végrehajtási gráfokat. Az alkalom bemutatja azokat a kiinduló mintákat, amelyeket Chainlit vagy LangGraph használatával bővíthet. A kezdőprojekt a meglévő ügynökarchitektúra-mintát bővíti a memória megőrzésével és az értékelési horgokkal.
 
 ## Tanulási célok
 
-- **Szerepkörök meghatározása**: Rendszerüzenetek és képességek határainak kijelölése
-- **Memória megvalósítása**: Rövid távú (beszélgetés), hosszú távú (vektor / fájl), átmeneti jegyzetek
-- **Munkafolyamatok keretezése**: Szekvenciális, elágazó és párhuzamos ügynöklépések
-- **Eszközök integrálása**: Könnyű funkcióhívási minta
-- **Értékelés**: Alapvető nyomkövetés + rubrika-alapú eredményértékelés
+- **Szerepkörök meghatározása**: Rendszerpromptok és képességhatárok
+- **Memória megvalósítása**: Rövid távú (beszélgetési), hosszú távú (vektoros / fájlalapú)és ideiglenes jegyzettömbök
+- **Munkafolyamatok kialakítása**: Szekvenciális, elágazó és párhuzamos ügynöklépések
+- **Eszközök integrálása**: Könnyű függvényhívási minta eszközökhöz
+- **Értékelés**: Alapvető nyomkövetés és rubrikaalapú eredménypontozás
 
 ## Előfeltételek
 
-- Az 1–4. szekciók elvégzése
-- Python a `foundry-local-sdk`, `openai`, opcionális `chainlit` csomagokkal
-- Lokális modellek futtatása (legalább `phi-4-mini`)
+- Az 1–4. alkalom elvégzése
+- Python használata `foundry-local-sdk`, `openai`, opcionális `chainlit`
+- Helyben futó modellek (legalább `qwen3-0.6b`)
 
-### Keresztplatform környezet snippet
+### Platformfüggetlen környezeti kódrészlet
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,20 +33,19 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Ha macOS-ról futtat ügynököket távoli Windows host szolgáltatás ellen:
+Ha az ügynököket macOS-ről, egy távoli Windows-gépen futó szolgáltatás használatával futtatja:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Bemutató menete (30 perc)
 
-### 1. Ügynök szerepek és memória meghatározása (7 perc)
+### 1. Ügynökszerepek és memória meghatározása (7 perc)
 
-Hozzon létre egy `samples/05-agents/agents_core.py` fájlt:
+Hozzon létre egyet: `samples/05-agents/agents_core.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI keretrendszer minta (3 perc)
+### 2. CLI-alapú kialakítási minta (3 perc)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
+### 3. Eszközhívás hozzáadása (7 perc)
 
-### 3. Eszközhasználat hozzáadása (7 perc)
-
-Egészítse ki a `samples/05-agents/tools.py` fájllal:
+Bővítse ezzel: `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,18 +138,18 @@ TOOLS = {
 }
 ```
 
-Módosítsa az `agents_core.py` fájlt, hogy egyszerű eszközszintaxist engedélyezzen: a felhasználó beírja `#tool:get_time`, és az ügynök az eszköz kimenetét a generálás előtt a kontextusba helyezi.
+Módosítsa a következőt: `agents_core.py` hogy egyszerű eszközszintaxist tegyen lehetővé: a felhasználó ezt írja be: `#tool:get_time` az ügynök pedig a generálás előtt beilleszti az eszköz kimenetét a kontextusba.
 
-### 4. Orkesztrált munkafolyamat (6 perc)
+### 4. Összehangolt munkafolyamat (6 perc)
 
-Hozzon létre egy `samples/05-agents/orchestrator.py` fájlt:
+Hozzon létre egyet: `samples/05-agents/orchestrator.py`:
 
 ```python
 from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. Kezdő projekt: A `05-agent-architecture` kiterjesztése (7 perc)
+### 5. Kezdőprojekt: bővítés `05-agent-architecture` (7 perc)
 
 Adja hozzá:
-1. Tartós memória réteget (pl. JSON sorok hozzáfűzése a beszélgetésekhez)
-2. Egyszerű értékelési rubrikát: tényszerűség / érthetőség / stílus helyőrzők
-3. Opcionális Chainlit front-end (két fül: beszélgetés és nyomkövetés)
-4. Opcionális LangGraph stílusú állapotgép (ha függőséget ad hozzá) az elágazási döntésekhez
+1. Tartós memóriaréteg (például a beszélgetések hozzáfűzése JSON-sorok formájában)
+2. Egyszerű értékelési rubrika: tényszerűség / érthetőség / stílushelyőrzők
+3. Opcionális Chainlit-felület (két lap: beszélgetés és nyomkövetések)
+4. Opcionális, LangGraph-stílusú állapotgép (függőség hozzáadása esetén) elágazási döntésekhez
 
-## Érvényesítési ellenőrzőlista
+## Ellenőrzőlista
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Várhatóan strukturált csővezeték kimenet eszközbeillesztési megjegyzéssel.
+A kimenetben strukturált folyamatot és az eszköz beillesztésére vonatkozó megjegyzést várjon.
 
-## Memória-stratégiák áttekintése
+## A memóriakezelési stratégiák áttekintése
 
-| Réteg       | Cél                 | Példa              |
-|-------------|---------------------|--------------------|
-| Rövid távú  | Párbeszéd folytonossága | Utolsó N üzenet    |
-| Epizodikus  | Munkamenet visszaidézése | JSON munkamenetenként |
+| Réteg | Cél | Példa |
+|-------|---------|---------|
+| Rövid távú | Párbeszéd folytonossága | Utolsó N üzenet |
+| Epizodikus | Munkamenet felidézése | JSON munkamenetenként |
 | Szemantikus | Hosszú távú visszakeresés | Összefoglalók vektortára |
-| Jegyzetfüzet| Gondolkodási lépések | Inline gondolatlánc (privát) |
+| Jegyzettömb | Gondolatmenet lépései | Beágyazott gondolatmenet (privát) |
 
-## Értékelési horgok (Koncepcionális)
+## Értékelési horgok (Elméleti)
 
 ```python
 evaluation = {
@@ -214,14 +210,13 @@ evaluation = {
 }
 ```
 
-
 ## Hibaelhárítás
 
-| Probléma            | Ok                     | Megoldás                     |
-|---------------------|------------------------|------------------------------|
-| Ismétlődő válaszok  | Túl nagy/kicsi kontextusablak | Memóriaablak paraméterének hangolása |
-| Eszköz nem hívható  | Hibás szintaxis        | Használja a `#tool:tool_name` formátumot |
-| Lassú orkesztráció  | Több hideg modell      | Előzetes bemelegítő üzenetek futtatása |
+| Probléma | Ok | Megoldás |
+|-------|------|------------|
+| Ismétlődő válaszok | Túl nagy kontextusablak/kicsi | Hangolja a memóriakeret paraméterét |
+| Az eszköz nem hívódik meg | Hibás szintaxis | Használja ezt: `#tool:tool_name` formátum |
+| Lassú összehangolás | Több hidegen induló modell | Futtasson előzetesen bemelegítő promptokat |
 
 ## Hivatkozások
 
@@ -231,32 +226,28 @@ evaluation = {
 
 ---
 
-**Szekció időtartama**: 30 perc  
-**Nehézségi szint**: Haladó
+**Az alkalom időtartama**: 30 perc  
+**Nehézség**: Haladó
 
-## Példa forgatókönyv és workshop térkép
+## Példaforgatókönyv és a workshophoz való illesztés
 
-| Workshop szkript | Forgatókönyv | Célkitűzés | Példa prompt |
-|------------------|--------------|------------|--------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Tudáskutató bot, amely vezetői összefoglalókat készít | Két ügynökből álló csővezeték (kutatás → szerkesztői finomítás) opcionális külön modellekkel | Magyarázza el, miért fontos az edge inference a megfelelőség szempontjából. |
-| (Kiterjesztett) `tools.py` koncepció | Idő- és tokenbecslő eszközök hozzáadása | Könnyű eszközhasználati minta bemutatása | #tool:get_time |
+| Workshop-forgatókönyv | Forgatókönyv | Cél | Példaprompt |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Vezetőknek szánt összefoglalókat készítő tudáskutató bot | Kétügynökös folyamat (kutatás → szerkesztői csiszolás) opcionálisan különböző modellekkel | Magyarázza el, miért fontos a peremhálózati következtetés a megfelelőség szempontjából. |
+| (Kibővített) `tools.py` koncepció | Idő- és tokenbecslő eszközök hozzáadása | Könnyű eszközhívási minta bemutatása | #eszköz:get_time |
 
-### Forgatókönyv narratíva
+### A forgatókönyv leírása
+A megfelelőségi dokumentációs csapatnak gyors, belső tájékoztatókra van szüksége, amelyeket helyi tudásforrásokból állítanak össze, anélkül hogy a piszkozatokat felhőszolgáltatásoknak küldenék el. Egy kutatóügynök tömör, tényszerű pontokat gyűjt; egy szerkesztőügynök pedig a vezetők számára világosabbá fogalmazza át őket. A késleltetés optimalizálására különböző modellálnevek rendelhetők hozzá. (gyors SLM) a stílusbeli finomítással szemben (nagyobb modell csak szükség esetén).
 
-A megfelelőségi dokumentációs csapatnak gyors belső összefoglalókra van szüksége, amelyeket helyi tudásból szereznek, anélkül, hogy a tervezeteket felhőszolgáltatásokba küldenék. Egy kutató ügynök tömör tényeket gyűjt össze; egy szerkesztő ügynök átfogalmazza azokat vezetői érthetőség érdekében. Különböző modell aliasok rendelhetők hozzá a késleltetés optimalizálásához (gyors SLM) vs stilisztikai finomítás (csak nagyobb modell szükség esetén).
-
-### Példa többmodellű környezet
-
+### Példa többmodelles környezetre
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Nyomkövetési struktúra (Opcionális)
-
+### Nyomkövetés felépítése (Opcionális)
 ```json
 {
     "step": 1,
@@ -264,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Minden lépést JSONL fájlba menthet későbbi rubrika-alapú értékeléshez.
+Minden lépést mentsen JSONL-fájlba a későbbi rubrikaalapú pontozáshoz.
 
-### Opcionális fejlesztések
+### Opcionális továbbfejlesztések
 
-| Téma              | Fejlesztés              | Előny                  | Megvalósítási vázlat         |
-|-------------------|-------------------------|------------------------|------------------------------|
-| Többmodellű szerepek | Különböző modellek ügynökönként (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializáció és sebesség | Alias környezeti változók kiválasztása, `chat_once` hívása szerepkör-alias szerint |
-| Strukturált nyomkövetés | Minden művelet (eszköz, bemenet, késleltetés, tokenek) JSON nyomkövetése | Hibakeresés és értékelés | Szótár hozzáfűzése listához; `.jsonl` fájlba írás a végén |
-| Memória tárolása | Újratölthető párbeszéd kontextus | Munkamenet folytonossága | `Agent.memory` mentése `sessions/<ts>.json` fájlba |
-| Eszközregiszter | Dinamikus eszközfelfedezés | Bővíthetőség | `TOOLS` szótár karbantartása és nevek/leírások introspektálása |
-| Újrapróbálkozás és visszalépés | Robusztus hosszú láncok | Átmeneti hibák csökkentése | `act` becsomagolása try/except + exponenciális visszalépéssel |
-| Rubrika-alapú értékelés | Automatikus minőségi címkék | Fejlődés nyomon követése | Másodlagos passz modellel: "Értékeld az érthetőséget 1-5" |
-| Vektor memória | Szemantikus visszaidézés | Gazdag hosszú távú kontextus | Összefoglalók beágyazása, top-k visszakeresése a rendszerüzenetbe |
-| Folyamatos válaszok | Gyorsabb érzékelt válaszidő | Felhasználói élmény javítása | Folyamatos válaszok használata, amint elérhető, részleges tokenek kiírása |
-| Determinisztikus tesztek | Regresszió kontroll | Stabil CI | Futtatás `temperature=0`, fix prompt magokkal |
-| Párhuzamos elágazás | Gyorsabb feltárás | Átbocsátóképesség | `concurrent.futures` használata független ügynöklépésekhez |
+| Téma | Továbbfejlesztés | Előny | Megvalósítási vázlat |
+|-------|------------|---------|-----------------------|
+| Többmodellű szerepkörök | Külön modellek ügynökönként (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Szakosodás és sebesség | Válasszon álnevet a környezeti változók alapján, és hívja meg a következőt: `chat_once` szerepkörönkénti álnévvel |
+| Strukturált nyomkövetések | JSON-nyomkövetés minden műveletről(eszköz, bemenet, késleltetés, tokenek) | Hibakeresés és értékelés | Fűzzön egy szótárat a listához; írja ki `.jsonl` a végén |
+| Memória megőrzése | Újratölthető párbeszédkontextus | Munkamenetek közötti folytonosság | Írja ki `Agent.memory` a következőbe: `sessions/<ts>.json` |
+| Eszköznyilvántartás | Dinamikus eszközfelderítés | Bővíthetőség | Tartsa karban a következőt: `TOOLS` szótár, és vizsgálja meg a neveket/leírás |
+| Újrapróbálkozás és visszalépés | Robusztus, hosszú láncok | Az átmeneti hibák csökkentése | Csomagolja be a következőt: `act` try/except és exponenciális várakozás |
+| Rubrikapontozás | Automatikus minőségi címkék | A fejlődés nyomon követése | Második körös prompt a modellnek: „Értékelje az érthetőséget 1–5-ig” |
+| Vektormemória | Szemantikus felidézés | Gazdag, hosszú távú kontextus | Ágyazza be az összefoglalókat, majd kérje le a legjobb k elemet a rendszerüzenetbe |
+| Válaszok folyamatos közvetítése | Gyorsabbnak érzékelt válasz | Felhasználói élmény javítása | Használjon adatfolyamot, amikor elérhető, és továbbítsa a részleges tokeneket |
+| Determinisztikus tesztek | Regressziók ellenőrzése | Stabil CI | Futtassa a következővel: `temperature=0`, rögzített promptmagokkal |
+| Párhuzamos elágazás | Gyorsabb feltárás | Áteresztőképesség | Használja a következőt: `concurrent.futures` független ügynöklépésekhez |
 
-#### Nyomkövetési rekord példa
+#### Példa nyomkövetési rekordra
 
 ```python
 trace.append({
@@ -297,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Egyszerű értékelési prompt
+#### Egyszerű értékelő prompt
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Mentse el az (`answer`, `rating`) párokat, hogy történeti minőségi grafikont készítsen.
+Őrizze meg a következőket: (`answer`, `rating`) párokat, hogy időbeli minőségi grafikont készíthessen.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

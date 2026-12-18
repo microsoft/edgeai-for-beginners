@@ -1,6 +1,6 @@
-# Workshop Quick Start Guide
+# Workshop Guide wey Go Start Quick
 
-## Wetin You Need
+## Wetin You Need First
 
 ### 1. Install Foundry Local
 
@@ -9,18 +9,18 @@ https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Install Python Dependencies
 
-From di Workshop directory:
+From inside di Workshop directory:
 
 ```bash
 # Create virtual environment (recommended)
@@ -47,7 +47,7 @@ python -m session01.chat_bootstrap "What are the benefits of local AI?"
 
 **Environment Variables:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -60,7 +60,7 @@ python -m session02.rag_pipeline
 
 **Environment Variables:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,7 +72,7 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Note**: E need extra dependencies wey you go install through `requirements.txt`
+**Note**: E need make you install extra dependencies through `requirements.txt`
 
 ### Session 03: Benchmarking
 
@@ -83,7 +83,7 @@ python -m session03.benchmark_oss_models
 
 **Environment Variables:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
@@ -100,7 +100,7 @@ python -m session04.model_compare
 
 **Environment Variables:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
@@ -114,8 +114,8 @@ python -m session05.agents_orchestrator
 
 **Environment Variables:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -126,7 +126,7 @@ cd Workshop/samples
 python -m session06.models_router
 ```
 
-**E dey test routing logic** with plenty intents (code, summarize, classification)
+**E test routing logic** wey get different intents (code, summarize, classification)
 
 ### Session 06: Pipeline
 
@@ -134,7 +134,7 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**E be complex multi-step pipeline** wey get planning, execution, and refinement
+**Complex multi-step pipeline** wey get planning, execution, and refinement
 
 ## Scripts
 
@@ -143,7 +143,7 @@ python -m session06.models_pipeline
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
@@ -157,7 +157,7 @@ python export_benchmark_markdown.py \
 python lint_markdown_cli.py --verbose
 ```
 
-**Purpose**: E dey detect old CLI patterns for documentation
+**Purpose**: E dey find old CLI patterns wey documentation no suppose use again
 
 ## Testing
 
@@ -168,21 +168,21 @@ cd Workshop
 python -m tests.smoke
 ```
 
-**Tests**: E dey test di basic functionality of di key samples
+**Tests**: Basic functionality of important samples
 
-## Troubleshooting
+## How to Fix Problems
 
 ### Service No Dey Run
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Module Import Errors
@@ -200,87 +200,89 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Model No Dey
+### No Find Model
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Environment Variable Reference
 
-### Core Configuration
+### Main Configuration
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | E dey change | Model alias wey you go use |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Override service endpoint |
+| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Connect to OpenAI-compatible service wey dey already run |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Optional local SDK service bind URL |
 | `SHOW_USAGE` | `0` | Show token usage stats |
-| `RETRY_ON_FAIL` | `1` | Enable retry logic |
-| `RETRY_BACKOFF` | `1.0` | Initial retry delay (seconds) |
+| `RETRY_ON_FAIL` | `1` | Turn on retry logic |
+| `RETRY_BACKOFF` | `1.0` | First retry delay (seconds) |
 
-### Session-Specific
+### Wey Concern Particular Session
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding model |
 | `RAG_QUESTION` | See sample | RAG test question |
-| `BENCH_MODELS` | E dey change | Comma-separated models |
+| `BENCH_MODELS` | E dey change | Models wey comma separate |
 | `BENCH_ROUNDS` | `3` | Benchmark iterations |
 | `BENCH_PROMPT` | See sample | Benchmark prompt |
 | `BENCH_STREAM` | `0` | Measure first-token latency |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primary agent model |
-| `AGENT_MODEL_EDITOR` | Primary | Editor agent model |
-| `SLM_ALIAS` | `phi-4-mini` | Small language model |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Main agent model |
+| `AGENT_MODEL_EDITOR` | Main | Editor agent model |
+| `SLM_ALIAS` | `qwen3-0.6b` | Small language model |
 | `LLM_ALIAS` | `qwen2.5-7b` | Large language model |
 | `COMPARE_PROMPT` | See sample | Comparison prompt |
 
-## Recommended Models
+## Models We Recommend
 
 ### Development & Testing
-- **phi-4-mini** - E balance quality and speed
+- **qwen3-0.6b** - Small model wey fit start for CPU
+- **phi-4-mini** - Quality and speed balance well
 - **qwen2.5-0.5b** - E fast well for classification
-- **gemma-2-2b** - E get good quality, moderate speed
+- **qwen3-1.7b** - Bigger Qwen 3 option
 
 ### Production Scenarios
-- **phi-4-mini** - General purpose
-- **deepseek-coder-1.3b** - Code generation
-- **qwen2.5-7b** - High quality responses
+- **phi-4-mini** - Fit do general work
+- **qwen2.5-coder-0.5b** - Code generation
+- **qwen2.5-7b** - E dey give high-quality answers
 
 ## SDK Documentation
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## How to Get Help
 
-1. Check service status: `foundry service status`
-2. View logs: Check Foundry Local service logs
+1. Check service status: `foundry server status`
+2. See logs: Check Foundry Local service logs
 3. Check SDK docs: https://github.com/microsoft/Foundry-Local
-4. Review sample code: All samples get detailed docstrings
+4. Check sample code: All samples get detailed docstrings
 
-## Next Steps
+## Wetin to Do Next
 
-1. Finish all di workshop sessions one by one
+1. Finish all workshop sessions one after di other
 2. Try different models
-3. Change di samples to fit your own use cases
+3. Change samples to fit how you wan use am
 
 ---
 
 **Last Updated**: 2025-01-08  
 **Workshop Version**: Latest  
-**SDK**: Foundry Local Python SDK
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

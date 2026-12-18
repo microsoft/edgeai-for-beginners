@@ -1,30 +1,30 @@
-# Sessão 6: Foundry Local – Modelos como Ferramentas
+# Sessão 6: Foundry Local – Modelos como ferramentas
 
 ## Resumo
 
-Trate os modelos como ferramentas compostas dentro de uma camada operacional de IA local. Esta sessão mostra como encadear múltiplas chamadas especializadas de SLM/LLM, encaminhar tarefas seletivamente e expor uma interface unificada de SDK para aplicações. Você irá construir um roteador de modelos leve + planejador de tarefas, integrá-lo em um script de aplicação e delinear o caminho de escalonamento para o Azure AI Foundry para cargas de trabalho em produção.
+Trate os modelos como ferramentas componíveis dentro de uma camada local de operação de IA. Esta sessão mostra como encadear várias chamadas especializadas a SLM/e LLM, encaminhar tarefas seletivamente e expor uma interface SDK unificada às aplicações. Vai criar um encaminhador de modelos leve e um planeador de tarefas, integrá-los num script de aplicação e delinear o percurso de escalabilidade para o Azure AI Foundry, para cargas de trabalho de produção.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-- **Conceber** modelos como ferramentas atômicas com capacidades declaradas
-- **Encaminhar** pedidos com base em intenção / pontuação heurística
-- **Encadear** saídas em tarefas de múltiplas etapas (decompor → resolver → refinar)
-- **Integrar** uma API de cliente unificada para aplicações downstream
-- **Escalar** o design para a nuvem (mesmo contrato compatível com OpenAI)
+- **Conceptualizar** os modelos como ferramentas atómicas com capacidades declaradas
+- **Encaminhar** pedidos com base na intenção / pontuação heurística
+- **Encadear** resultados em tarefas com várias etapas (decompor → resolver → refinar)
+- **Integrar** uma API de cliente unificada para aplicações a jusante
+- **Escalar** a conceção para a cloud (o mesmo contrato compatível com OpenAI)
 
 ## Pré-requisitos
 
 - Sessões 1–5 concluídas
-- Vários modelos locais armazenados em cache (ex.: `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Vários modelos locais em cache (por exemplo, `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Trecho de Ambiente Multiplataforma
+### Excerto de ambiente multiplataforma
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,20 +32,19 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Acesso remoto/serviço VM a partir de macOS:
+Remoto/acesso ao serviço da VM a partir do macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Fluxo da demonstração (30 min)
 
-## Fluxo da Demonstração (30 min)
+### 1. Declaração das capacidades das ferramentas (5 min)
 
-### 1. Declaração de Capacidade de Ferramentas (5 min)
-
-Crie `samples/06-tools/models_catalog.py`:
+Criar `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. Deteção e encaminhamento da intenção (8 min)
 
-### 2. Detecção de Intenção e Encaminhamento (8 min)
-
-Crie `samples/06-tools/router.py`:
+Criar `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. Encadeamento de tarefas com várias etapas (7 min)
 
-### 3. Encadeamento de Tarefas em Múltiplas Etapas (7 min)
-
-Crie `samples/06-tools/pipeline.py`:
+Criar `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ Crie `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Projeto Inicial: Adaptar `06-models-as-tools` (5 min)
+### 4. Projeto inicial: adaptar `06-models-as-tools` (5 min)
 
 Melhorias:
-- Adicionar suporte a streaming de tokens (atualização progressiva da interface)
-- Adicionar pontuação de confiança: sobreposição lexical ou rubrica de prompt
-- Exportar JSON de rastreamento (intenção → modelo → latência → uso de tokens)
-- Implementar reutilização de cache para subetapas repetidas
+- Adicionar suporte para tokens em fluxo (atualização progressiva da interface)
+- Adicionar pontuação de confiança: sobreposição lexical ou grelha de avaliação do prompt
+- Exportar JSON de rastreio (intenção → modelo → latência → utilização de tokens)
+- Implementar reutilização da cache para subetapas repetidas
 
-### 5. Caminho de Escalabilidade para Azure (5 min)
+### 5. Percurso de escalabilidade para o Azure (5 min)
 
-| Camada | Local (Foundry) | Nuvem (Azure AI Foundry) | Estratégia de Transição |
-|--------|-----------------|--------------------------|--------------------------|
-| Encaminhamento | Python heurístico | Microsserviço durável | Containerizar e implementar API |
-| Modelos | SLMs armazenados em cache | Implementações geridas | Mapear nomes locais para IDs de implementação |
-| Observabilidade | Estatísticas CLI/manual | Registro centralizado e métricas | Adicionar eventos de rastreamento estruturados |
-| Segurança | Apenas host local | Autenticação/rede Azure | Introduzir cofre de chaves para segredos |
-| Custo | Recursos do dispositivo | Cobrança por consumo | Adicionar limites de orçamento |
+| Camada | Local (Foundry) | Cloud (Azure AI Foundry) | Estratégia de transição |
+|-------|-----------------|--------------------------|---------------------|
+| Encaminhamento | Python heurístico | Microsserviço duradouro | Conteinerizar e implementar a API |
+| Modelos | SLM em cache | Implementações geridas | Mapear nomes locais para IDs de implementação |
+| Observabilidade | Estatísticas da CLI/manual | Registo e métricas centralizados | Adicionar eventos de rastreio estruturados |
+| Segurança | Apenas no anfitrião local | Autenticação do Azure / rede | Introduzir um cofre de chaves para segredos |
+| Custo | Recursos do dispositivo | Faturação baseada no consumo | Adicionar limites de orçamento |
 
-## Lista de Verificação de Validação
+## Lista de verificação da validação
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Esperar seleção de modelo baseada em intenção e saída final refinada.
+Espere uma seleção de modelos baseada na intenção e um resultado final refinado.
 
-## Resolução de Problemas
+## Resolução de problemas
 
 | Problema | Causa | Solução |
-|----------|-------|---------|
-| Todas as tarefas encaminhadas para o mesmo modelo | Regras fracas | Enriquecer conjunto de regex INTENT_RULES |
-| Falha na pipeline na metade da etapa | Modelo não carregado | Executar `foundry model run <model>` |
-| Baixa coesão de saída | Sem fase de refinamento | Adicionar etapa de sumarização/validação |
+|---------|-------|-----|
+| Todas as tarefas encaminhadas para o mesmo modelo | Regras fracas | Enriquecer INTENT_RULES conjunto de regex |
+| O pipeline falha a meio de uma etapa | Modelo não carregado | Executar `foundry run <model>` |
+| Baixa coesão do resultado | Sem etapa de refinamento | Adicionar sumarização/etapa de validação |
 
 ## Referências
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- SDK do Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - Documentação do Azure AI Foundry: https://learn.microsoft.com/azure/ai-foundry
-- Padrões de Qualidade de Prompt: Ver Sessão 2
+- Padrões de qualidade de prompts: consulte a Sessão 2
 
 ---
 
-**Duração da Sessão**: 30 min  
-**Dificuldade**: Avançado
+**Duração da sessão**: 30 min  
+**Dificuldade**: Especialista
 
-## Cenário de Exemplo e Mapeamento do Workshop
+## Cenário de exemplo e mapeamento do workshop
 
-| Scripts / Notebooks do Workshop | Cenário | Objetivo | Fonte do Conjunto de Dados / Catálogo |
-|---------------------------------|---------|----------|---------------------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Assistente de desenvolvedor lidando com prompts de intenção mista (refatorar, resumir, classificar) | Intenção heurística → encaminhamento de alias de modelo com uso de tokens | `CATALOG` embutido + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planeamento e refinamento em múltiplas etapas para tarefa complexa de assistência em codificação | Decompor → execução especializada → etapa de refinamento de sumarização | Mesmo `CATALOG`; etapas derivadas da saída do plano |
+| Scripts do workshop / Notebooks | Cenário | Objetivo | Conjunto de dados / Origem do catálogo |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Assistente de programação que processa prompts com intenções variadas (refatorar, resumir, classificar) | Encaminhamento heurístico da intenção → alias do modelo com utilização de tokens | Em linha `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planeamento em várias etapas e refinamento para uma tarefa complexa de assistência à programação | Decomposição → execução especializada → etapa de refinamento por sumarização | O mesmo `CATALOG`; etapas derivadas do resultado do plano |
 
-### Narrativa do Cenário
-Uma ferramenta de produtividade de engenharia recebe tarefas heterogêneas: refatorar código, resumir notas arquiteturais, classificar feedback. Para minimizar latência e uso de recursos, um pequeno modelo geral planeja e resume, um modelo especializado em código lida com a refatoração, e um modelo leve capaz de classificação rotula o feedback. O script da pipeline demonstra encadeamento + refinamento; o script do roteador isola o encaminhamento adaptativo de um único prompt.
+### Narrativa do cenário
+Uma ferramenta de produtividade de engenharia recebe tarefas heterogéneas: refatorar código, resumir notas de arquitetura e classificar comentários. Para minimizar a latência e a utilização de recursos, um pequeno modelo de uso geral planeia e resume, um modelo especializado em código trata da refatoração e um modelo leve com capacidade de classificação rotula os comentários. O script do pipeline demonstra o encadeamento e o refinamento; o script do encaminhador isola o encaminhamento adaptativo de prompts individuais.
 
-### Instantâneo do Catálogo
+### Instantâneo do catálogo
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Exemplos de Prompts de Teste
+### Prompts de teste de exemplo
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Extensão de Rastreamento (Opcional)
-Adicionar linhas de JSON de rastreamento por etapa para `models_pipeline.py`:
+### Extensão do rastreio (Opcional)
+Adicionar linhas JSON de rastreio por etapa para `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
+### Heurística de escalada (Ideia)
+Se o plano contiver palavras-chave como "optimize", "security" ou se o comprimento da etapa > for superior a 280 caracteres → escalar para um modelo maior (por exemplo, `gpt-oss-20b`) apenas para essa etapa.
 
-### Heurística de Escalação (Ideia)
-Se o plano contiver palavras-chave como "otimizar", "segurança", ou o comprimento da etapa > 280 caracteres → escalar para um modelo maior (ex.: `gpt-oss-20b`) apenas para essa etapa.
+### Melhorias opcionais
 
-### Melhorias Opcionais
+| Área | Melhoria | Valor | Sugestão |
+|------|-------------|-------|------|
+| Colocação em cache | Reutilizar o gestor e os objetos de cliente | Menor latência, menos sobrecarga | Utilizar `workshop_utils.get_client` |
+| Métricas de utilização | Registar tokens e latência por etapa | Criação de perfis e otimização | Medir o tempo de cada chamada encaminhada; armazenar na lista de rastreio |
+| Encaminhamento adaptativo | Confiança / com ponderação do custo | Melhor equilíbrio entre qualidade e custo | Adicionar pontuação: se o prompt tiver > N caracteres ou corresponder a uma regex do domínio → escalar para um modelo maior |
+| Registo dinâmico de capacidades | Recarregar o catálogo em tempo real | Sem reiniciar nem voltar a implementar | Carregar `catalog.json` em tempo de execução; monitorizar a data/hora do ficheiro |
+| Estratégia de contingência | Robustez perante falhas | Maior disponibilidade | Tentar o principal → em caso de exceção, recorrer ao alias de contingência |
+| Pipeline em fluxo | Feedback imediato | Melhoria da experiência do utilizador | Transmitir cada etapa em fluxo e colocar em buffer a entrada do refinamento final |
+| Embeddings vetoriais da intenção | Encaminhamento mais matizado | Maior precisão na deteção da intenção | Criar um embedding do prompt, agrupar e mapear o centróide → capacidade |
+| Exportação do rastreio | Cadeia auditável | Conformidade/relatórios | Emitir linhas JSON: etapa, intenção, modelo, latency_ms, tokens |
+| Simulação de custos | Estimativa antes da migração para a cloud | Planeamento orçamental | Atribuir um custo indicativo/por token para cada modelo e agregar por tarefa |
+| Modo determinístico | Reprodutibilidade | Testes de desempenho consistentes | Ambiente: `temperature=0`, número fixo de etapas |
 
-| Área | Melhoria | Valor | Dica |
-|------|----------|-------|------|
-| Cache | Reutilizar objetos de gerenciador + cliente | Menor latência, menos sobrecarga | Usar `workshop_utils.get_client` |
-| Métricas de Uso | Capturar tokens e latência por etapa | Perfilamento e otimização | Cronometrar cada chamada roteada; armazenar na lista de rastreamento |
-| Encaminhamento Adaptativo | Confiança / ciente de custo | Melhor relação qualidade-custo | Adicionar pontuação: se o prompt > N caracteres ou regex corresponder ao domínio → escalar para modelo maior |
-| Registro Dinâmico de Capacidades | Catálogo de recarga dinâmica | Sem necessidade de reinício ou reimplantação | Carregar `catalog.json` em tempo de execução; monitorar carimbo de data/hora do arquivo |
-| Estratégia de Contingência | Robustez em falhas | Maior disponibilidade | Tentar primário → em caso de exceção, usar alias de contingência |
-| Pipeline de Streaming | Feedback antecipado | Melhoria de UX | Transmitir cada etapa e armazenar em buffer a entrada final de refinamento |
-| Embeddings de Intenção Vetorial | Encaminhamento mais detalhado | Maior precisão de intenção | Incorporar prompt, agrupar e mapear centróide → capacidade |
-| Exportação de Rastreamento | Encadeamento auditável | Conformidade/relatórios | Emitir linhas JSON: etapa, intenção, modelo, latência_ms, tokens |
-| Simulação de Custos | Estimativa pré-nuvem | Planeamento de orçamento | Atribuir custo notional/token por modelo e agregar por tarefa |
-| Modo Determinístico | Reproducibilidade | Benchmarking estável | Ambiente: `temperature=0`, número fixo de etapas |
-
-#### Exemplo de Estrutura de Rastreamento
+#### Exemplo de estrutura de rastreio
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Esboço de Escalação Adaptativa
+#### Esquema de escalada adaptativa
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Recarga Dinâmica do Catálogo de Modelos
+#### Recarga dinâmica do catálogo de modelos
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Aviso**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

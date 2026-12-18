@@ -1,38 +1,38 @@
-# Foundry Local as Tools Integration
+# Foundry Local கருவிகள் ஒருங்கிணைப்பு
 
-மிகப்பெரிய பயன்பாடுகளில் Microsoft Foundry Local-ஐ அழைக்கக்கூடிய கருவிகளாக ஒருங்கிணைக்க Microsoft-இன் அதிகாரப்பூர்வ முறைகளைப் பின்பற்றும் விரிவான கட்டமைப்பு.
+பெரிய பயன்பாடுகளுக்குள் Microsoft Foundry Local-ஐ அழைக்கக்கூடிய கருவிகளாக ஒருங்கிணைப்பதற்கான விரிவான கட்டமைப்பு. கருவி அடிப்படையிலான AI ஒருங்கிணைப்புக்கான Microsoft-இன் அதிகாரப்பூர்வ முறைகளைப் பின்பற்றுகிறது.
 
-## கண்ணோட்டம்
+## மேலோட்டம்
 
-இந்த மாதிரி Foundry Local மாதிரிகளை மீண்டும் பயன்படுத்தக்கூடிய கருவிகளாக வெளிப்படுத்தி, உள்ளடங்கிய பயன்பாடுகள், வேலைப்பாடுகள் மற்றும் மேம்பாட்டு சூழல்களில் ஒருங்கிணைக்க உதவுகிறது. இது Microsoft பரிந்துரைத்த கருவி ஒருங்கிணைப்பு மற்றும் செயல்பாட்டு அழைப்புக்கான முறைகளை வெளிப்படுத்துகிறது.
+இந்த மாதிரி, Foundry Local மாதிரிகளை மீண்டும் பயன்படுத்தக்கூடிய கருவிகளாக வெளிப்படுத்தி, ஏற்கனவே உள்ள பயன்பாடுகள், பணிப்பாய்வுகள் மற்றும் மேம்பாட்டு சூழல்களுடன் அவற்றை ஒருங்கிணைப்பது எப்படி என்பதை விளக்குகிறது. கருவி ஒருங்கிணைப்பு மற்றும் function calling-க்காக Microsoft பரிந்துரைக்கும் முறைகளையும் இது எடுத்துக்காட்டுகிறது.
 
-## முக்கிய கருத்துக்கள்
+## முக்கிய கருத்துகள்
 
 ### 🔧 **கருவி-முதன்மை கட்டமைப்பு**
-- Foundry Local மாதிரிகள் அழைக்கக்கூடிய செயல்பாடுகளாக
-- தரநிலைப்படுத்தப்பட்ட கருவி இடைமுகங்கள் மற்றும் திட்டங்கள்
-- உள்ளடங்கிய குறியீட்டு அடிப்படைகளுடன் எளிதான ஒருங்கிணைப்பு
-- வகை-பாதுகாப்பான கருவி வரையறைகள் மற்றும் சரிபார்ப்பு
+- அழைக்கக்கூடிய செயல்பாடுகளாக Foundry Local மாதிரிகள்
+- தரப்படுத்தப்பட்ட கருவி இடைமுகங்களும் ஸ்கீமாக்களும்
+- ஏற்கனவே உள்ள குறியீட்டுத் தளங்களுடன் தடையற்ற ஒருங்கிணைப்பு
+- வகைப் பாதுகாப்புள்ள கருவி வரையறைகளும் சரிபார்ப்பும்
 
-### ⚡ **செயல்பாட்டு அழைப்பு முறைகள்**
-- Microsoft Foundry Local செயல்பாட்டு அழைப்பு செயல்பாடு
-- OpenAI-இன் பொருந்தக்கூடிய கருவி வரையறைகள்
-- தானியங்கி அளவுரு சரிபார்ப்பு மற்றும் மாற்றம்
-- பிழை கையாளுதல் மற்றும் பதில் வடிவமைப்பு
+### ⚡ **Function Calling முறைகள்**
+- Microsoft Foundry Local function calling செயலாக்கம்
+- OpenAI-இன் இணக்கமான கருவி வரையறைகள்
+- தானியங்கிப் параметர் சரிபார்ப்பும் மாற்றமும்
+- பிழைக் கையாளலும் பதில் வடிவமைப்பும்
 
-### 🔌 **ஒருங்கிணைப்பு கட்டமைப்புகள்**
-- **LangChain Integration**: உள்ளூர் LangChain கருவி ஆதரவு
+### 🔌 **ஒருங்கிணைப்புக் கட்டமைப்புகள்**
+- **LangChain ஒருங்கிணைப்பு**: நேட்டிவ் LangChain கருவி ஆதரவு
 - **Semantic Kernel**: Microsoft Semantic Kernel செயல்பாடுகள்
-- **REST API**: HTTP அடிப்படையிலான கருவி முடிவுகள்
-- **CLI Tools**: கட்டளைகள் அடிப்படையிலான இடைமுக ஒருங்கிணைப்பு
-- **Jupyter Notebooks**: தொடர்பு மேம்பாட்டு கருவிகள்
+- **REST API**: HTTP அடிப்படையிலான கருவி முடிவுப்புள்ளிகள்
+- **CLI கருவிகள்**: கட்டளை வரி இடைமுக ஒருங்கிணைப்பு
+- **Jupyter நோட்புக்குகள்**: ஊடாடும் மேம்பாட்டுக் கருவிகள்
 
-### 🎯 **பயன்பாட்டு முறைகள்**
-- குறியீட்டு பகுப்பாய்வு மற்றும் உருவாக்க கருவிகள்
-- உள்ளடக்க செயலாக்கம் மற்றும் சுருக்கம்
-- தரவுப் பகுப்பாய்வு மற்றும் காட்சிப்படுத்தல்
-- ஆராய்ச்சி மற்றும் தகவல் தேடல்
-- முடிவு ஆதரவு அமைப்புகள்
+### 🎯 **பயன்பாட்டு நிகழ்வு முறைகள்**
+- குறியீட்டுப் பகுப்பாய்வு மற்றும் உருவாக்கக் கருவிகள்
+- உள்ளடக்கச் செயலாக்கமும் சுருக்கமும்
+- தரவு பகுப்பாய்வும் காட்சிப்படுத்தலும்
+- ஆராய்ச்சியும் தகவல் மீட்டெடுப்பும்
+- முடிவெடுப்புக்கான ஆதரவு அமைப்புகள்
 
 ## கட்டமைப்பு
 
@@ -66,23 +66,23 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## முன் தேவைகள்
+## முன்நிபந்தனைகள்
 
-### அமைப்பு தேவைகள்
-- **Python**: 3.9+ asyncio ஆதரவு கொண்டது
-- **Node.js**: v18+ (JavaScript ஒருங்கிணைப்புகளுக்காக)
-- **மெமரி**: 12GB+ பரிந்துரைக்கப்படுகிறது
-- **சேமிப்பு**: 10GB+ மாதிரிகள் மற்றும் கருவிகளுக்காக
+### கணினித் தேவைகள்
+- **Python**: asyncio ஆதரவுடன் 3.11–3.13
+- **Node.js**: v18+ (JavaScript ஒருங்கிணைப்புகளுக்கு)
+- **நினைவகம்**: 12GB+ பரிந்துரைக்கப்படுகிறது
+- **சேமிப்பிடம்**: மாதிரிகளுக்கும் கருவிகளுக்கும் 10GB+
 
-### முக்கிய சார்புகள்
+### முதன்மைச் சார்புகள்
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### கட்டமைப்பு சார்ந்த சார்புகள்
+### கட்டமைப்புக்கேற்ற சார்புகள்
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,9 +94,9 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## விரைவான தொடக்கம்
+## விரைவு தொடக்கம்
 
-### 1. அடிப்படை கருவி உருவாக்கம்
+### 1. அடிப்படைக் கருவியை உருவாக்குதல்
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. REST API ஒருங்கிணைப்பு
@@ -170,7 +174,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 # }
 ```
 
-## திட்ட அமைப்பு
+## திட்டக் கட்டமைப்பு
 
 ```
 10/
@@ -224,7 +228,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## முக்கிய கருவி முறைகள்
+## முதன்மைக் கருவி முறைகள்
 
 ### 1. செயல்பாடு அடிப்படையிலான கருவிகள்
 ```python
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. வகை அடிப்படையிலான கருவிகள்
+### 2. வகுப்பு அடிப்படையிலான கருவிகள்
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## ஒருங்கிணைப்பு உதாரணங்கள்
+## ஒருங்கிணைப்பு எடுத்துக்காட்டுகள்
 
 ### LangChain ஒருங்கிணைப்பு
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Semantic Kernel ஒருங்கிணைப்பு
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## மேம்பட்ட முறைகள்
 
-### 1. கருவி அமைப்பு
+### 1. கருவி இணைப்பு
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. சூழல்-அறிந்த கருவிகள்
+### 2. சூழல் அறியும் கருவிகள்
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. கருவி சங்கிலி
+### 3. கருவித் தொடர்
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,9 +625,9 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## செயல்திறன் மேம்பாடு
+## செயல்திறன் மேம்படுத்தல்
 
-### 1. கேஷிங் உத்திகள்
+### 1. தேக்கக உத்திகள்
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. மாதிரி குளம் மேலாண்மை
+### 2. மாதிரித் தொகுப்புக் கையாளல்
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. தொகுதி செயலாக்கம்
+### 3. தொகுதிச் செயலாக்கம்
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## கண்காணிப்பு மற்றும் பார்வையிடுதல்
+## கண்காணிப்பும் அவதானிப்புத்திறனும்
 
 ### 1. கருவி அளவீடுகள்
 ```python
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. ஆரோக்கிய கண்காணிப்பு
+### 2. நிலை கண்காணிப்பு
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. பயன்பாட்டு பகுப்பாய்வு
+### 3. பயன்பாட்டுப் பகுப்பாய்வு
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,15 +730,15 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## கற்றல் முடிவுகள்
+## கற்றல் விளைவுகள்
 
-இந்த மாதிரியை முடித்த பிறகு, நீங்கள் புரிந்துகொள்வீர்கள்:
+இந்த மாதிரியை முடித்த பிறகு, நீங்கள் இவற்றைப் புரிந்துகொள்வீர்கள்:
 
 1. **கருவி ஒருங்கிணைப்பு முறைகள்**
-   - செயல்பாடு மற்றும் வகை அடிப்படையிலான கருவி வடிவமைப்பு
+   - செயல்பாடு மற்றும் வகுப்பு அடிப்படையிலான கருவி வடிவமைப்பு
    - Microsoft Foundry Local ஒருங்கிணைப்பு முறைகள்
-   - திட்ட சரிபார்ப்பு மற்றும் வகை பாதுகாப்பு
-   - பிழை கையாளுதல் மற்றும் மீட்பு
+   - ஸ்கீமா சரிபார்ப்பும் வகைப் பாதுகாப்பும்
+   - பிழைக் கையாளலும் மீட்டெடுப்பும்
 
 2. **கட்டமைப்பு ஒருங்கிணைப்பு**
    - LangChain கருவி மேம்பாடு
@@ -751,34 +746,36 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
    - REST API கட்டமைப்பு ஒருங்கிணைப்பு
    - CLI பயன்பாட்டு மேம்பாடு
 
-3. **உற்பத்தி கருத்துக்கள்**
+3. **உற்பத்திச் சூழல் பரிசீலனைகள்**
    - செயல்திறன் மேம்பாட்டு உத்திகள்
-   - கேஷிங் மற்றும் வள மேலாண்மை
-   - கண்காணிப்பு மற்றும் பார்வையிடுதல்
-   - பாதுகாப்பு மற்றும் சரிபார்ப்பு
+   - தேக்ககமும் வள மேலாண்மையும்
+   - கண்காணிப்பும் அவதானிப்புத்திறனும்
+   - பாதுகாப்பும் சரிபார்ப்பும்
 
 4. **மேம்பட்ட கருவி முறைகள்**
-   - கருவி அமைப்பு மற்றும் சங்கிலி
-   - சூழல்-அறிந்த செயலாக்கம்
+   - கருவி இணைப்பும் தொடராக்கமும்
+   - சூழல் அறியும் செயலாக்கம்
    - தொகுதி மற்றும் ஸ்ட்ரீமிங் செயல்பாடுகள்
    - தனிப்பயன் ஒருங்கிணைப்பு மேம்பாடு
 
 ## அடுத்த படிகள்
 
-- **ஒருங்கிணைப்பு திட்டங்கள்**: உங்கள் விருப்பமான கட்டமைப்புகளுடன் தனிப்பயன் ஒருங்கிணைப்புகளை உருவாக்கவும்
-- **கருவி மேம்பாடு**: உங்கள் துறைக்கேற்ப சிறப்பு கருவிகளை உருவாக்கவும்
-- **செயல்திறன் சீரமைப்பு**: உங்கள் குறிப்பிட்ட பயன்பாடுகளுக்கேற்ப மேம்படுத்தவும்
-- **உற்பத்தி வெளியீடு**: நிறுவன பயன்பாட்டிற்காக கருவிகளை அளவிடவும்
+- **ஒருங்கிணைப்புத் திட்டங்கள்**: உங்களுக்கு விருப்பமான கட்டமைப்புகளைக் கொண்டு தனிப்பயன் ஒருங்கிணைப்புகளை உருவாக்குங்கள்
+- **கருவி மேம்பாடு**: உங்கள் துறைக்கான சிறப்புக் கருவிகளை உருவாக்குங்கள்
+- **செயல்திறன் சரிசெய்தல்**: உங்கள் குறிப்பிட்ட பயன்பாட்டு நிகழ்வுகளுக்கேற்ப மேம்படுத்துங்கள்
+- **உற்பத்திச் சூழல் வெளியீடு**: நிறுவனப் பயன்பாட்டுக்கேற்ப கருவிகளை அளவிடுங்கள்
 
-## பங்களிப்பு
+## பங்களித்தல்
 
-பங்களிப்பு வழிகாட்டுதலுக்கான முக்கிய களஞ்சிய வழிகாட்டுதல்களைப் பார்க்கவும்.
+பங்களிப்பதற்கான வழிமுறைகளுக்கு முதன்மைக் களஞ்சியத்தின் வழிகாட்டுதல்களைப் பார்க்கவும்.
 
 ## உரிமம்
 
-இந்த மாதிரி Microsoft Foundry Local திட்டத்தின் அதே உரிமத்தைப் பின்பற்றுகிறது.
+இந்த மாதிரி, Microsoft Foundry Local திட்டத்தின் அதே உரிமத்தையே பின்பற்றுகிறது.
 
 ---
 
-**குறிப்பு**:  
-இந்த ஆவணம் [Co-op Translator](https://github.com/Azure/co-op-translator) என்ற AI மொழிபெயர்ப்பு சேவையைப் பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சிக்கின்றோம், ஆனால் தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறான தகவல்கள் இருக்கக்கூடும் என்பதை கவனத்தில் கொள்ளவும். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

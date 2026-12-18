@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **Arendajate juhend EdgeAI algajatele**
+> **EdgeAI for Beginnersi kaasautorite arendajate juhend**
 > 
-> See dokument pakub põhjalikku teavet arendajatele, AI agentidele ja kaastöötajatele, kes töötavad selle repositooriumiga. See hõlmab seadistamist, arendustöövooge, testimist ja parimaid praktikaid.
+> See dokument sisaldab põhjalikku teavet selle hoidla kallal töötavatele arendajatele, tehisintellekti agentidele ja kaasautoritele. See käsitleb seadistamist, arendustöövooge, testimist ja häid tavasid.
 > 
-> **Viimati uuendatud**: 30. oktoober 2025 | **Dokumendi versioon**: 3.0
+> **Viimati uuendatud**: 12. detsember 2026 | **Dokumendi versioon**: 3.1
 
 ## Sisukord
 
-- [Projekti ülevaade](../..)
-- [Repositooriumi struktuur](../..)
-- [Eeltingimused](../..)
-- [Seadistuskäsud](../..)
-- [Arendustöövoog](../..)
-- [Testimisjuhised](../..)
-- [Koodistiili juhised](../..)
-- [Pull Request'i juhised](../..)
-- [Tõlkesüsteem](../..)
-- [Foundry Local integratsioon](../..)
-- [Ehitus ja juurutamine](../..)
-- [Levinud probleemid ja tõrkeotsing](../..)
-- [Täiendavad ressursid](../..)
-- [Projektispetsiifilised märkused](../..)
-- [Abi saamine](../..)
+- [Projekti ülevaade](#project-overview)
+- [Hoidla struktuur](#repository-structure)
+- [Eeltingimused](#prerequisites)
+- [Seadistuskäsud](#setup-commands)
+- [Arendustöövoog](#development-workflow)
+- [Testimisjuhised](#testing-instructions)
+- [Koodistiili juhised](#code-style-guidelines)
+- [Tõmbetaotluste juhised](#pull-request-guidelines)
+- [Tõlkesüsteem](#translation-system)
+- [Foundry Locali integratsioon](#foundry-local-integration)
+- [Järk ja juurutamine](#build-and-deployment)
+- [Levinud probleemid ja tõrkeotsing](#common-issues-and-troubleshooting)
+- [Lisaressursid](#additional-resources)
+- [Projektipõhised märkused](#project-specific-notes)
+- [Abi küsimine](#getting-help)
 
 ## Projekti ülevaade
 
-EdgeAI algajatele on põhjalik hariduslik repositoorium, mis õpetab Edge AI arendust väikeste keelemudelitega (SLM). Kursus hõlmab EdgeAI põhialuseid, mudelite juurutamist, optimeerimistehnikaid ja tootmisvalmis rakendusi, kasutades Microsoft Foundry Local'i ja erinevaid AI raamistikke.
+EdgeAI for Beginners on põhjalik õppematerjalide hoidla, mis õpetab väikeste keelemudelitega servtehisintellekti arendamist (SLM-id). Kursus käsitleb servtehisintellekti põhialuseid, mudelite juurutamist, optimeerimistehnikaid ja tootmiskõlblikke teostusi Microsoft Foundry Locali ning mitmesuguste tehisintellekti raamistike abil.
 
-**Peamised tehnoloogiad:**
-- Python 3.8+ (peamine keel AI/ML näidete jaoks)
-- .NET C# (AI/ML näited)
-- JavaScript/Node.js koos Electroniga (töölauarakenduste jaoks)
+**Põhitehnoloogiad:**
+- Python 3.8+ üldnäidete jaoks; Python 3.11+ Foundry Locali SDK näidete jaoks
+- .NET C# (AI/ML-i näited)
+- JavaScript/Node.js Electroniga (töölauarakenduste jaoks)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI raamistikud: LangChain, Semantic Kernel, Chainlit
-- Mudeli optimeerimine: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- Tehisintellekti raamistikud: LangChain, Semantic Kernel, Chainlit
+- Mudelite optimeerimine: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Repositooriumi tüüp:** Hariduslik sisurepositoorium 8 mooduli ja 10 põhjaliku näidisrakendusega
+**Hoidla tüüp:** Õppematerjalide hoidla, mis sisaldab 8 moodulit ja 10 põhjalikku näidisrakendust
 
-**Arhitektuur:** Mitme mooduliga õppeprogramm praktiliste näidetega, mis demonstreerivad Edge AI juurutusmustreid
+**Arhitektuur:** Mitmest moodulist koosnev õpitee praktiliste näidetega, mis tutvustavad tehisintellekti servseadmetesse juurutamise mustreid
 
-## Repositooriumi struktuur
+## Hoidla struktuur
 
 ```
 edgeai-for-beginners/
@@ -70,34 +70,34 @@ edgeai-for-beginners/
 
 ### Vajalikud tööriistad
 
-- **Python 3.8+** - AI/ML näidete ja märkmike jaoks
+- **Python 3.11+** - Foundry Local SDK 2.5.0 näidete jaoks; teistel näidetel võivad olla oma nõuded
 - **Node.js 16+** - Electroni näidisrakenduse jaoks
 - **Git** - Versioonihalduseks
-- **Microsoft Foundry Local** - AI mudelite lokaalseteks käitusteks
+- **Microsoft Foundry Local** - Tehisintellekti mudelite kohalikuks käitamiseks
 
 ### Soovitatavad tööriistad
 
-- **Visual Studio Code** - Python'i, Jupyter'i ja Pylance'i laiendustega
-- **Windows Terminal** - Parema käsureakogemuse jaoks (Windowsi kasutajatele)
+- **Visual Studio Code** - Python, Jupyter ja Pylance'i laiendustega
+- **Windows Terminal** - Mugavamaks käsureal töötamiseks (Windowsi kasutajatele)
 - **Docker** - Konteineripõhiseks arenduseks (valikuline)
 
 ### Süsteeminõuded
 
-- **RAM**: Minimaalselt 8GB, soovitatavalt 16GB+ mitme mudeli stsenaariumide jaoks
-- **Salvestusruum**: 10GB+ vaba ruumi mudelite ja sõltuvuste jaoks
-- **OS**: Windows 10/11, macOS 11+ või Linux (Ubuntu 20.04+)
-- **Riistvara**: CPU AVX2 toega; GPU (CUDA, Qualcomm NPU) valikuline, kuid soovitatav
+- **Muutmälu**: Vähemalt 8 GB, mitme mudeliga kasutuseks soovitatavalt 16 GB või rohkem
+- **Salvestusruum**: Mudelide ja sõltuvuste jaoks vähemalt 10 GB vaba ruumi
+- **Operatsioonisüsteem**: Windows 10/11, macOS 11+ või Linux (Ubuntu 20.04+)
+- **Riistvara**: AVX2 toega protsessor; GPU (CUDA, Qualcommi NPU) valikuline, kuid soovitatav
 
-### Teadmiste eeltingimused
+### Eelteadmised
 
-- Põhiteadmised Python'i programmeerimisest
+- Pythoniga programmeerimise põhialuste tundmine
 - Käsurealiideste tundmine
-- AI/ML kontseptsioonide mõistmine (näidiste arendamiseks)
-- Git'i töövood ja pull request'i protsessid
+- Tehisintellekti/ML-i mõistete tundmine (näidete arendamiseks)
+- Giti töövoogude ja tõmbetaotluste protsesside tundmine
 
 ## Seadistuskäsud
 
-### Repositooriumi seadistamine
+### Hoidla seadistamine
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python'i näidiste seadistamine (Moodul08 ja töötoa näidised)
+### Pythoni näidiste seadistamine (Mooduli 08 ja töötoa näidised)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js näidiste seadistamine (Näidis 08 - Windowsi vestlusrakendus)
+### Node.js-i näidise seadistamine (Näidis 08 – Windowsi vestlusrakendus)
 
 ```bash
 cd Module08/samples/08
@@ -145,55 +145,70 @@ npm run build
 npm run dist
 ```
 
-### Foundry Local'i seadistamine
+### Foundry Locali seadistamine
 
-Foundry Local on vajalik näidiste käitamiseks. Laadi alla ja installi ametlikust repositooriumist:
+Näidiste käitamiseks on vaja Foundry Locali. Laadi see alla ja installi ametlikust hoidlast:
 
 **Paigaldamine:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manuaalne**: Laadi alla [väljalaske lehelt](https://github.com/microsoft/Foundry-Local/releases)
+- **Käsitsi**: Laadi alla lehelt [väljalasked](https://github.com/microsoft/Foundry-Local/releases)
 
-**Kiire alustamine:**
+**Kiirkäivitus:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Märkus**: Foundry Local valib automaatselt parima mudelivariandi teie riistvara jaoks (CUDA GPU, Qualcomm NPU või CPU).
+**Märkus**: Foundry Local valib automaatselt sinu riistvara jaoks sobivaima mudelivariandi (CUDA GPU, Qualcommi NPU või CPU).
+
+### Üldkättesaadavuse olek ja API juhised
+
+- Microsoft teatas Foundry Locali üldkättesaadavaks muutmisest, kuid ära eelda, et kõigil SDK-del ja tööriistadel on sama elutsükkel. Seisuga 2026-12-13 on uusim Pythoni pakett `foundry-local-sdk` 2.5.0 PyPI-s Alpha-olekus; ka varasem pakett 1.2.4 on Alpha-olekus. Kasuta nende näidete jaoks fikseeritud versiooniga 2.5.0 paketti, kuid käsitle selle Pythoni API-t Alpha-versioonina, kuni ametlikud paketi metaandmed näitavad GA-versiooni.
+- Foundry Locali CLI on Microsoft Learnis Preview-olekus. CLI uusim väljalase on `cli-preview-0.14.0`; kirjelda CLI juhiseid Preview-, mitte GA-versioonina.
+- Kursuse Azure'i pilvenäited kasutavad üldkättesaadavat Microsoft Foundry Models v1 OpenAI-ga ühilduvat API-t. Määra baas-URL-iks `<resource-endpoint>/openai/v1/`; ära lisa kuupäevastatud `api-version` parameetrit. Kursus ei kasuta praegu `azure-ai-projects`; ära lisa seda kasutamata sõltuvusena.
+- Kursuse keskkondades kasutatava OpenAI Pythoni kliendi miinimumversioon on `3.68.0`. Hoia see miinimum requirements-failides ja märkmike installimiskäskudes ühtsena.
+
+Ametlikud olekuviited:
+
+- [Foundry Locali GA-teade](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Locali Pythoni SDK PyPI-s](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Locali CLI viide](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API elutsükkel](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Pythoni SDK PyPI-s](https://pypi.org/project/openai/)
 
 ## Arendustöövoog
 
 ### Sisu arendamine
 
-See repositoorium sisaldab peamiselt **Markdown haridussisu**. Muudatuste tegemisel:
+See hoidla sisaldab peamiselt **Markdownis õppematerjale**. Muudatuste tegemisel:
 
-1. Redigeeri `.md` faile vastavates moodulite kataloogides
-2. Järgi olemasolevaid vormindusmustreid
-3. Veendu, et koodinäited on täpsed ja testitud
-4. Uuenda vastavat tõlgitud sisu, kui vajalik (või lase automatiseerimisel seda teha)
+1. Muuda `.md` faile sobivates moodulikataloogides
+2. Järgi olemasolevaid vormingutavasid
+3. Veendu, et koodinäited on õiged ja testitud
+4. Vajaduse korral uuenda vastavat tõlgitud sisu (või lase automatiseerimisel seda teha)
 
 ### Näidisrakenduste arendamine
 
-Moodul08 Python'i näidiste jaoks (näidised 01-07, 09-10):
+Mooduli 08 Pythoni näidiste puhul (näidised 01–07 ja 09–10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Töötoa Python'i näidiste jaoks:
+Töötoa Pythoni näidiste puhul:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electroni näidise jaoks (näidis 08):
+Electroni näidise puhul (näidis 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
@@ -201,7 +216,7 @@ npm run dev  # Development with hot reload
 
 ### Näidisrakenduste testimine
 
-Python'i näidistel puuduvad automaatsed testid, kuid neid saab valideerida käivitamise teel:
+Pythoni näidistel pole automaatteste, kuid neid saab kontrollida käivitamise teel:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electroni näidisel on testimistaristu:
+Electroni näidisel on testitaristu:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### Sisu valideerimine
 
-Repositoorium kasutab automaatseid tõlkeworkflow'sid. Tõlgete jaoks pole käsitsi testimist vaja.
+Hoidla kasutab automaatseid tõlketöövooge. Tõlgete käsitsi testimine pole vajalik.
 
-**Käsitsi valideerimine sisu muudatuste korral:**
-1. Vaata Markdown'i renderdamist `.md` failide eelvaates
-2. Kontrolli, et kõik lingid viivad kehtivatele sihtkohtadele
-3. Testi dokumentatsioonis sisalduvaid koodinäiteid
-4. Veendu, et pildid laaditakse korrektselt
+**Sisu muudatuste käsitsi valideerimine:**
+1. Vaata Markdowni renderdust eelvaates `.md` faile
+2. Kontrolli, et kõik lingid viiksid kehtivate sihtkohtadeni
+3. Testi dokumentatsioonis sisalduvaid koodilõike
+4. Kontrolli, et pildid laaditakse õigesti
 
 ### Näidisrakenduste testimine
 
-**Moodul08/näidised/08 (Electroni rakendus) sisaldab põhjalikku testimist:**
+**Mooduli 08/näidistel/08 (Electroni rakendusel) on põhjalik testimine:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python'i näidised tuleks testida käsitsi:**
+**Pythoni näidiseid tuleks testida käsitsi:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -272,23 +287,23 @@ python test_samples.py      # Run smoke tests
 
 ## Koodistiili juhised
 
-### Markdown sisu
+### Markdowni sisu
 
-- Kasuta järjepidevat pealkirjade hierarhiat (# pealkirja jaoks, ## põhiosade jaoks, ### alajaotuste jaoks)
-- Lisa koodiplokid keele määratlustega: ```python, ```bash, ```javascript
-- Järgi olemasolevat vormindust tabelite, loendite ja rõhutuste jaoks
-- Hoia read loetavad (umbes 80-100 tähemärki, kuid mitte rangelt)
+- Kasuta pealkirjade hierarhias ühtset stiili (# pealkirja jaoks ## põhijaotiste jaoks ### alajaotiste jaoks)
+- Lisa koodiplokkidele keele tähised: ```python, ```bash, ```javascript
+- Järgi tabelite, loendite ja rõhutuste puhul olemasolevat vormingut
+- Hoia read hästi loetavad (püüa jääda ~80–100 märgi piiresse, kuid see pole range nõue)
 - Kasuta sisemiste viidete jaoks suhtelisi linke
 
-### Python'i koodistiil
+### Pythoni koodistiil
 
-- Järgi PEP 8 konventsioone
-- Kasuta tüüpviiteid, kui sobilik
+- Järgi PEP 8 tavasid
+- Kasuta vajaduse korral tüübivihjeid
 - Lisa funktsioonidele ja klassidele docstring'id
-- Kasuta tähenduslikke muutujanimesid
-- Hoia funktsioonid keskendunud ja lühikesed
+- Kasuta tähendusrikkaid muutujanimesid
+- Hoia funktsioonid konkreetse ülesandega ja lühidad
 
-### JavaScript/Node.js koodistiil
+### JavaScripti/Node.js-i koodistiil
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Peamised konventsioonid:**
-- ESLint konfiguratsioon on näidises 08
-- Prettier koodi vormindamiseks
-- Kasuta kaasaegset ES6+ süntaksit
-- Järgi olemasolevaid mustreid koodibaasis
+**Põhitavad:**
+- Näidises 08 on ESLinti konfiguratsioon
+- Kasuta koodi vormindamiseks Prettierit
+- Kasuta tänapäevast ES6+ süntaksit
+- Järgi koodibaasi olemasolevaid mustreid
 
-## Pull Request'i juhised
+## Tõmbetaotluste juhised
 
-### Kaastöövoog
+### Kaasautorluse töövoog
 
-1. **Fork'i repositoorium** ja loo uus haru `main` harust
-2. **Tee oma muudatused**, järgides koodistiili juhiseid
-3. **Testi põhjalikult**, kasutades ülaltoodud testimisjuhiseid
-4. **Commit'i selgete sõnumitega**, järgides konventsionaalsete commit'ide formaati
-5. **Push'i oma fork'i** ja loo pull request
-6. **Vasta tagasisidele**, mida hooldajad ülevaatuse käigus annavad
+1. **Tee hoidlast haru** ja loo uus haru lähtepunktist `main`
+2. **Tee oma muudatused** järgides koodistiili juhiseid
+3. **Testi põhjalikult** kasutades ülaltoodud testimisjuhiseid
+4. **Lisa selged sissekandeteated** järgides tavapäraste sissekannete vormingut
+5. **Saada muudatused oma harusse** ja loo tõmbetaotlus
+6. **Vasta tagasisidele** mida hooldajad ülevaatuse käigus annavad
 
-### Haru nimetamise konventsioon
+### Harunimede kokkulepe
 
-- `feature/<moodul>-<kirjeldus>` - Uute funktsioonide või sisu jaoks
-- `fix/<moodul>-<kirjeldus>` - Vigade parandamiseks
-- `docs/<kirjeldus>` - Dokumentatsiooni täiustamiseks
-- `refactor/<kirjeldus>` - Koodi refaktoreerimiseks
+- `feature/<module>-<description>` - Uute funktsioonide või sisu jaoks
+- `fix/<module>-<description>` - Veaparanduste jaoks
+- `docs/<description>` - Dokumentatsiooni täiustamiseks
+- `refactor/<description>` - Koodi ümberkorraldamiseks
 
-### Commit'i sõnumi formaat
+### Sissekandeteate vorming
 
-Järgi [Conventional Commits](https://www.conventionalcommits.org/):
+Järgi vormingut [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,7 +356,7 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### Pealkirja formaat
+### Pealkirja vorming
 ```
 [ModuleXX] Brief description of change
 ```
@@ -350,51 +365,51 @@ või
 [Module08/samples/XX] Description for sample changes
 ```
 
-### Käitumisjuhend
+### Käitumiskoodeks
 
-Kõik kaastöötajad peavad järgima [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Palun vaata üle [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) enne kaastööd.
+Kõik kaasautorid peavad järgima [Microsofti avatud lähtekoodi käitumiskoodeksit](https://opensource.microsoft.com/codeofconduct/). Palun tutvu [CODE_OF_CONDUCT.md-failiga](CODE_OF_CONDUCT.md) enne kaasautorlusega alustamist.
 
 ### Enne esitamist
 
-**Sisu muudatuste korral:**
-- Vaata üle kõik muudetud Markdown failid
-- Kontrolli linkide ja piltide toimimist
-- Kontrolli kirjavigu ja grammatikat
+**Sisumuudatuste puhul:**
+- Vaata kõigi muudetud Markdowni failide eelvaadet
+- Kontrolli, et lingid ja pildid töötavad
+- Kontrolli kirjavigu ja grammatikavigu
 
-**Näidiskoodi muudatuste korral (Moodul08/näidised/08):**
+**Näidiskoodi muudatuste puhul (Mooduli 08/näidised/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Python'i näidiste muudatuste korral:**
-- Testi, et näidis töötab edukalt
-- Kontrolli veakäsitlust
-- Veendu ühilduvuses Foundry Local'iga
+**Pythoni näidiste muudatuste puhul:**
+- Testi, et näidis käivitub edukalt
+- Kontrolli, et veakäsitlus töötab
+- Kontrolli ühilduvust Foundry Localiga
 
 ### Ülevaatusprotsess
 
-- Haridussisu muudatused vaadatakse üle täpsuse ja selguse osas
-- Koodinäidised testitakse funktsionaalsuse osas
-- Tõlkeuuendused hallatakse automaatselt GitHub Actions'i poolt
+- Õppematerjalide muudatused vaadatakse üle täpsuse ja selguse suhtes
+- Koodinäidiste funktsionaalsust testitakse
+- GitHub Actions haldab tõlkeuuendusi automaatselt
 
 ## Tõlkesüsteem
 
-**TÄHTIS:** See repositoorium kasutab automaatset tõlget GitHub Actions'i kaudu.
+**TÄHTIS:** See hoidla kasutab automaatset tõlkimist GitHub Actionsi kaudu.
 
-- Tõlked asuvad `/translations/` kataloogis (50+ keelt)
-- Automatiseeritud `co-op-translator.yml` töövoo kaudu
+- Tõlked asuvad kataloogis `/translations/` kataloogis (enam kui 50 keeles)
+- Automatiseeritud töövoo kaudu `co-op-translator.yml` töövoog
 - **ÄRA muuda tõlkefaile käsitsi** - need kirjutatakse üle
-- Muuda ainult ingliskeelseid algfaile juur- ja moodulikataloogides
-- Tõlked genereeritakse automaatselt `main` harule push'imisel
+- Muuda ainult ingliskeelseid lähtefaile juur- ja moodulikataloogides
+- Tõlked luuakse automaatselt pärast tõukamist harusse `main` harusse
 
-## Foundry Local integratsioon
+## Foundry Locali integratsioon
 
-Enamik Moodul08 näidiseid nõuab Microsoft Foundry Local'i käitamist.
+Enamiku mooduli 08 näidiste käitamiseks peab Microsoft Foundry Local töötama.
 
 ### Paigaldamine ja seadistamine
 
-**Paigalda Foundry Local:**
+**Installi Foundry Local:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Paigalda Python SDK:**
+**Installi Pythoni SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local'i käivitamine
+### Foundry Locali käivitamine
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK kasutamine (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local'i valideerimine
+### Foundry Locali kontrollimine
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Keskkonnamuutujad näidiste jaoks
+### Näidiste keskkonnamuutujad
 
 Enamik näidiseid kasutab järgmisi keskkonnamuutujaid:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Märkus**: Kasutades `FoundryLocalManager'it`, haldab SDK automaatselt teenuste avastamist ja mudelite laadimist. Mudeli aliased (näiteks `phi-3.5-mini`) tagavad parima variandi valiku teie riistvara jaoks.
+**Märkus**: Foundry Local SDK 2.5.0 käivitab järeldamise vaikimisi protsessi sees. OpenAI-ga ühilduvat HTTP-d kasutavad näidised peavad valikulise veebiteenuse selgesõnaliselt käivitama ja kasutama teenuse teatatud URL-i. Kataloogi aliased ja saadaval olevad variandid sõltuvad riistvarast ning võivad ajas muutuda. Pythoni pakett on Alpha-olekus; CLI on Preview-olekus.
 
-## Ehitus ja juurutamine
+## Järk ja juurutamine
 
 ### Sisu juurutamine
 
-See repositoorium on peamiselt dokumentatsioon - sisu jaoks pole ehitusprotsessi vaja.
+See hoidla koosneb peamiselt dokumentatsioonist – sisu jaoks pole järk vajalik.
 
-### Näidisrakenduste ehitamine
+### Näidisrakenduste järk
 
-**Electroni rakendus (Moodul08/näidised/08):**
+**Electroni rakendus (Mooduli 08/näidised/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,39 +526,39 @@ npm run dist
 npm run pack
 ```
 
-**Python'i näidised:**
-Ehitusprotsessi pole - näidised käivitatakse otse Python'i tõlgiga.
+**Pythoni näidised:**
+Järku pole vaja – näidiseid käitatakse otse Pythoni interpretaatoriga.
 
 ## Levinud probleemid ja tõrkeotsing
 
-> **Näpunäide**: Vaata [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) teadaolevate probleemide ja lahenduste jaoks.
+> **Nõuanne**: Vaata [GitHubi probleeme](https://github.com/microsoft/edgeai-for-beginners/issues) teadaolevate probleemide ja lahenduste kohta.
 
-### Kriitilised probleemid (blokeerivad)
+### Kriitilised probleemid (Blokeeriv)
 
 #### Foundry Local ei tööta
-**Probleem:** Näidised ebaõnnestuvad ühenduse vigadega
+**Probleem:** Näidised nurjuvad ühenduse vigade tõttu
 
 **Lahendus:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Levinud probleemid (mõõdukad)
+### Levinud probleemid (Mõõdukas)
 
-#### Python'i virtuaalse keskkonna probleemid
+#### Pythoni virtuaalkeskkonna probleemid
 **Probleem:** Mooduli importimise vead
 
 **Lahendus:**
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Electroni ehitusprobleemid
-**Probleem:** npm installimise või ehitamise vead
+#### Electroni järgu probleemid
+**Probleem:** npm install või järgu tõrked
 
 **Lahendus:**
 ```bash
@@ -566,134 +585,136 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Töövoo probleemid (väikesed)
+### Töövoo probleemid (Väike)
 
-#### Tõlkeworkflow konfliktid
-**Probleem:** Tõlke PR konfliktib teie muudatustega
+#### Tõlketöövoo konfliktid
+**Probleem:** Tõlke tõmbetaotlus on sinu muudatustega konfliktis
 
 **Lahendus:**
-- Muuda ainult ingliskeelseid algfaile
-- Lase automaatsel tõlkeworkflow'l tõlked hallata
-- Kui konfliktid tekivad, ühenda `main` oma harusse pärast tõlgete ühendamist
+- Muuda ainult ingliskeelseid lähtefaile
+- Lase tõlgetega tegeleda automaatsel tõlketöövool
+- Konflikti korral liida `main` oma harusse pärast tõlgete liitmist
 
-#### Mudeli allalaadimise vead
-**Probleem:** Foundry Local ei suuda mudeleid alla laadida
+#### Mudelite allalaadimise tõrked
+**Probleem:** Foundry Local ei saa mudeleid alla laadida
 
 **Lahendus:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## Täiendavad ressursid
+## Lisaressursid
 
-### Õppeprogrammid
-- **Algajate programm:** Moodulid 01-02 (7-9 tundi)
-- **Kesktaseme programm:** Moodulid 03-04 (9-11 tundi)
-- **Edasijõudnute programm:** Moodulid 05-07 (12-15 tundi)
-- **Ekspertide programm:** Moodul 08 (8-10 tundi)
-- **Praktiline töötuba:** Töötoa materjalid (6-8 tundi)
+### Õpiteed
+- **Algajate õpitee:** Moodulid 01–02 (7–9 tundi)
+- **Kesktaseme õpitee:** Moodulid 03–04 (9–11 tundi)
+- **Edasijõudnute õpitee:** Moodulid 05–07 (12–15 tundi)
+- **Ekspertide õpitee:** Moodul 08 (8–10 tundi)
+- **Praktiline töötuba:** Töötoa materjalid (6–8 tundi)
 
-### Peamised mooduli sisud
-- **Moodul01:** EdgeAI põhialused ja reaalsed juhtumiuuringud
-- **Moodul02:** Väikeste keelemudelite (SLM) perekonnad ja arhitektuurid
-- **Moodul03:** Kohalikud ja pilvepõhised juurutusstrateegiad
-- **Moodul04:** Mudeli optimeerimine mitme raamistikuga (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Moodul05:** SLMOps - tootmisoperatsioonid
-- **Moodul06:** AI agendid ja funktsioonide kutsumine
-- **Moodul07:** Platvormispetsiifilised rakendused
-- **Moodul08:** Foundry Local tööriistakomplekt 10 põhjaliku näidisega
+### Moodulite põhisisu
+- **Moodul 01:** Servtehisintellekti põhialused ja päriselulised juhtumiuuringud
+- **Moodul 02:** Väikesed keelemudelid (SLM) perekonnad ja arhitektuurid
+- **Moodul 03:** Kohaliku ja pilvepõhise juurutamise strateegiad
+- **Module04:** Mudelide optimeerimine mitme raamistikuga (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps – tootmiskeskkonna toimingud
+- **Module06:** Tehisintellekti agendid ja funktsioonikutse
+- **Module07:** Platvormispetsiifilised teostused
+- **Module08:** Foundry Locali tööriistakomplekt 10 põhjaliku näitega
 
 ### Välised sõltuvused
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Kohalik AI mudeli käitusaeg OpenAI-ühilduva API-ga
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Kohalik tehisintellekti mudelite käituskeskkond OpenAI-ga ühilduva API-ga
   - [Dokumentatsioon](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
-  - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
+  - [JavaScripti SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimeerimisraamistik
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - Mudeli optimeerimise tööriistakomplekt
-- [OpenVINO](https://docs.openvino.ai/) - Inteli optimeerimise tööriistakomplekt
+- [OpenVINO](https://docs.openvino.ai/) - Inteli optimeerimistööriistakomplekt
 
-## Projektispetsiifilised märkused
+## Projektipõhised märkused
 
-### Moodul08 näidisrakendused
+### Module08 näidisrakendused
 
-Repositoorium sisaldab 10 põhjalikku näidisrakendust:
+Hoidla sisaldab 10 põhjalikku näidisrakendust:
 
-1. **01-REST vestluse kiirstart** - Põhiline OpenAI SDK integratsioon
-2. **02-OpenAI SDK integratsioon** - Täiustatud SDK funktsioonid
-3. **03-Mudelite avastamine ja võrdlemine** - Mudelite võrdlustööriistad
-4. **04-Chainlit RAG rakendus** - Otsingupõhine generatsioon
-5. **05-Multi-Agent orkestreerimine** - Põhiline agentide koordineerimine
-6. **06-Mudelid-tööriistadena suunaja** - Nutikas mudelite suunamine
-7. **07-Otsene API klient** - Madala taseme API integratsioon
-8. **08-Windows 11 vestlusrakendus** - Kohalik Electroni töölauarakendus
-9. **09-Täiustatud Multi-Agent süsteem** - Kompleksne agentide orkestreerimine
-10. **10-Valukoja Tööriistade Raamistik** - LangChain/Semantic Kernel integratsioon
+1. **01-REST-vestluse kiirkäivitus** - OpenAI SDK lihtne integreerimine
+2. **02-OpenAI SDK integreerimine** - SDK täiustatud funktsioonid
+3. **03-Mudelite avastamine ja võrdlusnäitajate mõõtmine** - Mudelite võrdlustööriistad
+4. **04-Chainliti RAG-rakendus** - Otsinguga täiendatud genereerimine
+5. **05-Mitme agendi orkestreerimine** - Agentide lihtne koordineerimine
+6. **06-Mudelid tööriistadena suunaja** - Nutikas mudelite suunamine
+7. **07-Otsene API-klient** - Madala taseme API integreerimine
+8. **08-Windows 11 vestlusrakendus** - Algupärane Electroni töölauarakendus
+9. **09-Täiustatud mitme agendi süsteem** - Keerukas agentide orkestreerimine
+10. **10-Foundry Toolsi raamistik** - LangChain/Semantic Kerneli integreerimine
 
-### Töötuba Näidisrakendused
+### Töötoa näidisrakendused
 
-Töötuba sisaldab 6 järjestikust sessiooni praktiliste rakendustega:
+Töötuba sisaldab 6 järjestikust praktiliste teostustega sessiooni:
 
-1. **Sessioon 01** - Vestluse käivitamine koos Foundry Local integratsiooniga
-2. **Sessioon 02** - RAG torujuhtme ja hindamine RAGAS-iga
-3. **Sessioon 03** - Avatud lähtekoodiga mudelite võrdlus
-4. **Sessioon 04** - Mudelite võrdlemine ja valik
+1. **Sessioon 01** - Vestlusrakenduse käivitamine Foundry Locali integreerimisega
+2. **Sessioon 02** - RAG-torujuhe ja hindamine RAGAS-iga
+3. **Sessioon 03** - Avatud lähtekoodiga mudelite võrdlusnäitajate mõõtmine
+4. **Sessioon 04** - Mudelite võrdlemine ja valimine
 5. **Sessioon 05** - Mitme agendi orkestreerimissüsteemid
-6. **Sessioon 06** - Mudelite suunamine ja torujuhtme haldamine
+6. **Sessioon 06** - Mudelite suunamine ja torujuhtmete haldamine
 
-Iga näidis illustreerib erinevaid aspekte serva AI arenduses koos Foundry Localiga.
+Iga näide tutvustab Foundry Localiga servatehisintellekti arendamise eri aspekte.
 
-### Jõudluse kaalutlused
+### Jõudlusega seotud kaalutlused
 
-- SLM-id on optimeeritud serva kasutuselevõtuks (2-16GB RAM)
-- Kohalik järeldamine tagab 50-500ms vastuse ajad
-- Kvantiseerimistehnikad saavutavad 75% suuruse vähendamise 85% jõudluse säilitamisega
-- Reaalajas vestlusvõimalused kohalike mudelitega
+- Väikesed keelemudelid on optimeeritud servaseadmetes juurutamiseks (2–16 GB muutmälu)
+- Kohalik järeldamine annab vastuse 50–500 ms jooksul
+- Kvantimismeetodid vähendavad mudeli mahtu 75%, säilitades 85% jõudlusest
+- Kohalike mudelitega saab pidada vestlusi reaalajas
 
 ### Turvalisus ja privaatsus
 
-- Kogu töötlemine toimub kohapeal - andmeid ei saadeta pilve
-- Sobib privaatsustundlikele rakendustele (tervishoid, rahandus)
-- Vastab andmesuveräänsuse nõuetele
-- Foundry Local töötab täielikult kohalikul riistvaral
+- Kogu töötlemine toimub kohapeal – andmeid pilve ei saadeta
+- Sobib privaatsustundlike rakenduste jaoks (tervishoid, rahandus)
+- Vastab andmete suveräänsuse nõuetele
+- Foundry Local töötab täielikult kohalikus riistvaras
 
 ## Abi saamine
 
 ### Dokumentatsioon
 
-- **Peamine README**: [README.md](README.md) - Repositooriumi ülevaade ja õppejuhised
-- **Õppejuhend**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Õpperessursid ja ajakava
+- **Põhi-README**: [README.md](README.md) - Hoidla ülevaade ja õpiteed
+- **Õppematerjal**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Õppematerjalid ja ajakava
 - **Tugi**: [SUPPORT.md](SUPPORT.md) - Kuidas abi saada
-- **Turvalisus**: [SECURITY.md](SECURITY.md) - Turvalisuse probleemide raporteerimine
+- **Turvalisus**: [SECURITY.md](SECURITY.md) - Turvaprobleemidest teatamine
 
 ### Kogukonna tugi
 
-- **GitHub Issues**: [Teata vigadest või taotle funktsioone](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [Esita küsimusi ja jaga ideid](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Tehnilised probleemid Foundry Localiga](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHubi probleemid**: [Teatage vigadest või esitage funktsioonisoove](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHubi arutelud**: [Esitage küsimusi ja jagage ideid](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Locali probleemid**: [Foundry Locali tehnilised probleemid](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Kontakt
 
-- **Hooldajad**: Vaata [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Turvalisuse probleemid**: Järgi vastutustundlikku avalikustamist [SECURITY.md](SECURITY.md)
-- **Microsofti tugi**: Ettevõtte toe jaoks võtke ühendust Microsofti klienditeenindusega
+- **Haldajad**: Vaadake faili [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Turvaprobleemid**: Järgige vastutustundliku avalikustamise juhiseid failis [SECURITY.md](SECURITY.md)
+- **Microsofti tugi**: Ettevõtetele mõeldud toe saamiseks võtke ühendust Microsofti klienditeenindusega
 
-### Täiendavad ressursid
+### Lisaressursid
 
-- **Microsoft Learn**: [AI ja masinõppe õpperajad](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local Dokumentatsioon**: [Ametlikud dokumendid](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Kogukonna näidised**: Vaata [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) kogukonna panuste jaoks
-
----
-
-**See on hariduslik repositoorium, mis keskendub serva AI arenduse õpetamisele. Peamine panustamise muster on haridusliku sisu täiustamine ja näidisrakenduste lisamine/parendamine, mis illustreerivad serva AI kontseptsioone.**
+- **Microsoft Learn**: [Tehisintellekti ja masinõppe õpiteed](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Foundry Locali dokumentatsioon**: [Ametlik dokumentatsioon](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Kogukonna näited**: Vaadake [GitHubi arutelusid](https://github.com/microsoft/edgeai-for-beginners/discussions) kogukonna panuse kohta
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+**See on õppematerjalide hoidla, mille eesmärk on õpetada servatehisintellekti arendamist. Peamine panustamisviis on õppesisu täiustamine ning/servatehisintellekti kontseptsioone tutvustavate näidisrakenduste lisamine ja täiustamine.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

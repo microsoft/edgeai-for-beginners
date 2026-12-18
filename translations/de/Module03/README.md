@@ -1,74 +1,76 @@
-# Kapitel 03: Bereitstellung von Small Language Models (SLMs)
+# Kapitel 03: Bereitstellung kleiner Sprachmodelle (SLMs)
 
-Dieses umfassende Kapitel beleuchtet den gesamten Lebenszyklus der Bereitstellung von Small Language Models (SLMs), einschließlich theoretischer Grundlagen, praktischer Implementierungsstrategien und produktionsreifer containerisierter Lösungen. Das Kapitel ist in drei aufeinander aufbauende Abschnitte gegliedert, die die Leser von grundlegenden Konzepten bis hin zu fortgeschrittenen Bereitstellungsszenarien führen.
+Dieses umfassende Kapitel beleuchtet den gesamten Lebenszyklus kleiner Sprachmodelle (SLMs) und ihre Bereitstellung. Dabei behandelt es theoretische Grundlagen, praktische Implementierungsstrategien und produktionsreife containerisierte Lösungen. Das Kapitel ist in drei aufeinander aufbauende Abschnitte gegliedert, die Leser von den Grundlagen bis hin zu fortgeschrittenen Bereitstellungsszenarien führen.
 
-## Kapitelstruktur und Lernreise
+## Kapitelstruktur und Lernpfad
 
-### **[Abschnitt 1: Fortgeschrittenes Lernen mit SLMs - Grundlagen und Optimierung](./01.SLMAdvancedLearning.md)**
-Der erste Abschnitt legt die theoretischen Grundlagen für das Verständnis von Small Language Models und deren strategische Bedeutung in Edge-AI-Bereitstellungen. Dieser Abschnitt behandelt:
+### **[Abschnitt 1: Fortgeschrittenes Lernen zu SLMs – Grundlagen und Optimierung](./01.SLMAdvancedLearning.md)**
+Der erste Abschnitt legt die theoretischen Grundlagen für das Verständnis kleiner Sprachmodelle und ihrer strategischen Bedeutung für Edge-KI-Bereitstellungen. Behandelt werden:
 
-- **Parameterklassifizierungsrahmen**: Detaillierte Untersuchung der SLM-Kategorien von Micro SLMs (100M-1,4B Parameter) bis hin zu Medium SLMs (14B-30B Parameter), mit besonderem Fokus auf Modelle wie Phi-4-mini-3.8B, Qwen3-Serie und Google Gemma3, einschließlich Hardwareanforderungen und Speicherbedarfsanalyse für jede Modellklasse
-- **Fortgeschrittene Optimierungstechniken**: Umfassende Darstellung von Quantisierungsmethoden mit Llama.cpp, Microsoft Olive und Apple MLX Frameworks, einschließlich modernster BitNET 1-Bit-Quantisierung mit praktischen Codebeispielen, die Quantisierungspipelines und Benchmarking-Ergebnisse zeigen
-- **Strategien zur Modellbeschaffung**: Tiefgehende Analyse des Hugging Face-Ökosystems und des Azure AI Foundry Model Catalog für unternehmensgerechte SLM-Bereitstellungen, mit Codebeispielen für programmgesteuertes Herunterladen, Validieren und Konvertieren von Modellen
-- **Entwickler-APIs**: Codebeispiele in Python, C++ und C#, die zeigen, wie Modelle geladen, Inferenz durchgeführt und mit beliebten Frameworks wie PyTorch, TensorFlow und ONNX Runtime integriert werden können
+- **Rahmenwerk zur Parameterklassifizierung**: Detaillierte Betrachtung der SLM-Kategorien, von Micro-SLMs (100 Mio.–1,4 Mrd. Parameter) bis hin zu Medium-SLMs (14–30 Mrd. Parameter), mit besonderem Augenmerk auf Modelle wie Phi-4-mini-3.8B, die Qwen3-Reihe und Google Gemma3, einschließlich einer Analyse der Hardwareanforderungen und des Speicherbedarfs für jede Modellklasse
+- **Fortgeschrittene Optimierungstechniken**: Umfassende Behandlung von Quantisierungsmethoden mit den Frameworks Llama.cpp, Microsoft Olive und Apple MLX, einschließlich der hochmodernen 1-Bit-Quantisierung BitNET mit praktischen Codebeispielen zu Quantisierungspipelines und Benchmark-Ergebnissen
+- **Strategien zur Modellbeschaffung**: Detaillierte Analyse des Hugging-Face-Ökosystems und des Azure AI Foundry Model Catalog für die Bereitstellung von SLMs in Unternehmen, mit Codebeispielen für das programmgesteuerte Herunterladen, Validieren und Konvertieren von Modellen
+- **Entwickler-APIs**: Codebeispiele in Python, C++ und C# zeigen, wie Modelle geladen, Inferenzvorgänge ausgeführt und Integrationen mit gängigen Frameworks wie PyTorch, TensorFlow und ONNX Runtime umgesetzt werden
 
-Dieser grundlegende Abschnitt betont die Balance zwischen Betriebseffizienz, Bereitstellungsflexibilität und Kosteneffektivität, die SLMs ideal für Edge-Computing-Szenarien macht, mit praktischen Codebeispielen, die Entwickler direkt in ihren Projekten umsetzen können.
+Dieser Grundlagenabschnitt hebt das Gleichgewicht zwischen betrieblicher Effizienz, flexibler Bereitstellung und Kosteneffektivität hervor, das SLMs ideal für Edge-Computing-Szenarien macht. Er enthält praktische Codebeispiele, die Entwickler direkt in ihren Projekten einsetzen können.
 
-### **[Abschnitt 2: Lokale Bereitstellung - Datenschutzorientierte Lösungen](./02.DeployingSLMinLocalEnv.md)**
-Der zweite Abschnitt geht von der Theorie zur praktischen Umsetzung über und konzentriert sich auf lokale Bereitstellungsstrategien, die Datensouveränität und operative Unabhängigkeit priorisieren. Wichtige Themen sind:
+### **[Abschnitt 2: Bereitstellung in lokalen Umgebungen – Lösungen mit Datenschutz an erster Stelle](./02.DeployingSLMinLocalEnv.md)**
+Der zweite Abschnitt führt von der Theorie zur praktischen Umsetzung und konzentriert sich auf lokale Bereitstellungsstrategien, bei denen Datensouveränität und betriebliche Unabhängigkeit im Vordergrund stehen. Zu den wichtigsten Themen gehören:
 
-- **Ollama Universal Platform**: Umfassende Untersuchung der plattformübergreifenden Bereitstellung mit Schwerpunkt auf entwicklerfreundlichen Workflows, Modelllebenszyklusmanagement und Anpassung durch Modelfiles, einschließlich vollständiger REST-API-Integrationsbeispiele und CLI-Automatisierungsskripte
-- **Microsoft Foundry Local**: Unternehmensgerechte Bereitstellungslösungen mit ONNX-basierter Optimierung, Windows ML-Integration und umfassenden Sicherheitsfunktionen, mit C#- und Python-Codebeispielen für native Anwendungsintegration
-- **Vergleichsanalyse**: Detaillierter Vergleich von Frameworks, einschließlich technischer Architektur, Leistungseigenschaften und Optimierungsrichtlinien für Anwendungsfälle, mit Benchmark-Code zur Bewertung der Inferenzgeschwindigkeit und des Speicherverbrauchs auf verschiedenen Hardwareplattformen
-- **API-Integration**: Beispielanwendungen, die zeigen, wie Webservices, Chat-Anwendungen und Datenverarbeitungspipelines mit lokalen SLM-Bereitstellungen erstellt werden können, mit Codebeispielen in Node.js, Python Flask/FastAPI und ASP.NET Core
-- **Testframeworks**: Automatisierte Testansätze für die Qualitätssicherung von Modellen, einschließlich Unit- und Integrationstestbeispielen für SLM-Implementierungen
+- **Universelle Plattform Ollama**: Umfassende Betrachtung der plattformübergreifenden Bereitstellung mit Schwerpunkt auf entwicklerfreundlichen Arbeitsabläufen, der Verwaltung des Modelllebenszyklus und der Anpassung mithilfe von Modelfiles, einschließlich vollständiger Beispiele zur REST-API-Integration und CLI-Automatisierungsskripten
+- **Microsoft Foundry Local**: Bereitstellungslösungen für Unternehmen mit ONNX-basierter Optimierung, Windows ML-Integration und umfassenden Sicherheitsfunktionen, mit C# und Python-Codebeispielen für die Integration nativer Anwendungen
+- **Vergleichende Analyse**: Detaillierter Framework-Vergleich zu technischer Architektur, Leistungsmerkmalen und Richtlinien zur Optimierung für verschiedene Anwendungsfälle, mit Benchmark-Code zur Bewertung von Inferenzgeschwindigkeit und Speicherverbrauch auf unterschiedlicher Hardware
+- **API-Integration**: Beispielanwendungen, die zeigen, wie sich Webdienste, Chat-Anwendungen und Datenverarbeitungspipelines mit lokal bereitgestellten SLMs erstellen lassen, mit Codebeispielen in Node.js, Python Flask/FastAPI und ASP.NET Core
+- **Test-Frameworks**: Ansätze für automatisierte Tests zur Qualitätssicherung von Modellen, einschließlich Unit- und Integrationstestbeispielen für SLM-Implementierungen
 
-Dieser Abschnitt bietet praktische Anleitungen für Organisationen, die datenschutzfreundliche KI-Lösungen implementieren möchten, während sie die volle Kontrolle über ihre Bereitstellungsumgebung behalten, mit einsatzbereiten Codebeispielen, die Entwickler an ihre spezifischen Anforderungen anpassen können.
+Dieser Abschnitt bietet praktische Anleitungen für Organisationen, die datenschutzfreundliche KI-Lösungen implementieren und dabei die volle Kontrolle über ihre Bereitstellungsumgebung behalten möchten. Die sofort einsatzbereiten Codebeispiele können Entwickler an ihre jeweiligen Anforderungen anpassen.
 
-### **[Abschnitt 3: Containerisierte Cloud-Bereitstellung - Lösungen im Produktionsmaßstab](./03.DeployingSLMinCloud.md)**
-Der letzte Abschnitt gipfelt in fortgeschrittenen containerisierten Bereitstellungsstrategien, wobei Microsofts Phi-4-mini-instruct als Hauptfallstudie dient. Dieser Abschnitt behandelt:
+### **[Abschnitt 3: Containerisierte Cloud-Bereitstellung – Lösungen für den produktiven Einsatz im großen Maßstab](./03.DeployingSLMinCloud.md)**
+Der letzte Abschnitt behandelt fortgeschrittene Strategien für die containerisierte Bereitstellung. Als zentrale Fallstudie dient Microsofts Phi-4-mini-instruct. Behandelt werden:
 
-- **vLLM-Bereitstellung**: Hochleistungsfähige Inferenzoptimierung mit OpenAI-kompatiblen APIs, fortschrittlicher GPU-Beschleunigung und produktionsgerechter Konfiguration, einschließlich vollständiger Dockerfiles, Kubernetes-Manifeste und Parameter für Leistungstuning
-- **Ollama Container Orchestration**: Vereinfachte Bereitstellungsworkflows mit Docker Compose, Modelloptimierungsvarianten und Web-UI-Integration, mit CI/CD-Pipeline-Beispielen für automatisierte Bereitstellung und Tests
-- **ONNX Runtime Implementierung**: Edge-optimierte Bereitstellung mit umfassender Modellkonvertierung, Quantisierungsstrategien und plattformübergreifender Kompatibilität, einschließlich detaillierter Codebeispiele für Modelloptimierung und Bereitstellung
-- **Überwachung & Beobachtbarkeit**: Implementierung von Prometheus/Grafana-Dashboards mit benutzerdefinierten Metriken zur Leistungsüberwachung von SLMs, einschließlich Konfigurationen für Warnungen und Log-Aggregation
-- **Lastverteilung & Skalierung**: Praktische Beispiele für horizontale und vertikale Skalierungsstrategien mit Autoscaling-Konfigurationen basierend auf CPU/GPU-Auslastung und Anforderungsmustern
-- **Sicherheitsverstärkung**: Best Practices für Containersicherheit, einschließlich Privilegienreduktion, Netzwerkrichtlinien und Geheimnisverwaltung für API-Schlüssel und Modellzugriffsberechtigungen
+- **vLLM-Bereitstellung**: Hochleistungsoptimierung der Inferenz mit OpenAI-kompatiblen APIs, fortgeschrittener GPU-Beschleunigung und produktionsreifen Konfigurationen, einschließlich vollständiger Dockerfiles, Kubernetes-Manifeste und Parameter zur Leistungsoptimierung
+- **Containerorchestrierung mit Ollama**: Vereinfachte Bereitstellungsabläufe mit Docker Compose, Varianten zur Modelloptimierung und Web-UI-Integration, mit Beispielen für CI/CD-Pipelines zur automatisierten Bereitstellung und zum Testen
+- **Implementierung mit ONNX Runtime**: Für Edge-Geräte optimierte Bereitstellung mit umfassender Modellkonvertierung, Quantisierungsstrategien und plattformübergreifender Kompatibilität, einschließlich detaillierter Codebeispiele zur Modelloptimierung und Bereitstellung
+- **Lastverteilung und Beobachtbarkeit**: Implementierung von Prometheus/und Grafana-Dashboards mit benutzerdefinierten Metriken zur Überwachung der SLM-Leistung, einschließlich Alarmkonfigurationen und Protokollaggregation
+- **Lastverteilung und Skalierung**: Praktische Beispiele für horizontale und vertikale Skalierungsstrategien mit Autoscaling-Konfigurationen auf Grundlage der CPU-/GPU-Auslastung und Anfragemuster
+- **Sicherheitsoptimierung**: Bewährte Verfahren zur Containersicherheit, darunter die Einschränkung von Berechtigungen, Netzwerkrichtlinien und die Verwaltung von Geheimnissen für API-Schlüssel und Zugangsdaten für den Modellzugriff
 
-Jeder Bereitstellungsansatz wird mit vollständigen Konfigurationsbeispielen, Testverfahren, Produktionsbereitschafts-Checklisten und Infrastructure-as-Code-Vorlagen präsentiert, die Entwickler direkt in ihre Bereitstellungsworkflows integrieren können.
+Jeder Bereitstellungsansatz wird anhand vollständiger Konfigurationsbeispiele, Testverfahren, Checklisten zur Produktionsreife und Infrastructure-as-Code-Vorlagen vorgestellt, die Entwickler direkt in ihre Bereitstellungsabläufe übernehmen können.
 
-## Wichtige Lernergebnisse
+## Zentrale Lernergebnisse
 
-Nach Abschluss dieses Kapitels werden die Leser folgende Fähigkeiten beherrschen:
+Nach Abschluss dieses Kapitels können Leser:
 
-1. **Strategische Modellauswahl**: Verständnis der Parametergrenzen und Auswahl geeigneter SLMs basierend auf Ressourcenbeschränkungen und Leistungsanforderungen
-2. **Optimierungsbeherrschung**: Implementierung fortgeschrittener Quantisierungstechniken über verschiedene Frameworks hinweg, um ein optimales Gleichgewicht zwischen Leistung und Effizienz zu erreichen
-3. **Bereitstellungsflexibilität**: Auswahl zwischen lokalen datenschutzorientierten Lösungen und skalierbaren containerisierten Bereitstellungen basierend auf den Bedürfnissen der Organisation
-4. **Produktionsbereitschaft**: Konfiguration von Überwachungs-, Sicherheits- und Skalierungssystemen für unternehmensgerechte SLM-Bereitstellungen
+1. **Strategische Modellauswahl**: Parametergrenzen verstehen und geeignete SLMs anhand von Ressourcenbeschränkungen und Leistungsanforderungen auswählen
+2. **Souveräner Umgang mit Optimierung**: Fortgeschrittene Quantisierungstechniken in verschiedenen Frameworks implementieren, um ein optimales Gleichgewicht zwischen Leistung und Effizienz zu erzielen
+3. **Flexible Bereitstellung**: Je nach Anforderungen der Organisation zwischen lokalen, datenschutzorientierten Lösungen und skalierbaren containerisierten Bereitstellungen wählen
+4. **Produktionsreife**: Überwachungs-, Sicherheits- und Skalierungssysteme für die unternehmensgerechte Bereitstellung von SLMs konfigurieren
 
-## Praktischer Fokus und Anwendungen aus der Praxis
+## Praxisorientierung und Anwendungen aus der realen Welt
 
-Das Kapitel behält durchgehend eine starke praktische Orientierung bei und bietet:
+Das Kapitel ist durchgehend stark praxisorientiert und umfasst:
 
-- **Praxisnahe Beispiele**: Vollständige Konfigurationsdateien, API-Testverfahren und Bereitstellungsskripte
+- **Praktische Beispiele**: Vollständige Konfigurationsdateien, Verfahren zum Testen von APIs und Bereitstellungsskripte
 - **Leistungsbenchmarking**: Detaillierte Vergleiche von Inferenzgeschwindigkeit, Speicherverbrauch und Ressourcenanforderungen
-- **Sicherheitsüberlegungen**: Sicherheitspraktiken auf Unternehmensniveau, Compliance-Rahmenwerke und Strategien zum Schutz von Daten
-- **Best Practices**: Produktionsbewährte Richtlinien für Überwachung, Skalierung und Wartung
+- **Sicherheitsaspekte**: Sicherheitspraktiken für Unternehmen, Compliance-Rahmenwerke und Strategien zum Datenschutz
+- **Bewährte Verfahren**: In der Produktion bewährte Richtlinien für Überwachung, Skalierung und Wartung
 
-## Zukunftsorientierte Perspektive
+## Blick in die Zukunft
 
-Das Kapitel schließt mit zukunftsweisenden Einblicken in aufkommende Trends, darunter:
+Das Kapitel schließt mit einem Ausblick auf neue Trends, darunter:
 
-- Fortschrittliche Modellarchitekturen mit verbesserten Effizienzverhältnissen
-- Tiefere Hardwareintegration mit spezialisierten KI-Beschleunigern
+- Fortgeschrittene Modellarchitekturen mit verbesserten Effizienzverhältnissen
+- Engere Hardwareintegration mit spezialisierten KI-Beschleunigern
 - Weiterentwicklung des Ökosystems hin zu Standardisierung und Interoperabilität
-- Muster der Unternehmensadoption, die durch Datenschutz- und Compliance-Anforderungen vorangetrieben werden
+- Muster der Einführung in Unternehmen, angetrieben durch Datenschutz- und Compliance-Anforderungen
 
-Dieser umfassende Ansatz stellt sicher, dass die Leser sowohl aktuelle Herausforderungen bei der SLM-Bereitstellung als auch zukünftige technologische Entwicklungen meistern können, um fundierte Entscheidungen zu treffen, die mit ihren spezifischen organisatorischen Anforderungen und Einschränkungen übereinstimmen.
+Dieser umfassende Ansatz stellt sicher, dass Leser sowohl für aktuelle Herausforderungen bei der Bereitstellung von SLMs als auch für zukünftige technologische Entwicklungen gut gerüstet sind. So können sie fundierte Entscheidungen treffen, die zu den spezifischen Anforderungen und Rahmenbedingungen ihrer Organisation passen.
 
-Das Kapitel dient sowohl als praktischer Leitfaden für die sofortige Umsetzung als auch als strategische Ressource für die langfristige Planung der KI-Bereitstellung und betont die kritische Balance zwischen Fähigkeit, Effizienz und operativer Exzellenz, die erfolgreiche SLM-Bereitstellungen auszeichnet.
+Das Kapitel dient sowohl als praktische Anleitung für die sofortige Umsetzung als auch als strategische Ressource für die langfristige Planung von KI-Bereitstellungen. Es betont das entscheidende Gleichgewicht zwischen Leistungsfähigkeit, Effizienz und betrieblicher Exzellenz, das erfolgreiche SLM-Bereitstellungen auszeichnet.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

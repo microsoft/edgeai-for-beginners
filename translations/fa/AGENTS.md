@@ -1,36 +1,36 @@
 # AGENTS.md
 
-> **راهنمای توسعه‌دهندگان برای مشارکت در EdgeAI برای مبتدیان**
+> **راهنمای توسعه‌دهندگان برای مشارکت در EdgeAI for Beginners**
 > 
-> این سند اطلاعات جامعی برای توسعه‌دهندگان، عوامل هوش مصنوعی و مشارکت‌کنندگان در این مخزن ارائه می‌دهد. شامل تنظیمات، جریان‌های کاری توسعه، تست و بهترین شیوه‌ها است.
+> این سند اطلاعات جامعی برای توسعه‌دهندگان، عامل‌های هوش مصنوعی و مشارکت‌کنندگانی ارائه می‌دهد که با این مخزن کار می‌کنند. این اطلاعات شامل راه‌اندازی، گردش‌کارهای توسعه، آزمایش و بهترین روش‌هاست.
 > 
-> **آخرین به‌روزرسانی**: 30 اکتبر 2025 | **نسخه سند**: 3.0
+> **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶ | **نسخه سند**: 3.1
 
 ## فهرست مطالب
 
-- [نمای کلی پروژه](../..)
-- [ساختار مخزن](../..)
-- [پیش‌نیازها](../..)
-- [دستورات تنظیم](../..)
-- [جریان کاری توسعه](../..)
-- [دستورالعمل‌های تست](../..)
-- [راهنمای سبک کدنویسی](../..)
-- [راهنمای درخواست‌های کشش](../..)
-- [سیستم ترجمه](../..)
-- [ادغام محلی Foundry](../..)
-- [ساخت و استقرار](../..)
-- [مشکلات رایج و رفع اشکال](../..)
-- [منابع اضافی](../..)
-- [یادداشت‌های خاص پروژه](../..)
-- [دریافت کمک](../..)
+- [نمای کلی پروژه](#project-overview)
+- [ساختار مخزن](#repository-structure)
+- [پیش‌نیازها](#prerequisites)
+- [دستورهای راه‌اندازی](#setup-commands)
+- [گردش‌کار توسعه](#development-workflow)
+- [دستورالعمل‌های آزمایش](#testing-instructions)
+- [راهنمای سبک کدنویسی](#code-style-guidelines)
+- [راهنمای درخواست ادغام](#pull-request-guidelines)
+- [سامانه ترجمه](#translation-system)
+- [یکپارچه‌سازی Foundry Local](#foundry-local-integration)
+- [ساخت و استقرار](#build-and-deployment)
+- [مسائل رایج و عیب‌یابی](#common-issues-and-troubleshooting)
+- [منابع بیشتر](#additional-resources)
+- [یادداشت‌های ویژه پروژه](#project-specific-notes)
+- [دریافت راهنمایی](#getting-help)
 
 ## نمای کلی پروژه
 
-EdgeAI برای مبتدیان یک مخزن آموزشی جامع است که توسعه هوش مصنوعی لبه‌ای با مدل‌های زبان کوچک (SLM) را آموزش می‌دهد. این دوره شامل اصول EdgeAI، استقرار مدل، تکنیک‌های بهینه‌سازی و پیاده‌سازی‌های آماده تولید با استفاده از Microsoft Foundry Local و چارچوب‌های مختلف هوش مصنوعی است.
+EdgeAI for Beginners مخزنی آموزشی و جامع است که توسعه هوش مصنوعی لبه‌ای با مدل‌های زبانی کوچک را آموزش می‌دهد (SLMها). این دوره مبانی EdgeAI، استقرار مدل، روش‌های بهینه‌سازی و پیاده‌سازی‌های آماده برای محیط تولید را با استفاده از Microsoft Foundry Local و چارچوب‌های مختلف هوش مصنوعی پوشش می‌دهد.
 
 **فناوری‌های کلیدی:**
-- Python 3.8+ (زبان اصلی برای نمونه‌های AI/ML)
-- .NET C# (نمونه‌های AI/ML)
+- Python 3.8+ برای نمونه‌های عمومی؛ Python 3.11+ برای نمونه‌های Foundry Local SDK
+- .NET C# (هوش مصنوعی/نمونه‌های ML)
 - JavaScript/Node.js با Electron (برای برنامه‌های دسکتاپ)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
@@ -39,7 +39,7 @@ EdgeAI برای مبتدیان یک مخزن آموزشی جامع است که �
 - چارچوب‌های هوش مصنوعی: LangChain، Semantic Kernel، Chainlit
 - بهینه‌سازی مدل: Llama.cpp، Microsoft Olive، OpenVINO، Apple MLX
 
-**نوع مخزن:** مخزن محتوای آموزشی با 8 ماژول و 10 نمونه برنامه جامع
+**نوع مخزن:** مخزن محتوای آموزشی با ۸ ماژول و ۱۰ برنامه نمونه جامع
 
 **معماری:** مسیر یادگیری چندماژوله با نمونه‌های عملی که الگوهای استقرار هوش مصنوعی لبه‌ای را نشان می‌دهند
 
@@ -68,36 +68,36 @@ edgeai-for-beginners/
 
 ## پیش‌نیازها
 
-### ابزارهای مورد نیاز
+### ابزارهای موردنیاز
 
-- **Python 3.8+** - برای نمونه‌ها و نوت‌بوک‌های AI/ML
+- **Python 3.11+** - برای نمونه‌های Foundry Local SDK 2.5.0؛ مثال‌های دیگر ممکن است پیش‌نیازهای خاص خود را داشته باشند
 - **Node.js 16+** - برای برنامه نمونه Electron
 - **Git** - برای کنترل نسخه
-- **Microsoft Foundry Local** - برای اجرای مدل‌های هوش مصنوعی به صورت محلی
+- **Microsoft Foundry Local** - برای اجرای محلی مدل‌های هوش مصنوعی
 
 ### ابزارهای پیشنهادی
 
-- **Visual Studio Code** - با افزونه‌های Python، Jupyter و Pylance
-- **Windows Terminal** - برای تجربه بهتر خط فرمان (کاربران ویندوز)
-- **Docker** - برای توسعه کانتینری (اختیاری)
+- **Visual Studio Code** - به‌همراه افزونه‌های Python، Jupyter و Pylance
+- **Windows Terminal** - برای تجربه بهتر کار با خط فرمان (کاربران Windows)
+- **Docker** - برای توسعه مبتنی بر کانتینر (اختیاری)
 
 ### نیازمندی‌های سیستم
 
-- **RAM**: حداقل 8 گیگابایت، 16 گیگابایت یا بیشتر برای سناریوهای چندمدلی توصیه می‌شود
-- **فضای ذخیره‌سازی**: حداقل 10 گیگابایت فضای آزاد برای مدل‌ها و وابستگی‌ها
+- **RAM**: حداقل 8GB؛ برای سناریوهای چندمدلی، 16GB یا بیشتر توصیه می‌شود
+- **فضای ذخیره‌سازی**: بیش از 10GB فضای خالی برای مدل‌ها و وابستگی‌ها
 - **سیستم‌عامل**: Windows 10/11، macOS 11+ یا Linux (Ubuntu 20.04+)
-- **سخت‌افزار**: پردازنده با پشتیبانی از AVX2؛ GPU (CUDA، Qualcomm NPU) اختیاری اما توصیه‌شده
+- **سخت‌افزار**: CPU با پشتیبانی از AVX2؛ GPU (CUDA، Qualcomm NPU) اختیاری، اما توصیه‌شده
 
-### پیش‌نیازهای دانش
+### پیش‌نیازهای دانشی
 
-- درک پایه‌ای از برنامه‌نویسی Python
+- آشنایی مقدماتی با برنامه‌نویسی Python
 - آشنایی با رابط‌های خط فرمان
-- درک مفاهیم AI/ML (برای توسعه نمونه‌ها)
-- جریان‌های کاری Git و فرآیندهای درخواست کشش
+- آشنایی با مفاهیم هوش مصنوعی/ML (برای توسعه نمونه‌ها)
+- گردش‌کارهای Git و فرایندهای درخواست ادغام
 
-## دستورات تنظیم
+## دستورهای راه‌اندازی
 
-### تنظیم مخزن
+### راه‌اندازی مخزن
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### تنظیم نمونه‌های Python (ماژول08 و نمونه‌های کارگاهی)
+### راه‌اندازی نمونه‌های Python (نمونه‌های Module08 و Workshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### تنظیم نمونه‌های Node.js (نمونه 08 - برنامه چت ویندوز)
+### راه‌اندازی نمونه‌های Node.js (نمونه 08 - برنامه گفت‌وگوی Windows)
 
 ```bash
 cd Module08/samples/08
@@ -145,49 +145,64 @@ npm run build
 npm run dist
 ```
 
-### تنظیم Foundry Local
+### راه‌اندازی Foundry Local
 
-Foundry Local برای اجرای نمونه‌ها مورد نیاز است. از مخزن رسمی دانلود و نصب کنید:
+برای اجرای نمونه‌ها به Foundry Local نیاز است. آن را از مخزن رسمی دریافت و نصب کنید:
 
 **نصب:**
-- **ویندوز**: `winget install Microsoft.FoundryLocal`
+- **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **دستی**: دانلود از [صفحه انتشار](https://github.com/microsoft/Foundry-Local/releases)
+- **دستی**: دریافت از [صفحه انتشارها](https://github.com/microsoft/Foundry-Local/releases)
 
 **شروع سریع:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**توجه**: Foundry Local به طور خودکار بهترین نوع مدل را برای سخت‌افزار شما انتخاب می‌کند (GPU CUDA، NPU Qualcomm یا CPU).
+**یادداشت**: Foundry Local به‌طور خودکار بهترین گونه مدل را برای سخت‌افزار شما انتخاب می‌کند (GPU با CUDA، Qualcomm NPU یا CPU).
 
-## جریان کاری توسعه
+### وضعیت GA و راهنمای API
+
+- Microsoft اعلام کرد Foundry Local به‌طور عمومی در دسترس است، اما نباید فرض کنید همه SDKها یا ابزارها چرخه عمر یکسانی دارند. در تاریخ 2026-12-13، جدیدترین بسته Python، `foundry-local-sdk` 2.5.0، در PyPI با وضعیت Alpha طبقه‌بندی شده است؛ بسته قدیمی‌تر 1.2.4 نیز Alpha طبقه‌بندی شده است. برای این نمونه‌ها از بسته تثبیت‌شده 2.5.0 استفاده کنید، اما API آن برای Python را تا زمانی که فراداده رسمی بسته نسخه‌ای با وضعیت GA را مشخص کند، Alpha توصیف کنید.
+- رابط خط فرمان Foundry Local در Microsoft Learn در وضعیت Preview است. آخرین نسخه رابط خط فرمان `cli-preview-0.14.0`است؛ دستورالعمل‌های CLI را Preview توصیف کنید، نه GA.
+- مثال‌های ابری Azure این دوره از API سازگار با OpenAI نسخه v1 سرویس Microsoft Foundry Models که به‌طور عمومی در دسترس است استفاده می‌کنند. نشانی پایه را روی `<resource-endpoint>/openai/v1/`تنظیم کنید؛ پارامتر تاریخ‌دار `api-version` را اضافه نکنید. این دوره در حال حاضر از `azure-ai-projects`استفاده نمی‌کند؛ بنابراین آن را به‌عنوان وابستگیِ بدون استفاده اضافه نکنید.
+- حداقل نسخه کلاینت OpenAI برای Python در محیط‌های دوره `3.68.0`است. این حداقل نسخه را در فایل‌های requirements و سلول‌های نصب نوت‌بوک هماهنگ نگه دارید.
+
+مراجع رسمی وضعیت:
+
+- [اعلامیه GA برای Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK در PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [مرجع CLI برای Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [چرخه عمر API نسخه v1 سرویس Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK در PyPI](https://pypi.org/project/openai/)
+
+## گردش‌کار توسعه
 
 ### توسعه محتوا
 
-این مخزن عمدتاً شامل **محتوای آموزشی Markdown** است. هنگام ایجاد تغییرات:
+این مخزن عمدتاً شامل محتوای **آموزشی Markdown**. است. هنگام ایجاد تغییر:
 
-1. فایل‌های `.md` را در دایرکتوری‌های ماژول مناسب ویرایش کنید
-2. الگوهای قالب‌بندی موجود را دنبال کنید
-3. اطمینان حاصل کنید که نمونه‌های کد دقیق و تست‌شده هستند
-4. در صورت لزوم محتوای ترجمه‌شده مربوطه را به‌روزرسانی کنید (یا اجازه دهید اتوماسیون این کار را انجام دهد)
+1. فایل‌های `.md` مربوط به پوشه‌های ماژول مناسب را ویرایش کنید
+2. از الگوهای قالب‌بندی موجود پیروی کنید
+3. از دقیق و آزمایش‌شده بودن نمونه‌های کد اطمینان حاصل کنید
+4. در صورت لزوم، محتوای ترجمه‌شده متناظر را به‌روزرسانی کنید (یا اجازه دهید خودکارسازی این کار را انجام دهد)
 
 ### توسعه برنامه نمونه
 
-برای نمونه‌های Python ماژول08 (نمونه‌های 01-07، 09-10):
+برای نمونه‌های Python در Module08 (نمونه‌های 01 تا 07 و 09 تا 10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-برای نمونه‌های کارگاهی Python:
+برای نمونه‌های Python در Workshop:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
@@ -199,9 +214,9 @@ cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### تست برنامه‌های نمونه
+### آزمایش برنامه‌های نمونه
 
-نمونه‌های Python تست‌های خودکار ندارند اما می‌توان با اجرای آن‌ها اعتبارسنجی کرد:
+نمونه‌های Python آزمون خودکاری ندارند، اما می‌توانید با اجرای آن‌ها اعتبارسنجی‌شان کنید:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-نمونه Electron دارای زیرساخت تست است:
+نمونه Electron زیرساخت آزمایش دارد:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## دستورالعمل‌های تست
+## دستورالعمل‌های آزمایش
 
 ### اعتبارسنجی محتوا
 
-مخزن از جریان‌های کاری ترجمه خودکار استفاده می‌کند. برای ترجمه‌ها نیازی به تست دستی نیست.
+این مخزن از گردش‌کارهای خودکار ترجمه استفاده می‌کند. برای ترجمه‌ها نیازی به آزمایش دستی نیست.
 
 **اعتبارسنجی دستی برای تغییرات محتوا:**
-1. رندر Markdown را با پیش‌نمایش فایل‌های `.md` بررسی کنید
-2. اطمینان حاصل کنید که همه لینک‌ها به اهداف معتبر اشاره دارند
-3. هر قطعه کد موجود در مستندات را تست کنید
-4. بررسی کنید که تصاویر به درستی بارگذاری شوند
+1. با پیش‌نمایش، نحوه نمایش Markdown را بررسی کنید `.md` فایل‌ها
+2. مطمئن شوید همه پیوندها به مقصدهای معتبر اشاره می‌کنند
+3. هر قطعه کدی را که در مستندات آمده است آزمایش کنید
+4. بررسی کنید که تصاویر به‌درستی بارگذاری می‌شوند
 
-### تست برنامه‌های نمونه
+### آزمایش برنامه نمونه
 
-**Module08/samples/08 (برنامه Electron) دارای تست جامع است:**
+**نمونه‌های/Module08/08 (برنامه Electron) دارای مجموعه آزمون جامع است:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**نمونه‌های Python باید به صورت دستی تست شوند:**
+**نمونه‌های Python باید به‌صورت دستی آزمایش شوند:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -274,21 +289,21 @@ python test_samples.py      # Run smoke tests
 
 ### محتوای Markdown
 
-- از سلسله‌مراتب عنوان ثابت استفاده کنید (# برای عنوان، ## برای بخش‌های اصلی، ### برای زیرمجموعه‌ها)
-- بلوک‌های کد را با مشخص‌کننده زبان درج کنید: ```python, ```bash, ```javascript
-- قالب‌بندی موجود برای جداول، لیست‌ها و تأکید را دنبال کنید
-- خطوط را خوانا نگه دارید (هدف ~80-100 کاراکتر، اما سخت‌گیرانه نیست)
-- از لینک‌های نسبی برای ارجاعات داخلی استفاده کنید
+- از سلسله‌مراتب یکسان برای عنوان‌ها استفاده کنید (# برای عنوان، ## برای بخش‌های اصلی، ### برای زیربخش‌ها)
+- بلوک‌های کد را همراه با مشخص‌کننده زبان درج کنید: ```python, ```bash، ```javascript
+- قالب‌بندی موجود برای جدول‌ها، فهرست‌ها و تأکیدها را رعایت کنید
+- خطوط را خوانا نگه دارید (هدف‌گذاری کنید روی ~۸۰ تا ۱۰۰ نویسه، اما این مقدار الزامی نیست)
+- برای ارجاع‌های داخلی از پیوندهای نسبی استفاده کنید
 
 ### سبک کدنویسی Python
 
-- از کنوانسیون‌های PEP 8 پیروی کنید
-- در صورت امکان از نوع‌دهی استفاده کنید
-- برای توابع و کلاس‌ها توضیحات اضافه کنید
-- از نام‌های متغیر معنادار استفاده کنید
+- از قراردادهای PEP 8 پیروی کنید
+- در صورت لزوم از type hint استفاده کنید
+- برای توابع و کلاس‌ها docstring بنویسید
+- از نام‌های معنادار برای متغیرها استفاده کنید
 - توابع را متمرکز و مختصر نگه دارید
 
-### سبک کدنویسی JavaScript/Node.js
+### سبک کدنویسی/JavaScript و Node.js
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**کنوانسیون‌های کلیدی:**
+**قراردادهای کلیدی:**
 - پیکربندی ESLint در نمونه 08 ارائه شده است
-- Prettier برای قالب‌بندی کد
-- از سینتکس مدرن ES6+ استفاده کنید
-- الگوهای موجود در کدبیس را دنبال کنید
+- برای قالب‌بندی کد از Prettier استفاده کنید
+- از دستور زبان مدرن ES6+ استفاده کنید
+- از الگوهای موجود در کدبیس پیروی کنید
 
-## راهنمای درخواست‌های کشش
+## راهنمای درخواست ادغام
 
-### جریان کاری مشارکت
+### گردش‌کار مشارکت
 
-1. **مخزن را فورک کنید** و یک شاخه جدید از `main` ایجاد کنید
-2. **تغییرات خود را اعمال کنید** با پیروی از راهنمای سبک کدنویسی
-3. **به طور کامل تست کنید** با استفاده از دستورالعمل‌های تست بالا
-4. **با پیام‌های واضح کامیت کنید** با فرمت کامیت‌های متعارف
-5. **به فورک خود پوش کنید** و یک درخواست کشش ایجاد کنید
-6. **به بازخوردها پاسخ دهید** از سوی نگهدارندگان در طول بررسی
+1. **از مخزن فورک بگیرید** و یک شاخه جدید از `main`
+2. **تغییرات خود را اعمال کنید** و از راهنمای سبک کدنویسی پیروی کنید
+3. **به‌طور کامل آزمایش کنید** و از دستورالعمل‌های آزمایش بالا پیروی کنید
+4. **با پیام‌های روشن commit کنید** و از قالب Conventional Commits پیروی کنید
+5. **تغییرات را به فورک خود push کنید** و یک درخواست ادغام ایجاد کنید
+6. **به بازخوردها پاسخ دهید** که نگه‌دارندگان هنگام بازبینی ارائه می‌کنند
 
-### کنوانسیون نام‌گذاری شاخه‌ها
+### قرارداد نام‌گذاری شاخه‌ها
 
-- `feature/<module>-<description>` - برای ویژگی‌ها یا محتواهای جدید
-- `fix/<module>-<description>` - برای رفع اشکالات
+- `feature/<module>-<description>` - برای قابلیت‌ها یا محتوای جدید
+- `fix/<module>-<description>` - برای رفع اشکال
 - `docs/<description>` - برای بهبود مستندات
-- `refactor/<description>` - برای بازسازی کد
+- `refactor/<description>` - برای بازآرایی کد
 
-### فرمت پیام کامیت
+### قالب پیام commit
 
-از [کامیت‌های متعارف](https://www.conventionalcommits.org/) پیروی کنید:
+از [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -334,65 +349,65 @@ npm run format      # Format with Prettier
 [optional footer]
 ```
 
-**نمونه‌ها:**
+**پیروی کنید. نمونه‌ها:**
 ```
 feat(Module08): add intent-based routing notebook
 docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### فرمت عنوان
+### قالب عنوان
 ```
 [ModuleXX] Brief description of change
 ```
-or
+یا
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### کد اخلاقی
+### آیین‌نامه رفتاری
 
-تمام مشارکت‌کنندگان باید از [کد اخلاقی منبع باز مایکروسافت](https://opensource.microsoft.com/codeofconduct/) پیروی کنند. لطفاً قبل از مشارکت [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) را مرور کنید.
+همه مشارکت‌کنندگان باید از [آیین‌نامه رفتاری متن‌باز Microsoft](https://opensource.microsoft.com/codeofconduct/)پیروی کنند. لطفاً [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) را پیش از مشارکت مطالعه کنید.
 
-### قبل از ارسال
+### پیش از ارسال
 
 **برای تغییرات محتوا:**
-- تمام فایل‌های Markdown اصلاح‌شده را پیش‌نمایش کنید
-- لینک‌ها و تصاویر را بررسی کنید
-- خطاهای تایپی و گرامری را بررسی کنید
+- پیش‌نمایش همه فایل‌های Markdown تغییریافته
+- عملکرد پیوندها و تصاویر را بررسی کنید
+- غلط‌های املایی و خطاهای دستوری را بررسی کنید
 
-**برای تغییرات کد نمونه (Module08/samples/08):**
+**برای تغییرات کد نمونه (نمونه‌های/Module08/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **برای تغییرات نمونه‌های Python:**
-- بررسی کنید که نمونه به درستی اجرا شود
-- اطمینان حاصل کنید که مدیریت خطا کار می‌کند
+- با موفقیت اجرا شدن نمونه را آزمایش کنید
+- عملکرد مدیریت خطا را بررسی کنید
 - سازگاری با Foundry Local را بررسی کنید
 
-### فرآیند بررسی
+### فرایند بازبینی
 
-- تغییرات محتوای آموزشی از نظر دقت و وضوح بررسی می‌شوند
-- نمونه‌های کد از نظر عملکرد تست می‌شوند
-- به‌روزرسانی‌های ترجمه به‌طور خودکار توسط GitHub Actions مدیریت می‌شوند
+- تغییرات محتوای آموزشی از نظر دقت و وضوح بازبینی می‌شوند
+- عملکرد نمونه‌های کد آزمایش می‌شود
+- به‌روزرسانی‌های ترجمه به‌طور خودکار توسط GitHub Actions انجام می‌شوند
 
-## سیستم ترجمه
+## سامانه ترجمه
 
-**مهم:** این مخزن از ترجمه خودکار از طریق GitHub Actions استفاده می‌کند.
+**مهم:** این مخزن از ترجمه خودکار با GitHub Actions استفاده می‌کند.
 
-- ترجمه‌ها در دایرکتوری `/translations/` (50+ زبان) قرار دارند
-- به‌طور خودکار از طریق جریان کاری `co-op-translator.yml` انجام می‌شود
-- **فایل‌های ترجمه را به صورت دستی ویرایش نکنید** - آنها بازنویسی خواهند شد
-- فقط فایل‌های منبع انگلیسی را در دایرکتوری‌های ریشه و ماژول ویرایش کنید
-- ترجمه‌ها به‌طور خودکار با هر پوش به شاخه `main` ایجاد می‌شوند
+- ترجمه‌ها در پوشه `/translations/` قرار دارند (به بیش از ۵۰ زبان)
+- به‌طور خودکار از طریق گردش‌کار `co-op-translator.yml` انجام می‌شوند
+- **فایل‌های ترجمه را به‌صورت دستی ویرایش نکنید** - این فایل‌ها بازنویسی خواهند شد
+- فقط فایل‌های منبع انگلیسی را در پوشه اصلی و پوشه‌های ماژول ویرایش کنید
+- ترجمه‌ها هنگام push به شاخه `main` به‌طور خودکار تولید می‌شوند
 
-## ادغام محلی Foundry
+## یکپارچه‌سازی Foundry Local
 
-بیشتر نمونه‌های ماژول08 نیاز به اجرای Microsoft Foundry Local دارند.
+برای اجرای بیشتر نمونه‌های Module08 باید Microsoft Foundry Local در حال اجرا باشد.
 
-### نصب و تنظیم
+### نصب و راه‌اندازی
 
 **نصب Foundry Local:**
 ```bash
@@ -406,59 +421,60 @@ brew install foundrylocal
 
 **نصب Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### شروع Foundry Local
+### راه‌اندازی Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### استفاده از SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### اعتبارسنجی Foundry Local
+### تأیید اجرای Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### متغیرهای محیطی برای نمونه‌ها
@@ -466,31 +482,34 @@ curl http://localhost:<port>/v1/models
 بیشتر نمونه‌ها از این متغیرهای محیطی استفاده می‌کنند:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**توجه**: هنگام استفاده از `FoundryLocalManager`، SDK به‌طور خودکار کشف سرویس و بارگذاری مدل را مدیریت می‌کند. نام مستعار مدل‌ها (مانند `phi-3.5-mini`) بهترین نوع را برای سخت‌افزار شما تضمین می‌کند.
+**یادداشت**: Foundry Local SDK 2.5.0 به‌طور پیش‌فرض استنتاج را در همان فرایند اجرا می‌کند. نمونه‌هایی که از HTTP سازگار با OpenAI استفاده می‌کنند باید سرویس وب اختیاری را صریحاً راه‌اندازی و از نشانی گزارش‌شده آن استفاده کنند. نام‌های مستعار کاتالوگ و گونه‌های دردسترس به سخت‌افزار وابسته‌اند و ممکن است با گذشت زمان تغییر کنند. بسته Python در رده Alpha طبقه‌بندی شده است؛ CLI در وضعیت Preview است.
 
 ## ساخت و استقرار
 
 ### استقرار محتوا
 
-این مخزن عمدتاً مستندات است - فرآیند ساخت برای محتوا مورد نیاز نیست.
+این مخزن در درجه نخست مستندات است؛ برای محتوا نیازی به فرایند ساخت نیست.
 
 ### ساخت برنامه نمونه
 
-**برنامه Electron (Module08/samples/08):**
+**برنامه Electron (نمونه‌های/Module08/08):**
 ```bash
 cd Module08/samples/08
 
@@ -508,39 +527,39 @@ npm run pack
 ```
 
 **نمونه‌های Python:**
-فرآیند ساخت ندارد - نمونه‌ها مستقیماً با مفسر Python اجرا می‌شوند.
+فرایند ساختی وجود ندارد؛ نمونه‌ها مستقیماً با مفسر Python اجرا می‌شوند.
 
-## مشکلات رایج و رفع اشکال
+## مسائل رایج و عیب‌یابی
 
-> **نکته**: مشکلات شناخته‌شده و راه‌حل‌ها را در [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) بررسی کنید.
+> **نکته**: برای مشکلات و راه‌حل‌های شناخته‌شده، [مسائل GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) را بررسی کنید.
 
-### مشکلات بحرانی (مسدودکننده)
+### مسائل بحرانی (مسدودکننده)
 
-#### Foundry Local اجرا نمی‌شود
-**مشکل:** نمونه‌ها با خطاهای اتصال شکست می‌خورند
+#### Foundry Local در حال اجرا نیست
+**مسئله:** نمونه‌ها با خطای اتصال مواجه می‌شوند
 
 **راه‌حل:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### مشکلات رایج (متوسط)
+### مسائل رایج (متوسط)
 
 #### مشکلات محیط مجازی Python
-**مشکل:** خطاهای وارد کردن ماژول
+**مسئله:** خطاهای واردکردن ماژول
 
 **راه‌حل:**
 ```bash
@@ -555,7 +574,7 @@ pip install -r requirements.txt
 ```
 
 #### مشکلات ساخت Electron
-**مشکل:** شکست نصب npm یا ساخت
+**مسئله:** خطاهای npm install یا ساخت
 
 **راه‌حل:**
 ```bash
@@ -566,134 +585,136 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### مشکلات جریان کاری (جزئی)
+### مشکلات گردش‌کار (جزئی)
 
-#### تعارض‌های جریان کاری ترجمه
-**مشکل:** درخواست کشش ترجمه با تغییرات شما تعارض دارد
+#### تعارض در گردش‌کار ترجمه
+**مسئله:** درخواست ادغام ترجمه با تغییرات شما تعارض دارد
 
 **راه‌حل:**
 - فقط فایل‌های منبع انگلیسی را ویرایش کنید
-- اجازه دهید جریان کاری ترجمه خودکار ترجمه‌ها را مدیریت کند
-- اگر تعارض رخ داد، پس از ادغام ترجمه‌ها، شاخه `main` را با شاخه خود ادغام کنید
+- بگذارید گردش‌کار خودکار ترجمه‌ها را مدیریت کند
+- در صورت بروز تعارض، پس از ادغام ترجمه‌ها، `main` را در شاخه خود ادغام کنید
 
-#### شکست دانلود مدل
-**مشکل:** Foundry Local نمی‌تواند مدل‌ها را دانلود کند
+#### خطا در بارگیری مدل
+**مسئله:** Foundry Local نمی‌تواند مدل‌ها را بارگیری کند
 
 **راه‌حل:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## منابع اضافی
+## منابع بیشتر
 
 ### مسیرهای یادگیری
-- **مسیر مبتدی:** ماژول‌های 01-02 (7-9 ساعت)
-- **مسیر متوسط:** ماژول‌های 03-04 (9-11 ساعت)
-- **مسیر پیشرفته:** ماژول‌های 05-07 (12-15 ساعت)
-- **مسیر متخصص:** ماژول 08 (8-10 ساعت)
-- **کارگاه عملی:** مواد کارگاهی (6-8 ساعت)
+- **مسیر مبتدی:** ماژول‌های 01 تا 02 (۷ تا ۹ ساعت)
+- **مسیر متوسط:** ماژول‌های 03 تا 04 (۹ تا ۱۱ ساعت)
+- **مسیر پیشرفته:** ماژول‌های 05 تا 07 (۱۲ تا ۱۵ ساعت)
+- **مسیر تخصصی:** ماژول 08 (۸ تا ۱۰ ساعت)
+- **کارگاه عملی:** محتوای کارگاه (۶ تا ۸ ساعت)
 
 ### محتوای کلیدی ماژول‌ها
-- **ماژول01:** اصول EdgeAI و مطالعات موردی دنیای واقعی
-- **ماژول02:** خانواده‌ها و معماری‌های مدل‌های زبان کوچک (SLM)
-- **ماژول03:** استراتژی‌های استقرار محلی و ابری
-- **ماژول04:** بهینه‌سازی مدل با چارچوب‌های مختلف (Llama.cpp، Microsoft Olive، OpenVINO، Qualcomm QNN، Apple MLX)
-- **ماژول05:** SLMOps - عملیات تولید
-- **ماژول06:** عوامل هوش مصنوعی و فراخوانی توابع
-- **ماژول07:** پیاده‌سازی‌های خاص پلتفرم
-- **ماژول08:** ابزار Foundry Local با 10 نمونه جامع
+- **Module01:** مبانی EdgeAI و نمونه‌های موردی دنیای واقعی
+- **Module02:** مدل زبانی کوچک (SLM) خانواده‌ها و معماری‌ها
+- **Module03:** راهبردهای استقرار محلی و ابری
+- **Module04:** بهینه‌سازی مدل با چندین چارچوب (Llama.cpp، Microsoft Olive، OpenVINO، Qualcomm QNN، Apple MLX)
+- **Module05:** عملیات SLMOps در محیط عملیاتی
+- **Module06:** عامل‌های هوش مصنوعی و فراخوانی تابع
+- **Module07:** پیاده‌سازی‌های ویژهٔ پلتفرم
+- **Module08:** مجموعه‌ابزار Foundry Local با ۱۰ نمونهٔ جامع
 
 ### وابستگی‌های خارجی
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - زمان اجرای مدل هوش مصنوعی محلی با API سازگار با OpenAI
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - محیط اجرای مدل هوش مصنوعی محلی با API سازگار با OpenAI
   - [مستندات](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
-  - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
+  - [کیت توسعهٔ نرم‌افزار Python نسخهٔ 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
+  - [کیت توسعهٔ نرم‌افزار JavaScript](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - چارچوب بهینه‌سازی
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - ابزار بهینه‌سازی مدل
-- [OpenVINO](https://docs.openvino.ai/) - ابزار بهینه‌سازی Intel
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - مجموعه‌ابزار بهینه‌سازی مدل
+- [OpenVINO](https://docs.openvino.ai/) - مجموعه‌ابزار بهینه‌سازی Intel
 
-## یادداشت‌های خاص پروژه
+## یادداشت‌های ویژهٔ پروژه
 
-### برنامه‌های نمونه ماژول08
+### برنامه‌های نمونهٔ Module08
 
-مخزن شامل 10 نمونه برنامه جامع است:
+مخزن شامل ۱۰ برنامهٔ نمونهٔ جامع است:
 
-1. **01-REST Chat Quickstart** - ادغام اولیه OpenAI SDK
-2. **02-OpenAI SDK Integration** - ویژگی‌های پیشرفته SDK
-3. **03-Model Discovery & Benchmarking** - ابزارهای مقایسه مدل
-4. **04-Chainlit RAG Application** - تولید تقویت‌شده با بازیابی
-5. **05-Multi-Agent Orchestration** - هماهنگی عوامل پایه
-6. **06-Models-as-Tools Router** - مسیریابی هوشمند مدل
-7. **07-Direct API Client** - ادغام API سطح پایین
-8. **08-Windows 11 Chat App** - برنامه دسکتاپ Electron بومی
-9. **09-Advanced Multi-Agent System** - هماهنگی پیچیده عوامل
-10. **چارچوب ابزارهای Foundry** - ادغام LangChain/Semantic Kernel
+1. **01-آغاز سریع گفت‌وگوی REST** - یکپارچه‌سازی پایه با OpenAI SDK
+2. **02-یکپارچه‌سازی OpenAI SDK** - قابلیت‌های پیشرفتهٔ SDK
+3. **03-کشف و محک‌زنی مدل‌ها** - ابزارهای مقایسهٔ مدل
+4. **04-برنامهٔ RAG با Chainlit** - تولید تقویت‌شده با بازیابی
+5. **05-هماهنگ‌سازی چندعاملی** - هماهنگی پایهٔ عامل‌ها
+6. **06-مسیریاب مدل‌ها به‌عنوان ابزار** - مسیریابی هوشمند مدل
+7. **07-کارخواه مستقیم API** - یکپارچه‌سازی سطح پایین API
+8. **08-برنامهٔ گفت‌وگو برای Windows 11** - برنامهٔ دسکتاپ بومی Electron
+9. **09-سامانهٔ پیشرفتهٔ چندعاملی** - هماهنگ‌سازی پیچیدهٔ عامل‌ها
+10. **10-چارچوب Foundry Tools** - LangChain/یکپارچه‌سازی Semantic Kernel
 
-### نمونه‌های کاربردی کارگاه
+### برنامه‌های نمونهٔ کارگاه
 
-این کارگاه شامل ۶ جلسه پیشرفته با پیاده‌سازی‌های عملی است:
+کارگاه شامل ۶ جلسهٔ مرحله‌ای با پیاده‌سازی‌های عملی است:
 
-1. **جلسه ۰۱** - راه‌اندازی چت با ادغام Foundry Local
-2. **جلسه ۰۲** - خط لوله RAG و ارزیابی با RAGAS
-3. **جلسه ۰۳** - ارزیابی مدل‌های متن‌باز
-4. **جلسه ۰۴** - مقایسه و انتخاب مدل‌ها
-5. **جلسه ۰۵** - سیستم‌های هماهنگی چند عاملی
-6. **جلسه ۰۶** - مدیریت مسیر مدل و خط لوله
+1. **جلسهٔ ۰۱** - راه‌اندازی گفت‌وگو با یکپارچه‌سازی Foundry Local
+2. **جلسهٔ ۰۲** - خط لولهٔ RAG و ارزیابی با RAGAS
+3. **جلسهٔ ۰۳** - محک‌زنی مدل‌های متن‌باز
+4. **جلسهٔ ۰۴** - مقایسه و انتخاب مدل
+5. **جلسهٔ ۰۵** - سامانه‌های هماهنگ‌سازی چندعاملی
+6. **جلسهٔ ۰۶** - مسیریابی مدل و مدیریت خط لوله
 
-هر نمونه جنبه‌های مختلف توسعه هوش مصنوعی لبه‌ای با Foundry Local را نشان می‌دهد.
+هر نمونه جنبه‌های مختلف توسعهٔ هوش مصنوعی لبه‌ای با Foundry Local را نشان می‌دهد.
 
-### ملاحظات عملکردی
+### ملاحظات عملکرد
 
-- SLM‌ها برای استقرار در لبه بهینه‌سازی شده‌اند (۲-۱۶ گیگابایت RAM)
-- استنتاج محلی زمان پاسخ‌دهی ۵۰-۵۰۰ میلی‌ثانیه را فراهم می‌کند
-- تکنیک‌های کمینه‌سازی اندازه تا ۷۵٪ کاهش حجم با حفظ ۸۵٪ عملکرد را ممکن می‌سازند
-- قابلیت مکالمه در زمان واقعی با مدل‌های محلی
+- مدل‌های کوچک زبانی (SLM) برای استقرار لبه‌ای بهینه شده‌اند (۲ تا ۱۶ گیگابایت RAM)
+- استنتاج محلی زمان پاسخ ۵۰ تا ۵۰۰ میلی‌ثانیه‌ای فراهم می‌کند
+- تکنیک‌های کوانتیزه‌سازی، با حفظ ۸۵٪ عملکرد، اندازه را ۷۵٪ کاهش می‌دهند
+- قابلیت‌های گفت‌وگوی بلادرنگ با مدل‌های محلی
 
 ### امنیت و حریم خصوصی
 
-- تمام پردازش‌ها به صورت محلی انجام می‌شود - هیچ داده‌ای به ابر ارسال نمی‌شود
-- مناسب برای کاربردهای حساس به حریم خصوصی (مانند سلامت، امور مالی)
+- تمام پردازش‌ها به‌صورت محلی انجام می‌شوند؛ هیچ داده‌ای به فضای ابری ارسال نمی‌شود
+- مناسب برای برنامه‌های حساس به حریم خصوصی (بهداشت و درمان، امور مالی)
 - الزامات حاکمیت داده را برآورده می‌کند
-- Foundry Local به طور کامل بر روی سخت‌افزار محلی اجرا می‌شود
+- Foundry Local کاملاً روی سخت‌افزار محلی اجرا می‌شود
 
-## دریافت کمک
+## دریافت راهنمایی
 
 ### مستندات
 
 - **README اصلی**: [README.md](README.md) - نمای کلی مخزن و مسیرهای یادگیری
-- **راهنمای مطالعه**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - منابع یادگیری و جدول زمانی
-- **پشتیبانی**: [SUPPORT.md](SUPPORT.md) - نحوه دریافت کمک
-- **امنیت**: [SECURITY.md](SECURITY.md) - گزارش مسائل امنیتی
+- **راهنمای مطالعه**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - منابع یادگیری و زمان‌بندی
+- **پشتیبانی**: [SUPPORT.md](SUPPORT.md) - نحوهٔ دریافت راهنمایی
+- **امنیت**: [SECURITY.md](SECURITY.md) - گزارش مشکلات امنیتی
 
-### پشتیبانی جامعه
+### پشتیبانی انجمن
 
-- **مشکلات GitHub**: [گزارش اشکالات یا درخواست ویژگی‌ها](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **بحث‌های GitHub**: [پرسش سوالات و به اشتراک‌گذاری ایده‌ها](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **مشکلات Foundry Local**: [مسائل فنی مربوط به Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **مسائل GitHub**: [گزارش اشکال یا درخواست قابلیت](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **گفت‌وگوهای GitHub**: [پرسیدن سؤال و به‌اشتراک‌گذاری ایده‌ها](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **مسائل Foundry Local**: [مشکلات فنی مربوط به Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
 ### تماس
 
-- **نگهدارندگان**: مشاهده [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **مسائل امنیتی**: پیروی از افشای مسئولانه در [SECURITY.md](SECURITY.md)
-- **پشتیبانی مایکروسافت**: برای پشتیبانی سازمانی، با خدمات مشتریان مایکروسافت تماس بگیرید
+- **نگه‌دارندگان**: مشاهدهٔ [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **مشکلات امنیتی**: از فرایند افشای مسئولانه در [SECURITY.md](SECURITY.md)
+- **پشتیبانی Microsoft**: برای پشتیبانی سازمانی، با خدمات مشتریان Microsoft تماس بگیرید
 
-### منابع اضافی
+### منابع تکمیلی
 
 - **Microsoft Learn**: [مسیرهای یادگیری هوش مصنوعی و یادگیری ماشین](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **مستندات Foundry Local**: [مستندات رسمی](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **نمونه‌های جامعه**: نمونه‌های مشارکتی جامعه را در [بحث‌های GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) بررسی کنید
+- **نمونه‌های انجمن**: بررسی کنید [گفت‌وگوهای GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) برای مشارکت‌های انجمن
 
 ---
 
-**این مخزن آموزشی بر آموزش توسعه هوش مصنوعی لبه‌ای تمرکز دارد. الگوی اصلی مشارکت شامل بهبود محتوای آموزشی و افزودن/تقویت نمونه‌های کاربردی است که مفاهیم هوش مصنوعی لبه‌ای را نشان می‌دهند.**
+**این مخزن آموزشی بر یادگیری توسعهٔ هوش مصنوعی لبه‌ای تمرکز دارد. الگوی اصلی مشارکت، بهبود محتوای آموزشی و افزودن/و بهبود برنامه‌های نمونه‌ای است که مفاهیم هوش مصنوعی لبه‌ای را نشان می‌دهند.**
 
 ---
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

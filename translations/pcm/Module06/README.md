@@ -1,59 +1,57 @@
 # Chapter 06 : SLM Agentic Systems: A Comprehensive Overview
 
-Di way wey artificial intelligence dey change don big well-well as we dey move from simple chatbot go advanced AI agents wey Small Language Models (SLMs) dey power. Dis guide go show three important things about modern SLM agentic systems: di basic idea and how dem dey deploy am, di way dem dey call function, and di Model Context Protocol (MCP) wey dey change di game.
+Dis chapter dey introduce AI agents and Small Language Models (SLMs) through three lessons wey cover agent concepts and one documented local integration, function calling, and the Model Context Protocol (MCP). Di examples dey show difference between Python wey you fit run and conceptual comparisons, so you fit check each API against its current documentation.
 
 ## [Section 1: AI Agents and Small Language Models Foundation](./01.IntroduceAgent.md)
 
-Dis first section go explain di basic idea of AI agents and Small Language Models, wey dey talk say 2025 na di year of AI agents after di chatbot era for 2023 and di copilot boom for 2024. E go introduce **agentic AI systems** wey sabi think, reason, plan, use tools, and do tasks with small human help.
+Di first section dey introduce concepts about agents, small models, and di trade-offs of edge deployment. E get one documented Python example wey dey use Microsoft Agent Framework with Foundry Local. Di comparisons with other runtimes na just conceptual; dem no be installation instructions or API samples wey dem don verify.
 
 ### Key Concepts Covered:
-- **Agent Classification Framework**: From simple reflex agents to learning agents, e dey give full list of di different types of agents wey fit work for different computer situations
-- **SLM Fundamentals**: E dey explain Small Language Models as models wey get less than 10 billion parameters wey fit run well for normal consumer devices
-- **Advanced Optimization Strategies**: E dey talk about GGUF format deployment, quantization techniques (Q4_K_M, Q5_K_S, Q8_0), and edge-optimized frameworks like Llama.cpp and Apple MLX
-- **SLM vs LLM Trade-offs**: E dey show how SLMs fit reduce cost by 10-30× but still dey effective for 70-80% of di normal agent tasks
+- **Agent koncepts**: How models, tools, and applications dey work together
+- **SLM basics**: How size and ability of local model dey affect wetin device need
+- **Wetin you gain and lose when you deploy for edge**: Wetin to consider for model formats, hardware, and local inference
+- **Integration wey dem document**: One Python example to connect agent to Foundry Local
 
-Di section go end with how to deploy SLMs well using Ollama, VLLM, and Microsoft edge solutions, wey dey show say SLMs na di future for cheap, private agentic AI deployment.
+Di lesson dey explain oda runtime approaches for conceptual level. E no claim say local processing by itself go guarantee privacy, security, or offline operation.
 
 ## [Section 2: Function Calling in Small Language Models](./02.FunctionCalling.md)
 
 Di second section go explain **function calling capabilities**, wey dey turn static language models into dynamic AI agents wey fit interact with di real world. Dis section go break down di whole process from detecting wetin person wan do to di final response.
 
 ### Core Implementation Areas:
-- **Systematic Workflow**: E go explain how to connect tools, define functions, detect wetin person wan do, generate JSON output, and run external execution
-- **Platform-Specific Implementations**: E go give full guide for Phi-4-mini with Ollama, Qwen3 function calling, and Microsoft Foundry Local integration
-- **Advanced Examples**: Multi-agent collaboration systems, dynamic tool selection, and enterprise integration patterns with full error handling
-- **Production Considerations**: E go talk about rate limiting, audit logging, security measures, and how to make di system fast
+- **Systematic workflow**: Detailed explanation of how to connect tools, define functions, detect intent, generate JSON output, and run external actions
+- **Foundry Local integration**: A Python example wey dey use the current SDK and OpenAI-compatible tool-calling request format
+- **Conceptual patterns**: Examples of custom tools, workflows wey get multiple steps, and validation for the application side
+- **Production considerations**: Rate limiting, audit logging, security measures, and strategies to improve performance
 
-Dis section go give both di theory and practical way to build strong function-calling systems wey fit handle simple API calls and even complex multi-step enterprise workflows.
+Di lesson dey separate di Foundry Local example wey fit run from conceptual integrations or ones wey dey hosted for outside, wey need dem own current package and service setup.
 
 ## [Section 3: Model Context Protocol (MCP) Integration](./03.IntroduceMCP.md)
 
-Di last section go introduce **Model Context Protocol (MCP)**, wey be new framework wey dey standardize how language models dey interact with tools and systems. E go show how MCP dey connect AI models to di real world through clear protocols.
+Di last section dey introduce di **Model Context Protocol (MCP)**, wey be open standard wey dey connect AI applications wit tools and data. Im examples dey use di official Python SDK `mcp` 2.3.0 and dem cover stdio and di current Streamable HTTP transport.
 
 ### Integration Highlights:
-- **Protocol Architecture**: E go explain di layered system design wey cover application, LLM client, MCP client, and tool processing layers
-- **Multi-Backend Support**: E dey flexible to use Ollama (local development) and vLLM (production) backends
-- **Connection Protocols**: STDIO mode for direct process communication and SSE mode for HTTP-based streaming
-- **Real-World Applications**: E go show examples like web automation, data processing, and API integration with full error handling
+- **How di protocol take arrange**: Hosts, clients, servers, plus di tools, resources, and prompts wey dem dey expose
+- **How protocol dey flow now**: Discovery metadata, stateless HTTP POST requests, and responses wey belong to each request
+- **Ways to carry am**: stdio for local subprocesses and Streamable HTTP for network access; di old GET stream na legacy
+- **Security**: Origin validation, local binding, authentication, tool output wey no trusted, and sandboxing
 
-Di MCP integration dey show how SLMs fit work with external tools, make up for di smaller parameter count, and still keep di benefits of local deployment and resource efficiency.
+MCP no depend on model size or provider. Connecting one server no mean say im tools don automatically safe; the host application gats validate outputs and control permissions.
 
 ## Strategic Implications
 
-Di three sections together dey give full understanding and how to use SLM agentic systems. Di journey from di basic idea to function calling and MCP integration dey show clear road to make AI deployment easy for everybody where:
+Together, dis three sections dey build from agent basics, pass through function calling, reach MCP compatibility:
 
-- **Efficiency dey meet capability** through optimized small models
-- **Cost dey reduce** so plenty people fit use am
-- **Standardized protocols** dey make sure say systems fit work together
-- **Local deployment** dey protect privacy and make am fast
+- **Choice of model** de balance task quality with wetin device fit handle
+- **Tools wey application dey control** fit add to wetin model fit do
+- **MCP** de provide one shared protocol wey clients and servers fit use connect
+- **Security controls** remain na the responsibility of the application and server
 
-Dis progress no be just technology improvement, e dey change di way we go fit use AI wey dey easy, efficient, and practical for places wey no get plenty resources but still need strong agentic capabilities.
-
-Di combination of SLMs with advanced deployment strategies, strong function calling, and standardized tool integration protocols dey position di systems as di base for di next generation of AI agents wey go change di way we dey interact with and enjoy di benefits of artificial intelligence for different industries and applications.
+Di lessons dey use local integration wey dem don document where e dey available, and dem dey clearly mark code patterns wey dem never verify as conceptual. Confirm package versions, model capability, and security behavior before you adapt examples to an application.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg make you sabi say machine transle-shon fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,91 +1,93 @@
-# Sura ya 05: SLMOps - Mwongozo Kamili wa Uendeshaji wa Modeli Ndogo za Lugha
+# Sura ya 05: SLMOps - Mwongozo Kamili wa Uendeshaji wa Miundo Midogo ya Lugha
 
 ## Muhtasari
 
-SLMOps (Uendeshaji wa Modeli Ndogo za Lugha) ni mbinu ya kisasa ya kupeleka AI inayozingatia ufanisi, gharama nafuu, na uwezo wa kompyuta ya ukingoni. Mwongozo huu kamili unashughulikia mzunguko mzima wa uendeshaji wa SLM, kuanzia kuelewa dhana za msingi hadi kutekeleza mifumo inayofaa kwa uzalishaji.
+SLMOps (Uendeshaji wa Miundo Midogo ya Lugha) inawakilisha mbinu bunifu ya kupeleka AI inayotanguliza ufanisi, gharama nafuu na uwezo wa kompyuta za pembeni. Mwongozo huu wa kina unashughulikia mzunguko mzima wa maisha ya uendeshaji wa SLM, kuanzia kuelewa dhana za msingi hadi kutekeleza mifumo iliyo tayari kwa uzalishaji.
 
 ---
 
 ## [Sehemu ya 1: Utangulizi wa SLMOps](./01.IntroduceSLMOps.md)
 
-**Kubadilisha Uendeshaji wa AI katika Ukingo**
+**Kubadilisha Uendeshaji wa AI kwenye Vifaa vya Pembeni**
 
-Sura hii ya msingi inatambulisha mabadiliko kutoka kwa uendeshaji wa AI wa kiwango kikubwa hadi Uendeshaji wa Modeli Ndogo za Lugha (SLMOps). Utajifunza jinsi SLMOps inavyoshughulikia changamoto muhimu za kupeleka AI kwa kiwango kikubwa huku ikidumisha ufanisi wa gharama na kufuata sheria za faragha.
+Sura hii ya msingi inatanguliza mabadiliko ya dhana kutoka kwa uendeshaji wa kawaida wa AI wa kiwango kikubwa hadi Uendeshaji wa Miundo Midogo ya Lugha (SLMOps). Utajifunza jinsi SLMOps inavyoshughulikia changamoto muhimu za kupeleka AI kwa kiwango kikubwa huku ikidumisha ufanisi wa gharama na uzingatiaji wa faragha.
 
-**Unachojifunza:**
-- Kuzuka na umuhimu wa SLMOps katika mkakati wa kisasa wa AI
-- Jinsi SLM zinavyosawazisha utendaji na ufanisi wa rasilimali
-- Kanuni za msingi za uendeshaji ikiwa ni pamoja na usimamizi wa rasilimali kwa akili na usanifu unaozingatia faragha
-- Changamoto za utekelezaji wa ulimwengu halisi na suluhisho zake
-- Athari za kimkakati za kibiashara na faida za ushindani
+**Utajifunza Nini:**
+- Kujitokeza na umuhimu wa SLMOps katika mkakati wa kisasa wa AI
+- Jinsi SLM zinavyounganisha pengo kati ya utendaji na ufanisi wa rasilimali
+- Kanuni kuu za uendeshaji, zikiwemo usimamizi mahiri wa rasilimali na usanifu unaotanguliza faragha
+- Changamoto za utekelezaji katika mazingira halisi na suluhisho zake
+- Athari za kimkakati kwa biashara na faida za ushindani
 
-**Muktadha Muhimu:** SLMOps inafanya uwezekano wa kupeleka AI kwa urahisi kwa kufanya uwezo wa hali ya juu wa usindikaji wa lugha kupatikana kwa mashirika yenye miundombinu ya kiufundi iliyopunguzwa, na kuwezesha mizunguko ya maendeleo ya haraka na gharama za uendeshaji zinazotabirika.
-
----
-
-## [Sehemu ya 2: Udistilishaji wa Modeli - Kutoka Nadharia hadi Vitendo](./02.SLMOps-Distillation.md)
-
-**Kuunda Modeli Zenye Ufanisi Kupitia Uhamishaji wa Maarifa**
-
-Udistilishaji wa modeli ni mbinu ya msingi ya kuunda modeli ndogo, zenye ufanisi zaidi ambazo zinahifadhi utendaji wa modeli zao kubwa. Sura hii inatoa mwongozo kamili wa kutekeleza mchakato wa udistilishaji unaohamisha maarifa kutoka kwa modeli kubwa za walimu kwenda kwa modeli ndogo za wanafunzi.
-
-**Unachojifunza:**
-- Dhana za msingi na faida za udistilishaji wa modeli
-- Mchakato wa udistilishaji wa hatua mbili: uzalishaji wa data ya syntetiki na mafunzo ya modeli ya mwanafunzi
-- Mikakati ya utekelezaji wa vitendo kwa kutumia modeli za kisasa kama DeepSeek V3 na Phi-4-mini
-- Mifumo ya udistilishaji ya Azure ML na mifano ya vitendo
-- Mbinu bora za kurekebisha hyperparameter na mikakati ya tathmini
-- Uchunguzi wa kesi za ulimwengu halisi unaoonyesha maboresho makubwa ya gharama na utendaji
-
-**Muktadha Muhimu:** Udistilishaji wa modeli unawawezesha mashirika kufanikisha kupunguzwa kwa muda wa inferensi kwa 85% na kupunguzwa kwa mahitaji ya kumbukumbu kwa 95% huku yakihifadhi 92% ya usahihi wa modeli ya awali, na kufanya uwezo wa hali ya juu wa AI uweze kutekelezwa kwa vitendo.
+**Jambo Muhimu la Kukumbuka:** SLMOps inafanya upelekaji wa AI upatikane kwa wengi kwa kuwezesha mashirika yenye miundombinu ya kiufundi yenye mipaka kutumia uwezo wa hali ya juu wa uchakataji wa lugha. Hili huwezesha mizunguko ya uendelezaji kuwa ya haraka na gharama za uendeshaji kutabirika zaidi.
 
 ---
 
-## [Sehemu ya 3: Kurekebisha - Kubadilisha Modeli kwa Kazi Maalum](./03.SLMOps-Finetuing.md)
+## [Sehemu ya 2: Ufinyazi wa Miundo - Kutoka Nadharia hadi Vitendo](./02.SLMOps-Distillation.md)
 
-**Kubadilisha Modeli Zilizofunzwa Awali kwa Mahitaji Yako Maalum**
+**Kuunda Miundo Yenye Ufanisi Kupitia Uhamishaji wa Maarifa**
 
-Kurekebisha kunabadilisha modeli za matumizi ya jumla kuwa suluhisho maalum zinazolingana na kesi zako za matumizi na nyanja zako. Sura hii inashughulikia kila kitu kuanzia marekebisho ya msingi ya vigezo hadi mbinu za hali ya juu kama LoRA na QLoRA kwa ubinafsishaji wa modeli kwa ufanisi.
+Ufinyazi wa modeli ndiyo mbinu ya msingi ya kuunda modeli ndogo na zenye ufanisi zaidi zinazohifadhi utendaji wa modeli zake kubwa. Sura hii inatoa mwongozo wa kina wa kutekeleza mtiririko wa kazi wa ufinyazi unaohamisha maarifa kutoka kwa modeli kubwa za mwalimu hadi modeli ndogo za mwanafunzi.
 
-**Unachojifunza:**
-- Muhtasari kamili wa mbinu za kurekebisha na matumizi yake
-- Aina tofauti za kurekebisha: kurekebisha kikamilifu, kurekebisha kwa ufanisi wa vigezo (PEFT), na mbinu maalum za kazi
-- Utekelezaji wa vitendo kwa kutumia Microsoft Olive na mifano ya vitendo
-- Mbinu za hali ya juu ikiwa ni pamoja na mafunzo ya adapta nyingi na uboreshaji wa hyperparameter
-- Mbinu bora za maandalizi ya data, usanidi wa mafunzo, na usimamizi wa rasilimali
-- Changamoto za kawaida na suluhisho zilizothibitishwa kwa miradi ya kurekebisha yenye mafanikio
+**Utajifunza Nini:**
+- Dhana za msingi na manufaa ya ufinyazi wa modeli
+- Mchakato wa ufinyazi wa hatua mbili: uzalishaji wa data sanisi na mafunzo ya modeli ya mwanafunzi
+- Mikakati ya utekelezaji kwa vitendo kwa kutumia modeli za kisasa kama DeepSeek V3 na Phi-4-mini
+- Mtiririko wa kazi wa ufinyazi wa Azure ML wenye mifano ya vitendo
+- Mbinu bora za kurekebisha vigezo vya hyperparameter na mikakati ya tathmini
+- Uchunguzi wa matukio halisi unaoonyesha maboresho makubwa ya gharama na utendaji
 
-**Muktadha Muhimu:** Kurekebisha kwa kutumia zana kama Microsoft Olive kunawawezesha mashirika kubadilisha kwa ufanisi modeli zilizofunzwa awali kwa mahitaji maalum huku yakiboresha utendaji na vikwazo vya rasilimali, na kufanya AI ya hali ya juu ipatikane katika matumizi mbalimbali.
+**Jambo Muhimu la Kukumbuka:** Ufinyazi wa modeli huwezesha mashirika kupunguza muda wa uhitimishaji kwa 85% na mahitaji ya kumbukumbu kwa 95%, huku yakihifadhi 92% ya usahihi wa modeli ya awali. Hivyo, uwezo wa hali ya juu wa AI unaweza kutumika kwa vitendo.
 
 ---
 
-## [Sehemu ya 4: Utekelezaji - Utekelezaji wa Modeli Tayari kwa Uzalishaji](./04.SLMOps.Deployment.md)
+## [Sehemu ya 3: Urekebishaji wa Ziada - Kubinafsisha Miundo kwa Kazi Mahususi](./03.SLMOps-Finetuing.md)
 
-**Kupeleka Modeli Zilizorekebishwa kwa Uzalishaji kwa Foundry Local**
+**Kurekebisha Miundo Iliyofunzwa Awali Ili Kukidhi Mahitaji Yako Mahususi**
 
-Sura ya mwisho inazingatia awamu muhimu ya utekelezaji, ikijumuisha ubadilishaji wa modeli, upunguzaji, na usanidi wa uzalishaji. Utajifunza jinsi ya kupeleka modeli zilizorekebishwa zilizopunguzwa kwa kutumia Foundry Local kwa utendaji bora na matumizi ya rasilimali.
+Urekebishaji wa ziada hubadilisha modeli za matumizi ya jumla kuwa suluhisho maalumu yanayolenga matumizi na nyanja zako mahususi. Sura hii inashughulikia kila kitu kuanzia marekebisho ya msingi ya vigezo hadi mbinu za hali ya juu kama LoRA na QLoRA za kubinafsisha modeli kwa ufanisi.
 
-**Unachojifunza:**
-- Utaratibu kamili wa usanidi wa mazingira na usakinishaji wa zana
-- Mbinu za ubadilishaji wa modeli na upunguzaji kwa hali tofauti za utekelezaji
-- Usanidi wa utekelezaji wa Foundry Local na uboreshaji maalum wa modeli
-- Mbinu za kupima utendaji na uthibitishaji wa ubora
-- Kutatua masuala ya kawaida ya utekelezaji na mikakati ya uboreshaji
-- Mbinu bora za ufuatiliaji wa uzalishaji na matengenezo
+**Utajifunza Nini:**
+- Muhtasari wa kina wa mbinu za urekebishaji wa ziada na matumizi yake
+- Aina tofauti za urekebishaji wa ziada: urekebishaji kamili wa ziada, urekebishaji wa ziada unaotumia vigezo kwa ufanisi (PEFT), na mbinu zinazolenga kazi mahususi
+- Utekelezaji wa vitendo kwa kutumia Microsoft Olive pamoja na mifano halisi
+- Mbinu za hali ya juu zikiwemo mafunzo ya adapta nyingi na uboreshaji wa vigezo vya hyperparameter
+- Mbinu bora za utayarishaji wa data, usanidi wa mafunzo na usimamizi wa rasilimali
+- Changamoto za kawaida na suluhisho zilizothibitishwa kwa miradi yenye mafanikio ya urekebishaji wa ziada
 
-**Muktadha Muhimu:** Usanidi sahihi wa utekelezaji na mbinu za upunguzaji zinaweza kufanikisha kupunguzwa kwa ukubwa kwa 75% huku zikidumisha ubora wa modeli unaokubalika, na kuwezesha utekelezaji wa uzalishaji kwa ufanisi katika usanidi mbalimbali wa vifaa.
+**Jambo Muhimu la Kukumbuka:** Urekebishaji wa ziada kwa kutumia zana kama Microsoft Olive huwezesha mashirika kurekebisha modeli zilizofunzwa awali ili kukidhi mahitaji mahususi kwa ufanisi, huku yakiboresha utendaji na kuzingatia mipaka ya rasilimali. Hivyo, AI ya kisasa inapatikana kwa matumizi mbalimbali.
+
+---
+
+## [Sehemu ya 4: Upelekaji - Utekelezaji wa Miundo Iliyo Tayari kwa Uzalishaji](./04.SLMOps.Deployment.md)
+
+**Kuweka Miundo Iliyorekebishwa kwa Ziada katika Uzalishaji kwa Foundry Local**
+
+Sura ya mwisho inalenga awamu muhimu ya upelekaji, ikijumuisha ubadilishaji wa modeli, upimaji wa kvantishaji na usanidi wa uzalishaji. Utajifunza jinsi ya kupeleka modeli zilizorekebishwa kwa ziada na kupimwa kvantishaji kwa kutumia Foundry Local ili kupata utendaji na matumizi bora ya rasilimali.
+
+**Utajifunza Nini:**
+- Taratibu kamili za usanidi wa mazingira na usakinishaji wa zana
+- Mbinu za ubadilishaji na upimaji wa kvantishaji wa modeli kwa hali tofauti za upelekaji
+- Usanidi wa upelekaji wa Foundry Local wenye uboreshaji mahususi kwa modeli
+- Mbinu za kulinganisha utendaji na kuthibitisha ubora
+- Utatuzi wa matatizo ya kawaida ya upelekaji na mikakati ya uboreshaji
+- Mbinu bora za ufuatiliaji na matengenezo ya uzalishaji
+
+**Jambo Muhimu la Kukumbuka:** Usanidi sahihi wa upelekaji pamoja na mbinu za upimaji wa kvantishaji unaweza kupunguza ukubwa kwa hadi 75% huku ukidumisha ubora unaokubalika wa modeli, na hivyo kuwezesha upelekaji bora wa uzalishaji kwenye usanidi mbalimbali wa maunzi.
 
 ---
 
 ## Kuanza
 
-Mwongozo huu umeundwa kukuchukua kupitia safari kamili ya SLMOps, kuanzia kuelewa dhana za msingi hadi kutekeleza utekelezaji wa uzalishaji. Kila sura inajenga juu ya ile iliyotangulia, ikitoa uelewa wa nadharia na ujuzi wa utekelezaji wa vitendo.
+Mwongozo huu umeundwa kukuongoza katika safari nzima ya SLMOps, kuanzia kuelewa dhana za msingi hadi kutekeleza mifumo iliyo tayari kwa uzalishaji. Kila sura hujengwa juu ya ile iliyotangulia, ikitoa uelewa wa kinadharia pamoja na ujuzi wa utekelezaji wa vitendo.
 
-Ikiwa wewe ni mwanasayansi wa data unayetafuta kuboresha utekelezaji wa modeli, mhandisi wa DevOps anayetekeleza uendeshaji wa AI, au kiongozi wa kiufundi anayepima SLMOps kwa shirika lako, mwongozo huu kamili unatoa maarifa na zana zinazohitajika kutekeleza kwa mafanikio Uendeshaji wa Modeli Ndogo za Lugha.
+Iwe wewe ni mwanasayansi wa data unayetaka kuboresha upelekaji wa modeli, mhandisi wa DevOps anayetekeleza uendeshaji wa AI, au kiongozi wa kiufundi anayetathmini SLMOps kwa shirika lako, mwongozo huu wa kina unatoa maarifa na zana zinazohitajika ili kutekeleza Uendeshaji wa Miundo Midogo ya Lugha kwa mafanikio.
 
-**Uko tayari kuanza?** Anza na Sura ya 1 ili kuelewa kanuni za msingi za SLMOps na kujenga msingi wako kwa mbinu za hali ya juu za utekelezaji zinazoshughulikiwa katika sura zinazofuata.
+**Uko tayari kuanza?** Anza na Sura ya 1 ili kuelewa kanuni za msingi za SLMOps na kujenga msingi wako wa mbinu za utekelezaji wa hali ya juu zinazoshughulikiwa katika sura zinazofuata.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya kiasili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

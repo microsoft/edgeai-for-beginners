@@ -1,56 +1,62 @@
-# Sesija 1: Pradžia su Foundry Local
+# 1 sesija: darbo su Foundry Local pradžia
 
 ## Santrauka
 
-Sužinokite, kaip įdiegti, konfigūruoti ir paleisti pirmuosius AI modelius naudojant Microsoft Foundry Local. Ši praktinė sesija suteikia žingsnis po žingsnio įvadą į vietinį modelių naudojimą – nuo diegimo iki pirmosios pokalbių programos kūrimo naudojant tokius modelius kaip Phi-4, Qwen ir DeepSeek.
+Išmokite įdiegti, konfigūruoti ir paleisti pirmuosius DI modelius naudodami Microsoft Foundry Local. Šiame praktiniame seminare žingsnis po žingsnio susipažinsite su vietiniu išvadų generavimu – nuo diegimo iki pirmosios pokalbių programos kūrimo naudojant tokius modelius kaip Phi-4, Qwen ir DeepSeek.
+
+**Leidimo būsena:** Foundry Local yra GA produktas, tačiau dabartinis Python SDK
+paketas PyPI klasifikuojamas kaip Alpha, o CLI yra peržiūros stadijoje. Šiame seminare
+pavyzdžiuose naudojamas dabartinis SDK paketas; prieš naudodami šias sąsajas gamybinėje aplinkoje, patikrinkite [paketo būseną](https://pypi.org/project/foundry-local-sdk/)
+ir [CLI gyvavimo ciklą](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+.
 
 ## Mokymosi tikslai
 
-Po šios sesijos jūs:
+Baigę šią sesiją galėsite:
 
-- **Įdiegsite ir konfigūruosite**: Nustatysite Foundry Local su tinkamu diegimo patikrinimu
-- **Įvaldysite CLI operacijas**: Naudosite Foundry Local CLI modelių valdymui ir diegimui
-- **Paleisite pirmąjį modelį**: Sėkmingai paleisite ir sąveikausite su vietiniu AI modeliu
-- **Sukursite pokalbių programą**: Sukursite pagrindinę pokalbių programą naudodami Foundry Local Python SDK
-- **Suprasite vietinį AI**: Įgysite pagrindines žinias apie vietinį modelių naudojimą ir valdymą
+- **Įdiegti ir konfigūruoti**: Tinkamai įdiegti Foundry Local ir patikrinti, ar diegimas pavyko
+- **Įvaldyti CLI operacijas**: Naudoti Foundry Local CLI modeliams valdyti ir diegti
+- **Paleisti pirmąjį modelį**: Sėkmingai įdiegti vietinį DI modelį ir su juo sąveikauti
+- **Sukurti pokalbių programą**: Sukurti paprastą pokalbių programą naudojant Foundry Local Python SDK
+- **Suprasti vietinį DI**: Perprasti vietinio išvadų generavimo ir modelių valdymo pagrindus
 
-## Reikalavimai
+## Būtinosios sąlygos
 
 ### Sistemos reikalavimai
 
-- **Windows**: Windows 11 (22H2 ar naujesnė) ARBA **macOS**: macOS 11+ (ribota palaikymas)
-- **RAM**: mažiausiai 8GB, rekomenduojama 16GB+
-- **Saugykla**: mažiausiai 10GB laisvos vietos modeliams
-- **Python**: įdiegta 3.10 ar naujesnė versija
-- **Administratoriaus teisės**: administratoriaus teisės diegimui
+- **Windows**: Windows 11 (22H2 arba naujesnė versija) ARBA **macOS**: macOS 11+ (ribotas palaikymas)
+- **Operatyvioji atmintis**: Mažiausiai 8 GB, rekomenduojama 16 GB ar daugiau
+- **Saugykla**: Modeliams reikia bent 10 GB laisvos vietos
+- **Python**: Įdiegta 3.11 arba naujesnė versija
+- **Administratoriaus prieiga**: Diegimui reikalingos administratoriaus teisės
 
 ### Kūrimo aplinka
 
 - Visual Studio Code su Python plėtiniu (rekomenduojama)
-- Komandinės eilutės prieiga (PowerShell Windows, Terminal macOS)
-- Git, skirtas saugyklų klonavimui (neprivaloma)
+- Prieiga prie komandų eilutės (PowerShell sistemoje Windows, Terminal sistemoje macOS)
+- Git saugykloms klonuoti (pasirinktinai)
 
 ## Seminaro eiga (30 minučių)
 
-### 1 žingsnis: Foundry Local diegimas (5 minutės)
+### 1 žingsnis: įdiekite Foundry Local (5 minutės)
 
-#### Windows diegimas
+#### Diegimas sistemoje Windows
 
-Įdiekite Foundry Local naudodami Windows paketų tvarkyklę:
+Įdiekite Foundry Local naudodami Windows paketų tvarkytuvę:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-Alternatyva: Atsisiųskite tiesiogiai iš [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+Kita galimybė: atsisiųsti tiesiogiai iš [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### macOS diegimas (ribota palaikymas)
+#### Diegimas sistemoje macOS (Ribotas palaikymas)
 
-> [!NOTE] 
-> macOS palaikymas šiuo metu yra peržiūros stadijoje. Patikrinkite oficialią dokumentaciją dėl naujausios informacijos.
+> [!NOTE]
+> Šiuo metu macOS palaikymas yra peržiūros stadijoje. Naujausią informaciją apie prieinamumą rasite oficialioje dokumentacijoje.
 
-Jei įmanoma, įdiekite naudodami Homebrew:
+Jei prieinama, įdiekite naudodami Homebrew:
 
 ```bash
 # If Homebrew formula is available
@@ -63,13 +69,13 @@ tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**Alternatyva macOS vartotojams:**
-- Naudokite Windows 11 VM (Parallels/UTM) ir sekite Windows diegimo žingsnius
-- Paleiskite per konteinerį, jei įmanoma, ir konfigūruokite `FOUNDRY_LOCAL_ENDPOINT`
+**Kita galimybė macOS naudotojams:**
+- Naudokite Windows 11 virtualiąją mašiną (Parallels/UTM) ir atlikite Windows skirtus veiksmus
+- Jei įmanoma, paleiskite konteineryje ir sukonfigūruokite `FOUNDRY_LOCAL_ENDPOINT`
 
-### 2 žingsnis: Diegimo patikrinimas (3 minutės)
+### 2 žingsnis: patikrinkite diegimą (3 minutės)
 
-Po diegimo, iš naujo paleiskite terminalą ir patikrinkite, ar Foundry Local veikia:
+Įdiegę iš naujo paleiskite terminalą ir patikrinkite, ar Foundry Local veikia:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-Tikėtinas rezultatas turėtų rodyti versijos informaciją ir galimus komandas.
+Numatomoje išvestyje turėtų būti versijos informacija ir galimos komandos.
 
-### 3 žingsnis: Python aplinkos nustatymas (5 minutės)
+### 3 žingsnis: paruoškite Python aplinką (5 minutės)
 
-Sukurkite dedikuotą Python aplinką šiam seminarui:
+Šiam seminarui sukurkite atskirą Python aplinką:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,25 +114,25 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### 4 žingsnis: Pirmojo modelio paleidimas (7 minutės)
+### 4 žingsnis: paleiskite pirmąjį modelį (7 minutės)
 
-Dabar paleiskime pirmąjį AI modelį vietoje!
+Dabar paleiskime pirmąjį DI modelį vietoje!
 
-#### Pradėkite nuo Phi-4 Mini (rekomenduojamas pirmasis modelis)
+#### Pradėkite nuo Phi-4 Mini (Rekomenduojamas pirmasis modelis)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> Ši komanda atsisiunčia modelį (pirmą kartą) ir automatiškai paleidžia Foundry Local paslaugą.
+> Ši komanda atsisiunčia modelį (pirmą kartą) ir automatiškai paleidžia Foundry Local tarnybą.
 
 #### Patikrinkite, kas veikia
 
@@ -135,7 +141,7 @@ foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -143,17 +149,17 @@ foundry cache list
 
 #### Išbandykite kitus modelius
 
-Kai phi-4-mini veikia, eksperimentuokite su kitais modeliais:
+Kai phi-4-mini veiks, išbandykite ir kitus modelius:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### 5 žingsnis: Sukurkite pirmąją pokalbių programą (10 minučių)
+### 5 žingsnis: sukurkite pirmąją pokalbių programą (10 minučių)
 
 Dabar sukurkime Python programą, kuri naudoja ką tik paleistus modelius.
 
@@ -165,51 +171,60 @@ Sukurkite naują failą pavadinimu `my_first_chat.py` (arba naudokite pateiktą 
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Susiję pavyzdžiai**: Dėl sudėtingesnio naudojimo žr.:
+> **Susiję pavyzdžiai**: Išsamesnių naudojimo pavyzdžių rasite čia:
 >
-> - **Python pavyzdys**: `Workshop/samples/session01/chat_bootstrap.py` - Apima srautinį atsakymą ir klaidų tvarkymą
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktyvi versija su išsamiais paaiškinimais
+> - **Python pavyzdys**: `Workshop/samples/session01/chat_bootstrap.py` - Apima atsakymų srautinį perdavimą ir klaidų apdorojimą
+> - **Jupyter Notebook bloknotas**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktyvi versija su išsamiais paaiškinimais
 
-#### Išbandykite savo pokalbių programą
+#### Išbandykite pokalbių programą
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Alternatyva: Naudokite pateiktus pavyzdžius tiesiogiai
+Kita galimybė: naudokite pateiktus pavyzdžius tiesiogiai
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,51 +271,51 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-Arba tyrinėkite interaktyvų užrašų knygelę
-Atidarykite Workshop/notebooks/session01_chat_bootstrap.ipynb VS Code
+Arba išbandykite interaktyvų bloknotą
+Atidarykite seminaro/bloknotus/session01_chat_bootstrap.ipynb programoje VS Code
 
 Išbandykite šiuos pokalbių pavyzdžius:
 
-- "Kas yra Microsoft Foundry Local?"
-- "Išvardinkite 3 privalumus, kai AI modeliai veikia vietoje"
-- "Padėkite man suprasti edge AI"
+- „Kas yra Microsoft Foundry Local?“
+- „Išvardykite 3 vietinio DI modelių paleidimo privalumus“
+- „Padėkite man suprasti kraštinį DI“
 
-## Ką pasiekėte
+## Ką nuveikėte
 
-Sveikiname! Jūs sėkmingai:
+Sveikiname! Jums pavyko:
 
-1. ✅ **Įdiegėte Foundry Local** ir patikrinote, kad jis veikia
-2. ✅ **Paleidote pirmąjį AI modelį** (phi-4-mini) vietoje
-3. ✅ **Išbandėte skirtingus modelius** per komandų eilutę
-4. ✅ **Sukūrėte pokalbių programą**, kuri jungiasi prie jūsų vietinio AI
-5. ✅ **Patyrėte vietinį AI naudojimą** be debesų priklausomybės
+1. ✅ **Įdiegti Foundry Local** ir patikrinti, kad jis veikia
+2. ✅ **Paleisti pirmąjį DI modelį** (qwen3-0.6b) vietoje
+3. ✅ **Išbandyti įvairius modelius** naudojant komandų eilutę
+4. ✅ **Sukurti pokalbių programą** kuri prisijungia prie jūsų vietinio DI
+5. ✅ **Išbandyti vietinį DI išvadų generavimą** be priklausomybės nuo debesijos
 
-## Supratimas, kas įvyko
+## Kas įvyko
 
-### Vietinis AI naudojimas
+### Vietinis DI išvadų generavimas
 
-- Jūsų AI modeliai veikia visiškai jūsų kompiuteryje
-- Duomenys nėra siunčiami į debesį
-- Atsakymai generuojami vietoje naudojant jūsų CPU/GPU
+- Jūsų DI modeliai veikia tik jūsų kompiuteryje
+- Duomenys nesiunčiami į debesiją
+- Atsakymai generuojami vietoje, naudojant jūsų CPU/GPU
 - Užtikrinamas privatumas ir saugumas
 
 ### Modelių valdymas
 
-- `foundry model run` atsisiunčia ir paleidžia modelius
-- **FoundryLocalManager SDK** automatiškai tvarko paslaugos paleidimą ir modelių įkrovimą
-- Modeliai saugomi vietoje, kad būtų galima naudoti ateityje
+- `foundry run` atsisiunčia ir paleidžia modelius
+- **Foundry Local SDK 2.5.0** inicijuoja tvarkytuvę, pasirinktinę žiniatinklio tarnybą ir katalogo modelį
+- Modeliai išsaugomi vietinėje talpykloje, kad juos būtų galima naudoti ateityje
 - Galima atsisiųsti kelis modelius, tačiau paprastai vienu metu veikia tik vienas
-- Paslauga automatiškai valdo modelių gyvavimo ciklą
+- Tarnyba automatiškai valdo modelių gyvavimo ciklą
 
-### SDK ir CLI metodai
+### SDK ir CLI naudojimo būdai
 
-- **CLI metodas**: Rankinis modelių valdymas su `foundry model run <model>`
-- **SDK metodas**: Automatinis paslaugos ir modelių valdymas su `FoundryLocalManager(alias)`
-- **Rekomendacija**: Naudokite SDK programoms, CLI testavimui ir tyrinėjimui
+- **CLI naudojimo būdas**: Rankinis modelių valdymas naudojant `foundry run <model>`
+- **SDK naudojimo būdas**: Inicijuokite `FoundryLocalManager` naudodami `Configuration`, tada atsisiųskite/ir įkelkite katalogo modelį
+- **Rekomendacija**: Programoms naudokite SDK, o bandymams ir tyrinėjimui – CLI
 
-## Dažniausiai naudojamos komandos
+## Dažniausiai naudojamų komandų žinynas
 
-### Esminės CLI komandos
+### Svarbiausios CLI komandos
 
 ```powershell
 # Installation & Setup
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
-### Modelių rekomendacijos
+### Rekomenduojami modeliai
 
-- **phi-4-mini**: Geriausias pradinis modelis – greitas, lengvas, gera kokybė
-- **qwen2.5-0.5b**: Greičiausias atsakymų generavimas, minimalus atminties naudojimas
-- **gpt-oss-20b**: Aukštesnės kokybės atsakymai, reikalauja daugiau resursų
-- **deepseek-coder-1.3b**: Optimizuotas programavimui ir kodavimo užduotims
+- **qwen3-0.6b**: Nedidelis pradinis modelis, veikiantis su CPU
+- **phi-4-mini**: Didesnis bendrosios paskirties modelis
+- **qwen2.5-0.5b**: Greičiausias išvadų generavimas ir minimalus atminties naudojimas
+- **gpt-oss-20b**: Kokybiškesni atsakymai, reikia daugiau išteklių
+- **qwen2.5-coder-0.5b**: Optimizuotas programavimui ir darbui su kodu
 
 ## Trikčių šalinimas
 
-### "Foundry komanda nerasta"
+### „Foundry komanda nerasta“
 
 **Sprendimas:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Modelio įkrovimas nepavyko"
+### „Nepavyko įkelti modelio“
 
 **Sprendimas:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Ryšys su localhost atmestas"
+### „Ryšys su localhost atmestas“
 
 **Sprendimas:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
-## Kiti žingsniai
+## Tolesni žingsniai
 
-### Tiesioginiai veiksmai
+### Kiti veiksmai
 
-1. **Eksperimentuokite** su skirtingais modeliais ir užklausomis
-2. **Modifikuokite** savo pokalbių programą, kad išbandytumėte skirtingus modelius
-3. **Sukurkite** savo užklausas ir testuokite atsakymus
-4. **Tyrinėkite** 2 sesiją: RAG programų kūrimas
+1. **Išbandykite** įvairius modelius ir užklausas
+2. **Pakeiskite** savo pokalbių programą, kad galėtumėte išbandyti skirtingus modelius
+3. **Sukurkite** savo užklausas ir išbandykite atsakymus
+4. **Susipažinkite su** 2 sesija: RAG programų kūrimas
 
-### Pažangus mokymosi kelias
+### Pažangesnio mokymosi kelias
 
-1. **Sesija 2**: AI sprendimų kūrimas su RAG (Retrieval-Augmented Generation)
-2. **Sesija 3**: Skirtingų atvirojo kodo modelių palyginimas
-3. **Sesija 4**: Darbas su pažangiausiais modeliais
-4. **Sesija 5**: Daugiaagentinių AI sistemų kūrimas
+1. **2 sesija**: Kurkite DI sprendimus naudodami RAG (paieška papildytas generavimas)
+2. **3 sesija**: Palyginkite įvairius atvirojo kodo modelius
+3. **4 sesija**: Dirbkite su pažangiausiais modeliais
+4. **5 sesija**: Kurkite kelių agentų DI sistemas
 
-## Aplinkos kintamieji (neprivaloma)
+## Aplinkos kintamieji (Pasirinktinai)
 
-Dėl pažangesnio naudojimo galite nustatyti šiuos aplinkos kintamuosius:
+Norėdami naudoti daugiau funkcijų, galite nustatyti šiuos aplinkos kintamuosius:
 
 | Kintamasis | Paskirtis | Pavyzdys |
-|------------|-----------|----------|
-| `FOUNDRY_LOCAL_ALIAS` | Numatytojo modelio naudojimas | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Pakeisti endpoint URL | `http://localhost:5273/v1` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Numatytasis naudotinas modelis | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Nepaisyti galinio punkto URL | `http://localhost:<port>/v1` |
 
-Sukurkite `.env` failą savo projekto kataloge:
+Sukurkite `.env` failą projekto kataloge:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Pakeiskite `<port>` prievadu, kurį rodo `foundry server status`.
 
 ## Papildomi ištekliai
 
 ### Dokumentacija
 
-- [Foundry Local Python SDK nuoroda](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Local Python SDK žinynas](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
 - [Foundry Local diegimo vadovas](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [Modelių katalogas](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### Pavyzdinis kodas
 
-- **Session01 Python pavyzdys**: `Workshop/samples/session01/chat_bootstrap.py` - Pilna pokalbių programa su srautu
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktyvus vadovas  
-- [Module08 Pavyzdys 01](../Module08/samples/01/README.md) - REST pokalbių greitas startas
-- [Module08 Pavyzdys 02](../Module08/samples/02/README.md) - OpenAI SDK integracija
-- [Module08 Pavyzdys 03](../Module08/samples/03/README.md) - Modelių atradimas ir palyginimas
+- **Session01 Python pavyzdys**: `Workshop/samples/session01/chat_bootstrap.py` - Visa pokalbių programa su srautiniu perdavimu
+- **Session01 bloknotas**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktyvus vadovėlis
+- [Module08 Sample 01](../Module08/samples/01/README.md) - Greitasis REST pokalbių programos pradžios vadovas
+- [Module08 Sample 02](../Module08/samples/02/README.md) - OpenAI SDK integravimas
+- [Module08 Sample 03](../Module08/samples/03/README.md) - Modelių paieška ir našumo vertinimas
 
 ### Bendruomenė
 
-- [Foundry Local GitHub diskusijos](https://github.com/microsoft/Foundry-Local/discussions)
-- [Azure AI bendruomenė](https://techcommunity.microsoft.com/category/artificialintelligence)
+- [Foundry Local diskusijos GitHub platformoje](https://github.com/microsoft/Foundry-Local/discussions)
+- [Azure DI bendruomenė](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Sesijos trukmė**: 30 minučių praktika + 15 minučių klausimai ir atsakymai  
-**Sudėtingumo lygis**: Pradedantysis  
-**Reikalavimai**: Windows 11/macOS 11+, Python 3.10+, administratoriaus teisės
+**Sesijos trukmė**: 30 minučių praktinio darbo + 15 minučių klausimams ir atsakymams
+**Sudėtingumo lygis**: Pradedantiesiems
+**Būtinosios sąlygos**: Windows 11/macOS 11+, Python 3.11+, administratoriaus prieiga
 
-## Seminaro pavyzdinė situacija
+## Seminaro pavyzdinis scenarijus
 
-### Realus kontekstas
+### Kontekstas iš realaus pasaulio
 
-**Situacija**: Įmonės IT komanda turi įvertinti AI modelių naudojimą įrenginiuose, kad galėtų apdoroti jautrius darbuotojų atsiliepimus, nesiunčiant duomenų į išorines paslaugas.
+**Scenarijus**: Įmonės IT komandai reikia įvertinti DI išvadų generavimą įrenginyje, kad būtų galima apdoroti konfidencialius darbuotojų atsiliepimus nesiunčiant duomenų išorinėms tarnyboms.
 
-**Jūsų tikslas**: Pademonstruoti, kad vietiniai AI modeliai gali pateikti kokybiškus atsakymus su mažesne nei sekundės vėlinimu, išlaikant visišką duomenų privatumą.
+**Jūsų tikslas**: Pademonstruoti, kad vietiniai DI modeliai gali pateikti kokybiškus atsakymus greičiau nei per sekundę ir kartu užtikrinti visišką duomenų privatumą.
 
-### Testavimo užklausos
+### Bandomosios užklausos
 
-Naudokite šias užklausas, kad patikrintumėte savo nustatymus:
+Naudokite šias užklausas konfigūracijai patikrinti:
 
 ```json
 [
@@ -448,16 +465,16 @@ Naudokite šias užklausas, kad patikrintumėte savo nustatymus:
 
 ### Sėkmės kriterijai
 
-- ✅ Visi užklausų atsakymai pateikiami per mažiau nei 2 sekundes
-- ✅ Duomenys nepalieka jūsų vietinio kompiuterio
+- ✅ Į visas užklausas atsakoma greičiau nei per 2 sekundes
+- ✅ Nė vienas duomuo nepalieka jūsų vietinio kompiuterio
 - ✅ Atsakymai yra aktualūs ir naudingi
-- ✅ Jūsų pokalbių programa veikia sklandžiai
+- ✅ Pokalbių programa veikia sklandžiai
 
-Šis patikrinimas užtikrina, kad jūsų Foundry Local nustatymai yra pasiruošę pažangiems seminarams 2–6 sesijose.
+Šis patikrinimas užtikrina, kad jūsų Foundry Local aplinka paruošta 2–6 sesijų pažangesniems seminarams.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus interpretavimus, atsiradusius naudojant šį vertimą.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

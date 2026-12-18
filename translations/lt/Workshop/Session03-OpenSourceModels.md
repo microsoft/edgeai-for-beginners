@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Kai testuojate našumą iš macOS prieš Windows host paslaugą, nustatykite:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demonstracijos eiga (30 min)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Paleidimas ir greitas patikrinimas (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Testavimo scenarijus (8 min)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Paleiskite:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Našumo palyginimas (5 min)
 
 Aptarkite kompromisus: įkėlimo laiką, atminties naudojimą (stebėkite Task Manager / `nvidia-smi` / OS resursų monitorių), išvesties kokybę ir greitį. Naudokite Python testavimo scenarijų (3 sesija) vėlinimo ir pralaidumo matavimui; pakartokite įjungus GPU pagreitį.
@@ -166,8 +162,8 @@ Patobulinkite esamą pavyzdį:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Visi tiksliniai modeliai turėtų pasirodyti ir atsakyti į pokalbio užklausą.
@@ -179,11 +175,9 @@ Visi tiksliniai modeliai turėtų pasirodyti ir atsakyti į pokalbio užklausą.
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Edge platformos komanda renkasi numatytąjį SLM įterptam santraukų generatoriui | Sukurti vėlinimo + p95 + žetonų per sekundę palyginimą tarp kandidatų modelių | Vidinis `PROMPT` kintamasis + aplinkos `BENCH_MODELS` sąrašas |
 
 ### Situacijos aprašymas
-
 Produktų inžinerijos komanda turi pasirinkti numatytąjį lengvą santraukų modelį offline susitikimų užrašų funkcijai. Jie vykdo kontroliuojamus deterministinius testus (temperature=0) pagal fiksuotą pateikčių rinkinį (žr. pavyzdį žemiau) ir renka vėlinimo + pralaidumo metrikas su GPU pagreičiu ir be jo.
 
 ### Pavyzdinis pateikčių rinkinys JSON (plečiamas)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Trikčių šalinimas
 
 | Problema | Priežastis | Sprendimas |
-|----------|------------|------------|
-| OOM su mistral-7b | Nepakankama RAM/GPU | Sustabdykite kitus modelius; bandykite mažesnį variantą |
-| Lėtas pirmasis atsakas | Šaltas įkėlimas | Palaikykite šiltą su periodine lengva užklausa |
-| Atsisiuntimas stringa | Tinklo nestabilumas | Bandykite iš naujo; iš anksto atsisiųskite ne piko metu |
+|-------|-------|-----|
+| OOM naudojant mistral-7b-v0.2 | Nepakanka RAM/GPU | Sustabdykite kitus modelius; išbandykite mažesnį variantą |
+| Lėtas pirmasis atsakymas | Įkėlimas iš šaltos būsenos | Palaikykite įkeltą periodiškai pateikdami lengvą užklausą |
+| Atsisiuntimas stringa | Tinklo nestabilumas | Bandykite dar kartą; iš anksto atsisiųskite ne piko metu |
 
 ## Nuorodos
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Deterministinio pateikčių rinkinio pavyzdys
 
 ```json
@@ -280,6 +273,6 @@ Kartokite statinį sąrašą vietoj atsitiktinių pateikčių, kad gautumėte pa
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius naudojant šį vertimą.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

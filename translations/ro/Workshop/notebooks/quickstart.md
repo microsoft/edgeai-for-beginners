@@ -1,20 +1,20 @@
-# Ghid Rapid pentru Workshop Notebooks
+# Caiete de atelier - Ghid de pornire rapidă
 
 ## Cuprins
 
-- [Prerechizite](../../../../Workshop/notebooks)
-- [Configurare Inițială](../../../../Workshop/notebooks)
-- [Sesiunea 04: Compararea Modelelor](../../../../Workshop/notebooks)
-- [Sesiunea 05: Orchestrator Multi-Agent](../../../../Workshop/notebooks)
-- [Sesiunea 06: Rutare pe Bază de Intenție](../../../../Workshop/notebooks)
-- [Variabile de Mediu](../../../../Workshop/notebooks)
-- [Comenzi Comune](../../../../Workshop/notebooks)
+- [Cerințe preliminare](#prerequisites)
+- [Configurare inițială](#initial-setup)
+- [Sesiunea 04: Compararea modelelor](#session-04-model-comparison)
+- [Sesiunea 05: Orchestrator multi-agent](#session-05-multi-agent-orchestrator)
+- [Sesiunea 06: Rutarea modelelor bazată pe intenție](#session-06-intent-based-model-routing)
+- [Variabile de mediu](#environment-variables)
+- [Comenzi uzuale](#common-commands)
 
 ---
 
-## Prerechizite
+## Cerințe preliminare
 
-### 1. Instalează Foundry Local
+### 1. Instalați Foundry Local
 
 **Windows:**
 ```bash
@@ -27,120 +27,120 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verifică Instalarea:**
+**Verificarea instalării:**
 ```bash
 foundry --version
 ```
 
-### 2. Instalează Dependențele Python
+### 2. Instalați dependențele Python
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-Sau instalează individual:
+Sau instalați-le individual:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## Configurare Inițială
+## Configurare inițială
 
-### Pornește Serviciul Foundry Local
+### Porniți serviciul Foundry Local
 
-**Necesar înainte de a rula orice notebook:**
+**Obligatoriu înainte de a rula orice notebook:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 Rezultatul așteptat:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Descarcă și Încarcă Modelele
+### Descărcați și încărcați modelele
 
-Notebook-urile folosesc aceste modele implicit:
+Notebookurile folosesc în mod implicit aceste modele:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Verifică Configurarea
+### Verificarea configurării
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Sesiunea 04: Compararea Modelelor
+## Sesiunea 04: Compararea modelelor
 
 ### Scop
-Compară performanța între Modele de Limbaj Mici (SLM) și Modele de Limbaj Mari (LLM).
+Comparați performanța dintre modelele lingvistice mici (SLM) și modelele lingvistice mari (LLM).
 
-### Configurare Rapidă
+### Configurare rapidă
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Rularea Notebook-ului
+### Rularea notebookului
 
-1. **Deschide** `session04_model_compare.ipynb` în VS Code sau Jupyter
-2. **Repornește kernel-ul** (Kernel → Restart Kernel)
-3. **Rulează toate celulele** în ordine
+1. **Deschideți** `session04_model_compare.ipynb` în VS Code sau Jupyter
+2. **Reporniți nucleul** (Kernel → Restart Kernel)
+3. **Rulați toate celulele** în ordine
 
-### Configurare Cheie
+### Configurarea principală
 
-**Modele Implicite:**
-- **SLM:** `phi-4-mini` (~4GB RAM, mai rapid)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, optimizat pentru memorie)
+**Modele implicite:**
+- **SLM:** `phi-4-mini` (~4 GB RAM, mai rapid)
+- **LLM:** `qwen2.5-1.5b` (~3 GB RAM, optimizat pentru memorie)
 
-**Variabile de Mediu (opțional):**
+**Variabile de mediu (opțional):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Rezultatul Așteptat
+### Rezultatul așteptat
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,63 +148,63 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### Personalizare
 
-**Folosește modele diferite:**
+**Folosiți alte modele:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Prompt personalizat:**
+**Solicitare personalizată:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Listă de Verificare pentru Validare
+### Listă de verificare
 
-- [ ] Celula 12 afișează modelele corecte (phi-4-mini, qwen2.5-3b)
-- [ ] Celula 12 afișează endpoint-ul corect (port 59959)
-- [ ] Diagnosticul din celula 16 trece (✅ Serviciul este activ)
-- [ ] Verificarea prealabilă din celula 20 trece (ambele modele sunt ok)
-- [ ] Compararea din celula 22 se finalizează cu valori de latență
+- [ ] Celula 12 afișează modelele corecte (phi-4-mini, qwen2.5-1.5b)
+- [ ] Celula 12 afișează punctul final corect (portul <port>)
+- [ ] Verificarea de diagnosticare din celula 16 trece (✅ Serviciul rulează)
+- [ ] Verificarea preliminară din celula 20 trece (ambele modele sunt în regulă)
+- [ ] Comparația din celula 22 se încheie cu valorile latenței
 - [ ] Validarea din celula 24 afișează 🎉 TOATE VERIFICĂRILE AU TRECUT!
 
-### Estimare Timp
+### Estimare de timp
 - **Prima rulare:** 5-10 minute (inclusiv descărcarea modelelor)
-- **Rulări ulterioare:** 1-2 minute
+- **Rulările următoare:** 1-2 minute
 
 ---
 
-## Sesiunea 05: Orchestrator Multi-Agent
+## Sesiunea 05: Orchestrator multi-agent
 
 ### Scop
-Demonstrează colaborarea multi-agent folosind Foundry Local SDK - agenții lucrează împreună pentru a produce rezultate rafinate.
+Demonstrarea colaborării dintre mai mulți agenți folosind Foundry Local SDK - agenții lucrează împreună pentru a produce rezultate îmbunătățite.
 
-### Configurare Rapidă
+### Configurare rapidă
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Rularea Notebook-ului
+### Rularea notebookului
 
-1. **Deschide** `session05_agents_orchestrator.ipynb`
-2. **Repornește kernel-ul**
-3. **Rulează toate celulele** în ordine
+1. **Deschideți** `session05_agents_orchestrator.ipynb`
+2. **Reporniți nucleul**
+3. **Rulați toate celulele** în ordine
 
-### Configurare Cheie
+### Configurarea principală
 
-**Configurație Implicită (Același Model pentru Ambii Agenți):**
+**Configurare implicită (Același model pentru ambii agenți):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Configurație Avansată (Modele Diferite):**
+**Configurare avansată (Modele diferite):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Rezultatul Așteptat
+### Rezultatul așteptat
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### Extensii
 
-**Adaugă mai mulți agenți:**
+**Adăugați mai mulți agenți:**
 ```python
 critic = Agent(
     name='Critic',
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**Testare în loturi:**
+**Testare în lot:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,45 +270,45 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Estimare Timp
+### Estimare de timp
 - **Prima rulare:** 3-5 minute
-- **Rulări ulterioare:** 1-2 minute per întrebare
+- **Rulările următoare:** 1-2 minute pentru fiecare întrebare
 
 ---
 
-## Sesiunea 06: Rutare pe Bază de Intenție
+## Sesiunea 06: Rutarea modelelor bazată pe intenție
 
 ### Scop
-Rutează inteligent prompturile către modele specializate pe baza intenției detectate.
+Rutarea inteligentă a solicitărilor către modele specializate, în funcție de intenția detectată.
 
-### Configurare Rapidă
+### Configurare rapidă
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Notă:** Sesiunea 06 folosește modele CPU implicit pentru compatibilitate maximă.
+**Notă:** În mod implicit, Sesiunea 06 folosește modele CPU pentru compatibilitate maximă.
 
-### Rularea Notebook-ului
+### Rularea notebookului
 
-1. **Deschide** `session06_models_router.ipynb`
-2. **Repornește kernel-ul**
-3. **Rulează toate celulele** în ordine
+1. **Deschideți** `session06_models_router.ipynb`
+2. **Reporniți nucleul**
+3. **Rulați toate celulele** în ordine
 
-### Configurare Cheie
+### Configurarea principală
 
-**Catalog Implicit (Modele CPU):**
+**Catalog implicit (Modele CPU):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Detectarea Intenției
+### Detectarea intenției
 
-Router-ul folosește expresii regex pentru a detecta intenția:
+Routerul folosește modele regex pentru a detecta intenția:
 
-| Intenție | Exemple de Pattern | Rutat Către |
-|----------|--------------------|-------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Orice altceva | phi-4-mini-cpu |
+| Intenție | Exemple de modele | Rutare către |
+|--------|-----------------|-----------|
+| `code` | „refactor”, „implement function” | phi-3.5-mini |
+| `classification` | „categorize”, „classify this” | qwen2.5-0.5b |
+| `summarize` | „summarize”, „tl;dr” | qwen3-0.6b |
+| `general` | Orice altceva | qwen3-0.6b |
 
-### Rezultatul Așteptat
+### Rezultatul așteptat
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### Personalizare
 
-**Adaugă intenții personalizate:**
+**Adăugați o intenție personalizată:**
 ```python
 import re
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Activează urmărirea token-urilor:**
+**Activați urmărirea tokenurilor:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Trecerea la Modele GPU
+### Trecerea la modelele GPU
 
-Dacă ai 8GB+ VRAM:
+Dacă aveți cel puțin 8 GB de VRAM:
 
-1. În **Celula #6**, comentează catalogul CPU
-2. Decomentează catalogul GPU
-3. Încarcă modelele GPU:
+1. În **celula #6**, comentați catalogul CPU
+2. Decomentați catalogul GPU
+3. Încărcați modelele GPU:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Repornește kernel-ul și rulează din nou notebook-ul
+4. Reporniți nucleul și rulați din nou notebookul
 
-### Estimare Timp
+### Estimare de timp
 - **Prima rulare:** 5-10 minute (încărcarea modelelor)
-- **Rulări ulterioare:** 30-60 secunde per test
+- **Rulările următoare:** 30-60 de secunde pentru fiecare test
 
 ---
 
-## Variabile de Mediu
+## Variabile de mediu
 
-### Configurare Globală
+### Configurare globală
 
-Setează înainte de a porni Jupyter/VS Code:
+Setați înainte de a porni Jupyter/VS Code:
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### Configurare în Notebook
+### Configurare în notebook
 
-Setează la începutul oricărui notebook:
+Setați la începutul oricărui notebook:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,75 +447,76 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## Comenzi Comune
+## Comenzi uzuale
 
-### Managementul Serviciului
+### Gestionarea serviciului
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### Managementul Modelelor
+### Gestionarea modelelor
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Testarea Endpoint-urilor
+### Testarea punctelor finale
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### Comenzi de Diagnostic
+### Comenzi de diagnosticare
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,85 +528,85 @@ foundry device info
 
 ---
 
-## Cele Mai Bune Practici
+## Cele mai bune practici
 
-### Înainte de a Porni Orice Notebook
+### Înainte de a porni orice notebook
 
-1. **Verifică dacă serviciul este activ:**
+1. **Verificați dacă serviciul rulează:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Asigură-te că modelele sunt încărcate:**
+2. **Verificați dacă modelele sunt încărcate:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Repornește kernel-ul notebook-ului** dacă rulezi din nou
+3. **Reporniți nucleul notebookului** dacă îl rulați din nou
 
-4. **Șterge toate rezultatele** pentru o rulare curată
+4. **Ștergeți toate rezultatele** pentru o rulare curată
 
-### Managementul Resurselor
+### Gestionarea resurselor
 
-1. **Folosește modele CPU implicit** pentru compatibilitate
-2. **Treci la modele GPU** doar dacă ai 8GB+ VRAM
-3. **Închide alte aplicații GPU** înainte de rulare
-4. **Menține serviciul activ** între sesiunile notebook
-5. **Monitorizează utilizarea resurselor** cu Task Manager / nvidia-smi
+1. **Folosiți modelele CPU în mod implicit** pentru compatibilitate
+2. **Treceți la modelele GPU** numai dacă aveți cel puțin 8 GB de VRAM
+3. **Închideți celelalte aplicații GPU** înainte de rulare
+4. **Mențineți serviciul pornit** între sesiunile de notebook
+5. **Monitorizați utilizarea resurselor** cu Managerul de activități / nvidia-smi
 
 ### Depanare
 
-1. **Verifică întotdeauna serviciul mai întâi** înainte de a depana codul
-2. **Repornește kernel-ul** dacă vezi configurații vechi
-3. **Rulează din nou celulele de diagnostic** după orice modificare
-4. **Verifică numele modelelor** să corespundă cu cele încărcate
-5. **Asigură-te că portul endpoint** corespunde cu starea serviciului
+1. **Verificați întotdeauna mai întâi serviciul** înainte de a depana codul
+2. **Reporniți nucleul** dacă observați o configurare învechită
+3. **Rulați din nou celulele de diagnosticare** după orice modificare
+4. **Verificați numele modelelor** să corespundă celor încărcate
+5. **Verificați portul punctului final** să corespundă stării serviciului
 
 ---
 
-## Referință Rapidă: Aliasuri Modele
+## Referință rapidă: aliasuri de modele
 
-### Modele Comune
+### Modele uzuale
 
-| Alias | Dimensiune | Cel Mai Bun Pentru | RAM/VRAM | Variante |
-|-------|------------|--------------------|----------|----------|
-| `phi-4-mini` | ~4B | Chat general, sumarizare | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Generare cod, refactorizare | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Sarcini generale, eficient | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Rapid, resurse reduse | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Clasificare, resurse minime | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Alias | Dimensiune | Potrivit pentru | RAM/VRAM | Variante |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Conversații generale, rezumare | 4-6 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | Generare de cod, refactorizare | 3-5 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Sarcini generale, eficient | 3-4 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Rapid, consum redus de resurse | 2-3 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Clasificare, consum minim de resurse | 1-2 GB | `-cpu`, `-cuda-gpu` |
 
-### Denumirea Variantelor
+### Denumirea variantelor
 
-- **Nume de bază** (ex.: `phi-4-mini`): Selectează automat cea mai bună variantă pentru hardware-ul tău
-- **`-cpu`**: Optimizat pentru CPU, funcționează peste tot
-- **`-cuda-gpu`**: Optimizat pentru GPU NVIDIA, necesită 8GB+ VRAM
+- **Nume de bază** (de ex., `phi-4-mini`): Selectează automat varianta optimă pentru hardware-ul dvs.
+- **`-cpu`**: Optimizat pentru CPU, funcționează oriunde
+- **`-cuda-gpu`**: Optimizat pentru GPU NVIDIA, necesită cel puțin 8 GB de VRAM
 - **`-npu`**: Optimizat pentru NPU Qualcomm, necesită drivere NPU
 
-**Recomandare:** Folosește numele de bază (fără sufix) și lasă Foundry Local să selecteze automat cea mai bună variantă.
+**Recomandare:** Folosiți numele de bază (fără sufix) și permiteți-i lui Foundry Local să selecteze automat cea mai bună variantă.
 
 ---
 
-## Indicatori de Succes
+## Indicatori de succes
 
-Ești pregătit când vezi:
+Sunteți gata când vedeți:
 
-✅ `foundry service status` afișează "running"  
-✅ `foundry model ls` afișează modelele necesare  
-✅ Serviciul este accesibil la endpoint-ul corect  
-✅ Verificarea de sănătate returnează 200 OK  
-✅ Celulele de diagnostic din notebook trec  
-✅ Nu există erori de conexiune în rezultate  
+✅ `foundry server status` afișează „running”
+✅ `foundry model list` afișează modelele de care aveți nevoie
+✅ Serviciul este accesibil la punctul final corect
+✅ Verificarea stării returnează 200 OK
+✅ Celulele de diagnosticare ale notebookului trec
+✅ Nicio eroare de conexiune în rezultat
 
 ---
 
-## Obținerea Ajutorului
+## Obțineți ajutor
 
 ### Documentație
-- **Repository Principal:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Referință CLI:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Depanare:** Vezi `troubleshooting.md` în acest director
+- **Depozitul principal**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Referință CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Depanare**: Consultați `troubleshooting.md` din acest director
 
 ### Probleme pe GitHub
 - https://github.com/microsoft/Foundry-Local/issues
@@ -613,10 +614,12 @@ Ești pregătit când vezi:
 
 ---
 
-**Ultima Actualizare:** 8 Octombrie 2025  
-**Versiune:** Workshop Notebooks 2.0
+**Ultima actualizare:** 8 octombrie 2025
+**Versiune:** Caiete de atelier 2.0
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

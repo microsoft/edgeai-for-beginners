@@ -1,57 +1,57 @@
-# Capítulo 06: Sistemas Agénticos SLM: Una Visión Integral
+# Capítulo 06: Sistemas de agentes basados en SLM: una descripción general completa
 
-El panorama de la inteligencia artificial está experimentando una transformación fundamental al pasar de simples chatbots a agentes de IA sofisticados impulsados por Modelos de Lenguaje Pequeños (SLMs). Esta guía integral explora tres aspectos críticos de los sistemas agénticos modernos basados en SLM: conceptos fundamentales y estrategias de implementación, capacidades de llamada a funciones y la revolucionaria integración del Protocolo de Contexto del Modelo (MCP).
+Este capítulo presenta los agentes de IA y los modelos de lenguaje pequeños (SLM) a través de tres lecciones: conceptos de agentes y una integración local documentada, llamadas a funciones y el Protocolo de contexto de modelo (MCP). Los ejemplos distinguen el código Python ejecutable de las comparaciones conceptuales para que puedas contrastar cada API con su documentación actual.
 
-## [Sección 1: Fundamentos de Agentes de IA y Modelos de Lenguaje Pequeños](./01.IntroduceAgent.md)
+## [Sección 1: Fundamentos de los agentes de IA y los modelos de lenguaje pequeños](./01.IntroduceAgent.md)
 
-La primera sección establece la comprensión fundamental de los agentes de IA y los Modelos de Lenguaje Pequeños, posicionando el año 2025 como el año de los agentes de IA, tras la era de los chatbots en 2023 y el auge de los copilotos en 2024. Esta sección introduce los **sistemas de IA agénticos** que piensan, razonan, planifican, utilizan herramientas y ejecutan tareas con mínima intervención humana.
+La primera sección presenta los conceptos de agentes, los modelos pequeños y las ventajas y desventajas de la implementación en el perímetro. Incluye un ejemplo de Python documentado que usa Microsoft Agent Framework con Foundry Local. Las comparaciones con otros entornos de ejecución son conceptuales; no son instrucciones de instalación ni ejemplos de API verificados.
 
-### Conceptos Clave Cubiertos:
-- **Marco de Clasificación de Agentes**: Desde agentes de reflejo simple hasta agentes de aprendizaje, proporcionando una taxonomía completa para diferentes escenarios computacionales
-- **Fundamentos de SLM**: Definición de Modelos de Lenguaje Pequeños como modelos con menos de 10 mil millones de parámetros que pueden realizar inferencias prácticas en dispositivos de consumo
-- **Estrategias de Optimización Avanzadas**: Cobertura de implementación en formato GGUF, técnicas de cuantización (Q4_K_M, Q5_K_S, Q8_0) y marcos optimizados para dispositivos como Llama.cpp y Apple MLX
-- **Compromisos entre SLM y LLM**: Demostración de una reducción de costos de 10-30× con SLMs mientras se mantiene la efectividad para el 70-80% de las tareas típicas de los agentes
+### Conceptos clave que se tratan:
+- **Conceptos de agentes**: Cómo colaboran los modelos, las herramientas y las aplicaciones
+- **Fundamentos de los SLM**: Cómo afectan el tamaño y las capacidades de los modelos locales a los requisitos del dispositivo
+- **Ventajas y desventajas de la implementación en el perímetro**: Consideraciones sobre formatos de modelos, hardware e inferencia local
+- **Integración documentada**: Un ejemplo de Python para conectar un agente a Foundry Local
 
-La sección concluye con estrategias prácticas de implementación utilizando Ollama, VLLM y las soluciones de Microsoft para dispositivos, estableciendo los SLMs como el futuro de la implementación de IA agéntica rentable y respetuosa con la privacidad.
+La lección describe otros enfoques de ejecución en términos conceptuales. No afirma que el procesamiento local por sí solo garantice la privacidad, la seguridad o el funcionamiento sin conexión.
 
-## [Sección 2: Llamada a Funciones en Modelos de Lenguaje Pequeños](./02.FunctionCalling.md)
+## [Sección 2: Llamadas a funciones en modelos de lenguaje pequeños](./02.FunctionCalling.md)
 
-La segunda sección profundiza en las **capacidades de llamada a funciones**, el mecanismo que transforma los modelos de lenguaje estáticos en agentes de IA dinámicos capaces de interactuar con el mundo real. Este análisis técnico detalla el flujo completo desde la detección de intención hasta la integración de respuestas.
+La segunda sección profundiza en las **capacidades de llamada a funciones**, el mecanismo que transforma modelos de lenguaje estáticos en agentes de IA dinámicos capaces de interactuar con el mundo real. Este análisis técnico exhaustivo abarca todo el flujo de trabajo, desde la detección de intenciones hasta la integración de respuestas.
 
-### Áreas Principales de Implementación:
-- **Flujo de Trabajo Sistemático**: Exploración detallada de la integración de herramientas, definición de funciones, detección de intención, generación de salida en JSON y ejecución externa
-- **Implementaciones Específicas de Plataforma**: Guías completas para Phi-4-mini con Ollama, llamada a funciones de Qwen3 y la integración local de Microsoft Foundry
-- **Ejemplos Avanzados**: Sistemas de colaboración multiagente, selección dinámica de herramientas y patrones de integración empresarial con manejo integral de errores
-- **Consideraciones para Producción**: Limitación de tasas, registro de auditorías, medidas de seguridad y estrategias de optimización de rendimiento
+### Áreas clave de implementación:
+- **Flujo de trabajo sistemático**: Análisis detallado de la integración de herramientas, la definición de funciones, la detección de intenciones, la generación de resultados JSON y la ejecución externa
+- **Integración con Foundry Local**: Un ejemplo de Python que usa el SDK actual y la estructura de solicitud de llamada a herramientas compatible con OpenAI
+- **Patrones conceptuales**: Ejemplos de herramientas personalizadas, flujos de trabajo de varios pasos y validación del lado de la aplicación
+- **Consideraciones para producción**: Limitación de frecuencia, registro de auditoría, medidas de seguridad y estrategias de optimización del rendimiento
 
-Esta sección proporciona tanto comprensión teórica como patrones de implementación práctica, permitiendo a los desarrolladores construir sistemas robustos de llamada a funciones que pueden manejar desde simples llamadas a API hasta flujos empresariales complejos de múltiples pasos.
+La lección distingue el ejemplo ejecutable de Foundry Local de las integraciones conceptuales o alojadas externamente, que requieren su propia configuración actual de paquetes y servicios.
 
-## [Sección 3: Integración del Protocolo de Contexto del Modelo (MCP)](./03.IntroduceMCP.md)
+## [Sección 3: Protocolo de contexto de modelo (MCP) Integración](./03.IntroduceMCP.md)
 
-La sección final introduce el **Protocolo de Contexto del Modelo (MCP)**, un marco revolucionario que estandariza cómo los modelos de lenguaje interactúan con herramientas y sistemas externos. Esta sección demuestra cómo el MCP crea un puente entre los modelos de IA y el mundo real a través de protocolos bien definidos.
+La sección final presenta el **Protocolo de contexto de modelo (MCP)**, un estándar abierto para conectar aplicaciones de IA con herramientas y datos. Sus ejemplos usan el SDK oficial de Python `mcp` 2.3.0 y abarcan stdio y el transporte HTTP Streamable actual.
 
-### Aspectos Destacados de la Integración:
-- **Arquitectura del Protocolo**: Diseño de sistema en capas que cubre la aplicación, el cliente LLM, el cliente MCP y las capas de procesamiento de herramientas
-- **Soporte Multi-Backend**: Implementación flexible que admite tanto Ollama (desarrollo local) como vLLM (producción)
-- **Protocolos de Conexión**: Modo STDIO para comunicación directa entre procesos y modo SSE para transmisión basada en HTTP
-- **Aplicaciones en el Mundo Real**: Ejemplos de automatización web, procesamiento de datos e integración de API con manejo integral de errores
+### Aspectos destacados de la integración:
+- **Arquitectura del protocolo**: Hosts, clientes, servidores y las herramientas, los recursos y las instrucciones que exponen
+- **Flujo actual del protocolo**: Metadatos de descubrimiento, solicitudes HTTP POST sin estado y respuestas asociadas a cada solicitud
+- **Transportes**: stdio para subprocesos locales y HTTP Streamable para el acceso a través de la red; el flujo GET antiguo es obsoleto
+- **Seguridad**: Validación de origen, vinculación local, autenticación, resultados de herramientas no confiables y aislamiento
 
-La integración del MCP muestra cómo los SLMs pueden ser ampliados con capacidades externas, compensando su menor cantidad de parámetros mediante funcionalidad mejorada mientras se mantienen los beneficios de la implementación local y la eficiencia de recursos.
+MCP es independiente del tamaño del modelo y del proveedor. Conectar un servidor no hace que sus herramientas sean seguras automáticamente; la aplicación host debe validar los resultados y controlar los permisos.
 
-## Implicaciones Estratégicas
+## Implicaciones estratégicas
 
-Juntas, estas tres secciones presentan un marco integral para comprender e implementar sistemas agénticos basados en SLM. La evolución desde conceptos fundamentales hasta la llamada a funciones y la integración del MCP demuestra un camino claro hacia la implementación democratizada de IA, donde:
+En conjunto, estas tres secciones avanzan desde los fundamentos de los agentes, pasando por las llamadas a funciones, hasta la interoperabilidad mediante MCP:
 
-- **La eficiencia se encuentra con la capacidad** a través de modelos pequeños optimizados
-- **La rentabilidad** permite una adopción generalizada
-- **Los protocolos estandarizados** aseguran la interoperabilidad
-- **La implementación local** preserva la privacidad y reduce la latencia
+- **Elección del modelo** equilibra la calidad de las tareas con las limitaciones del dispositivo
+- **Herramientas controladas por la aplicación** pueden ampliar las capacidades de un modelo
+- **MCP** proporciona un protocolo compartido para conectar clientes y servidores
+- **Los controles de seguridad** siguen siendo responsabilidad de la aplicación y del servidor
 
-Esta progresión representa no solo un avance tecnológico, sino un cambio de paradigma hacia sistemas de IA más accesibles, eficientes y prácticos que pueden operar eficazmente en entornos con recursos limitados mientras ofrecen capacidades agénticas sofisticadas.
-
-La combinación de SLMs con estrategias avanzadas de implementación, sistemas robustos de llamada a funciones y protocolos estandarizados de integración de herramientas posiciona a estos sistemas como la base para la próxima generación de agentes de IA que transformarán cómo interactuamos y nos beneficiamos de la inteligencia artificial en diversas industrias y aplicaciones.
+Las lecciones usan una integración local documentada cuando está disponible y señalan claramente como conceptuales los patrones de código no verificados. Confirma las versiones de los paquetes, las capacidades del modelo y el comportamiento de seguridad antes de adaptar los ejemplos a una aplicación.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,27 +1,27 @@
-# Workshop Notebooks - Felsökningsguide
+# Workshop-anteckningsböcker – felsökningsguide
 
 ## Innehållsförteckning
 
-- [Vanliga problem och lösningar](../../../../Workshop/notebooks)
-- [Specifika problem för session 04](../../../../Workshop/notebooks)
-- [Specifika problem för session 05](../../../../Workshop/notebooks)
-- [Specifika problem för session 06](../../../../Workshop/notebooks)
-- [Hårdvaruspecifika problem](../../../../Workshop/notebooks)
-- [Diagnostiska kommandon](../../../../Workshop/notebooks)
-- [Få hjälp](../../../../Workshop/notebooks)
+- [Vanliga problem och lösningar](#common-issues-and-solutions)
+- [Specifika problem i session 04](#session-04-specific-issues)
+- [Specifika problem i session 05](#session-05-specific-issues)
+- [Specifika problem i session 06](#session-06-specific-issues)
+- [Maskinvaruspecifika problem](#hardware-specific-issues)
+- [Diagnostikkommandon](#diagnostic-commands)
+- [Få hjälp](#getting-help)
 
 ---
 
 ## Vanliga problem och lösningar
 
-### 🔴 CUDA Out of Memory
+### 🔴 CUDA: slut på minne
 
 **Felmeddelande:**
 ```
 CUDA failure 2: out of memory
 ```
-  
-**Orsak:** GPU:n har inte tillräckligt med VRAM för att ladda modellen.
+
+**Grundorsak:** GPU:n har inte tillräckligt med VRAM för att läsa in modellen.
 
 **Lösningar:**
 
@@ -29,112 +29,112 @@ CUDA failure 2: out of memory
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-#### Alternativ 2: Använd mindre modeller på GPU
+
+#### Alternativ 2: Använd mindre modeller på GPU:n
 ```python
 # Use only the smallest model
 CATALOG = {
     'qwen2.5-0.5b': {'capabilities':['general','code','summarize','classification'],'priority':1},
 }
 ```
-  
-#### Alternativ 3: Rensa GPU-minne
+
+#### Alternativ 3: Frigör GPU-minne
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
-  
-#### Alternativ 4: Öka GPU-minne (om möjligt)
-- Stäng webbläsarflikar, videoredigeringsprogram eller andra GPU-appar
+
+#### Alternativ 4: Öka GPU-minnet (om möjligt)
+- Stäng webbläsarflikar, videoredigerare och andra GPU-appar
 - Minska Windows visuella effekter
-- Använd dedikerad GPU om du har både integrerad och dedikerad
+- Använd den dedikerade GPU:n om du har både integrerad och dedikerad grafik
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Anslutningsfel
 
 **Felmeddelande:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
-  
-**Orsak:** Foundry Local-tjänsten körs inte eller är inte tillgänglig.
+
+**Grundorsak:** Foundry Local-tjänsten körs inte eller går inte att nå.
 
 **Lösningar:**
 
 #### Steg 1: Kontrollera tjänstens status
 ```bash
-foundry service status
+foundry server status
 ```
-  
-#### Steg 2: Starta tjänsten om den är stoppad
+
+#### Steg 2: Starta tjänsten om den har stoppats
 ```bash
-foundry service start
+foundry server start
 ```
-  
-#### Steg 3: Verifiera endpoint
+
+#### Steg 3: Verifiera slutpunkten
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
-  
-#### Steg 4: Ladda nödvändiga modeller
+
+#### Steg 4: Läs in de modeller som krävs
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
+
 #### Steg 5: Starta om notebook-kärnan
-Efter att ha startat tjänsten och laddat modeller, starta om notebook-kärnan och kör alla celler igen.
+När du har startat tjänsten och läst in modellerna startar du om notebook-kärnan och kör alla celler igen.
 
 ---
 
-### 🔴 Modell hittas inte i katalogen
+### 🔴 Modellen finns inte i katalogen
 
 **Felmeddelande:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
-  
-**Orsak:** Modellen är inte nedladdad eller laddad i Foundry Local.
+
+**Grundorsak:** Modellen har inte hämtats eller lästs in i Foundry Local.
 
 **Lösningar:**
 
-#### Alternativ 1: Ladda ner och ladda modeller
+#### Alternativ 1: Hämta och läs in modeller
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### Alternativ 2: Använd Auto-Selection Mode
-Uppdatera din CATALOG för att använda basmodellnamn (utan `-cpu` suffix):
+
+#### Alternativ 2: Använd automatiskt val
+Uppdatera CATALOG så att basmodellnamn används (utan `-cpu` suffix):
 
 ```python
 CATALOG = {
@@ -143,304 +143,305 @@ CATALOG = {
     'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-Foundry Local SDK väljer automatiskt den bästa varianten (CPU, GPU eller NPU) för din hårdvara.
+
+Foundry Local SDK väljer automatiskt den bästa varianten (CPU, GPU eller NPU) för din maskinvara.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Failed Loading Model
+### 🔴 HttpResponseError: 500 – Det gick inte att läsa in modellen
 
 **Felmeddelande:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
-  
-**Orsak:** Modelfilen är korrupt eller inkompatibel med hårdvaran.
+
+**Grundorsak:** Modellfilen är skadad eller inkompatibel med maskinvaran.
 
 **Lösningar:**
 
-#### Ladda ner modellen igen
+#### Hämta modellen igen
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
-  
+
 #### Använd en annan variant
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
-  
+
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: Ingen modul hittades
 
 **Felmeddelande:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
-  
-**Orsak:** foundry-local-sdk-paketet är inte installerat.
+
+**Grundorsak:** Paketet foundry-local-sdk är inte installerat.
 
 **Lösningar:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
-  
+
 ---
 
-### � Långsam första begäran
+### 🔴 Första begäran är långsam
 
-**Symptom:** Första completion tar 30+ sekunder, efterföljande begäranden är snabba.
+**Symptom:** Den första kompletteringen tar över 30 sekunder, medan efterföljande begäranden går snabbt.
 
-**Orsak:** Detta är normalt beteende - tjänsten laddar modellen i minnet vid första begäran.
+**Grundorsak:** Det här är normalt – tjänsten läser in modellen i minnet vid den första begäran.
 
 **Lösningar:**
 
-#### Förladda modeller
+#### Förläs in modeller
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-#### Håll tjänsten igång
+
+#### Låt tjänsten fortsätta köras
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
-  
+
 ---
 
-## Specifika problem för session 04
+## Specifika problem i session 04
 
 ### Fel portkonfiguration
 
-**Problem:** Notebook ansluter till fel port (55769 vs 59959 vs 57127)
+**Problem:** Notebooken använder en föråldrad eller felaktig slutpunkt.
 
 **Lösning:**
 
-1. Kontrollera vilken port Foundry Local använder:
+1. Kontrollera vilken slutpunkt Foundry Local använder:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
-  
-2. Uppdatera Cell 10 i notebook:
+
+2. Uppdatera cell 10 i notebooken:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
-  
-3. Starta om kärnan och kör cellerna 6, 8, 10, 12, 16, 20, 22 igen
+
+3. Starta om kärnan och kör cellerna 6, 8, 10, 12, 16, 20 och 22 igen
 
 ---
 
-### Fel modellval
+### Fel modell har valts
 
-**Problem:** Notebook visar gpt-oss-20b eller qwen2.5-7b istället för qwen2.5-3b
+**Problem:** Notebooken visar gpt-oss-20b eller qwen2.5-7b i stället för qwen2.5-1.5b
 
 **Lösning:**
 
-1. Starta om notebook-kärnan (rensa gamla variabler)
-2. Kör Cell 10 igen (Set Model Aliases)
-3. Kör Cell 12 igen (Visa konfiguration)
-4. **Verifiera:** Cell 12 ska visa `LLM Model: qwen2.5-3b`
+1. Starta om notebook-kärnan (rensar gammalt variabeltillstånd)
+2. Kör cell 10 igen (Ange modellalias)
+3. Kör cell 12 igen (Visa konfigurationen)
+4. **Verifiera:** Cell 12 ska visa `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnostisk cell misslyckas
+### Diagnostikcellen misslyckas
 
-**Problem:** Cell 16 visar "❌ Foundry Local service not found!"
+**Problem:** Cell 16 visar "❌ Foundry Local-tjänsten hittades inte!"
 
 **Lösning:**
 
-1. Verifiera att tjänsten körs:
+1. Kontrollera att tjänsten körs:
 ```bash
-foundry service status
+foundry server status
 ```
-  
-2. Testa endpoint manuellt:
+
+2. Testa slutpunkten manuellt:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
-  
-3. Om curl fungerar men notebook inte gör det:
+
+3. Om curl fungerar men notebooken inte gör det:
    - Starta om notebook-kärnan
-   - Kör cellerna i ordning: 6, 8, 10, 12, 14, 16
+   - Kör cellerna i ordning igen: 6, 8, 10, 12, 14 och 16
 
-4. Om curl misslyckas:
-   - Starta tjänsten: `foundry service start`
-   - Ladda modeller: `foundry model run phi-4-mini` och `foundry model run qwen2.5-3b`
+4. Om curl inte fungerar:
+   - Starta tjänsten: `foundry server start`
+   - Läs in modellerna: `foundry run phi-4-mini` och `foundry run qwen2.5-1.5b`
 
 ---
 
-### Pre-flight Check misslyckas
+### Förkontrollen misslyckas
 
-**Problem:** Cell 20 visar anslutningsfel trots att diagnostiken passerade
+**Problem:** Cell 20 visar anslutningsfel trots att diagnostiken lyckades
 
 **Lösning:**
 
-1. Kontrollera att modeller är laddade:
+1. Kontrollera att modellerna har lästs in:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
-  
+
 2. Om modeller saknas:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-3. Kör Cell 20 igen efter att modellerna är laddade
+
+3. Kör cell 20 igen när modellerna har lästs in
 
 ---
 
-### Jämförelse misslyckas med None-värden
+### Jämförelsen misslyckas med värdena None
 
-**Problem:** Cell 22 slutförs men visar latens som None
+**Problem:** Cell 22 körs klart men visar latensen som None
 
 **Lösning:**
 
-1. Kontrollera att pre-flight passerade först (Cell 20)
-2. Kör Cell 22 igen - modeller kan behöva värmas upp vid första begäran
-3. Verifiera att båda modellerna är laddade: `foundry model ls`
+1. Kontrollera först att förkontrollen har godkänts (Cell 20)
+2. Kör cell 22 igen – modellerna kan behöva värmas upp vid den första begäran
+3. Kontrollera att båda modellerna har lästs in: `foundry model list`
 
 ---
 
-## Specifika problem för session 05
+## Specifika problem i session 05
 
-### Agent använder fel modell
+### Agenten använder fel modell
 
-**Problem:** Agenten använder inte förväntad modell
+**Problem:** Agenten använder inte den förväntade modellen
 
 **Lösning:**
 
-Verifiera konfiguration:
+Verifiera konfigurationen:
 ```python
 # Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
-  
+
 Starta om kärnan om modellerna är felaktiga.
 
 ---
 
-### Minneskontext överflöde
+### Minneskontexten svämmar över
 
-**Problem:** Agentens svar försämras över tid
+**Problem:** Agentens svar blir sämre med tiden
 
-**Lösning:** Redan hanterat automatiskt - agenter behåller endast de senaste 6 meddelandena i minnet.
+**Lösning:** Det hanteras redan automatiskt – agenterna behåller bara de 6 senaste meddelandena i minnet.
 
 ---
 
-## Specifika problem för session 06
+## Specifika problem i session 06
 
-### Förvirring mellan CPU och GPU-modeller
+### Förväxling mellan CPU- och GPU-modeller
 
-**Problem:** Får CUDA-fel när standardkonfiguration används
+**Problem:** CUDA-fel uppstår med standardkonfigurationen
 
-**Lösning:** Standardkonfigurationen använder nu CPU-modeller. Om du får CUDA-fel:
+**Lösning:** Standardkonfigurationen använder nu CPU-modeller. Om du ser CUDA-fel:
 
-1. Verifiera att du använder standard CPU-katalogen:
+1. Kontrollera att du använder standardkatalogen för CPU:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
+
 2. Starta om kärnan och kör alla celler igen
 
 ---
 
-### Intent-detektering fungerar inte
+### Avsiktsidentifieringen fungerar inte
 
-**Problem:** Prompter skickas till fel modeller
+**Problem:** Frågor dirigeras till fel modeller
 
 **Lösning:**
 
-Testa intent-detektering:
+Testa avsiktsidentifieringen:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
     intent = detect_intent(prompt)
     print(f"{prompt[:50]}... → {intent}")
 ```
-  
-Uppdatera RULES om mönster behöver justeras.
+
+Uppdatera RULES om mönstren behöver justeras.
 
 ---
 
-## Hårdvaruspecifika problem
+## Maskinvaruspecifika problem
 
-### NVIDIA GPU
+### NVIDIA-GPU
 
 **Kontrollera GPU-status:**
 ```bash
 nvidia-smi
 ```
-  
-**Vanliga problem:**
-- **Drivrutin föråldrad**: Uppdatera NVIDIA-drivrutiner
-- **CUDA-version mismatch**: Installera om Foundry Local
-- **GPU-minne fragmenterat**: Starta om systemet
 
-### Qualcomm NPU
+**Vanliga problem:**
+- **Föråldrad drivrutin**: Uppdatera NVIDIA-drivrutinerna
+- **Fel CUDA-version**: Installera om Foundry Local
+- **GPU-minnet är fragmenterat**: Starta om systemet
+
+### Qualcomm-NPU
 
 **Kontrollera NPU-status:**
 ```bash
 foundry device info
 ```
-  
-**Vanliga problem:**
-- **NPU-drivrutiner inte installerade**: Installera Qualcomm NPU-drivrutiner
-- **NPU-variant inte tillgänglig**: Använd CPU-variant
-- **Windows-version för gammal**: Uppdatera till senaste Windows 11
 
-### Endast CPU-system
+**Vanliga problem:**
+- **NPU-drivrutinerna är inte installerade**: Installera Qualcomm NPU-drivrutinerna
+- **NPU-varianten är inte tillgänglig**: Använd CPU-varianten
+- **Windows-versionen är för gammal**: Uppdatera till den senaste versionen av Windows 11
+
+### System med enbart CPU
 
 **Rekommenderade modeller:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
-  
+
 **Prestandatips:**
 - Använd de minsta modellerna
 - Minska max_tokens
-- Ha tålamod för första begäran
+- Ha större tålamod vid den första begäran
 
 ---
 
-## Diagnostiska kommandon
+## Diagnostikkommandon
 
 ### Kontrollera allt
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
-  
+
 ### I Python
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,103 +466,105 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
     print(f'✗ Service not reachable: {e}')
 ```
-  
+
 ---
 
 ## Få hjälp
 
-### 1. Kontrollera loggar
+### 1. Kontrollera loggarna
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
-  
-### 2. GitHub Issues
-- Sök befintliga problem: https://github.com/microsoft/Foundry-Local/issues
-- Skapa nytt problem med:
-  - Felmeddelande (fullständig text)
-  - Output från `foundry service status`
-  - Output från `foundry --version`
-  - GPU/NPU-info (nvidia-smi, etc.)
-  - Steg för att återskapa
+
+### 2. GitHub-ärenden
+- Sök efter befintliga ärenden: https://github.com/microsoft/Foundry-Local/issues
+- Skapa ett nytt ärende med:
+  - Felmeddelandet (hela texten)
+  - Utdata från `foundry server status`
+  - Utdata från `foundry --version`
+  - GPU-/NPU-information (nvidia-smi med mera.)
+  - Steg för att återskapa problemet
 
 ### 3. Dokumentation
-- **Huvudrepository**: https://github.com/microsoft/Foundry-Local
+- **Huvudlagringsplats**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **CLI-referens**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
 - **Felsökning**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Snabbfix-checklista
+## Checklista med snabba lösningar
 
-När något går fel, prova dessa i ordning:
+När något går fel kan du prova följande i den här ordningen:
 
-- [ ] Kontrollera att tjänsten körs: `foundry service status`
-- [ ] Starta om tjänsten: `foundry service stop && foundry service start`
-- [ ] Verifiera att modellen finns: `foundry model ls | grep phi-4-mini`
-- [ ] Ladda nödvändiga modeller: `foundry model run phi-4-mini`
-- [ ] Kontrollera GPU-minne: `nvidia-smi` (om NVIDIA)
-- [ ] Prova CPU-variant: Använd `phi-4-mini-cpu` istället för `phi-4-mini`
+- [ ] Kontrollera att tjänsten körs: `foundry server status`
+- [ ] Starta om tjänsten: `foundry server stop && foundry server start`
+- [ ] Verifiera att modellen finns: `foundry model list | grep phi-4-mini`
+- [ ] Läs in modellerna som krävs: `foundry run phi-4-mini`
+- [ ] Kontrollera GPU-minnet: `nvidia-smi` (om du använder NVIDIA)
+- [ ] Använd ett CPU-kompatibelt basalias, till exempel `qwen3-0.6b`; låt katalogen välja varianten
 - [ ] Starta om notebook-kärnan
-- [ ] Rensa notebook-utdata och kör alla celler igen
-- [ ] Installera om SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Starta om systemet (sista utväg)
+- [ ] Rensa utdata från notebooken och kör alla celler igen
+- [ ] Installera om SDK:t: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Starta om systemet (sista utvägen)
 
 ---
 
-## Förebyggande tips
+## Tips för att förebygga problem
 
 ### Bästa praxis
 
 1. **Kontrollera alltid tjänsten först:**
    ```bash
-   foundry service status
+   foundry server status
    ```
-  
+
 2. **Använd CPU-varianter som standard:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
-  
-3. **Förladda modeller innan du kör notebooks:**
-   ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
-   ```
-  
-4. **Håll tjänsten igång:**
-   - Stoppa/starta inte tjänsten i onödan
-   - Låt den köra i bakgrunden mellan sessioner
 
-5. **Övervaka resurser:**
-   - Kontrollera GPU-minne innan du kör
-   - Stäng onödiga GPU-applikationer
-   - Använd Task Manager / nvidia-smi
+3. **Läs in modeller innan du kör notebook-filer:**
+   ```bash
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
+   ```
+
+4. **Låt tjänsten fortsätta köras:**
+   - Stoppa inte/och starta tjänsten i onödan
+   - Låt den köras i bakgrunden mellan sessionerna
+
+5. **Övervaka resurserna:**
+   - Kontrollera GPU-minnet innan du kör
+   - Stäng onödiga GPU-program
+   - Använd Aktivitetshanteraren / nvidia-smi
 
 6. **Uppdatera regelbundet:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
-  
+
 ---
 
 **Senast uppdaterad:** 8 oktober 2025
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

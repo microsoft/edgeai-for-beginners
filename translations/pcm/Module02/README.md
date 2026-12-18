@@ -7,27 +7,27 @@ Dis chapter na di base wey go help you sabi Small Language Models (SLMs) well-we
 ### **[Section 1: Microsoft Phi Model Family Fundamentals](./01.PhiFamily.md)**
 Dis first section go talk about Microsoft Phi model family wey dey perform well even though e no dey use plenty computer power. E go cover:
 
-- **How Dem Take Design Am**: How Microsoft Phi family start from Phi-1 reach Phi-4, and di "textbook quality" training wey dem use plus di scaling wey dey happen when you dey use am.
-- **Efficiency-Focused Design**: How dem make di model dey use less parameters, fit work for different things like pictures and text, and how e dey work well for CPU, GPU, and edge devices.
-- **Special Skills**: Di different types like Phi-4-mini-reasoning for maths, Phi-4-multimodal for vision-language tasks, and Phi-3-Silica wey dey work inside Windows 11.
+- **How Design Philosophy Don Change**: Full exploration of how Microsoft Phi family develop from Phi-1 reach Phi-4, with focus on di revolutionary training method wey dey use “textbook quality” and scaling during inference
+- **Architecture Wey Put Efficiency First**: Detailed analysis of how dem optimize parameter efficiency, multi-modal integration abilities, and hardware-specific optimization across CPU, GPU, and edge devices
+- **Specialized Abilities**: Detailed coverage of Phi model versions, plus separate introduction to Phi Silica and the Windows API wey e support
 
 Dis section dey show say you fit get better performance and efficiency if you sabi train and design di model well.
 
 ### **[Section 2: Qwen Family Fundamentals](./02.QwenFamily.md)**
-Di second section go talk about Alibaba Qwen models wey be open-source and dey perform well. E go focus on:
+Di second section introduce Alibaba's Qwen model family and di different weights wey dey available. Check di license for di particular model version before you use am or share am again. Main areas wey dem focus on include:
 
-- **Open Source Power**: How Qwen models start from Qwen 1.0 reach Qwen3, with training wey cover 36 trillion tokens and fit speak 119 languages.
-- **Smart Reasoning Design**: How Qwen3 dey use "thinking mode," mixture-of-experts, and di special types like Qwen-Coder for coding and Qwen-Math for maths.
-- **Flexible Deployment**: How di model fit range from 0.5B to 235B parameters, wey fit work for mobile phones or big enterprise setups.
+- **Overview of di Model Family**: Small introduction to selected Qwen generations and wetin dem fit do wey dem don document
+- **Advanced architecture for reasoning**: Full explanation of Qwen3's innovative "thinking mode" abilities, mixture-of-experts implementations, and special versions for coding (Qwen-Coder) and maths (Qwen-Math)
+- **Deployment options wey fit scale**: Deep analysis of parameter ranges from 0.5B to 235B parameters, wey make deployment possible from mobile devices reach enterprise clusters
 
-Dis section dey show how open-source AI fit dey accessible and still perform well.
+Dis section dey emphasize model selection, deployment options, and why e important make you check model card and license for each variant.
 
 ### **[Section 3: Gemma Family Fundamentals](./03.GemmaFamily.md)**
-Di third section go talk about Google's Gemma models wey dey focus on multimodal AI and research. E go cover:
+Di third section introduce Google's Gemma open-weight models, wey dey available under Google's Gemma Terms. Dis section cover:
 
-- **Innovation Through Research**: How Gemma 3 and Gemma 3n dey use Per-Layer Embeddings (PLE) and dey optimize for mobile devices.
-- **Multimodal Power**: How e dey combine vision and language, audio processing, and function calling for better AI experience.
-- **Mobile Optimization**: How Gemma 3n dey perform well with small memory size and parameters.
+- **Innovation Wey Research Dey Drive**: Full coverage of Gemma 3 and Gemma 3n architectures, wey get breakthrough Per-Layer Embeddings (PLE) technology and strategies wey optimize am first for mobile
+- **Multimodal Excellence**: Detailed explanation of how vision and language join together, audio processing abilities, and function calling features wey make full AI experiences possible
+- **Models Wey Dem Design for Mobile**: Overview of Gemma 3n variants and reminder to check memory requirements wey depend on runtime
 
 Dis section dey show how research fit bring better AI wey everybody fit use.
 
@@ -47,25 +47,25 @@ Di fifth section go talk about Microsoft Mu model wey dem design for Windows dev
 - **System Integration**: How e dey improve Windows 11 functionality with native AI.
 - **Privacy First**: How e dey work offline and keep user data safe.
 
-Dis section dey show how specialized models fit make Windows 11 better while keeping privacy intact.
+Dis section dey introduce Phi Silica for Windows development. Availability and acceleration dey depend on the Windows version and device wey dem support; check the official documentation before you choose deployment target.
 
 ### **[Section 6: Phi-Silica Fundamentals](./06.phisilica.md)**
-Di last section go talk about Microsoft Phi-Silica wey dey work inside Windows 11 Copilot+ PCs with NPU hardware. E go cover:
+Di concluding section introduce Microsoft Phi Silica, one model wey dey run for device wey you fit access through Windows AI APIs for supported devices. Dis section cover:
 
-- **Efficiency Metrics**: How Phi-Silica dey perform well with low power consumption.
-- **NPU Optimization**: How e dey use Neural Processing Units for better performance.
-- **Developer Tools**: How e dey work with Windows App SDK and prompt engineering.
+- **Device Support**: How you go check current Windows and hardware requirements
+- **Performance**: Why measurements depend on device, workload, and whether inference dey use NPU or GPU
+- **How developers fit integrate**: Links to the supported Windows AI API and the examples wey dey available now
 
-Dis section dey show di latest way to use hardware-optimized language models for Windows 11.
+Dis section dey point to the current Windows documentation, instead of assuming say speed, power figure, or API surface no dey change.
 
 ## Wetin You Go Learn
 
 After you finish dis chapter, you go sabi:
 
-1. **Model Design**: Understand di different ways to design SLMs and how e dey affect deployment.
-2. **Balance Between Performance and Efficiency**: How to choose di right model based on di computer power and wetin you need am for.
-3. **Deployment Options**: Di difference between proprietary models like Phi, open-source like Qwen, research-based like Gemma, and efficient ones like BitNET.
-4. **Future Trends**: Wetin dey come next for AI and how e go affect deployment.
+1. **Understanding how dem design am**: Deep understanding of different SLM design philosophies and wetin dem mean for different deployment situations
+2. **Balance between performance and efficiency**: Ability to make strategic decisions to choose the right model architectures based on computing limits and performance needs
+3. **Flexibility for deployment**: Compare model abilities, hardware needs, and license terms across the Phi, Qwen, Gemma, BitNet, and μModel families
+4. **Outlook wey ready for the future**: Insights into new trends for efficient AI architecture and wetin dem mean for next-generation deployment strategies
 
 ## How to Use Am Practically
 
@@ -110,6 +110,6 @@ Di chapter dey connect di latest AI research with how to use am for real life, s
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg make you sabi say machine translet fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important informate, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

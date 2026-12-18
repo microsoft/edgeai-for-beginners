@@ -2,122 +2,122 @@
 
 ## はじめに
 
-Windows Edge AI 開発へようこそ。これは、Microsoft の Windows AI Foundry プラットフォームを使用して、オンデバイス AI の力を活用するインテリジェントなアプリケーションを構築するための包括的なガイドです。このガイドは、最新の Edge AI 機能をアプリケーションに統合しつつ、Windows のハードウェアアクセラレーションの全範囲を活用したい Windows 開発者向けに特別に設計されています。
+Windows Edge AI 開発へようこそ。このガイドでは、Microsoft の Windows AI Foundry プラットフォームを使用して、デバイス上の AI の力を活用するインテリジェントなアプリケーションを構築する方法を包括的に紹介します。Windows のハードウェアアクセラレーションを最大限に活用しながら、最先端の Edge AI 機能をアプリケーションに統合したい Windows 開発者向けに特化した内容です。
 
-### Windows AI の優位性
+### Windows AI の利点
 
-Windows AI Foundry は、モデル選択や微調整から、CPU、GPU、NPU、およびハイブリッドクラウドアーキテクチャにわたる最適化と展開まで、完全な AI 開発者ライフサイクルをサポートする統一された信頼性の高いセキュアなプラットフォームです。このプラットフォームは、次のような機能を提供することで AI 開発の民主化を促進します：
+Windows AI Foundry は、CPU、GPU、NPU、およびハイブリッドクラウドアーキテクチャにわたって、モデルの選択や微調整から最適化、デプロイまで、AI 開発者のライフサイクル全体を支える、統合された信頼性と安全性の高いプラットフォームです。次の機能を提供することで、AI 開発を誰もが利用できるものにします。
 
-- <strong>ハードウェア抽象化</strong>：AMD、Intel、NVIDIA、Qualcomm シリコンにわたるシームレスな展開
-- <strong>オンデバイスインテリジェンス</strong>：すべてローカルハードウェア上で動作するプライバシー保護型 AI
-- <strong>最適化されたパフォーマンス</strong>：Windows ハードウェア構成向けに事前最適化されたモデル
-- <strong>エンタープライズ対応</strong>：本番グレードのセキュリティとコンプライアンス機能
+- <strong>ハードウェア抽象化</strong>: AMD、Intel、NVIDIA、Qualcomm のシリコン全体にシームレスにデプロイ
+- <strong>デバイス上のインテリジェンス</strong>: ローカルハードウェア上で完全に実行される、プライバシーを保護する AI
+- <strong>最適化されたパフォーマンス</strong>: Windows のハードウェア構成向けに事前最適化されたモデル
+- <strong>エンタープライズ対応</strong>: 本番環境水準のセキュリティとコンプライアンス機能
 
 ### Windows ML 
-Windows Machine Learning (ML) は、C#、C++、Python の開発者が、ONNX Runtime を介して Windows PC 上で ONNX AI モデルをローカルに実行できるようにし、異なるハードウェア（CPU、GPU、NPU）向けの自動実行プロバイダー管理を提供します。[ONNX Runtime](https://onnxruntime.ai/docs/) は PyTorch、Tensorflow/Keras、TFLite、scikit-learn などのフレームワークのモデルで使用できます。
+Windows Machine Learning (ML) を利用すると、C#、C++、Python の開発者は、ONNX Runtime を介して Windows PC 上で ONNX AI モデルをローカル実行できます。また、さまざまなハードウェアに応じて実行プロバイダーが自動的に管理されます (CPU、GPU、NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) は、PyTorch、Tensorflow のモデルで使用できます/Keras、TFLite、scikit-learn などのフレームワークにも対応しています。
 
 
-![WindowsML ONNX モデルが Windows ML を経て NPU、GPU、CPU に到達する様子を示す図](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML。ONNX モデルが Windows ML を経由し、NPU、GPU、CPU に到達する様子を示す図。](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML は、ONNX Runtime の Windows 全体で共有されるコピーを提供し、実行プロバイダー (EP) を動的にダウンロードする機能も備えています。
+Windows ML は、Windows 全体で共有される ONNX Runtime のコピーに加え、実行プロバイダーを動的にダウンロードする機能を提供します (EP).
 
-### なぜ Edge AI に Windows なのか？
+### Edge AI に Windows を選ぶ理由
 
-<strong>ユニバーサルハードウェアサポート</strong>
-Windows ML は Windows エコシステム全体にわたるハードウェア最適化を自動で提供し、基盤となるシリコンアーキテクチャに関係なく AI アプリケーションの最適なパフォーマンスを保証します。
+<strong>幅広いハードウェアをサポート</strong>
+Windows ML は、Windows エコシステム全体でハードウェアを自動的に最適化し、基盤となるシリコンアーキテクチャにかかわらず、AI アプリケーションが最適に動作するようにします。
 
-**統合 AI ランタイム**
-組み込みの Windows ML 推論エンジンは複雑なセットアップを不要にし、開発者がインフラの懸念よりもアプリケーションロジックに集中できるようにします。
+**統合された AI ランタイム**
+組み込みの Windows ML 推論エンジンにより、複雑なセットアップが不要になり、開発者はインフラストラクチャではなくアプリケーションロジックに集中できます。
 
-**Copilot+ PC 最適化**
-専用のニューラルプロセッシングユニット（NPU）を搭載した次世代 Windows デバイスのために特別設計された API で、ワットあたりの優れたパフォーマンスを提供します。
+**Copilot+ PC 向けに最適化**
+専用のニューラル処理ユニットを搭載した次世代 Windows デバイス向けに特化して設計された API (NPU) 優れた電力あたり性能を実現します。
 
 <strong>開発者エコシステム</strong>
-Visual Studio 統合、包括的なドキュメント、サンプルアプリケーションなど、開発サイクルを加速する豊富なツール群。
+Visual Studio との統合、充実したドキュメント、開発サイクルを加速するサンプルアプリケーションなど、豊富なツールを利用できます。
 
 ## 学習目標
 
-この Windows Edge AI 開発ガイドを完了することで、Windows プラットフォーム上で実稼働可能な AI アプリケーションを構築するために必要な基本スキルを習得できます。
+この Windows Edge AI 開発ガイドを修了すると、Windows プラットフォームで本番環境に対応した AI アプリケーションを構築するために必要なスキルを習得できます。
 
-### コアテクニカルコンピテンシー
+### 中核となる技術スキル
 
-**Windows AI Foundry の習熟**
+**Windows AI Foundry の習得**
 - Windows AI Foundry プラットフォームのアーキテクチャとコンポーネントを理解する
-- Windows エコシステム内でのAI開発ライフサイクル全体をナビゲートする
-- オンデバイス AI アプリケーションのためのセキュリティベストプラクティスを実装する
-- 異なる Windows ハードウェア構成に最適化する
+- Windows エコシステム内で AI 開発のライフサイクル全体を進める
+- デバイス上の AI アプリケーションにセキュリティのベストプラクティスを実装する
+- さまざまな Windows ハードウェア構成に合わせてアプリケーションを最適化する
 
 **API 統合の専門知識**
-- テキスト、ビジョン、マルチモーダルアプリケーション向けの Windows AI API をマスターする
-- Phi Silica 言語モデル統合をテキスト生成および推論に実装する
-- 組み込み画像処理 API を使ったコンピュータビジョン機能を展開する
-- LoRA（Low-Rank Adaptation）テクニックを使って事前訓練モデルをカスタマイズする
+- テキスト、ビジョン、マルチモーダルアプリケーション向けの Windows AI API を使いこなす
+- テキスト生成と推論のために Phi Silica 言語モデルを統合する
+- 組み込みの画像処理 API を使用してコンピュータービジョン機能をデプロイする
+- LoRA を使用して事前トレーニング済みモデルをカスタマイズする (低ランク適応) 手法
 
 **Foundry Local の実装**
-- Foundry Local CLI を使ってオープンソース言語モデルを閲覧、評価、展開する
-- ローカル展開のためのモデル最適化と量子化を理解する
-- インターネット接続無しで機能するオフライン AI 機能を実装する
-- 本番環境でのモデルライフサイクルと更新を管理する
+- Foundry Local CLI を使用してオープンソース言語モデルを検索、評価、デプロイする
+- ローカルデプロイに向けたモデルの最適化と量子化を理解する
+- インターネット接続なしで動作するオフライン AI 機能を実装する
+- 本番環境でモデルのライフサイクルと更新を管理する
 
-**Windows ML 展開**
-- カスタム ONNX モデルを Windows アプリケーションに Windows ML で組み込む
-- CPU、GPU、NPU アーキテクチャにわたる自動ハードウェアアクセラレーションを活用する
-- 最適なリソース利用によるリアルタイム推論を実装する
-- 多様な Windows デバイスカテゴリ向けにスケーラブルな AI アプリケーションを設計する
+**Windows ML のデプロイ**
+- Windows ML を使用してカスタム ONNX モデルを Windows アプリケーションに組み込む
+- CPU、GPU、NPU アーキテクチャ全体で自動ハードウェアアクセラレーションを活用する
+- リソースを最適に利用したリアルタイム推論を実装する
+- 多様な Windows デバイスカテゴリに対応するスケーラブルな AI アプリケーションを設計する
 
 ### アプリケーション開発スキル
 
-**クロスプラットフォーム Windows 開発**
-- .NET MAUI を使ったユニバーサル Windows 展開向けの AI 搭載アプリを構築する
+**クロスプラットフォームの Windows 開発**
+- .NET MAUI を使用して、Windows に広く展開できる AI 搭載アプリケーションを構築する
 - Win32、UWP、プログレッシブ Web アプリケーションに AI 機能を統合する
-- AI 処理状態に適応するレスポンシブ UI デザインを実装する
-- 非同期 AI 操作を適切なユーザーエクスペリエンスパターンで処理する
+- AI の処理状態に適応するレスポンシブな UI デザインを実装する
+- 適切なユーザーエクスペリエンスのパターンで非同期 AI 操作を処理する
 
-<strong>パフォーマンス最適化</strong>
-- 異なるハードウェア構成にわたる AI 推論パフォーマンスをプロファイルし最適化する
-- 大規模言語モデル向けの効率的なメモリ管理を実装する
-- 利用可能なハードウェア能力に基づいてグレースフルに機能が低下するようアプリ設計を行う
-- 頻繁に使用する AI 操作向けのキャッシング戦略を適用する
+<strong>パフォーマンスの最適化</strong>
+- さまざまなハードウェア構成における AI 推論のパフォーマンスをプロファイリングして最適化する
+- 大規模言語モデル向けに効率的なメモリ管理を実装する
+- 利用可能なハードウェア機能に応じて適切に機能を縮退させるアプリケーションを設計する
+- 頻繁に使用される AI 操作にキャッシュ戦略を適用する
 
-<strong>本番稼働の準備</strong>
-- 包括的なエラー処理とフォールバックメカニズムを実装する
-- AI アプリのパフォーマンスのためのテレメトリとモニタリングを設計する
-- ローカル AI モデルの保存と実行のためセキュリティベストプラクティスを適用する
-- エンタープライズおよびコンシューマ向けの展開戦略を計画する
+<strong>本番環境への対応</strong>
+- 包括的なエラー処理とフォールバック機構を実装する
+- AI アプリケーションのパフォーマンスに関するテレメトリと監視を設計する
+- ローカル AI モデルの保存と実行にセキュリティのベストプラクティスを適用する
+- エンタープライズアプリケーションとコンシューマーアプリケーションのデプロイ戦略を計画する
 
-### ビジネスおよび戦略的理解
+### ビジネスと戦略への理解
 
-**AI アプリケーションアーキテクチャ**
-- ローカルとクラウド AI 処理の間で最適化されたハイブリッドアーキテクチャを設計する
+**AI アプリケーションのアーキテクチャ**
+- ローカルとクラウドの AI 処理を最適に組み合わせるハイブリッドアーキテクチャを設計する
 - モデルサイズ、精度、推論速度のトレードオフを評価する
-- プライバシーを維持しつつインテリジェンスを可能にするデータフローアーキテクチャを計画する
-- ユーザー需要に応じてスケールする費用対効果の高い AI ソリューションを実装する
+- プライバシーを維持しつつインテリジェンスを実現するデータフローアーキテクチャを計画する
+- ユーザーの需要に応じて拡張できる費用対効果の高い AI ソリューションを実装する
 
-<strong>市場ポジショニング</strong>
+<strong>市場での位置付け</strong>
 - Windows ネイティブ AI アプリケーションの競争優位性を理解する
-- オンデバイス AI が優れたユーザー体験を提供するユースケースを特定する
-- AI 強化された Windows アプリの市場投入戦略を開発する
-- Windows エコシステムの利点を活用するアプリのポジショニングを行う
+- デバイス上の AI によって優れたユーザーエクスペリエンスを実現できるユースケースを特定する
+- AI 強化型 Windows アプリケーションの市場投入戦略を策定する
+- Windows エコシステムの利点を活用できるようにアプリケーションを位置付ける
 
 ## Windows App SDK AI サンプル
 
-Windows App SDK は複数のフレームワークと展開シナリオにわたる AI 統合を示す包括的なサンプルを提供しており、Windows AI 開発パターンを理解するための重要なリファレンスです。
+Windows App SDK には、複数のフレームワークやデプロイシナリオにわたる AI 統合を実演する包括的なサンプルが含まれています。これらのサンプルは、Windows AI 開発のパターンを理解するうえで重要な参考資料です。
 
 ### Windows AI Foundry サンプル
 
-| サンプル | フレームワーク | フォーカス領域 | 主な特徴 |
+| サンプル | フレームワーク | 重点分野 | 主な機能 |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI API 統合 | Windows AI API を示す完全な WinUI アプリ、ARM64 最適化、パッケージ展開 |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI API の統合 | Windows AI API、ARM64 最適化、パッケージ化されたデプロイを実演する完全な WinUI アプリ |
 
-**主要技術：**
+**主なテクノロジ:**
 - Windows AI API
 - WinUI 3 フレームワーク
-- ARM64 プラットフォーム最適化
-- Copilot+ PC 互換性
-- パッケージ化アプリの展開
+- ARM64 プラットフォームの最適化
+- Copilot+ PC との互換性
+- パッケージ化されたアプリのデプロイ
 
-**前提条件：**
-- 最適なパフォーマンスのため Copilot+ PC 搭載の Windows 11 推奨
+**前提条件:**
+- Copilot+ PC 推奨の Windows 11
 - Visual Studio 2022
 - ARM64 ビルド構成
 - Windows App SDK 1.8.1 以降
@@ -126,541 +126,539 @@ Windows App SDK は複数のフレームワークと展開シナリオにわた�
 
 #### C++ サンプル
 
-| サンプル | 種類 | フォーカス領域 | 主な特徴 |
+| サンプル | 種類 | 重点分野 | 主な機能 |
 |--------|------|------------|-------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | コンソールアプリ | 基本 Windows ML | EP 検出、コマンドラインオプション、モデルコンパイル |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | コンソールアプリ | フレームワーク展開 | 共有ランタイム、小さい展開フットプリント |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | コンソールアプリ | セルフコンテインド展開 | スタンドアローン展開、ランタイム依存無し |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | ライブラリ利用 | 共有ライブラリでの WindowsML、メモリ管理 |
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | コンソールアプリ | Windows ML の基本 | EP の検出、コマンドラインオプション、モデルのコンパイル |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | コンソールアプリ | フレームワーク依存デプロイ | 共有ランタイム、より小さなデプロイフットプリント |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | コンソールアプリ | 自己完結型デプロイ | スタンドアロンデプロイ、ランタイム依存なし |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | ライブラリの使用 | 共有ライブラリでの WindowsML、メモリ管理 |
 | [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | デモ | ResNet チュートリアル | モデル変換、EP コンパイル、Build 2025 チュートリアル |
 
 #### C# サンプル
 
-<strong>コンソールアプリ</strong>
+<strong>コンソールアプリケーション</strong>
 
-| サンプル | 種類 | フォーカス領域 | 主な特徴 |
+| サンプル | 種類 | 重点分野 | 主な機能 |
 |--------|------|------------|-------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | コンソールアプリ | 基本 C# 統合 | 共有ヘルパー使用、コマンドラインインターフェース |
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | コンソールアプリ | C の基本# 統合 | 共有ヘルパーの使用、コマンドラインインターフェイス |
 | [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | デモ | ResNet チュートリアル | モデル変換、EP コンパイル、Build 2025 チュートリアル |
 
-**GUI アプリ**
+**GUI アプリケーション**
 
-| サンプル | フレームワーク | フォーカス領域 | 主な特徴 |
+| サンプル | フレームワーク | 重点分野 | 主な機能 |
 |--------|-----------|------------|-------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | デスクトップ GUI | WPF インターフェイスによる画像分類 |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | 従来型 GUI | Windows Forms での画像分類 |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | モダン GUI | WinUI 3 インターフェイスでの画像分類 |
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | デスクトップ GUI | WPF インターフェイスを使った画像分類 |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | 従来型 GUI | Windows Forms を使った画像分類 |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | モダン GUI | WinUI 3 インターフェイスを使った画像分類 |
 
 #### Python サンプル
 
-| サンプル | 言語 | フォーカス領域 | 主な特徴 |
+| サンプル | 言語 | 重点分野 | 主な機能 |
 |--------|----------|------------|-------------|
 | [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | 画像分類 | WinML Python バインディング、バッチ画像処理 |
 
 ### サンプルの前提条件
 
-**システム要件：**
-- Windows 11 バージョン 24H2 (ビルド 26100) 以上の PC
+**システム要件:**
+- バージョン 24H2 を実行する Windows 11 PC (ビルド 26100) 以降
 - C++ および .NET ワークロードを含む Visual Studio 2022
 - Windows App SDK 1.8.1 以降
-- x64 および ARM64 デバイス向け Python 3.10-3.13（Python サンプル）
+- x64 および ARM64 デバイス上の Python サンプル向け Python 3.10～3.13
 
-**Windows AI Foundry 特有の要件：**
-- 最適なパフォーマンスのため Copilot+ PC 推奨
-- Windows AI サンプルのための ARM64 ビルド構成
-- パッケージ識別が必須（非パッケージ化アプリはサポート終了）
+**Windows AI Foundry 固有の要件:**
+- 最適なパフォーマンスを得るには Copilot+ PC を推奨
+- Windows AI サンプル向け ARM64 ビルド構成
+- パッケージ ID が必要 (パッケージ化されていないアプリはサポートされなくなりました)
 
-### 共通サンプルワークフロー
+### 一般的なサンプルのワークフロー
 
-多くの Windows ML サンプルは以下の標準的なパターンに従います：
+ほとんどの Windows ML サンプルは、次の標準的なパターンに従います。
 
-1. <strong>環境初期化</strong> - ONNX Runtime 環境を作成
-2. <strong>実行プロバイダー登録</strong> - 利用可能なハードウェアアクセラレータ（CPU、GPU、NPU）を検出し登録
-3. <strong>モデル読み込み</strong> - ONNX モデルをロードし、必要に応じてターゲットハードウェア向けにコンパイル
-4. <strong>入力前処理</strong> - 画像やデータをモデル入力形式に変換
-5. <strong>推論実行</strong> - モデルを実行し予測を取得
-6. <strong>結果処理</strong> - ソフトマックスを適用し上位の予測を表示
+1. <strong>環境を初期化する</strong> - ONNX Runtime 環境を作成する
+2. <strong>実行プロバイダーを登録する</strong> - 利用可能なハードウェアアクセラレータを検出して登録する (CPU、GPU、NPU)
+3. <strong>モデルを読み込む</strong> - ONNX モデルを読み込み、必要に応じて対象ハードウェア向けにコンパイルする
+4. <strong>入力を前処理する</strong> - 画像/データをモデル入力形式に変換する
+5. <strong>推論を実行する</strong> - モデルを実行して予測結果を取得する
+6. <strong>結果を処理する</strong> - softmax を適用し、上位の予測結果を表示する
 
-### 使用されるモデルファイル
+### 使用するモデルファイル
 
-| モデル | 目的 | 含まれるか | 備考 |
+| モデル | 用途 | 同梱 | 備考 |
 |-------|---------|----------|-------|
-| SqueezeNet | 軽量画像分類 | ✅ 含む | 事前学習済み、すぐに使用可能 |
-| ResNet-50 | 高精度画像分類 | ❌ 変換が必要 | 変換には [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) を使用 |
+| SqueezeNet | 軽量な画像分類 | ✅ 同梱 | 事前トレーニング済みですぐに使用可能 |
+| ResNet-50 | 高精度な画像分類 | ❌ 変換が必要 | 変換には [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) を使用 |
 
 ### ハードウェアサポート
 
-すべてのサンプルは利用可能なハードウェアを自動的に検出して利用します：
-- **CPU** - すべての Windows デバイスにわたるユニバーサルサポート
-- **GPU** - 利用可能なグラフィックスハードウェアの自動検出と最適化
-- **NPU** - 対応デバイス上のニューラルプロセッシングユニットを活用 (Copilot+ PC)
+すべてのサンプルで、利用可能なハードウェアが自動的に検出され、活用されます。
+- **CPU** すべての Windows デバイスで広くサポート
+- **GPU** 利用可能なグラフィックスハードウェアを自動的に検出して最適化
+- **NPU** 対応デバイス上のニューラル処理ユニットを活用 (Copilot+ PC)
 
-## Windows AI Foundry プラットフォームコンポーネント
+## Windows AI Foundry プラットフォームのコンポーネント
 
 ### 1. Windows AI API
 
-Windows AI API は、オンデバイスモデルによって駆動されるすぐに使える AI 機能を提供し、Copilot+ PC デバイス上で効率とパフォーマンスに最適化されており、最小限のセットアップで利用できます。
+Windows AI API は、デバイス上のモデルを利用したすぐに使える AI 機能を提供します。効率とパフォーマンスが最適化されており、Copilot+ PC デバイス上で最小限のセットアップで使用できます。
 
-#### コア API カテゴリ
+#### 主な API カテゴリ
 
 **Phi Silica 言語モデル**
-- テキスト生成と推論のための小型ながら強力な言語モデル
-- 最小限の消費電力でリアルタイム推論に最適化
-- LoRA テクニックを使ったカスタム微調整をサポート
-- Windows セマンティック検索および知識検索との統合
+- テキスト生成と推論に対応する、小型ながら高性能な言語モデル
+- 最小限の電力消費でリアルタイム推論を実行できるよう最適化
+- LoRA 手法を使用したカスタム微調整をサポート
+- Windows のセマンティック検索およびナレッジ検索との統合
 
-**コンピュータビジョン API**
-- **テキスト認識（OCR）**：高精度で画像からテキストを抽出
-- <strong>画像超解像</strong>：ローカル AI モデルで画像をアップスケール
-- <strong>画像セグメンテーション</strong>：画像内の特定のオブジェクトを識別・分離
-- <strong>画像説明</strong>：視覚コンテンツの詳細なテキスト説明を生成
-- <strong>オブジェクト消去</strong>：不要なオブジェクトを AI のインペインティングで画像から除去
+**コンピュータービジョン API**
+- **テキスト認識 (OCR)**: 画像から高精度でテキストを抽出
+- <strong>画像の超解像</strong>: ローカル AI モデルを使用して画像を拡大
+- <strong>画像のセグメンテーション</strong>: 画像内の特定のオブジェクトを識別して分離
+- <strong>画像の説明</strong>: 視覚コンテンツの詳細なテキスト説明を生成
+- <strong>オブジェクトの消去</strong>: AI によるインペインティングで画像から不要なオブジェクトを削除
 
 <strong>マルチモーダル機能</strong>
-- <strong>視覚と言語の統合</strong>：テキストと画像の理解を組み合わせる
-- <strong>セマンティック検索</strong>：マルチメディアコンテンツに対する自然言語検索を可能にする
-- <strong>知識検索</strong>：ローカルデータを活用したインテリジェントな検索体験を構築
+- <strong>ビジョンと言語の統合</strong>: テキストと画像の理解を組み合わせる
+- <strong>セマンティック検索</strong>: マルチメディアコンテンツ全体を対象とする自然言語クエリを実現
+- <strong>ナレッジ検索</strong>: ローカルデータを活用したインテリジェントな検索エクスペリエンスを構築
 
 ### 2. Foundry Local
 
-Foundry Local は、Windows シリコン上で利用可能なオープンソース言語モデルへの迅速なアクセスを開発者に提供し、モデルの閲覧、テスト、インタラクション、ローカルアプリケーションへの展開を可能にします。
+Foundry Local を使うと、開発者は Windows Silicon 上ですぐに使えるオープンソース言語モデルにすばやくアクセスでき、モデルの検索、テスト、対話、ローカルアプリケーションへのデプロイが可能になります。
 
-#### Foundry Local サンプルアプリケーション
+#### Foundry Local のサンプルアプリケーション
 
-[Foundry Local リポジトリ](https://github.com/microsoft/Foundry-Local/tree/main/samples) は、複数のプログラミング言語およびフレームワークにまたがる包括的なサンプルを提供し、さまざまな統合パターンとユースケースを示しています。
+この [Foundry Local リポジトリ](https://github.com/microsoft/Foundry-Local/tree/main/samples) には、複数のプログラミング言語やフレームワークに対応した包括的なサンプルが含まれており、さまざまな統合パターンとユースケースを紹介しています。
 
-| サンプル | 言語/フレームワーク | フォーカス領域 | 主な特徴 |
+| サンプル | 言語/フレームワーク | 重点分野 | 主な機能 |
 |--------|-------------------|------------|-------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG 実装 | セマンティックカーネル統合、Qdrant ベクターストア、JINA 埋め込み、ドキュメント取り込み、ストリーミングチャット |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | デスクトップチャットアプリ | クロスプラットフォームチャット、ローカル/クラウドモデル切替、OpenAI SDK 統合、リアルタイムストリーミング |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | 基本統合 | シンプルな SDK 使用、モデル初期化、基本チャット機能 |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | 基本統合 | Python SDK 使用、ストリーミングレスポンス、OpenAI 互換 API |
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG の実装 | Semantic Kernel の統合、Qdrant ベクトルストア、JINA 埋め込み、ドキュメント取り込み、ストリーミングチャット |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | デスクトップチャットアプリ | クロスプラットフォームチャット、ローカル/クラウドモデルの切り替え、OpenAI SDK の統合、リアルタイムストリーミング |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | 基本的な統合 | シンプルな SDK の使用、モデルの初期化、基本的なチャット機能 |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | 基本的な統合 | Python SDK の使用、ストリーミング応答、OpenAI 互換 API |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | システム統合 | 低レベル SDK の使用、非同期操作、reqwest HTTP クライアント |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | システム統合 | 低レベルSDK使用法、非同期操作、reqwest HTTPクライアント |
+#### ユースケース別のサンプルカテゴリ
 
-#### 用途別サンプルカテゴリ
-
-**RAG（Retrieval-Augmented Generation）**
-- **dotNET/rag**: Semantic Kernel、Qdrantベクトルデータベース、JINA埋め込みを使用した完全なRAG実装
-- <strong>アーキテクチャ</strong>: ドキュメント取り込み → テキストチャンク化 → ベクトル埋め込み → 類似性検索 → コンテキスト対応応答
-- <strong>技術</strong>: Microsoft.SemanticKernel、Qdrant.Client、BERT ONNX埋め込み、ストリーミングチャット補完
+**RAG (検索拡張生成)**
+- **dotNET/rag**: Semantic Kernel、Qdrant ベクトルデータベース、JINA 埋め込みを使用した完全な RAG 実装
+- <strong>アーキテクチャ</strong>: ドキュメント取り込み → テキスト分割 → ベクトル埋め込み → 類似検索 → コンテキストを踏まえた応答
+- <strong>テクノロジ</strong>: Microsoft.SemanticKernel、Qdrant.Client、BERT ONNX 埋め込み、ストリーミングチャット補完
 
 <strong>デスクトップアプリケーション</strong>
-- **electron/foundry-chat**: ローカル/クラウドモデル切り替え対応の本番環境向けチャットアプリケーション
-- <strong>特徴</strong>: モデルセレクタ、ストリーミング応答、エラーハンドリング、クロスプラットフォーム展開
-- <strong>アーキテクチャ</strong>: Electronメインプロセス、IPC通信、安全なプリロードスクリプト
+- **electron/foundry-chat**: ローカルモデルの切り替えに対応した、本番環境対応のチャットアプリケーション/クラウドモデルの切り替え
+- <strong>機能</strong>: モデルセレクター、ストリーミング応答、エラー処理、クロスプラットフォームデプロイ
+- <strong>アーキテクチャ</strong>: Electron のメインプロセス、IPC 通信、安全な preload スクリプト
 
-**SDK統合例**
-- **JavaScript (Node.js)**: 基本的なモデル対話とストリーミング応答
-- **Python**: OpenAI互換API使用の非同期ストリーミング
-- **Rust**: reqwestおよびtokioによる低レベル統合と非同期処理
+**SDK 統合の例**
+- **JavaScript (Node.js)**: 基本的なモデル操作とストリーミング応答
+- **Python**: 非同期ストリーミングによる OpenAI 互換 API の使用
+- **Rust**: 非同期操作に向けた reqwest および tokio との低レベル統合
 
-#### Foundry Localサンプルの前提条件
+#### Foundry Local サンプルの前提条件
 
 **システム要件:**
-- Foundry LocalがインストールされたWindows 11
-- JavaScript/Electronサンプル用にNode.js v16以上
-- C#サンプル用に.NET 8.0以上
-- Pythonサンプル用にPython 3.10以上
-- Rustサンプル用にRust 1.70以上
+- Foundry Local がインストールされた Windows 11
+- JavaScriptサンプル用Node.js v16以降/Electronサンプル
+- Cサンプル用.NET 8.0以降# サンプル
+- Pythonサンプル用Python 3.10以降
+- Rustサンプル用Rust 1.70以降
 
-**インストール方法:**
+**インストール:**
 ```powershell
-# Foundry Localをインストールする
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# インストールを確認する
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### サンプル別セットアップ
+#### サンプル固有のセットアップ
 
 **dotNET RAGサンプル:**
 ```powershell
-# 必要なパッケージをNuGet経由でインストールします
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Qdrantベクトルデータベースを起動します
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Jupyterノートブックを実行します
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
 **Electronチャットサンプル:**
 ```powershell
-# クラウドフォールバックのための環境変数を設定する
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# 依存関係をインストールして実行する
+# Install dependencies and run
 npm install
 npm start
 ```
 
 **JavaScript/Python/Rustサンプル:**
 ```powershell
-# モデルをダウンロード（phi-3.5-miniの例）
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# 該当するサンプルを実行
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
 ```
 
-#### 主な特徴
+#### 主な機能
 
 <strong>モデルカタログ</strong>
-- 広範な最適化済みオープンソースモデルのコレクション
-- CPU、GPU、NPUに最適化されたモデルで即時展開可能
-- Llama、Mistral、Phiなど人気のモデルファミリーおよび専門ドメイン用モデルをサポート
+- 最適化済みオープンソースモデルの包括的なコレクション
+- CPU、GPU、NPU向けに最適化されたモデルをすぐに導入可能
+- Llama、Mistral、Phiなどの人気モデルファミリーや、特定分野向けモデルをサポート
 
-**CLI統合**
-- モデル管理およびデプロイ用のコマンドラインインターフェイス
-- 自動最適化および量子化ワークフロー
-- 人気の開発環境およびCI/CDパイプラインとの統合
+**CLIとの連携**
+- モデル管理とデプロイのためのコマンドラインインターフェイス
+- 最適化と量子化のワークフローを自動化
+- 一般的な開発環境やCIとの連携/CDパイプライン
 
-<strong>ローカル展開</strong>
-- クラウド依存なしの完全オフライン動作
-- カスタムモデルフォーマットおよび構成のサポート
-- 自動ハードウェア最適化による効率的なモデルサービング
+<strong>ローカルデプロイ</strong>
+- クラウドに依存しない完全オフライン動作
+- カスタムモデル形式と構成をサポート
+- ハードウェアを自動最適化する効率的なモデルサービング
 
 ### 3. Windows ML
 
-Windows MLは、Windows上のコアAIプラットフォームおよび統合推論ランタイムとして機能し、開発者がWindowsの幅広いハードウェアエコシステムに効率的にカスタムモデルを展開できます。
+Windows MLは、Windowsの中核となるAIプラットフォームおよび統合推論ランタイムとして機能し、幅広いWindowsハードウェア環境全体にカスタムモデルを効率的にデプロイできます。
 
-#### アーキテクチャの利点
+#### アーキテクチャ上の利点
 
-<strong>ユニバーサルハードウェアサポート</strong>
-- AMD、Intel、NVIDIA、Qualcommのシリコンに対する自動最適化
-- CPU、GPU、NPU実行のサポートと透過的切り替え
-- プラットフォーム固有の最適化作業を排除するハードウェア抽象化
+<strong>幅広いハードウェアのサポート</strong>
+- AMD、Intel、NVIDIA、Qualcommのシリコン向けに自動最適化
+- CPU、GPU、NPUでの実行をサポートし、実行先を透過的に切り替え
+- プラットフォーム固有の最適化作業を不要にするハードウェア抽象化
 
-<strong>モデル柔軟性</strong>
-- 人気のフレームワークからの自動変換を備えたONNXモデルフォーマットサポート
-- プロダクショングレードのパフォーマンスを持つカスタムモデル展開
-- 既存のWindowsアプリケーションアーキテクチャとの統合
+<strong>モデルの柔軟性</strong>
+- ONNXモデル形式をサポートし、一般的なフレームワークから自動変換
+- 本番環境レベルのパフォーマンスを備えたカスタムモデルのデプロイ
+- 既存のWindowsアプリケーションアーキテクチャとの連携
 
-<strong>エンタープライズ統合</strong>
-- Windowsのセキュリティおよびコンプライアンスフレームワークと互換性
-- エンタープライズ展開および管理ツールのサポート
-- Windowsデバイス管理および監視システムとの統合
+<strong>エンタープライズとの連携</strong>
+- Windowsのセキュリティおよびコンプライアンスフレームワークに対応
+- エンタープライズ向けデプロイおよび管理ツールをサポート
+- Windowsのデバイス管理および監視システムとの連携
 
 ## 開発ワークフロー
 
-### フェーズ1: 環境設定とツール構成
+### フェーズ1：環境のセットアップとツールの構成
 
-<strong>開発環境準備</strong>
-1. C++および.NETワークロードを含むVisual Studio 2022をインストール
-2. Windows App SDK 1.8.1以降をインストール
-3. Windows AI Foundry CLIツールを構成
-4. Visual Studio Code用AI Toolkit拡張機能をセットアップ
-5. パフォーマンスプロファイリングおよび監視ツールを確立
-6. Copilot+ PC最適化のためARM64ビルド構成を確保
+<strong>開発環境の準備</strong>
+1. C++および.NETワークロードを含めてVisual Studio 2022をインストールする
+2. Windows App SDK 1.8.1以降をインストールする
+3. Windows AI Foundry CLIツールを構成する
+4. Visual Studio Code用AI Toolkit拡張機能をセットアップする
+5. パフォーマンスのプロファイリングおよび監視ツールを導入する
+6. Copilot+ PC向けに最適化するため、ARM64ビルド構成を確実に設定する
 
-<strong>サンプルリポジトリセットアップ</strong>
-1. [Windows App SDK Samplesリポジトリ](https://github.com/microsoft/WindowsAppSDK-Samples)をクローン
-2. Windows AI API例のため`Samples/WindowsAIFoundry/cs-winui`へ移動
-3. Windows MLの包括的な例のため`Samples/WindowsML`へ移動
-4. 対象プラットフォームの[ビルド要件](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements)を確認
+<strong>サンプルリポジトリのセットアップ</strong>
+1. 次のリポジトリをクローンします： [Windows App SDK Samplesリポジトリ](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. 次の場所に移動します： `Samples/WindowsAIFoundry/cs-winui` Windows AI APIのサンプル
+3. 次の場所に移動します： `Samples/WindowsML` Windows MLの包括的なサンプル
+4. 次を確認します： [ビルド要件](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) 対象プラットフォームの
 
-**AI Devギャラリーの探索**
-- サンプルアプリケーションおよび参照実装の探索
-- インタラクティブデモでWindows AI APIをテスト
-- ベストプラクティスとパターンのソースコードレビュー
-- 特定のユースケースに関連したサンプルを特定
+**AI Dev Galleryの探索**
+- サンプルアプリケーションとリファレンス実装を確認する
+- インタラクティブなデモでWindows AI APIを試す
+- ベストプラクティスやパターンを理解するため、ソースコードを確認する
+- 具体的なユースケースに関連するサンプルを特定する
 
-### フェーズ2: モデル選択と統合
+### フェーズ2：モデルの選定と統合
 
 <strong>要件分析</strong>
-- AI機能の機能要件を定義
-- パフォーマンス制約と最適化目標を設定
-- プライバシーおよびセキュリティ要件を評価
-- 展開アーキテクチャとスケーリング戦略を計画
+- AI機能の機能要件を定義する
+- パフォーマンスの制約と最適化目標を設定する
+- プライバシーとセキュリティの要件を評価する
+- デプロイアーキテクチャとスケーリング戦略を計画する
 
-<strong>モデル評価</strong>
-- Foundry Localを使用してユースケースに適したオープンソースモデルをテスト
-- カスタムモデル要件に対してWindows AI APIのベンチマーキング
-- モデルサイズ、精度、推論速度のトレードオフを評価
-- 選択したモデルでの統合アプローチをプロトタイプ化
+<strong>モデルの評価</strong>
+- Foundry Localを使って、ユースケースに合ったオープンソースモデルをテストする
+- カスタムモデルの要件に対してWindows AI APIをベンチマークする
+- モデルサイズ、精度、推論速度のトレードオフを評価する
+- 選択したモデルで統合方法のプロトタイプを作成する
 
-### フェーズ3: アプリケーション開発
+### フェーズ3：アプリケーション開発
 
-<strong>コア統合</strong>
-- 適切なエラーハンドリングを組み込んだWindows AI API統合の実装
-- AI処理ワークフローに対応するユーザーインターフェイスの設計
-- モデル推論のためのキャッシュおよび最適化戦略の実装
-- AI操作パフォーマンスのためのテレメトリおよび監視の追加
+<strong>中核機能の統合</strong>
+- 適切なエラー処理を行いながらWindows AI APIとの連携を実装する
+- AI処理のワークフローに対応したユーザーインターフェイスを設計する
+- モデル推論のキャッシュおよび最適化戦略を実装する
+- AI処理のパフォーマンスを計測するテレメトリと監視機能を追加する
 
 <strong>テストと検証</strong>
-- 複数のWindowsハードウェア構成でアプリをテスト
-- 様々な負荷条件下でのパフォーマンス指標を検証
-- AI機能の信頼性のために自動テストを実装
-- AI強化機能のユーザー体験テストを実施
+- さまざまなWindowsハードウェア構成でアプリケーションをテストする
+- さまざまな負荷条件でパフォーマンス指標を検証する
+- AI機能の信頼性を確保する自動テストを実装する
+- AI機能を活用したユーザー体験テストを実施する
 
-### フェーズ4: 最適化と展開
+### フェーズ4：最適化とデプロイ
 
-<strong>パフォーマンス最適化</strong>
-- 目標ハードウェア構成全体のアプリケーション性能をプロファイル
-- メモリ使用量とモデルロード戦略を最適化
-- 利用可能なハードウェア能力に応じた適応動作を実装
-- 異なるパフォーマンスシナリオに合わせたユーザー体験の微調整
+<strong>パフォーマンスの最適化</strong>
+- 対象となるさまざまなハードウェア構成でアプリケーションのパフォーマンスをプロファイリングする
+- メモリ使用量とモデル読み込みの方法を最適化する
+- 利用可能なハードウェア機能に応じた適応的な動作を実装する
+- さまざまなパフォーマンス状況に合わせてユーザー体験を微調整する
 
-<strong>本番環境への展開</strong>
-- 適切なAIモデル依存関係を含むアプリケーションのパッケージ化
-- モデルおよびアプリケーションロジックの更新機構を実装
-- 本番環境の監視および分析を構成
-- エンタープライズおよびコンシューマ展開のロールアウト戦略の計画
+<strong>本番環境へのデプロイ</strong>
+- 適切なAIモデル依存関係とともにアプリケーションをパッケージ化する
+- モデルとアプリケーションロジックの更新機構を実装する
+- 本番環境の監視と分析を構成する
+- エンタープライズおよび一般消費者向けの展開戦略を計画する
 
 ## 実践的な実装例
 
-### 例1: インテリジェントドキュメント処理アプリケーション
+### 例1：インテリジェントな文書処理アプリケーション
 
-複数のAI機能を使用してドキュメントを処理するWindowsアプリを構築:
+複数のAI機能を使って文書を処理するWindowsアプリケーションを構築します：
 
-**使用技術:**
-- Phi Silicaによるドキュメントの要約および質問応答
-- スキャン文書からのテキスト抽出用OCR API
-- 図表分析用の画像説明API
-- ドキュメント分類用カスタムONNXモデル
+**使用するテクノロジ:**
+- 文書の要約と質問応答にPhi Silicaを使用
+- スキャンした文書からテキストを抽出するOCR API
+- グラフや図を分析する画像説明API
+- 文書分類用のカスタムONNXモデル
 
-**実装アプローチ:**
-- プラグ可能なAIコンポーネントを備えたモジュラアーキテクチャの設計
-- 大規模ドキュメントバッチ向け非同期処理の実装
-- 長時間処理向けの進捗表示とキャンセルサポートの追加
-- センシティブなドキュメント処理のためのオフライン機能の組み込み
+**実装方法:**
+- 交換可能なAIコンポーネントを備えたモジュール式アーキテクチャを設計する
+- 大量の文書を非同期で処理する
+- 長時間実行される処理に進行状況インジケーターとキャンセル機能を追加する
+- 機密文書の処理をオフラインで行えるようにする
 
-### 例2: 小売在庫管理システム
+### 例2：小売在庫管理システム
 
-小売用途向けAI搭載在庫システムを作成:
+小売アプリケーション向けのAI搭載在庫システムを作成します：
 
-**使用技術:**
+**使用するテクノロジ:**
 - 商品識別のための画像セグメンテーション
-- ブランドおよびカテゴリ分類用カスタムビジョンモデル
-- 小売特化言語モデルのFoundry Local展開
-- 既存のPOSおよび在庫システムとの統合
+- ブランドとカテゴリの分類に使うカスタムビジョンモデル
+- 小売業界に特化した言語モデルをFoundry Localでデプロイ
+- 既存のPOSおよび在庫システムとの連携
 
-**実装アプローチ:**
-- リアルタイム商品スキャンのためのカメラ統合の構築
-- バーコードおよび視覚的商品認識の実装
-- ローカル言語モデルを用いた自然言語在庫照会の追加
-- 複数店舗展開のためのスケーラブルアーキテクチャ設計
+**実装方法:**
+- リアルタイムの商品スキャン用にカメラ連携を構築する
+- バーコードと画像による商品認識を実装する
+- ローカル言語モデルを使った自然言語による在庫照会を追加する
+- 複数店舗への展開に対応するスケーラブルなアーキテクチャを設計する
 
-### 例3: 医療文書アシスタント
+### 例3：医療文書作成アシスタント
 
-プライバシー保護された医療文書ツールを開発:
+プライバシーを保護する医療文書作成ツールを開発します：
 
-**使用技術:**
-- 医療ノート作成と臨床意思決定支援のためのPhi Silica
-- 手書き医療記録のデジタル化用OCR
-- Windows MLを通じたカスタム医療言語モデル展開
-- 医療知識検索のためのローカルベクトルストレージ
+**使用するテクノロジ:**
+- 診療記録の作成と臨床意思決定支援にPhi Silicaを使用
+- 手書きの医療記録をデジタル化するOCR
+- Windows ML経由でデプロイするカスタム医療言語モデル
+- 医療知識の検索に使うローカルベクトルストレージ
 
-**実装アプローチ:**
-- 患者プライバシーのための完全オフライン動作の確保
-- 医療用語の検証および提案機能の実装
-- 規制遵守のための監査ログ追加
-- 既存の電子健康記録システムとの統合設計
+**実装方法:**
+- 患者のプライバシー保護のため、完全オフライン動作を確保する
+- 医療用語の検証と候補提示を実装する
+- 規制遵守のための監査ログを追加する
+- 既存の電子カルテシステムとの連携を設計する
 
 ## パフォーマンス最適化戦略
 
-### ハードウェア認識開発
+### ハードウェアを考慮した開発
 
-**NPU最適化**
-- Copilot+ PCでのNPU能力を活用するためのアプリ設計
-- NPU非搭載デバイスに対するGPU/CPUへの優雅なフォールバック実装
-- NPU専用アクセラレーション向けのモデルフォーマット最適化
-- NPU使用率および熱特性のモニタリング
+**NPUの最適化**
+- Copilot+ PCのNPU機能を活用するアプリケーションを設計する
+- GPUへのスムーズなフォールバックを実装する/NPUを搭載していないデバイスではCPUにフォールバックする
+- NPU固有のアクセラレーションに合わせてモデル形式を最適化する
+- NPUの使用率と熱特性を監視する
 
 <strong>メモリ管理</strong>
-- 効率的なモデル読み込みおよびキャッシュ戦略の実装
-- 起動時間短縮のための大規模モデルのメモリマッピング活用
-- リソース制約のあるデバイス向けのメモリ節約設計
-- メモリ最適化のためのモデル量子化の実装
+- 効率的なモデル読み込みおよびキャッシュ戦略を実装する
+- 大規模モデルにはメモリマッピングを利用し、起動時間を短縮する
+- リソースが限られたデバイス向けにメモリ使用量を抑えたアプリケーションを設計する
+- メモリ最適化のためにモデルを量子化する
 
 <strong>バッテリー効率</strong>
-- 最小消費電力を目指したAI操作の最適化
-- バッテリー状態に応じた適応処理の実装
-- 継続的AI操作のための効率的なバックグラウンド処理設計
-- エネルギー消費最適化のためのパワープロファイリングツール活用
+- 消費電力を最小限に抑えるようAI処理を最適化する
+- バッテリー状態に応じた適応的な処理を実装する
+- 継続的なAI処理に向けて効率的なバックグラウンド処理を設計する
+- 電力プロファイリングツールを使ってエネルギー使用量を最適化する
 
-### スケーラビリティ考慮事項
+### スケーラビリティに関する考慮事項
 
 <strong>マルチスレッド</strong>
-- 同時処理に対応するスレッドセーフなAI操作の設計
-- 利用可能コアへの効率的な作業分散の実装
-- 非ブロッキングAI操作のためのasync/awaitパターン使用
-- ハードウェア構成ごとのスレッドプール最適化計画
+- 並行処理に対応するスレッドセーフなAI処理を設計する
+- 利用可能なコア全体に効率よく作業を分配する
+- async/awaitパターンを使ってAI処理をノンブロッキングにする
+- ハードウェア構成に応じたスレッドプールの最適化を計画する
 
 <strong>キャッシュ戦略</strong>
-- 頻繁に使用されるAI操作のためのインテリジェントキャッシュ実装
-- モデル更新時のキャッシュ無効化戦略設計
-- 高コストな前処理操作のための永続キャッシュの利用
-- 複数ユーザーシナリオのための分散キャッシュ実装
+- 頻繁に使用するAI処理に対してインテリジェントなキャッシュを実装する
+- モデル更新時のキャッシュ無効化戦略を設計する
+- コストの高い前処理には永続キャッシュを使用する
+- 複数ユーザーのシナリオ向けに分散キャッシュを実装する
 
 ## セキュリティとプライバシーのベストプラクティス
 
 ### データ保護
 
 <strong>ローカル処理</strong>
-- センシティブデータがローカルデバイス外に出ないよう保証
-- AIモデルおよび一時データの安全なストレージを実装
-- アプリケーションサンドボックス化のためにWindowsセキュリティ機能を利用
-- 保存モデルおよび中間処理結果の暗号化適用
+- 機密データがデバイス外に出ないようにする
+- AIモデルと一時データ用のセキュアなストレージを実装する
+- アプリケーションのサンドボックス化にWindowsのセキュリティ機能を使用する
+- 保存済みモデルと中間処理結果を暗号化する
 
-<strong>モデルセキュリティ</strong>
-- 読み込み・実行前にモデルの整合性を検証
-- 安全なモデル更新機構を実装
-- 改ざん防止のため署名済みモデルを使用
-- モデルファイルおよび構成へのアクセス制御を適用
+<strong>モデルのセキュリティ</strong>
+- 読み込みと実行の前にモデルの整合性を検証する
+- セキュアなモデル更新機構を実装する
+- 改ざんを防ぐため、署名付きモデルを使用する
+- モデルファイルと構成にアクセス制御を適用する
 
-### コンプライアンス考慮事項
+### コンプライアンスに関する考慮事項
 
-<strong>規制適合</strong>
-- GDPR、HIPAA、その他規制要件に準拠したアプリ設計
-- AI意思決定プロセスの監査ログを実装
-- AI生成結果の透明性機能を提供
-- AIデータ処理に対するユーザーコントロールを有効化
+<strong>規制への準拠</strong>
+- GDPR、HIPAA、その他の規制要件を満たすアプリケーションを設計する
+- AIの意思決定プロセスに対する監査ログを実装する
+- AIが生成した結果の透明性を高める機能を提供する
+- AIによるデータ処理をユーザーが制御できるようにする
 
 <strong>エンタープライズセキュリティ</strong>
-- Windowsエンタープライズセキュリティポリシーと統合
-- エンタープライズ管理ツールによる管理された展開をサポート
-- AI機能に対するロールベースアクセス制御を実装
-- AI機能の管理者コントロールを提供
+- Windowsのエンタープライズセキュリティポリシーと連携する
+- エンタープライズ管理ツールによる管理対象デプロイをサポートする
+- AI機能にロールベースのアクセス制御を実装する
+- AI機能の管理者向け制御機能を提供する
 
-## トラブルシューティングおよびデバッグ
+## トラブルシューティングとデバッグ
 
-### 一般的な開発課題
+### よくある開発上の課題
 
 <strong>ビルド構成の問題</strong>
-- Windows AI APIサンプルのためARM64プラットフォーム構成を確保
-- Windows App SDKのバージョン互換性を確認（1.8.1以上が必要）
-- Windows AI APIに必要なパッケージIDの正確な設定を検証
-- ターゲットフレームワークバージョンに対応したビルドツールを検証
+- Windows AI APIサンプルのプラットフォーム構成がARM64であることを確認する
+- Windows App SDKのバージョン互換性を確認する (1.8.1以降が必要)
+- パッケージIDが適切に構成されていることを確認する (Windows AI APIには必須)
+- ビルドツールが対象のフレームワークバージョンをサポートしていることを確認する
 
 <strong>モデル読み込みの問題</strong>
-- Windows MLとのONNXモデル互換性を検証
-- モデルファイルの整合性およびフォーマット要件を確認
-- 特定モデルのハードウェア要件を検証
-- モデル読み込み時のメモリ割り当て問題をデバッグ
-- ハードウェアアクセラレーション用の実行プロバイダー登録を確保
+- ONNXモデルがWindows MLと互換性があることを確認する
+- モデルファイルの整合性と形式要件を確認する
+- 特定モデルのハードウェア要件を確認する
+- モデル読み込み時のメモリ割り当ての問題をデバッグする
+- ハードウェアアクセラレーション用の実行プロバイダーが登録されていることを確認する
 
-<strong>展開モードの考慮事項</strong>
-- <strong>セルフコンテインドモード</strong>: 大きな展開サイズで完全サポート
-- <strong>フレームワーク依存モード</strong>: フットプリントは小さいが共有ランタイムが必要
-- <strong>パッケージ化されていないアプリケーション</strong>: Windows AI APIでは非推奨
-- ARM64セルフコンテインド展開は`dotnet run -p:Platform=ARM64 -p:SelfContained=true`を使用
+<strong>デプロイモードに関する考慮事項</strong>
+- <strong>自己完結型モード</strong>: 完全にサポートされますが、デプロイサイズは大きくなります
+- <strong>フレームワーク依存モード</strong>: サイズは小さくなりますが、共有ランタイムが必要です
+- <strong>パッケージ化されていないアプリケーション</strong>: Windows AI APIではサポートされなくなりました
+- 次を使用してください： `dotnet run -p:Platform=ARM64 -p:SelfContained=true` 自己完結型ARM64デプロイ用
 
-<strong>パフォーマンス問題</strong>
-- 複数のハードウェア構成でアプリのパフォーマンスをプロファイル
-- AI処理パイプラインのボトルネックを特定
-- データ前処理および後処理操作を最適化
-- パフォーマンス監視とアラートを実装
+<strong>パフォーマンスの問題</strong>
+- さまざまなハードウェア構成でアプリケーションのパフォーマンスをプロファイリングする
+- AI処理パイプラインのボトルネックを特定する
+- データの前処理および後処理を最適化する
+- パフォーマンスの監視とアラートを実装する
 
-<strong>統合の問題</strong>
-- 適切なエラーハンドリングでAPI統合問題をデバッグ
-- 入力データフォーマットおよび前処理要件を検証
-- エッジケースおよびエラー条件を徹底的にテスト
-- 本番問題のデバッグのための包括的ログを実装
+<strong>統合時の問題</strong>
+- 適切なエラー処理を行い、API統合の問題をデバッグする
+- 入力データ形式と前処理要件を検証する
+- エッジケースとエラー条件を十分にテストする
+- 本番環境の問題をデバッグするため、包括的なログ機能を実装する
 
-### デバッグツールと技法
+### デバッグツールと手法
 
-**Visual Studio統合**
-- モデル実行解析のためのAI Toolkitデバッガ使用
-- AI操作のパフォーマンスプロファイリング実装
-- 非同期AI操作の例外処理を含むデバッグ
-- 最適化のためのメモリプロファイリングツール使用
+**Visual Studioとの連携**
+- AI Toolkitデバッガーを使ってモデル実行を分析する
+- AI処理のパフォーマンスプロファイリングを実装する
+- 適切な例外処理を行い、非同期AI処理をデバッグする
+- 最適化にはメモリプロファイリングツールを使用する
 
 **Windows AI Foundryツール**
-- モデルテストおよび検証のためFoundry Local CLIを活用
-- 統合検証のためのWindows AI APIテストツール使用
-- AI操作監視のためのカスタムログ実装
-- AI機能の信頼性のため自動テストを作成
+- モデルのテストと検証にFoundry Local CLIを活用する
+- 統合の検証にはWindows AI APIテストツールを使用する
+- AI処理の監視用にカスタムログを実装する
+- AI機能の信頼性を確保する自動テストを作成する
 
-## 未来へのアプリケーション準備
+## アプリケーションを将来に備える
 
-### 新興技術
+### 新興テクノロジ
 
 <strong>次世代ハードウェア</strong>
-- 将来のNPU能力を活用するアプリ設計
-- 増加するモデルサイズと複雑性に備える
-- 進化するハードウェアへの適応アーキテクチャ実装
-- 将来対応のため量子準備アルゴリズムを検討
+- 将来のNPU機能を活用するアプリケーションを設計する
+- モデルサイズと複雑さの増大を見越して計画する
+- 進化するハードウェアに対応する適応型アーキテクチャを実装する
+- 将来の互換性を考慮し、量子コンピューティングに対応可能なアルゴリズムを検討する
 
-**高度なAI能力**
-- 多様なデータタイプにまたがるマルチモーダルAI統合へ準備
-- 複数デバイス間のリアルタイム共同AIを計画
-- フェデレーテッドラーニング機能を設計
-- エッジとクラウドのハイブリッドインテリジェンスアーキテクチャを検討
+**高度なAI機能**
+- より多くのデータ形式に対応するマルチモーダルAIの統合に備える
+- 複数デバイス間でリアルタイムに連携するAIを計画する
+- 連合学習機能を念頭に設計する
+- エッジとクラウドを組み合わせたハイブリッドインテリジェンスのアーキテクチャを検討する
 
-### 継続的学習と適応
+### 継続的な学習と適応
 
-<strong>モデル更新</strong>
-- シームレスなモデル更新機構を実装
-- 改良されたモデル能力に適応するアプリ設計
-- 既存モデルとの後方互換性を計画
-- モデルパフォーマンス評価のためのA/Bテストを実施
+<strong>モデルの更新</strong>
+- シームレスなモデル更新機構を実装する
+- モデル機能の向上に適応するアプリケーションを設計する
+- 既存モデルとの後方互換性を計画する
+- A/Bテストを実施してモデルのパフォーマンスを評価する
 
-<strong>機能進化</strong>
-- 新しいAI能力に対応するモジュラアーキテクチャ設計
-- 新興Windows AI APIの統合計画
-- 段階的機能展開のためのフィーチャーフラグ実装
-- 拡張AI機能に適応するユーザーインターフェイス設計
+<strong>機能の進化</strong>
+- 新しいAI機能に対応できるモジュール式アーキテクチャを設計する
+- 新たなWindows AI APIとの連携を計画する
+- 段階的な機能展開に向けて機能フラグを実装する
+- 強化されたAI機能に適応するユーザーインターフェイスを設計する
 
-## 結論
+## まとめ
 
-Windows Edge AI開発は強力なAI機能と堅牢で安全かつスケーラブルなWindowsプラットフォームの融合を表しています。Windows AI Foundryエコシステムをマスターすることで、開発者は最高レベルのプライバシー、セキュリティ、およびパフォーマンスを維持しながら、卓越したユーザー体験を提供するインテリジェントなアプリケーションを作成できます。
+Windows Edge AI開発は、強力なAI機能と、堅牢で安全かつスケーラブルなWindowsプラットフォームの融合を実現します。Windows AI Foundryエコシステムを習得することで、開発者は最高水準のプライバシー、セキュリティ、パフォーマンスを維持しながら、優れたユーザー体験を提供するインテリジェントなアプリケーションを作成できます。
 
-Windows AI API、Foundry Local、およびWindows MLの組み合わせは、次世代のインテリジェントWindowsアプリケーションを構築するための比類なき基盤を提供します。AIが進化し続ける中で、Windowsプラットフォームは多様なWindowsハードウェアエコシステム全体での互換性とパフォーマンスを維持しながら、新興技術に合わせてあなたのアプリケーションが拡張することを保証します。
+Windows AI API、Foundry Local、Windows MLの組み合わせは、次世代のインテリジェントなWindowsアプリケーションを構築するための比類ない基盤となります。AIが進化し続けるなか、Windowsプラットフォームなら、多様なWindowsハードウェア環境にわたる互換性とパフォーマンスを維持しつつ、新たなテクノロジに合わせてアプリケーションを拡張できます。
 
-消費者向けアプリケーション、エンタープライズソリューション、または専門業界向けツールの構築にかかわらず、Windows Edge AI開発は現代のWindowsデバイスの潜在能力を最大限に活用したインテリジェントで応答性が高く、深く統合された体験を作成する力をあなたに与えます。
+一般消費者向けアプリケーション、エンタープライズソリューション、特定業界向けツールのいずれを構築する場合でも、Windows Edge AI開発を活用すれば、最新のWindowsデバイスの可能性を最大限に引き出す、インテリジェントで応答性に優れ、深く統合されたエクスペリエンスを作成できます。
 
-## 追加リソース
+## その他のリソース
 
-### ドキュメントと学習
-- [Windows AI Foundry Documentation](https://learn.microsoft.com/windows/ai/)
-- [Windows AI APIs Reference](https://learn.microsoft.com/windows/ai/apis/)
-- [Windows AI APIsを使ったアプリ構築の開始](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Localの入門](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
-- [Windows ML概要](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Windows App SDKシステム要件](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
-- [Windows App SDK 開発環境のセットアップ](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+### ドキュメントと学習資料
+- [Windows AI Foundryドキュメント](https://learn.microsoft.com/windows/ai/)
+- [Windows AI APIリファレンス](https://learn.microsoft.com/windows/ai/apis/)
+- [Windows AI APIを使用したアプリの構築を始める](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Foundry Local入門](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Windows MLの概要](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
+- [Windows App SDKのシステム要件](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
+- [Windows App SDK開発環境のセットアップ](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
 ### サンプルリポジトリとコード
 - [Windows App SDK Samples - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
 - [Windows App SDK Samples - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
-- [ONNX Runtime Inference Examples](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Windows App SDK Samples Repository](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [ONNX Runtime推論のサンプル](https://github.com/microsoft/onnxruntime-inference-examples)
+- [Windows App SDK Samplesリポジトリ](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### 開発ツール
-- [Visual Studio Code 向け AI ツールキット](https://learn.microsoft.com/windows/ai/toolkit/)
+- [Visual Studio Code用AI Toolkit](https://learn.microsoft.com/windows/ai/toolkit/)
 - [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
-- [Windows AI Samples](https://learn.microsoft.com/windows/ai/samples/)
+- [Windows AIサンプル](https://learn.microsoft.com/windows/ai/samples/)
 - [モデル変換ツール](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
-### 技術サポート
-- [Windows ML ドキュメント](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
-- [ONNX Runtime ドキュメント](https://onnxruntime.ai/docs/)
-- [Windows App SDK ドキュメント](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
+### テクニカルサポート
+- [Windows MLドキュメント](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
+- [ONNX Runtimeドキュメント](https://onnxruntime.ai/docs/)
+- [Windows App SDKドキュメント](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
 - [問題を報告 - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### コミュニティとサポート
-- [Windows 開発者コミュニティ](https://developer.microsoft.com/en-us/windows/)
-- [Windows AI Foundry ブログ](https://blogs.windows.com/windowsdeveloper/)
-- [Microsoft Learn AI トレーニング](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Windows開発者コミュニティ](https://developer.microsoft.com/en-us/windows/)
+- [Windows AI Foundryブログ](https://blogs.windows.com/windowsdeveloper/)
+- [Microsoft Learn AIトレーニング](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*このガイドは、急速に進化する Windows AI エコシステムに合わせて進化するよう設計されています。定期的な更新により、最新のプラットフォーム機能と開発ベストプラクティスに整合します。*
+*このガイドは、急速に進歩するWindows AIエコシステムとともに進化することを目的としています。定期的な更新により、最新のプラットフォーム機能と開発のベストプラクティスに沿った内容を維持します.*
 
-[08. Hands on With Microsoft Foundry Local - Complete Developer Toolkit](../Module08/README.md)
+[08. Microsoft Foundry Localを実践する - 開発者向け完全ツールキット](../Module08/README.md)
 
 ---
 

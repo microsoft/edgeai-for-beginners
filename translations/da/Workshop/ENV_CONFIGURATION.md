@@ -1,29 +1,29 @@
-# Guide til miljøkonfiguration
+# Vejledning til miljøkonfiguration
 
 ## Oversigt
 
-Workshop-eksemplerne bruger miljøvariabler til konfiguration, centraliseret i `.env`-filen i roden af repositoryet. Dette gør det nemt at tilpasse uden at ændre koden.
+Workshop-eksemplerne bruger miljøvariabler til konfiguration, som er samlet i `.env` filen i roden af lageret. Det gør det nemt at tilpasse indstillinger uden at ændre kode.
 
 ## Hurtig start
 
-### 1. Bekræft forudsætninger
+### 1. Kontrollér forudsætningerne
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### 2. Konfigurer miljøet
 
-`.env`-filen er allerede konfigureret med fornuftige standardindstillinger. De fleste brugere behøver ikke at ændre noget.
+Filen `.env` er allerede konfigureret med fornuftige standardværdier. De fleste behøver ikke at ændre noget.
 
-**Valgfrit**: Gennemgå og tilpas indstillinger:
+**Valgfrit**: Gennemgå og tilpas indstillingerne:
 ```bash
 # Edit .env file
 notepad .env  # Windows
@@ -32,14 +32,14 @@ nano .env     # macOS/Linux
 
 ### 3. Anvend konfigurationen
 
-**For Python-scripts:**
+**Til Python-scripts:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**For Notebooks:**
+**Til notesbøger:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
@@ -47,105 +47,105 @@ python -m session01.chat_bootstrap "Your question here"
 
 ## Reference for miljøvariabler
 
-### Kernekonfiguration
+### Grundlæggende konfiguration
 
-| Variabel | Standard | Beskrivelse |
+| Variabel | Standardværdi | Beskrivelse |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Standardmodel for eksempler |
-| `FOUNDRY_LOCAL_ENDPOINT` | (tom) | Overstyr service-endpoint |
-| `PYTHONPATH` | Workshop-stier | Python-modulsøgningssti |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Standardmodel for eksempler |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tom) | Opret forbindelse til en eksisterende OpenAI-kompatibel tjeneste |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valgfri bind-URL til lokal SDK-webtjeneste |
+| `PYTHONPATH` | Workshop-stier | Søgesti for Python-moduler |
 
-**Hvornår man skal sætte FOUNDRY_LOCAL_ENDPOINT:**
-- Fjern Foundry Local-instans
-- Tilpasset portkonfiguration
-- Adskillelse af udvikling/produktion
+**Hvornår skal den angives? FOUNDRY_LOCAL_ENDPOINT:**
+- Ekstern Foundry Local-instans
+- Brug HTTPS til værter, der ikke er loopback; HTTP accepteres kun for localhost eller en loopback-IP-adresse.
 
 **Eksempel:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Sessionsspecifikke variabler
 
-#### Session 02: RAG Pipeline
-| Variabel | Standard | Formål |
+#### Session 02: RAG-pipeline
+| Variabel | Standardværdi | Formål |
 |----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding-model |
 | `RAG_QUESTION` | Forudkonfigureret | Testspørgsmål |
 
 #### Session 03: Benchmarking
-| Variabel | Standard | Formål |
+| Variabel | Standardværdi | Formål |
 |----------|---------|---------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Modeller til benchmarking |
-| `BENCH_ROUNDS` | `3` | Iterationer pr. model |
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Modeller, der skal benchmarkes |
+| `BENCH_ROUNDS` | `3` | Gentagelser pr. model |
 | `BENCH_PROMPT` | Forudkonfigureret | Testprompt |
-| `BENCH_STREAM` | `0` | Måling af første-token latenstid |
+| `BENCH_STREAM` | `0` | Mål forsinkelsen til det første token |
 
-#### Session 04: Model-sammenligning
-| Variabel | Standard | Formål |
+#### Session 04: Sammenligning af modeller
+| Variabel | Standardværdi | Formål |
 |----------|---------|---------|
-| `SLM_ALIAS` | `phi-4-mini` | Lille sproglig model |
-| `LLM_ALIAS` | `qwen2.5-7b` | Stor sproglig model |
+| `SLM_ALIAS` | `qwen3-0.6b` | Lille sprogmodel |
+| `LLM_ALIAS` | `qwen2.5-7b` | Stor sprogmodel |
 | `COMPARE_PROMPT` | Forudkonfigureret | Sammenligningsprompt |
-| `COMPARE_RETRIES` | `2` | Forsøgsforsøg |
+| `COMPARE_RETRIES` | `2` | Forsøg på ny |
 
-#### Session 05: Multi-agent orkestrering
-| Variabel | Standard | Formål |
+#### Session 05: Orkestrering af flere agenter
+| Variabel | Standardværdi | Formål |
 |----------|---------|---------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Forsker-agent model |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Redaktør-agent model |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Forskningsagentens model |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Redigeringsagentens model |
 | `AGENT_QUESTION` | Forudkonfigureret | Testspørgsmål |
 
-### Pålidelighedskonfiguration
+### Konfiguration af pålidelighed
 
-| Variabel | Standard | Formål |
+| Variabel | Standardværdi | Formål |
 |----------|---------|---------|
 | `SHOW_USAGE` | `1` | Udskriv tokenforbrug |
-| `RETRY_ON_FAIL` | `1` | Aktivér retry-logik |
-| `RETRY_BACKOFF` | `1.0` | Forsinkelse ved genforsøg (sekunder) |
+| `RETRY_ON_FAIL` | `1` | Aktivér logik for nye forsøg |
+| `RETRY_BACKOFF` | `1.0` | Ventetid mellem forsøg (sekunder) |
 
 ## Almindelige konfigurationer
 
-### Udviklingsopsætning (hurtig iteration)
+### Udviklingsopsætning (Hurtig iteration)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Produktionsopsætning (fokus på kvalitet)
+### Produktionsopsætning (Fokus på kvalitet)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Benchmarking opsætning
+### Benchmarkingopsætning
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Specialisering af multi-agent
+### Specialisering af flere agenter
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
-### Fjernudvikling
+### Ekstern udvikling
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Anbefalede modeller
@@ -153,37 +153,37 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 ### Efter anvendelsesområde
 
 **Generelt formål:**
-- `phi-4-mini` - Balanceret kvalitet og hastighed
+- `phi-4-mini` - Afbalanceret kvalitet og hastighed
 
 **Hurtige svar:**
-- `qwen2.5-0.5b` - Meget hurtig, god til klassifikation
-- `phi-4-mini` - Hurtig med god kvalitet
+- `qwen2.5-0.5b` - Meget hurtig, god til klassificering
+- `phi-4-mini` - Hurtig og af god kvalitet
 
 **Høj kvalitet:**
-- `qwen2.5-7b` - Bedste kvalitet, højere ressourceforbrug
-- `phi-4-mini` - God kvalitet, lavere ressourcer
+- `qwen2.5-7b` - Bedste kvalitet, men større ressourceforbrug
+- `phi-4-mini` - God kvalitet og lavere ressourceforbrug
 
 **Kodegenerering:**
-- `deepseek-coder-1.3b` - Specialiseret til kode
-- `phi-4-mini` - Generelt formål til kodning
+- `qwen2.5-coder-0.5b` - Specialiseret til kode
+- `phi-4-mini` - Kodning til generelle formål
 
-### Efter ressource tilgængelighed
+### Efter tilgængelige ressourcer
 
-**Lave ressourcer (< 8GB RAM):**
+**Begrænsede ressourcer (< 8 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Mellem ressourcer (8-16GB RAM):**
+**Mellemstore ressourcer (8-16 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Høje ressourcer (16GB+ RAM):**
+**Mange ressourcer (16 GB+ RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
@@ -192,20 +192,23 @@ LLM_ALIAS=qwen2.5-14b
 
 ## Avanceret konfiguration
 
-### Tilpassede endpoints
+### Brugerdefinerede slutpunkter
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Temperatur & sampling (overstyr i kode)
+### Temperatur og sampling (Tilsidesæt i kode)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Azure OpenAI hybrid opsætning
+### Hybridopsætning med Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,17 +225,20 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Azure-cloud-eksemplerne bruger den generelt tilgængelige Foundry Models v1 API på
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; ingen dateret `api-version` indstilling er nødvendig.
+Se [v1 API-livscyklus](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Fejlfinding
 
-### Miljøvariabler ikke indlæst
+### Miljøvariabler indlæses ikke
 
 **Symptomer:**
 - Scripts bruger forkerte modeller
 - Forbindelsesfejl
-- Variabler ikke genkendt
+- Variabler genkendes ikke
 
 **Løsninger:**
 ```bash
@@ -250,34 +256,34 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Serviceforbindelsesproblemer
+### Problemer med tjenesteforbindelsen
 
 **Symptomer:**
-- "Connection refused"-fejl
-- "Service ikke tilgængelig"
+- Fejl af typen »Connection refused«
+- »Service not available«
 - Timeout-fejl
 
 **Løsninger:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Model ikke fundet
+### Model blev ikke fundet
 
 **Symptomer:**
-- "Model ikke fundet"-fejl
-- "Alias ikke genkendt"
+- Fejl af typen »Model not found«
+- »Alias not recognized«
 
 **Løsninger:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Importfejl
 
 **Symptomer:**
-- "Modul ikke fundet"-fejl
+- Fejl af typen »Module not found«
 
 **Løsninger:**
 
@@ -307,9 +313,9 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Test af konfiguration
+## Test af konfigurationen
 
-### Bekræft indlæsning af miljø
+### Kontrollér, at miljøet indlæses
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Test Foundry Local-forbindelse
+### Test forbindelsen til Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Sikkerhedsbedste praksis
+## Anbefalinger til sikkerhed
 
-### 1. Aldrig commit hemmeligheder
+### 1. Indsend aldrig hemmeligheder til versionsstyring
 
 ```bash
 # .gitignore should include:
@@ -373,7 +387,7 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Roter API-nøgler
+### 3. Rotér API-nøgler
 
 ```bash
 # For Azure OpenAI or other cloud services
@@ -383,8 +397,11 @@ except Exception as e:
 ### 4. Brug miljøspecifik konfiguration
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -392,24 +409,24 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 ## SDK-dokumentation
 
-- **Hovedrepository**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API-dokumentation**: Se SDK-repository for seneste
+- **Hovedlager**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API-dokumentation**: Se SDK-lageret for det nyeste
 
 ## Yderligere ressourcer
 
-- `QUICK_START.md` - Kom godt i gang guide
-- `Workshop/samples/*/README.md` - Eksempelspecifikke guider
+- `QUICK_START.md` - Kom godt i gang-vejledning
+- `Workshop/samples/*/README.md` - Vejledninger til de enkelte eksempler
 
 ---
 
 **Sidst opdateret**: 2025-01-08  
 **Version**: 2.0  
-**SDK**: Foundry Local Python SDK (seneste)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

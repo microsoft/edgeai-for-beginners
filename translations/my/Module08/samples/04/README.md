@@ -1,32 +1,32 @@
-# နမူနာ 04: Chainlit ဖြင့် Chat Application ထုတ်လုပ်ခြင်း
+# နမူနာ 04: Chainlit ဖြင့် ထုတ်လုပ်မှုပတ်ဝန်းကျင်သုံး ချတ်အက်ပ်များ
 
-Microsoft Foundry Local ကို အသုံးပြု၍ ထုတ်လုပ်မှုအဆင့် chat application များကို တည်ဆောက်ရန် နည်းလမ်းများကို ပြသထားသော နမူနာတစ်ခုဖြစ်ပြီး၊ ခေတ်မီ web interface များ၊ streaming response များနှင့် အဆင့်မြင့် browser နည်းပညာများပါဝင်သည်။
+ခေတ်မီဝဘ်အင်တာဖေ့စ်များ၊ တိုက်ရိုက်ထုတ်လွှင့်တုံ့ပြန်မှုများနှင့် ခေတ်မီဘရောက်ဇာနည်းပညာများကို အသုံးပြု၍ Microsoft Foundry Local ဖြင့် ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အသုံးပြုနိုင်သော ချတ်အက်ပ်များ တည်ဆောက်ပုံနည်းလမ်းများစွာကို ပြသထားသည့် ပြည့်စုံသောနမူနာ။
 
-## ပါဝင်သောအရာများ
+## ပါဝင်သည့်အရာများ
 
-- **🚀 Chainlit Chat App** (`app.py`): ထုတ်လုပ်မှုအဆင့် chat application (streaming ပါဝင်သည်)
-- **🌐 WebGPU Demo** (`webgpu-demo/`): Browser-based AI inference (hardware acceleration ပါဝင်သည်)
-- **🎨 Open WebUI Integration** (`open-webui-guide.md`): ChatGPT နှင့် ဆင်တူသော professional interface
-- **📚 Educational Notebook** (`chainlit_app.ipynb`): Interactive learning materials
+- **🚀 Chainlit ချတ်အက်ပ်** (`app.py`): တိုက်ရိုက်ထုတ်လွှင့်မှုပါဝင်သော ထုတ်လုပ်မှုပတ်ဝန်းကျင်သုံး ချတ်အက်ပ်
+- **🌐 WebGPU ဒီမို** (`webgpu-demo/`): ဟာ့ဒ်ဝဲအရှိန်မြှင့်စနစ်ဖြင့် ဘရောက်ဇာအခြေပြု AI ခန့်မှန်းတွက်ချက်မှု
+- **🎨 Open WebUI ပေါင်းစည်းမှု** (`open-webui-guide.md`): ChatGPT ကဲ့သို့ ပရော်ဖက်ရှင်နယ်အင်တာဖေ့စ်
+- **📚 ပညာရေးဆိုင်ရာ Notebook** (`chainlit_app.ipynb`): အပြန်အလှန်လေ့လာနိုင်သော သင်ထောက်ကူပစ္စည်းများ
 
 ## အမြန်စတင်ရန်
 
-### 1. Chainlit Chat Application
+### 1. Chainlit ချတ်အက်ပ်
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-ဖွင့်ရန်: `http://localhost:8080`
+ဤလိပ်စာတွင် ဖွင့်မည်: `http://localhost:8080`
 
-### 2. WebGPU Browser Demo
+### 2. WebGPU ဘရောက်ဇာဒီမို
 
 ```cmd
 # Navigate to WebGPU demo
@@ -36,52 +36,53 @@ cd Module08\samples\04\webgpu-demo
 python -m http.server 5173
 ```
 
-ဖွင့်ရန်: `http://localhost:5173`
+ဤလိပ်စာတွင် ဖွင့်မည်: `http://localhost:5173`
 
-### 3. Open WebUI Setup
+### 3. Open WebUI တပ်ဆင်ပြင်ဆင်ခြင်း
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-ဖွင့်ရန်: `http://localhost:3000`
+ဤလိပ်စာတွင် ဖွင့်မည်: `http://localhost:3000`
 
-## Architecture Patterns
+## ဗိသုကာပုံစံများ
 
-### Local နှင့် Cloud ရွေးချယ်မှု Matrix
+### စက်တွင်းနှင့် Cloud အသုံးပြုမှု ဆုံးဖြတ်ချက်ဇယား
 
-| အခြေအနေ | အကြံပြုချက် | အကြောင်းပြချက် |
+| အခြေအနေ | အကြံပြုချက် | အကြောင်းရင်း |
 |----------|----------------|--------|
-| **Privacy-sensitive Data** | 🏠 Local (Foundry) | Data သည် device မှ မထွက်သွားပါ |
-| **Complex Reasoning** | ☁️ Cloud (Azure OpenAI) | Model အကြီးများကို အသုံးပြုနိုင်သည် |
-| **Real-time Chat** | 🏠 Local (Foundry) | Latency နည်းပြီး response မြန်သည် |
-| **Document Analysis** | 🔄 Hybrid | Extraction အတွက် Local၊ Analysis အတွက် Cloud |
-| **Code Generation** | 🏠 Local (Foundry) | Privacy + specialized models |
-| **Research Tasks** | ☁️ Cloud (Azure OpenAI) | ကျယ်ပြန့်သော knowledge base လိုအပ်သည် |
+| **ကိုယ်ရေးကိုယ်တာအချက်အလက် ထိခိုက်လွယ်သောဒေတာ** | 🏠 စက်တွင်း (Foundry) | ဒေတာသည် စက်ပစ္စည်းမှ ဘယ်တော့မှ ထွက်မသွားပါ |
+| **ရှုပ်ထွေးသော ဆင်ခြင်တွေးခေါ်မှု** | ☁️ Cloud (Azure OpenAI) | ပိုကြီးသော မော်ဒယ်များကို အသုံးပြုနိုင်သည် |
+| **အချိန်နှင့်တပြေးညီ ချတ်** | 🏠 စက်တွင်း (Foundry) | နှောင့်နှေးမှုနည်းပြီး တုံ့ပြန်မှု ပိုမြန်သည် |
+| **စာရွက်စာတမ်း ခွဲခြမ်းစိတ်ဖြာခြင်း** | 🔄 ပေါင်းစပ် | ထုတ်ယူခြင်းအတွက် စက်တွင်း၊ ခွဲခြမ်းစိတ်ဖြာခြင်းအတွက် Cloud |
+| **ကုဒ်ထုတ်လုပ်ခြင်း** | 🏠 စက်တွင်း (Foundry) | ကိုယ်ရေးကိုယ်တာလုံခြုံမှု + အထူးပြုမော်ဒယ်များ |
+| **သုတေသနလုပ်ငန်းများ** | ☁️ Cloud (Azure OpenAI) | ကျယ်ပြန့်သော အသိပညာအခြေခံ လိုအပ်သည် |
 
-### နည်းပညာနှိုင်းယှဉ်မှု
+### နည်းပညာများကို နှိုင်းယှဉ်ခြင်း
 
-| နည်းပညာ | အသုံးပြုမှု | အကျိုးကျေးဇူး | အားနည်းချက် |
+| နည်းပညာ | အသုံးပြုမှု | အားသာချက်များ | အားနည်းချက်များ |
 |------------|----------|------|------|
-| **Chainlit** | Python developer များ၊ rapid prototyping | Setup လွယ်ကူ၊ streaming support | Python-only |
-| **WebGPU** | Privacy အများဆုံး၊ offline scenarios | Browser-native၊ server မလိုအပ် | Model size ကနည်း |
-| **Open WebUI** | Production deployment၊ teams | Professional UI၊ user management | Docker လိုအပ် |
+| **Chainlit** | Python ဆော့ဖ်ဝဲရေးသူများ၊ လျင်မြန်သော နမူနာတည်ဆောက်မှု | လွယ်ကူစွာ စတင်တပ်ဆင်နိုင်ပြီး တိုက်ရိုက်ထုတ်လွှင့်မှုကို ပံ့ပိုးသည် | Python သာ အသုံးပြုနိုင်သည် |
+| **WebGPU** | အမြင့်ဆုံးကိုယ်ရေးကိုယ်တာလုံခြုံမှု၊ အော့ဖ်လိုင်းအခြေအနေများ | ဘရောက်ဇာတွင် တိုက်ရိုက်အသုံးပြုနိုင်ပြီး ဆာဗာမလိုအပ် | မော်ဒယ်အရွယ်အစား ကန့်သတ်ချက်ရှိသည် |
+| **Open WebUI** | ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် ဖြန့်ချိအသုံးပြုခြင်း၊ အဖွဲ့များ | ပရော်ဖက်ရှင်နယ် UI၊ အသုံးပြုသူစီမံခန့်ခွဲမှု | Docker လိုအပ်သည် |
 
-## လိုအပ်ချက်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
-- **Foundry Local**: Install လုပ်ပြီး run လုပ်ထား ([Download](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ (virtual environment ဖြင့်)
-- **Model**: အနည်းဆုံး model တစ်ခု load လုပ်ထား (`foundry model run phi-4-mini`)
-- **Browser**: WebGPU support ရှိသော Chrome/Edge
-- **Docker**: Open WebUI အတွက် (optional)
+- **Foundry Local**: ထည့်သွင်းပြီး လုပ်ဆောင်နေခြင်း ([ဒေါင်းလုဒ်လုပ်ရန်](https://aka.ms/foundry-local-installer))
+- **Python**: သီးခြား virtual environment ဖြင့် 3.11 မှ 3.13 အထိ
+- **Chainlit**: 2.12.0၊ အောက်ပါနေရာမှ ထည့်သွင်းထားသည် `Module08/requirements.txt`
+- **မော်ဒယ်**: ကဲ့သို့သော တွဲဖက်အသုံးပြုနိုင်သည့် စက်တွင်းမော်ဒယ်တစ်ခု `qwen3-0.6b`
+- **ဘရောက်ဇာ**: Chrome/ဒီမိုများအတွက် WebGPU ပံ့ပိုးမှုပါသော Edge
+- **Docker**: Open WebUI အတွက် (ရွေးချယ်နိုင်သည်)
 
-## Installation & Setup
+## ထည့်သွင်းခြင်းနှင့် စတင်ပြင်ဆင်ခြင်း
 
-### 1. Python Environment Setup
+### 1. Python ပတ်ဝန်းကျင် စတင်ပြင်ဆင်ခြင်း
 
 ```cmd
 # Navigate to Module08 directory
@@ -95,32 +96,32 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Foundry Local Setup
+### 2. Foundry Local စတင်ပြင်ဆင်ခြင်း
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
-## နမူနာ Applications
+## နမူနာအက်ပ်များ
 
-### Chainlit Chat Application
+### Chainlit ချတ်အက်ပ်
 
 **အင်္ဂါရပ်များ:**
-- 🚀 **Real-time Streaming**: Token များကို generate လုပ်သည့်အခါမှာပဲ ပြသသည်
-- 🛡️ **Robust Error Handling**: Error ဖြစ်ပါက recovery လွယ်ကူ
-- 🎨 **Modern UI**: Professional chat interface
-- 🔧 **Flexible Configuration**: Environment variables နှင့် auto-detection
-- 📱 **Responsive Design**: Desktop နှင့် mobile device များတွင် အလုပ်လုပ်သည်
+- 🚀 **အချိန်နှင့်တပြေးညီ တိုက်ရိုက်ထုတ်လွှင့်မှု**: တိုကင်များကို ထုတ်ပေးနေချိန်တွင် ချက်ချင်းပြသသည်
+- 🛡️ **ခိုင်မာသော အမှားကိုင်တွယ်မှု**: ပြေပြစ်စွာ ဆက်လက်လုပ်ဆောင်ခြင်းနှင့် ပြန်လည်ရယူခြင်း
+- 🎨 **ခေတ်မီ UI**: အသင့်အသုံးပြုနိုင်သော ပရော်ဖက်ရှင်နယ် ချတ်အင်တာဖေ့စ်
+- 🔧 **ပြောင်းလွယ်ပြင်လွယ်ရှိသော ပြင်ဆင်သတ်မှတ်မှု**: ပတ်ဝန်းကျင်ပြောင်းလဲနိုင်သည့်တန်ဖိုးများနှင့် အလိုအလျောက်ရှာဖွေသတ်မှတ်မှု
+- 📱 **စက်မျက်နှာပြင်နှင့် လိုက်လျောညီထွေဖြစ်သော ဒီဇိုင်း**: ဒက်စ်တော့ပ်နှင့် မိုဘိုင်းစက်ပစ္စည်းများတွင် အလုပ်လုပ်သည်
 
 **အမြန်စတင်ရန်:**
 ```cmd
@@ -132,71 +133,71 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU Browser Demo
+### WebGPU ဘရောက်ဇာဒီမို
 
 **အင်္ဂါရပ်များ:**
-- 🌐 **Browser-native AI**: Server မလိုအပ်၊ browser အတွင်း run လုပ်သည်
-- ⚡ **WebGPU Acceleration**: Hardware acceleration ရရှိနိုင်သည်
-- 🔒 **Maximum Privacy**: Data သည် device မှ မထွက်သွားပါ
-- 🎯 **Zero Install**: Compatible browser များတွင် အလုပ်လုပ်သည်
-- 🔄 **Graceful Fallback**: WebGPU မရရှိပါက CPU ကို fallback လုပ်သည်
+- 🌐 **ဘရောက်ဇာတွင် တိုက်ရိုက်အသုံးပြုနိုင်သော AI**: ဆာဗာမလိုအပ်ဘဲ ဘရောက်ဇာအတွင်းတွင်သာ အပြည့်အဝ လုပ်ဆောင်သည်
+- ⚡ **WebGPU အရှိန်မြှင့်စနစ်**: ရရှိနိုင်ပါက ဟာ့ဒ်ဝဲအရှိန်မြှင့်စနစ်ကို အသုံးပြုသည်
+- 🔒 **အမြင့်ဆုံးကိုယ်ရေးကိုယ်တာလုံခြုံမှု**: ဒေတာသည် သင့်စက်ပစ္စည်းမှ ဘယ်တော့မှ ထွက်မသွားပါ
+- 🎯 **ထည့်သွင်းရန်မလို**: တွဲဖက်အသုံးပြုနိုင်သည့် မည်သည့်ဘရောက်ဇာတွင်မဆို အလုပ်လုပ်သည်
+- 🔄 **အဆင်ပြေစွာ အစားထိုးလုပ်ဆောင်မှု**: WebGPU မရရှိပါက CPU ကို အစားထိုးအသုံးပြုသည်
 
-**Run လုပ်ရန်:**
+**လုပ်ဆောင်နေခြင်း:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Open WebUI Integration
+### Open WebUI ပေါင်းစည်းမှု
 
 **အင်္ဂါရပ်များ:**
-- 🎨 **ChatGPT-like Interface**: Professional၊ ရိုးရှင်းသော UI
-- 👥 **Multi-user Support**: User account များနှင့် conversation history
-- 📁 **File Processing**: Document များကို upload လုပ်ပြီး analysis
-- 🔄 **Model Switching**: Model များကို လွယ်ကူစွာ ပြောင်းနိုင်သည်
-- 🐳 **Docker Deployment**: Production-ready containerized setup
+- 🎨 **ChatGPT ကဲ့သို့ အင်တာဖေ့စ်**: ပရော်ဖက်ရှင်နယ်ဆန်ပြီး ရင်းနှီးလွယ်သော UI
+- 👥 **အသုံးပြုသူအများအပြား ပံ့ပိုးမှု**: အသုံးပြုသူအကောင့်များနှင့် စကားဝိုင်းမှတ်တမ်း
+- 📁 **ဖိုင်စီမံဆောင်ရွက်ခြင်း**: စာရွက်စာတမ်းများ တင်ပြီး ခွဲခြမ်းစိတ်ဖြာပါ
+- 🔄 **မော်ဒယ်ပြောင်းလဲခြင်း**: မတူညီသော မော်ဒယ်များအကြား အလွယ်တကူ ပြောင်းနိုင်သည်
+- 🐳 **Docker ဖြင့် ဖြန့်ချိခြင်း**: ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် အသင့်ဖြစ်သော ကွန်တိန်နာတပ်ဆင်မှု
 
-**Quick Setup:**
+**အမြန်တပ်ဆင်ပြင်ဆင်ခြင်း:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Configuration Reference
+## ပြင်ဆင်သတ်မှတ်မှု အကိုးအကား
 
-### Environment Variables
+### ပတ်ဝန်းကျင်ပြောင်းလဲနိုင်သည့်တန်ဖိုးများ
 
-| Variable | ဖော်ပြချက် | Default | ဥပမာ |
+| ပြောင်းလဲနိုင်သည့်တန်ဖိုး | ဖော်ပြချက် | မူလတန်ဖိုး | ဥပမာ |
 |----------|-------------|---------|----------|
-| `MODEL` | အသုံးပြုမည့် model alias | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local endpoint | Auto-detected | `http://localhost:51211` |
-| `API_KEY` | API key (optional for local) | `""` | `your-api-key` |
+| `MODEL` | အသုံးပြုမည့် မော်ဒယ်အမည်ပြောင် | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Foundry Local endpoint | အလိုအလျောက် ရှာဖွေသတ်မှတ်သည် | `http://localhost:<port>` |
+| `API_KEY` | API ကီး (စက်တွင်းအသုံးပြုမှုအတွက် ရွေးချယ်နိုင်သည်) | `""` | `your-api-key` |
 
-## Troubleshooting
+## ပြဿနာဖြေရှင်းခြင်း
 
-### အများဆုံးဖြစ်သောပြဿနာများ
+### အဖြစ်များသော ပြဿနာများ
 
-**Chainlit Application:**
+**Chainlit အက်ပ်:**
 
-1. **Service မရရှိနိုင်:**
+1. **ဝန်ဆောင်မှုကို မရရှိနိုင်ပါ:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Port conflicts:**
+2. **ပို့တ် ပဋိပက္ခများ:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Python environment ပြဿနာများ:**
+3. **Python ပတ်ဝန်းကျင်ဆိုင်ရာ ပြဿနာများ:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -215,22 +216,22 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**WebGPU Demo:**
+**WebGPU ဒီမို:**
 
-1. **WebGPU မရရှိနိုင်:**
-   - Chrome/Edge 113+ သို့ update လုပ်ပါ
-   - WebGPU ကို enable လုပ်ပါ: `chrome://flags/#enable-unsafe-webgpu`
-   - GPU status ကိုစစ်ပါ: `chrome://gpu`
-   - Demo သည် CPU ကို automatic fallback လုပ်ပါမည်
+1. **WebGPU ကို ပံ့ပိုးမထားပါ:**
+   - Chrome သို့ အပ်ဒိတ်လုပ်ပါ/Edge 113+
+   - WebGPU ကို ဖွင့်ပါ: `chrome://flags/#enable-unsafe-webgpu`
+   - GPU အခြေအနေကို စစ်ဆေးပါ: `chrome://gpu`
+   - ဒီမိုသည် CPU သို့ အလိုအလျောက် အစားထိုးပြောင်းလဲလုပ်ဆောင်မည်
 
-2. **Model loading error များ:**
-   - Model download အတွက် internet connection ရှိကြောင်းသေချာပါ
-   - Browser console တွင် CORS error များကိုစစ်ပါ
-   - HTTP ဖြင့် serve လုပ်နေကြောင်း verify လုပ်ပါ (file:// မဟုတ်)
+2. **မော်ဒယ်တင်ရာတွင် အမှားများ:**
+   - မော်ဒယ်ဒေါင်းလုဒ်လုပ်ရန် အင်တာနက်ချိတ်ဆက်မှု ရှိကြောင်း သေချာပါစေ
+   - CORS အမှားများရှိမရှိ ဘရောက်ဇာ console ကို စစ်ဆေးပါ
+   - HTTP မှတစ်ဆင့် ဝန်ဆောင်မှုပေးနေကြောင်း အတည်ပြုပါ (file: မဟုတ်ပါ//)
 
 **Open WebUI:**
 
-1. **Connection refused:**
+1. **ချိတ်ဆက်မှုကို ငြင်းပယ်ခံရသည်:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -242,23 +243,23 @@ docker run -d --name open-webui -p 3000:8080 \
    docker logs open-webui
    ```
 
-2. **Models မပေါ်လာ:**
+2. **မော်ဒယ်များ မပေါ်လာပါ:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Validation Checklist
+### အတည်ပြုစစ်ဆေးရန် စာရင်း
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,31 +272,31 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Advanced Usage
+## အဆင့်မြင့်အသုံးပြုမှု
 
-### Performance Optimization
+### စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
 
 **Chainlit:**
-- Streaming ကိုအသုံးပြု၍ perceived performance ကိုတိုးတက်စေပါ
-- High concurrency အတွက် connection pooling ကို implement လုပ်ပါ
-- Repeated queries အတွက် model response များကို cache လုပ်ပါ
-- Conversation history များကြီးလာပါက memory usage ကို monitor လုပ်ပါ
+- အသုံးပြုသူမြင်ရသည့် စွမ်းဆောင်ရည် ပိုကောင်းစေရန် တိုက်ရိုက်ထုတ်လွှင့်မှုကို အသုံးပြုပါ
+- တစ်ပြိုင်နက်တည်း ချိတ်ဆက်မှုများ များပြားပါက connection pooling ကို အကောင်အထည်ဖော်ပါ
+- ထပ်ခါတလဲလဲ မေးမြန်းမှုများအတွက် မော်ဒယ်တုံ့ပြန်ချက်များကို cache လုပ်ပါ
+- စကားဝိုင်းမှတ်တမ်းများ ရှည်လျားလာပါက မမ်မိုရီအသုံးပြုမှုကို စောင့်ကြည့်ပါ
 
 **WebGPU:**
-- Privacy နှင့် speed အတွက် WebGPU ကိုအသုံးပြုပါ
-- Model size ကိုသေးစေရန် model quantization ကို implement လုပ်ပါ
-- Background processing အတွက် Web Workers ကိုအသုံးပြုပါ
-- Browser storage တွင် compiled models များကို cache လုပ်ပါ
+- ကိုယ်ရေးကိုယ်တာလုံခြုံမှုနှင့် အမြန်နှုန်း အမြင့်ဆုံးရရှိရန် WebGPU ကို အသုံးပြုပါ
+- မော်ဒယ်ငယ်များအတွက် မော်ဒယ် quantization ကို အကောင်အထည်ဖော်ပါ
+- နောက်ကွယ်တွင် စီမံဆောင်ရွက်ရန် Web Workers ကို အသုံးပြုပါ
+- ကွန်ပိုင်လုပ်ပြီးသော မော်ဒယ်များကို ဘရောက်ဇာသိုလှောင်မှုတွင် cache လုပ်ပါ
 
 **Open WebUI:**
-- Conversation history အတွက် persistent volumes ကိုအသုံးပြုပါ
-- Docker container အတွက် resource limits ကို configure လုပ်ပါ
-- User data အတွက် backup strategy များကို implement လုပ်ပါ
-- SSL termination အတွက် reverse proxy ကို setup လုပ်ပါ
+- စကားဝိုင်းမှတ်တမ်းအတွက် အမြဲတမ်းတည်ရှိသော volumes များကို အသုံးပြုပါ
+- Docker ကွန်တိန်နာအတွက် ရင်းမြစ်ကန့်သတ်ချက်များ သတ်မှတ်ပါ
+- အသုံးပြုသူဒေတာအတွက် အရန်သိမ်းဆည်းမှုနည်းဗျူဟာများ အကောင်အထည်ဖော်ပါ
+- SSL ကို အဆုံးသတ်ရန် reverse proxy တပ်ဆင်ပါ
 
-### Integration Patterns
+### ပေါင်းစည်းမှုပုံစံများ
 
-**Hybrid Local/Cloud:**
+**ပေါင်းစပ် စက်တွင်း/Cloud:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Multi-Modal Pipeline:**
+**မီဒီယာအမျိုးအစားစုံ ပိုက်လိုင်း:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -324,42 +325,44 @@ async def analyze_document(file_path: str):
     return summary
 ```
 
-## Production Deployment
+## ထုတ်လုပ်မှုပတ်ဝန်းကျင်သို့ ဖြန့်ချိခြင်း
 
-### Security Considerations
+### လုံခြုံရေးဆိုင်ရာ ထည့်သွင်းစဉ်းစားရမည့်အချက်များ
 
-- **API Keys**: Environment variables ကိုအသုံးပြုပါ၊ hardcode မလုပ်ပါနှင့်
-- **Network**: Production တွင် HTTPS ကိုအသုံးပြုပါ၊ team access အတွက် VPN ကိုစဉ်းစားပါ
-- **Access Control**: Open WebUI အတွက် authentication ကို implement လုပ်ပါ
-- **Data Privacy**: Local နှင့် cloud သို့သွားသော data များကို audit လုပ်ပါ
-- **Updates**: Foundry Local နှင့် containers များကို update လုပ်ထားပါ
+- **API ကီးများ**: ပတ်ဝန်းကျင်ပြောင်းလဲနိုင်သည့်တန်ဖိုးများကို အသုံးပြုပြီး ကုဒ်ထဲတွင် တိုက်ရိုက်မထည့်ပါနှင့်
+- **ကွန်ရက်**: ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် HTTPS အသုံးပြုပြီး အဖွဲ့ဝင်များ ဝင်ရောက်သုံးစွဲရန် VPN ကို စဉ်းစားပါ
+- **ဝင်ရောက်အသုံးပြုခွင့် ထိန်းချုပ်မှု**: Open WebUI အတွက် အထောက်အထားစိစစ်ခြင်းကို အကောင်အထည်ဖော်ပါ
+- **ဒေတာကိုယ်ရေးကိုယ်တာလုံခြုံမှု**: မည်သည့်ဒေတာများ စက်တွင်းတွင်ရှိနေပြီး မည်သည့်ဒေတာများ Cloud သို့ ရောက်သွားသည်ကို စာရင်းစစ်ပါ
+- **အပ်ဒိတ်များ**: Foundry Local နှင့် ကွန်တိန်နာများကို အပ်ဒိတ်ဖြစ်နေအောင် ထိန်းသိမ်းပါ
 
-### Monitoring and Maintenance
+### စောင့်ကြည့်ခြင်းနှင့် ထိန်းသိမ်းပြုပြင်ခြင်း
 
-- **Health Checks**: Endpoint monitoring ကို implement လုပ်ပါ
-- **Logging**: Component များမှ log များကို centralize လုပ်ပါ
-- **Metrics**: Response time, error rate, resource usage များကို track လုပ်ပါ
-- **Backup**: Conversation data နှင့် configuration များကို regular backup လုပ်ပါ
+- **ကျန်းမာရေးစစ်ဆေးမှုများ**: endpoint စောင့်ကြည့်မှုကို အကောင်အထည်ဖော်ပါ
+- **မှတ်တမ်းများ**: အစိတ်အပိုင်းအားလုံးမှ မှတ်တမ်းများကို ဗဟိုတစ်နေရာတည်းတွင် စုစည်းပါ
+- **မက်ထရစ်များ**: တုံ့ပြန်ချိန်၊ အမှားဖြစ်နှုန်းနှင့် ရင်းမြစ်အသုံးပြုမှုကို မှတ်တမ်းတင်ပါ
+- **အရန်သိမ်းဆည်းမှု**: စကားဝိုင်းဒေတာနှင့် ပြင်ဆင်သတ်မှတ်မှုများကို ပုံမှန်အရန်သိမ်းပါ
 
-## References and Resources
+## ကိုးကားချက်များနှင့် ရင်းမြစ်များ
 
-### Documentation
-- [Chainlit Documentation](https://docs.chainlit.io/) - Framework guide အပြည့်အစုံ
-- [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsoft ရဲ့အတည်ပြုထားသော documentation
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU integration
-- [Open WebUI Documentation](https://docs.openwebui.com/) - Advanced configuration
+### စာရွက်စာတမ်းများ
+- [Chainlit စာရွက်စာတမ်းများ](https://docs.chainlit.io/) - မူဘောင်အသုံးပြုမှုဆိုင်ရာ လမ်းညွှန်အပြည့်အစုံ
+- [Foundry Local စာရွက်စာတမ်းများ](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsoft ၏ တရားဝင်စာရွက်စာတမ်းများ
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU ပေါင်းစည်းမှု
+- [Open WebUI စာရွက်စာတမ်းများ](https://docs.openwebui.com/) - အဆင့်မြင့်ပြင်ဆင်သတ်မှတ်မှု
 
-### Sample Files
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Production Chainlit application
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Educational notebook
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Browser-based AI inference
-- [`open-webui-guide.md`](./open-webui-guide.md) - Complete Open WebUI setup
+### နမူနာဖိုင်များ
+- [`app.py`](../../../../../Module08/samples/04/app.py) - ထုတ်လုပ်မှုပတ်ဝန်းကျင်သုံး Chainlit အက်ပ်
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - ပညာရေးဆိုင်ရာ Notebook
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - ဘရောက်ဇာအခြေပြု AI ခန့်မှန်းတွက်ချက်မှု
+- [`open-webui-guide.md`](./open-webui-guide.md) - Open WebUI တပ်ဆင်ပြင်ဆင်မှု အပြည့်အစုံ
 
-### Related Samples
-- [Session 4 Documentation](../../04.CuttingEdgeModels.md) - Session guide အပြည့်အစုံ
-- [Foundry Local Samples](https://github.com/microsoft/foundry-local/tree/main/samples) - Official samples
+### ဆက်စပ်နမူနာများ
+- [သင်ခန်းစာ 4 စာရွက်စာတမ်းများ](../../04.CuttingEdgeModels.md) - သင်ခန်းစာလမ်းညွှန် အပြည့်အစုံ
+- [Foundry Local နမူနာများ](https://github.com/microsoft/foundry-local/tree/main/samples) - တရားဝင်နမူနာများ
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို ကျေးဇူးပြု၍ သတိပြုပါ။ မူလဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတည်သော ရင်းမြစ်အဖြစ် သတ်မှတ်ရန် လိုအပ်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပာယ်မှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,821 +1,756 @@
-# EdgeAI kwa Komeshaaji: Njia za Kujifunza na Ratiba ya Masomo
+# EdgeAI kwa Wanaoanza: Njia za Kujifunza na Ratiba ya Masomo
 
-### Njia ya Kujifunza kwa Mkazo (wiki 1)
+Kozi hii inajumuisha utangulizi na Moduli 01–08. Tumia njia zilizo hapa chini ili
+kuchagua mpangilio unaolingana na malengo yako, kisha uchague mazoezi na mifano
+husika.
 
-| Siku | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Siku 0 | Moduli 0: Utangulizi wa EdgeAI | Masaa 1-2 |
-| Siku 1 | Moduli 1: Misingi ya EdgeAI | Masaa 3 |
-| Siku 2 | Moduli 2: Misingi ya SLM | Masaa 3 |
-| Siku 3 | Moduli 3: Utekelezaji wa SLM | Masaa 2 |
-| Siku 4-5 | Moduli 4: Uboreshaji wa Mfano (mfumo 6) | Masaa 4 |
-| Siku 6 | Moduli 5: SLMOps | Masaa 3 |
-| Siku 7 | Moduli 6-7: Wakala wa AI & Vifaa vya Maendeleo | Masaa 4 |
-| Siku 8 | Moduli 8: Zana za Foundry Local (Utekelezaji wa Kisasa) | Saa 1 |
-
-### Njia ya Kujifunza kwa Mkazo (wiki 2)
-
-| Siku | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Siku 1-2 | Moduli 1: Misingi ya EdgeAI | Masaa 3 |
-| Siku 3-4 | Moduli 2: Misingi ya SLM | Masaa 3 |
-| Siku 5-6 | Moduli 3: Utekelezaji wa SLM | Masaa 2 |
-| Siku 7-8 | Moduli 4: Uboreshaji wa Mfano | Masaa 4 |
-| Siku 9-10 | Moduli 5: SLMOps | Masaa 3 |
-| Siku 11-12 | Moduli 6: Wakala wa AI | Masaa 2 |
-| Siku 13-14 | Moduli 7: Vifaa vya Maendeleo | Masaa 3 |
-
-### Masomo ya Muda Mrefu (wiki 4)
-
-| Wiki | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Wiki 1 | Moduli 1-2: Misingi & Misingi ya SLM | Masaa 6 |
-| Wiki 2 | Moduli 3-4: Utekelezaji & Uboreshaji | Masaa 6 |
-| Wiki 3 | Moduli 5-6: SLMOps & Wakala wa AI | Masaa 5 |
-| Wiki 4 | Moduli 7: Vifaa vya Maendeleo & Muunganisho | Masaa 3 |
-
-| Siku | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Siku 0 | Moduli 0: Utangulizi wa EdgeAI | Masaa 1-2 |
-| Siku 1-2 | Moduli 1: Misingi ya EdgeAI | Masaa 3 |
-| Siku 3-4 | Moduli 2: Misingi ya SLM | Masaa 3 |
-| Siku 5-6 | Moduli 3: Utekelezaji wa SLM | Masaa 2 |
-| Siku 7-8 | Moduli 4: Uboreshaji wa Mfano | Masaa 4 |
-| Siku 9-10 | Moduli 5: SLMOps | Masaa 3 |
-| Siku 11-12 | Moduli 6: Mfumo wa Wakala wa SLM | Masaa 2 |
-| Siku 13-14 | Moduli 7: Sampuli za Utekelezaji wa EdgeAI | Masaa 2 |
-
-| Moduli | Tarehe ya Kumaliza | Saa Zilizotumika | Muhimu wa Kujifunza |
-|--------|----------------|-------------|------------------|
-| Moduli 0: Utangulizi wa EdgeAI | | | |
-| Moduli 1: Misingi ya EdgeAI | | | |
-| Moduli 2: Misingi ya SLM | | | |
-| Moduli 3: Utekelezaji wa SLM | | | |
-| Moduli 4: Uboreshaji wa Mfano (mfumo 6) | | | |
-| Moduli 5: SLMOps | | | |
-| Moduli 6: Mfumo wa Wakala wa SLM | | | |
-| Moduli 7: Sampuli za Utekelezaji wa EdgeAI | | | |
-| Mazoezi ya Vitendo | | | |
-| Mradi Mdogo | | | |
-
-### Masomo ya Muda Mrefu (wiki 4)
-
-| Wiki | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Wiki 1 | Moduli 1-2: Misingi & Misingi ya SLM | Masaa 6 |
-| Wiki 2 | Moduli 3-4: Utekelezaji & Uboreshaji | Masaa 6 |
-| Wiki 3 | Moduli 5-6: SLMOps & Wakala wa AI | Masaa 5 |
-| Wiki 4 | Moduli 7: Vifaa vya Maendeleo & Muunganisho | Masaa 3 |
+Hifadhi hii haibainishi jumla ya muda iliyothibitishwa. Module08 inaorodhesha
+makadirio ya sehemu, lakini baadhi ya sehemu hutumia tena mifano ileile. Chukulia makadirio hayo
+kama mwongozo wa muda wa kila sehemu, wala si muda unaohitajika kwa kozi ya kipekee
+kuanzia mwanzo hadi mwisho.
 
 ## Utangulizi
 
-Karibu kwenye mwongozo wa masomo wa EdgeAI kwa Komeshaaji! Hati hii imeundwa kusaidia kusogeza kwa ufanisi katika vifaa vya kozi na kuongeza uzoefu wako wa kujifunza. Inatoa njia za kujifunza zilizopangwa, ratiba za masomo zilizopendekezwa, muhtasari wa dhana muhimu, na rasilimali za ziada za kuongeza ufahamu wako wa teknolojia za Edge AI.
+Karibu kwenye mwongozo wa masomo wa EdgeAI kwa Wanaoanza! Hati hii imeundwa kukusaidia kupitia nyenzo za kozi kwa ufanisi na kunufaika zaidi na uzoefu wako wa kujifunza. Inatoa njia za kujifunza zilizopangwa, ratiba za masomo zinazopendekezwa, muhtasari wa dhana muhimu, na nyenzo za ziada za kuimarisha uelewa wako wa teknolojia za Edge AI.
 
-Hii ni kozi fupi ya masaa 20 inayotoa maarifa muhimu kuhusu EdgeAI kwa njia yenye ufanisi wa wakati, na kuifanya iwe kamili kwa wataalamu na wanafunzi walioko na shughuli nyingi ambao wanataka kupata ustadi halisi haraka katika sekta hii inayochipuka.
+Tumia mwongozo huu kupanga masomo yako badala ya kuuchukulia kuwa kozi yenye muda maalum. Muda unaohitajika hutegemea moduli, mifano ya hiari na mazoezi utakayokamilisha.
+Muda unaohitajika hutegemea moduli, mifano ya hiari na mazoezi utakayokamilisha.
+utakayokamilisha.
 
 ## Muhtasari wa Kozi
 
-Kozi hii imepangwa katika moduli nane kamili:
+Kozi inaanza na utangulizi, ukifuatiwa na moduli nane:
 
-0. **Utangulizi wa EdgeAI** - Msingi na muktadha wa mazingira kwa matumizi ya sekta na malengo ya kujifunza
+0. **Utangulizi wa EdgeAI** - Misingi na kuweka muktadha kwa matumizi ya sekta na malengo ya kujifunza
 1. **Misingi ya EdgeAI na Mabadiliko** - Kuelewa dhana kuu na mabadiliko ya teknolojia
-2. **Misingi ya Mfano Mdogo wa Lugha (SLM)** - Kuchunguza familia mbalimbali za SLM na usanifu wao
-3. **Utekelezaji wa Mfano Mdogo wa Lugha** - Kutumia mikakati halisi ya utekelezaji
-4. **Mabadiliko ya Muundo wa Mfano na Kiwango cha Upunguzaji** - Uboreshaji wa juu kwa mifumo 6 ikiwemo OpenVINO
-5. **SLMOps - Uendeshaji wa Mfano Mdogo wa Lugha** - Usimamizi wa mzunguko wa maisha wa uzalishaji na utekelezaji
-6. **Mifumo ya Wakala wa SLM** - Wakala wa AI, kuita kazi, na Itifaki ya Muktadha wa Mfano
-7. **Sampuli za Utekelezaji wa EdgeAI** - Zana za AI, maendeleo ya Windows, na utekelezaji maalum wa jukwaa
-8. **Microsoft Foundry Local – Kifaa Kamili cha Mwanaendelezaji** - Maendeleo ya kwanza ya mahali pa kucheza na muunganiko wa hybrid Azure (Moduli 08)
+2. **Misingi ya Small Language Model** - Kuchunguza familia mbalimbali za SLM na usanifu wake
+3. **Usambazaji wa Small Language Model** - Kutumia mikakati ya vitendo ya usambazaji
+4. **Ugeuzaji wa Muundo wa Modeli na Quantization** - Uboreshaji wa hali ya juu kwa kutumia mifumo 6, ikiwemo OpenVINO
+5. **SLMOps - Uendeshaji wa Small Language Model** - Usimamizi wa mzunguko wa maisha ya uzalishaji na usambazaji
+6. **Mifumo ya SLM Agentic** - Mawakala wa AI, kuita vitendaji, na Model Context Protocol
+7. **Mifano ya Utekelezaji wa EdgeAI** - AI Toolkit, uundaji wa Windows, na utekelezaji mahususi wa majukwaa
+8. **Microsoft Foundry Local – Zana Kamili za Wasanidi Programu** - Uendelezaji unaotanguliza matumizi ya ndani, pamoja na muunganisho mseto wa Azure (Moduli ya 08)
 
-## Jinsi ya Kutumia Mwongozo huu wa Masomo
+## Jinsi ya Kutumia Mwongozo Huu wa Masomo
 
-- **Kujifunza kwa Hatua**: Fuata moduli kwa mpangilio kwa uzoefu wa kujifunza ulio na mpangilio mzuri
-- **Sehemu za Kukagua Maarifa**: Tumia maswali ya kujitathmini baada ya kila sehemu
-- **Mazoezi ya Vitendo**: Kamilisha mazoezi yaliyopendekezwa kuimarisha dhana za nadharia
-- **Rasilimali za Ziada**: Chunguza vifaa zaidi kwa mada zinazokuvutia zaidi
+- **Kujifunza kwa Hatua**: Fuata moduli kwa mpangilio ili kupata uzoefu wa kujifunza ulio na mtiririko mzuri zaidi
+- **Vituo vya Kukagua Maarifa**: Tumia maswali ya kujitathmini baada ya kila sehemu
+- **Mazoezi ya Vitendo**: Kamilisha mazoezi yanayopendekezwa ili kuimarisha dhana za kinadharia
+- **Nyenzo za Ziada**: Chunguza nyenzo zaidi kuhusu mada zinazokuvutia zaidi
 
 ## Mapendekezo ya Ratiba ya Masomo
 
-### Njia ya Kujifunza kwa Mkazo (wiki 1)
+### Njia ya Kujifunza kwa Mfululizo
 
-| Siku | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Siku 0 | Moduli 0: Utangulizi wa EdgeAI | Masaa 1-2 |
-| Siku 1-2 | Moduli 1: Misingi ya EdgeAI | Masaa 6 |
-| Siku 3-4 | Moduli 2: Misingi ya SLM | Masaa 8 |
-| Siku 5 | Moduli 3: Utekelezaji wa SLM | Masaa 3 |
-| Siku 6 | Moduli 8: Zana za Foundry Local | Masaa 3 |
+Pitia utangulizi na Moduli 01–08 kwa mpangilio. Zingatia malengo ya kujifunza ya kila
+moduli, kisha uchague mazoezi yanayolingana na
+uzoefu wako na mipangilio uliyo nayo.
 
-### Masomo ya Muda Mrefu (wiki 3)
+### Njia ya Kujifunza kwa Muda wa Sehemu
 
-| Wiki | Lengo | Saa Zinazokadiriwa |
-|------|-------|--------------------|
-| Wiki 1 | Moduli 0: Utangulizi + Moduli 1: Misingi ya EdgeAI | Masaa 7-9 |
-| Wiki 2 | Moduli 2: Misingi ya SLM | Masaa 7-8 |
-| Wiki 3 | Moduli 3: Utekelezaji wa SLM (3h) + Moduli 8: Zana za Foundry Local (2-3h) | Masaa 5-6 |
+| Kipindi cha masomo | Lengo |
+|-------------|-------|
+| 1 | Moduli 01–02: Misingi ya Edge AI na familia za modeli za SLM |
+| 2 | Moduli 03–04: Usambazaji wa ndani na kwenye wingu, na uboreshaji wa modeli |
+| 3 | Moduli 05–07: SLMOps, mawakala wa AI, na utekelezaji wa majukwaa |
+| 4 | Moduli 08: Mifano ya Foundry Local na mada za hiari za kiwango cha juu |
 
-## Moduli 0: Utangulizi wa EdgeAI
+## Moduli ya 0: Utangulizi wa EdgeAI
 
 ### Malengo Muhimu ya Kujifunza
 
-- Elewa ni Edge AI ni nini na kwa nini ni muhimu katika mazingira ya teknolojia ya sasa
-- Tambua sekta kuu zilizobadilishwa na Edge AI na matumizi yao maalum
-- Fahamu faida za Mfano Midogo wa Lugha (SLMs) kwa matumizi ya edge
-- Weka matarajio wazi ya kujifunza na matokeo ya kozi kamili
-- Tambua fursa za kazi na mahitaji ya ujuzi katika sekta ya Edge AI
+- Elewa Edge AI ni nini na kwa nini ni muhimu katika mazingira ya teknolojia ya leo
+- Tambua sekta kuu zilizobadilishwa na Edge AI na matumizi yake mahususi
+- Elewa faida za Small Language Models (SLM) kwa matumizi ya edge
+- Weka matarajio na matokeo ya wazi ya kujifunza kwa kozi nzima
+- Tambua fursa za kazi na mahitaji ya ujuzi katika nyanja ya Edge AI
 
-### Maeneo ya Kuzingatia katika Masomo
+### Maeneo ya Kuzingatia Katika Masomo
 
-#### Sehemu 1: Dhana na Ufafanuzi wa Edge AI
-- **Dhana Muhimu**: 
-  - Edge AI dhidi ya usindikaji wa AI wa wingu ya jadi
-  - Mkutano wa vifaa, uboreshaji wa mfano, na mahitaji ya biashara
-  - Utekelezaji wa AI wa wakati halisi, unaohifadhi faragha, na wenye gharama nafuu
+#### Sehemu ya 1: Mtazamo na Ufafanuzi wa Edge AI
+- **Dhana za Kipaumbele**: 
+  - Edge AI ikilinganishwa na uchakataji wa kawaida wa AI kwenye wingu
+  - Muunganiko wa maunzi, uboreshaji wa modeli na mahitaji ya biashara
+  - Usambazaji wa AI wa wakati halisi, unaolinda faragha na wenye gharama nafuu
 
-#### Sehemu 2: Matumizi ya Sekta
-- **Dhana Muhimu**: 
-  - Utengenezaji & Viwanda 4.0: Matengenezo ya utabiri na udhibiti wa ubora
-  - Afya: Upigaji picha wa utambuzi na ufuatiliaji wa mgonjwa
-  - Mifumo ya Kujitegemea: Magari yanayojiendesha na usafirishaji
-  - Miji Smart: Usimamizi wa trafiki na usalama wa umma
-  - Teknolojia kwa Watumiaji: Simu za mkononi, vifaa vinavyovawezesha, na nyumba smart
+#### Sehemu ya 2: Matumizi Katika Sekta
+- **Dhana za Kipaumbele**: 
+  - Utengenezaji na Sekta ya 4.0: Matengenezo ya ubashiri na udhibiti wa ubora
+  - Huduma za afya: Upigaji picha wa uchunguzi na ufuatiliaji wa wagonjwa
+  - Mifumo inayojitegemea: Magari yanayojiendesha na usafiri
+  - Miji mahiri: Usimamizi wa trafiki na usalama wa umma
+  - Teknolojia za watumiaji: Simu mahiri, vifaa vinavyovaliwa na nyumba mahiri
 
-#### Sehemu 3: Msingi wa Mfano Mdogo wa Lugha
-- **Dhana Muhimu**: 
-  - Tabia za SLM na kulinganisha utendaji
-  - Ufanisi wa parameter dhidi ya mabadilishano ya uwezo
-  - Vizingiti vya utekelezaji wa edge na mikakati ya uboreshaji
+#### Sehemu ya 3: Misingi ya Small Language Models
+- **Dhana za Kipaumbele**: 
+  - Sifa za SLM na ulinganisho wa utendaji
+  - Uwiano kati ya ufanisi wa vigezo na uwezo
+  - Vikwazo vya usambazaji wa edge na mikakati ya uboreshaji
 
-#### Sehemu 4: Mfumo wa Kujifunza na Njia ya Kazi
-- **Dhana Muhimu**: 
-  - Mwelekeo wa usanifu wa kozi na njia ya ustadi wa hatua kwa hatua
+#### Sehemu ya 4: Mfumo wa Kujifunza na Njia ya Kazi
+- **Dhana za Kipaumbele**: 
+  - Muundo wa kozi na mbinu ya kupata umahiri hatua kwa hatua
   - Ujuzi wa kiufundi na malengo ya utekelezaji wa vitendo
-  - Fursa za maendeleo ya kazi na matumizi ya sekta
+  - Fursa za kupiga hatua kikazi na matumizi katika sekta
 
 ### Maswali ya Kujitathmini
 
-1. Ni mwelekeo gani tatu kuu wa kiteknolojia uliowezesha Edge AI?
-2. Linganisha faida na changamoto za Edge AI dhidi ya AI inayotegemea wingu.
-3. Taja sekta tatu ambapo Edge AI hutoa thamani muhimu kwa biashara na eleza kwa nini.
-4. Mfano Midogo wa Lugha unafanya vipi Edge AI iwe halisi kwa utekelezaji wa ulimwengu halisi?
-5. Ni ujuzi gani wa kiufundi utakaoendelea kujifunza katika kozi hii?
-6. Eleza njia ya kujifunza ya hatua nne inayotumika katika kozi hii.
+1. Ni mielekeo gani mitatu mikuu ya kiteknolojia iliyowezesha Edge AI?
+2. Linganisha faida na changamoto za Edge AI na AI inayotegemea wingu.
+3. Taja sekta tatu ambamo Edge AI hutoa thamani muhimu ya biashara na ueleze kwa nini.
+4. Small Language Models zinawezeshaje Edge AI kutumika katika usambazaji wa ulimwengu halisi?
+5. Ni ujuzi gani muhimu wa kiufundi utakaokuza katika kozi hii?
+6. Eleza mbinu ya kujifunza ya awamu nne inayotumika katika kozi hii.
 
 ### Mazoezi ya Vitendo
 
-1. **Utafiti wa Sekta**: Chagua matumizi ya sekta moja na fanya utafiti juu ya utekelezaji wa Edge AI wa ulimwengu halisi (dakika 30)
-2. **Uchunguzi wa Mfano**: Tafuta Mfano Midogo wa Lugha unaopatikana kwenye Hugging Face na linganisha idadi ya parameter na uwezo wake (dakika 30)
-3. **Mipango ya Kujifunza**: Pitia muundo wa kozi kamili na tengeneza ratiba yako binafsi ya masomo (dakika 15)
+1. **Utafiti wa Sekta**: Chagua matumizi moja ya sekta na uchunguze utekelezaji halisi wa Edge AI (Dakika 30)
+2. **Kuchunguza Modeli**: Vinjari Small Language Models zinazopatikana kwenye Hugging Face na ulinganishe idadi ya vigezo na uwezo wake (Dakika 30)
+3. **Kupanga Masomo**: Pitia muundo mzima wa kozi na utengeneze ratiba yako binafsi ya masomo (Dakika 15)
 
-### Vifaa Zaidi
+### Nyenzo za Ziada
 
 - [Muhtasari wa Soko la Edge AI - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
-- [Muhtasari wa Mfano Midogo wa Lugha - Hugging Face](https://huggingface.co/blog/small-language-models)
-- [Msingi wa Kuhesabu Edge](https://www.edgecomputing.org/)
+- [Muhtasari wa Small Language Models - Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Edge Computing Foundation](https://www.edgecomputing.org/)
 
-## Moduli 1: Misingi ya EdgeAI na Mabadiliko
+## Moduli ya 1: Misingi ya EdgeAI na Mabadiliko
 
 ### Malengo Muhimu ya Kujifunza
 
-- Elewa tofauti kati ya AI zinazotegemea wingu na zile za edge
-- Dhibiti mbinu kuu za uboreshaji kwa mazingira yenye rasilimali ndogo
-- Changanua matumizi halisi ya teknolojia za EdgeAI
-- Tengeneza mazingira ya maendeleo kwa miradi ya EdgeAI
+- Elewa tofauti kati ya AI inayotegemea wingu na AI inayotegemea edge
+- Pata umahiri katika mbinu kuu za uboreshaji kwa mazingira yenye rasilimali chache
+- Changanua matumizi ya teknolojia za EdgeAI katika ulimwengu halisi
+- Sanidi mazingira ya uendelezaji kwa miradi ya EdgeAI
 
-### Maeneo ya Kuzingatia katika Masomo
+### Maeneo ya Kuzingatia Katika Masomo
 
-#### Sehemu 1: Misingi ya EdgeAI
-- **Dhana Muhimu**: 
-  - Mifano ya kuhesabu ya Edge dhidi ya Wingu
-  - Mbinu za kiwango cha mfano
-  - Chaguo za kuharakisha vifaa (NPUs, GPUs, CPUs)
+#### Sehemu ya 1: Misingi ya EdgeAI
+- **Dhana za Kipaumbele**: 
+  - Mitazamo ya kompyuta ya edge na ya wingu
+  - Mbinu za quantization ya modeli
+  - Chaguo za kuongeza kasi kwa maunzi (NPUs, GPUs, CPUs)
   - Faida za faragha na usalama
 
-- **Vifaa Zaidi**:
+- **Nyenzo za Ziada**:
   - [Nyaraka za TensorFlow Lite](https://www.tensorflow.org/lite)
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
+  - [GitHub ya ONNX Runtime](https://github.com/microsoft/onnxruntime)
   - [Nyaraka za Edge Impulse](https://docs.edgeimpulse.com)
 
-#### Sehemu 2: Masomo ya Kesi za Ulimwengu Halisi
-- **Dhana Muhimu**: 
-  - Mfumo wa mfano wa Microsoft Phi & Mu
+#### Sehemu ya 2: Uchunguzi wa Matukio Halisi
+- **Dhana za Kipaumbele**: 
+  - Mfumo ikolojia wa modeli za Microsoft Phi na Mu
   - Utekelezaji wa vitendo katika sekta mbalimbali
-  - Vizingiti vya utekelezaji
+  - Mambo ya kuzingatia katika usambazaji
 
-#### Sehemu 3: Mwongozo wa Utekelezaji wa Vitendo
-- **Dhana Muhimu**: 
-  - Kuandaa mazingira ya maendeleo
-  - Zana za kiwango na uboreshaji
-  - Mbinu za tathmini kwa utekelezaji wa EdgeAI
+#### Sehemu ya 3: Mwongozo wa Utekelezaji wa Vitendo
+- **Dhana za Kipaumbele**: 
+  - Usanidi wa mazingira ya uendelezaji
+  - Zana za quantization na uboreshaji
+  - Mbinu za kutathmini utekelezaji wa EdgeAI
 
-#### Sehemu 4: Vifaa vya Utekelezaji wa Edge
-- **Dhana Muhimu**: 
-  - Ulinganisho wa jukwaa la vifaa
-  - Mikakati ya uboreshaji kwa vifaa maalum
-  - Vizingiti vya utekelezaji
+#### Sehemu ya 4: Maunzi ya Usambazaji wa Edge
+- **Dhana za Kipaumbele**: 
+  - Ulinganisho wa majukwaa ya maunzi
+  - Mikakati ya uboreshaji kwa maunzi mahususi
+  - Mambo ya kuzingatia katika usambazaji
 
 ### Maswali ya Kujitathmini
 
-1. Linganisha na toa tofauti kati ya utekelezaji wa AI wa wingu na wa edge.
-2. Eleza mbinu kuu tatu za kuboresha mifano kwa utekelezaji wa edge.
-3. Ni faida gani kuu za kuendesha mifano ya AI kwenye edge?
-4. Eleza mchakato wa kuweka kiwango cha mfano na jinsi unavyoathiri utendaji.
-5. Eleza jinsi viharakishaji tofauti vya vifaa (NPUs, GPUs, CPUs) vinavyoathiri utekelezaji wa EdgeAI.
+1. Linganisha na utofautishe utekelezaji wa AI unaotegemea wingu na ule unaotegemea edge.
+2. Eleza mbinu tatu muhimu za kuboresha modeli kwa ajili ya usambazaji wa edge.
+3. Ni faida zipi kuu za kuendesha modeli za AI kwenye edge?
+4. Eleza mchakato wa kufanya quantization ya modeli na jinsi unavyoathiri utendaji.
+5. Eleza jinsi vichapuzi tofauti vya maunzi (NPUs, GPUs, CPUs) vinavyoathiri usambazaji wa EdgeAI.
 
 ### Mazoezi ya Vitendo
 
-1. **Kuandaa Haraka Mazingira**: Sanidi mazingira ya maendeleo yaliyo chini na vifurushi muhimu (dakika 30)
-2. **Uchunguzi wa Mfano**: Pakua na chunguza mfano mdogo wa lugha uliotayarishwa awali (saa 1)
-3. **Kiwango cha Msingi**: Jaribu kiwango rahisi cha mfano mdogo (saa 1)
+1. **Usanidi wa Haraka wa Mazingira**: Sanidi mazingira ya chini kabisa ya uendelezaji yenye vifurushi muhimu (Dakika 30)
+2. **Kuchunguza Modeli**: Pakua na uchunguze modeli ndogo ya lugha iliyofunzwa awali (Saa 1)
+3. **Quantization ya Msingi**: Jaribu kufanya quantization rahisi kwenye modeli ndogo (Saa 1)
 
-## Moduli 2: Misingi ya Mfano Mdogo wa Lugha
+## Moduli ya 2: Misingi ya Small Language Models
 
 ### Malengo Muhimu ya Kujifunza
 
-- Elewa kanuni za usanifu wa familia tofauti za SLM
-- Linganisha uwezo wa mifano kwa maelekezo tofauti ya parameter
-- Tathmini mifano kwa msingi wa ufanisi, uwezo, na mahitaji ya utekelezaji
-- Tambua matumizi sahihi kwa familia tofauti za mifano
+- Elewa kanuni za usanifu wa familia mbalimbali za SLM
+- Linganisha uwezo wa modeli katika viwango tofauti vya vigezo
+- Tathmini modeli kwa kuzingatia ufanisi, uwezo na mahitaji ya usambazaji
+- Tambua matumizi yanayofaa kwa familia tofauti za modeli
 
-### Maeneo ya Kuzingatia katika Masomo
+### Maeneo ya Kuzingatia Katika Masomo
 
-#### Sehemu 1: Familia ya Mfano wa Microsoft Phi
-- **Dhana Muhimu**: 
-  - Mageuzi ya falsafa ya muundo
-  - Usanifu unaoweka ufanisi mbele
+#### Sehemu ya 1: Familia ya Modeli za Microsoft Phi
+- **Dhana za Kipaumbele**: 
+  - Mabadiliko ya falsafa ya usanifu
+  - Usanifu unaotanguliza ufanisi
   - Uwezo maalum
 
-#### Sehemu 2: Familia ya Qwen
-- **Dhana Muhimu**: 
-  - Michango ya chanzo huria
-  - Chaguzi za utekelezaji wa kupanuka
-  - Usanifu wa uamuzi wa hali ya juu
+#### Sehemu ya 2: Familia ya Qwen
+- **Dhana za Kipaumbele**: 
+  - Michango ya programu huria
+  - Chaguo za usambazaji zinazoweza kupanuliwa
+  - Usanifu wa hali ya juu wa kutoa hoja
 
-#### Sehemu 3: Familia ya Gemma
-- **Dhana Muhimu**: 
-  - Ubunifu wa utafiti
-  - Uwezo wa aina nyingi
-  - Uboreshaji wa simu za mkononi
+#### Sehemu ya 3: Familia ya Gemma
+- **Dhana za Kipaumbele**: 
+  - Ubunifu unaotokana na utafiti
+  - Uwezo wa multimodal
+  - Uboreshaji kwa vifaa vya mkononi
 
-#### Sehemu 4: Familia ya BitNET
-- **Dhana Muhimu**: 
-  - Teknolojia ya kiwango cha 1-bit
-  - Mfumo wa uboreshaji wa uamuzi
-  - Mambo ya kuzingatia ya uendelevu
+#### Sehemu ya 4: Familia ya BitNET
+- **Dhana za Kipaumbele**: 
+  - Teknolojia ya quantization ya biti 1
+  - Mfumo wa uboreshaji wa inference
+  - Mambo ya kuzingatia kuhusu uendelevu
 
-#### Sehemu 5: Mfano wa Microsoft Mu
-- **Dhana Muhimu**: 
-  - Usanifu wa kwanza kwa kifaa
+#### Sehemu ya 5: Modeli ya Microsoft Mu
+- **Dhana za Kipaumbele**: 
+  - Usanifu unaotanguliza kifaa
   - Muunganisho wa mfumo na Windows
-  - Uendeshaji unaohifadhi faragha
+  - Uendeshaji unaolinda faragha
 
-#### Sehemu 6: Phi-Silica
-- **Dhana Muhimu**: 
+#### Sehemu ya 6: Phi-Silica
+- **Dhana za Kipaumbele**: 
   - Usanifu ulioboreshwa kwa NPU
-  - Viashiria vya utendaji
-  - Muunganisho wa mwanaendelezaji
+  - Vipimo vya utendaji
+  - Muunganisho wa wasanidi programu
 
 ### Maswali ya Kujitathmini
 
-1. Linganisha mbinu za usanifu za familia za mfano wa Phi na Qwen.
-2. Eleza jinsi teknolojia ya kiwango cha BitNET inavyotofautiana na kiwango cha jadi.
-3. Ni faida gani za kipekee za mfano wa Mu kwa muunganisho wa Windows?
-4. Eleza jinsi Phi-Silica inavyotumia vifaa vya NPU kwa uboreshaji wa utendaji.
-
-5. Kwa ajili ya programu ya simu yenye muunganisho mdogo, familia gani ya modeli itakuwa bora zaidi na kwa nini?
+1. Linganisha mbinu za usanifu za familia za modeli za Phi na Qwen.
+2. Eleza jinsi teknolojia ya quantization ya BitNET inavyotofautiana na quantization ya kawaida.
+3. Ni faida zipi za kipekee za modeli ya Mu katika kuunganishwa na Windows?
+4. Eleza jinsi Phi-Silica inavyotumia maunzi ya NPU kuboresha utendaji.
+5. Kwa programu ya simu yenye muunganisho mdogo, ni familia gani ya modeli ingefaa zaidi na kwa nini?
 
 ### Mazoezi ya Vitendo
 
-1. **Ulinganisho wa Modeli**: Kiwango cha haraka cha modeli mbili tofauti za SLM (saa 1)
-2. **Uundaji Rahisi wa Maandishi**: Utekelezaji wa msingi wa uundaji wa maandishi kwa kutumia modeli ndogo (saa 1)
-3. **Uboreshaji wa Haraka**: Tumia mbinu moja ya uboreshaji kuboresha kasi ya utambuzi (saa 1)
+1. **Ulinganisho wa Modeli**: Fanya jaribio la haraka la utendaji wa modeli mbili tofauti za SLM (Saa 1)
+2. **Uzalishaji Rahisi wa Maandishi**: Utekelezaji wa msingi wa uzalishaji wa maandishi kwa kutumia modeli ndogo (Saa 1)
+3. **Uboreshaji wa Haraka**: Tumia mbinu moja ya uboreshaji ili kuongeza kasi ya inference (Saa 1)
 
-## Moduli 3: Utekelezaji wa Modeli Ndogo za Lugha
+## Moduli ya 3: Usambazaji wa Small Language Model
 
 ### Malengo Muhimu ya Kujifunza
 
-- Chagua modeli zinazofaa kulingana na vikwazo vya utekelezaji
-- Jifunze mbinu za uboreshaji kwa hali mbalimbali za utekelezaji
-- Tekeleza SLMs katika mazingira ya ndani na mawingu
-- Tengeneza usanidi tayari kwa uzalishaji kwa programu za EdgeAI
+- Chagua modeli zinazofaa kulingana na vikwazo vya usambazaji
+- Pata umahiri katika mbinu za uboreshaji kwa hali mbalimbali za usambazaji
+- Tekeleza SLM katika mazingira ya ndani na ya wingu
+- Buni usanidi ulio tayari kwa uzalishaji kwa programu za EdgeAI
 
-### Maeneo ya Kujifunza Yanayolenga
+### Maeneo ya Kuzingatia Katika Masomo
 
-#### Sehemu ya 1: Kujifunza Kuendelea kwa SLM
-- **Mafundisho Muhimu**: 
-  - Mfumo wa upangaji vigezo
-  - Mbinu za juu za uboreshaji
-  - Mikakati ya upataji modeli
+#### Sehemu ya 1: Mafunzo ya Kina ya SLM
+- **Dhana za Kipaumbele**: 
+  - Mfumo wa kuainisha vigezo
+  - Mbinu za hali ya juu za uboreshaji
+  - Mikakati ya kupata modeli
 
-#### Sehemu ya 2: Utekelezaji wa Mazingira ya Ndani
-- **Mafundisho Muhimu**: 
-  - Utekelezaji wa jukwaa la Ollama
-  - Suluhisho za ndani za Microsoft Foundry
-  - Ulinganisho wa mifumo
+#### Sehemu ya 2: Usambazaji katika Mazingira ya Ndani
+- **Dhana za Kipaumbele**: 
+  - Usambazaji wa jukwaa la Ollama
+  - Suluhisho za Microsoft Foundry Local
+  - Uchambuzi wa kulinganisha mifumo
 
-#### Sehemu ya 3: Utekelezaji Chini ya Kontena Cloud
-- **Mafundisho Muhimu**: 
-  - Utambuzi wa utendakazi wa juu wa vLLM
-  - Usimamizi wa kontena
+#### Sehemu ya 3: Usambazaji wa Wingu katika Kontena
+- **Dhana za Kipaumbele**: 
+  - Inference ya utendaji wa juu ya vLLM
+  - Uratibu wa kontena
   - Utekelezaji wa ONNX Runtime
 
-### Maswali ya Kujihadirisha
+### Maswali ya Kujitathmini
 
-1. Ni mambo gani yanayopaswa kuzingatiwa wakati wa kuchagua kati ya utekelezaji wa ndani na ule wa mawingu?
-2. Linganisha Ollama na Microsoft Foundry Local kama chaguzi za utekelezaji.
-3. Eleza faida za utengenezaji wa kontena kwa ajili ya utekelezaji wa SLM.
-4. Ni vipimo gani muhimu vya utendaji vya kufuatilia kwa SLM iliyotekelezwa kwa Edge?
-5. Eleza mtiririko kamili wa utekelezaji kutoka kwa uchaguzi wa modeli hadi utekelezaji katika uzalishaji.
+1. Ni mambo gani yanayopaswa kuzingatiwa unapochagua kati ya usambazaji wa ndani na wa wingu?
+2. Linganisha Ollama na Microsoft Foundry Local kama chaguo za usambazaji.
+3. Eleza faida za kutumia kontena katika usambazaji wa SLM.
+4. Ni vipimo gani muhimu vya utendaji vinavyopaswa kufuatiliwa kwa SLM iliyosambazwa kwenye edge?
+5. Eleza mtiririko kamili wa kazi wa usambazaji, kuanzia kuchagua modeli hadi kuitekeleza katika uzalishaji.
 
 ### Mazoezi ya Vitendo
 
-1. **Utekelezaji wa Msingi wa Ndani**: Tekeleza SLM rahisi kwa kutumia Ollama (saa 1)
-2. **Kagua Utendaji**: Endesha kipimo cha haraka cha modeli iliyotekelezwa (dakika 30)
-3. **Ujumuishaji Rahisi**: Tengeneza programu ndogo inayotumia modeli uliyoitekela (saa 1)
+1. **Usambazaji wa Msingi wa Ndani**: Sambaza SLM rahisi kwa kutumia Ollama (Saa 1)
+2. **Ukaguzi wa Utendaji**: Fanya jaribio la haraka la utendaji kwenye modeli uliyosambaza (Dakika 30)
+3. **Muunganisho Rahisi**: Tengeneza programu ndogo kabisa inayotumia modeli uliyosambaza (Saa 1)
 
-## Moduli 4: Kubadilisha Umbizo la Modeli na Kuongeza Ubora
+## Moduli ya 4: Ugeuzaji wa Muundo wa Modeli na Quantization
 
 ### Malengo Muhimu ya Kujifunza
 
-- Jifunze mbinu za juu za kuongeza ubora kutoka kiwango cha 1-bit hadi 8-bit
-- Elewa mikakati ya kubadilisha umbizo (GGUF, ONNX)
-- Tekeleza uboreshaji katika mifumo sita (Llama.cpp, Olive, OpenVINO, MLX, utengenezaji wa mtiririko)
-- Tekeleza modeli zilizo boreshwa kwa mazingira ya Edge kwa uzalishaji katika vifaa vya Intel, Apple, na vya mipaka mipya
+- Pata umahiri katika mbinu za hali ya juu za quantization, kuanzia usahihi wa biti 1 hadi biti 8
+- Elewa mikakati ya ugeuzaji wa miundo (GGUF, ONNX)
+- Tumia uboreshaji katika mifumo sita (Llama.cpp, Olive, OpenVINO, MLX, usanisi wa mtiririko wa kazi)
+- Sambaza modeli zilizoboreshwa kwa mazingira ya uzalishaji ya edge kwenye maunzi ya Intel, Apple na majukwaa mbalimbali
 
-### Maeneo ya Kujifunza Yanayolenga
+### Maeneo ya Kuzingatia Katika Masomo
 
-#### Sehemu ya 1: Msingi wa Kuongeza Ubora
-- **Mafundisho Muhimu**: 
-  - Mfumo wa upangaji usahihi
-  - Mabadilishano ya utendaji na usahihi
+#### Sehemu ya 1: Misingi ya Quantization
+- **Dhana za Kipaumbele**: 
+  - Mfumo wa kuainisha usahihi
+  - Uwiano kati ya utendaji na usahihi
   - Uboreshaji wa matumizi ya kumbukumbu
 
 #### Sehemu ya 2: Utekelezaji wa Llama.cpp
-- **Mafundisho Muhimu**: 
-  - Utekelezaji wa mipaka ya majukwaa mbalimbali
-  - Uboreshaji wa umbizo la GGUF
-  - Mbinu za kuharakisha vifaa
+- **Dhana za Kipaumbele**: 
+  - Usambazaji katika majukwaa mbalimbali
+  - Uboreshaji wa muundo wa GGUF
+  - Mbinu za kuongeza kasi kwa maunzi
 
 #### Sehemu ya 3: Microsoft Olive Suite
-- **Mafundisho Muhimu**: 
-  - Uboreshaji unaojali vifaa
-  - Utekelezaji wa daraja la biashara
-  - Mtiririko wa kazi wa uboreshaji wa ki-otomatiki
+- **Dhana za Kipaumbele**: 
+  - Uboreshaji unaozingatia maunzi
+  - Usambazaji wa kiwango cha biashara
+  - Mtiririko wa kazi wa uboreshaji wa kiotomatiki
 
-#### Sehemu ya 4: Zana ya OpenVINO
-- **Mafundisho Muhimu**: 
-  - Uboreshaji wa vifaa vya Intel
-  - Mfumo wa kupunguza Mtandao wa Neva (NNCF)
-  - Utekelezaji wa utambuzi wa zaidi ya jukwaa moja
-  - OpenVINO GenAI kwa utekelezaji wa LLM
+#### Sehemu ya 4: Zana za OpenVINO
+- **Dhana za Kipaumbele**: 
+  - Uboreshaji wa maunzi ya Intel
+  - Mfumo wa Kubana Mitandao ya Neva (NNCF)
+  - Usambazaji wa inference katika majukwaa mbalimbali
+  - OpenVINO GenAI kwa usambazaji wa LLM
 
 #### Sehemu ya 5: Mfumo wa Apple MLX
-- **Mafundisho Muhimu**: 
+- **Dhana za Kipaumbele**: 
   - Uboreshaji wa Apple Silicon
-  - Muundo wa kumbukumbu uliounganishwa
-  - Uwezo wa ubinafsishaji wa LoRA
+  - Usanifu wa kumbukumbu iliyounganishwa
+  - Uwezo wa fine-tuning ya LoRA
 
-#### Sehemu ya 6: Muundo wa Mtiririko wa Kazi wa Edge AI
-- **Mafundisho Muhimu**: 
-  - Muundo wa mtiririko uliounganishwa
-  - Miti ya maamuzi ya uchaguzi wa mfumo
-  - Uthibitishaji wa utayari kwa uzalishaji
-  - Mikakati ya kulinda mustakabali
+#### Sehemu ya 6: Usanisi wa Mtiririko wa Kazi wa Uendelezaji wa Edge AI
+- **Dhana za Kipaumbele**: 
+  - Usanifu wa mtiririko wa kazi uliounganishwa
+  - Michoro ya maamuzi ya kuchagua mfumo
+  - Uthibitishaji wa utayari wa uzalishaji
+  - Mikakati ya kujitayarisha kwa siku zijazo
 
-### Maswali ya Kujihadirisha
+### Maswali ya Kujitathmini
 
-1. Linganisha mikakati ya kuongeza ubora katika viwango tofauti vya usahihi (1-bit hadi 8-bit).
-2. Eleza faida za umbizo la GGUF kwa utekelezaji wa Edge.
-3. Je, uboreshaji unaojali vifaa katika Microsoft Olive huongezaje ufanisi wa utekelezaji?
-4. Ni faida gani kuu za NNCF ya OpenVINO kwa ajili ya kupunguza modeli?
-5. Eleza jinsi Apple MLX inavyotumia muundo wa kumbukumbu uliounganishwa kwa uboreshaji.
-6. Uundaji wa mtiririko wa kazi husaidiaje katika kuchagua mifumo bora ya uboreshaji?
+1. Linganisha mikakati ya quantization katika viwango tofauti vya usahihi (Biti 1 hadi biti 8).
+2. Eleza faida za muundo wa GGUF kwa usambazaji wa edge.
+3. Uboreshaji unaozingatia maunzi katika Microsoft Olive unaboresha vipi ufanisi wa usambazaji?
+4. Ni faida zipi kuu za NNCF ya OpenVINO katika kubana modeli?
+5. Eleza jinsi Apple MLX inavyotumia usanifu wa kumbukumbu iliyounganishwa kwa ajili ya uboreshaji.
+6. Usanisi wa mtiririko wa kazi husaidiaje kuchagua mifumo bora ya uboreshaji?
 
 ### Mazoezi ya Vitendo
 
-1. **Kuongeza Ubora wa Modeli**: Tumia viwango tofauti vya kuongeza ubora kwa modeli na linganisha matokeo (saa 1)
-2. **Uboreshaji wa OpenVINO**: Tumia NNCF kupunguza modeli kwa ajili ya vifaa vya Intel (saa 1)
-3. **Ulinganisho wa Mifumo**: Jaribu modeli sawa kwenye mifumo mitatu tofauti ya uboreshaji (saa 1)
-4. **Kipimo cha Utendaji**: Pima athari ya uboreshaji kwa kasi ya utambuzi na matumizi ya kumbukumbu (saa 1)
+1. **Quantization ya Modeli**: Tumia viwango tofauti vya quantization kwenye modeli na ulinganishe matokeo (Saa 1)
+2. **Uboreshaji wa OpenVINO**: Tumia NNCF kubana modeli kwa ajili ya maunzi ya Intel (Saa 1)
+3. **Ulinganisho wa Miundo ya Kazi**: Jaribu modeli ileile katika mifumo mitatu tofauti ya uboreshaji (saa 1)
+4. **Ulinganishaji wa Utendaji**: Pima athari za uboreshaji kwenye kasi ya uelekezaji na matumizi ya kumbukumbu (saa 1)
 
-## Moduli 5: SLMOps - Uendeshaji wa Modeli Ndogo za Lugha
+## Moduli ya 5: SLMOps - Uendeshaji wa Modeli Ndogo za Lugha
 
 ### Malengo Muhimu ya Kujifunza
 
 - Elewa kanuni za usimamizi wa mzunguko wa maisha wa SLMOps
-- Jifunze mbinu za matengenezo ya distillation na fine-tuning kwa utekelezaji wa Edge
-- Tekeleza mikakati ya utekelezaji kwa kiwango cha uzalishaji pamoja na ufuatiliaji
-- Jenga michakato ya uendeshaji na matengenezo ya SLM ya daraja la biashara
+- Bobea katika mbinu za upunguzaji wa modeli na urekebishaji mzuri kwa ajili ya utekelezaji kwenye vifaa vya ukingoni
+- Tekeleza mikakati ya uwekaji kwenye uzalishaji pamoja na ufuatiliaji
+- Jenga mtiririko wa kazi wa kiwango cha biashara kwa uendeshaji na matengenezo ya SLM
 
-### Maeneo ya Kujifunza Yanayolenga
+### Maeneo ya Kuzingatia katika Masomo
 
 #### Sehemu ya 1: Utangulizi wa SLMOps
-- **Mafundisho Muhimu**: 
-  - Mabadiliko ya mtazamo wa SLMOps katika uendeshaji wa AI
-  - Ufanisi wa gharama na usanifu unaolenga faragha
+- **Dhana za Kipaumbele**: 
+  - Mabadiliko ya dhana ya SLMOps katika uendeshaji wa AI
+  - Ufanisi wa gharama na usanifu unaotanguliza faragha
   - Athari za kimkakati za biashara na faida za ushindani
 
-#### Sehemu ya 2: Distillation ya Modeli
-- **Mafundisho Muhimu**: 
-  - Mbinu za uhamishaji maarifa
-  - Utekelezaji wa mchakato wa hatua mbili wa distillation
-  - Mitiririko ya kazi ya distillation ya Azure ML
+#### Sehemu ya 2: Upunguzaji wa Modeli
+- **Dhana za Kipaumbele**: 
+  - Mbinu za uhamishaji wa maarifa
+  - Utekelezaji wa mchakato wa upunguzaji wa hatua mbili
+  - Mtiririko wa kazi wa upunguzaji modeli wa Azure ML
 
-#### Sehemu ya 3: Mikakati ya Fine-tuning
-- **Mafundisho Muhimu**: 
-  - Fine-tuning yenye ufanisi wa vigezo (PEFT)
-  - Mbinu za hali ya juu za LoRA na QLoRA
-  - Mafunzo ya multi-adapter na uboreshaji wa hyperparameter
+#### Sehemu ya 3: Mikakati ya Urekebishaji Mzuri
+- **Dhana za Kipaumbele**: 
+  - Urekebishaji mzuri unaotumia vigezo kwa ufanisi (PEFT)
+  - Mbinu za kina za LoRA na QLoRA
+  - Mafunzo ya adapta nyingi na uboreshaji wa vigezo vya hyperparameter
 
 #### Sehemu ya 4: Utekelezaji wa Uzalishaji
-- **Mafundisho Muhimu**: 
-  - Kubadilisha modeli na kuongeza ubora kwa ajili ya uzalishaji
+- **Dhana za Kipaumbele**: 
+  - Ugeuzaji wa modeli na upimaji kwa uzalishaji
   - Usanidi wa utekelezaji wa Foundry Local
-  - Kipimo cha utendaji na uthibitishaji wa ubora
+  - Ulinganishaji wa utendaji na uthibitishaji wa ubora
 
-### Maswali ya Kujihadirisha
+### Maswali ya Kujitathmini
 
-1. SLMOps hutofautianaje na MLOps za jadi?
-2. Eleza faida za distillation ya modeli kwa utekelezaji wa Edge.
-3. Ni mambo gani muhimu yanayozingatiwa kwa fine-tuning ya SLMs katika mazingira yenye rasilimali chache?
-4. Eleza mtiririko kamili wa utekelezaji wa uzalishaji kwa programu za Edge AI.
+1. SLMOps inatofautianaje na MLOps ya jadi?
+2. Eleza faida za upunguzaji wa modeli kwa utekelezaji kwenye vifaa vya ukingoni.
+3. Ni mambo gani muhimu ya kuzingatia wakati wa kurekebisha SLM katika mazingira yenye rasilimali chache?
+4. Eleza mtiririko kamili wa uwekaji kwenye uzalishaji wa programu za AI za ukingoni.
 
 ### Mazoezi ya Vitendo
 
-1. **Distillation Msingi**: Tengeneza modeli ndogo kutoka kwa modeli kubwa zaidi ya mwalimu (saa 1)
-2. **Jaribio la Fine-tuning**: Fanya fine-tuning ya modeli kwa eneo fulani (saa 1)
-3. **Mtiririko wa Utekelezaji**: Tengeneza mtiririko wa CI/CD wa msingi kwa utekelezaji wa modeli (saa 1)
+1. **Upunguzaji wa Msingi**: Unda modeli ndogo kutoka kwa modeli kubwa ya mwalimu (saa 1)
+2. **Jaribio la Urekebishaji Mzuri**: Rekebisha modeli kwa ajili ya kikoa maalum (saa 1)
+3. **Mtiririko wa Uwekaji**: Sanidi CI ya msingi/Mtiririko wa CD wa uwekaji wa modeli (saa 1)
 
-## Moduli 6: Mfumo wa SLM Agentic - Wakala za AI na Kupiga Simu za Kazi
+## Moduli ya 6: Mifumo ya SLM ya Kiagentiki - Mawakala wa AI na Uwitaji wa Vitendaji
 
 ### Malengo Muhimu ya Kujifunza
 
-- Jenga wakala wa AI wenye akili kwa mazingira ya Edge kwa kutumia Modeli Ndogo za Lugha
-- Tekeleza uwezo wa kupiga simu za kazi kwa mitiririko ya kazi iliyopangwa
-- Jifunze kuingiza Protokali ya Muktadha wa Modeli (MCP) kwa mwingiliano wa zana za kiwango
-- Tengeneza mifumo ya wakala ya hali ya juu kwa ushawishi mdogo wa binadamu
+- Jenga mawakala mahiri wa AI kwa mazingira ya ukingoni ukitumia Modeli Ndogo za Lugha
+- Tekeleza uwezo wa kuita vitendaji kwa kutumia mtiririko wa kazi wenye utaratibu
+- Bobea katika Model Context Protocol (MCP) ujumuishaji kwa mwingiliano sanifu na zana
+- Unda mifumo ya kisasa ya kiagentiki inayohitaji uingiliaji mdogo wa binadamu
 
-### Maeneo ya Kujifunza Yanayolenga
+### Maeneo ya Kuzingatia katika Masomo
 
-#### Sehemu ya 1: Wakala za AI na Msingi wa SLM
-- **Mafundisho Muhimu**: 
-  - Mfumo wa upangaji wa wakala (reflex, msingi wa modeli, msingi wa lengo, wakala wa kujifunza)
-  - Ulinganisho wa SLM dhidi ya LLM
-  - Mifano ya kubuni wakala maalum kwa Edge
-  - Uboreshaji wa rasilimali kwa wakala
+#### Sehemu ya 1: Mawakala wa AI na Misingi ya SLM
+- **Dhana za Kipaumbele**: 
+  - Mfumo wa uainishaji wa mawakala (mawakala wa mwitikio, wanaotegemea modeli, wanaolenga malengo, wanaojifunza)
+  - Uchambuzi wa tofauti na faida kati ya SLM na LLM
+  - Miundo ya usanifu wa mawakala mahususi wa ukingoni
+  - Uboreshaji wa rasilimali kwa mawakala
 
-#### Sehemu ya 2: Kupiga Simu za Kazi katika Modeli Ndogo za Lugha
-- **Mafundisho Muhimu**: 
-  - Utekelezaji wa mtiririko wa kazi uliopangwa (ugundaji wa nia, toleo la JSON, utekelezaji wa nje)
-  - Utekelezaji maalum wa jukwaa (Phi-4-mini, modeli za Qwen zilizochaguliwa, Microsoft Foundry Local)
-  - Mifano ya hali ya juu (ushirikiano wa wakala wengi, uchaguaji wa zana unaobadilika)
-  - Mambo ya kuzingatia uzalishaji (kuzuia viwango, kumbukumbu za ukaguzi, hatua za usalama)
+#### Sehemu ya 2: Uwitaji wa Vitendaji katika Modeli Ndogo za Lugha
+- **Dhana za Kipaumbele**: 
+  - Utekelezaji wa mtiririko wa kazi wenye utaratibu (utambuzi wa nia, matokeo ya JSON, utekelezaji wa nje)
+  - Utekelezaji mahususi wa jukwaa (Phi-4-mini, modeli zilizochaguliwa za Qwen, Microsoft Foundry Local)
+  - Mifano ya kina (ushirikiano wa mawakala wengi, uteuzi wa zana unaobadilika)
+  - Mambo ya kuzingatia katika uzalishaji (udhibiti wa kiwango cha maombi, ukaguzi wa kumbukumbu, hatua za usalama)
 
-#### Sehemu ya 3: Uingiliano wa Protokali ya Muktadha wa Modeli (MCP)
-- **Mafundisho Muhimu**: 
-  - Muundo wa protokali na usanifu wa mfumo wa tabaka
-  - Msaada wa multi-backend (Ollama kwa maendeleo, vLLM kwa uzalishaji)
-  - Protokali za muunganisho (modaliti za STDIO na SSE)
-  - Matumizi halisi ya dunia (otomatiki ya wavuti, usindikaji wa data, muunganisho wa API)
+#### Sehemu ya 3: Model Context Protocol (MCP) Ujumuishaji
+- **Dhana za Kipaumbele**: 
+  - Usanifu wa itifaki na muundo wa mfumo wenye tabaka
+  - Usaidizi wa mifumo mingi ya nyuma (Ollama kwa ajili ya uendelezaji, vLLM kwa uzalishaji)
+  - Itifaki za muunganisho (Hali za STDIO na SSE)
+  - Matumizi ya ulimwengu halisi (otomatiki ya wavuti, uchakataji wa data, ujumuishaji wa API)
 
-### Maswali ya Kujihadirisha
+### Maswali ya Kujitathmini
 
-1. Ni mambo gani muhimu ya usanifu kwa wakala wa Edge AI?
-2. Kupiga simu za kazi huongezaje uwezo wa wakala?
-3. Eleza jukumu la Protokali ya Muktadha wa Modeli katika mawasiliano ya wakala.
+1. Ni mambo gani muhimu ya usanifu wa kuzingatia kwa mawakala wa AI wa ukingoni?
+2. Uwitaji wa vitendaji huongezaje uwezo wa mawakala?
+3. Eleza jukumu la Model Context Protocol katika mawasiliano ya mawakala.
 
 ### Mazoezi ya Vitendo
 
-1. **Wakala Msingi**: Jenga wakala wa AI wa msingi mwenye uwezo wa kupiga simu za kazi (saa 1)
-2. **Uingiliano wa MCP**: Tekeleza MCP katika programu ya wakala (dakika 30)
+1. **Wakala Rahisi**: Jenga wakala wa msingi wa AI wenye uwezo wa kuita vitendaji (saa 1)
+2. **Ujumuishaji wa MCP**: Tekeleza MCP katika programu ya wakala (dakika 30)
 
 ## Warsha: Njia ya Kujifunza kwa Vitendo
 
 ### Malengo Muhimu ya Kujifunza
 
-- Jenga programu za AI tayari kwa uzalishaji ukitumia Foundry Local SDK na mbinu bora
-- Tekeleza mifumo kamili ya kushughulikia makosa na mrejesho wa mtumiaji
-- Tengeneza mistari ya RAG yenye tathmini ya ubora na ufuatiliaji wa utendaji
-- Tengeneza mifumo ya wakala wengi kwa kutumia mitindo ya muandamizi
-- Jifunze mwelekeo wa akili wa modeli kwa uchaguzi wa modeli kwa kazi
-- Tekeleza suluhisho za AI zinazoanza kwa ndani zilizo na usanifu wa kulinda faragha
+- Jenga programu za AI zilizo tayari kwa uzalishaji ukitumia Foundry Local SDK na mbinu bora
+- Tekeleza ushughulikiaji kamili wa hitilafu na miundo ya mrejesho kwa watumiaji
+- Unda mifumo ya RAG yenye tathmini ya ubora na ufuatiliaji wa utendaji
+- Tengeneza mifumo ya mawakala wengi yenye miundo ya uratibu
+- Bobea katika uelekezaji mahiri wa modeli kwa uteuzi wa modeli kulingana na kazi
+- Tekeleza suluhisho za AI zinazotanguliza matumizi ya ndani zenye miundo inayolinda faragha
 
-### Maeneo ya Kujifunza Yanayolenga
+### Maeneo ya Kuzingatia katika Masomo
 
-#### Kikao cha 01: Kuanzisha na Foundry Local
-- **Mafundisho Muhimu**:
-  - Uingiliano wa FoundryLocalManager SDK na ugunduzi wa huduma moja kwa moja
-  - Utekelezaji wa mazungumzo ya msingi na wa mtiririko
-  - Mfano wa kushughulikia makosa na mrejesho wa mtumiaji
-  - Usanidi wa mazingira
+#### Kipindi cha 01: Kuanza na Foundry Local
+- **Dhana za Kipaumbele**:
+  - Ujumuishaji wa FoundryLocalManager SDK na ugunduzi wa huduma kiotomatiki
+  - Utekelezaji wa mazungumzo ya msingi na ya mtiririko
+  - Miundo ya kushughulikia hitilafu na mrejesho kwa watumiaji
+  - Usanidi unaotegemea mazingira
 
-#### Kikao cha 02: Kujenga Suluhisho za AI na RAG
-- **Mafundisho Muhimu**:
-  - Uingizaji wa vector ndogo kwa kutumia sentence-transformers
-  - Utekelezaji wa mitiririko ya RAG (rejea → tengeneza)
-  - Tathmini ya ubora na viashiria vya RAGAS
-  - Usalama wa kuagiza kwa utegemezi hiari
+#### Kipindi cha 02: Kujenga Suluhisho za AI kwa kutumia RAG
+- **Dhana za Kipaumbele**:
+  - Embeddings za vekta za ndani ya kumbukumbu kwa kutumia sentence-transformers
+  - Utekelezaji wa mtiririko wa RAG (rejesha → zalisha)
+  - Tathmini ya ubora kwa kutumia vipimo vya RAGAS
+  - Usalama wa uingizaji wa utegemezi wa hiari
 
-#### Kikao cha 03: Modeli za Chanzo Huria
-- **Mafundisho Muhimu**:
-  - Mikakati ya ulinganisho wa modeli nyingi
-  - Upimaji wa ucheleweshaji na utiririshaji
-  - Upunguzaji wa heshima na urejesho wa makosa
-  - Ulinganisho wa utendaji kati ya familia za modeli
+#### Kipindi cha 03: Modeli za Chanzo Huria
+- **Dhana za Kipaumbele**:
+  - Mikakati ya ulinganishaji wa modeli nyingi
+  - Vipimo vya muda wa kusubiri na kasi ya uchakataji
+  - Kupungua kwa uwezo kwa namna inayodhibitiwa na urejeshaji wa hitilafu
+  - Ulinganisho wa utendaji katika familia mbalimbali za modeli
 
-#### Kikao cha 04: Modeli za Kisasa Zaidi
-- **Mafundisho Muhimu**:
-  - Mbinu ya ulinganisho wa SLM na LLM
-  - Vidokezo vya aina na muundo kamili wa matokeo
-  - Kushughulikia makosa kwa kila modeli
-  - Matokeo yaliyo sanifu kwa uchambuzi
+#### Kipindi cha 04: Modeli za Kisasa Zaidi
+- **Dhana za Kipaumbele**:
+  - Mbinu ya kulinganisha SLM na LLM
+  - Vidokezo vya aina na uumbizaji kamili wa matokeo
+  - Ushughulikiaji wa hitilafu kwa kila modeli
+  - Matokeo yaliyopangwa kwa ajili ya uchanganuzi
 
-#### Kikao cha 05: Wakala wa AI
-- **Mafundisho Muhimu**:
-  - Usimamizi wa wakala wengi kwa mtindo wa muandamizi
-  - Usimamizi wa kumbukumbu za wakala na ufuatiliaji wa hali
-  - Kushughulikia makosa ya mtiririko na kumbukumbu za hatua
+#### Kipindi cha 05: Mawakala Wanaotumia AI
+- **Dhana za Kipaumbele**:
+  - Uratibu wa mawakala wengi kwa muundo wa mratibu
+  - Usimamizi wa kumbukumbu za mawakala na ufuatiliaji wa hali
+  - Ushughulikiaji wa hitilafu za mtiririko na kumbukumbu za hatua
   - Ufuatiliaji wa utendaji na takwimu
 
-#### Kikao cha 06: Modeli kama Zana
-- **Mafundisho Muhimu**:
-  - Ugundaji wa nia na ulinganisho wa mifumo
-  - Algorithmi za uelekezaji wa modeli kwa misimbo ya maneno muhimu
-  - Mistari ya kazi ya hatua nyingi (panga → tekeleza → boresha)
-  - Nyaraka kamili za kazi
-
-### Maswali ya Kujihadirisha
-
-1. Je, FoundryLocalManager hufanyaje usimamizi wa huduma kuwa rahisi ikilinganishwa na simu za REST za mkono?
-2. Eleza umuhimu wa kinga za kuagiza kwa utegemezi wa hiari kama sentence-transformers.
-3. Ni mikakati gani inayo kuhakikisha upunguzaji wa heshima katika ulinganishaji wa modeli nyingi?
-4. Mtindo wa muandamizi huviongozaje wakala maalum wengi?
-5. Eleza vipengele vya mpangilio wa akili wa modeli.
-6. Ni vipengele gani muhimu vya kushughulikia makosa tayari kwa uzalishaji?
-
-### Mazoezi ya Vitendo
-
-1. **Programu ya Mazungumzo**: Tekeleza mazungumzo ya mtiririko na kushughulikia makosa (dakika 45)
-2. **Mtiririko wa RAG**: Tengeneza RAG ya msingi yenye tathmini ya ubora (saa 1)
-3. **Ulinganisho wa Modeli**: Linganisha modeli 3+ katika utendaji (saa 1)
-4. **Mfumo wa Wakala Wengi**: Tengeneza muandamizi akiwa na wakala maalum 2 (saa 1.5)
-5. **Mpangilio Mwerevu**: Jenga uchaguzi wa modeli kulingana na kazi (saa 1)
-6. **Utekelezaji wa Uzalishaji**: Ongeza ufuatiliaji na kushughulikia makosa kwa kina (dakika 45)
-
-### Muda wa Kujifunza
-
-**Kujifunza kwa umakini (wiki 1)**:
-- Siku 1: Kikao 01-02 (Mazungumzo + RAG) - masaa 3
-- Siku 2: Kikao 03-04 (Ulinganisho + Tathmini) - masaa 3
-- Siku 3: Kikao 05-06 (Wakala + Usanidi) - masaa 3
-- Siku 4: Mazoezi ya vitendo na uthibitisho - masaa 2
-
-**Masomo ya sehemu ya wakati (wiki 2)**:
-- Wiki 1: Vikao 01-03 (masaa 6 jumla)
-- Wiki 2: Vikao 04-06 + mazoezi (masaa 5 jumla)
-
-## Moduli 7: Sampuli za Utekelezaji wa EdgeAI
-
-### Malengo Muhimu ya Kujifunza
-
-- Jifunze kutumia AI Toolkit kwa Visual Studio Code kwa mitiririko kamili ya maendeleo ya EdgeAI
-- Pata utaalamu katika jukwaa la Windows AI Foundry na mikakati ya uboreshaji wa NPU
-- Tekeleza EdgeAI katika majukwaa mengi ya vifaa na hali za utekelezaji
-- Jenga programu za EdgeAI tayari kwa uzalishaji zenye uboreshaji maalum wa jukwaa
-
-### Maeneo ya Kujifunza Yanayolenga
-
-#### Sehemu ya 1: AI Toolkit kwa Visual Studio Code
-- **Mafundisho Muhimu**: 
-  - Mazingira kamili ya maendeleo ya Edge AI ndani ya VS Code
-  - Katalogi ya modeli na ugunduzi kwa utekelezaji wa Edge
-  - Upimaji wa ndani, uboreshaji, na mitiririko ya maendeleo ya wakala
-  - Ufuatiliaji wa utendaji na tathmini kwa hali za Edge
-
-#### Sehemu ya 2: Mwongozo wa Maendeleo ya Windows EdgeAI
-- **Mafundisho Muhimu**: 
-  - Muhtasari kamili wa jukwaa la Windows AI Foundry
-  - API ya Phi Silica kwa utambuzi mzuri wa NPU
-  - API za Kompyuta za Kuona kwa usindikaji wa picha na OCR
-  - CLI ya Foundry Local kwa maendeleo na upimaji wa ndani
-
-#### Sehemu ya 3: Utekelezaji Mbalimbali kwa Majukwaa
-- **Mafundisho Muhimu**: 
-  - Utekelezaji wa NVIDIA Jetson Orin Nano (utendaji AI wa TOPS 67)
-  - Programu za simu za mkononi zenye .NET MAUI na ONNX Runtime GenAI
-  - Suluhisho za Azure EdgeAI zenye usanifu mchanganyiko wa mawingu na Edge
-  - Uboreshaji wa Windows ML na msaada wa vifaa vya kawaida
-  - Programu za Foundry Local zenye utekelezaji wa RAG unaolinda faragha
-
-### Maswali ya Kujihadirisha
-
-1. AI Toolkit hupanuaje mtiririko wa maendeleo wa EdgeAI?
-2. Linganisha mikakati ya utekelezaji katika majukwaa tofauti ya vifaa.
-3. Ni faida gani za Windows AI Foundry kwa maendeleo ya Edge?
-4. Eleza jukumu la uboreshaji wa NPU katika programu za kisasa za Edge AI.
-5. API ya Phi Silica hutumiaje vifaa vya NPU kwa uboreshaji wa utendaji?
-6. Linganisha faida za utekelezaji wa ndani dhidi ya mawingu kwa programu zilizo na mahitaji ya faragha.
-
-### Mazoezi ya Vitendo
-
-1. **Usanidi wa AI Toolkit**: Sanidi AI Toolkit na boresha modeli (saa 1)
-
-2. **Windows AI Foundry**: Jenga programu rahisi ya Windows AI ukitumia Phi Silica API (saa 1)
-3. **Utekelezaji Mtambuka**: Tengeneza mfano uleule kwenye mifumo miwili tofauti (saa 1)
-4. **Uboreshaji wa NPU**: Jaribu utendaji wa NPU kwa kutumia zana za Windows AI Foundry (dakika 30)
-
-## Moduli 8: Microsoft Foundry Local – Seti Kamili ya Zana za Mtaalamu (Imesasishwa)
-
-### Malengo Muhimu ya Kujifunza
-
-- Sakinisha na usanidi Foundry Local na muunganiko wa SDK wa kisasa
-- Tekeleza mifumo ya wataalamu wengi kwa kutumia mifumo ya kuratibu
-- Jenga marudiano ya mfumo wa akili yenye kuchagua kazi kiotomatiki
-- Tekeleza suluhisho za AI zinazotegemewa uzalishaji kwa uangalizi mpana
-- Unganisha na Azure AI Foundry kwa mazingira ya utekelezaji wa mseto
-- Tafakari mifumo ya kisasa ya SDK kwa kutumia FoundryLocalManager na mteja wa OpenAI
-
-### Eneo za Kujifunza Zinazolenga
-
-#### Sehemu ya 1: Ufungaji wa Kisasa na Usanidi
-- **Mafahamu Muhimu**: 
-  - Muunganiko wa FoundryLocalManager SDK
-  - Ugunduzi wa huduma kiotomatiki na usimamizi wa afya
-  - Miundo ya usanidi inayoendeshwa na mazingira
-  - Masuala ya utekelezaji uzalishaji
-
-#### Sehemu ya 2: Mifumo ya Juu ya Wataalamu Wengi
-- **Mafahamu Muhimu**: 
-  - Mpirio wa kuratibu kwa ajili ya wataalamu maalum
-  - Utaalamu wa wakala wa uvumbuzi, hoja, na utekelezaji
-  - Mifumo ya msukumo wa maoni kwa ajili ya ukarabati
-  - Ufuatiliaji wa utendaji na takwimu
-
-#### Sehemu ya 3: Usafirishaji wa Mfano Mwerevu
-- **Mafahamu Muhimu**: 
-  - Algorithmi za uchaguzi wa mfano kwa kutumia maneno muhimu
-  - Msaada wa mifano mingi (ya jumla, ya hoja, ya msimbo, ya ubunifu)
-  - Usaidizi wa usanidi wa vigezo vya mazingira kwa kubadilika
-  - Uhakiki wa afya ya huduma na usimamizi wa makosa
-
-#### Sehemu ya 4: Utekelezaji Tayari kwa Uzalishaji
-- **Mafahamu Muhimu**: 
-  - Usimamizi jumuishi wa makosa na mbinu za kufuatilia
-  - Ufuatiliaji wa maombi na kufuatilia utendaji
-  - Mifano ya ido la msomaji wa Jupyter yenye viashiria
-  - Mifumo ya kuunganishwa na programu zilizopo
+#### Kipindi cha 06: Modeli kama Zana
+- **Dhana za Kipaumbele**:
+  - Utambuzi wa nia na ulinganishaji wa ruwaza
+  - Algoriti za uelekezaji wa modeli kwa kutumia maneno muhimu
+  - Mtiririko wa hatua nyingi (panga → tekeleza → boresha)
+  - Nyaraka kamili za vitendaji
 
 ### Maswali ya Kujitathmini
 
-1. Je, mbinu ya kisasa ya FoundryLocalManager inatofautianaje na simu za REST za mikono?
-2. Elezea mpirio wa kuratibu na jinsi unavyoratibu wataalamu maalum.
-3. Jinsi gani msafirishaji mwerevu huchagua mifano inayofaa kulingana na maudhui ya swali?
-4. Ni vipengele muhimu gani vya mfumo wa wakala wa AI tayari kwa uzalishaji?
-5. Jinsi gani unatekeleza ufuatiliaji kamili wa afya kwa huduma za Foundry Local?
-6. Linganisha faida za mbinu iliyo boreshwa dhidi ya mifumo ya utekelezaji ya jadi.
+1. FoundryLocalManager hurahisishaje usimamizi wa huduma ikilinganishwa na simu za REST za mikono?
+2. Eleza umuhimu wa vizuizi vya uingizaji kwa utegemezi wa hiari kama vile sentence-transformers.
+3. Ni mikakati gani inayohakikisha kupungua kwa uwezo kwa namna inayodhibitiwa katika ulinganishaji wa modeli nyingi?
+4. Muundo wa mratibu huratibuje mawakala wengi bingwa?
+5. Eleza vipengele vya kielekezaji mahiri cha modeli.
+6. Ni vipengele gani muhimu vya ushughulikiaji wa hitilafu ulio tayari kwa uzalishaji?
 
-### Mazoezi ya Kivitendo
+### Mazoezi ya Vitendo
 
-1. **Usanidi wa SDK wa Kisasa**: Sanidi FoundryLocalManager kwa ugunduzi wa huduma kiotomatiki (dakika 30)
-2. **Mfumo wa Wataalamu Wengi**: Endesha kuratibu juu na wataalamu maalum (dakika 30)
-3. **Usafirishaji Mwerevu**: Jaribu msafirishaji wa mfano kwa aina tofauti za maswali (dakika 30)
-4. **Uchunguzi wa Kituo cha Jupyter**: Tumia daftari la Jupyter kuchunguza vipengele vya juu (dakika 45)
-5. **Utekelezaji wa Uzalishaji**: Tekeleza mifumo ya ufuatiliaji na usimamizi wa makosa (dakika 30)
-6. **Uunganishaji wa Mseto**: Sanidi hali za chini za Azure AI Foundry (dakika 30)
+1. **Programu ya Gumzo**: Tekeleza gumzo la mtiririko lenye ushughulikiaji wa hitilafu (dakika 45)
+2. **Mtiririko wa RAG**: Jenga RAG ndogo yenye tathmini ya ubora (saa 1)
+3. **Ulinganishaji wa Modeli**: Linganisha modeli 3 au zaidi kwa utendaji (saa 1)
+4. **Mfumo wa Mawakala Wengi**: Unda mratibu mwenye mawakala bingwa 2 (saa 1.5)
+5. **Kielekezaji Mahiri**: Jenga uteuzi wa modeli kulingana na kazi (saa 1)
+6. **Uwekaji kwenye Uzalishaji**: Ongeza ufuatiliaji na ushughulikiaji kamili wa hitilafu (dakika 45)
+
+### Mgawanyo wa Muda
+
+**Kujifunza kwa Mkupuo (wiki 1)**:
+- Siku ya 1: Vipindi vya 01–02 (Gumzo + RAG) - saa 3
+- Siku ya 2: Vipindi vya 03–04 (Ulinganishaji + Ulinganifu) - saa 3
+- Siku ya 3: Vipindi vya 05–06 (Mawakala + Uelekezaji) - saa 3
+- Siku ya 4: Mazoezi ya vitendo na uthibitishaji - saa 2
+
+**Kujifunza kwa Muda wa Ziada (wiki 2)**:
+- Wiki ya 1: Vipindi vya 01–03
+- Wiki ya 2: Vipindi vya 04–06 na mazoezi yaliyochaguliwa
+
+## Moduli ya 7: Mifano ya Utekelezaji wa EdgeAI
+
+### Malengo Muhimu ya Kujifunza
+
+- Bobea katika AI Toolkit ya Visual Studio Code kwa mtiririko kamili wa kazi za uendelezaji wa EdgeAI
+- Pata utaalamu katika jukwaa la Windows AI Foundry na mikakati ya uboreshaji wa NPU
+- Tekeleza EdgeAI katika majukwaa mengi ya maunzi na hali mbalimbali za uwekaji
+- Jenga programu za EdgeAI zilizo tayari kwa uzalishaji zenye uboreshaji mahususi wa jukwaa
+
+### Maeneo ya Kuzingatia katika Masomo
+
+#### Sehemu ya 1: AI Toolkit ya Visual Studio Code
+- **Dhana za Kipaumbele**: 
+  - Mazingira kamili ya uendelezaji wa Edge AI ndani ya VS Code
+  - Katalogi na ugunduzi wa modeli kwa ajili ya uwekaji kwenye vifaa vya ukingoni
+  - Mtiririko wa kazi wa majaribio ya ndani, uboreshaji na uendelezaji wa mawakala
+  - Ufuatiliaji na tathmini ya utendaji kwa hali za ukingoni
+
+#### Sehemu ya 2: Mwongozo wa Uendelezaji wa Windows EdgeAI
+- **Dhana za Kipaumbele**: 
+  - Muhtasari kamili wa jukwaa la Windows AI Foundry
+  - Phi Silica API kwa uelekezaji bora kwa kutumia NPU
+  - Computer Vision APIs kwa uchakataji wa picha na OCR
+  - Foundry Local CLI kwa uendelezaji na majaribio ya ndani
+
+#### Sehemu ya 3: Utekelezaji Mahususi wa Jukwaa
+- **Dhana za Kipaumbele**: 
+  - Uwekaji kwenye NVIDIA Jetson Orin Nano (Utendaji wa AI wa 67 TOPS)
+  - Programu za simu kwa kutumia .NET MAUI na ONNX Runtime GenAI
+  - Suluhisho za Azure EdgeAI zenye usanifu mseto wa wingu na ukingo
+  - Uboreshaji wa Windows ML wenye usaidizi wa maunzi ya aina zote
+  - Programu za Foundry Local zenye utekelezaji wa RAG unaozingatia faragha
+
+### Maswali ya Kujitathmini
+
+1. AI Toolkit hurahisishaje mtiririko wa kazi wa uendelezaji wa EdgeAI?
+2. Linganisha mikakati ya uwekaji katika majukwaa mbalimbali ya maunzi.
+3. Windows AI Foundry ina faida gani kwa uendelezaji wa ukingoni?
+4. Eleza jukumu la uboreshaji wa NPU katika programu za kisasa za AI za ukingoni.
+5. Phi Silica API hutumiaje maunzi ya NPU kuboresha utendaji?
+6. Linganisha faida za uwekaji wa ndani na wa wingu kwa programu zinazohitaji faragha.
+
+### Mazoezi ya Vitendo
+
+1. **Usanidi wa AI Toolkit**: Sanidi AI Toolkit na uboreshe modeli (saa 1)
+2. **Windows AI Foundry**: Jenga programu rahisi ya Windows ukitumia Phi Silica API (saa 1)
+3. **Uwekaji katika Majukwaa Mengi**: Weka modeli ileile kwenye majukwaa mawili tofauti (saa 1)
+4. **Uboreshaji wa NPU**: Jaribu utendaji wa NPU kwa kutumia zana za Windows AI Foundry (dakika 30)
+
+## Moduli ya 8: Microsoft Foundry Local – Zana Kamili za Wasanidi Programu (Imesasishwa)
+
+### Malengo Muhimu ya Kujifunza
+
+- Sakinisha na usanidi Foundry Local kwa ujumuishaji wa kisasa wa SDK
+- Tekeleza mifumo ya kina ya mawakala wengi yenye miundo ya uratibu
+- Jenga vielekezaji mahiri vya modeli vyenye uteuzi wa kiotomatiki kulingana na kazi
+- Tekeleza suluhisho za AI zilizo tayari kwa uzalishaji zenye ufuatiliaji kamili
+- Unganisha na Azure AI Foundry kwa hali za uwekaji mseto
+- Bobea katika miundo ya kisasa ya SDK ukitumia FoundryLocalManager na mteja wa OpenAI
+
+### Maeneo ya Kuzingatia katika Masomo
+
+#### Sehemu ya 1: Usakinishaji na Usanidi wa Kisasa
+- **Dhana za Kipaumbele**: 
+  - Ujumuishaji wa FoundryLocalManager SDK
+  - Ugunduzi wa huduma na ufuatiliaji wa afya kiotomatiki
+  - Miundo ya usanidi inayotegemea mazingira
+  - Mambo ya kuzingatia katika uwekaji wa uzalishaji
+
+#### Sehemu ya 2: Mifumo ya Kina ya Mawakala Wengi
+- **Dhana za Kipaumbele**: 
+  - Muundo wa mratibu wenye mawakala bingwa
+  - Umaalumu wa mawakala wa urejeshaji, hoja na utekelezaji
+  - Mbinu za mzunguko wa mrejesho kwa ajili ya uboreshaji
+  - Ufuatiliaji wa utendaji na takwimu
+
+#### Sehemu ya 3: Uelekezaji Mahiri wa Modeli
+- **Dhana za Kipaumbele**: 
+  - Algoriti za uteuzi wa modeli kwa kutumia maneno muhimu
+  - Usaidizi wa modeli nyingi (jumla, hoja, msimbo, ubunifu)
+  - Usanidi wa vigezo vya mazingira kwa ajili ya unyumbufu
+  - Ukaguzi wa afya ya huduma na ushughulikiaji wa hitilafu
+
+#### Sehemu ya 4: Utekelezaji Ulio Tayari kwa Uzalishaji
+- **Dhana za Kipaumbele**: 
+  - Ushughulikiaji kamili wa hitilafu na mbinu za akiba
+  - Ufuatiliaji wa maombi na utendaji
+  - Mifano ya daftari shirikishi la Jupyter yenye ulinganishaji
+  - Miundo ya ujumuishaji na programu zilizopo
+
+### Maswali ya Kujitathmini
+
+1. Mbinu ya kisasa ya FoundryLocalManager inatofautianaje na simu za REST za mikono?
+2. Eleza muundo wa mratibu na jinsi unavyoratibu mawakala bingwa.
+3. Kielekezaji mahiri huchaguaje modeli zinazofaa kulingana na maudhui ya swali?
+4. Ni vipengele gani muhimu vya mfumo wa mawakala wa AI ulio tayari kwa uzalishaji?
+5. Unatekelezaje ufuatiliaji kamili wa afya kwa huduma za Foundry Local?
+6. Linganisha faida za mbinu iliyosasishwa na miundo ya jadi ya utekelezaji.
+
+### Mazoezi ya Vitendo
+
+1. **Usanidi wa SDK ya Kisasa**: Sanidi FoundryLocalManager yenye ugunduzi wa huduma kiotomatiki (dakika 30)
+2. **Mfumo wa Mawakala Wengi**: Endesha mratibu wa kina pamoja na mawakala bingwa (dakika 30)
+3. **Uelekezaji Mahiri**: Jaribu kielekezaji cha modeli kwa aina mbalimbali za maswali (dakika 30)
+4. **Ugunduzi Shirikishi**: Tumia daftari za Jupyter kuchunguza vipengele vya kina (dakika 45)
+5. **Uwekaji kwenye Uzalishaji**: Tekeleza miundo ya ufuatiliaji na ushughulikiaji wa hitilafu (dakika 30)
+6. **Ujumuishaji Mseto**: Sanidi hali za akiba za Azure AI Foundry (dakika 30)
 
 
-## Mwongozo wa Ugawaji wa Muda
+## Mwongozo wa Mgawanyo wa Muda
 
-Ili kukusaidia kutumia muda mzuri wa mfululizo wa kozi ya saa 30 (ikiwa ni pamoja na Warsha), hapa kuna mgawanyo uliopendekezwa wa jinsi ya kugawa muda wako:
+Panga muda kulingana na mada na kazi za vitendo utakazochagua. Hifadhi hii haitoi
+jumla iliyothibitishwa ya muda wa kozi na Warsha kwa pamoja.
 
-| Shughuli | Ugawaji wa Muda | Maelezo |
-|----------|----------------|-------------|
-| Kusoma Nyaraka za Msingi | Masaa 12 | Kujikita katika dhana muhimu za kila moduli |
-| Mazoezi ya Vitendo | Masaa 10 | Utekelezaji wa vitendo wa mbinu kuu (ikiwa ni pamoja na Warsha) |
-| Kujitathmini | Masaa 3 | Kupima uelewa wako kupitia maswali na tafakari |
-| Mradi Mdogo | Masaa 5 | Kutumia maarifa kwa utekelezaji mdogo wa vitendo |
+| Shughuli | Mwelekeo unaopendekezwa |
+|----------|-----------------|
+| Nyenzo kuu | Soma moduli zinazolingana na malengo yako ya kujifunza. |
+| Mazoezi ya vitendo | Chagua mazoezi yanayofaa mazingira ya utekelezaji na maunzi uliyo nayo. |
+| Kujitathmini | Tumia maswali baada ya kila sehemu kupima uelewa wako. |
+| Mradi mdogo | Tumia dhana moja au zaidi za kozi katika mradi mdogo wa vitendo. |
 
-### Eneo Muhimu za Kuzingatia Kwa Muda
+### Chagua Wigo wa Kujifunza
 
-**Kama una masaa 10 tu:**
-- Kamilisha Moduli 0 (Utangulizi) na Moduli 1, 2, na 3 (dhana msingi za EdgeAI)
-- Fanya angalau zoezi moja la vitendo kwa kila moduli
-- Jitahidi kuelewa dhana kuu badala ya maelezo ya utekelezaji
+**Kwa utangulizi mfupi:**
+- Soma utangulizi na uchague dhana kuu kutoka Moduli za 01–03.
+- Kamilisha zoezi moja linalofanya kazi katika mazingira uliyo nayo.
 
-**Kama unaweza kutumia masaa 20 yote:**
-- Kamilisha moduli zote nane (ikiwa ni pamoja na Utangulizi)
-- Fanya mazoezi muhimu ya vitendo kutoka kila moduli
-- Kamilisha mradi mdogo mmoja kutoka Moduli 7
-- Chunguza angalau rasilimali 2-3 za ziada
+**Kwa muhtasari wa kozi:**
+- Pitia malengo ya kujifunza katika Moduli za 01–08.
+- Chagua mazoezi ya vitendo na mradi mdogo kulingana na mambo yanayokuvutia.
 
-**Kama una zaidi ya masaa 20:**
-- Kamilisha moduli zote (ikiwa ni pamoja na Utangulizi) kwa mazoezi ya kina
-- Jenga miradi midogo mingi
-- Chunguza mbinu za juu za uboreshaji katika Moduli 4
-- Tekeleza utekelezaji wa uzalishaji kutoka Moduli 5
+**Kwa mazoezi ya kina:**
+- Kamilisha mifano na daftari za hiari pamoja na masomo ya moduli.
+- Jumuisha nyenzo za Warsha au WorkshopForAgentic inapofaa.
 
-## Rasilimali Muhimu
+## Nyenzo Muhimu
 
-Rasilimali hizi zilizochaguliwa kwa makini zinakupa thamani zaidi kwa muda wako mdogo wa kusoma:
+Nyenzo hizi zilizochaguliwa kwa makini zitakusaidia zaidi unapotumia muda mfupi kujifunza:
 
-### Nyaraka Muhimu Za Kusoma
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - Zana bora ya uboreshaji wa mfano
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - Njia ya haraka ya kupeleka SLMs kiasili
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Marejeleo kwa mfano unaoongoza wa kizazi cha mwisho
-- [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) - Seti kamili ya zana za uboreshaji wa Intel
-- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Mazingira ya maendeleo ya EdgeAI yaliyojumuishwa
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Jukwaa maalum la maendeleo la EdgeAI la Windows
+### Nyaraka za Kusoma Lazima
+- [Mwanzo wa Kutumia ONNX Runtime](https://onnxruntime.ai/docs/get-started/with-python.html) - Zana bora zaidi ya uboreshaji wa modeli
+- [Mwanzo wa Haraka wa Ollama](https://github.com/ollama/ollama#get-started) - Njia ya haraka zaidi ya kusambaza SLM ndani ya kifaa
+- [Miundo ya Microsoft Phi](https://ai.azure.com/explore/models?q=phi) - Vinjari katalogi ya sasa ya miundo ya Phi
+- [Nyaraka za OpenVINO](https://docs.openvino.ai/2025/index.html) - Zana kamili ya Intel ya uboreshaji
+- [Zana ya AI ya VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Mazingira jumuishi ya ukuzaji wa EdgeAI
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Jukwaa la ukuzaji wa EdgeAI mahususi kwa Windows
 
-### Zana za Kuokoa Muda
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Ufikiaji wa haraka wa mifano na utekelezaji
-- [Gradio](https://www.gradio.app/docs/interface) - Maendeleo ya haraka ya UI kwa maonyesho ya AI
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Uboreshaji wa mfano uliorahisishwa
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Utabiri wa CPU ufanisi
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Mfumo wa mkusanyiko wa mitandao ya neva
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Zana za utekelezaji wa mfano mkubwa wa lugha
+### Zana za Kuokoa Wakati
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Ufikiaji na usambazaji wa haraka wa miundo
+- [Gradio](https://www.gradio.app/docs/interface) - Uendelezaji wa haraka wa UI kwa maonyesho ya AI
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Uboreshaji rahisi wa miundo
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Uendeshaji bora wa hitimisho kwenye CPU
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Mfumo wa kubana mitandao ya neva
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Zana ya kusambaza modeli kubwa za lugha
 
-## Kiolezo cha Ufuatiliaji wa Maendeleo
+## Kiolezo cha Kufuatilia Maendeleo
 
-Tumia kiolezo hiki kilichorahisishwa kufuatilia maendeleo yako ya kujifunza kupitia kozi ya saa 20:
+Tumia kiolezo hiki kufuatilia maendeleo yako ya kujifunza:
 
-| Moduli | Tarehe ya Kukamilisha | Saa Zilizotumika | Mafunzo Muhimu |
+| Moduli | Tarehe ya Kukamilisha | Saa Zilizotumika | Mambo Muhimu Uliyopata |
 |--------|----------------|-------------|---------------|
-| Moduli 0: Utangulizi wa EdgeAI | | | |
-| Moduli 1: Misingi ya EdgeAI | | | |
-| Moduli 2: Misingi ya SLM | | | |
-| Moduli 3: Utekelezaji wa SLM | | | |
-| Moduli 4: Uboreshaji wa Mfano | | | |
-| Moduli 5: SLMOps | | | |
-| Moduli 6: Wakala wa AI | | | |
-| Moduli 7: Zana za Maendeleo | | | |
+| Moduli ya 0: Utangulizi wa EdgeAI | | | |
+| Moduli ya 1: Misingi ya EdgeAI | | | |
+| Moduli ya 2: Misingi ya SLM | | | |
+| Moduli ya 3: Usambazaji wa SLM | | | |
+| Moduli ya 4: Uboreshaji wa Miundo | | | |
+| Moduli ya 5: SLMOps | | | |
+| Moduli ya 6: Mawakala wa AI | | | |
+| Moduli ya 7: Zana za Uendelezaji | | | |
 | Warsha: Kujifunza kwa Vitendo | | | |
-| Moduli 8: Seti ya Zana za Foundry Local | | | |
+| Moduli ya 8: Zana za Foundry Local | | | |
 | Mazoezi ya Vitendo | | | |
 | Mradi Mdogo | | | |
 
 ## Mawazo ya Miradi Midogo
 
-Fikiria kumaliza mojawapo ya miradi hii ili kufanya mazoezi ya dhana za EdgeAI (kila moja limepangwa kuchukua saa 2-4):
+Fikiria kukamilisha mojawapo ya miradi hii ili kufanya mazoezi ya dhana za EdgeAI (kila mmoja umeundwa kuchukua saa 2-4):
 
-### Miradi ya Waanzilishi (saa 2-3 kila moja)
-1. **Msaidizi wa Maandishi Edge**: Unda kifaa rahisi cha kukamilisha maandishi bila muunganisho ukitumia mfano mdogo wa lugha
-2. **Dashibodi ya Kulinganisha Mifano**: Jenga taswira ya msingi ya vipimo vya utendaji kwa SLMs tofauti
-3. **Jaribio la Uboreshaji**: Pima athari za viwango tofauti vya quantization kwa mfano huo huo wa msingi
+### Miradi ya Mwanzo (saa 2-3 kila mmoja)
+1. **Kisaidizi cha Maandishi cha Edge**: Unda zana rahisi ya kukamilisha maandishi bila intaneti kwa kutumia modeli ndogo ya lugha
+2. **Dashibodi ya Kulinganisha Miundo**: Tengeneza mwonekano rahisi wa vipimo vya utendaji katika SLM tofauti
+3. **Jaribio la Uboreshaji**: Pima athari za viwango tofauti vya uquantishaji kwenye modeli ileile ya msingi
 
-### Miradi ya Kati (saa 3-4 kila moja)
-4. **Mtiririko wa Zana za AI**: Tumia VS Code AI Toolkit kuboresha na kupeleka mfano kutoka mwanzo hadi mwisho
-5. **Programu ya Windows AI Foundry**: Tengeneza programu ya Windows ukitumia Phi Silica API na uboreshaji wa NPU
-6. **Utekelezaji Mtambuka**: Peleka mfano uleule ulioboreshwa kwenye Windows (OpenVINO) na simu (.NET MAUI)
-7. **Wakala wa Kupiga Simu za Kazi**: Jenga wakala wa AI yenye uwezo wa kupiga simu za kazi kwa mazingira ya Edge
+### Miradi ya Kiwango cha Kati (saa 3-4 kila mmoja)
+4. **Mtiririko wa Kazi wa AI Toolkit**: Tumia AI Toolkit ya VS Code kuboresha na kusambaza modeli kuanzia mwanzo hadi mwisho
+5. **Programu ya Windows AI Foundry**: Unda programu ya Windows kwa kutumia API ya Phi Silica na uboreshaji wa NPU
+6. **Usambazaji wa Majukwaa Mbalimbali**: Sambaza modeli ileile iliyoboreshwa kwenye Windows (OpenVINO) na vifaa vya mkononi (.NET MAUI)
+7. **Wakala wa Kuita Vitendaji**: Tengeneza wakala wa AI wenye uwezo wa kuita vitendaji kwa hali za edge
 
-### Miradi ya Uunganishaji wa Juu (saa 4-5 kila moja)
-8. **Mtiririko wa Uboreshaji wa OpenVINO**: Tekeleza uboreshaji kamili wa mfano ukitumia NNCF na zana za GenAI
-9. **Mtiririko wa SLMOps**: Tekeleza mzunguko kamili wa maisha ya mfano kutoka mafunzo hadi utekelezaji wa Edge
-10. **Mfumo wa Edge wa Mifano Mingi**: Peleka mifano mingi maalum inayoendana sokoni kwa vifaa vya Edge
-11. **Mfumo wa Uunganishaji wa MCP**: Jenga mfumo wa wakala ukitumia Protokoli ya Muktadha wa Mfano kwa mwingiliano wa zana
+### Miradi ya Ujumuishaji wa Kiwango cha Juu (saa 4-5 kila mmoja)
+8. **Mtiririko wa Uboreshaji wa OpenVINO**: Tekeleza uboreshaji kamili wa modeli kwa kutumia zana za NNCF na GenAI
+9. **Mtiririko wa SLMOps**: Tekeleza mzunguko kamili wa maisha ya modeli kuanzia mafunzo hadi usambazaji kwenye edge
+10. **Mfumo wa Miundo Mingi wa Edge**: Sambaza miundo mingi maalumu inayofanya kazi pamoja kwenye maunzi ya edge
+11. **Mfumo wa Ujumuishaji wa MCP**: Tengeneza mfumo wa mawakala kwa kutumia Model Context Protocol ili kuingiliana na zana
 
 ## Marejeleo
 
 - Microsoft Learn (Foundry Local)
   - Muhtasari: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
   - Anza: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
-  - Marejeleo ya CLI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
-  - Unganisha na SDK za inference: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-  - Jinsi ya Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
-  - Kuhamasisha mifano ya Hugging Face: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+  - Rejeleo la CLI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
+  - Unganisha na SDK za uendeshaji wa hitimisho: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Mwongozo wa Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Kompili modeli za Hugging Face: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 - Azure AI Foundry
   - Muhtasari: https://learn.microsoft.com/en-us/azure/ai-foundry/
-  - Wakala (muhtasari): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
-- Zana za Uboreshaji na Inference
+  - Mawakala (muhtasari): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Zana za Uboreshaji na Uendeshaji wa Hitimisho
   - Microsoft Olive (nyaraka): https://microsoft.github.io/Olive/
   - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
   - ONNX Runtime (kuanza): https://onnxruntime.ai/docs/get-started/with-python.html
-  - Muungano wa ONNX Runtime Olive: https://onnxruntime.ai/docs/performance/olive.html
+  - Ujumuishaji wa ONNX Runtime Olive: https://onnxruntime.ai/docs/performance/olive.html
   - OpenVINO (nyaraka): https://docs.openvino.ai/2025/index.html
   - Apple MLX (nyaraka): https://ml-explore.github.io/mlx/build/html/index.html
-- Mfumo wa Utekelezaji na Mifano
+- Miundo na Mifumo ya Usambazaji
   - Llama.cpp: https://github.com/ggml-ai/llama.cpp
   - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
   - vLLM (nyaraka): https://docs.vllm.ai/
-  - Ollama (kuanza haraka): https://github.com/ollama/ollama#get-started
-- Zana za Mtaalamu (Windows na VS Code)
-  - AI Toolkit kwa VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - Ollama (mwongozo wa kuanza haraka): https://github.com/ollama/ollama#get-started
+- Zana za Wasanidi (Windows na VS Code)
+  - AI Toolkit ya VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
   - Windows ML (muhtasari): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
-## Jumuiya ya Kujifunza
+## Jumuiya ya Wanafunzi
 
-Jiunge na majadiliano na uungane na wanafunzi wenzako:
-- Majadiliano ya GitHub kwenye [hazina ya EdgeAI kwa Waanzilishi](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- [Jumuiya ya Teknolojia Microsoft](https://techcommunity.microsoft.com/)
+Jiunge na majadiliano na uwasiliane na wanafunzi wengine:
+- Majadiliano ya GitHub kwenye hazina ya [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- [Jumuiya ya Microsoft Tech](https://techcommunity.microsoft.com/)
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
 ## Hitimisho
 
-EdgeAI ni mstari wa mbele wa utekelezaji wa akili bandia, ukileta uwezo mkubwa moja kwa moja kwa vifaa huku ukitafutia masuala ya muhimu kama faragha, ucheleweshaji, na muunganisho. Kozi hii ya saa 20 inakupa maarifa muhimu na ujuzi wa vitendo kuanza kutumia teknolojia za EdgeAI mara moja.
+EdgeAI huleta uwezo wa AI karibu zaidi na vifaa na huduma zinazoutumia. Mwongozo huu hukusaidia kujenga msingi, kufanya mazoezi kwa kutumia mifano teule, na kuchunguza mada za kina kwa kasi yako mwenyewe.
 
-Kozi hii imeandaliwa kwa kifupi na inaelekeza zaidi kwenye dhana muhimu, ikikuruhusu kupata utaalamu thabiti haraka bila kujitahidi sana kwa muda mrefu. Kumbuka kwamba mazoezi ya vitendo, hata na mifano rahisi, ni ufunguo wa kuimarisha kile ulichojifunza.
+Kozi hii imefanywa fupi kimakusudi na inalenga dhana muhimu zaidi, hivyo kukuwezesha kupata utaalamu muhimu haraka bila kuhitaji muda mwingi kupita kiasi. Kumbuka kwamba kufanya mazoezi kwa vitendo, hata kwa mifano rahisi, ndicho kiini cha kuimarisha yale uliyojifunza.
 
-Kila la heri katika kujifunza kwako!
+Furahia kujifunza!
 
 ---
 

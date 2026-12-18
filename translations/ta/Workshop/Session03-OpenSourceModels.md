@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS இல் இருந்து Windows ஹோஸ்ட் சேவையை எதிர்த்து மதிப்பீடு செய்யும்போது அமைக்கவும்:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## டெமோ ஓட்டம் (30 நிமிடங்கள்)
 
@@ -53,8 +52,8 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
@@ -64,11 +63,11 @@ foundry cache list
 ### 2. இயக்கவும் & விரைவான சோதனை (5 நிமிடங்கள்)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
 
 ### 3. மதிப்பீட்டு ஸ்கிரிப்ட் (8 நிமிடங்கள்)
@@ -87,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -163,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 எல்லா இலக்கு மாடல்களும் தோன்ற வேண்டும் மற்றும் ஒரு சோதனை உரையாடல் கோரிக்கைக்கு பதிலளிக்க வேண்டும்.
@@ -221,9 +220,9 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | சிக்கல் | காரணம் | தீர்வு |
 |-------|-------|-----|
-| OOM on mistral-7b | போதுமான RAM/GPU இல்லை | பிற மாடல்களை நிறுத்தவும்; சிறிய மாறுபாட்டை முயற்சிக்கவும் |
-| முதல் பதில் மெதுவாக | குளிர் ஏற்றுதல் | ஒரு காலாண்டு லேசான prompt ஐப் பயன்படுத்தி சூடாக வைத்திருங்கள் |
-| பதிவிறக்கம் தடைபடுகிறது | நெட்வொர்க் நிலைத்தன்மை | மீண்டும் முயற்சிக்கவும்; பிக்அவர்களுக்கு முன் பதிவிறக்கவும் |
+| mistral-7b-v0.2 இல் நினைவகப் பற்றாக்குறை | போதிய RAM இல்லை/GPU | மற்ற மாடல்களை நிறுத்துங்கள்; சிறிய மாறுபாட்டை முயற்சிக்கவும் |
+| முதல் பதில் மெதுவாக உள்ளது | குளிர்நிலை ஏற்றம் | குறிப்பிட்ட இடைவெளியில் இலகுவான கட்டளையை வழங்கி இயக்கத்தில் வைத்திருக்கவும் |
+| பதிவிறக்கம் தடைபடுகிறது | நெட்வொர்க் நிலையற்ற தன்மை | மீண்டும் முயற்சிக்கவும்; குறைந்த பயன்பாட்டு நேரத்தில் முன்கூட்டியே பெறவும் |
 
 ## குறிப்புகள்
 
@@ -274,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**குறிப்பு**:  
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சிக்கிறோம், ஆனால் தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கக்கூடும் என்பதை கவனத்தில் கொள்ளவும். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

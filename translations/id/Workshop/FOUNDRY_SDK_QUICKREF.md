@@ -1,10 +1,13 @@
-# Foundry Local SDK - Referensi Cepat
+# Referensi Singkat Foundry Local SDK
+
+Contoh-contoh ini ditujukan untuk Foundry Local Python SDK 2.5.0. Produk ini telah tersedia secara umum, tetapi PyPI
+mengklasifikasikan paket Python ini sebagai Alpha; CLI Foundry Local masih dalam Pratinjau.
 
 ## Instalasi
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Manajemen Layanan
+## Pengelolaan Layanan
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
 ## Pola Penggunaan Dasar
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Utils (Disederhanakan)
+## Utilitas Workshop (Disederhanakan)
 
 ```python
 from workshop_utils import chat_once
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## Alias Model Umum
 
-| Alias | Ukuran | Terbaik Untuk |
-|-------|--------|---------------|
-| `phi-4-mini` | ~4B | Umum, ringkasan |
-| `phi-3.5-mini` | ~3.5B | Kode, refactoring |
+| Alias | Ukuran | Cocok Untuk |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Obrolan ringan yang dapat dijalankan di CPU |
+| `phi-4-mini` | ~4B | Umum, peringkasan |
+| `phi-3.5-mini` | ~3.5B | Kode, refaktor |
 | `qwen2.5-0.5b` | ~0.5B | Klasifikasi cepat |
-| `qwen2.5-coder-0.5b` | ~0.5B | Generasi kode |
-| `gemma-2b` | ~2B | Penulisan kreatif |
+| `qwen2.5-coder-0.5b` | ~0.5B | Pembuatan kode |
+| `qwen3-1.7b` | 1.7B | Penulisan kreatif |
 
-## Penanganan Error
+## Penanganan Kesalahan
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
 ## Pemecahan Masalah
 
-### Error Koneksi
+### Kesalahan Koneksi
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Model Tidak Ditemukan
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Error Impor
+### Kesalahan Impor
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Lanjutan: Banyak Model
+## Lanjutan: Beberapa Model
 
 ```python
 from workshop_utils import get_client
@@ -195,12 +209,12 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Tips Performa
+## Kiat Performa
 
-1. **Cache Klien**: Gunakan kembali instance `FoundryLocalManager`
+1. **Simpan Klien ke Cache**: Gunakan kembali `FoundryLocalManager` instans
 2. **Permintaan Batch**: Proses beberapa prompt secara berurutan
 3. **Sesuaikan max_tokens**: Lebih rendah = respons lebih cepat
-4. **Pre-load Model**: Unduh sebelum digunakan di produksi
+4. **Muat Model Terlebih Dahulu**: Unduh sebelum digunakan di lingkungan produksi
 5. **Pantau Penggunaan**: Lacak token dengan `SHOW_USAGE=1`
 
 ## Sumber Daya
@@ -208,24 +222,23 @@ for alias, (client, model_id) in clients.items():
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Issues**: https://github.com/microsoft/Foundry-Local/issues
+- **Masalah**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**Panduan Cepat:**
+**Mulai Cepat:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

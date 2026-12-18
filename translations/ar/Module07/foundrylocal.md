@@ -1,15 +1,15 @@
-# Foundry Local على ويندوز وماك
+# Foundry Local على Windows وMac
 
-هذا الدليل يساعدك على تثبيت وتشغيل ودمج Microsoft Foundry Local على ويندوز وماك. جميع الخطوات والأوامر تم التحقق منها وفقًا لوثائق Microsoft Learn.
+يساعدك هذا الدليل على تثبيت Microsoft Foundry Local وتشغيله ودمجه على Windows وMac. جرى التحقق من جميع الخطوات والأوامر بالاستناد إلى مستندات Microsoft Learn.
 
 - البدء: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
-- الهندسة المعمارية: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
+- البنية: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - مرجع CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - دمج SDKs: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- تجميع نماذج HF (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- Windows AI: محلي مقابل السحابة: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- تجميع نماذج HF (إحضار نموذجك الخاص): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- ذكاء Windows الاصطناعي: محلي أم سحابي: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) التثبيت / الترقية على ويندوز
+## 1) التثبيت / الترقية على Windows
 
 - التثبيت:
 ```cmd
@@ -24,10 +24,10 @@ winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
      
-**التثبيت / ماك**
+**التثبيت / Mac**
 
-**MacOS**: 
-افتح نافذة الطرفية وقم بتشغيل الأمر التالي:
+**macOS**: 
+افتح طرفية وشغّل الأمر التالي:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
@@ -39,31 +39,33 @@ foundry --version
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - الخدمة:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
-- التخزين المؤقت:
+- ذاكرة التخزين المؤقت:
 ```cmd
 foundry cache --help
 foundry cache list
 ```
 
 ملاحظات:
-- الخدمة توفر واجهة REST API متوافقة مع OpenAI. يتم تخصيص منفذ نقطة النهاية ديناميكيًا؛ استخدم `foundry service status` لاكتشافه.
-- استخدم SDKs للراحة؛ فهي تتعامل مع اكتشاف نقطة النهاية تلقائيًا حيثما كان ذلك مدعومًا.
+- توفّر الخدمة واجهة REST API متوافقة مع OpenAI. يُخصَّص منفذ نقطة النهاية ديناميكيًا؛ استخدم `foundry server status` للتعرّف عليه.
+- استخدم SDKs لتسهيل العمل؛ فهي تتولى تلقائيًا اكتشاف نقطة النهاية حيثما كان ذلك مدعومًا.
+- في Foundry Local v2.5.0 على Windows، يُحلّ اسم النموذج المستعار small-chat `qwen3-0.6b` إلى `qwen3-0.6b-generic-cpu:4`. استخدم الاسم المستعار مع CLI ومعرّف المتغير الذي تم حله في الطلبات المتوافقة مع OpenAI. تعتمد إدخالات الكتالوج والمتغيرات القابلة للاستخدام على الجهاز والأجهزة وتوفّر الكتالوج؛ فتحقق من `foundry model list` على الجهاز المستهدف.
+- راجع [ملاحظات إصدار Foundry Local v2.5.0](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [أدلة البدء السريع لـ SDK في v2.5.0](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md)و [مرجع SDK الحالي](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
 ## 3) اكتشاف نقطة النهاية المحلية (منفذ ديناميكي)
 
-يقوم Foundry Local بتخصيص منفذ ديناميكي في كل مرة يتم فيها بدء الخدمة:
+يعيّن Foundry Local منفذًا ديناميكيًا في كل مرة تبدأ فيها الخدمة:
 ```cmd
-foundry service status
+foundry server status
 ```
-استخدم `http://localhost:<PORT>` المبلغ عنه كـ `base_url` مع المسارات المتوافقة مع OpenAI (على سبيل المثال، `/v1/chat/completions`).
+استخدم القيمة المُبلّغ عنها `http://localhost:<PORT>` بوصفها `base_url` مع المسارات المتوافقة مع OpenAI (على سبيل المثال، `/v1/chat/completions`).
 
 ## 4) اختبار سريع عبر OpenAI Python SDK
 
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -81,17 +83,17 @@ print(resp.choices[0].message.content)
 PY
 ```
 المراجع:
-- دمج SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- تكامل SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) استخدم النموذج الخاص بك (تجميع باستخدام Olive)
+## 5) إحضار نموذجك الخاص (التجميع باستخدام Olive)
 
-إذا كنت بحاجة إلى نموذج غير موجود في الكتالوج، قم بتجميعه إلى ONNX لـ Foundry Local باستخدام Olive.
+إذا كنت بحاجة إلى نموذج غير موجود في الكتالوج، فجمّعه إلى ONNX لاستخدامه مع Foundry Local باستخدام Olive.
 
-التدفق العام (راجع الوثائق للخطوات):
+تدفق العمل عالي المستوى (راجع الوثائق لمعرفة الخطوات):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 الوثائق:
 - تجميع BYOM: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
@@ -100,30 +102,32 @@ foundry model run llama-3.2 --verbose
 
 - تحقق من حالة الخدمة والسجلات:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- مسح أو نقل التخزين المؤقت:
+- امسح ذاكرة التخزين المؤقت أو انقلها:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- التحديث إلى أحدث معاينة:
+- حدّث إلى أحدث إصدار معاينة:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) تجربة المطورين على ويندوز
+## 7) مواضيع ذات صلة بتجربة مطوري Windows
 
-- خيارات الذكاء الاصطناعي المحلي مقابل السحابة على ويندوز، بما في ذلك Foundry Local وWindows ML:
+- خيارات الذكاء الاصطناعي المحلي والسحابي على Windows، بما فيها Foundry Local وWindows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- أدوات الذكاء الاصطناعي في VS Code مع Foundry Local (استخدم `foundry service status` للحصول على عنوان URL لنقطة نهاية الدردشة):
+- مجموعة أدوات الذكاء الاصطناعي في VS Code مع Foundry Local (استخدم `foundry server status` للحصول على عنوان URL لنقطة نهاية الدردشة):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[المطور التالي على ويندوز](./windowdeveloper.md)
+[مطور Windows التالي](./windowdeveloper.md)
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

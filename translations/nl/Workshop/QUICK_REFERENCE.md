@@ -1,15 +1,15 @@
-# Workshop Voorbeelden - Snel Referentiekaart
+# Workshopvoorbeelden - beknopte referentiekaart
 
 **Laatst bijgewerkt**: 8 oktober 2025
 
 ---
 
-## 🚀 Snelle Start
+## 🚀 Snel aan de slag
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,18 +21,18 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 Overzicht Voorbeelden
+## 📂 Overzicht van voorbeelden
 
 | Sessie | Voorbeeld | Doel | Tijd |
-|--------|-----------|------|------|
-| 01 | `chat_bootstrap.py` | Basis chat + streaming | ~30s |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Eenvoudige chat + streaming | ~30s |
 | 02 | `rag_pipeline.py` | RAG met embeddings | ~45s |
-| 02 | `rag_eval_ragas.py` | RAG evaluatie | ~60s |
-| 03 | `benchmark_oss_models.py` | Model benchmarking | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Multi-agent systeem | ~60s |
-| 06 | `models_router.py` | Intent routing | ~45s |
-| 06 | `models_pipeline.py` | Multi-stap pipeline | ~60s |
+| 02 | `rag_eval_ragas.py` | RAG-evaluatie | ~60s |
+| 03 | `benchmark_oss_models.py` | Modelbenchmarking | ~2m |
+| 04 | `model_compare.py` | SLM versus LLM | ~45s |
+| 05 | `agents_orchestrator.py` | Multi-agentsysteem | ~60s |
+| 06 | `models_router.py` | Intentieroutering | ~45s |
+| 06 | `models_pipeline.py` | Pipeline met meerdere stappen | ~60s |
 
 ---
 
@@ -41,32 +41,35 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### Essentieel
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### Sessie-specifiek
+### Sessiespecifiek
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Validatie & Testen
+## ✅ Validatie en testen
 
 ```bash
 # Validate syntax and imports
@@ -98,17 +101,17 @@ python scripts/test_samples.py --verbose
 ### Verbindingsfout
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Importfout
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
@@ -117,16 +120,16 @@ pip install -r Workshop/requirements.txt
 ### Model niet gevonden
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Trage prestaties
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,9 +137,9 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 Veelvoorkomende Patronen
+## 📖 Veelgebruikte patronen
 
-### Basis Chat
+### Eenvoudige chat
 ```python
 from workshop_utils import chat_once
 
@@ -164,7 +167,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -183,60 +186,61 @@ for chunk in stream:
 
 ---
 
-## 📊 Modelselectie
+## 📊 Model kiezen
 
-| Model | Grootte | Beste voor | Snelheid |
-|-------|---------|------------|----------|
+| Model | Grootte | Geschikt voor | Snelheid |
+|-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | Snelle classificatie | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Snelle code generatie | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Creatief schrijven | ⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0.5B | Snel code genereren | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1.7B | Creatief schrijven | ⚡⚡ |
 | `phi-3.5-mini` | 3.5B | Code, refactoring | ⚡⚡ |
-| `phi-4-mini` | 4B | Algemeen, samenvatting | ⚡⚡ |
-| `qwen2.5-7b` | 7B | Complexe redenering | ⚡ |
+| `qwen3-0.6b` | 0.6B | Algemeen, samenvatten | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Algemeen, samenvatten | ⚡⚡ |
+| `qwen2.5-7b` | 7B | Complex redeneren | ⚡ |
 
 ---
 
 ## 🔗 Bronnen
 
-- **SDK Documentatie**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Snelle Referentie**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **SDK-documentatie**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Snelle referentie**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Tips
 
-1. **Cache clients**: `workshop_utils` cachet voor je
-2. **Gebruik kleinere modellen**: Begin met `qwen2.5-0.5b` voor testen
-3. **Schakel gebruiksstatistieken in**: Stel `SHOW_USAGE=1` in om tokens bij te houden
+1. **Clients cachen**: `workshop_utils` cacht voor je
+2. **Gebruik kleinere modellen**: Begin met `qwen3-0.6b` om te testen
+3. **Gebruiksstatistieken inschakelen**: Stel `SHOW_USAGE=1` in om tokens bij te houden
 4. **Batchverwerking**: Verwerk meerdere prompts achter elkaar
-5. **Verlaag max_tokens**: Vermindert latentie voor snelle reacties
+5. **Verlaag max_tokens**: Verlaagt de latentie voor snelle reacties
 
 ---
 
-## 🎯 Voorbeeld Workflows
+## 🎯 Voorbeeldworkflows
 
-### Test Alles
+### Test alles
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Benchmark Modellen
+### Modellen benchmarken
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG Pipeline
+### RAG-pipeline
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Multi-Agent Systeem
+### Multi-agentsysteem
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Snelle Hulp**: Voer een voorbeeld uit met `--help` vanuit de `samples` map of bekijk de docstring:
+**Snelle hulp**: Voer elk voorbeeld uit met `--help` uit de `samples` map of controleer de docstring:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Alle voorbeelden bijgewerkt in oktober 2025 met Foundry Local SDK best practices** ✨
+**Alle voorbeelden zijn in oktober 2025 bijgewerkt met best practices voor de Foundry Local SDK ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

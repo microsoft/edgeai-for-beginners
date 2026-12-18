@@ -2,18 +2,20 @@
 
 ## Turvalisus
 
-Microsoft võtab oma tarkvaratoodete ja -teenuste turvalisust tõsiselt, mis
-hõlmab ka kõiki meie GitHubi organisatsioonide lähtekoodireposiite.
+Microsoft suhtub oma tarkvaratoodete ja -teenuste turvalisusse tõsiselt, mis
+hõlmab kõiki meie GitHubi organisatsioonide lähtekoodihoidlaid.
 
-**Palun ärge teatage turvahaavatavustest avalike GitHubi probleemide kaudu.**
+**Palun ärge teatage turvanõrkustest avalike GitHubi probleemide kaudu.**
 
-Turvateavituste teabe, asukohtade, kontaktandmete ja poliitikate kohta
-vaadake Microsofti repositooriumide uusimaid juhiseid aadressil
+Turvanõrkustest teatamise teabe, asukohtade, kontaktandmete ja eeskirjade kohta,
+vaadake Microsofti hoidlate uusimaid juhiseid aadressil
 [https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

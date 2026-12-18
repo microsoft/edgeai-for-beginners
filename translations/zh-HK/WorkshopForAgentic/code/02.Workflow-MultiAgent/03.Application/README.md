@@ -10,22 +10,21 @@ python podcast_app.py
 
 ## 工作流程
 
-1. **歡迎** - 應用程式向用戶問好
-2. **主題輸入** - 用戶提供播客主題
-3. **搜尋代理** - 搜尋相關資訊
-4. **生成腳本代理** - 創建播客腳本
-5. **審核** - 用戶審核並批准/拒絕腳本
-6. **保存** - 批准的腳本保存至 `podcast.md`
+1. <strong>歡迎</strong> - 應用程式向用戶問候
+2. <strong>輸入主題</strong> - 用戶提供播客主題
+3. <strong>搜尋代理程式</strong> - 搜尋相關資料
+4. <strong>產生腳本代理程式</strong> - 撰寫播客腳本
+5. <strong>審閱</strong> - 用戶審閱並批准/拒絕腳本
+6. <strong>儲存</strong> - 已批准的腳本會儲存至 `podcast.txt`
 
 ## 需求
 
-- Python 3.12+
-- agent_framework
-- 來自 02.WorkflowDevUI 的所有依賴項
+- Python 3.11+，以及套件清單載於 `code/Installations/requirements.txt`
+- 工作坊 README 中所述的 Ollama 模型及環境設定
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件乃使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件之母語版本應被視為權威來源。對於重要資訊，建議聘請專業人工翻譯。我們不對因使用此翻譯而產生的任何誤解或誤釋承擔責任。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

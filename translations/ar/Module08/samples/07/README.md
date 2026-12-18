@@ -1,15 +1,15 @@
-# نموذج Foundry Local كواجهة برمجية API
+# عينة Foundry Local كواجهة API
 
-يُظهر هذا النموذج كيفية استخدام Microsoft Foundry Local كخدمة REST API دون الاعتماد على OpenAI SDK. يوضح أنماط التكامل المباشر عبر HTTP للحصول على أقصى قدر من التحكم والتخصيص.
+تستخدم هذه العينة حزمة Python SDK للإصدار 2 من Foundry Local لتحميل نماذج الكتالوج وبدء خدمة HTTP الاختيارية، ثم تعرض أنماط التكامل المباشر عبر HTTP.
 
 ## نظرة عامة
 
-استنادًا إلى أنماط Microsoft الرسمية لـ Foundry Local، يقدم هذا النموذج:
-- تكامل مباشر مع واجهة REST API باستخدام FoundryLocalManager
-- تنفيذ مخصص لعميل HTTP
-- إدارة النماذج ومراقبة الحالة الصحية
-- معالجة الاستجابات المتدفقة وغير المتدفقة
-- معالجة الأخطاء وآليات إعادة المحاولة الجاهزة للإنتاج
+استنادًا إلى أنماط Foundry Local الرسمية من Microsoft، توفر هذه العينة ما يلي:
+- تكاملًا مباشرًا مع REST API باستخدام FoundryLocalManager
+- تنفيذًا مخصصًا لعميل HTTP
+- إدارة النماذج ومراقبة سلامة الخدمة
+- التعامل مع الاستجابات المتدفقة وغير المتدفقة
+- معالجة أخطاء ومنطق إعادة محاولة جاهزان للإنتاج
 
 ## المتطلبات الأساسية
 
@@ -19,12 +19,13 @@
    winget install Microsoft.FoundryLocal
    ```
 
-2. **اعتماديات Python**
+2. **تبعيات Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   استخدم Python من الإصدار 3.11 إلى 3.13 مع متطلبات Module08 المشتركة.
 
-## الهيكلية
+## البنية
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -39,54 +40,53 @@
 ## الميزات الرئيسية
 
 ### 1. **التكامل المباشر عبر HTTP**
-- استدعاءات REST API خالصة دون الاعتماد على SDK
-- مصادقة مخصصة ورؤوس الطلبات
-- التحكم الكامل في معالجة الطلبات والاستجابات
+- استدعاءات REST API خالصة دون تبعيات SDK
+- مصادقة وترويسات مخصصة
+- تحكم كامل في معالجة/الطلبات والاستجابات
 
 ### 2. **إدارة النماذج**
-- تحميل وتفريغ النماذج ديناميكيًا
-- مراقبة الحالة الصحية وإجراء الفحوصات
+- تحميل النماذج وإلغاء تحميلها ديناميكيًا
+- مراقبة سلامة الخدمة والتحقق من الحالة
 - جمع مقاييس الأداء
 
-### 3. **أنماط الإنتاج**
-- آليات إعادة المحاولة مع التراجع الأسي
-- قاطع الدائرة لتحمل الأخطاء
-- تسجيل شامل ومراقبة دقيقة
+### 3. **أنماط جاهزة للإنتاج**
+- آليات إعادة المحاولة مع تراجع أسي
+- قاطع دائرة لتحمل الأعطال
+- تسجيل ومراقبة شاملان
 
-### 4. **معالجة استجابات مرنة**
+### 4. **معالجة مرنة للاستجابات**
 - استجابات متدفقة للتطبيقات في الوقت الفعلي
-- معالجة دفعات للسيناريوهات ذات الإنتاجية العالية
-- تحليل وتحقق مخصص للاستجابات
+- معالجة دفعية للسيناريوهات ذات معدل النقل العالي
+- تحليل الاستجابات والتحقق منها بصورة مخصصة
 
 ## أمثلة الاستخدام
 
-### التكامل الأساسي مع API
+### تكامل API أساسي
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### التكامل المتدفق
+### تكامل البث
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### مراقبة الحالة الصحية
+### مراقبة سلامة الخدمة
 ```python
 # Check service health
 health = await client.health_check()
@@ -95,7 +95,7 @@ print(f"Active Models: {health.loaded_models}")
 print(f"Memory Usage: {health.memory_usage}")
 ```
 
-## هيكل الملفات
+## بنية الملفات
 
 ```
 07/
@@ -113,19 +113,19 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## تكامل Microsoft Foundry Local
+## التكامل مع Microsoft Foundry Local
 
-يتبع هذا النموذج الأنماط الرسمية لـ Microsoft:
+تتبع هذه العينة نمط Python SDK للإصدار 2.5.0 من Foundry Local:
 
-1. **تكامل SDK**: يستخدم `FoundryLocalManager` لإدارة الخدمة
-2. **نقاط النهاية REST**: استدعاءات مباشرة إلى `/v1/chat/completions` ونقاط أخرى
-3. **المصادقة**: التعامل الصحيح مع مفاتيح API للخدمات المحلية
-4. **إدارة النماذج**: إدراج الكتالوج، التنزيل، وأنماط التحميل
-5. **معالجة الأخطاء**: رموز الأخطاء والاستجابات الموصى بها من Microsoft
+1. **تكامل SDK**: يهيّئ `Configuration` ويستخدم `FoundryLocalManager` المثيل الوحيد
+2. **نقاط نهاية REST**: استدعاءات مباشرة إلى `/v1/chat/completions` ونقاط النهاية الأخرى
+3. **المصادقة**: يستخدم قيمة مفتاح API الخاص بالخدمة المحلية `none`
+4. **إدارة النماذج**: البحث في الكتالوج والتنزيل والتحميل وإلغاء التحميل عبر مقابض النماذج
+5. **معالجة الأخطاء**: رموز الأخطاء والاستجابات التي توصي بها Microsoft
 
-## البدء
+## بدء الاستخدام
 
-1. **تثبيت الاعتماديات**
+1. **تثبيت التبعيات**
    ```bash
    pip install -r requirements.txt
    ```
@@ -135,7 +135,7 @@ print(f"Memory Usage: {health.memory_usage}")
    python examples/basic_usage.py
    ```
 
-3. **تجربة التكامل المتدفق**
+3. **تجربة البث**
    ```bash
    python examples/streaming.py
    ```
@@ -145,70 +145,66 @@ print(f"Memory Usage: {health.memory_usage}")
    python examples/production.py
    ```
 
-## التكوين
+## الإعدادات
 
 متغيرات البيئة للتخصيص:
-- `FOUNDRY_MODEL`: النموذج الافتراضي للاستخدام (الافتراضي: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: مهلة الطلب بالثواني (الافتراضي: 30)
-- `FOUNDRY_RETRIES`: عدد محاولات إعادة المحاولة (الافتراضي: 3)
-- `FOUNDRY_LOG_LEVEL`: مستوى التسجيل (الافتراضي: "INFO")
+- `FOUNDRY_MODEL`: النموذج الافتراضي المراد استخدامه (القيمة الافتراضية: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: مهلة الطلب بالثواني (القيمة الافتراضية: 30)
+- `FOUNDRY_RETRIES`: عدد محاولات إعادة المحاولة (القيمة الافتراضية: 3)
+- `FOUNDRY_LOG_LEVEL`: مستوى التسجيل (القيمة الافتراضية: "INFO")
 
 ## أفضل الممارسات
 
-1. **إدارة الاتصال**: إعادة استخدام اتصالات HTTP لتحسين الأداء
-2. **معالجة الأخطاء**: تنفيذ منطق إعادة المحاولة مع التراجع الأسي
-3. **مراقبة الموارد**: تتبع استخدام ذاكرة النموذج والأداء
-4. **الأمان**: استخدام المصادقة المناسبة حتى للخدمات المحلية
-5. **الاختبار**: تضمين اختبارات الوحدة والاختبارات التكاملية
+1. **إدارة الاتصالات**: أعِد استخدام اتصالات HTTP لتحسين الأداء
+2. **معالجة الأخطاء**: نفّذ منطقًا مناسبًا لإعادة المحاولة مع تراجع أسي
+3. **مراقبة الموارد**: تابع استخدام ذاكرة النموذج وأداءه
+4. **الأمان**: استخدم المصادقة المناسبة حتى مع الخدمات المحلية
+5. **الاختبار**: ضمّن اختبارات الوحدات واختبارات التكامل
 
 ## استكشاف الأخطاء وإصلاحها
 
 ### المشكلات الشائعة
 
-**الخدمة غير قيد التشغيل**
+**الخدمة لا تستجيب**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **مشكلات تحميل النموذج**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **أخطاء الاتصال**
-- تحقق من تشغيل Foundry Local على المنفذ الصحيح
+- تحقق من وجود الاسم المستعار للنموذج المحدد في كتالوج SDK
 - تحقق من إعدادات جدار الحماية
-- تأكد من وجود رؤوس المصادقة الصحيحة
+- تأكد من صحة ترويسات المصادقة
 
 ## تحسين الأداء
 
-1. **تجميع الاتصالات**: استخدام كائنات الجلسة للطلبات المتعددة
-2. **العمليات غير المتزامنة**: الاستفادة من asyncio للطلبات المتزامنة
-3. **التخزين المؤقت**: تخزين استجابات النموذج حيثما كان ذلك مناسبًا
-4. **المراقبة**: تتبع أوقات الاستجابة وضبط المهلات
+1. **تجميع الاتصالات**: استخدم كائنات الجلسات لإجراء طلبات متعددة
+2. **العمليات غير المتزامنة**: استفد من asyncio لإجراء طلبات متزامنة
+3. **التخزين المؤقت**: خزّن استجابات النموذج مؤقتًا عند الاقتضاء
+4. **المراقبة**: تابع أزمنة الاستجابة واضبط مهل الانتظار
 
-## نتائج التعلم
+## نواتج التعلم
 
-بعد إكمال هذا النموذج، ستفهم:
-- التكامل المباشر مع REST API لـ Foundry Local
+بعد إكمال هذه العينة، ستفهم ما يلي:
+- التكامل المباشر مع REST API باستخدام Foundry Local
 - أنماط تنفيذ عميل HTTP مخصص
-- معالجة الأخطاء والمراقبة الجاهزة للإنتاج
-- هيكلية خدمة Microsoft Foundry Local
-- تقنيات تحسين الأداء لخدمات الذكاء الاصطناعي المحلية
+- معالجة الأخطاء والمراقبة الجاهزتان للإنتاج
+- بنية خدمة Microsoft Foundry Local
+- تقنيات تحسين أداء خدمات الذكاء الاصطناعي المحلية
 
 ## الخطوات التالية
 
-- استكشاف النموذج 08: تطبيق الدردشة لنظام Windows 11
-- تجربة النموذج 09: تنسيق الوكلاء المتعددين
-- تعلم النموذج 10: Foundry Local كتكامل أدوات
+- استكشف العينة 08: تطبيق دردشة Windows 11
+- جرّب العينة 09: تنسيق الوكلاء المتعددين
+- تعرّف على العينة 10: تكامل Foundry Local كأدوات
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -10,7 +10,7 @@ Ta vodnik vas bo popeljal skozi ključne koncepte, orodja in dobre prakse za uč
 
 ## Pregled
 
-AI orodjarna za Visual Studio Code je zmogljiva razširitev, ki poenostavlja razvoj agentov in kreacijo AI aplikacij. Orodjarna nudi obsežne zmogljivosti za raziskovanje, ocenjevanje in nameščanje AI modelov iz različnih ponudnikov—vključno z Anthropic, OpenAI, GitHub, Google—ter podpira lokalno izvajanje modelov z uporabo ONNX in Ollama.
+AI Toolkit for Visual Studio Code je zmogljiva razširitev, ki poenostavlja razvoj agentov in ustvarjanje aplikacij z umetno inteligenco. Orodje ponuja celovite možnosti za raziskovanje, vrednotenje in uvajanje modelov umetne inteligence ponudnikov, kot so Microsoft Foundry Models, Anthropic, OpenAI in Google, hkrati pa podpira lokalno izvajanje modelov z uporabo ONNX in Ollama.
 
 Kar AI orodjarno loči od drugih, je celosten pristop k celotnemu življenjskemu ciklu razvoja AI. V nasprotju s tradicionalnimi orodji, ki se osredotočajo na posamezne vidike, AI orodjarna zagotavlja integrirano okolje za odkrivanje modelov, eksperimentiranje, razvoj agentov, ocenjevanje in nameščanje—vse znotraj znanega okolja VS Code.
 
@@ -53,10 +53,10 @@ Ob koncu tega vodnika boste sposobni:
 ## Ključne funkcije za razvoj Edge AI
 
 ### 1. Katalog modelov in odkrivanje
-- **Podpora več ponudnikom**: Brskajte in dostopajte do AI modelov od Anthropic, OpenAI, GitHub, Google in drugih ponudnikov
-- **Lokalna integracija modelov**: Poenostavljeno odkrivanje ONNX in Ollama modelov za robno namestitev
-- **GitHub modeli**: Neposredna integracija z gostovanjem modelov na GitHub za poenostavljen dostop
-- **Primerjava modelov**: Primerjajte modele drug ob drugem za optimalno ravnovesje glede na omejitve robnih naprav
+- **Podpora več ponudnikom**: Brskajte po modelih umetne inteligence ponudnikov Microsoft Foundry Models, Anthropic, OpenAI, Google in drugih ter dostopajte do njih
+- **Integracija lokalnih modelov**: Poenostavljeno odkrivanje modelov ONNX in Ollama za uvedbo na robnih napravah
+- **Microsoft Foundry Models**: Povežite se z uvedenimi modeli prek končne točke projekta Foundry in ključa API ali z avtentikacijo Microsoft Entra
+- **Primerjava modelov**: Primerjajte modele enega ob drugem in poiščite optimalno ravnovesje glede na omejitve robnih naprav
 
 ### 2. Interaktivno igrišče
 - **Interaktivno testno okolje**: Hitro eksperimentiranje z zmogljivostmi modelov v nadzorovanem okolju
@@ -190,11 +190,11 @@ Namestite razširitev AI orodjarne neposredno iz Visual Studio Code Marketplace:
 - **Orodja za strojno pospeševanje**: CUDA, OpenVINO ali pospeševalniki specifičnih platform
 
 ### Začetna konfiguracija
-1. **Aktivacija razširitve**: Odprite VS Code in preverite, da je AI orodjarna vidna na vrstici aktivnosti
-2. **Nastavitev ponudnikov modelov**: Konfigurirajte dostop do GitHub, OpenAI, Anthropic ali drugih ponudnikov modelov
-3. **Lokalno okolje**: Nastavite Python okolje in namestite potrebne pakete
-4. **Pospeševanje strojne opreme**: Konfigurirajte pospeševanje GPU/NPU, če je na voljo
-5. **Integracija MCP**: Nastavite strežnike Model Context Protocol, če je potrebno
+1. **Aktivacija razširitve**: Odprite VS Code in preverite, ali se AI Toolkit prikaže v vrstici dejavnosti
+2. **Nastavitev ponudnika modelov**: Nastavite dostop do Microsoft Foundry Models, OpenAI, Anthropic ali drugih ponudnikov modelov
+3. **Lokalno okolje**: Nastavite okolje Python in namestite zahtevane pakete
+4. **Strojno pospeševanje**: Konfigurirajte GPU/Pospeševanje NPU, če je na voljo
+5. **Integracija MCP**: Po potrebi nastavite strežnike Model Context Protocol
 
 ### Kontrolni seznam začetne nastavitve
 - [ ] Razširitev AI orodjarne nameščena in aktivirana
@@ -208,20 +208,58 @@ Namestite razširitev AI orodjarne neposredno iz Visual Studio Code Marketplace:
 
 ### Hitri začetek
 
-Priporočamo začetek z modeli, gostovanimi na GitHub, za najbolj poenostavljeno izkušnjo:
+Microsoft Foundry Models je za ta vodnik priporočena pot za uporabo modelov v oblaku. GitHub Models je bil ukinjen 30. julija 2026, zato njegovo preizkusno okolje, katalog in inferenčni API niso več na voljo. Namesto tega uporabite končno točko projekta Foundry ter ključ API-ja ali preverjanje pristnosti Microsoft Entra.
 
-1. **Namestitev**: Sledite [namestitvenemu vodniku](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) za nastavitev AI orodjarne na vaši napravi
-2. **Odkrivanje modelov**: V drevesnem pogledu razširitve izberite **KATALOG > Models** za raziskovanje razpoložljivih modelov
-3. **GitHub modeli**: Začnite z modeli, gostovanimi na GitHub, za optimalno integracijo
-4. **Testiranje na igrališču**: Iz katere koli kartice modela izberite **Try in Playground** za začetek eksperimentiranja z zmogljivostmi modela
+1. **Namestitev**: Sledite [vodniku za namestitev](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) za nastavitev AI Toolkit v vaši napravi
+2. **Odkrivanje modelov**: V drevesnem pogledu razširitve izberite **KATALOG > Modeli** za raziskovanje razpoložljivih modelov
+3. **Povežite se s Foundry**: V pogledu klepeta izberite **Upravljanje jezikovnih modelov**, izberite **Dodaj modele** > **Azure**, ter vnesite končno točko projekta Foundry in ključ API, kot je opisano v vodniku za selitev.
+4. **Preizkušanje v Playgroundu**: Na kateri koli kartici modela izberite **Preizkusi v Playgroundu** za začetek preizkušanja zmogljivosti modela
+
+Končna točka projekta Foundry in končna točka vira, združljiva z OpenAI, sta različna URL-ja. Končna točka projekta je oblike `https://<resource>.services.ai.azure.com/api/projects/<project>` in se uporablja s SDK-jem za projekte Foundry. SDK OpenAI pa se poveže z `https://<resource>.openai.azure.com/openai/v1/`.
+
+Na primer, SDK za projekt Foundry lahko uporablja preverjanje pristnosti Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Za aplikacije, ki neposredno uporabljajo OpenAI SDK, nastavite `model` na ime uvedbe. Nastavite `AZURE_INFERENCE_CREDENTIAL` na ključ API-ja Foundry ali pa namesto tega uporabite ponudnika žetonov Microsoft Entra.
+
+**Pravilnik o pregledu uvedbe:** Ta pregled zahteva vsaj osem mesecev časovne rezerve od 12. decembra 2026. Uvedite samo točno določen model Microsoft Foundry z oznako GA/različico/ponudbo/in regijo, če uradni dokazi o življenjskem ciklu kažejo, da ne bo opuščen pred 12. avgustom 2027. Preverite aktualni [urnik umika modelov Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) in [razpoložljivost regij](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Datum umika po presečnem datumu ne dokazuje, da bo datum opustitve poznejši. Če viri ne dokazujejo zahtevanega časovnega obdobja, pustite uvedbo kot označbo mesta in ne trdite, da je skladna.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+To ohranja znani potek dela z OpenAI SDK: končna točka vira določa vir Foundry, spremenljivka okolja pa zagotavlja ključ, ter `model` poimenuje uvedbo. Za podrobnosti o selitvi glejte [Selitev z GitHub Models na Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Začnite uporabljati Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), ter [Selitev na OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Korak za korakom razvoj Edge AI
 
 #### Korak 1: Raziskovanje in izbor modela
-1. Odprite pogled AI orodjarne na vrstici aktivnosti VS Code
-2. Brskajte po katalogu modelov za modele, primerne za robno uvedbo
-3. Filtrirajte po ponudniku (GitHub, ONNX, Ollama) glede na vaše robne zahteve
-4. Uporabite **Try in Playground** za takojšnje testiranje zmogljivosti modela
+1. Odprite pogled AI Toolkit v vrstici dejavnosti VS Code
+2. V katalogu modelov poiščite modele, primerne za robno uvajanje
+3. Filtrirajte po ponudniku (Microsoft Foundry Models, ONNX, Ollama) glede na svoje zahteve za robno uvajanje
+4. Uporabite **Preizkusite v okolju Playground** za takojšnje preizkušanje zmogljivosti modela
 
 #### Korak 2: Razvoj agentov
 1. Uporabite **Graditelj pozivov (agentov)** za ustvarjanje agentov, optimiziranih za rob
@@ -260,8 +298,9 @@ Dokumentacija: Vodniki in vodiči za pomoč uporabnikom pri razumevanju funkcij 
 Predpogoji
 
 - Visual Studio Code
-- AI Toolkit za Visual Studio Code
-- GitHub token za osebni dostop z drobnim nadzorom (PAT)
+- AI Toolkit for Visual Studio Code
+- končna točka projekta Microsoft Foundry
+- ključ API-ja Foundry ali preverjanje pristnosti Microsoft Entra
 - Foundry Local
 
 ## Najboljše prakse za razvoj robne umetne inteligence
@@ -359,10 +398,15 @@ Predpogoji
 ## Viri in naslednji koraki
 
 ### Uradna dokumentacija
-- [Dokumentacija za razvijalce AI Toolkita](https://aka.ms/AIToolkit/doc)
+- [Dokumentacija za razvijalce kompleta orodij AI](https://aka.ms/AIToolkit/doc)
 - [Vodnik za namestitev in nastavitev](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [Dokumentacija za VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
-- [Dokumentacija Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
+- [Dokumentacija za inteligentne aplikacije VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Selitev z GitHub Models na Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Končne točke Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Urnik ukinitve modelov Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Selitev z Azure AI Inference SDK na OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Začnite uporabljati Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Protokol konteksta modela (MCP) Dokumentacija](https://modelcontextprotocol.io/)
 
 ### Skupnost in podpora
 - [GitHub repozitorij AI Toolkita](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +434,7 @@ Predpogoji
 
 ## Zaključek
 
-AI Toolkit za Visual Studio Code predstavlja celovito platformo za sodoben razvoj umetne inteligence, ki nudi poenostavljene zmogljivosti za razvoj agentov, kar je še posebej dragoceno za aplikacije robne AI. S širokim katalogom modelov, ki podpira ponudnike, kot so Anthropic, OpenAI, GitHub in Google, v kombinaciji s lokalnim izvajanjem prek ONNX in Ollama, orodje ponuja prilagodljivost, potrebno za različne scenarije robne namestitve.
+AI Toolkit for Visual Studio Code je celovita platforma za sodoben razvoj umetne inteligence, ki omogoča poenostavljen razvoj agentov, še posebej koristen za aplikacije Edge AI. S katalogom modelov, ki podpira ponudnike, kot so Microsoft Foundry Models, Anthropic, OpenAI in Google, ter možnostjo lokalnega izvajanja prek ONNX in Ollama, orodje ponuja prilagodljivost, potrebno za različne scenarije uvajanja na robu omrežja.
 
 Njegova moč je v integriranem pristopu — od odkrivanja modelov in eksperimentiranja v Playground do zahtevnega razvoja agentov s Prompt Builderjem, celovitih zmogljivosti ocenjevanja in brezhibne integracije orodij MCP. Za razvijalce robne AI to pomeni hitro prototipiranje in testiranje AI agentov pred robno namestitvijo, z možnostjo hitrega iteriranja in optimiziranja za okolja z omejenimi viri.
 

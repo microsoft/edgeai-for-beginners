@@ -1,805 +1,760 @@
-# EdgeAI za početnike: Planovi učenja i raspored studija
+# EdgeAI za početnike: putovi učenja i raspored učenja
 
-### Intenzivni plan učenja (1 tjedan)
+Tečaj obuhvaća uvod i module 01–08. Upotrijebite putove u nastavku kako biste
+odabrali slijed koji odgovara vašim ciljevima, a zatim odaberite povezane vježbe i
+primjere.
 
-| Dan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Dan 0 | Modul 0: Uvod u EdgeAI | 1-2 sata |
-| Dan 1 | Modul 1: Osnove EdgeAI-a | 3 sata |
-| Dan 2 | Modul 2: Osnove SLM-a | 3 sata |
-| Dan 3 | Modul 3: Implementacija SLM-a | 2 sata |
-| Dan 4-5 | Modul 4: Optimizacija modela (6 okvira) | 4 sata |
-| Dan 6 | Modul 5: SLMOps | 3 sata |
-| Dan 7 | Modul 6-7: AI agenti i alati za razvoj | 4 sata |
-| Dan 8 | Modul 8: Foundry Local Toolkit (moderna implementacija) | 1 sat |
-
-### Intenzivni plan učenja (2 tjedna)
-
-| Dan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Dan 1-2 | Modul 1: Osnove EdgeAI-a | 3 sata |
-| Dan 3-4 | Modul 2: Osnove SLM-a | 3 sata |
-| Dan 5-6 | Modul 3: Implementacija SLM-a | 2 sata |
-| Dan 7-8 | Modul 4: Optimizacija modela | 4 sata |
-| Dan 9-10 | Modul 5: SLMOps | 3 sata |
-| Dan 11-12 | Modul 6: AI agenti | 2 sata |
-| Dan 13-14 | Modul 7: Alati za razvoj | 3 sata |
-
-### Djelomično učenje (4 tjedna)
-
-| Tjedan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Tjedan 1 | Modul 1-2: Osnove i temelji SLM-a | 6 sati |
-| Tjedan 2 | Modul 3-4: Implementacija i optimizacija | 6 sati |
-| Tjedan 3 | Modul 5-6: SLMOps i AI agenti | 5 sati |
-| Tjedan 4 | Modul 7: Alati za razvoj i integraciju | 3 sata |
-
-| Dan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Dan 0 | Modul 0: Uvod u EdgeAI | 1-2 sata |
-| Dan 1-2 | Modul 1: Osnove EdgeAI-a | 3 sata |
-| Dan 3-4 | Modul 2: Osnove SLM-a | 3 sata |
-| Dan 5-6 | Modul 3: Implementacija SLM-a | 2 sata |
-| Dan 7-8 | Modul 4: Optimizacija modela | 4 sata |
-| Dan 9-10 | Modul 5: SLMOps | 3 sata |
-| Dan 11-12 | Modul 6: Sustavi SLM agenata | 2 sata |
-| Dan 13-14 | Modul 7: Primjeri implementacije EdgeAI-a | 2 sata |
-
-| Modul | Datum završetka | Utrošeno vrijeme | Ključni zaključci |
-|--------|----------------|-------------|--------------|
-| Modul 0: Uvod u EdgeAI | | | |
-| Modul 1: Osnove EdgeAI-a | | | |
-| Modul 2: Osnove SLM-a | | | |
-| Modul 3: Implementacija SLM-a | | | |
-| Modul 4: Optimizacija modela (6 okvira) | | | |
-| Modul 5: SLMOps | | | |
-| Modul 6: Sustavi SLM agenata | | | |
-| Modul 7: Primjeri implementacije EdgeAI-a | | | |
-| Praktične vježbe | | | |
-| Mini-projekt | | | |
-
-### Djelomično učenje (4 tjedna)
-
-| Tjedan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Tjedan 1 | Modul 1-2: Osnove i temelji SLM-a | 6 sati |
-| Tjedan 2 | Modul 3-4: Implementacija i optimizacija | 6 sati |
-| Tjedan 3 | Modul 5-6: SLMOps i AI agenti | 5 sati |
-| Tjedan 4 | Modul 7: Alati za razvoj i integraciju | 3 sata |
+U repozitoriju nije utvrđeno jedno provjereno ukupno trajanje. Module08 navodi
+procjene trajanja odjeljaka, no neki odjeljci ponovno koriste iste primjere. Te
+procjene smatrajte smjernicama za svaki odjeljak, a ne vremenom potrebnim za jedinstven
+tečaj od početka do kraja.
 
 ## Uvod
 
-Dobrodošli u vodič za učenje EdgeAI-a za početnike! Ovaj dokument osmišljen je kako bi vam pomogao da učinkovito pratite materijale te maksimalno iskoristite svoje iskustvo učenja. Pruža strukturirane planove učenja, predložene rasporede studija, sažetke ključnih koncepata i dodatne resurse za produbljivanje vašeg razumijevanja tehnologija EdgeAI-a.
+Dobro došli u vodič za učenje EdgeAI-ja za početnike! Ovaj je dokument osmišljen kako bi vam pomogao učinkovito se snalaziti u materijalima tečaja i maksimalno iskoristiti iskustvo učenja. Sadrži strukturirane putove učenja, predložene rasporede, sažetke ključnih pojmova i dodatne izvore za produbljivanje razumijevanja tehnologija umjetne inteligencije na rubu mreže.
 
-Ovo je sažeti tečaj od 20 sati koji pruža osnovno znanje o EdgeAI-u u vremenski učinkovitom formatu, idealan za zaposlene profesionalce i studente koji žele brzo steći praktične vještine u ovom rastućem području.
+Ovaj vodič upotrijebite za planiranje učenja, a ne kao tečaj fiksnog trajanja. Potrebno
+vrijeme ovisi o tome koje module, neobavezne primjere i vježbe
+dovršite.
 
 ## Pregled tečaja
 
-Tečaj je organiziran u osam sveobuhvatnih modula:
+Tečaj započinje uvodom, nakon kojeg slijedi osam modula:
 
-0. **Uvod u EdgeAI** - Osnove i kontekst s industrijskim primjenama i ciljevima učenja  
-1. **Osnove EdgeAI-a i transformacija** - Razumijevanje osnovnih koncepata i tehnoloških promjena  
-2. **Temelji malih jezičnih modela (SLM)** - Istraživanje različitih obitelji SLM-a i njihovih arhitektura  
-3. **Implementacija malih jezičnih modela** - Provedba praktičnih strategija implementacije  
-4. **Pretvorba formata modela i kvantizacija** - Napredna optimizacija s 6 okvira, uključujući OpenVINO  
-5. **SLMOps - Operacije malih jezičnih modela** - Upravljanje životnim ciklusom proizvodnje i implementacije  
-6. **Sustavi SLM agenata** - AI agenti, pozivanje funkcija i protokol konteksta modela  
-7. **Primjeri implementacije EdgeAI-a** - AI alatni set, razvoj za Windows i implementacije specifične za platformu  
-8. **Microsoft Foundry Local – Kompletan alat za razvoj** - Lokalno usmjeren razvoj s hibridnom integracijom Azurea (Modul 08)
+0. **Uvod u EdgeAI** - Osnove i kontekst s industrijskim primjenama i ciljevima učenja
+1. **Osnove EdgeAI-ja i transformacija** - Razumijevanje temeljnih koncepata i tehnoloških promjena
+2. **Osnove malih jezičnih modela** - Istraživanje različitih obitelji SLM-ova i njihovih arhitektura
+3. **Implementacija malih jezičnih modela** - Primjena praktičnih strategija implementacije
+4. **Pretvorba formata modela i kvantizacija** - Napredna optimizacija pomoću 6 okvira, uključujući OpenVINO
+5. **SLMOps – operacije s malim jezičnim modelima** - Upravljanje životnim ciklusom u produkciji i implementacija
+6. **Agentski sustavi SLM-ova** - Agenti umjetne inteligencije, pozivanje funkcija i Model Context Protocol
+7. **Primjeri implementacije EdgeAI-ja** - AI Toolkit, razvoj za Windows i implementacije specifične za platformu
+8. **Microsoft Foundry Local – cjelovit skup alata za razvojne inženjere** - Razvoj s prednošću lokalnog rada i hibridnom integracijom s Azureom (Modul 08)
 
-## Kako koristiti ovaj vodič za učenje
+## Kako se služiti ovim vodičem za učenje
 
-- **Progresivno učenje**: Slijedite module redoslijedom za najkoherentnije iskustvo učenja  
-- **Provjere znanja**: Koristite pitanja za samoprocjenu nakon svakog odjeljka  
-- **Praktična primjena**: Dovršite predložene vježbe za učvršćivanje teorijskih koncepata  
-- **Dodatni resursi**: Istražite dodatne materijale za teme koje vas najviše zanimaju  
+- **Postupno učenje**: Prođite module redom za najkoherentnije iskustvo učenja
+- **Provjera znanja**: Nakon svakog odjeljka odgovorite na pitanja za samoprocjenu
+- **Praktični rad**: Izvršite predložene vježbe kako biste učvrstili teorijske koncepte
+- **Dodatni resursi**: Istražite dodatne materijale o temama koje vas najviše zanimaju
 
-## Preporuke za raspored studija
+## Preporuke za raspored učenja
 
-### Intenzivni plan učenja (1 tjedan)
+### Intenzivni put učenja
 
-| Dan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Dan 0 | Modul 0: Uvod u EdgeAI | 1-2 sata |
-| Dan 1-2 | Modul 1: Osnove EdgeAI-a | 6 sati |
-| Dan 3-4 | Modul 2: Temelji SLM-a | 8 sati |
-| Dan 5 | Modul 3: Implementacija SLM-a | 3 sata |
-| Dan 6 | Modul 8: Foundry Local Toolkit | 3 sata |
+Prođite uvod i module 01–08 redom. Usredotočite se na ciljeve učenja svakog
+modula, a zatim odaberite vježbe koje odgovaraju vašem
+iskustvu i dostupnom okruženju.
 
-### Djelomično učenje (3 tjedna)
+### Put učenja uz skraćeno radno vrijeme
 
-| Tjedan | Fokus | Procijenjeno vrijeme |
-|------|-------|------------------|
-| Tjedan 1 | Modul 0: Uvod + Modul 1: Osnove EdgeAI-a | 7-9 sati |
-| Tjedan 2 | Modul 2: Temelji SLM-a | 7-8 sati |
-| Tjedan 3 | Modul 3: Implementacija SLM-a (3h) + Modul 8: Foundry Local Toolkit (2-3h) | 5-6 sati |
+| Blok učenja | Fokus |
+|-------------|-------|
+| 1 | Moduli 01–02: osnove umjetne inteligencije na rubu mreže i obitelji SLM-ova |
+| 2 | Moduli 03–04: lokalna i oblačna implementacija te optimizacija modela |
+| 3 | Moduli 05–07: SLMOps, agenti umjetne inteligencije i implementacija na platformama |
+| 4 | Modul 08: primjeri za Foundry Local i neobavezne napredne teme |
 
 ## Modul 0: Uvod u EdgeAI
 
 ### Ključni ciljevi učenja
 
-- Razumjeti što je EdgeAI i zašto je važan u današnjem tehnološkom okruženju  
-- Identificirati glavne industrije transformirane EdgeAI-em i njihove specifične primjene  
-- Shvatiti prednosti malih jezičnih modela (SLM) za implementaciju na rubu  
-- Postaviti jasna očekivanja učenja i ishode za cijeli tečaj  
-- Prepoznati karijerne prilike i potrebne vještine u području EdgeAI-a  
+- Shvatiti što je umjetna inteligencija na rubu mreže i zašto je važna u današnjem tehnološkom okruženju
+- Prepoznati glavne industrije koje je umjetna inteligencija na rubu mreže preobrazila i njihove konkretne slučajeve primjene
+- Razumjeti prednosti malih jezičnih modela (SLM-ova) za implementaciju na rubu mreže
+- Postaviti jasna očekivanja i ishode učenja za cijeli tečaj
+- Prepoznati mogućnosti za razvoj karijere i potrebne vještine u području umjetne inteligencije na rubu mreže
 
-### Fokus područja studija
+### Područja fokusa u učenju
 
-#### Odjeljak 1: Paradigma i definicija EdgeAI-a
-- **Prioritetni koncepti**:  
-  - EdgeAI vs. tradicionalna obrada u oblaku  
-  - Konvergencija hardvera, optimizacije modela i poslovnih zahtjeva  
-  - Implementacija AI-a u stvarnom vremenu, uz očuvanje privatnosti i smanjenje troškova  
+#### Odjeljak 1: paradigma i definicija umjetne inteligencije na rubu mreže
+- **Prioritetni pojmovi**: 
+  - Umjetna inteligencija na rubu mreže nasuprot tradicionalnoj obradi umjetne inteligencije u oblaku
+  - Prožimanje hardvera, optimizacije modela i poslovnih zahtjeva
+  - Implementacija umjetne inteligencije u stvarnom vremenu koja čuva privatnost i isplativa je
 
-#### Odjeljak 2: Industrijske primjene
-- **Prioritetni koncepti**:  
-  - Proizvodnja i Industrija 4.0: Prediktivno održavanje i kontrola kvalitete  
-  - Zdravstvo: Dijagnostičko snimanje i praćenje pacijenata  
-  - Autonomni sustavi: Vozila bez vozača i transport  
-  - Pametni gradovi: Upravljanje prometom i javna sigurnost  
-  - Potrošačka tehnologija: Pametni telefoni, nosivi uređaji i pametni domovi  
+#### Odjeljak 2: primjene u industriji
+- **Prioritetni pojmovi**: 
+  - Proizvodnja i Industrija 4.0: prediktivno održavanje i kontrola kvalitete
+  - Zdravstvo: dijagnostičko snimanje i praćenje pacijenata
+  - Autonomni sustavi: samovozeća vozila i promet
+  - Pametni gradovi: upravljanje prometom i javna sigurnost
+  - Potrošačka tehnologija: pametni telefoni, nosivi uređaji i pametni domovi
 
-#### Odjeljak 3: Temelji malih jezičnih modela
-- **Prioritetni koncepti**:  
-  - Karakteristike SLM-a i usporedbe performansi  
-  - Učinkovitost parametara naspram kompromisa u sposobnostima  
-  - Ograničenja implementacije na rubu i strategije optimizacije  
+#### Odjeljak 3: osnove malih jezičnih modela
+- **Prioritetni pojmovi**: 
+  - Značajke SLM-ova i usporedbe performansi
+  - Kompromisi između učinkovitosti parametara i mogućnosti
+  - Ograničenja implementacije na rubu mreže i strategije optimizacije
 
-#### Odjeljak 4: Okvir učenja i karijerni put
-- **Prioritetni koncepti**:  
-  - Arhitektura tečaja i pristup progresivnom usvajanju znanja  
-  - Tehničke vještine i ciljevi praktične primjene  
-  - Prilike za napredovanje u karijeri i industrijske primjene  
+#### Odjeljak 4: okvir učenja i put karijere
+- **Prioritetni pojmovi**: 
+  - Arhitektura tečaja i pristup postupnom svladavanju gradiva
+  - Tehničke vještine i ciljevi praktične implementacije
+  - Mogućnosti napredovanja u karijeri i primjene u industriji
 
 ### Pitanja za samoprocjenu
 
-1. Koja su tri glavna tehnološka trenda koja su omogućila EdgeAI?  
-2. Usporedite prednosti i izazove EdgeAI-a u odnosu na AI temeljen na oblaku.  
-3. Navedite tri industrije u kojima EdgeAI pruža ključnu poslovnu vrijednost i objasnite zašto.  
-4. Kako mali jezični modeli čine EdgeAI praktičnim za stvarnu primjenu?  
-5. Koje ključne tehničke vještine ćete razviti tijekom ovog tečaja?  
-6. Opišite četverofazni pristup učenju koji se koristi u ovom tečaju.  
+1. Koja su tri glavna tehnološka trenda omogućila umjetnu inteligenciju na rubu mreže?
+2. Usporedite prednosti i izazove umjetne inteligencije na rubu mreže s umjetnom inteligencijom u oblaku.
+3. Navedite tri industrije u kojima umjetna inteligencija na rubu mreže donosi ključnu poslovnu vrijednost i objasnite zašto.
+4. Kako mali jezični modeli omogućuju praktičnu primjenu umjetne inteligencije na rubu mreže u stvarnom svijetu?
+5. Koje ćete ključne tehničke vještine razviti tijekom ovog tečaja?
+6. Opišite četverofazni pristup učenju koji se primjenjuje u ovom tečaju.
 
 ### Praktične vježbe
 
-1. **Istraživanje industrije**: Odaberite jednu industrijsku primjenu i istražite stvarnu implementaciju EdgeAI-a (30 minuta)  
-2. **Istraživanje modela**: Pregledajte dostupne male jezične modele na Hugging Faceu i usporedite njihove parametre i sposobnosti (30 minuta)  
-3. **Planiranje učenja**: Pregledajte strukturu cijelog tečaja i izradite svoj osobni raspored učenja (15 minuta)  
+1. **Istraživanje industrije**: Odaberite primjenu u jednoj industriji i istražite implementaciju umjetne inteligencije na rubu mreže u stvarnom svijetu (30 minuta)
+2. **Istraživanje modela**: Pregledajte dostupne male jezične modele na Hugging Faceu i usporedite njihov broj parametara i mogućnosti (30 minuta)
+3. **Planiranje učenja**: Pregledajte cjelokupnu strukturu tečaja i izradite osobni raspored učenja (15 minuta)
 
 ### Dodatni materijali
 
-- [Pregled tržišta EdgeAI-a - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)  
-- [Pregled malih jezičnih modela - Hugging Face](https://huggingface.co/blog/small-language-models)  
-- [Osnove rubnog računalstva](https://www.edgecomputing.org/)  
+- [Pregled tržišta umjetne inteligencije na rubu mreže – McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [Pregled malih jezičnih modela – Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Zaklada za rubno računalstvo](https://www.edgecomputing.org/)
 
-## Modul 1: Osnove EdgeAI-a i transformacija
+## Modul 1: osnove EdgeAI-ja i transformacija
 
 ### Ključni ciljevi učenja
 
-- Razumjeti razlike između AI-a temeljenog na oblaku i AI-a temeljenog na rubu  
-- Ovladati osnovnim tehnikama optimizacije za okruženja s ograničenim resursima  
-- Analizirati stvarne primjene EdgeAI tehnologija  
-- Postaviti razvojno okruženje za EdgeAI projekte  
+- Razumjeti razlike između umjetne inteligencije u oblaku i umjetne inteligencije na rubu mreže
+- Usvojiti temeljne tehnike optimizacije za okruženja s ograničenim resursima
+- Analizirati primjene tehnologija EdgeAI-ja u stvarnom svijetu
+- Postaviti razvojno okruženje za projekte EdgeAI-ja
 
-### Fokus područja studija
+### Područja fokusa u učenju
 
-#### Odjeljak 1: Osnove EdgeAI-a
-- **Prioritetni koncepti**:  
-  - Paradigme računalstva na rubu naspram oblaku  
-  - Tehnike kvantizacije modela  
-  - Opcije hardverske akceleracije (NPU, GPU, CPU)  
-  - Prednosti privatnosti i sigurnosti  
+#### Odjeljak 1: osnove EdgeAI-ja
+- **Prioritetni pojmovi**: 
+  - Paradigme rubnog računalstva i računalstva u oblaku
+  - Tehnike kvantizacije modela
+  - Mogućnosti hardverskog ubrzavanja (NPU-ovi, GPU-ovi, CPU-ovi)
+  - Prednosti za privatnost i sigurnost
 
-- **Dodatni materijali**:  
-  - [TensorFlow Lite dokumentacija](https://www.tensorflow.org/lite)  
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)  
-  - [Edge Impulse dokumentacija](https://docs.edgeimpulse.com)  
+- **Dodatni materijali**:
+  - [Dokumentacija za TensorFlow Lite](https://www.tensorflow.org/lite)
+  - [GitHub za ONNX Runtime](https://github.com/microsoft/onnxruntime)
+  - [Dokumentacija za Edge Impulse](https://docs.edgeimpulse.com)
 
-#### Odjeljak 2: Studije slučaja iz stvarnog svijeta
-- **Prioritetni koncepti**:  
-  - Ekosustav modela Microsoft Phi & Mu  
-  - Praktične implementacije u industrijama  
-  - Razmatranja implementacije  
+#### Odjeljak 2: studije slučaja iz stvarnog svijeta
+- **Prioritetni pojmovi**: 
+  - Ekosustav modela Microsoft Phi i Mu
+  - Praktične implementacije u različitim industrijama
+  - Razmatranja pri implementaciji
 
-#### Odjeljak 3: Praktični vodič za implementaciju
-- **Prioritetni koncepti**:  
-  - Postavljanje razvojnog okruženja  
-  - Alati za kvantizaciju i optimizaciju  
-  - Metode procjene implementacija EdgeAI-a  
+#### Odjeljak 3: praktični vodič za implementaciju
+- **Prioritetni pojmovi**: 
+  - Postavljanje razvojnog okruženja
+  - Alati za kvantizaciju i optimizaciju
+  - Metode procjene implementacija EdgeAI-ja
 
-#### Odjeljak 4: Hardver za implementaciju na rubu
-- **Prioritetni koncepti**:  
-  - Usporedbe hardverskih platformi  
-  - Strategije optimizacije za specifičan hardver  
-  - Razmatranja implementacije  
+#### Odjeljak 4: hardver za implementaciju na rubu mreže
+- **Prioritetni pojmovi**: 
+  - Usporedbe hardverskih platformi
+  - Strategije optimizacije za određeni hardver
+  - Razmatranja pri implementaciji
 
 ### Pitanja za samoprocjenu
 
-1. Usporedite i kontrastirajte AI temeljen na oblaku s implementacijama AI-a na rubu.  
-2. Objasnite tri ključne tehnike za optimizaciju modela za implementaciju na rubu.  
-3. Koje su primarne prednosti pokretanja AI modela na rubu?  
-4. Opišite proces kvantizacije modela i kako utječe na performanse.  
-5. Objasnite kako različiti hardverski akceleratori (NPU, GPU, CPU) utječu na implementaciju EdgeAI-a.  
+1. Usporedite i suprotstavite implementacije umjetne inteligencije u oblaku i na rubu mreže.
+2. Objasnite tri ključne tehnike optimizacije modela za implementaciju na rubu mreže.
+3. Koje su glavne prednosti pokretanja modela umjetne inteligencije na rubu mreže?
+4. Opišite postupak kvantizacije modela i njezin utjecaj na performanse.
+5. Objasnite kako različiti hardverski akceleratori (NPU-ovi, GPU-ovi, CPU-ovi) utječu na implementaciju EdgeAI-ja.
 
 ### Praktične vježbe
 
-1. **Brzo postavljanje okruženja**: Konfigurirajte minimalno razvojno okruženje s osnovnim paketima (30 minuta)  
-2. **Istraživanje modela**: Preuzmite i pregledajte unaprijed trenirani mali jezični model (1 sat)  
-3. **Osnovna kvantizacija**: Isprobajte jednostavnu kvantizaciju na malom modelu (1 sat)  
+1. **Brzo postavljanje okruženja**: Konfigurirajte minimalno razvojno okruženje s osnovnim paketima (30 minuta)
+2. **Istraživanje modela**: Preuzmite i proučite unaprijed trenirani mali jezični model (1 sat)
+3. **Osnovna kvantizacija**: Isprobajte jednostavnu kvantizaciju na malom modelu (1 sat)
 
-## Modul 2: Temelji malih jezičnih modela
+## Modul 2: osnove malih jezičnih modela
 
 ### Ključni ciljevi učenja
 
-- Razumjeti arhitektonska načela različitih obitelji SLM-a  
-- Usporediti sposobnosti modela na različitim razinama parametara  
-- Procijeniti modele na temelju učinkovitosti, sposobnosti i zahtjeva implementacije  
-- Prepoznati odgovarajuće primjene za različite obitelji modela  
+- Razumjeti arhitektonska načela različitih obitelji SLM-ova
+- Usporediti mogućnosti modela s različitim brojem parametara
+- Procijeniti modele prema učinkovitosti, mogućnostima i zahtjevima implementacije
+- Prepoznati prikladne slučajeve primjene za različite obitelji modela
 
-### Fokus područja studija
+### Područja fokusa u učenju
 
-#### Odjeljak 1: Obitelj modela Microsoft Phi
-- **Prioritetni koncepti**:  
-  - Evolucija filozofije dizajna  
-  - Arhitektura usmjerena na učinkovitost  
-  - Specijalizirane sposobnosti  
+#### Odjeljak 1: obitelj modela Microsoft Phi
+- **Prioritetni pojmovi**: 
+  - Razvoj filozofije dizajna
+  - Arhitektura kojoj je učinkovitost na prvom mjestu
+  - Specijalizirane mogućnosti
 
-#### Odjeljak 2: Obitelj Qwen
-- **Prioritetni koncepti**:  
-  - Doprinosi otvorenog koda  
-  - Opcije skalabilne implementacije  
-  - Napredna arhitektura za zaključivanje  
+#### Odjeljak 2: obitelj Qwen
+- **Prioritetni pojmovi**: 
+  - Doprinosi otvorenog koda
+  - Prilagodljive mogućnosti implementacije
+  - Napredna arhitektura zaključivanja
 
-#### Odjeljak 3: Obitelj Gemma
-- **Prioritetni koncepti**:  
-  - Inovacija vođena istraživanjem  
-  - Multimodalne sposobnosti  
-  - Optimizacija za mobilne uređaje  
+#### Odjeljak 3: obitelj Gemma
+- **Prioritetni pojmovi**: 
+  - Inovacije utemeljene na istraživanju
+  - Multimodalne mogućnosti
+  - Optimizacija za mobilne uređaje
 
-#### Odjeljak 4: Obitelj BitNET
-- **Prioritetni koncepti**:  
-  - Tehnologija kvantizacije s 1 bitom  
-  - Okvir za optimizaciju inferencije  
-  - Razmatranja održivosti  
+#### Odjeljak 4: obitelj BitNET
+- **Prioritetni pojmovi**: 
+  - Tehnologija kvantizacije od 1 bita
+  - Okvir za optimizaciju izvođenja zaključivanja
+  - Razmatranja održivosti
 
-#### Odjeljak 5: Model Microsoft Mu
-- **Prioritetni koncepti**:  
-  - Arhitektura usmjerena na uređaje  
-  - Integracija sustava s Windowsom  
-  - Operacija uz očuvanje privatnosti  
+#### Odjeljak 5: model Microsoft Mu
+- **Prioritetni pojmovi**: 
+  - Arhitektura kojoj je uređaj na prvom mjestu
+  - Integracija sustava sa sustavom Windows
+  - Rad uz očuvanje privatnosti
 
 #### Odjeljak 6: Phi-Silica
-- **Prioritetni koncepti**:  
-  - Arhitektura optimizirana za NPU  
-  - Metrike performansi  
-  - Integracija za razvojne programere  
+- **Prioritetni pojmovi**: 
+  - Arhitektura optimizirana za NPU
+  - Pokazatelji performansi
+  - Integracija za razvojne inženjere
 
 ### Pitanja za samoprocjenu
 
-1. Usporedite arhitektonske pristupe obitelji modela Phi i Qwen.  
-2. Objasnite kako se tehnologija kvantizacije BitNET-a razlikuje od tradicionalne kvantizacije.  
-3. Koje su jedinstvene prednosti Mu modela za integraciju s Windowsom?
-4. Opišite kako Phi-Silica koristi NPU hardver za optimizaciju performansi.
+1. Usporedite arhitektonske pristupe obitelji modela Phi i Qwen.
+2. Objasnite po čemu se tehnologija kvantizacije BitNET-a razlikuje od tradicionalne kvantizacije.
+3. Koje su jedinstvene prednosti modela Mu za integraciju sa sustavom Windows?
+4. Opišite kako Phi-Silica koristi hardver NPU-a za optimizaciju performansi.
 5. Koja bi obitelj modela bila najprikladnija za mobilnu aplikaciju s ograničenom povezivošću i zašto?
 
 ### Praktične vježbe
 
-1. **Usporedba modela**: Brzi benchmark dvaju različitih SLM modela (1 sat)
-2. **Jednostavno generiranje teksta**: Osnovna implementacija generiranja teksta s malim modelom (1 sat)
-3. **Brza optimizacija**: Primjena jedne tehnike optimizacije za poboljšanje brzine inferencije (1 sat)
+1. **Usporedba modela**: Brzo usporedno testiranje dvaju različitih SLM-ova (1 sat)
+2. **Jednostavno generiranje teksta**: Osnovna implementacija generiranja teksta malim modelom (1 sat)
+3. **Brza optimizacija**: Primijenite jednu tehniku optimizacije kako biste ubrzali izvođenje zaključivanja (1 sat)
 
-## Modul 3: Implementacija malih jezičnih modela
+## Modul 3: implementacija malih jezičnih modela
 
 ### Ključni ciljevi učenja
 
-- Odabir odgovarajućih modela na temelju ograničenja implementacije
-- Ovladavanje tehnikama optimizacije za različite scenarije implementacije
-- Implementacija SLM-ova u lokalnim i cloud okruženjima
-- Dizajniranje konfiguracija spremnih za proizvodnju za EdgeAI aplikacije
+- Odabrati prikladne modele na temelju ograničenja implementacije
+- Usvojiti tehnike optimizacije za različite scenarije implementacije
+- Implementirati SLM-ove u lokalnim okruženjima i u oblaku
+- Osmisliti konfiguracije spremne za produkciju za aplikacije EdgeAI-ja
 
-### Fokus područja za učenje
+### Područja fokusa u učenju
 
-#### Sekcija 1: Napredno učenje SLM-a
-- **Prioritetni koncepti**: 
+#### Odjeljak 1: napredno učenje o SLM-ovima
+- **Prioritetni pojmovi**: 
   - Okvir za klasifikaciju parametara
   - Napredne tehnike optimizacije
   - Strategije nabave modela
 
-#### Sekcija 2: Implementacija u lokalnom okruženju
-- **Prioritetni koncepti**: 
-  - Implementacija na Ollama platformi
+#### Odjeljak 2: implementacija u lokalnom okruženju
+- **Prioritetni pojmovi**: 
+  - Implementacija platforme Ollama
   - Lokalna rješenja Microsoft Foundry
-  - Komparativna analiza okvira
+  - Usporedna analiza okvira
 
-#### Sekcija 3: Kontejnerizirana implementacija u oblaku
-- **Prioritetni koncepti**: 
-  - vLLM za inferenciju visokih performansi
+#### Odjeljak 3: implementacija u oblaku s kontejnerima
+- **Prioritetni pojmovi**: 
+  - Visokoučinkovito izvođenje zaključivanja s vLLM-om
   - Orkestracija kontejnera
-  - Implementacija ONNX Runtime-a
+  - Implementacija ONNX Runtimea
 
 ### Pitanja za samoprocjenu
 
-1. Koje faktore treba uzeti u obzir pri odabiru između lokalne i cloud implementacije?
-2. Usporedite Ollama i Microsoft Foundry Local kao opcije implementacije.
-3. Objasnite prednosti kontejnerizacije za implementaciju SLM-a.
-4. Koje su ključne metrike performansi koje treba pratiti za SLM implementiran na rubu?
-5. Opišite cjelokupni tijek implementacije od odabira modela do proizvodne primjene.
+1. Koje čimbenike treba uzeti u obzir pri odabiru između lokalne implementacije i implementacije u oblaku?
+2. Usporedite Ollamu i Microsoft Foundry Local kao mogućnosti implementacije.
+3. Objasnite prednosti kontejnerizacije za implementaciju SLM-ova.
+4. Koje su ključne metrike performansi koje treba pratiti za SLM implementiran na rubu mreže?
+5. Opišite cjelovit tijek rada implementacije, od odabira modela do produkcijske primjene.
 
 ### Praktične vježbe
 
-1. **Osnovna lokalna implementacija**: Implementirajte jednostavan SLM koristeći Ollama (1 sat)
-2. **Provjera performansi**: Provedite brzi benchmark na implementiranom modelu (30 minuta)
-3. **Jednostavna integracija**: Kreirajte minimalnu aplikaciju koja koristi implementirani model (1 sat)
+1. **Osnovna lokalna implementacija**: Implementirajte jednostavan SLM pomoću Ollame (1 sat)
+2. **Provjera performansi**: Brzo usporedno testirajte implementirani model (30 minuta)
+3. **Jednostavna integracija**: Izradite minimalnu aplikaciju koja upotrebljava implementirani model (1 sat)
 
-## Modul 4: Konverzija formata modela i kvantizacija
+## Modul 4: pretvorba formata modela i kvantizacija
 
 ### Ključni ciljevi učenja
 
-- Ovladavanje naprednim tehnikama kvantizacije od 1-bitne do 8-bitne preciznosti
-- Razumijevanje strategija konverzije formata (GGUF, ONNX)
-- Implementacija optimizacije kroz šest okvira (Llama.cpp, Olive, OpenVINO, MLX, sinteza tijeka rada)
-- Implementacija optimiziranih modela za proizvodna rubna okruženja na Intel, Apple i cross-platform hardveru
+- Usvojiti napredne tehnike kvantizacije s preciznošću od 1 do 8 bita
+- Razumjeti strategije pretvorbe formata (GGUF, ONNX)
+- Primijeniti optimizaciju u šest okvira (Llama.cpp, Olive, OpenVINO, MLX, sinteza tijeka rada)
+- Implementirati optimizirane modele u produkcijskim okruženjima na rubu mreže na hardveru Intel, Apple i više platformi
 
-### Fokus područja za učenje
+### Područja fokusa u učenju
 
-#### Sekcija 1: Osnove kvantizacije
-- **Prioritetni koncepti**: 
+#### Odjeljak 1: osnove kvantizacije
+- **Prioritetni pojmovi**: 
   - Okvir za klasifikaciju preciznosti
-  - Kompromis između performansi i točnosti
+  - Kompromisi između performansi i točnosti
   - Optimizacija memorijskog otiska
 
-#### Sekcija 2: Implementacija Llama.cpp
-- **Prioritetni koncepti**: 
+#### Odjeljak 2: implementacija Llama.cpp
+- **Prioritetni pojmovi**: 
   - Implementacija na više platformi
-  - Optimizacija GGUF formata
-  - Tehnike ubrzanja hardvera
+  - Optimizacija formata GGUF
+  - Tehnike hardverskog ubrzavanja
 
-#### Sekcija 3: Microsoft Olive Suite
-- **Prioritetni koncepti**: 
+#### Skup alata Microsoft Olive
+- **Prioritetni pojmovi**: 
   - Optimizacija prilagođena hardveru
   - Implementacija na razini poduzeća
-  - Automatizirani tijekovi optimizacije
+  - Automatizirani tijekovi rada za optimizaciju
 
-#### Sekcija 4: OpenVINO Toolkit
-- **Prioritetni koncepti**: 
-  - Optimizacija za Intel hardver
+#### Odjeljak 4: skup alata OpenVINO
+- **Prioritetni pojmovi**: 
+  - Optimizacija za hardver Intel
   - Okvir za kompresiju neuronskih mreža (NNCF)
-  - Implementacija inferencije na više platformi
-  - OpenVINO GenAI za implementaciju LLM-a
+  - Implementacija zaključivanja na više platformi
+  - OpenVINO GenAI za implementaciju LLM-ova
 
-#### Sekcija 5: Apple MLX Framework
-- **Prioritetni koncepti**: 
+#### Odjeljak 5: okvir Apple MLX
+- **Prioritetni pojmovi**: 
   - Optimizacija za Apple Silicon
-  - Arhitektura unificirane memorije
-  - LoRA mogućnosti za fino podešavanje
+  - Arhitektura objedinjene memorije
+  - Mogućnosti finog podešavanja LoRA-om
 
-#### Sekcija 6: Sinteza tijeka rada za razvoj Edge AI-a
-- **Prioritetni koncepti**: 
-  - Unificirana arhitektura tijeka rada
-  - Stabla odluka za odabir okvira
-  - Validacija spremnosti za proizvodnju
-  - Strategije za buduću održivost
+#### Odjeljak 6: sinteza tijeka rada razvoja umjetne inteligencije na rubu mreže
+- **Prioritetni pojmovi**: 
+  - Objedinjena arhitektura tijeka rada
+  - Stabla odlučivanja za odabir okvira
+  - Provjera spremnosti za produkciju
+  - Strategije za buduću prilagodljivost
 
 ### Pitanja za samoprocjenu
 
-1. Usporedite strategije kvantizacije na različitim razinama preciznosti (1-bitna do 8-bitna).
-2. Objasnite prednosti GGUF formata za implementaciju na rubu.
-3. Kako optimizacija prilagođena hardveru u Microsoft Olive poboljšava učinkovitost implementacije?
+1. Usporedite strategije kvantizacije na različitim razinama preciznosti (od 1 do 8 bita).
+2. Objasnite prednosti formata GGUF za implementaciju na rubu mreže.
+3. Kako optimizacija prilagođena hardveru u Microsoft Oliveu poboljšava učinkovitost implementacije?
 4. Koje su ključne prednosti NNCF-a u OpenVINO-u za kompresiju modela?
-5. Opišite kako Apple MLX koristi arhitekturu unificirane memorije za optimizaciju.
-6. Kako sinteza tijeka rada pomaže u odabiru optimalnih okvira za optimizaciju?
+5. Opišite kako Apple MLX koristi arhitekturu objedinjene memorije za optimizaciju.
+6. Kako sinteza tijeka rada pomaže pri odabiru optimalnih okvira za optimizaciju?
 
 ### Praktične vježbe
 
 1. **Kvantizacija modela**: Primijenite različite razine kvantizacije na model i usporedite rezultate (1 sat)
-2. **Optimizacija OpenVINO-a**: Koristite NNCF za kompresiju modela za Intel hardver (1 sat)
-3. **Usporedba okvira**: Testirajte isti model na tri različita okvira za optimizaciju (1 sat)
-4. **Benchmarking performansi**: Mjerite utjecaj optimizacije na brzinu inferencije i korištenje memorije (1 sat)
+2. **Optimizacija OpenVINO-a**: Upotrijebite NNCF za kompresiju modela za hardver Intel (1 sat)
+3. **Usporedba okvira**: Testirajte isti model u tri različita okvira za optimizaciju (1 sat)
+4. **Testiranje performansi**: Izmjerite utjecaj optimizacije na brzinu zaključivanja i potrošnju memorije (1 sat)
 
-## Modul 5: SLMOps - Operacije malih jezičnih modela
+## Modul 5&#58; SLMOps – operacije s malim jezičnim modelima
 
-### Ključni ciljevi učenja
+### Ključni ishodi učenja
 
-- Razumijevanje principa upravljanja životnim ciklusom SLMOps-a
-- Ovladavanje tehnikama distilacije i finog podešavanja za implementaciju na rubu
-- Implementacija strategija proizvodne implementacije s praćenjem
-- Izgradnja operacija i tijekova održavanja SLM-a na razini poduzeća
+- Razumjeti načela upravljanja životnim ciklusom SLMOps&#45;a
+- Ovladati tehnikama destilacije i finog podešavanja za implementaciju na rubu mreže
+- Implementirati strategije produkcijske implementacije uz nadzor
+- Izgraditi tijekove rada za operacije i održavanje SLM&#45;ova na razini poduzeća
 
-### Fokus područja za učenje
+### Područja za proučavanje
 
-#### Sekcija 1: Uvod u SLMOps
-- **Prioritetni koncepti**: 
-  - Paradigmatska promjena SLMOps-a u AI operacijama
-  - Arhitektura usmjerena na troškovnu učinkovitost i privatnost
-  - Strateški poslovni utjecaj i konkurentske prednosti
+#### Odjeljak 1&#58; Uvod u SLMOps
+- **Prioritetni pojmovi**: 
+  - Promjena paradigme SLMOps&#45;a u operacijama umjetne inteligencije
+  - Isplativost i arhitektura usmjerena na privatnost
+  - Strateški poslovni učinak i konkurentske prednosti
 
-#### Sekcija 2: Distilacija modela
-- **Prioritetni koncepti**: 
+#### Odjeljak 2&#58; Destilacija modela
+- **Prioritetni pojmovi**: 
   - Tehnike prijenosa znanja
-  - Implementacija procesa distilacije u dvije faze
-  - Tijekovi distilacije u Azure ML-u
+  - Implementacija dvostupanjskog postupka destilacije
+  - Tijekovi rada za destilaciju u Azure ML&#45;u
 
-#### Sekcija 3: Strategije finog podešavanja
-- **Prioritetni koncepti**: 
-  - Fino podešavanje uz učinkovito korištenje parametara (PEFT)
+#### Odjeljak 3&#58; Strategije finog podešavanja
+- **Prioritetni pojmovi**: 
+  - Učinkovito fino podešavanje parametara (PEFT)
   - Napredne metode LoRA i QLoRA
-  - Trening s više adaptera i optimizacija hiperparametara
+  - Treniranje s više adaptera i optimizacija hiperparametara
 
-#### Sekcija 4: Proizvodna implementacija
-- **Prioritetni koncepti**: 
-  - Konverzija i kvantizacija modela za proizvodnju
+#### Odjeljak 4&#58; Produkcijska implementacija
+- **Prioritetni pojmovi**: 
+  - Pretvorba i kvantizacija modela za produkciju
   - Konfiguracija implementacije Foundry Local
-  - Benchmarking performansi i validacija kvalitete
+  - Testiranje performansi i provjera kvalitete
 
 ### Pitanja za samoprocjenu
 
-1. Kako se SLMOps razlikuje od tradicionalnog MLOps-a?
-2. Objasnite prednosti distilacije modela za implementaciju na rubu.
-3. Koji su ključni faktori za fino podešavanje SLM-ova u okruženjima s ograničenim resursima?
-4. Opišite cjelokupni proizvodni tijek implementacije za Edge AI aplikacije.
+1. Po čemu se SLMOps razlikuje od tradicionalnog MLOps&#45;a?
+2. Objasnite prednosti destilacije modela za implementaciju na rubu mreže&#46;
+3. Koja su ključna razmatranja pri finom podešavanju SLM&#45;ova u okruženjima s ograničenim resursima?
+4. Opišite cjelovit tijek produkcijske implementacije za aplikacije umjetne inteligencije na rubu mreže&#46;
 
 ### Praktične vježbe
 
-1. **Osnovna distilacija**: Kreirajte manji model iz većeg učiteljskog modela (1 sat)
-2. **Eksperiment finog podešavanja**: Fino podesite model za specifičnu domenu (1 sat)
+1. **Osnovna destilacija**: Izradite manji model na temelju većeg učiteljskog modela (1 sat)
+2. **Eksperiment s finim podešavanjem**: Fino podesite model za određenu domenu (1 sat)
 3. **Tijek implementacije**: Postavite osnovni CI/CD tijek za implementaciju modela (1 sat)
 
-## Modul 6: SLM agentni sustavi - AI agenti i pozivanje funkcija
+## Modul 6&#58; Agentski sustavi SLM&#45;a – agenti umjetne inteligencije i pozivanje funkcija
 
-### Ključni ciljevi učenja
+### Ključni ishodi učenja
 
-- Izgradnja inteligentnih AI agenata za rubna okruženja koristeći male jezične modele
-- Implementacija mogućnosti pozivanja funkcija uz sustavne tijekove rada
-- Ovladavanje integracijom Model Context Protocol (MCP) za standardiziranu interakciju s alatima
-- Kreiranje sofisticiranih agentnih sustava s minimalnom ljudskom intervencijom
+- Izgraditi inteligentne agente umjetne inteligencije za rubna okruženja pomoću malih jezičnih modela
+- Implementirati mogućnosti pozivanja funkcija pomoću sustavnih tijekova rada
+- Ovladati protokolom konteksta modela (MCP) integracijom za standardiziranu interakciju s alatima
+- Izraditi sofisticirane agentske sustave uz minimalnu ljudsku intervenciju
 
-### Fokus područja za učenje
+### Područja za proučavanje
 
-#### Sekcija 1: AI agenti i temelji SLM-a
-- **Prioritetni koncepti**: 
-  - Okvir za klasifikaciju agenata (refleksni, temeljeni na modelu, temeljeni na cilju, učeni agenti)
-  - Analiza kompromisa između SLM-a i LLM-a
-  - Dizajnerski obrasci za agente specifične za rub
+#### Odjeljak 1&#58; Temelji agenata umjetne inteligencije i SLM&#45;ova
+- **Prioritetni pojmovi**: 
+  - Okvir klasifikacije agenata (refleksni agenti, agenti temeljeni na modelu, cilju i učenju)
+  - Analiza kompromisa između SLM&#45;ova i LLM&#45;ova
+  - Obrasci dizajna agenata specifični za rubna okruženja
   - Optimizacija resursa za agente
 
-#### Sekcija 2: Pozivanje funkcija u malim jezičnim modelima
-- **Prioritetni koncepti**: 
-  - Implementacija sustavnog tijeka rada (detekcija namjere, JSON izlaz, vanjsko izvršenje)
-  - Implementacije specifične za platformu (Phi-4-mini, odabrani Qwen modeli, Microsoft Foundry Local)
+#### Odjeljak 2&#58; Pozivanje funkcija u malim jezičnim modelima
+- **Prioritetni pojmovi**: 
+  - Implementacija sustavnog tijeka rada (otkrivanje namjere, JSON izlaz, vanjsko izvršavanje)
+  - Implementacije specifične za platformu (Phi&#45;4&#45;mini, odabrani modeli Qwen, Microsoft Foundry Local)
   - Napredni primjeri (suradnja više agenata, dinamički odabir alata)
-  - Proizvodni faktori (ograničavanje brzine, zapisivanje revizija, sigurnosne mjere)
+  - Razmatranja za produkciju (ograničavanje broja zahtjeva, zapisivanje revizijskih podataka, sigurnosne mjere)
 
-#### Sekcija 3: Integracija Model Context Protocol (MCP)
-- **Prioritetni koncepti**: 
-  - Arhitektura protokola i dizajn slojevitog sustava
-  - Podrška za više backendova (Ollama za razvoj, vLLM za proizvodnju)
-  - Protokoli povezivanja (STDIO i SSE modovi)
-  - Primjene u stvarnom svijetu (automatizacija weba, obrada podataka, integracija API-ja)
+#### Odjeljak 3&#58; Protokol konteksta modela (MCP) integracija
+- **Prioritetni pojmovi**: 
+  - Arhitektura protokola i slojeviti dizajn sustava
+  - Podrška za više pozadinskih sustava (Ollama za razvoj, vLLM za produkciju)
+  - Protokoli povezivanja (Načini rada STDIO i SSE)
+  - Primjene u stvarnom svijetu (automatizacija weba, obrada podataka, integracija API&#45;ja)
 
 ### Pitanja za samoprocjenu
 
-1. Koji su ključni arhitektonski faktori za AI agente na rubu?
-2. Kako pozivanje funkcija poboljšava sposobnosti agenata?
-3. Objasnite ulogu Model Context Protocol-a u komunikaciji agenata.
+1. Koja su ključna arhitektonska razmatranja za agente umjetne inteligencije na rubu mreže?
+2. Kako pozivanje funkcija unapređuje mogućnosti agenata?
+3. Objasnite ulogu protokola konteksta modela u komunikaciji agenata&#46;
 
 ### Praktične vježbe
 
-1. **Jednostavni agent**: Izgradite osnovni AI agent s pozivanjem funkcija (1 sat)
-2. **Integracija MCP-a**: Implementirajte MCP u aplikaciju agenta (30 minuta)
+1. **Jednostavan agent**: Izradite osnovnog agenta umjetne inteligencije s pozivanjem funkcija (1 sat)
+2. **Integracija MCP&#45;a**: Implementirajte MCP u aplikaciju agenta (30 minuta)
 
-## Radionica: Put praktičnog učenja
+## Radionica&#58; praktični put učenja
 
-### Ključni ciljevi učenja
+### Ključni ishodi učenja
 
-- Izgradnja AI aplikacija spremnih za proizvodnju koristeći Foundry Local SDK i najbolje prakse
-- Implementacija sveobuhvatnog rukovanja greškama i obrazaca povratnih informacija korisnika
-- Kreiranje RAG tijekova s evaluacijom kvalitete i praćenjem performansi
-- Razvoj sustava s više agenata koristeći koordinatorske obrasce
-- Ovladavanje inteligentnim usmjeravanjem modela za odabir modela temeljenog na zadatku
-- Implementacija lokalno-orijentiranih AI rješenja s arhitekturama koje čuvaju privatnost
+- Izgraditi produkcijski spremne aplikacije umjetne inteligencije pomoću Foundry Local SDK&#45;a i najboljih praksi
+- Implementirati sveobuhvatno rukovanje pogreškama i obrasce povratnih informacija za korisnike
+- Izraditi RAG tijekove rada s procjenom kvalitete i nadzorom performansi
+- Razviti sustave s više agenata pomoću obrazaca koordinatora
+- Ovladati inteligentnim usmjeravanjem modela za odabir modela prema zadatku
+- Implementirati lokalna AI rješenja s arhitekturama koje štite privatnost
 
-### Fokus područja za učenje
+### Područja za proučavanje
 
-#### Sesija 01: Početak rada s Foundry Local
-- **Prioritetni koncepti**:
-  - Integracija FoundryLocalManager SDK-a i automatsko otkrivanje usluga
-  - Osnovne i streaming chat implementacije
-  - Obrasci rukovanja greškama i povratne informacije korisnika
-  - Konfiguracija temeljena na okruženju
+#### Sesija 01&#58; Početak rada s Foundry Local
+- **Prioritetni pojmovi**:
+  - Integracija SDK&#45;a FoundryLocalManager i automatsko otkrivanje servisa
+  - Osnovne implementacije čavrljanja i strujanja
+  - Obrasci rukovanja pogreškama i povratne informacije za korisnike
+  - Konfiguracija na temelju okruženja
 
-#### Sesija 02: Izgradnja AI rješenja s RAG-om
-- **Prioritetni koncepti**:
-  - Ugrađivanje vektora u memoriju koristeći sentence-transformers
-  - Implementacija RAG tijeka (pretraži → generiraj)
-  - Evaluacija kvalitete s RAGAS metrikama
-  - Sigurnost uvoza za opcionalne ovisnosti
+#### Sesija 02&#58; Izrada AI rješenja s pomoću RAG&#45;a
+- **Prioritetni pojmovi**:
+  - Vektorska ugrađivanja u memoriji pomoću sentence&#45;transformers
+  - Implementacija RAG tijeka rada (dohvati → generiraj)
+  - Procjena kvalitete s pomoću metrika RAGAS
+  - Siguran uvoz neobaveznih ovisnosti
 
-#### Sesija 03: Open Source modeli
-- **Prioritetni koncepti**:
-  - Strategije za benchmarking više modela
+#### Sesija 03&#58; Modeli otvorenog koda
+- **Prioritetni pojmovi**:
+  - Strategije usporednog testiranja više modela
   - Mjerenja latencije i propusnosti
-  - Postupno degradiranje i oporavak od grešaka
+  - Postupno smanjenje funkcionalnosti i oporavak od pogrešaka
   - Usporedba performansi među obiteljima modela
 
-#### Sesija 04: Najnoviji modeli
-- **Prioritetni koncepti**:
-  - Metodologija za usporedbu SLM-a i LLM-a
-  - Tipovi podataka i sveobuhvatno formatiranje izlaza
-  - Rukovanje greškama po modelu
+#### Sesija 04&#58; Najnoviji modeli
+- **Prioritetni pojmovi**:
+  - Metodologija usporedbe SLM&#45;ova i LLM&#45;ova
+  - Savjeti za tipove i sveobuhvatno oblikovanje izlaza
+  - Rukovanje pogreškama za svaki model
   - Strukturirani rezultati za analizu
 
-#### Sesija 05: AI-pokretani agenti
-- **Prioritetni koncepti**:
-  - Orkestracija više agenata koristeći koordinatorski obrazac
+#### Sesija 05&#58; Agenti pokretani umjetnom inteligencijom
+- **Prioritetni pojmovi**:
+  - Orkestracija više agenata pomoću obrasca koordinatora
   - Upravljanje memorijom agenata i praćenje stanja
-  - Rukovanje greškama u tijeku i zapisivanje faza
-  - Praćenje performansi i statistike
+  - Rukovanje pogreškama u tijeku rada i zapisivanje faza
+  - Nadzor performansi i statistika
 
-#### Sesija 06: Modeli kao alati
-- **Prioritetni koncepti**:
-  - Detekcija namjere i podudaranje obrazaca
-  - Algoritmi za usmjeravanje modela temeljeni na ključnim riječima
-  - Višestepeni tijekovi (planiraj → izvrši → poboljšaj)
+#### Sesija 06&#58; Modeli kao alati
+- **Prioritetni pojmovi**:
+  - Otkrivanje namjere i podudaranje obrazaca
+  - Algoritmi usmjeravanja modela na temelju ključnih riječi
+  - Višestupanjski tijekovi rada (planiraj → izvrši → doradi)
   - Sveobuhvatna dokumentacija funkcija
 
 ### Pitanja za samoprocjenu
 
-1. Kako FoundryLocalManager pojednostavljuje upravljanje uslugama u usporedbi s ručnim REST pozivima?
-2. Objasnite važnost zaštite uvoza za opcionalne ovisnosti poput sentence-transformers.
-3. Koje strategije osiguravaju postupno degradiranje u benchmarkingu više modela?
-4. Kako koordinatorski obrazac orkestrira više specijaliziranih agenata?
-5. Opišite komponente inteligentnog usmjerivača modela.
-6. Koji su ključni elementi rukovanja greškama spremnog za proizvodnju?
+1. Kako FoundryLocalManager pojednostavljuje upravljanje servisima u usporedbi s ručnim pozivima REST&#45;a?
+2. Objasnite važnost zaštitnih provjera pri uvozu za neobavezne ovisnosti poput sentence&#45;transformers&#46;
+3. Koje strategije osiguravaju postupno smanjenje funkcionalnosti pri usporednom testiranju više modela?
+4. Kako obrazac koordinatora orkestrira više specijaliziranih agenata?
+5. Opišite komponente inteligentnog usmjerivača modela&#46;
+6. Koji su ključni elementi rukovanja pogreškama spremnog za produkciju?
 
 ### Praktične vježbe
 
-1. **Chat aplikacija**: Implementirajte streaming chat s rukovanjem greškama (45 minuta)
-2. **RAG tijek**: Izgradite minimalni RAG s evaluacijom kvalitete (1 sat)
-3. **Benchmarking modela**: Usporedite 3+ modela po performansama (1 sat)
-4. **Sustav s više agenata**: Kreirajte koordinatora s 2 specijalizirana agenta (1,5 sat)
-5. **Inteligentni usmjerivač**: Izgradite odabir modela temeljen na zadatku (1 sat)
-6. **Proizvodna implementacija**: Dodajte praćenje i sveobuhvatno rukovanje greškama (45 minuta)
+1. **Aplikacija za čavrljanje**: Implementirajte strujanje razgovora uz rukovanje pogreškama (45 minuta)
+2. **RAG tijek rada**: Izradite minimalni RAG s procjenom kvalitete (1 sat)
+3. **Usporedno testiranje modela**: Usporedite performanse najmanje 3 modela (1 sat)
+4. **Sustav s više agenata**: Izradite koordinatora s 2 specijalizirana agenta (1,5 sat)
+5. **Inteligentni usmjerivač**: Izradite odabir modela na temelju zadatka (1 sat)
+6. **Produkcijska implementacija**: Dodajte nadzor i sveobuhvatno rukovanje pogreškama (45 minuta)
 
 ### Raspored vremena
 
-**Koncentrirano učenje (1 tjedan)**:
-- Dan 1: Sesija 01-02 (Chat + RAG) - 3 sata
-- Dan 2: Sesija 03-04 (Benchmarking + Usporedba) - 3 sata
-- Dan 3: Sesija 05-06 (Agenti + Usmjeravanje) - 3 sata
-- Dan 4: Praktične vježbe i validacija - 2 sata
+**Intenzivno učenje (1 tjedan)**:
+- Dan 1&#58; sesije 01–02 (Čavrljanje &#43; RAG) &#45; 3 sata
+- Dan 2&#58; sesije 03–04 (Usporedno testiranje &#43; usporedba) &#45; 3 sata
+- Dan 3&#58; sesije 05–06 (Agenti &#43; usmjeravanje) &#45; 3 sata
+- Dan 4&#58; praktične vježbe i provjera &#45; 2 sata
 
-**Djelomično učenje (2 tjedna)**:
-- Tjedan 1: Sesije 01-03 (6 sati ukupno)
-- Tjedan 2: Sesije 04-06 + vježbe (5 sati ukupno)
+**Učenje uz skraćeno radno vrijeme (2 tjedna)**:
+- 1&#46; tjedan&#58; sesije 01–03
+- 2&#46; tjedan&#58; sesije 04–06 i odabrane vježbe
 
-## Modul 7: Primjeri implementacije EdgeAI-a
+## Modul 7&#58; Primjeri implementacije EdgeAI&#45;ja
 
-### Ključni ciljevi učenja
+### Ključni ishodi učenja
 
-- Ovladavanje AI Toolkit-om za Visual Studio Code za sveobuhvatne tijekove razvoja EdgeAI-a
-- Stjecanje stručnosti u Windows AI Foundry platformi i strategijama optimizacije NPU-a
-- Implementacija EdgeAI-a na više hardverskih platformi i scenarija implementacije
-- Izgradnja EdgeAI aplikacija spremnih za proizvodnju s optimizacijama specifičnim za platformu
+- Ovladati AI Toolkitom za Visual Studio Code radi sveobuhvatnih tijekova rada za razvoj EdgeAI&#45;ja
+- Steći stručnost u platformi Windows AI Foundry i strategijama optimizacije NPU&#45;a
+- Implementirati EdgeAI na više hardverskih platformi i u različitim scenarijima implementacije
+- Izraditi produkcijski spremne aplikacije EdgeAI s optimizacijama specifičnima za platformu
 
-### Fokus područja za učenje
+### Područja za proučavanje
 
-#### Sekcija 1: AI Toolkit za Visual Studio Code
-- **Prioritetni koncepti**: 
-  - Sveobuhvatno razvojno okruženje za Edge AI unutar VS Code-a
-  - Katalog modela i otkrivanje za implementaciju na rubu
-  - Lokalno testiranje, optimizacija i tijekovi razvoja agenata
-  - Praćenje performansi i evaluacija za scenarije na rubu
+#### Odjeljak 1&#58; AI Toolkit za Visual Studio Code
+- **Prioritetni pojmovi**: 
+  - Sveobuhvatno razvojno okruženje za Edge AI unutar VS Codea
+  - Katalog i otkrivanje modela za implementaciju na rubu mreže
+  - Tijekovi rada za lokalno testiranje, optimizaciju i razvoj agenata
+  - Nadzor i procjena performansi za rubne scenarije
 
-#### Sekcija 2: Vodič za razvoj Windows EdgeAI-a
-- **Prioritetni koncepti**: 
-  - Sveobuhvatan pregled Windows AI Foundry platforme
-  - Phi Silica API za učinkovitu inferenciju na NPU-u
-  - API-ji za računalni vid za obr
-4. Objasnite ulogu optimizacije NPU-a u modernim Edge AI aplikacijama.  
-5. Kako Phi Silica API koristi NPU hardver za optimizaciju performansi?  
-6. Usporedite prednosti lokalne i cloud implementacije za aplikacije osjetljive na privatnost.  
+#### Odjeljak 2&#58; Vodič za razvoj Windows EdgeAI&#45;ja
+- **Prioritetni pojmovi**: 
+  - Sveobuhvatan pregled platforme Windows AI Foundry
+  - API Phi Silica za učinkovito zaključivanje na NPU&#45;u
+  - API&#45;ji računalnog vida za obradu slika i OCR
+  - Foundry Local CLI za lokalni razvoj i testiranje
 
-### Praktične vježbe  
+#### Odjeljak 3&#58; Implementacije specifične za platformu
+- **Prioritetni pojmovi**: 
+  - Implementacija na uređaju NVIDIA Jetson Orin Nano (67 TOPS AI performansi)
+  - Mobilne aplikacije s &#46;NET MAUI i ONNX Runtime GenAI
+  - Azure EdgeAI rješenja s hibridnom arhitekturom oblaka i rubne mreže
+  - Optimizacija Windows ML&#45;a uz univerzalnu podršku za hardver
+  - Aplikacije Foundry Local s implementacijom RAG&#45;a usmjerenom na privatnost
 
-1. **Postavljanje AI alata**: Konfigurirajte AI alat i optimizirajte model (1 sat)  
-2. **Windows AI Foundry**: Izradite jednostavnu Windows AI aplikaciju koristeći Phi Silica API (1 sat)  
-3. **Cross-platformska implementacija**: Implementirajte isti model na dvije različite platforme (1 sat)  
-4. **Optimizacija NPU-a**: Testirajte performanse NPU-a koristeći alate Windows AI Foundry (30 minuta)  
+### Pitanja za samoprocjenu
 
-## Modul 8: Microsoft Foundry Local – Kompletan alat za razvoj (moderniziran)  
+1. Kako AI Toolkit pojednostavljuje tijek rada za razvoj EdgeAI&#45;ja?
+2. Usporedite strategije implementacije na različitim hardverskim platformama&#46;
+3. Koje su prednosti platforme Windows AI Foundry za razvoj na rubu mreže?
+4. Objasnite ulogu optimizacije NPU&#45;a u modernim aplikacijama umjetne inteligencije na rubu mreže&#46;
+5. Kako API Phi Silica koristi hardver NPU&#45;a za optimizaciju performansi?
+6. Usporedite prednosti lokalne implementacije i implementacije u oblaku za aplikacije osjetljive na privatnost&#46;
 
-### Ključni ciljevi učenja  
+### Praktične vježbe
 
-- Instalirajte i konfigurirajte Foundry Local s modernom integracijom SDK-a  
-- Implementirajte napredne sustave s više agenata koristeći koordinatorske uzorke  
-- Izradite inteligentne rutere modela s automatskim odabirom temeljenim na zadacima  
-- Implementirajte AI rješenja spremna za produkciju s cjelovitim praćenjem  
-- Integrirajte s Azure AI Foundry za hibridne scenarije implementacije  
-- Savladajte moderne uzorke SDK-a koristeći FoundryLocalManager i OpenAI klijent  
+1. **Postavljanje AI Toolkita**: Konfigurirajte AI Toolkit i optimizirajte model (1 sat)
+2. **Windows AI Foundry**: Izradite jednostavnu Windows aplikaciju umjetne inteligencije pomoću API&#45;ja Phi Silica (1 sat)
+3. **Implementacija na više platformi**: Implementirajte isti model na dvije različite platforme (1 sat)
+4. **Optimizacija NPU&#45;a**: Testirajte performanse NPU&#45;a pomoću alata Windows AI Foundry (30 minuta)
 
-### Fokus područja za učenje  
+## Modul 8&#58; Microsoft Foundry Local – sveobuhvatan razvojni alatni komplet (Modernizirano)
 
-#### Sekcija 1: Moderna instalacija i konfiguracija  
-- **Prioritetni koncepti**:  
-  - Integracija FoundryLocalManager SDK-a  
-  - Automatsko otkrivanje usluga i praćenje zdravlja  
-  - Uzorci konfiguracije temeljeni na okruženju  
-  - Razmatranja za produkcijsku implementaciju  
+### Ključni ishodi učenja
 
-#### Sekcija 2: Napredni sustavi s više agenata  
-- **Prioritetni koncepti**:  
-  - Koordinatorski uzorak sa specijaliziranim agentima  
-  - Specijalizacija agenata za dohvaćanje, zaključivanje i izvršenje  
-  - Mehanizmi povratne sprege za poboljšanje  
-  - Praćenje performansi i statistika  
+- Instalirati i konfigurirati Foundry Local uz modernu integraciju SDK&#45;a
+- Implementirati napredne sustave s više agenata pomoću obrazaca koordinatora
+- Izraditi inteligentne usmjerivače modela s automatskim odabirom na temelju zadatka
+- Implementirati produkcijski spremna AI rješenja uz sveobuhvatan nadzor
+- Integrirati s Azure AI Foundryjem za hibridne scenarije implementacije
+- Ovladati modernim obrascima SDK&#45;a uz FoundryLocalManager i klijent OpenAI
 
-#### Sekcija 3: Inteligentno usmjeravanje modela  
-- **Prioritetni koncepti**:  
-  - Algoritmi za odabir modela temeljeni na ključnim riječima  
-  - Podrška za više modela (opći, zaključivanje, kod, kreativni)  
-  - Konfiguracija varijabli okruženja za fleksibilnost  
-  - Provjera zdravlja usluga i rukovanje greškama  
+### Područja za proučavanje
 
-#### Sekcija 4: Implementacija spremna za produkciju  
-- **Prioritetni koncepti**:  
-  - Sveobuhvatno rukovanje greškama i mehanizmi za povratak  
-  - Praćenje zahtjeva i praćenje performansi  
-  - Interaktivni primjeri u Jupyter bilježnicama s referentnim vrijednostima  
-  - Uzorci integracije s postojećim aplikacijama  
+#### Odjeljak 1&#58; Moderna instalacija i konfiguracija
+- **Prioritetni pojmovi**: 
+  - Integracija SDK&#45;a FoundryLocalManager
+  - Automatsko otkrivanje servisa i nadzor stanja
+  - Obrasci konfiguracije na temelju okruženja
+  - Razmatranja za produkcijsku implementaciju
 
-### Pitanja za samoprocjenu  
+#### Odjeljak 2&#58; Napredni sustavi s više agenata
+- **Prioritetni pojmovi**: 
+  - Obrazac koordinatora sa specijaliziranim agentima
+  - Specijalizacija agenata za dohvaćanje, zaključivanje i izvršavanje
+  - Mehanizmi povratne sprege za doradu
+  - Nadzor performansi i praćenje statistike
 
-1. Kako se moderni pristup FoundryLocalManager razlikuje od ručnih REST poziva?  
-2. Objasnite koordinatorski uzorak i kako orkestrira specijalizirane agente.  
-3. Kako inteligentni ruter odabire odgovarajuće modele na temelju sadržaja upita?  
-4. Koji su ključni dijelovi sustava AI agenata spremnog za produkciju?  
-5. Kako implementirati sveobuhvatno praćenje zdravlja za Foundry Local usluge?  
-6. Usporedite prednosti moderniziranog pristupa u odnosu na tradicionalne uzorke implementacije.  
+#### Odjeljak 3&#58; Inteligentno usmjeravanje modela
+- **Prioritetni pojmovi**: 
+  - Algoritmi odabira modela na temelju ključnih riječi
+  - Podrška za više modela (općeniti, zaključivanje, kod, kreativni)
+  - Konfiguracija varijabli okruženja radi fleksibilnosti
+  - Provjera stanja servisa i rukovanje pogreškama
 
-### Praktične vježbe  
+#### Odjeljak 4&#58; Implementacija spremna za produkciju
+- **Prioritetni pojmovi**: 
+  - Sveobuhvatno rukovanje pogreškama i mehanizmi za zamjenski rad
+  - Nadzor zahtjeva i praćenje performansi
+  - Interaktivni primjeri bilježnica Jupyter s usporednim testovima
+  - Obrasci integracije s postojećim aplikacijama
 
-1. **Postavljanje modernog SDK-a**: Konfigurirajte FoundryLocalManager s automatskim otkrivanjem usluga (30 minuta)  
-2. **Sustav s više agenata**: Pokrenite napredni koordinatorski sustav sa specijaliziranim agentima (30 minuta)  
-3. **Inteligentno usmjeravanje**: Testirajte ruter modela s različitim vrstama upita (30 minuta)  
-4. **Interaktivno istraživanje**: Koristite Jupyter bilježnice za istraživanje naprednih značajki (45 minuta)  
-5. **Implementacija u produkciji**: Implementirajte uzorke za praćenje i rukovanje greškama (30 minuta)  
-6. **Hibridna integracija**: Konfigurirajte scenarije povratka za Azure AI Foundry (30 minuta)  
+### Pitanja za samoprocjenu
 
-## Vodič za raspodjelu vremena  
+1. Po čemu se moderni pristup FoundryLocalManager razlikuje od ručnih poziva REST&#45;a?
+2. Objasnite obrazac koordinatora i način na koji orkestrira specijalizirane agente&#46;
+3. Kako inteligentni usmjerivač odabire odgovarajuće modele na temelju sadržaja upita?
+4. Koje su ključne komponente produkcijski spremnog sustava AI agenata?
+5. Kako implementirati sveobuhvatan nadzor stanja servisa Foundry Local?
+6. Usporedite prednosti moderniziranog pristupa s tradicionalnim obrascima implementacije&#46;
 
-Kako biste najbolje iskoristili prošireni vremenski okvir od 30 sati za tečaj (uključujući radionicu), evo predloženog rasporeda:  
+### Praktične vježbe
 
-| Aktivnost | Raspodjela vremena | Opis |  
-|-----------|--------------------|------|  
-| Čitanje osnovnih materijala | 12 sati | Fokusiranje na ključne koncepte u svakom modulu |  
-| Praktične vježbe | 10 sati | Praktična primjena ključnih tehnika (uključujući radionicu) |  
-| Samoprocjena | 3 sata | Testiranje razumijevanja kroz pitanja i refleksiju |  
-| Mini-projekt | 5 sati | Primjena znanja na malu praktičnu implementaciju |  
+1. **Postavljanje modernog SDK&#45;a**: Konfigurirajte FoundryLocalManager s automatskim otkrivanjem servisa (30 minuta)
+2. **Sustav s više agenata**: Pokrenite napredni koordinator sa specijaliziranim agentima (30 minuta)
+3. **Inteligentno usmjeravanje**: Testirajte usmjerivač modela s različitim vrstama upita (30 minuta)
+4. **Interaktivno istraživanje**: Istražite napredne značajke pomoću bilježnica Jupyter (45 minuta)
+5. **Produkcijska implementacija**: Implementirajte obrasce nadzora i rukovanja pogreškama (30 minuta)
+6. **Hibridna integracija**: Konfigurirajte scenarije zamjenskog rada za Azure AI Foundry (30 minuta)
 
-### Ključna područja fokusa prema vremenskim ograničenjima  
 
-**Ako imate samo 10 sati:**  
-- Završite Modul 0 (Uvod) i Module 1, 2 i 3 (osnovni EdgeAI koncepti)  
-- Napravite barem jednu praktičnu vježbu po modulu  
-- Fokusirajte se na razumijevanje osnovnih koncepata umjesto na detalje implementacije  
+## Vodič za raspored vremena
 
-**Ako možete posvetiti punih 20 sati:**  
-- Završite svih osam modula (uključujući Uvod)  
-- Izvedite ključne praktične vježbe iz svakog modula  
-- Završite jedan mini-projekt iz Modula 7  
-- Istražite barem 2-3 dodatna resursa  
+Planirajte vrijeme za odabrane teme i praktični rad&#46; Spremište ne
+navodi provjereno ukupno trajanje tečaja i radionice zajedno&#46;
 
-**Ako imate više od 20 sati:**  
-- Završite sve module (uključujući Uvod) s detaljnim vježbama  
-- Izradite više mini-projekata  
-- Istražite napredne tehnike optimizacije u Modulu 4  
-- Implementirajte produkcijsku implementaciju iz Modula 5  
+| Aktivnost | Preporučeni fokus |
+|----------|-----------------|
+| Osnovni materijali | Pročitajte module koji odgovaraju vašim ciljevima učenja&#46; |
+| Praktične vježbe | Odaberite vježbe za dostupna vam okruženja izvođenja i hardver&#46; |
+| Samoprocjena | Provjerite razumijevanje pomoću pitanja nakon svakog odjeljka&#46; |
+| Mini&#45;projekt | Primijenite jedan ili više koncepata tečaja u malom praktičnom projektu&#46; |
 
-## Osnovni resursi  
+### Odaberite opseg učenja
 
-Ovi pažljivo odabrani resursi pružaju najveću vrijednost za vaše ograničeno vrijeme učenja:  
+**Za kratak uvod:**
+- Pročitajte uvod i odaberite ključne koncepte iz modula 01–03&#46;
+- Dovršite jednu vježbu koja se može izvoditi u vašem dostupnom okruženju&#46;
 
-### Dokumentacija koju morate pročitati  
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - Najefikasniji alat za optimizaciju modela  
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - Najbrži način za lokalnu implementaciju SLM-ova  
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Referenca za vodeći model optimiziran za rubne uređaje  
-- [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) - Intelov sveobuhvatni alat za optimizaciju  
-- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integrirano razvojno okruženje za EdgeAI  
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows-specifična platforma za razvoj EdgeAI  
+**Za pregled tečaja:**
+- Prođite kroz ishode učenja modula 01–08&#46;
+- Odaberite praktične vježbe i mini&#45;projekt prema svojim interesima&#46;
 
-### Alati za uštedu vremena  
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Brz pristup modelima i implementacija  
-- [Gradio](https://www.gradio.app/docs/interface) - Brz razvoj korisničkog sučelja za AI demonstracije  
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Pojednostavljena optimizacija modela  
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Efikasna CPU inferencija  
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Okvir za kompresiju neuronskih mreža  
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Alat za implementaciju velikih jezičnih modela  
+**Za detaljniju praksu:**
+- Uz lekcije modula dovršite i neobavezne primjere i bilježnice&#46;
+- Prema potrebi uključite materijale Workshop ili WorkshopForAgentic&#46;
 
-## Predložak za praćenje napretka  
+## Ključni resursi
 
-Koristite ovaj pojednostavljeni predložak za praćenje napretka kroz 20-satni tečaj:  
+Ovi pažljivo odabrani resursi najviše će vam koristiti uz ograničeno vrijeme za učenje&#58;
 
-| Modul | Datum završetka | Utrošeno vrijeme | Ključni zaključci |  
-|-------|-----------------|------------------|-------------------|  
-| Modul 0: Uvod u EdgeAI | | |  
-| Modul 1: Osnove EdgeAI | | |  
-| Modul 2: Osnove SLM-a | | |  
-| Modul 3: Implementacija SLM-a | | |  
-| Modul 4: Optimizacija modela | | |  
-| Modul 5: SLMOps | | |  
-| Modul 6: AI agenti | | |  
-| Modul 7: Alati za razvoj | | |  
-| Radionica: Praktično učenje | | |  
-| Modul 8: Foundry Local Toolkit | | |  
-| Praktične vježbe | | |  
-| Mini-projekt | | |  
+### Dokumentacija koju morate pročitati
+- [Početak rada s ONNX Runtimeom](https://onnxruntime.ai/docs/get-started/with-python.html) &#45; Najučinkovitiji alat za optimizaciju modela
+- [Brzi početak rada s Ollamom](https://github.com/ollama/ollama#get-started) &#45; Najbrži način lokalne implementacije SLM&#45;ova
+- [Microsoftovi modeli Phi](https://ai.azure.com/explore/models?q=phi) - Pregledajte aktualni katalog modela Phi
+- [Dokumentacija za OpenVINO](https://docs.openvino.ai/2025/index.html) - Intelov sveobuhvatni alat za optimizaciju
+- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integrirano razvojno okruženje za EdgeAI
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Razvojna platforma za EdgeAI namijenjena sustavu Windows
 
-## Ideje za mini-projekte  
+### Alati za uštedu vremena
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Brz pristup modelima i njihova implementacija
+- [Gradio](https://www.gradio.app/docs/interface) - Brz razvoj korisničkih sučelja za demonstracije umjetne inteligencije
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Pojednostavljena optimizacija modela
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Učinkovito izvođenje na CPU-u
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Okvir za kompresiju neuronskih mreža
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Alat za implementaciju velikih jezičnih modela
 
-Razmotrite dovršavanje jednog od ovih projekata za praksu EdgeAI koncepata (svaki je dizajniran da traje 2-4 sata):  
+## Predložak za praćenje napretka
 
-### Projekti za početnike (2-3 sata svaki)  
-1. **Tekstualni asistent na rubu**: Izradite jednostavan alat za offline dovršavanje teksta koristeći mali jezični model  
-2. **Nadzorna ploča za usporedbu modela**: Izradite osnovnu vizualizaciju metrika performansi različitih SLM-ova  
-3. **Eksperiment optimizacije**: Izmjerite utjecaj različitih razina kvantizacije na isti osnovni model  
+Upotrijebite ovaj predložak za praćenje svojeg napretka u učenju:
 
-### Projekti za srednju razinu (3-4 sata svaki)  
-4. **Radni tijek AI alata**: Koristite VS Code AI Toolkit za optimizaciju i implementaciju modela od početka do kraja  
-5. **Windows AI Foundry aplikacija**: Izradite Windows aplikaciju koristeći Phi Silica API i optimizaciju NPU-a  
-6. **Cross-platformska implementacija**: Implementirajte isti optimizirani model na Windowsu (OpenVINO) i mobilnim uređajima (.NET MAUI)  
-7. **Agent za pozivanje funkcija**: Izradite AI agenta s mogućnostima pozivanja funkcija za rubne scenarije  
+| Modul | Datum dovršetka | Utrošeni sati | Ključne spoznaje |
+|--------|----------------|-------------|---------------|
+| Modul 0: Uvod u EdgeAI | | | |
+| Modul 1: Osnove EdgeAI-ja | | | |
+| Modul 2: Osnove SLM-ova | | | |
+| Modul 3: Implementacija SLM-ova | | | |
+| Modul 4: Optimizacija modela | | | |
+| Modul 5: SLMOps | | | |
+| Modul 6: Agenti umjetne inteligencije | | | |
+| Modul 7: Razvojni alati | | | |
+| Radionica: praktično učenje | | | |
+| Modul 8: Foundry Local Toolkit | | | |
+| Praktične vježbe | | | |
+| Mini-projekt | | | |
 
-### Projekti za naprednu integraciju (4-5 sati svaki)  
-8. **OpenVINO optimizacijski proces**: Implementirajte cjelovitu optimizaciju modela koristeći NNCF i GenAI alat  
-9. **SLMOps proces**: Implementirajte cjelokupni životni ciklus modela od treniranja do implementacije na rubu  
-10. **Sustav s više modela na rubu**: Implementirajte više specijaliziranih modela koji rade zajedno na rubnom hardveru  
-11. **Sustav za integraciju MCP-a**: Izradite sustav agenata koristeći Model Context Protocol za interakciju s alatima  
+## Ideje za mini-projekte
 
-## Reference  
+Razmislite o dovršetku jednog od ovih projekata kako biste uvježbali koncepte EdgeAI-ja (za svaki je predviđeno 2–4 sata):
 
-- Microsoft Learn (Foundry Local)  
-  - Pregled: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/  
-  - Početak rada: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started  
-  - CLI referenca: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli  
-  - Integracija s SDK-ovima za inferenciju: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks  
-  - Kako otvoriti WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui  
-  - Kompilacija Hugging Face modela: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models  
-- Azure AI Foundry  
-  - Pregled: https://learn.microsoft.com/en-us/azure/ai-foundry/  
-  - Agenti (pregled): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview  
-- Alati za optimizaciju i inferenciju  
-  - Microsoft Olive (dokumentacija): https://microsoft.github.io/Olive/  
-  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive  
-  - ONNX Runtime (početak rada): https://onnxruntime.ai/docs/get-started/with-python.html  
-  - ONNX Runtime Olive integracija: https://onnxruntime.ai/docs/performance/olive.html  
-  - OpenVINO (dokumentacija): https://docs.openvino.ai/2025/index.html  
-  - Apple MLX (dokumentacija): https://ml-explore.github.io/mlx/build/html/index.html  
-- Okviri za implementaciju i modeli  
-  - Llama.cpp: https://github.com/ggml-ai/llama.cpp  
-  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index  
-  - vLLM (dokumentacija): https://docs.vllm.ai/  
-  - Ollama (početak rada): https://github.com/ollama/ollama#get-started  
-- Alati za razvoj (Windows i VS Code)  
-  - AI Toolkit za VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview  
-  - Windows ML (pregled): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview  
+### Projekti za početnike (2–3 sata po projektu)
+1. **Tekstualni pomoćnik na rubu mreže**: Izradite jednostavan izvanmrežni alat za nadopunjavanje teksta koristeći mali jezični model
+2. **Nadzorna ploča za usporedbu modela**: Izradite osnovni prikaz mjernih podataka o performansama različitih SLM-ova
+3. **Eksperiment s optimizacijom**: Izmjerite utjecaj različitih razina kvantizacije na isti osnovni model
 
-## Zajednica za učenje  
+### Projekti srednje razine (3–4 sata po projektu)
+4. **Tijek rada AI Toolkit**: Upotrijebite AI Toolkit za VS Code za optimizaciju i implementaciju modela od početka do kraja
+5. **Aplikacija Windows AI Foundry**: Izradite aplikaciju za Windows koristeći API Phi Silica i optimizaciju NPU-a
+6. **Implementacija na više platformi**: Implementirajte isti optimizirani model u sustavu Windows (OpenVINO) i na mobilnim uređajima (.NET MAUI)
+7. **Agent za pozivanje funkcija**: Izradite agenta umjetne inteligencije s mogućnošću pozivanja funkcija za rubne scenarije
 
-Pridružite se raspravama i povežite se s drugim polaznicima:  
-- GitHub rasprave na [EdgeAI for Beginners repository](https://github.com/microsoft/edgeai-for-beginners/discussions)  
-- [Microsoft Tech Community](https://techcommunity.microsoft.com/)  
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)  
+### Projekti napredne integracije (4–5 sati po projektu)
+8. **Cjevovod za optimizaciju OpenVINO-a**: Provedite potpunu optimizaciju modela koristeći NNCF i komplet alata GenAI
+9. **Cjevovod SLMOps**: Provedite cjelokupan životni ciklus modela, od treniranja do implementacije na rubu mreže
+10. **Rubni sustav s više modela**: Implementirajte više specijaliziranih modela koji zajednički rade na rubnom hardveru
+11. **Sustav integracije MCP-a**: Izradite agentski sustav koji koristi Model Context Protocol za interakciju s alatima
 
-## Zaključak  
+## Reference
 
-EdgeAI predstavlja granicu implementacije umjetne inteligencije, donoseći moćne mogućnosti izravno na uređaje uz rješavanje ključnih pitanja privatnosti, kašnjenja i povezanosti. Ovaj 20-satni tečaj pruža vam osnovno znanje i praktične vještine za početak rada s EdgeAI tehnologijama odmah.  
+- Microsoft Learn (Foundry Local)
+  - Pregled: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
+  - Početak rada: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
+  - Referenca za CLI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
+  - Integracija sa SDK-ovima za izvođenje: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Upute za Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Kompilacija modela Hugging Face: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Azure AI Foundry
+  - Pregled: https://learn.microsoft.com/en-us/azure/ai-foundry/
+  - Agenti (pregled): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Alati za optimizaciju i izvođenje
+  - Microsoft Olive (dokumentacija): https://microsoft.github.io/Olive/
+  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
+  - ONNX Runtime (početak rada): https://onnxruntime.ai/docs/get-started/with-python.html
+  - Integracija ONNX Runtime Olive: https://onnxruntime.ai/docs/performance/olive.html
+  - OpenVINO (dokumentacija): https://docs.openvino.ai/2025/index.html
+  - Apple MLX (dokumentacija): https://ml-explore.github.io/mlx/build/html/index.html
+- Okviri i modeli za implementaciju
+  - Llama.cpp: https://github.com/ggml-ai/llama.cpp
+  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
+  - vLLM (dokumentacija): https://docs.vllm.ai/
+  - Ollama (brzi početak): https://github.com/ollama/ollama#get-started
+- Alati za razvojne inženjere (Windows i VS Code)
+  - AI Toolkit za VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - Windows ML (pregled): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
-Tečaj je namjerno sažet i fokusiran na najvažnije koncepte, omogućujući vam brzo stjecanje vrijedne stručnosti bez prevelikog vremenskog opterećenja. Zapamtite, praktična primjena, čak i s jednostavnim primjerima, ključna je za učvršćivanje naučenog.  
+## Zajednica za učenje
 
-Sretno u učenju!  
+Pridružite se raspravi i povežite se s drugim polaznicima:
+- Rasprave na GitHubu o repozitoriju [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- [Microsoft Tech Community](https://techcommunity.microsoft.com/)
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
+
+## Zaključak
+
+EdgeAI približava mogućnosti umjetne inteligencije uređajima i uslugama koji ih koriste. Ovaj vam vodič pomaže izgraditi temelje, uvježbati znanje na odabranim primjerima i istražiti napredne teme vlastitim tempom.
+
+Tečaj je namjerno sažet i usredotočen na najvažnije koncepte, što vam omogućuje da brzo steknete vrijedno znanje bez prevelikog vremenskog opterećenja. Imajte na umu da je praktična vježba, čak i na jednostavnim primjerima, ključna za učvršćivanje naučenog.
+
+Uživajte u učenju!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

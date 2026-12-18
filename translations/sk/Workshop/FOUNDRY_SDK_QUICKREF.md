@@ -1,10 +1,13 @@
-# Foundry Local SDK - Rýchly prehľad
+# Foundry Local SDK – stručná referencia
+
+Príklady sú určené pre Foundry Local Python SDK 2.5.0. Produkt je všeobecne dostupný (GA), ale PyPI
+klasifikuje tento balík Pythonu ako alfa; Foundry Local CLI je vo verzii Preview.
 
 ## Inštalácia
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Správa služieb
+## Správa služby
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Základný vzor používania
+## Základný spôsob používania
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Streamovaná odpoveď
+## Streamovanie odpovede
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshopové nástroje (zjednodušené)
+## Pomocné nástroje workshopu (Zjednodušené)
 
 ```python
 from workshop_utils import chat_once
@@ -110,19 +120,23 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## Bežné aliasy modelov
 
-| Alias | Veľkosť | Najlepšie využitie |
-|-------|---------|--------------------|
-| `phi-4-mini` | ~4B | Všeobecné, sumarizácia |
+| Alias | Veľkosť | Najvhodnejšie použitie |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Chat vhodný na menšie CPU |
+| `phi-4-mini` | ~4B | Všeobecné použitie, sumarizácia |
 | `phi-3.5-mini` | ~3.5B | Kód, refaktoring |
 | `qwen2.5-0.5b` | ~0.5B | Rýchla klasifikácia |
 | `qwen2.5-coder-0.5b` | ~0.5B | Generovanie kódu |
-| `gemma-2b` | ~2B | Kreatívne písanie |
+| `qwen3-1.7b` | 1.7B | Kreatívne písanie |
 
 ## Spracovanie chýb
 
@@ -130,13 +144,13 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,33 +160,33 @@ except Exception as e:
 ### Chyba pripojenia
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### Model nebol nájdený
+### Model sa nenašiel
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Chyba importu
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Pokročilé: Viacero modelov
+## Pokročilé: viacero modelov
 
 ```python
 from workshop_utils import get_client
@@ -195,20 +209,20 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Tipy na zlepšenie výkonu
+## Tipy na výkon
 
-1. **Cache klientov**: Znovu použite inštancie `FoundryLocalManager`
-2. **Batch požiadavky**: Spracujte viacero výziev postupne
-3. **Upravte max_tokens**: Nižšie hodnoty = rýchlejšie odpovede
-4. **Prednahratie modelov**: Stiahnite pred použitím v produkcii
-5. **Monitorujte používanie**: Sledujte tokeny pomocou `SHOW_USAGE=1`
+1. **Ukladanie klientov do vyrovnávacej pamäte**: Opätovne používajte `FoundryLocalManager` inštancie
+2. **Dávkové požiadavky**: Postupne spracujte viacero výziev
+3. **Upravte max_tokens**: Nižšia hodnota = rýchlejšie odpovede
+4. **Načítajte modely vopred**: Stiahnite ich pred použitím v produkcii
+5. **Monitorujte využitie**: Sledujte počet tokenov pomocou `SHOW_USAGE=1`
 
 ## Zdroje
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Problémy**: https://github.com/microsoft/Foundry-Local/issues
+- **Hlásenia problémov**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
@@ -216,16 +230,15 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

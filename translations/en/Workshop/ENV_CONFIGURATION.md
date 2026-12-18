@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Workshop samples use environment variables for configuration, centralized in the `.env` file located at the root of the repository. This makes it easy to customize settings without modifying the code.
+The Workshop samples use environment variables for configuration, centralized in the `.env` file at the repository root. This allows easy customization without modifying code.
 
 ## Quick Start
 
@@ -13,17 +13,17 @@ The Workshop samples use environment variables for configuration, centralized in
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### 2. Configure Environment
 
-The `.env` file comes pre-configured with reasonable defaults. Most users won't need to make any changes.
+The `.env` file is already configured with sensible defaults. Most users won't need to change anything.
 
-**Optional**: Review and adjust settings:
+**Optional**: Review and customize settings:
 ```bash
 # Edit .env file
 notepad .env  # Windows
@@ -51,22 +51,22 @@ python -m session01.chat_bootstrap "Your question here"
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Default model used in samples |
-| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Custom service endpoint override |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Default model for samples |
+| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Connect to an existing OpenAI-compatible service |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Optional local SDK web-service bind URL |
 | `PYTHONPATH` | Workshop paths | Python module search path |
 
 **When to set FOUNDRY_LOCAL_ENDPOINT:**
-- Using a remote Foundry Local instance
-- Custom port configurations
-- Separating development and production environments
+- Remote Foundry Local instance
+- Use HTTPS for non-loopback hosts; HTTP is accepted only for localhost or a loopback IP.
 
 **Example:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Session-Specific Variables
@@ -80,49 +80,49 @@ FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
 #### Session 03: Benchmarking
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Models to benchmark |
-| `BENCH_ROUNDS` | `3` | Number of iterations per model |
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Models to benchmark |
+| `BENCH_ROUNDS` | `3` | Iterations per model |
 | `BENCH_PROMPT` | Pre-configured | Test prompt |
-| `BENCH_STREAM` | `0` | Measure latency for the first token |
+| `BENCH_STREAM` | `0` | Measure first-token latency |
 
 #### Session 04: Model Comparison
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `SLM_ALIAS` | `phi-4-mini` | Small language model |
+| `SLM_ALIAS` | `qwen3-0.6b` | Small language model |
 | `LLM_ALIAS` | `qwen2.5-7b` | Large language model |
 | `COMPARE_PROMPT` | Pre-configured | Comparison prompt |
-| `COMPARE_RETRIES` | `2` | Number of retry attempts |
+| `COMPARE_RETRIES` | `2` | Retry attempts |
 
 #### Session 05: Multi-Agent Orchestration
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Researcher agent model |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Editor agent model |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Researcher agent model |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Editor agent model |
 | `AGENT_QUESTION` | Pre-configured | Test question |
 
 ### Reliability Configuration
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `SHOW_USAGE` | `1` | Display token usage |
+| `SHOW_USAGE` | `1` | Print token usage |
 | `RETRY_ON_FAIL` | `1` | Enable retry logic |
-| `RETRY_BACKOFF` | `1.0` | Delay between retries (in seconds) |
+| `RETRY_BACKOFF` | `1.0` | Retry delay (seconds) |
 
 ## Common Configurations
 
 ### Development Setup (Fast Iteration)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
 ### Production Setup (Quality Focus)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
@@ -131,21 +131,21 @@ SHOW_USAGE=0
 
 ### Benchmarking Setup
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
 ### Multi-Agent Specialization
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Remote Development
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Recommended Models
@@ -156,16 +156,16 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 - `phi-4-mini` - Balanced quality and speed
 
 **Fast Responses:**
-- `qwen2.5-0.5b` - Very fast, ideal for classification tasks
+- `qwen2.5-0.5b` - Very fast, good for classification
 - `phi-4-mini` - Fast with good quality
 
 **High Quality:**
-- `qwen2.5-7b` - Best quality, higher resource consumption
-- `phi-4-mini` - Good quality with lower resource usage
+- `qwen2.5-7b` - Best quality, higher resource usage
+- `phi-4-mini` - Good quality, lower resources
 
 **Code Generation:**
-- `deepseek-coder-1.3b` - Specialized for coding tasks
-- `phi-4-mini` - General-purpose coding
+- `qwen2.5-coder-0.5b` - Specialized for code
+- `phi-4-mini` - General purpose coding
 
 ### By Resource Availability
 
@@ -195,14 +195,17 @@ LLM_ALIAS=qwen2.5-14b
 ### Custom Endpoints
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
 ### Temperature & Sampling (Override in Code)
@@ -222,17 +225,20 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+The Azure cloud samples use the generally available Foundry Models v1 API at
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; no dated `api-version` setting is needed.
+See the [v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Troubleshooting
 
 ### Environment Variables Not Loaded
 
 **Symptoms:**
-- Scripts use incorrect models
-- Connection errors occur
-- Variables are not recognized
+- Scripts use wrong models
+- Connection errors
+- Variables not recognized
 
 **Solutions:**
 ```bash
@@ -254,20 +260,20 @@ pwd  # Should be in Workshop or repository root
 
 **Symptoms:**
 - "Connection refused" errors
-- "Service not available" messages
+- "Service not available"
 - Timeout errors
 
 **Solutions:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -277,7 +283,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
 **Symptoms:**
 - "Model not found" errors
-- "Alias not recognized" messages
+- "Alias not recognized"
 
 **Solutions:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -336,20 +342,28 @@ print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
@@ -383,8 +397,11 @@ except Exception as e:
 ### 4. Use Environment-Specific Config
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -393,23 +410,23 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ## SDK Documentation
 
 - **Main Repository**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API Documentation**: Refer to the SDK repository for the latest updates
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API Documentation**: Check SDK repository for latest
 
 ## Additional Resources
 
-- `QUICK_START.md` - Guide for getting started
-- `Workshop/samples/*/README.md` - Guides specific to samples
+- `QUICK_START.md` - Getting started guide
+- `Workshop/samples/*/README.md` - Sample-specific guides
 
 ---
 
 **Last Updated**: 2025-01-08  
 **Version**: 2.0  
-**SDK**: Foundry Local Python SDK (latest)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

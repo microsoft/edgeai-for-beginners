@@ -1,166 +1,166 @@
-# EdgeAI untuk Pemula - Workshop
+# EdgeAI untuk Pemula - Lokakarya
 
 > **Jalur Pembelajaran Praktis untuk Membangun Aplikasi Edge AI Siap Produksi**
 >
-> Kuasai penerapan AI lokal dengan Microsoft Foundry Local, mulai dari penyelesaian percakapan pertama hingga orkestrasi multi-agen dalam 6 sesi progresif.
+> Kuasai penerapan AI lokal dengan Microsoft Foundry Local, mulai dari penyelesaian chat pertama hingga orkestrasi multi-agen dalam 6 sesi bertahap.
 
 ---
 
-## 🎯 Pengantar
+## 🎯 Pendahuluan
 
-Selamat datang di **Workshop EdgeAI untuk Pemula** - panduan praktis untuk membangun aplikasi cerdas yang berjalan sepenuhnya di perangkat keras lokal. Workshop ini mengubah konsep teoretis Edge AI menjadi keterampilan dunia nyata melalui latihan yang semakin menantang menggunakan Microsoft Foundry Local dan Small Language Models (SLMs).
+Selamat datang di **Lokakarya EdgeAI untuk Pemula** - panduan praktis dan langsung yang akan membantu Anda membangun aplikasi cerdas yang berjalan sepenuhnya di perangkat keras lokal. Lokakarya ini mengubah konsep teoretis Edge AI menjadi keterampilan nyata melalui latihan yang semakin menantang menggunakan Microsoft Foundry Local dan Small Language Models (SLM).
 
-### Mengapa Workshop Ini?
+### Mengapa Lokakarya Ini?
 
-**Revolusi Edge AI Telah Dimulai**
+**Revolusi Edge AI Telah Tiba**
 
-Organisasi di seluruh dunia beralih dari AI berbasis cloud ke komputasi edge karena tiga alasan utama:
+Organisasi di seluruh dunia beralih dari AI yang bergantung pada cloud ke komputasi edge karena tiga alasan utama:
 
-1. **Privasi & Kepatuhan** - Memproses data sensitif secara lokal tanpa transmisi ke cloud (HIPAA, GDPR, regulasi keuangan)
-2. **Performa** - Menghilangkan latensi jaringan (50-500ms lokal vs 500-2000ms perjalanan cloud)
-3. **Kontrol Biaya** - Menghapus biaya API per-token dan skalabilitas tanpa biaya cloud
+1. **Privasi & Kepatuhan** - Proses data sensitif secara lokal tanpa mengirimkannya ke cloud (HIPAA, GDPR, regulasi keuangan)
+2. **Performa** - Hilangkan latensi jaringan (50–500 md secara lokal dibandingkan 500–2000 md untuk pulang-pergi melalui cloud)
+3. **Pengendalian Biaya** - Hilangkan biaya API per token dan tingkatkan skala tanpa biaya cloud
 
-**Namun Edge AI Berbeda**
+**Namun, Edge AI Berbeda**
 
-Menjalankan AI di perangkat lokal membutuhkan keterampilan baru:
-- Pemilihan dan optimasi model untuk keterbatasan sumber daya
-- Manajemen layanan lokal dan akselerasi perangkat keras
-- Teknik prompt untuk model yang lebih kecil
+Menjalankan AI di lingkungan lokal memerlukan keterampilan baru:
+- Pemilihan dan pengoptimalan model sesuai keterbatasan sumber daya
+- Pengelolaan layanan lokal dan akselerasi perangkat keras
+- Rekayasa prompt untuk model yang lebih kecil
 - Pola penerapan produksi untuk perangkat edge
 
-**Workshop Ini Memberikan Keterampilan Tersebut**
+**Lokakarya Ini Membekali Anda dengan Keterampilan Tersebut**
 
-Dalam 6 sesi terfokus (~3 jam total), Anda akan berkembang dari "Hello World" hingga menerapkan sistem multi-agen siap produksi - semuanya berjalan secara lokal di mesin Anda.
+Dalam enam sesi terfokus, Anda akan berkembang dari contoh chat lokal dasar hingga perbandingan model, retrieval, dan pola multi-agen. Pilih latihan opsional sesuai pengaturan dan waktu yang tersedia.
 
 ---
 
 ## 📚 Tujuan Pembelajaran
 
-Dengan menyelesaikan workshop ini, Anda akan mampu:
+Setelah menyelesaikan lokakarya ini, Anda akan mampu:
 
 ### Kompetensi Inti
 1. **Menerapkan dan Mengelola Layanan AI Lokal**
-   - Menginstal dan mengonfigurasi Microsoft Foundry Local
+   - Memasang dan mengonfigurasi Microsoft Foundry Local
    - Memilih model yang sesuai untuk penerapan edge
-   - Mengelola siklus hidup model (unduh, muat, cache)
+   - Mengelola siklus hidup model (mengunduh, memuat, menyimpan dalam cache)
    - Memantau penggunaan sumber daya dan mengoptimalkan performa
 
 2. **Membangun Aplikasi Berbasis AI**
-   - Mengimplementasikan penyelesaian percakapan kompatibel OpenAI secara lokal
+   - Menerapkan penyelesaian chat yang kompatibel dengan OpenAI secara lokal
    - Merancang prompt yang efektif untuk Small Language Models
-   - Menangani respons streaming untuk pengalaman pengguna yang lebih baik
-   - Mengintegrasikan model lokal ke dalam aplikasi yang ada
+   - Menangani respons streaming demi pengalaman pengguna yang lebih baik
+   - Mengintegrasikan model lokal ke dalam aplikasi yang sudah ada
 
-3. **Membuat Sistem RAG (Retrieval Augmented Generation)**
-   - Membangun pencarian semantik dengan embeddings
-   - Mengaitkan respons LLM dengan pengetahuan spesifik domain
+3. **Membuat Sistem RAG (Retrieval Augmented Generation) (RAG)**
+   - Membangun pencarian semantik dengan embedding
+   - Mendasarkan respons LLM pada pengetahuan khusus domain
    - Mengevaluasi kualitas RAG dengan metrik standar industri
-   - Skalabilitas dari prototipe ke produksi
+   - Meningkatkan skala dari prototipe ke produksi
 
 4. **Mengoptimalkan Performa Model**
-   - Membandingkan beberapa model untuk kasus penggunaan Anda
-   - Mengukur latensi, throughput, dan waktu token pertama
-   - Memilih model optimal berdasarkan trade-off kecepatan/kualitas
-   - Membandingkan trade-off SLM vs LLM dalam skenario nyata
+   - Menguji tolok ukur beberapa model untuk kebutuhan Anda
+   - Mengukur latensi, throughput, dan waktu hingga token pertama
+   - Memilih model optimal berdasarkan kecepatan/pertukaran kualitas
+   - Membandingkan kompromi SLM dan LLM dalam skenario nyata
 
 5. **Mengorkestrasi Sistem Multi-Agen**
    - Merancang agen khusus untuk tugas yang berbeda
-   - Mengimplementasikan memori agen dan manajemen konteks
+   - Menerapkan memori agen dan pengelolaan konteks
    - Mengoordinasikan agen dalam alur kerja yang kompleks
-   - Mengarahkan permintaan secara cerdas di antara beberapa model
+   - Merutekan permintaan secara cerdas di antara beberapa model
 
 6. **Menerapkan Solusi Siap Produksi**
-   - Mengimplementasikan penanganan kesalahan dan logika pengulangan
+   - Menerapkan penanganan kesalahan dan logika percobaan ulang
    - Memantau penggunaan token dan sumber daya sistem
-   - Membangun arsitektur yang skalabel dengan pola model-as-tools
+   - Membangun arsitektur yang dapat diskalakan dengan pola model sebagai alat
    - Merencanakan jalur migrasi dari edge ke hybrid (edge + cloud)
 
 ---
 
 ## 🎓 Hasil Pembelajaran
 
-### Apa yang Akan Anda Bangun
+### Yang Akan Anda Bangun
 
-Pada akhir workshop ini, Anda akan membuat:
+Di akhir lokakarya ini, Anda akan membuat:
 
 | Sesi | Hasil | Keterampilan yang Ditunjukkan |
-|------|-------|-------------------------------|
-| **1** | Aplikasi chat dengan streaming | Pengaturan layanan, penyelesaian dasar, UX streaming |
-| **2** | Sistem RAG dengan evaluasi | Embeddings, pencarian semantik, metrik kualitas |
-| **3** | Suite benchmark multi-model | Pengukuran performa, perbandingan model |
-| **4** | Perbandingan SLM vs LLM | Analisis trade-off, strategi optimasi |
-| **5** | Orkestrator multi-agen | Desain agen, manajemen memori, koordinasi |
-| **6** | Sistem routing cerdas | Deteksi intent, pemilihan model, skalabilitas |
+|---------|-------------|---------------------|
+| **1** | Aplikasi chat dengan streaming | Penyiapan layanan, penyelesaian dasar, pengalaman pengguna streaming |
+| **2** | Sistem RAG dengan evaluasi | Embedding, pencarian semantik, metrik kualitas |
+| **3** | Rangkaian tolok ukur multi-model | Pengukuran performa, perbandingan model |
+| **4** | Pembanding SLM dan LLM | Analisis kompromi, strategi pengoptimalan |
+| **5** | Orkestrator multi-agen | Desain agen, pengelolaan memori, koordinasi |
+| **6** | Sistem perutean cerdas | Deteksi maksud, pemilihan model, skalabilitas |
 
 ### Matriks Kompetensi
 
-| Tingkat Keterampilan | Sesi 1-2 | Sesi 3-4 | Sesi 5-6 |
-|-----------------------|----------|----------|----------|
-| **Pemula** | ✅ Pengaturan & dasar | ⚠️ Menantang | ❌ Terlalu sulit |
-| **Menengah** | ✅ Tinjauan cepat | ✅ Pembelajaran inti | ⚠️ Tujuan tambahan |
-| **Mahir** | ✅ Mudah | ✅ Penyempurnaan | ✅ Pola produksi |
+| Tingkat Keterampilan | Sesi 1–2 | Sesi 3–4 | Sesi 5–6 |
+|-------------|-------------|-------------|-------------|
+| **Pemula** | ✅ Penyiapan & dasar-dasar | ⚠️ Menantang | ❌ Terlalu lanjut |
+| **Menengah** | ✅ Tinjauan singkat | ✅ Pembelajaran inti | ⚠️ Target tambahan |
+| **Lanjutan** | ✅ Selesaikan dengan mudah | ✅ Penyempurnaan | ✅ Pola produksi |
 
 ### Keterampilan Siap Karier
 
-**Setelah workshop ini, Anda akan siap untuk:**
+**Setelah lokakarya ini, Anda akan siap untuk:**
 
-✅ **Membangun Aplikasi Berbasis Privasi**
+✅ **Membangun Aplikasi yang Mengutamakan Privasi**
 - Aplikasi kesehatan yang menangani PHI/PII secara lokal
 - Layanan keuangan dengan persyaratan kepatuhan
-- Sistem pemerintah dengan kebutuhan kedaulatan data
+- Sistem pemerintahan yang memerlukan kedaulatan data
 
-✅ **Optimasi untuk Lingkungan Edge**
+✅ **Mengoptimalkan untuk Lingkungan Edge**
 - Perangkat IoT dengan sumber daya terbatas
-- Aplikasi mobile yang mengutamakan offline
-- Sistem real-time dengan latensi rendah
+- Aplikasi seluler yang mengutamakan penggunaan offline
+- Sistem real-time berlatensi rendah
 
 ✅ **Merancang Arsitektur Cerdas**
-- Sistem multi-agen untuk alur kerja kompleks
+- Sistem multi-agen untuk alur kerja yang kompleks
 - Penerapan hybrid edge-cloud
-- Infrastruktur AI yang dioptimalkan biaya
+- Infrastruktur AI yang dioptimalkan untuk biaya
 
 ✅ **Memimpin Inisiatif Edge AI**
 - Mengevaluasi kelayakan Edge AI untuk proyek
-- Memilih model dan kerangka kerja yang sesuai
-- Merancang solusi AI lokal yang skalabel
+- Memilih model dan framework yang sesuai
+- Merancang solusi AI lokal yang dapat diskalakan
 
 ---
 
-## 🗺️ Struktur Workshop
+## 🗺️ Struktur Lokakarya
 
-### Ikhtisar Sesi (6 Sesi × 30 Menit = 3 Jam)
+### Ringkasan Sesi (6 Sesi × 30 Menit = 3 Jam)
 
 | Sesi | Topik | Fokus | Durasi |
-|------|-------|-------|--------|
-| **1** | Memulai dengan Foundry Local | Instalasi, validasi, penyelesaian pertama | 30 menit |
-| **2** | Membangun Solusi AI dengan RAG | Teknik prompt, embeddings, evaluasi | 30 menit |
-| **3** | Model Open Source | Penemuan model, benchmarking, seleksi | 30 menit |
-| **4** | Model Terkini | SLM vs LLM, optimasi, kerangka kerja | 30 menit |
+|---------|-------|-------|----------|
+| **1** | Memulai dengan Foundry Local | Memasang, memvalidasi, menjalankan penyelesaian pertama | 30 menit |
+| **2** | Membangun Solusi AI dengan RAG | Rekayasa prompt, embedding, evaluasi | 30 menit |
+| **3** | Model Sumber Terbuka | Penemuan model, pengujian tolok ukur, pemilihan | 30 menit |
+| **4** | Model Mutakhir | SLM vs LLM, pengoptimalan, framework | 30 menit |
 | **5** | Agen Berbasis AI | Desain agen, orkestrasi, memori | 30 menit |
-| **6** | Model sebagai Alat | Routing, chaining, strategi skalabilitas | 30 menit |
+| **6** | Model sebagai Alat | Perutean, perangkaian, strategi penskalaan | 30 menit |
 
 ---
 
-## 🚀 Memulai dengan Cepat
+## 🚀 Mulai Cepat
 
 ### Prasyarat
 
 **Persyaratan Sistem:**
 - **OS**: Windows 10/11, macOS 11+, atau Linux (Ubuntu 20.04+)
-- **RAM**: Minimal 8GB, disarankan 16GB+
-- **Penyimpanan**: Ruang kosong 10GB+ untuk model
+- **RAM**: Minimal 8 GB, disarankan 16 GB+
+- **Penyimpanan**: Ruang kosong 10 GB+ untuk model
 - **CPU**: Prosesor modern dengan dukungan AVX2
-- **GPU** (opsional): Kompatibel dengan CUDA atau Qualcomm NPU untuk akselerasi
+- **GPU** (opsional): kompatibel dengan CUDA atau NPU Qualcomm untuk akselerasi
 
 **Persyaratan Perangkat Lunak:**
-- **Python 3.8+** ([Unduh](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Panduan Instalasi](../../../Workshop))
+- **Python 3.11+** ([Unduh](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Panduan Instalasi](#1-install-foundry-local))
 - **Git** ([Unduh](https://git-scm.com/downloads))
 - **Visual Studio Code** (disarankan) ([Unduh](https://code.visualstudio.com/))
 
-### Pengaturan dalam 3 Langkah
+### Penyiapan dalam 3 Langkah
 
-#### 1. Instal Foundry Local
+#### 1. Pasang Foundry Local
 
 **Windows:**
 ```powershell
@@ -176,29 +176,29 @@ brew install foundrylocal
 **Verifikasi Instalasi:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Pastikan Azure AI Foundry Local berjalan dengan port tetap**
+**Jalankan Foundry Local untuk contoh ini dengan port yang ditentukan secara eksplisit**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**Verifikasi Berfungsi:**
+**Verifikasi bahwa semuanya berfungsi:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
 **Menemukan Model yang Tersedia**
-Untuk melihat model yang tersedia di instance Foundry Local Anda, Anda dapat melakukan query ke endpoint model:
+Untuk melihat model yang tersedia di instans Foundry Local Anda, kueri endpoint model:
 
 ```bash
 # cmd/bash/powershell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Clone Repository & Instal Dependensi
+#### 2. Kloning Repositori & Pasang Dependensi
 
 ```bash
 # Clone repository
@@ -235,110 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Jalankan Sampel Pertama Anda
+#### 3. Jalankan Contoh Pertama Anda
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Sukses!** Anda seharusnya melihat respons streaming tentang edge AI.
+**✅ Berhasil!** Anda akan melihat respons streaming tentang Edge AI.
 
 ---
 
-## 📦 Sumber Daya Workshop
+## 📦 Sumber Daya Lokakarya
 
 ### Contoh Python
 
-Contoh praktis progresif yang menunjukkan setiap konsep:
+Contoh praktis bertahap yang menunjukkan setiap konsep:
 
-| Sesi | Contoh | Deskripsi | Waktu Jalankan |
-|------|--------|-----------|----------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Chat dasar & streaming | ~30 detik |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG dengan embeddings | ~45 detik |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Evaluasi kualitas RAG | ~60 detik |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Benchmarking multi-model | ~2-3 menit |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Perbandingan SLM vs LLM | ~45 detik |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Sistem multi-agen | ~60 detik |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Routing berbasis intent | ~45 detik |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Pipeline multi-langkah | ~60 detik |
+| Sesi | Contoh | Deskripsi | Waktu Proses |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Chat dasar & streaming | ~30 dtk |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG dengan embedding | ~45 dtk |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Evaluasi kualitas RAG | ~60 dtk |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Pengujian tolok ukur multi-model | ~2–3 mnt |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Perbandingan SLM dan LLM | ~45 dtk |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Sistem multi-agen | ~60 dtk |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Perutean berbasis maksud | ~45 dtk |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Pipeline multi-langkah | ~60 dtk |
 
-### Jupyter Notebooks
+### Notebook Jupyter
 
 Eksplorasi interaktif dengan penjelasan dan visualisasi:
 
 | Sesi | Notebook | Deskripsi | Tingkat Kesulitan |
-|------|----------|-----------|-------------------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Dasar chat & streaming | ⭐ Pemula |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Dasar-dasar chat & streaming | ⭐ Pemula |
 | 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Membangun sistem RAG | ⭐⭐ Menengah |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Evaluasi kualitas RAG | ⭐⭐ Menengah |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Benchmarking model | ⭐⭐ Menengah |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Mengevaluasi kualitas RAG | ⭐⭐ Menengah |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Pengujian tolok ukur model | ⭐⭐ Menengah |
 | 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Perbandingan model | ⭐⭐ Menengah |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Orkestrasi agen | ⭐⭐⭐ Mahir |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Routing intent | ⭐⭐⭐ Mahir |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Orkestrasi pipeline | ⭐⭐⭐ Mahir |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Orkestrasi agen | ⭐⭐⭐ Lanjutan |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Perutean maksud | ⭐⭐⭐ Lanjutan |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Orkestrasi pipeline | ⭐⭐⭐ Lanjutan |
 
 ### Dokumentasi
 
 Panduan dan referensi lengkap:
 
-| Dokumen | Deskripsi | Kapan Digunakan |
-|---------|-----------|-----------------|
-| [QUICK_START.md](./QUICK_START.md) | Panduan pengaturan cepat | Memulai dari awal |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Lembar referensi perintah & API | Membutuhkan jawaban cepat |
+| Dokumen | Deskripsi | Gunakan Saat |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Panduan penyiapan cepat | Memulai dari awal |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Contekan perintah & API | Memerlukan jawaban cepat |
 | [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Pola & contoh SDK | Menulis kode |
 | [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Panduan variabel lingkungan | Mengonfigurasi contoh |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Masalah umum & solusinya | Memecahkan masalah |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Masalah umum & solusinya | Menangani masalah |
 
 ---
 
 ## 🎓 Rekomendasi Jalur Pembelajaran
 
-### Untuk Pemula (3-4 jam)
-1. ✅ Sesi 1: Memulai (fokus pada pengaturan dan chat dasar)
-2. ✅ Sesi 2: Dasar-dasar RAG (lewati evaluasi awalnya)
-3. ✅ Sesi 3: Benchmarking sederhana (hanya 2 model)
-4. ⏭️ Lewati Sesi 4-6 untuk sementara
-5. 🔄 Kembali ke Sesi 4-6 setelah membangun aplikasi pertama
+### Untuk Pemula (3–4 jam)
+1. ✅ Sesi 1: Memulai (fokus pada penyiapan dan chat dasar)
+2. ✅ Sesi 2: Dasar-Dasar RAG (lewati evaluasi untuk sementara)
+3. ✅ Sesi 3: Pengujian Tolok Ukur Sederhana (hanya 2 model)
+4. ⏭️ Lewati Sesi 4–6 untuk saat ini
+5. 🔄 Kembali ke Sesi 4–6 setelah membangun aplikasi pertama
 
-### Untuk Pengembang Menengah (3 jam)
-1. ⚡ Sesi 1: Validasi pengaturan cepat
-2. ✅ Sesi 2: Lengkapi pipeline RAG dengan evaluasi
-3. ✅ Sesi 3: Suite benchmarking lengkap
-4. ✅ Sesi 4: Optimasi model
-5. ✅ Sesi 5-6: Fokus pada pola arsitektur
+### Untuk Developer Tingkat Menengah (3 jam)
+1. ⚡ Sesi 1: Validasi penyiapan cepat
+2. ✅ Sesi 2: Pipeline RAG lengkap dengan evaluasi
+3. ✅ Sesi 3: Rangkaian pengujian tolok ukur lengkap
+4. ✅ Sesi 4: Pengoptimalan model
+5. ✅ Sesi 5–6: Fokus pada pola arsitektur
 
-### Untuk Praktisi Mahir (2-3 jam)
-1. ⚡ Sesi 1-3: Tinjauan cepat dan validasi
-2. ✅ Sesi 4: Pendalaman optimasi
+### Untuk Praktisi Tingkat Lanjut (2–3 jam)
+1. ⚡ Sesi 1–3: Tinjauan dan validasi cepat
+2. ✅ Sesi 4: Pendalaman pengoptimalan
 3. ✅ Sesi 5: Arsitektur multi-agen
-4. ✅ Sesi 6: Pola produksi dan skalabilitas
-5. 🚀 Perluas: Bangun logika routing khusus dan penerapan hybrid
+4. ✅ Sesi 6: Pola produksi dan penskalaan
+5. 🚀 Kembangkan: Bangun logika perutean khusus dan penerapan hybrid
 
 ---
 
-## Paket Sesi Workshop (Lab Fokus 30‑Menit)
+## Paket Sesi Lokakarya (Praktik Terfokus 30 Menit)
 
-Jika Anda mengikuti format workshop 6 sesi yang dipadatkan, gunakan panduan khusus ini (masing-masing sesuai dan melengkapi dokumen modul yang lebih luas di atas):
+Jika Anda mengikuti format lokakarya ringkas 6 sesi, gunakan panduan khusus ini (masing-masing dipetakan ke dan melengkapi dokumen modul yang lebih luas di atas):
 
-| Sesi Workshop | Panduan | Fokus Inti |
-|---------------|---------|------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Instalasi, validasi, menjalankan phi & GPT-OSS-20B, akselerasi |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Teknik prompt, pola RAG, grounding CSV & dokumen, migrasi |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Integrasi Hugging Face, benchmarking, seleksi model |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, Chainlit RAG, akselerasi ONNX |
+| Sesi Lokakarya | Panduan | Fokus Utama |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Memasang, memvalidasi, menjalankan phi & GPT-OSS-20B, akselerasi |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Rekayasa prompt, pola RAG, landasan CSV & dokumen, migrasi |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Integrasi Hugging Face, pengujian tolok ukur, pemilihan model |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, RAG Chainlit, akselerasi ONNX |
 | 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Peran agen, memori, alat, orkestrasi |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Routing, chaining, scaling path to Azure |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Perutean, perangkaian, jalur penskalaan ke Azure |
 
 Setiap file sesi mencakup: abstrak, tujuan pembelajaran, alur demo 30 menit, proyek awal, daftar periksa validasi, pemecahan masalah, dan referensi ke Foundry Local Python SDK resmi.
 
-### Skrip Contoh
+### Contoh Skrip
 
-Instal dependensi workshop (Windows):
+Instal dependensi lokakarya (Windows):
 
 ```powershell
 cd Workshop
@@ -356,149 +356,152 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Jika menjalankan layanan Foundry Local di mesin atau VM (Windows) yang berbeda dari macOS, ekspor endpoint:
+Jika menjalankan layanan Foundry Local di (Windows) mesin atau VM lain dari macOS, ekspor endpoint:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Sesi | Skrip | Deskripsi |
-|------|-------|-----------|
-| 1 | `samples/session01/chat_bootstrap.py` | Bootstrap layanan & streaming chat |
+| Sesi | Skrip(skrip) | Deskripsi |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Inisialisasi layanan & chat streaming |
 | 2 | `samples/session02/rag_pipeline.py` | RAG minimal (embedding dalam memori) |
 |   | `samples/session02/rag_eval_ragas.py` | Evaluasi RAG dengan metrik ragas |
-| 3 | `samples/session03/benchmark_oss_models.py` | Benchmark latensi & throughput multi-model |
-| 4 | `samples/session04/model_compare.py` | Perbandingan SLM vs LLM (latensi & output sampel) |
-| 5 | `samples/session05/agents_orchestrator.py` | Pipeline penelitian → editorial dengan dua agen |
-| 6 | `samples/session06/models_router.py` | Demo routing berbasis intent |
-|   | `samples/session06/models_pipeline.py` | Rantai plan/execute/refine multi-langkah |
+| 3 | `samples/session03/benchmark_oss_models.py` | Tolok ukur latensi & throughput beberapa model |
+| 4 | `samples/session04/model_compare.py` | Perbandingan SLM vs LLM (latensi & contoh keluaran) |
+| 5 | `samples/session05/agents_orchestrator.py` | Alur kerja riset dua agen → editorial |
+| 6 | `samples/session06/models_router.py` | Demo perutean berbasis maksud |
+|   | `samples/session06/models_pipeline.py` | Rencana beberapa langkah/eksekusi/rantai penyempurnaan |
 
 ### Variabel Lingkungan (Umum untuk Semua Contoh)
 
 | Variabel | Tujuan | Contoh |
-|----------|--------|--------|
-| `FOUNDRY_LOCAL_ALIAS` | Alias model tunggal default untuk contoh dasar | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | SLM eksplisit vs model lebih besar untuk perbandingan | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Daftar alias model untuk benchmark | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Pengulangan benchmark per model | `3` |
-| `BENCH_PROMPT` | Prompt yang digunakan dalam benchmark | `Explain retrieval augmented generation briefly.` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Alias model tunggal default untuk contoh dasar | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | SLM eksplisit vs model yang lebih besar untuk perbandingan | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Daftar alias yang dipisahkan koma untuk tolok ukur | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Pengulangan tolok ukur per model | `3` |
+| `BENCH_PROMPT` | Prompt yang digunakan dalam tolok ukur | `Explain retrieval augmented generation briefly.` |
 | `EMBED_MODEL` | Model embedding sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Override query uji untuk pipeline RAG | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Override query pipeline agen | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Alias model untuk agen penelitian | `phi-4-mini` |
+| `RAG_QUESTION` | Ganti kueri pengujian untuk pipeline RAG | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Ganti kueri pipeline agen | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Alias model untuk agen riset | `qwen3-0.6b` |
 | `AGENT_MODEL_EDITOR` | Alias model untuk agen editor (bisa berbeda) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Jika `1`, mencetak penggunaan token per penyelesaian | `1` |
-| `RETRY_ON_FAIL` | Jika `1`, mencoba ulang sekali pada kesalahan chat sementara | `1` |
-| `RETRY_BACKOFF` | Waktu tunggu sebelum mencoba ulang (detik) | `1.0` |
+| `SHOW_USAGE` | Jika `1`, mencetak penggunaan token untuk setiap penyelesaian | `1` |
+| `RETRY_ON_FAIL` | Jika `1`, coba lagi sekali saat terjadi kesalahan chat sementara | `1` |
+| `RETRY_BACKOFF` | Detik untuk menunggu sebelum mencoba lagi | `1.0` |
 
-Jika variabel tidak diatur, skrip akan menggunakan default yang masuk akal. Untuk demo model tunggal, biasanya hanya perlu `FOUNDRY_LOCAL_ALIAS`.
+Jika suatu variabel tidak diatur, skrip menggunakan nilai default yang sesuai. Untuk demo satu model, biasanya Anda hanya memerlukan `FOUNDRY_LOCAL_ALIAS`.
 
 ### Modul Utilitas
 
-Semua contoh kini berbagi helper `samples/workshop_utils.py` yang menyediakan:
+Semua contoh kini menggunakan helper bersama `samples/workshop_utils.py` yang menyediakan:
 
-* Pembuatan klien `FoundryLocalManager` + OpenAI yang di-cache
-* Helper `chat_once()` dengan opsi retry + pencetakan penggunaan
-* Pelaporan penggunaan token sederhana (aktifkan dengan `SHOW_USAGE=1`)
+* Klien OpenAI yang di-cache `FoundryLocalManager` + pembuatan klien OpenAI
+* `chat_once()` helper dengan percobaan ulang opsional + pencetakan penggunaan
+* Pelaporan penggunaan token sederhana (aktifkan melalui `SHOW_USAGE=1`)
 
 Ini mengurangi duplikasi dan menyoroti praktik terbaik untuk orkestrasi model lokal yang efisien.
 
 ## Peningkatan Opsional (Lintas Sesi)
 
-| Tema | Peningkatan | Sesi | Env / Toggle |
-|------|-------------|------|--------------|
-| Determinisme | Suhu tetap + set prompt stabil | 1–6 | Atur `temperature=0`, `top_p=1` |
-| Visibilitas Penggunaan Token | Pengajaran biaya/efisiensi yang konsisten | 1–6 | `SHOW_USAGE=1` |
-| Streaming Token Pertama | Metrik latensi yang dirasakan | 1,3,4,6 | `BENCH_STREAM=1` (benchmark) |
-| Ketahanan Retry | Menangani cold-start sementara | Semua | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Agen Multi-Model | Spesialisasi peran heterogen | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Routing Adaptif | Intent + heuristik biaya | 6 | Perluas router dengan logika eskalasi |
-| Memori Vektor | Recall semantik jangka panjang | 2,5,6 | Integrasi indeks embedding FAISS/Chroma |
-| Ekspor Trace | Audit & evaluasi | 2,5,6 | Tambahkan JSON lines per langkah |
+| Tema | Peningkatan | Sesi | Variabel Lingkungan / Pengalih |
+|-------|-------------|----------|--------------|
+| Determinisme | Suhu tetap + kumpulan prompt stabil | 1–6 | Atur `temperature=0`, `top_p=1` |
+| Visibilitas Penggunaan Token | Pengajaran efisiensi biaya yang konsisten/pengajaran efisiensi | 1–6 | `SHOW_USAGE=1` |
+| Token Pertama Streaming | Metrik latensi yang dirasakan | 1,3,4,6 | `BENCH_STREAM=1` (tolok ukur) |
+| Ketahanan Percobaan Ulang | Menangani cold start sementara | Semua | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Agen Multi-Model | Spesialisasi peran yang beragam | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Perutean Adaptif | Heuristik maksud + biaya | 6 | Perluas router dengan logika eskalasi |
+| Memori Vektor | Pengingatan semantik jangka panjang | 2,5,6 | Integrasikan FAISS/indeks embedding Chroma |
+| Ekspor Jejak | Audit & evaluasi | 2,5,6 | Tambahkan baris JSON untuk setiap langkah |
 | Rubrik Kualitas | Pelacakan kualitatif | 3–6 | Prompt penilaian sekunder |
-| Tes Smoke | Validasi pra-workshop cepat | Semua | `python Workshop/tests/smoke.py` |
+| Pengujian Asap | Validasi cepat sebelum lokakarya | Semua | `python Workshop/tests/smoke.py` |
 
-### Quick Start Deterministik
+### Mulai Cepat Deterministik
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Harapkan jumlah token yang stabil di seluruh input identik yang diulang.
+Jumlah token akan tetap stabil untuk masukan identik yang diulang.
 
 ### Evaluasi RAG (Sesi 2)
 
-Gunakan `rag_eval_ragas.py` untuk menghitung relevansi jawaban, keakuratan, dan presisi konteks pada dataset sintetis kecil:
+Gunakan `rag_eval_ragas.py` untuk menghitung relevansi jawaban, faithfulness, dan presisi konteks pada kumpulan data sintetis kecil:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Perluas dengan menyediakan JSONL yang lebih besar berisi pertanyaan, konteks, dan kebenaran dasar, lalu konversi ke `Dataset` Hugging Face.
+Kembangkan dengan memberikan JSONL yang lebih besar berisi pertanyaan, konteks, dan jawaban acuan, lalu konversikan ke format Hugging Face `Dataset`.
 
 ## Lampiran Akurasi Perintah CLI
 
-Workshop sengaja hanya menggunakan perintah CLI Foundry Local yang terdokumentasi / stabil saat ini.
+Lokakarya ini sengaja hanya menggunakan perintah CLI Foundry Local yang saat ini terdokumentasi dan / stabil.
 
 ### Perintah Stabil yang Dirujuk
 
 | Kategori | Perintah | Tujuan |
-|----------|----------|--------|
-| Inti | `foundry --version` | Menampilkan versi yang terinstal |
-| Layanan | `foundry service start` | Memulai layanan lokal (jika tidak otomatis) |
-| Layanan | `foundry service status` | Menampilkan status layanan |
+|----------|---------|---------|
+| Inti | `foundry --version` | Tampilkan versi yang terinstal |
+| Layanan | `foundry server start` | Mulai layanan lokal (jika tidak otomatis) |
+| Layanan | `foundry server status` | Tampilkan status layanan |
 | Model | `foundry model list` | Daftar katalog / model yang tersedia |
-| Model | `foundry model download <alias>` | Mengunduh bobot model ke cache |
-| Model | `foundry model run <alias>` | Meluncurkan (memuat) model secara lokal; gabungkan dengan `--prompt` untuk satu kali |
-| Model | `foundry model unload <alias>` / `foundry model stop <alias>` | Menghapus model dari memori (jika didukung) |
-| Cache | `foundry cache list` | Daftar model yang di-cache (diunduh) |
+| Model | `foundry model download <alias>` | Unduh bobot model ke cache |
+| Model | `foundry run <alias>` | Jalankan model; CLI akan mengunduhnya jika diperlukan |
+| Model | `foundry model unload <alias>` | Keluarkan model dari memori |
+| Model | `foundry complete <model> "<prompt>"` | Kirim prompt sekali jalan |
+| Layanan | `foundry server stop` | Hentikan server Foundry Local |
+| Cache | `foundry cache remove <alias>` | Hapus model yang di-cache |
+| Cache | `foundry cache list` | Daftar model yang di-cache (yang diunduh) model |
 
-### Pola Prompt Satu Kali
+### Pola Prompt Sekali Jalan
 
-Alih-alih subperintah `model chat` yang sudah usang, gunakan:
+Alih-alih menggunakan subperintah `model chat` yang sudah tidak digunakan, gunakan:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Ini menjalankan satu siklus prompt/respons lalu keluar.
+Ini menjalankan satu siklus prompt/dan respons, lalu keluar.
 
-### Pola yang Dihapus / Dihindari
+### Pola yang Dihapus / yang Harus Dihindari
 
-| Usang / Tidak Terdokumentasi | Pengganti / Panduan |
-|------------------------------|---------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Gunakan `foundry model list` biasa + aktivitas terbaru / log |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Gunakan skrip benchmark Python + alat OS (Task Manager / `nvidia-smi`) |
+| Tidak digunakan lagi / Tidak terdokumentasi | Pengganti / Panduan |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Gunakan `foundry model list` |
+| `foundry model list --cached` | Gunakan `foundry cache list` |
+| `foundry model stats <model>` | Gunakan skrip Python tolok ukur + alat OS (Task Manager / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Benchmarking & Telemetri
+### Tolok Ukur & Telemetri
 
 - Latensi, p95, token/detik: `samples/session03/benchmark_oss_models.py`
 - Latensi token pertama (streaming): atur `BENCH_STREAM=1`
-- Penggunaan sumber daya: monitor OS (Task Manager, Activity Monitor, `nvidia-smi`).
+- Penggunaan sumber daya: pemantau OS (Task Manager, Activity Monitor, `nvidia-smi`).
 
-Saat perintah telemetri CLI baru stabil, mereka dapat diintegrasikan dengan sedikit pengeditan pada markdown sesi.
+Saat perintah telemetri CLI baru menjadi stabil di upstream, perintah tersebut dapat ditambahkan dengan sedikit perubahan pada Markdown sesi.
 
-### Lint Guard Otomatis
+### Penjaga Lint Otomatis
 
-Lint otomatis mencegah pengenalan kembali pola CLI yang usang di dalam blok kode markdown yang difens.
+Linter otomatis mencegah pola CLI yang sudah tidak digunakan muncul kembali di dalam blok kode berpagar pada file Markdown:
 
 Skrip: `Workshop/scripts/lint_markdown_cli.py`
 
-Pola usang diblokir di dalam blok kode.
+Pola yang sudah tidak digunakan diblokir di dalam pagar kode.
 
-Pengganti yang direkomendasikan:
-| Usang | Pengganti |
-|-------|-----------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+Pengganti yang disarankan:
+| Tidak digunakan lagi | Pengganti |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Skrip benchmark + alat sistem |
+| `model stats` | Skrip tolok ukur + alat sistem |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
@@ -515,41 +518,41 @@ echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Tabel Migrasi CLI → SDK Cepat
+## Tabel Migrasi Cepat CLI → SDK
 
-| Tugas | Perintah CLI Satu Baris | Padanan SDK (Python) | Catatan |
-|-------|-------------------------|----------------------|---------|
-| Menjalankan model sekali (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK secara otomatis memulai layanan & caching |
-| Mengunduh (cache) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager memilih varian terbaik jika alias memetakan ke beberapa build |
-| Daftar katalog | `foundry model list` | `# gunakan manager untuk setiap alias atau pertahankan daftar yang diketahui` | CLI mengagregasi; SDK saat ini per-alias instantiation |
-| Daftar model yang di-cache | `foundry cache list` | `manager.list_cached_models()` | Setelah inisialisasi manager (alias apa pun) |
-| Mendapatkan URL endpoint | (implisit) | `manager.endpoint` | Digunakan untuk membuat klien yang kompatibel dengan OpenAI |
-| Memanaskan model | `foundry model run <alias>` lalu prompt pertama | `chat_once(alias, messages=[...])` (utilitas) | Utilitas menangani pemanasan latensi awal |
-| Mengukur latensi | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (atau skrip ekspor baru) | Lebih baik menggunakan skrip untuk metrik yang konsisten |
-| Menghentikan / menghapus model | `foundry model unload <alias>` | (Tidak tersedia – restart layanan / proses) | Biasanya tidak diperlukan untuk alur workshop |
-| Mengambil penggunaan token | (lihat output) | `resp.usage.total_tokens` | Disediakan jika backend mengembalikan objek penggunaan |
+| Tugas | Perintah CLI Satu Baris | Padanan SDK (Python) Setara | Catatan |
+|------|---------------|-------------------------|-------|
+| Jalankan model sekali (prompt) | `foundry complete qwen3-0.6b "Hello"` | Inisialisasi `FoundryLocalManager` dengan `Configuration`, gunakan `manager.catalog.get_model("qwen3-0.6b")`, unduh/muat, panggil `manager.start_web_service()`, lalu gunakan `manager.urls[0] + "/v1"` | singleton SDK 2.5.0 dan pola layanan web opsional |
+| Unduh (cache) model | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Temukan model di katalog SDK |
+| Daftar katalog | `foundry model list` | `# use manager for each alias or maintain known list` | CLI menggabungkan hasil; SDK saat ini melakukan instansiasi per alias |
+| Daftar model yang di-cache | `foundry cache list` | Gunakan Foundry Local CLI untuk memeriksa model yang diunduh | SDK 2.5.0 mengelola model melalui katalog |
+| Dapatkan URL endpoint | (implisit) | `manager.urls[0] + "/v1"` | Memerlukan konfigurasi layanan web opsional |
+| Panaskan model | `foundry run <alias>` lalu prompt pertama | `chat_once(alias, messages=[...])` (utilitas) | Utilitas menangani pemanasan latensi cold start awal |
+| Ukur latensi | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (atau skrip eksportir baru) | Utamakan skrip untuk metrik yang konsisten |
+| Hentikan / keluarkan model dari memori | `foundry model unload <alias>` | (Tidak tersedia – mulai ulang layanan / proses) | Biasanya tidak diperlukan untuk alur lokakarya |
+| Ambil penggunaan token | (lihat keluaran) | `resp.usage.total_tokens` | Disediakan jika backend mengembalikan objek penggunaan |
 
-## Ekspor Markdown Benchmark
+## Ekspor Markdown Tolok Ukur
 
-Gunakan skrip `Workshop/scripts/export_benchmark_markdown.py` untuk menjalankan benchmark baru (logika yang sama seperti `samples/session03/benchmark_oss_models.py`) dan menghasilkan tabel Markdown yang ramah GitHub plus JSON mentah.
+Gunakan skrip `Workshop/scripts/export_benchmark_markdown.py` untuk menjalankan tolok ukur baru (logika yang sama dengan `samples/session03/benchmark_oss_models.py`) dan menghasilkan tabel Markdown yang ramah GitHub beserta JSON mentah.
 
 ### Contoh
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 File yang dihasilkan:
-| File | Isi |
-|------|-----|
+| File | Konten |
+|------|----------|
 | `benchmark_report.md` | Tabel Markdown + petunjuk interpretasi |
-| `benchmark_report.json` | Array metrik mentah (untuk perbandingan / pelacakan tren) |
+| `benchmark_report.json` | Array metrik mentah (untuk membandingkan perbedaan / pelacakan tren) |
 
 Atur `BENCH_STREAM=1` di lingkungan untuk menyertakan latensi token pertama jika didukung.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang penting, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

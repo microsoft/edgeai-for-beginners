@@ -1,30 +1,30 @@
 # Beispiel 04: Produktionsreife Chat-Anwendungen mit Chainlit
 
-Ein umfassendes Beispiel, das verschiedene Ansätze zur Erstellung produktionsreifer Chat-Anwendungen mit Microsoft Foundry Local zeigt, einschließlich moderner Webschnittstellen, Streaming-Antworten und fortschrittlicher Browsertechnologien.
+Ein umfassendes Beispiel, das mehrere Ansätze zum Erstellen produktionsreifer Chat-Anwendungen mit Microsoft Foundry Local zeigt – mit modernen Weboberflächen, Streaming-Antworten und innovativen Browsertechnologien.
 
-## Was ist enthalten?
+## Enthaltene Inhalte
 
-- **🚀 Chainlit Chat App** (`app.py`): Produktionsreife Chat-Anwendung mit Streaming
-- **🌐 WebGPU-Demo** (`webgpu-demo/`): KI-Inferenz im Browser mit Hardwarebeschleunigung
-- **🎨 Open WebUI-Integration** (`open-webui-guide.md`): Professionelle ChatGPT-ähnliche Benutzeroberfläche
-- **📚 Lehrmaterialien** (`chainlit_app.ipynb`): Interaktive Lerninhalte
+- **🚀 Chainlit-Chat-App** (`app.py`): Produktionsreife Chat-Anwendung mit Streaming
+- **🌐 WebGPU-Demo** (`webgpu-demo/`): Browserbasierte KI-Inferenz mit Hardwarebeschleunigung
+- **🎨 Open-WebUI-Integration** (`open-webui-guide.md`): Professionelle, ChatGPT-ähnliche Benutzeroberfläche
+- **📚 Lern-Notebook** (`chainlit_app.ipynb`): Interaktive Lernmaterialien
 
 ## Schnellstart
 
-### 1. Chainlit Chat-Anwendung
+### 1. Chainlit-Chat-Anwendung
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-Öffnet unter: `http://localhost:8080`
+Wird geöffnet unter: `http://localhost:8080`
 
 ### 2. WebGPU-Browser-Demo
 
@@ -36,50 +36,51 @@ cd Module08\samples\04\webgpu-demo
 python -m http.server 5173
 ```
 
-Öffnet unter: `http://localhost:5173`
+Wird geöffnet unter: `http://localhost:5173`
 
-### 3. Open WebUI-Setup
+### 3. Open WebUI einrichten
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-Öffnet unter: `http://localhost:3000`
+Wird geöffnet unter: `http://localhost:3000`
 
-## Architektur-Muster
+## Architekturmuster
 
-### Entscheidungsmatrix: Lokal vs. Cloud
+### Entscheidungsmatrix: lokal oder Cloud
 
-| Szenario | Empfehlung | Grund |
-|----------|------------|-------|
-| **Datenschutzsensible Daten** | 🏠 Lokal (Foundry) | Daten verlassen das Gerät nicht |
-| **Komplexe Logik** | ☁️ Cloud (Azure OpenAI) | Zugriff auf größere Modelle |
-| **Echtzeit-Chat** | 🏠 Lokal (Foundry) | Niedrigere Latenz, schnellere Antworten |
-| **Dokumentenanalyse** | 🔄 Hybrid | Lokal für Extraktion, Cloud für Analyse |
-| **Code-Generierung** | 🏠 Lokal (Foundry) | Datenschutz + spezialisierte Modelle |
-| **Forschungsaufgaben** | ☁️ Cloud (Azure OpenAI) | Breite Wissensbasis erforderlich |
+| Szenario | Empfehlung | Begründung |
+|----------|----------------|--------|
+| **Datenschutzsensible Daten** | 🏠 Lokal (Foundry) | Daten verlassen das Gerät nie |
+| **Komplexe Schlussfolgerungen** | ☁️ Cloud (Azure OpenAI) | Zugriff auf größere Modelle |
+| **Echtzeit-Chat** | 🏠 Lokal (Foundry) | Geringere Latenz, schnellere Antworten |
+| **Dokumentenanalyse** | 🔄 Hybrid | Lokal für die Extraktion, Cloud für die Analyse |
+| **Codegenerierung** | 🏠 Lokal (Foundry) | Datenschutz + spezialisierte Modelle |
+| **Rechercheaufgaben** | ☁️ Cloud (Azure OpenAI) | Umfassende Wissensbasis erforderlich |
 
-### Technologie-Vergleich
+### Technologievergleich
 
 | Technologie | Anwendungsfall | Vorteile | Nachteile |
-|-------------|----------------|----------|-----------|
+|------------|----------|------|------|
 | **Chainlit** | Python-Entwickler, schnelles Prototyping | Einfache Einrichtung, Streaming-Unterstützung | Nur Python |
-| **WebGPU** | Maximale Privatsphäre, Offline-Szenarien | Browser-nativ, kein Server erforderlich | Begrenzte Modellgröße |
-| **Open WebUI** | Produktionsbereitstellung, Teams | Professionelle Benutzeroberfläche, Benutzerverwaltung | Erfordert Docker |
+| **WebGPU** | Maximaler Datenschutz, Offline-Szenarien | Nativ im Browser, kein Server erforderlich | Begrenzte Modellgröße |
+| **Open WebUI** | Produktionsbereitstellung, Teams | Professionelle Benutzeroberfläche, Benutzerverwaltung | Docker erforderlich |
 
 ## Voraussetzungen
 
-- **Foundry Local**: Installiert und ausgeführt ([Download](https://aka.ms/foundry-local-installer))
-- **Python**: Version 3.10+ mit virtueller Umgebung
-- **Modell**: Mindestens ein geladenes Modell (`foundry model run phi-4-mini`)
+- **Foundry Local**: Installiert und in Betrieb ([Herunterladen](https://aka.ms/foundry-local-installer))
+- **Python**: 3.11 bis 3.13 mit virtueller Umgebung
+- **Chainlit**: 2.12.0, installiert von `Module08/requirements.txt`
+- **Modell**: Ein kompatibles lokales Modell, zum Beispiel `qwen3-0.6b`
 - **Browser**: Chrome/Edge mit WebGPU-Unterstützung für Demos
 - **Docker**: Für Open WebUI (optional)
 
-## Installation & Einrichtung
+## Installation und Einrichtung
 
 ### 1. Python-Umgebung einrichten
 
@@ -102,25 +103,25 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Beispielanwendungen
 
-### Chainlit Chat-Anwendung
+### Chainlit-Chat-Anwendung
 
 **Funktionen:**
-- 🚀 **Echtzeit-Streaming**: Tokens erscheinen, während sie generiert werden
-- 🛡️ **Robuste Fehlerbehandlung**: Sanfte Degradierung und Wiederherstellung
+- 🚀 **Echtzeit-Streaming**: Tokens werden während ihrer Generierung angezeigt
+- 🛡️ **Robuste Fehlerbehandlung**: Sanfter Rückfall und Wiederherstellung
 - 🎨 **Moderne Benutzeroberfläche**: Professionelle Chat-Oberfläche direkt einsatzbereit
 - 🔧 **Flexible Konfiguration**: Umgebungsvariablen und automatische Erkennung
-- 📱 **Responsive Design**: Funktioniert auf Desktop- und Mobilgeräten
+- 📱 **Responsives Design**: Funktioniert auf Desktop- und Mobilgeräten
 
 **Schnellstart:**
 ```cmd
@@ -132,7 +133,7 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
@@ -140,11 +141,11 @@ chainlit run samples\04\app.py -w --port 8080
 ### WebGPU-Browser-Demo
 
 **Funktionen:**
-- 🌐 **Browser-native KI**: Kein Server erforderlich, läuft vollständig im Browser
-- ⚡ **WebGPU-Beschleunigung**: Hardwarebeschleunigung, wenn verfügbar
-- 🔒 **Maximale Privatsphäre**: Keine Daten verlassen Ihr Gerät
+- 🌐 **KI nativ im Browser**: Kein Server erforderlich, vollständig im Browser ausgeführt
+- ⚡ **WebGPU-Beschleunigung**: Hardwarebeschleunigung, sofern verfügbar
+- 🔒 **Maximaler Datenschutz**: Daten verlassen Ihr Gerät niemals
 - 🎯 **Keine Installation**: Funktioniert in jedem kompatiblen Browser
-- 🔄 **Sanfter Rückfall**: Fällt auf CPU zurück, wenn WebGPU nicht verfügbar ist
+- 🔄 **Reibungsloser Rückfall**: Wechselt zur CPU, wenn WebGPU nicht verfügbar ist
 
 **Ausführung:**
 ```cmd
@@ -153,19 +154,19 @@ python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Open WebUI-Integration
+### Open-WebUI-Integration
 
 **Funktionen:**
-- 🎨 **ChatGPT-ähnliche Benutzeroberfläche**: Professionell und vertraut
-- 👥 **Multi-User-Unterstützung**: Benutzerkonten und Gesprächsverlauf
-- 📁 **Dateiverarbeitung**: Hochladen und Analysieren von Dokumenten
+- 🎨 **ChatGPT-ähnliche Benutzeroberfläche**: Professionelle, vertraute Benutzeroberfläche
+- 👥 **Unterstützung mehrerer Benutzer**: Benutzerkonten und Gesprächsverlauf
+- 📁 **Dateiverarbeitung**: Dokumente hochladen und analysieren
 - 🔄 **Modellwechsel**: Einfacher Wechsel zwischen verschiedenen Modellen
-- 🐳 **Docker-Bereitstellung**: Produktionsreife containerisierte Einrichtung
+- 🐳 **Docker-Bereitstellung**: Produktionsreife Container-Einrichtung
 
-**Schnelle Einrichtung:**
+**Schnelleinrichtung:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -174,11 +175,11 @@ docker run -d --name open-webui -p 3000:8080 \
 
 ### Umgebungsvariablen
 
-| Variable | Beschreibung | Standard | Beispiel |
-|----------|--------------|----------|----------|
-| `MODEL` | Modellalias, der verwendet werden soll | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local-Endpunkt | Automatisch erkannt | `http://localhost:51211` |
-| `API_KEY` | API-Schlüssel (optional für lokal) | `""` | `your-api-key` |
+| Variable | Beschreibung | Standardwert | Beispiel |
+|----------|-------------|---------|----------|
+| `MODEL` | Zu verwendender Modellalias | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Foundry-Local-Endpunkt | Automatisch erkannt | `http://localhost:<port>` |
+| `API_KEY` | API-Schlüssel (bei lokaler Verwendung optional) | `""` | `your-api-key` |
 
 ## Fehlerbehebung
 
@@ -189,14 +190,14 @@ docker run -d --name open-webui -p 3000:8080 \
 1. **Dienst nicht verfügbar:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Port-Konflikte:**
+2. **Portkonflikte:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -217,20 +218,20 @@ docker run -d --name open-webui -p 3000:8080 \
 
 **WebGPU-Demo:**
 
-1. **WebGPU nicht unterstützt:**
+1. **WebGPU wird nicht unterstützt:**
    - Aktualisieren Sie auf Chrome/Edge 113+
-   - Aktivieren Sie WebGPU: `chrome://flags/#enable-unsafe-webgpu`
-   - Überprüfen Sie den GPU-Status: `chrome://gpu`
-   - Die Demo fällt automatisch auf die CPU zurück
+   - WebGPU aktivieren: `chrome://flags/#enable-unsafe-webgpu`
+   - GPU-Status überprüfen: `chrome://gpu`
+   - Die Demo wechselt automatisch zur CPU
 
 2. **Fehler beim Laden des Modells:**
-   - Stellen Sie sicher, dass eine Internetverbindung für den Modell-Download besteht
-   - Überprüfen Sie die Browser-Konsole auf CORS-Fehler
-   - Vergewissern Sie sich, dass Sie über HTTP (nicht file://) bereitstellen
+   - Stellen Sie für den Modelldownload eine Internetverbindung sicher
+   - Prüfen Sie in der Browserkonsole, ob CORS-Fehler vorliegen
+   - Stellen Sie sicher, dass Sie die Inhalte über HTTP bereitstellen (nicht über file://)
 
 **Open WebUI:**
 
-1. **Verbindung verweigert:**
+1. **Verbindung abgelehnt:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -242,23 +243,23 @@ docker run -d --name open-webui -p 3000:8080 \
    docker logs open-webui
    ```
 
-2. **Modelle erscheinen nicht:**
+2. **Modelle werden nicht angezeigt:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Validierungs-Checkliste
+### Validierungscheckliste
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,31 +272,31 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Erweiterte Nutzung
+## Erweiterte Verwendung
 
 ### Leistungsoptimierung
 
 **Chainlit:**
-- Verwenden Sie Streaming für eine bessere wahrgenommene Leistung
+- Verwenden Sie Streaming, um die wahrgenommene Leistung zu verbessern
 - Implementieren Sie Connection-Pooling für hohe Parallelität
 - Zwischenspeichern von Modellantworten für wiederholte Abfragen
-- Überwachen Sie den Speicherverbrauch bei großen Gesprächsverläufen
+- Überwachen Sie die Speichernutzung bei langen Gesprächsverläufen
 
 **WebGPU:**
-- Nutzen Sie WebGPU für maximale Privatsphäre und Geschwindigkeit
-- Implementieren Sie Modellquantisierung für kleinere Modelle
-- Verwenden Sie Web Workers für Hintergrundverarbeitung
-- Zwischenspeichern Sie kompilierte Modelle im Browser-Speicher
+- Verwenden Sie WebGPU für maximalen Datenschutz und hohe Geschwindigkeit
+- Implementieren Sie die Modellquantisierung für kleinere Modelle
+- Verwenden Sie Web Workers für die Hintergrundverarbeitung
+- Zwischenspeichern kompilierter Modelle im Browserspeicher
 
 **Open WebUI:**
-- Verwenden Sie persistente Volumes für Gesprächsverläufe
+- Verwenden Sie persistente Volumes für den Gesprächsverlauf
 - Konfigurieren Sie Ressourcenlimits für den Docker-Container
-- Implementieren Sie Backup-Strategien für Benutzerdaten
-- Richten Sie einen Reverse-Proxy für SSL-Terminierung ein
+- Implementieren Sie Sicherungsstrategien für Benutzerdaten
+- Richten Sie einen Reverse-Proxy für die SSL-Terminierung ein
 
 ### Integrationsmuster
 
-**Hybrid Lokal/Cloud:**
+**Hybrid: lokal/Cloud:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Multi-Modale Pipeline:**
+**Multimodale Pipeline:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -328,38 +329,40 @@ async def analyze_document(file_path: str):
 
 ### Sicherheitsüberlegungen
 
-- **API-Schlüssel**: Verwenden Sie Umgebungsvariablen, niemals fest codieren
-- **Netzwerk**: Verwenden Sie HTTPS in der Produktion, ziehen Sie VPN für Teamzugriff in Betracht
-- **Zugriffskontrolle**: Implementieren Sie Authentifizierung für Open WebUI
-- **Datenschutz**: Überprüfen Sie, welche Daten lokal bleiben und welche in die Cloud gehen
+- **API-Schlüssel**: Verwenden Sie Umgebungsvariablen, niemals hartcodierte Werte
+- **Netzwerk**: Verwenden Sie in der Produktion HTTPS und erwägen Sie für den Teamzugriff ein VPN
+- **Zugriffskontrolle**: Implementieren Sie die Authentifizierung für Open WebUI
+- **Datenschutz**: Prüfen Sie, welche Daten lokal bleiben und welche in die Cloud übertragen werden
 - **Updates**: Halten Sie Foundry Local und Container auf dem neuesten Stand
 
 ### Überwachung und Wartung
 
-- **Health Checks**: Implementieren Sie Endpunktüberwachung
+- **Integritätsprüfungen**: Implementieren Sie die Überwachung von Endpunkten
 - **Protokollierung**: Zentralisieren Sie Protokolle aller Komponenten
-- **Metriken**: Verfolgen Sie Antwortzeiten, Fehlerraten und Ressourcennutzung
-- **Backup**: Regelmäßige Sicherung von Gesprächsdaten und Konfigurationen
+- **Metriken**: Erfassen Sie Antwortzeiten, Fehlerraten und Ressourcennutzung
+- **Sicherung**: Regelmäßige Sicherung von Gesprächsdaten und Konfigurationen
 
 ## Referenzen und Ressourcen
 
 ### Dokumentation
-- [Chainlit-Dokumentation](https://docs.chainlit.io/) - Vollständige Framework-Anleitung
-- [Foundry Local-Dokumentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Offizielle Microsoft-Dokumentation
+- [Chainlit-Dokumentation](https://docs.chainlit.io/) - Vollständiger Framework-Leitfaden
+- [Foundry-Local-Dokumentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Offizielle Microsoft-Dokumentation
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU-Integration
-- [Open WebUI-Dokumentation](https://docs.openwebui.com/) - Erweiterte Konfiguration
+- [Open-WebUI-Dokumentation](https://docs.openwebui.com/) - Erweiterte Konfiguration
 
 ### Beispieldateien
 - [`app.py`](../../../../../Module08/samples/04/app.py) - Produktionsreife Chainlit-Anwendung
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Lehrmaterialien
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - KI-Inferenz im Browser
-- [`open-webui-guide.md`](./open-webui-guide.md) - Vollständige Open WebUI-Einrichtung
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Lern-Notebook
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Browserbasierte KI-Inferenz
+- [`open-webui-guide.md`](./open-webui-guide.md) - Vollständige Open-WebUI-Einrichtung
 
 ### Verwandte Beispiele
-- [Session 4 Dokumentation](../../04.CuttingEdgeModels.md) - Vollständige Sitzungsanleitung
-- [Foundry Local Beispiele](https://github.com/microsoft/foundry-local/tree/main/samples) - Offizielle Beispiele
+- [Dokumentation zu Sitzung 4](../../04.CuttingEdgeModels.md) - Vollständiger Sitzungsleitfaden
+- [Foundry-Local-Beispiele](https://github.com/microsoft/foundry-local/tree/main/samples) - Offizielle Beispiele
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

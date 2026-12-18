@@ -1,22 +1,22 @@
-# ورکشاپ نوٹ بکس - فوری آغاز گائیڈ
+# ورکشاپ نوٹ بکس — فوری آغاز کی رہنما کتاب
 
-## مواد کی فہرست
+## فہرستِ مضامین
 
-- [ضروریات](../../../../Workshop/notebooks)
-- [ابتدائی سیٹ اپ](../../../../Workshop/notebooks)
-- [سیشن 04: ماڈل موازنہ](../../../../Workshop/notebooks)
-- [سیشن 05: ملٹی ایجنٹ آرکیسٹریٹر](../../../../Workshop/notebooks)
-- [سیشن 06: ارادے پر مبنی ماڈل روٹنگ](../../../../Workshop/notebooks)
-- [ماحولیاتی متغیرات](../../../../Workshop/notebooks)
-- [عام کمانڈز](../../../../Workshop/notebooks)
+- [ضروریات](#prerequisites)
+- [ابتدائی سیٹ اپ](#initial-setup)
+- [سیشن 04: ماڈلز کا موازنہ](#session-04-model-comparison)
+- [سیشن 05: ملٹی ایجنٹ آرکیسٹریٹر](#session-05-multi-agent-orchestrator)
+- [سیشن 06: ارادے کی بنیاد پر ماڈل روٹنگ](#session-06-intent-based-model-routing)
+- [ماحولیاتی متغیرات](#environment-variables)
+- [عام کمانڈز](#common-commands)
 
 ---
 
 ## ضروریات
 
-### 1. فاؤنڈری لوکل انسٹال کریں
+### 1. Foundry Local انسٹال کریں
 
-**ونڈوز:**
+**Windows:**
 ```bash
 winget install Microsoft.FoundryLocal
 ```
@@ -32,103 +32,103 @@ brew install foundrylocal
 foundry --version
 ```
 
-### 2. پائتھون ڈیپینڈنسیز انسٹال کریں
+### 2. Python کی انحصاریاں انسٹال کریں
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-یا انفرادی طور پر انسٹال کریں:
+یا ہر ایک کو الگ الگ انسٹال کریں:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
 ## ابتدائی سیٹ اپ
 
-### فاؤنڈری لوکل سروس شروع کریں
+### Foundry Local سروس شروع کریں
 
-**کسی بھی نوٹ بک چلانے سے پہلے ضروری ہے:**
+**کوئی بھی نوٹ بک چلانے سے پہلے یہ ضروری ہے:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 متوقع آؤٹ پٹ:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
 ### ماڈلز ڈاؤن لوڈ اور لوڈ کریں
 
-نوٹ بکس ان ماڈلز کو ڈیفالٹ کے طور پر استعمال کرتی ہیں:
+نوٹ بکس میں طے شدہ طور پر یہ ماڈلز استعمال ہوتے ہیں:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 ### سیٹ اپ کی تصدیق کریں
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## سیشن 04: ماڈل موازنہ
+## سیشن 04: ماڈلز کا موازنہ
 
 ### مقصد
-چھوٹے زبان ماڈلز (SLM) اور بڑے زبان ماڈلز (LLM) کے درمیان کارکردگی کا موازنہ کریں۔
+چھوٹے زبان کے ماڈلز (SLM) اور بڑے زبان کے ماڈلز (LLM).
 
 ### فوری سیٹ اپ
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### نوٹ بک چلانا
 
-1. **کھولیں** `session04_model_compare.ipynb` VS کوڈ یا Jupyter میں
-2. **کرنل ری اسٹارٹ کریں** (Kernel → Restart Kernel)
-3. **تمام سیلز کو ترتیب وار چلائیں**
+1. **کھولیں** `session04_model_compare.ipynb` VS Code یا Jupyter میں
+2. **کرنل دوبارہ شروع کریں** (Kernel → Restart Kernel)
+3. **تمام سیلز چلائیں** ترتیب سے
 
-### کلیدی کنفیگریشن
+### اہم کنفیگریشن
 
-**ڈیفالٹ ماڈلز:**
-- **SLM:** `phi-4-mini` (~4GB RAM، تیز)
-- **LLM:** `qwen2.5-3b` (~3GB RAM، میموری کے لیے بہتر)
+**طے شدہ ماڈلز:**
+- **SLM:** `phi-4-mini` (~4GB RAM، زیادہ تیز)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM، میموری کے لیے بہتر بنایا گیا)
 
 **ماحولیاتی متغیرات (اختیاری):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### متوقع آؤٹ پٹ
@@ -137,16 +137,16 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
 ```
 
-### حسب ضرورت
+### حسبِ ضرورت تبدیلی
 
 **مختلف ماڈلز استعمال کریں:**
 ```python
@@ -154,57 +154,57 @@ os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**حسب ضرورت پرامپٹ:**
+**حسبِ ضرورت پرامپٹ:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### توثیق چیک لسٹ
+### توثیق کی فہرست
 
-- [ ] سیل 12 درست ماڈلز دکھاتا ہے (phi-4-mini، qwen2.5-3b)
-- [ ] سیل 12 درست اینڈ پوائنٹ دکھاتا ہے (پورٹ 59959)
-- [ ] سیل 16 تشخیصی پاس کرتا ہے (✅ سروس چل رہی ہے)
-- [ ] سیل 20 پری فلائٹ چیک پاس کرتا ہے (دونوں ماڈلز ٹھیک ہیں)
-- [ ] سیل 22 موازنہ مکمل کرتا ہے لیٹنسی ویلیوز کے ساتھ
-- [ ] سیل 24 توثیق دکھاتا ہے 🎉 تمام چیکس پاس ہو گئے!
+- [ ] سیل 12 میں درست ماڈلز دکھائی دیں (phi-4-mini، qwen2.5-1.5b)
+- [ ] سیل 12 میں درست اینڈپوائنٹ دکھائی دے (پورٹ <port>)
+- [ ] سیل 16 کی تشخیصی جانچ کامیاب ہو (✅ سروس چل رہی ہے)
+- [ ] سیل 20 کی ابتدائی جانچ کامیاب ہو (دونوں ماڈلز ٹھیک ہیں)
+- [ ] سیل 22 کا موازنہ تاخیر کی قدروں کے ساتھ مکمل ہو
+- [ ] سیل 24 کی توثیق میں 🎉 تمام جانچیں کامیاب دکھائی دیں!
 
-### وقت کا تخمینہ
-- **پہلی بار چلانا:** 5-10 منٹ (ماڈلز ڈاؤن لوڈ سمیت)
-- **بعد کے رنز:** 1-2 منٹ
+### وقت کا اندازہ
+- **پہلی بار چلانے پر:** 5–10 منٹ (ماڈلز ڈاؤن لوڈ کرنے سمیت)
+- **بعد کے اجرا:** 1–2 منٹ
 
 ---
 
 ## سیشن 05: ملٹی ایجنٹ آرکیسٹریٹر
 
 ### مقصد
-فاؤنڈری لوکل SDK کا استعمال کرتے ہوئے ملٹی ایجنٹ تعاون کا مظاہرہ کریں - ایجنٹس مل کر بہتر نتائج پیدا کرتے ہیں۔
+Foundry Local SDK کے ذریعے ملٹی ایجنٹ تعاون کا مظاہرہ — ایجنٹ مل کر بہتر نتائج تیار کرتے ہیں۔
 
 ### فوری سیٹ اپ
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### نوٹ بک چلانا
 
 1. **کھولیں** `session05_agents_orchestrator.ipynb`
-2. **کرنل ری اسٹارٹ کریں**
-3. **تمام سیلز کو ترتیب وار چلائیں**
+2. **کرنل دوبارہ شروع کریں**
+3. **تمام سیلز چلائیں** ترتیب سے
 
-### کلیدی کنفیگریشن
+### اہم کنفیگریشن
 
-**ڈیفالٹ سیٹ اپ (دونوں ایجنٹس کے لیے ایک ہی ماڈل):**
+**طے شدہ سیٹ اپ (دونوں ایجنٹس کے لیے ایک ہی ماڈل):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**ایڈوانس سیٹ اپ (مختلف ماڈلز):**
+**اعلیٰ درجے کا سیٹ اپ (مختلف ماڈلز):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -270,45 +270,45 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### وقت کا تخمینہ
-- **پہلی بار چلانا:** 3-5 منٹ
-- **بعد کے رنز:** ہر سوال کے لیے 1-2 منٹ
+### وقت کا اندازہ
+- **پہلی بار چلانے پر:** 3–5 منٹ
+- **بعد کے اجرا:** ہر سوال کے لیے 1–2 منٹ
 
 ---
 
-## سیشن 06: ارادے پر مبنی ماڈل روٹنگ
+## سیشن 06: ارادے کی بنیاد پر ماڈل روٹنگ
 
 ### مقصد
-ارادے کا پتہ لگا کر پرامپٹس کو خصوصی ماڈلز کی طرف ذہانت سے روٹ کریں۔
+شناخت شدہ ارادے کی بنیاد پر پرامپٹس کو ذہانت سے مخصوص ماڈلز کی طرف بھیجیں۔
 
 ### فوری سیٹ اپ
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**نوٹ:** سیشن 06 زیادہ سے زیادہ مطابقت کے لیے CPU ماڈلز کو ڈیفالٹ کرتا ہے۔
+**نوٹ:** زیادہ سے زیادہ مطابقت کے لیے سیشن 06 میں طے شدہ طور پر CPU ماڈلز استعمال ہوتے ہیں۔
 
 ### نوٹ بک چلانا
 
 1. **کھولیں** `session06_models_router.ipynb`
-2. **کرنل ری اسٹارٹ کریں**
-3. **تمام سیلز کو ترتیب وار چلائیں**
+2. **کرنل دوبارہ شروع کریں**
+3. **تمام سیلز چلائیں** ترتیب سے
 
-### کلیدی کنفیگریشن
+### اہم کنفیگریشن
 
-**ڈیفالٹ کیٹلاگ (CPU ماڈلز):**
+**طے شدہ کیٹلاگ (CPU ماڈلز):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,42 +322,42 @@ CATALOG = {
 }
 ```
 
-### ارادے کا پتہ لگانا
+### ارادے کی شناخت
 
-روٹر ارادے کا پتہ لگانے کے لیے regex پیٹرنز استعمال کرتا ہے:
+روٹر ارادے کی شناخت کے لیے regex پیٹرنز استعمال کرتا ہے:
 
-| ارادہ | پیٹرن کی مثالیں | روٹ کیا گیا |
-|-------|-----------------|-----------|
-| `code` | "refactor"، "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize"، "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize"، "tl;dr" | phi-4-mini-cpu |
-| `general` | باقی سب | phi-4-mini-cpu |
+| ارادہ | پیٹرن کی مثالیں | روٹ کیا جائے گا |
+|--------|-----------------|-----------|
+| `code` | "refactor"، "implement function" | phi-3.5-mini |
+| `classification` | "categorize"، "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize"، "tl;dr" | qwen3-0.6b |
+| `general` | باقی تمام | qwen3-0.6b |
 
 ### متوقع آؤٹ پٹ
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
 ✓ Success! All prompts routed correctly.
 ```
 
-### حسب ضرورت
+### حسبِ ضرورت تبدیلی
 
-**حسب ضرورت ارادہ شامل کریں:**
+**حسبِ ضرورت ارادہ شامل کریں:**
 ```python
 import re
 
@@ -365,32 +365,32 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**ٹوکین ٹریکنگ فعال کریں:**
+**ٹوکن ٹریکنگ فعال کریں:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### GPU ماڈلز پر سوئچ کرنا
+### GPU ماڈلز پر منتقل ہونا
 
-اگر آپ کے پاس 8GB+ VRAM ہے:
+اگر آپ کے پاس 8GB یا اس سے زیادہ VRAM ہے:
 
-1. **سیل #6** میں، CPU کیٹلاگ کو کمنٹ کریں
-2. GPU کیٹلاگ کو ان کمنٹ کریں
+1. میں **سیل #6**, CPU کیٹلاگ کو تبصرہ بنا دیں
+2. GPU کیٹلاگ سے تبصرہ ہٹائیں
 3. GPU ماڈلز لوڈ کریں:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. کرنل ری اسٹارٹ کریں اور نوٹ بک دوبارہ چلائیں
+4. کرنل دوبارہ شروع کریں اور نوٹ بک پھر چلائیں
 
-### وقت کا تخمینہ
-- **پہلی بار چلانا:** 5-10 منٹ (ماڈل لوڈنگ)
-- **بعد کے رنز:** ہر ٹیسٹ کے لیے 30-60 سیکنڈ
+### وقت کا اندازہ
+- **پہلی بار چلانے پر:** 5–10 منٹ (ماڈل لوڈ ہونے میں)
+- **بعد کے اجرا:** ہر ٹیسٹ کے لیے 30–60 سیکنڈ
 
 ---
 
@@ -398,30 +398,30 @@ os.environ['SHOW_USAGE'] = '1'
 
 ### عالمی کنفیگریشن
 
-Jupyter/VS کوڈ شروع کرنے سے پہلے سیٹ کریں:
+Jupyter شروع کرنے سے پہلے سیٹ کریں/VS Code:
 
-**ونڈوز (کمانڈ پرامپٹ):**
+**Windows (کمانڈ پرامپٹ):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
-**ونڈوز (پاور شیل):**
+**Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### نوٹ بک میں کنفیگریشن
+### نوٹ بک کے اندر کنفیگریشن
 
 کسی بھی نوٹ بک کے آغاز میں سیٹ کریں:
 
@@ -429,11 +429,11 @@ export RETRY_ON_FAIL=1
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -449,61 +449,62 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ## عام کمانڈز
 
-### سروس مینجمنٹ
+### سروس کا انتظام
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### ماڈل مینجمنٹ
+### ماڈلز کا انتظام
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### اینڈ پوائنٹس کی جانچ
+### اینڈپوائنٹس کی جانچ
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -529,37 +530,37 @@ foundry device info
 
 ## بہترین طریقے
 
-### کسی بھی نوٹ بک شروع کرنے سے پہلے
+### کوئی بھی نوٹ بک شروع کرنے سے پہلے
 
-1. **چیک کریں کہ سروس چل رہی ہے:**
+1. **یقینی بنائیں کہ سروس چل رہی ہے:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **تصدیق کریں کہ ماڈلز لوڈ ہیں:**
+2. **تصدیق کریں کہ ماڈلز لوڈ ہو چکے ہیں:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **نوٹ بک کرنل ری اسٹارٹ کریں** اگر دوبارہ چلانا ہو
+3. **نوٹ بک کا کرنل دوبارہ شروع کریں** اگر دوبارہ چلا رہے ہوں
 
-4. **تمام آؤٹ پٹس صاف کریں** ایک صاف رن کے لیے
+4. **تمام آؤٹ پٹس صاف کریں** صاف اجرا کے لیے
 
 ### وسائل کا انتظام
 
-1. **ڈیفالٹ کے طور پر CPU ماڈلز استعمال کریں** مطابقت کے لیے
-2. **GPU ماڈلز پر سوئچ کریں** صرف اگر آپ کے پاس 8GB+ VRAM ہو
-3. **دیگر GPU ایپلیکیشنز بند کریں** چلانے سے پہلے
-4. **سروس کو چلتا رکھیں** نوٹ بک سیشنز کے درمیان
-5. **وسائل کے استعمال کی نگرانی کریں** ٹاسک مینیجر / nvidia-smi کے ساتھ
+1. **طے شدہ طور پر CPU ماڈلز استعمال کریں** مطابقت کے لیے
+2. **GPU ماڈلز پر منتقل ہوں** صرف اس صورت میں جب آپ کے پاس 8GB یا اس سے زیادہ VRAM ہو
+3. **GPU استعمال کرنے والی دوسری ایپس بند کریں** چلانے سے پہلے
+4. **سروس چلتی رہنے دیں** نوٹ بک کے سیشنز کے درمیان
+5. **وسائل کے استعمال پر نظر رکھیں** Task Manager کے ذریعے / nvidia-smi
 
-### خرابیوں کا سراغ لگانا
+### مسائل کا ازالہ
 
-1. **ہمیشہ پہلے سروس چیک کریں** کوڈ ڈیبگ کرنے سے پہلے
-2. **کرنل ری اسٹارٹ کریں** اگر آپ کو پرانی کنفیگریشن نظر آئے
+1. **ہمیشہ پہلے سروس چیک کریں** کوڈ کی خرابی تلاش کرنے سے پہلے
+2. **کرنل دوبارہ شروع کریں** اگر پرانی کنفیگریشن نظر آئے
 3. **تشخیصی سیلز دوبارہ چلائیں** کسی بھی تبدیلی کے بعد
-4. **ماڈل کے نام چیک کریں** جو لوڈ کیے گئے ہیں
-5. **اینڈ پوائنٹ پورٹ کی تصدیق کریں** کہ سروس اسٹیٹس سے میل کھاتا ہے
+4. **ماڈل کے نام چیک کریں** کہ وہ لوڈ کیے گئے ماڈلز سے مطابقت رکھتے ہوں
+5. **اینڈپوائنٹ پورٹ کی تصدیق کریں** کہ وہ سروس کی حالت سے مطابقت رکھتا ہو
 
 ---
 
@@ -567,56 +568,58 @@ foundry device info
 
 ### عام ماڈلز
 
-| عرفی نام | سائز | بہترین استعمال | RAM/VRAM | ویریئنٹس |
-|---------|------|----------------|----------|----------|
-| `phi-4-mini` | ~4B | عمومی چیٹ، خلاصہ | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | کوڈ جنریشن، ریفیکٹرنگ | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | عمومی کام، موثر | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | تیز، کم وسائل | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | درجہ بندی، کم سے کم وسائل | 1-2GB | `-cpu`, `-cuda-gpu` |
+| عرفی نام | سائز | بہترین استعمال | RAM/VRAM | متغیرات |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | عمومی گفتگو، خلاصہ نویسی | 4–6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | کوڈ کی تیاری، ریفیکٹرنگ | 3–5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | عمومی کام، مؤثر | 3–4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | تیز، کم وسائل استعمال کرتا ہے | 2–3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | درجہ بندی، کم سے کم وسائل | 1–2GB | `-cpu`, `-cuda-gpu` |
 
-### ویریئنٹ نام
+### متغیر کے نام رکھنے کا طریقہ
 
-- **بنیادی نام** (جیسے، `phi-4-mini`): آپ کے ہارڈویئر کے لیے بہترین ویریئنٹ خود بخود منتخب کرتا ہے
-- **`-cpu`**: CPU کے لیے بہتر، ہر جگہ کام کرتا ہے
-- **`-cuda-gpu`**: NVIDIA GPU کے لیے بہتر، 8GB+ VRAM کی ضرورت ہے
-- **`-npu`**: Qualcomm NPU کے لیے بہتر، NPU ڈرائیورز کی ضرورت ہے
+- **بنیادی نام** (مثلاً `phi-4-mini`): آپ کے ہارڈویئر کے لیے بہترین متغیر خود منتخب کرتا ہے
+- **`-cpu`**: CPU کے لیے بہتر بنایا گیا، ہر جگہ کام کرتا ہے
+- **`-cuda-gpu`**: NVIDIA GPU کے لیے بہتر بنایا گیا، 8GB یا اس سے زیادہ VRAM درکار ہے
+- **`-npu`**: Qualcomm NPU کے لیے بہتر بنایا گیا، NPU ڈرائیورز درکار ہیں
 
-**تجویز:** بنیادی نام استعمال کریں (بغیر لاحقہ کے) اور فاؤنڈری لوکل کو بہترین ویریئنٹ خود بخود منتخب کرنے دیں۔
+**تجویز:** بنیادی نام استعمال کریں (لاحقے کے بغیر) اور Foundry Local کو بہترین متغیر خود منتخب کرنے دیں۔
 
 ---
 
 ## کامیابی کے اشارے
 
-آپ تیار ہیں جب آپ دیکھیں:
+آپ تیار ہیں، جب آپ کو یہ نظر آئے:
 
-✅ `foundry service status` "running" دکھاتا ہے  
-✅ `foundry model ls` آپ کے مطلوبہ ماڈلز دکھاتا ہے  
-✅ سروس درست اینڈ پوائنٹ پر قابل رسائی ہے  
-✅ ہیلتھ چیک 200 OK واپس کرتا ہے  
-✅ نوٹ بک تشخیصی سیلز پاس کرتے ہیں  
-✅ آؤٹ پٹ میں کوئی کنکشن ایرر نہیں ہے  
+✅ `foundry server status` میں "running" دکھائی دے
+✅ `foundry model list` آپ کے مطلوبہ ماڈلز دکھائی دیں
+✅ سروس درست اینڈپوائنٹ پر دستیاب ہو
+✅ صحت کی جانچ 200 OK واپس کرے
+✅ نوٹ بک کی تشخیصی سیلز کامیاب ہوں
+✅ آؤٹ پٹ میں کنکشن کی کوئی خرابی نہ ہو
 
 ---
 
-## مدد حاصل کرنا
+## مدد حاصل کریں
 
 ### دستاویزات
-- **مین ریپوزٹری**: https://github.com/microsoft/Foundry-Local
-- **پائتھون SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **مرکزی ریپوزٹری**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **CLI حوالہ**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **خرابیوں کا سراغ لگانا**: اس ڈائریکٹری میں `troubleshooting.md` دیکھیں
+- **مسائل کا ازالہ**: دیکھیں `troubleshooting.md` اس ڈائریکٹری میں
 
-### GitHub مسائل
+### GitHub کے مسائل
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**آخری اپ ڈیٹ:** 8 اکتوبر، 2025  
-**ورژن:** ورکشاپ نوٹ بکس 2.0  
+**آخری تازہ کاری:** 8 اکتوبر، 2025
+**ورژن:** Workshop Notebooks 2.0
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

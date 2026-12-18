@@ -1,313 +1,341 @@
 # Jurnal de modificări
 
-Toate modificările notabile pentru EdgeAI pentru Începători sunt documentate aici. Acest proiect folosește înregistrări bazate pe dată și stilul Keep a Changelog (Adăugat, Modificat, Reparat, Eliminat, Documentație, Mutat).
+Toate modificările notabile aduse proiectului EdgeAI for Beginners sunt documentate aici. Acest proiect folosește intrări bazate pe date și stilul Keep a Changelog (Adăugate, Modificate, Remediate, Eliminate, Documentație, Mutate).
+
+## 2026-12-13
+
+### Modificate
+- Am migrat exemplele Azure cloud de la endpointul `2024-08-01-preview` datat la API-ul Microsoft Foundry Models v1, disponibil în general `/openai/v1/`.
+- Am actualizat versiunea minimă a SDK-ului Python OpenAI la 3.68.0 în cerințele cursului și în exemplele de instalare.
+- Am documentat faptul că Foundry Local este un produs disponibil în general, în timp ce pachetul Python SDK actual este încă Alpha pe PyPI, iar interfața CLI rămâne Preview; cursul păstrează cea mai recentă versiune fixată a pachetului Python, deoarece nu este confirmată nicio versiune Python SDK disponibilă în general.
+- Am actualizat versiunile fixate ale dependențelor Workshop la cele mai recente versiuni compatibile cu versiunea minimă Python 3.11 a cursului: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1 și Rich 15.0.0. NumPy 2.5 și scikit-learn 1.10 necesită Python 3.12.
+- Am actualizat `requests` versiunea fixată a Module08 la 2.34.2.
+- Am migrat exemplul RAGAS și notebook-ul din Workshop Session 2 de la instanțele `ragas.metrics` depreciate și apelul `evaluate()` la `ragas.metrics.collections` cu `llm_factory`.
+- Am actualizat exemplele LangChain și Semantic Kernel din eșantionul 10 al Module08 pentru LangChain 1.x `create_agent` și argumentele `async_client` și keyword ale `kernel.invoke` Semantic Kernel și am mărit versiunile minime corespunzătoare din cerințe.
+
+### Eliminate
+- Am eliminat `asyncio` backport-ul PyPI depreciat din eșantioanele 09 și 10 ale Module08; `asyncio` este inclus în Python.
+- Am eliminat `langchain-community` dependența neutilizată din eșantionul 10 al Module08.
+
+## 2026-12-12
+
+### Modificate
+- Am actualizat exemplele Foundry Local CLI pentru a folosi comenzile actuale `foundry run`, `foundry server`, iar comenzile de cache pentru modele/.
+- Am clarificat că Foundry Local atribuie un port dinamic și că eșantioanele trebuie să folosească endpointul afișat de `foundry server status`.
+- Am eliminat afirmațiile nesusținute despre durata totală a cursului și performanța Phi Silica.
+- Am actualizat îndrumările despre Gemma și Qwen pentru a diferenția ponderile de modele disponibile de condițiile de licențiere și pentru a face trimitere la fișele actuale ale modelelor.
+
+### Remediate
+- Am corectat potrivirea importurilor din scriptul de validare Workshop și o eroare de sintaxă Python.
+- Am actualizat runnerul de verificare rapidă Workshop pentru a rula eșantioanele ca module și a folosi comenzile actuale de stare Foundry Local.
+- Am corectat linterul Markdown CLI pentru a permite comenzile `foundry model info`, `download`acceptate și `unload` ; am restabilit exemplele în engleză și am adăugat teste de regresie.
+- Am actualizat dependența Chainlit din eșantionul de chat Module08 la o versiune actuală cu remedieri.
 
 ## 2025-10-30
 
-### Adăugat - Modul06 Îmbunătățirea cuprinzătoare a Agenților AI
+### Adăugat - Îmbunătățire cuprinzătoare a Module06 AI Agents
 - **Integrarea Microsoft Agent Framework** (`Module06/01.IntroduceAgent.md`):
-  - Secțiune completă despre Microsoft Agent Framework pentru dezvoltarea de agenți pregătiți pentru producție
-  - Modele detaliate de integrare cu Foundry Local pentru implementare la margine
+  - Secțiune completă despre Microsoft Agent Framework pentru dezvoltarea de agenți gata pentru producție
+  - Modele detaliate de integrare cu Foundry Local pentru implementarea la marginea rețelei
   - Exemple de orchestrare multi-agent cu modele SLM specializate
-  - Modele de implementare enterprise cu gestionarea și monitorizarea resurselor
-  - Funcționalități de securitate și conformitate pentru sistemele de agenți la margine
-  - Exemple reale de implementare (retail, sănătate, servicii pentru clienți)
+  - Modele de implementare la nivel de întreprindere, cu gestionarea și monitorizarea resurselor
+  - Funcții de securitate și conformitate pentru sisteme de agenți edge
+  - Exemple de implementare din lumea reală (retail, asistență medicală, servicii pentru clienți)
 
-- **Strategii de implementare SLM în producție**:
-  - **Foundry Local**: Documentație completă de nivel enterprise pentru runtime AI la margine cu instalare, configurare și modele de producție
-  - **Ollama**: Implementare îmbunătățită, orientată spre comunitate, cu monitorizare cuprinzătoare și gestionare a modelelor
-  - **VLLM**: Motor de inferență performant cu tehnici avansate de optimizare și caracteristici enterprise
-  - Liste de verificare pentru implementare în producție și tabele de comparație pentru toate cele trei platforme
+- **Strategii de implementare în producție a agenților SLM**:
+  - **Foundry Local**: Documentație completă, de nivel enterprise, pentru runtime-ul edge AI, cu instalare, configurare și modele pentru producție
+  - **Ollama**: Implementare îmbunătățită, axată pe comunitate, cu monitorizare cuprinzătoare și gestionarea modelelor
+  - **VLLM**: Motor de inferență de înaltă performanță, cu tehnici avansate de optimizare și funcții pentru întreprinderi
+  - Liste de verificare pentru implementarea în producție și tabele comparative pentru toate cele trei platforme
 
-- **Îmbunătățiri ale cadrelor SLM optimizate pentru margine**:
-  - **ONNX Runtime**: Nouă secțiune cuprinzătoare pentru implementarea agenților SLM cross-platform
-  - Modele universale de implementare pe Windows, Linux, macOS, iOS și Android
+- **Îmbunătățirea cadrelor SLM optimizate pentru edge**:
+  - **ONNX Runtime**: Secțiune nouă și cuprinzătoare pentru implementarea agenților SLM multiplatformă
+  - Modele universale de implementare pentru Windows, Linux, macOS, iOS și Android
   - Opțiuni de accelerare hardware (CPU, GPU, NPU) cu detectare automată
   - Funcții pregătite pentru producție și optimizări specifice agenților
   - Exemple complete de implementare cu integrarea Microsoft Agent Framework
 
-- **Referințe și resurse suplimentare**:
-  - Bibliotecă de resurse cuprinzătoare cu peste 100 de surse autorizate
-  - Articole de cercetare esențiale despre agenții AI și Modele de Limbaj Mici
-  - Documentație oficială pentru toate cadrele și uneltele majore
+- **Referințe și lecturi suplimentare**:
+  - Bibliotecă cuprinzătoare de resurse, cu peste 100 de surse de încredere
+  - Lucrări de cercetare esențiale despre agenții AI și Small Language Models
+  - Documentație oficială pentru toate cadrele și instrumentele majore
   - Rapoarte din industrie, analize de piață și benchmark-uri tehnice
   - Resurse educaționale, conferințe și forumuri ale comunității
   - Standarde, specificații și cadre de conformitate
 
-### Modificat - Modernizarea conținutului Modul06
-- **Obiective de învățare îmbunătățite**: Adăugat stăpânirea Microsoft Agent Framework și capabilități de implementare la margine
-- **Focus pe producție**: Deplasat de la concepte către ghidare pregătită pentru implementare cu exemple de producție
-- **Exemple de cod**: Actualizat toate exemplele utilizând modele SDK moderne și bune practici
-- **Modele de arhitectură**: Adăugat arhitecturi ierarhice ale agenților și coordonare edge-to-cloud
-- **Optimizare performanță**: Îmbunătățit cu gestionarea resurselor și recomandări de scalare automată
+### Modificate - Modernizarea conținutului Module06
+- **Obiective de învățare îmbunătățite**: Am adăugat competențe avansate pentru Microsoft Agent Framework și capabilități de implementare edge
+- **Orientare către producție**: Am trecut de la concepte la îndrumări gata de implementare, cu exemple pentru producție
+- **Exemple de cod**: Am actualizat toate exemplele pentru a folosi modele SDK moderne și bune practici
+- **Modele de arhitectură**: Am adăugat arhitecturi de agenți ierarhice și coordonare edge-to-cloud
+- **Optimizarea performanței**: Am îmbunătățit conținutul cu recomandări pentru gestionarea resurselor și scalarea automată
 
-### Documentație - Îmbunătățirea structurii Modul06
-- **Acoperire cuprinzătoare a Agent Framework**: De la concepte de bază la implementare enterprise
+### Documentație - Îmbunătățirea structurii Module06
+- **Acoperire cuprinzătoare a Agent Framework**: De la concepte de bază la implementarea la nivel de întreprindere
 - **Strategii de implementare în producție**: Ghiduri complete pentru Foundry Local, Ollama și VLLM
-- **Optimizare cross-platform**: Adăugat ONNX Runtime pentru implementare universală
-- **Bibliotecă de resurse**: Referințe extinse pentru învățare și implementare continuă
+- **Optimizare multiplatformă**: Am adăugat ONNX Runtime pentru implementare universală
+- **Bibliotecă de resurse**: Referințe ample pentru continuarea învățării și a implementării
 
-### Adăugat - Actualizare Documentație Model Context Protocol (MCP) Modul06
-- **Modernizarea introducerii MCP** (`Module06/03.IntroduceMCP.md`):
-  - Actualizat cu cele mai recente specificații MCP de la modelcontextprotocol.io (versiunea 2025-06-18)
-  - Adăugată analogia oficială USB-C pentru conexiuni AI standardizate
-  - Secțiunea de arhitectură actualizată cu design oficial în două niveluri (Layer Date + Layer Transport)
-  - Documentație îmbunătățită a primitivelor de bază cu primitive server (Unelte, Resurse, Prompts) și primitive client (Eșantionare, Elicitație, Logare)
+### Adăugat - Protocolul Model Context pentru Module06 (MCP) Actualizare documentație
+- **Modernizarea introducerii în MCP** (`Module06/03.IntroduceMCP.md`):
+  - Actualizat cu cele mai recente specificații MCP de pe modelcontextprotocol.io (versiunea din 2025-06-18)
+  - Am adăugat analogia oficială USB-C pentru conexiunile standardizate ale aplicațiilor AI
+  - Am actualizat secțiunea despre arhitectură cu proiectarea oficială în două straturi (Stratul de date + Stratul de transport)
+  - Am îmbunătățit documentația despre primitivele de bază, adăugând primitivele serverului (Instrumente, resurse, prompturi) și primitivele clientului (Eșantionare, solicitare de informații, jurnalizare)
 
-- **Referințe și resurse cuprinzătoare MCP**:
-  - Adăugat linkul **MCP pentru Începători** (https://aka.ms/mcp-for-beginners) 
-  - Documentația oficială MCP și specificațiile (modelcontextprotocol.io)
-  - Resurse de dezvoltare incluzând MCP Inspector și implementări de referință
+- **Referințe și resurse MCP cuprinzătoare**:
+  - Am adăugat **MCP pentru începători** link (https://aka.ms/mcp-for-beginners) 
+  - Documentația și specificațiile oficiale MCP (modelcontextprotocol.io)
+  - Resurse de dezvoltare, inclusiv MCP Inspector și implementări de referință
   - Standarde tehnice (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
 
 
-### Adăugat - Integrarea Qualcomm QNN Modul04
-- **Noua Secțiune 7: Suita de Optimizare Qualcomm QNN** (`Module04/05.QualcommQNN.md`):
-  - Ghid complet de peste 400 de linii acoperind cadrul unificat Qualcomm pentru inferență AI
-  - Acoperire detaliată a calculului eterogen (Hexagon NPU, Adreno GPU, Kryo CPU)
-  - Optimizare conștientă de hardware pentru platformele Snapdragon cu distribuție inteligentă a sarcinilor
-  - Tehnici avansate de cuantizare (INT8, INT16, precizie mixtă) pentru implementare mobilă
-  - Optimizare eficientă a consumului energetic pentru dispozitive pe baterie și aplicații în timp real
-  - Ghid complet de instalare cu configurare QNN SDK și mediu
-  - Exemple practice: conversia PyTorch la QNN, optimizare multi-backend, generare binară a contextului
-  - Modele avansate de utilizare: configurare backend personalizat, cuantizare dinamică, profilare performanță
-  - Secțiune cuprinzătoare de depanare și resurse comunitare
+### Adăugat - Integrarea Qualcomm QNN în Module04
+- **Secțiunea nouă 7: Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
+  - Ghid cuprinzător de peste 400 de rânduri despre cadrul unificat de inferență AI de la Qualcomm
+  - Prezentare detaliată a calculului eterogen (Hexagon NPU, Adreno GPU, Kryo CPU)
+  - Optimizare ținând cont de hardware pentru platformele Snapdragon, cu distribuirea inteligentă a sarcinilor
+  - Tehnici avansate de cuantizare (INT8, INT16, precizie mixtă) pentru implementarea pe dispozitive mobile
+  - Optimizarea inferenței pentru eficiență energetică, pe dispozitive alimentate cu baterii și în aplicații în timp real
+  - Ghid complet de instalare, cu configurarea QNN SDK și a mediului
+  - Exemple practice: conversia PyTorch în QNN, optimizare cu mai multe backend-uri, generarea de fișiere binare de context
+  - Modele avansate de utilizare: configurarea personalizată a backend-ului, cuantizare dinamică, profilarea performanței
+  - Secțiune cuprinzătoare de depanare și resurse ale comunității
 
-- **Structură îmbunătățită Modul04**:
-  - Actualizat README.md pentru a include 7 secțiuni progresive (era 6)
-  - Adăugat Qualcomm QNN în tabelul benchmark-urilor de performanță (îmbunătățire viteză 5-15x, reducere memorie 50-80%)
-  - Rezultate de învățare cuprinzătoare pentru implementare AI mobilă și optimizare energetică
+- **Structura Module04 îmbunătățită**:
+  - Am actualizat README.md pentru a include 7 secțiuni progresive (anterior 6)
+  - Am adăugat Qualcomm QNN în tabelul benchmark-urilor de performanță (Îmbunătățirea vitezei de 5–15x, reducerea memoriei cu 50–80%)
+  - Rezultate cuprinzătoare ale învățării pentru implementarea AI pe dispozitive mobile și optimizarea consumului de energie
 
-### Modificat - Actualizări Documentație Modul04
-- **Îmbunătățire documentație Microsoft Olive** (`Module04/03.MicrosoftOlive.md`):
-  - Adăugată secțiune cuprinzătoare „Olive Recipes Repository” acoperind 100+ rețete de optimizare predefinite
-  - Acoperire detaliată a familiilor de modele suportate (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
-  - Exemple practice de personalizare a rețetelor și contribuții comunitare
-  - Îmbunătățit cu benchmark-uri de performanță și ghid de integrare
+### Modificate - Actualizări ale documentației Module04
+- **Îmbunătățirea documentației Microsoft Olive** (`Module04/03.MicrosoftOlive.md`):
+  - Am adăugat secțiunea cuprinzătoare „Depozitul de rețete Olive”, cu peste 100 de rețete de optimizare predefinite
+  - Prezentare detaliată a familiilor de modele acceptate (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
+  - Exemple practice de personalizare a rețetelor și contribuții ale comunității
+  - Îmbunătățit cu benchmark-uri de performanță și îndrumări de integrare
 
-- **Reordonarea secțiunilor în Modul04**:
+- **Reordonarea secțiunilor din Module04**:
   - Apple MLX mutat în Secțiunea 5 (era Secțiunea 6)
-  - Workflow Synthesis mutat în Secțiunea 6 (era Secțiunea 7)  
-  - Qualcomm QNN poziționat ca Secțiunea 7 (focus specializat mobil/margine)
-  - Actualizate toate referințele de fișiere și linkurile de navigare corespunzător
+  - Sinteza fluxului de lucru mutată în Secțiunea 6 (era Secțiunea 7)  
+  - Qualcomm QNN plasat în Secțiunea 7 (mobil specializat/orientare edge)
+  - Am actualizat corespunzător toate referințele la fișiere și linkurile de navigare
 
-### Reparat - Validarea mostrelor din Workshop
-- **Validare și reparare chat_bootstrap.py**:
-  - Reparată instrucțiunea de import coruptă (`util.util.workshop_utils` → `util.workshop_utils`)
-  - Creat fișierul `__init__.py` lipsă în pachetul util pentru rezoluția corectă a modulului Python
-  - Instalate dependențele necesare (openai, foundry-local-sdk) în mediul conda
-  - Validată cu succes executarea mostrei cu prompturi implicite și personalizate
-  - Confirmată integrarea cu serviciul Foundry Local și încărcarea modelului (phi-4-mini cu optimizare CUDA)
+### Remediate - Validarea eșantioanelor Workshop
+- **chat_bootstrapValidarea și repararea .py**:
+  - Am remediat instrucțiunea de import deteriorată (`util.util.workshop_utils` → `util.workshop_utils`)
+  - Am creat `__init__.py` lipsă în pachetul util pentru rezolvarea corectă a modulelor Python
+  - Am instalat dependențele necesare (openai, foundry-local-sdk) în mediul conda
+  - Am validat cu succes executarea eșantionului atât cu prompturile implicite, cât și cu cele personalizate
+  - Am confirmat integrarea cu serviciul Foundry Local și încărcarea modelului (phi-4-mini cu optimizare CUDA)
 
-### Documentație - Actualizări Ghid cuprinzător
-- **Restructurare completă README.md Modul04**:
-  - Adăugat Qualcomm QNN ca cadru principal de optimizare alături de OpenVINO, Olive, MLX
-  - Actualizate rezultatele de învățare din capitole pentru includerea implementării AI mobile și optimizării energetice
-  - Tabel de comparație a performanțelor îmbunătățit cu metrici QNN și cazuri de utilizare mobil/margine
-  - Menținută progresia logică de la soluții enterprise la optimizări specifice platformei
+### Documentație - Actualizări cuprinzătoare ale ghidului
+- **Restructurarea completă a README.md pentru Module04**:
+  - Am adăugat Qualcomm QNN ca principal cadru de optimizare, alături de OpenVINO, Olive și MLX
+  - Am actualizat rezultatele învățării pentru capitol, incluzând implementarea AI pe dispozitive mobile și optimizarea consumului de energie
+  - Am îmbunătățit tabelul comparativ de performanță cu valorile QNN și cazuri de utilizare/edge pe dispozitive mobile
+  - Am păstrat progresia logică de la soluții enterprise la optimizări specifice platformelor
 
-- **Coreferințe și navigare**:
-  - Actualizate toate linkurile interne și referințele de fișiere pentru noua numerotare a secțiunilor
-  - Descrierea workflow synthesis extinsă pentru a include medii mobile, desktop și cloud
-  - Adăugate linkuri cuprinzătoare către ecosistemul de dezvoltatori Qualcomm
+- **Referințe încrucișate și navigare**:
+  - Am actualizat toate linkurile interne și referințele la fișiere pentru noua numerotare a secțiunilor
+  - Am îmbunătățit descrierea sintezei fluxului de lucru pentru a include mediile mobile, desktop și cloud
+  - Am adăugat linkuri cuprinzătoare către resursele ecosistemului pentru dezvoltatori Qualcomm
 
 ## 2025-10-08
 
-### Adăugat - Actualizare cuprinzătoare Workshop
-- **Rescriere completă README.md Workshop**:
-  - Adăugată introducere cuprinzătoare explicând propunerea de valoare Edge AI (confidențialitate, performanță, cost)
-  - Creat 6 obiective de învățare de bază cu competențe detaliate
-  - Adăugată tabel cu rezultate de învățare cu livrabile și matricea competențelor
-  - Inclusă secțiune de abilități gata de carieră pentru relevanța în industrie
-  - Adăugat ghid rapid de pornire cu prerechizite și configurare în 3 pași
-  - Creat tabele de resurse pentru mostre Python (8 fișiere cu timpi de rulare)
-  - Adăugat tabel cu caiete Jupyter (8 caiete cu niveluri de dificultate)
-  - Creat tabel de documentație (7 documente cheie cu ghid „Folosește când”)
-  - Adăugate recomandări de traseu de învățare pentru diferite niveluri de competență
+### Adăugat - Actualizare cuprinzătoare a Workshop
+- **Rescrierea completă a README.md pentru Workshop**:
+  - Am adăugat o introducere cuprinzătoare care explică propunerea de valoare a Edge AI (confidențialitate, performanță, cost)
+  - Am creat 6 obiective de învățare de bază, cu competențe detaliate
+  - Am adăugat un tabel cu rezultatele învățării, livrabile și matricea competențelor
+  - Am inclus o secțiune despre competențe utile pentru carieră, relevante pentru industrie
+  - Am adăugat un ghid de pornire rapidă cu cerințe preliminare și configurare în 3 pași
+  - Am creat tabele cu resurse pentru eșantioanele Python (8 fișiere cu durate de execuție)
+  - Am adăugat un tabel cu notebook-urile Jupyter (8 notebook-uri cu niveluri de dificultate)
+  - Am creat un tabel cu documentația (7 documente esențiale cu îndrumări despre „Când se utilizează”)
+  - Am adăugat recomandări pentru trasee de învățare, potrivite pentru diferite niveluri de competență
 
-- **Infrastructură de validare și testare Workshop**:
-  - Creat `scripts/validate_samples.py` - Instrument cuprinzător de validare pentru sintaxă, importuri și bune practici
-  - Creat `scripts/test_samples.py` - Rulare teste fum pentru toate mostrele Python
-  - Adăugată documentație de validare în `scripts/README.md`
+- **Infrastructură de validare și testare pentru Workshop**:
+  - Am creat `scripts/validate_samples.py` - Instrument de validare cuprinzător pentru sintaxă, importuri și bune practici
+  - Am creat `scripts/test_samples.py` - Runner de teste rapide pentru toate eșantioanele Python
+  - Am adăugat documentația de validare la `scripts/README.md`
 
 - **Documentație cuprinzătoare**:
-  - Creat `SAMPLES_UPDATE_SUMMARY.md` - Ghid detaliat de peste 400 de linii acoperind toate îmbunătățirile
-  - Creat `UPDATE_COMPLETE.md` - Rezumat executiv al finalizării actualizării
-  - Creat `QUICK_REFERENCE.md` - Foaie de referință rapidă pentru Workshop
+  - Am creat `SAMPLES_UPDATE_SUMMARY.md` - Ghid detaliat de peste 400 de rânduri, care prezintă toate îmbunătățirile
+  - Am creat `UPDATE_COMPLETE.md` - Rezumat executiv privind finalizarea actualizării
+  - Am creat `QUICK_REFERENCE.md` - Fișă de referință rapidă pentru Workshop
 
-### Modificat - Modernizarea mostrelor Python Workshop
-- **Toate cele 8 mostre Python actualizate cu bune practici**:
-  - Gestionare îmbunătățită a erorilor cu blocuri try-except în jurul tuturor operațiunilor I/O
-  - Adăugate indicații de tip și docstring-uri cuprinzătoare
-  - Implementat model constant de logare [INFO]/[ERROR]/[RESULT]
-  - Importuri opționale protejate cu indicații de instalare
-  - Feedback îmbunătățit pentru utilizator în toate mostrele
+### Modificate - Modernizarea eșantioanelor Python Workshop
+- **Toate cele 8 eșantioane Python au fost actualizate conform bunelor practici**:
+  - Am îmbunătățit tratarea erorilor cu blocuri try-except în jurul tuturor operațiilor I/O
+  - Am adăugat adnotări de tip și docstring-uri cuprinzătoare
+  - Am implementat un model consecvent de [INFO]/[ERROR]/[RESULT] jurnalizare
+  - Am protejat importurile opționale cu indicații de instalare
+  - Am îmbunătățit feedbackul pentru utilizatori în toate eșantioanele
 
 - **session01/chat_bootstrap.py**:
-  - Inițializare client îmbunătățită cu mesaje detaliate de eroare
-  - Gestionare îmbunătățită a erorilor de streaming cu validarea secvențelor
-  - Gestionare mai bună a excepțiilor pentru indisponibilitatea serviciului
+  - Am îmbunătățit inițializarea clientului cu mesaje de eroare cuprinzătoare
+  - Am îmbunătățit tratarea erorilor de streaming cu validarea fragmentelor
+  - Am îmbunătățit tratarea excepțiilor în cazul indisponibilității serviciului
 
 - **session02/rag_pipeline.py**:
-  - Adăugate protecții la importul sentence-transformers cu indicații de instalare
-  - Gestionare îmbunătățită a erorilor pentru operațiunile de embedding și generare
-  - Format de ieșire îmbunătățit cu rezultate structurate
+  - Am adăugat protecții pentru importurile sentence-transformers, cu indicații de instalare
+  - Am îmbunătățit tratarea erorilor pentru operațiile de încorporare și generare
+  - Am îmbunătățit formatarea rezultatelor, folosind rezultate structurate
 
 - **session02/rag_eval_ragas.py**:
-  - Importuri opționale protejate (ragas, datasets) cu mesaje prietenoase de eroare
-  - Adăugată gestionare a erorilor pentru metricile de evaluare
-  - Format de ieșire îmbunătățit pentru rezultatele de evaluare
+  - Am protejat importurile opționale (ragas, datasets) cu mesaje de eroare ușor de înțeles
+  - Am adăugat tratarea erorilor pentru valorile de evaluare
+  - Am îmbunătățit formatarea rezultatelor evaluării
 
 - **session03/benchmark_oss_models.py**:
-  - Implementată degradare grațioasă (continuă la eșecuri ale modelului)
-  - Adăugat raport de progres detaliat și gestionare erori per model
-  - Calcul statistici îmbunătățit cu recuperare cuprinzătoare a erorilor
+  - Am implementat degradarea controlată (continuă în cazul erorilor de model)
+  - Am adăugat raportarea detaliată a progresului și tratarea erorilor pentru fiecare model
+  - Am îmbunătățit calcularea statisticilor, cu recuperare cuprinzătoare în caz de eroare
 
 - **session04/model_compare.py**:
-  - Adăugate indicații de tip (tuple ca tipuri de retur)
-  - Format de ieșire îmbunătățit cu rezultate JSON structurate
-  - Implementată gestionare erori per model cu recuperare
+  - Am adăugat adnotări de tip (tipuri de returnare Tuple)
+  - Am îmbunătățit formatarea rezultatelor cu rezultate JSON structurate
+  - Am implementat tratarea erorilor și recuperarea pentru fiecare model
 
 - **session05/agents_orchestrator.py**:
-  - Agent.act() îmbunătățit cu docstring-uri cuprinzătoare
-  - Gestionare a erorilor în pipeline adăugată cu logare etapizată
-  - Gestionare îmbunătățită a memoriei și urmărirea stării
+  - Am îmbunătățit Agent.act() cu docstring-uri cuprinzătoare
+  - Am adăugat tratarea erorilor în pipeline, cu jurnalizare pentru fiecare etapă
+  - Am îmbunătățit gestionarea memoriei și urmărirea stării
 
 - **session06/models_router.py**:
-  - Documentația funcțiilor îmbunătățită pentru toate componentele de rutare
-  - Logare detaliată adăugată în funcția route()
-  - Ieșire de test îmbunătățită cu rezultate structurate
+  - Am îmbunătățit documentația funcțiilor pentru toate componentele de rutare
+  - Am adăugat jurnalizare detaliată în funcția() route
+  - Am îmbunătățit rezultatele testelor, folosind rezultate structurate
 
 - **session06/models_pipeline.py**:
-  - Gestionare erori adăugată la funcția helper chat()
-  - pipeline() îmbunătățit cu logare etapizată și raportare progres
-  - main() îmbunătățit cu recuperare completă la erori
+  - Am adăugat tratarea erorilor la funcția auxiliară() chat
+  - Am îmbunătățit pipeline-ul() cu jurnalizarea etapelor și raportarea progresului
+  - Am îmbunătățit funcția principală() cu recuperare cuprinzătoare în caz de eroare
 
-### Documentație - Îmbunătățire Documentație Workshop
-- Actualizat README.md principal cu secțiunea Workshop evidențiind traseul de învățare practică
-- Îmbunătățit STUDY_GUIDE.md cu secțiunea cuprinzătoare Workshop incluzând:
-  - Obiective de învățare și domenii de concentrare
+### Documentație - Îmbunătățirea documentației Workshop
+- Am actualizat README.md principal cu o secțiune Workshop care evidențiază traseul de învățare practică
+- Am îmbunătățit STUDY_GUIDE.md cu o secțiune Workshop cuprinzătoare, care include:
+  - Obiective de învățare și domenii de studiu
   - Întrebări de autoevaluare
   - Exerciții practice cu estimări de timp
-  - Alocare de timp pentru studiu concentrat și part-time
-  - Adăugat Workshop la șablonul de urmărit progresul
-- Ghidul de alocare a timpului actualizat de la 20 ore la 30 ore (inclusiv Workshop)
-- Adăugate descrieri mostre Workshop și rezultate de învățare în README
+  - Alocarea timpului pentru studiu intensiv și cu jumătate de normă
+  - Am adăugat Workshop la șablonul de monitorizare a progresului
+- Am actualizat ghidul de alocare a timpului, de la 20 la 30 de ore (incluzând Workshop)
+- Am adăugat în README descrieri ale eșantioanelor Workshop și rezultatele învățării
 
-### Reparat
-- Rezolvat tipare inconsistente de gestionare a erorilor în mostrele Workshop
-- Reparat erori la importuri dependențe opționale cu protecții adecvate
-- Corectat lipsa indicațiilor de tip în funcții critice
-- Îmbunătățit feedback-ul utilizatorului în scenarii de eroare
-- Rezolvat probleme de validare cu infrastructură cuprinzătoare de testare
+### Remediate
+- Am rezolvat tiparele inconsecvente de tratare a erorilor din eșantioanele Workshop
+- Am remediat erorile de import pentru dependențele opționale, adăugând protecțiile corespunzătoare
+- Am corectat adnotările de tip lipsă din funcțiile esențiale
+- Am remediat feedbackul insuficient pentru utilizatori în scenariile de eroare
+- Am remediat problemele de validare printr-o infrastructură de testare cuprinzătoare
 
 ---
 
 ## 2025-09-23
 
-### Modificat - Modernizare majoră Modul 08
-- **Aliniere cuprinzătoare cu modelele de depozit Foundry-Local Microsoft**
-  - Actualizate toate exemplele de cod pentru a folosi integrarea modernă `FoundryLocalManager` și SDK OpenAI
-  - Înlocuite apeluri manuale `requests` învechite cu utilizare adecvată a SDK-ului
-  - Alinieri ale modelelor de implementare cu documentația și mostrele oficiale Microsoft
+### Modificări majore – modernizarea Modulului 08
+- **Aliniere completă la modelele de organizare ale depozitului Microsoft Foundry-Local**
+  - Am actualizat toate exemplele de cod pentru a utiliza `FoundryLocalManager` și integrarea cu OpenAI SDK
+  - Am înlocuit apelurile manuale învechite `requests` cu utilizarea corectă a SDK-ului
+  - Am aliniat modelele de implementare la documentația și exemplele oficiale Microsoft
 
 - **Modernizarea 05.AIPoweredAgents.md**:
-  - Actualizată orchestrarea multi-agent pentru a folosi modele SDK moderne
-  - Îmbunătățită implementarea coordonatorului cu funcții avansate (buclă de feedback, monitorizare performanță)
-  - Adăugată gestionare cuprinzătoare a erorilor și verificare stare serviciu
-  - Integrare referințe corecte către mostre locale (`samples/05/multi_agent_orchestration.ipynb`)
-  - Actualizate exemplele de apelare funcții pentru a folosi parametrul modern `tools` în loc de `functions` învechit
-  - Adăugate modele pregătite pentru producție cu monitorizare și urmărire statistică
+  - Am actualizat orchestrarea multi-agent pentru a utiliza modele moderne de SDK
+  - Am îmbunătățit implementarea coordonatorului cu funcții avansate (bucle de feedback, monitorizarea performanței)
+  - Am adăugat tratarea completă a erorilor și verificarea stării serviciului
+  - Am integrat referințe adecvate la exemplele locale (`samples/05/multi_agent_orchestration.ipynb`)
+  - Am actualizat exemplele de apelare a funcțiilor pentru a utiliza `tools` parametrul în locul celui învechit `functions`
+  - Am adăugat modele gata de producție, cu monitorizare și urmărirea statisticilor
 
-- **Rescriere completă 06.ModelsAsTools.md**:
-  - Înlocuit registrul de unelte de bază cu implementarea unui router inteligent de modele
-  - Adăugată selecție bazată pe cuvinte cheie pentru diferite tipuri de sarcini (general, raționament, cod, creativ)
-  - Integrată configurarea bazată pe mediu cu alocare flexibilă a modelelor
-  - Îmbunătățit cu monitorizare cuprinzătoare a stării serviciului și gestionare a erorilor
-  - Adăugate modele de implementare pentru producție cu monitorizarea cererilor și urmărirea performanței
-  - Aliniat cu implementarea locală în `samples/06/router.py` și `samples/06/model_router.ipynb`
+- **Rescrierea completă a 06.ModelsAsTools.md**:
+  - Am înlocuit registrul de instrumente de bază cu o implementare inteligentă de router pentru modele
+  - Am adăugat selectarea modelelor pe bază de cuvinte-cheie pentru diferite tipuri de sarcini (general, raționament, cod, creativitate)
+  - Am integrat configurarea bazată pe mediu, cu atribuirea flexibilă a modelelor
+  - Am îmbunătățit monitorizarea completă a stării serviciului și tratarea erorilor
+  - Am adăugat modele de implementare în producție, cu monitorizarea solicitărilor și urmărirea performanței
+  - Aliniat la implementarea locală din `samples/06/router.py` și `samples/06/model_router.ipynb`
 
-- **Îmbunătățiri structură documentație**:
-  - Adăugate secțiuni de prezentare evidențiind modernizarea și alinierea SDK
-  - Îmbunătățit cu emoji-uri și formatare mai bună pentru lizibilitate
-  - Adăugate referințe corecte către fișierele locale de mostre în documentație
-  - Inclus ghidare pentru implementare pregătită pentru producție și bune practici
+- **Îmbunătățiri ale structurii documentației**:
+  - Am adăugat secțiuni de prezentare generală care evidențiază modernizarea și alinierea la SDK
+  - Am îmbunătățit formatarea și am adăugat emoji-uri pentru o lizibilitate mai bună
+  - Am adăugat referințe corespunzătoare la fișierele cu exemple locale în întreaga documentație
+  - Am inclus îndrumări și bune practici pentru implementări gata de producție
 
-### Adăugat
-- Secțiuni cuprinzătoare de prezentare în fișierele Modul 08 evidențiind integrarea SDK modernă
-- Aspecte arhitecturale care prezintă caracteristici avansate (sisteme multi-agent, rutare inteligentă)
-- Referințe directe către implementările mostrelor locale pentru experiență practică
-- Ghiduri de implementare în producție cu modele de monitorizare și gestionare a erorilor
-- Exemple interactive în caiete Jupyter cu funcții avansate și benchmark-uri
+### Adăugate
+- Secțiuni cu prezentări generale cuprinzătoare în fișierele Modulului 08, care evidențiază integrarea cu SDK-ul modern
+- Prezentări ale arhitecturii care evidențiază funcții avansate (sisteme multi-agent, rutare inteligentă)
+- Referințe directe la implementările locale de exemplu, pentru experiență practică
+- Îndrumări pentru implementarea în producție, cu modele de monitorizare și tratare a erorilor
+- Exemple interactive de notebook-uri Jupyter cu funcții avansate și teste comparative
 
-### Reparat
-- Discrepanțe de aliniere între documentație și implementările reale de mostre
-- Modele SDK învechite utilizate încă în Modul 08
-- Lipsa referințelor la biblioteca cuprinzătoare locală de mostre
-- Abordări inconsistente de implementare între secțiuni diferite
+### Remediate
+- Neconcordanțe între documentație și implementările reale din exemple
+- Modele învechite de utilizare a SDK-ului în întregul Modul 08
+- Lipsa referințelor la biblioteca completă de exemple locale
+- Abordări de implementare neuniforme între diferitele secțiuni
 
 ---
 
 ## 2025-09-18
 
-### Adăugat
-- Modul 08: Microsoft Foundry Local – Trusă completă pentru dezvoltatori
-  - Șase sesiuni: configurare, integrare Azure AI Foundry, modele open-source, demo-uri avansate, agenți și modele ca unelte
-  - Mostre funcționale sub `Module08/samples/01`–`06` cu instrucțiuni Windows cmd
-    - `01` chat rapid REST (`chat_quickstart.py`)
-
-    - `02` SDK quickstart cu suport OpenAI/Foundry Local și Azure OpenAI (`sdk_quickstart.py`)
-    - `03` CLI listare și benchmark (`list_and_bench.cmd`)
-    - `04` Demo Chainlit (`app.py`)
+### Adăugate
+- Modulul 08: Microsoft Foundry Local – Set complet de instrumente pentru dezvoltatori
+  - Șase sesiuni: configurare, integrare Azure AI Foundry, modele open source, demonstrații de ultimă generație, agenți și modele ca instrumente
+  - Exemple executabile în `Module08/samples/01`–`06` cu instrucțiuni pentru Windows cmd
+    - `01` Chat rapid prin REST (`chat_quickstart.py`)
+    - `02` Pornire rapidă cu SDK și OpenAI/compatibilitate cu Foundry Local și Azure OpenAI (`sdk_quickstart.py`)
+    - `03` Listare și testare comparativă prin CLI (`list_and_bench.cmd`)
+    - `04` Demonstrație Chainlit (`app.py`)
     - `05` Orchestrare multi-agent (`python -m samples.05.agents.coordinator`)
-    - `06` Router modele ca unelte (`router.py`)
-- Suport Azure OpenAI în exemplul Session 2 SDK cu configurare prin variabile de mediu
-- `.vscode/settings.json` actualizat pentru a indica `Module08/.venv` și a îmbunătăți analiza Python
-- `.env` cu sugestie `PYTHONPATH` pentru recunoașterea în VS Code/Pylance
+    - `06` Router pentru modele ca instrumente (`router.py`)
+- Compatibilitate cu Azure OpenAI în exemplul SDK din Sesiunea 2, cu configurarea variabilelor de mediu
+- `.vscode/settings.json` pentru a indica `Module08/.venv` și a îmbunătăți rezolvarea analizei Python
+- `.env` cu `PYTHONPATH` indicație pentru VS Code/compatibilitate cu Pylance
 
-### Modificat
-- Modelul implicit actualizat la `phi-4-mini` în documentația și exemplele din Modul 08; eliminate mențiuni rămase cu `phi-3.5` în Modul 08
-- Îmbunătățiri router (`Module08/samples/06/router.py`):
-  - Descoperire endpoint prin `foundry service status` cu parcurgere regex
-  - Verificare stare `/v1/models` la pornire
-  - Registru modele configurabil prin mediu (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
-- Cerințe actualizate: `Module08/requirements.txt` include acum `openai` (alături de `requests`, `chainlit`)
-- Ghid pentru exemplul Chainlit clarificat și adăugat depanare; rezolvarea importurilor prin setările de workspace
+### Modificări
+- Modelul implicit a fost actualizat la `phi-4-mini` în documentația și exemplele Modulului 08; au fost eliminate mențiunile rămase despre `phi-3.5` din Modulul 08
+- Routerul (`Module08/samples/06/router.py`) îmbunătățiri:
+  - Descoperirea endpoint-urilor prin `foundry service status` cu analiză regex
+  - `/v1/models` verificarea stării la pornire
+  - Registru de modele configurabil prin variabile de mediu (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
+- Cerințele au fost actualizate: `Module08/requirements.txt` include acum `openai` (alături de `requests`, `chainlit`)
+- Au fost clarificate instrucțiunile pentru exemplul Chainlit și adăugată depanarea; rezolvarea importurilor se face prin setările spațiului de lucru
 
-### Remediat
-- Probleme de import rezolvate:
-  - Router nu mai depinde de modulul inexistent `utils`; funcțiile sunt încorporate
-  - Coordinator folosește import relativ (`from .specialists import ...`) și se apelează via cale modulului
-  - Configurație VS Code/Pylance pentru rezolvarea importurilor `chainlit` și pachete
-- Corectat o mică greșeală în `STUDY_GUIDE.md` și adăugat acoperire Modul 08
+### Remedieri
+- Au fost rezolvate problemele de import:
+  - Routerul nu mai depinde de un modul `utils` inexistent; funcțiile sunt incluse direct
+  - Coordonatorul folosește import relativ (`from .specialists import ...`) și este invocat prin calea modulului
+  - VS Code/configurarea Pylance pentru a rezolva `chainlit` și importurile pachetelor
+- A fost corectată o mică greșeală de scriere în `STUDY_GUIDE.md` și a fost adăugată acoperirea Modulului 08
 
 ### Eliminat
-- Șters fișierul neutilizat `Module08/infra/obs.py` și eliminat directorul gol `infra/`; modelele de observabilitate păstrate opțional în documentație
+- A fost șters elementul nefolosit `Module08/infra/obs.py` și eliminat directorul `infra/` gol; modelele de observabilitate sunt păstrate ca opționale în documentație
 
 ### Mutat
-- Consolidate demo-urile Modul 08 sub `Module08/samples` cu foldere numerotate după sesiuni
-  - Aplicația Chainlit mutată în `samples/04`
-  - Agenții mutați în `samples/05` și adăugate fișiere `__init__.py` pentru rezolvarea pachetului
+- Demonstrațiile Modulului 08 au fost reunite în `Module08/samples` cu dosare numerotate după sesiune
+  - Aplicația Chainlit a fost mutată în `samples/04`
+  - Agenții au fost mutați în `samples/05` și au fost adăugate fișierele `__init__.py` pentru rezolvarea pachetelor
 
 ### Documentație
-- Documentația Modul 08 și toate README-urile exemplelor îmbogățite cu referințe Microsoft Learn și vânzători de încredere
-- Actualizare `Module08/README.md` cu Prezentarea Exemples, configurarea router-ului și sfaturi de validare
-- Secțiunea Windows Foundry Local din `Module07/README.md` validată cu documentația Learn
-- Actualizat `STUDY_GUIDE.md`:
-  - Adăugat Modul 08 în prezentare, programe, tracker de progres
-  - Adăugată secțiune cuprinzătoare de Referințe (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX Apple, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
+- Documentația sesiunilor Modulului 08 și toate fișierele README ale exemplelor au fost îmbogățite cu referințe la Microsoft Learn și la furnizori de încredere
+- `Module08/README.md` actualizat cu prezentarea generală a exemplelor, configurarea routerului și sfaturi de validare
+- `Module07/README.md` Secțiunea Windows Foundry Local a fost verificată în raport cu documentația Learn
+- `STUDY_GUIDE.md` actualizat:
+  - Modulul 08 a fost adăugat la prezentare generală, programări și instrumentul de urmărire a progresului
+  - A fost adăugată o secțiune cuprinzătoare de referințe (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
 
 ---
 
 ## Istoric (rezumat)
-- Arhitectura cursului și module stabilite (Module 01–07)
-- Modernizare iterativă conținut, standardizare formatare și adăugare studii de caz
-- Extindere acoperire framework-uri optimizare (Llama.cpp, Olive, OpenVINO, Apple MLX)
+- Arhitectura cursului și modulele au fost stabilite (Modulele 01–07)
+- Modernizarea iterativă a conținutului, standardizarea formatării și adăugarea de studii de caz
+- Acoperire extinsă a cadrelor de optimizare (Llama.cpp, Olive, OpenVINO, Apple MLX)
 
-## Nepublicate / În așteptare (propuneri)
-- Teste opționale de fum per exemplu pentru validarea disponibilității Foundry Local
-- Revizuire traduceri pentru alinierea referințelor modelelor (ex: `phi-4-mini`) acolo unde este cazul
-- Adăugare config pyright minimal pentru echipele care preferă strictețe la nivel de workspace
+## Nepublicat / Restanțe (propuneri)
+- Teste rapide opționale pentru fiecare exemplu, pentru a valida disponibilitatea Foundry Local
+- Revizuirea traducerilor pentru alinierea referințelor la modele (de exemplu, `phi-4-mini`) acolo unde este cazul
+- Adăugarea unei configurații pyright minime, dacă echipele preferă verificări stricte la nivelul întregului spațiu de lucru
 
 ---
 

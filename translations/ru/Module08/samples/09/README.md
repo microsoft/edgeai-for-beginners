@@ -1,10 +1,10 @@
-# Система оркестрации мультиагентов - Foundry Local
+# Система оркестрации мультиагентных систем — Foundry Local
 
-Продвинутая система мультиагентов, разработанная Microsoft Foundry Local, демонстрирующая координацию интеллектуальных агентов, специализированное распределение задач и модели совместного решения проблем.
+Продвинутая мультиагентная система на базе Microsoft Foundry Local, демонстрирующая интеллектуальную координацию агентов, делегирование специализированных задач и подходы к совместному решению проблем.
 
 ## Обзор
 
-Этот пример показывает, как создавать сложные системы ИИ-агентов с использованием Foundry Local, реализуя официальные паттерны Microsoft для вызова функций, оркестрации агентов и совместных рабочих процессов ИИ.
+В этом примере показано, как создавать сложные системы ИИ-агентов с помощью Foundry Local, используя официальные подходы Microsoft к вызову функций, оркестрации агентов и совместным рабочим процессам ИИ.
 
 ## Архитектура
 
@@ -33,43 +33,43 @@
 
 ## Основные возможности
 
-### 🤖 **Координация интеллектуальных агентов**
-- Динамический анализ задач и выбор агентов
+### 🤖 **Интеллектуальная координация агентов**
+- Динамический анализ задач и выбор агента
 - Автоматическое распределение нагрузки
-- Агрегация и синтез результатов
-- Протоколы межагентного взаимодействия
+- Объединение и обобщение результатов
+- Протоколы взаимодействия между агентами
 
 ### 🔧 **Специализированные типы агентов**
-- **Эксперт по коду**: Программирование, отладка, ревью кода
-- **Аналитик данных**: Обработка данных, визуализация, аналитика
-- **Ассистент по исследованиям**: Сбор информации, резюмирование
-- **Специалист по написанию**: Создание контента, редактирование, документация
-- **Решатель проблем**: Сложное рассуждение, принятие решений
+- **Эксперт по коду**: Программирование, отладка, проверка кода
+- **Аналитик данных**: Обработка данных, визуализация, аналитические выводы
+- **Помощник по исследованиям**: Сбор и обобщение информации
+- **Специалист по написанию текстов**: Создание контента, редактирование, документация
+- **Решатель задач**: Сложные рассуждения, принятие решений
 
-### ⚡ **Продвинутый вызов функций**
-- Паттерны вызова функций Microsoft Foundry Local
-- Безопасное определение инструментов
+### ⚡ **Расширенный вызов функций**
+- Подходы Microsoft Foundry Local к вызову функций
+- Определения инструментов с проверкой типов
 - Автоматическая проверка параметров
 - Обработка ошибок и восстановление
-- Связывание и композиция инструментов
+- Цепочки и композиция инструментов
 
-### 🎯 **Умная маршрутизация задач**
+### 🎯 **Интеллектуальная маршрутизация задач**
 - Классификация и анализ намерений
-- Сопоставление возможностей агентов
-- Балансировка нагрузки и оптимизация
-- Обработка резервных сценариев и отказов
+- Сопоставление задач с возможностями агентов
+- Балансировка и оптимизация нагрузки
+- Обработка резервных сценариев и избыточности
 
 ## Предварительные требования
 
 ### Системные требования
-- **Python**: 3.9+ с поддержкой asyncio
-- **Память**: Рекомендуется 16 ГБ+ для работы с несколькими агентами
-- **Хранилище**: 15 ГБ+ для нескольких моделей
-- **CPU/GPU**: Многопроцессорный CPU, рекомендуется GPU
+- **Python**: Версия 3.11–3.13 с поддержкой asyncio
+- **Память**: Для работы с несколькими агентами рекомендуется 16 ГБ или больше
+- **Хранилище**: 15 ГБ или больше для нескольких моделей
+- **ЦП/ГП**: Многоядерный процессор; рекомендуется ГП
 
 ### Зависимости
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Настройка Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Быстрый старт
 
-### 1. Базовый рабочий процесс мультиагентов
+### 1. Базовый мультиагентный рабочий процесс
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Создание пользовательских агентов
+### 2. Создание пользовательского агента
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Подробное описание типов агентов
+## Подробное рассмотрение типов агентов
 
-### 1. Агент-эксперт по коду
+### 1. Агент — эксперт по коду
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Агент-ассистент по исследованиям
+### 2. Агент — помощник по исследованиям
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Агент-аналитик данных
+### 3. Агент для анализа данных
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,7 +276,7 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Паттерны оркестрации
+## Подходы к оркестрации
 
 ### 1. Последовательный рабочий процесс
 ```python
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Динамический выбор агентов
+### 3. Динамический выбор агента
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -320,7 +317,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ## Интеграция вызова функций
 
-### Паттерны Microsoft Foundry Local
+### Подходы Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Расширенные функции координации
+## Расширенные возможности координации
 
 ### 1. Управление контекстом
 ```python
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Синтез результатов
+### 2. Обобщение результатов
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -424,14 +433,14 @@ class QualityController:
 
 ## Оптимизация производительности
 
-### 1. Балансировка загрузки моделей
+### 1. Балансировка нагрузки моделей
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Конкурентное выполнение
+### 3. Параллельное выполнение
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Примеры использования
 
-### Пример 1: Рабочий процесс разработки ПО
+### Пример 1: Рабочий процесс разработки программного обеспечения
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Пример 2: Исследования и анализ
+### Пример 2: Исследование и анализ
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Пример 3: Сессия решения проблем
+### Пример 3: Сеанс решения проблем
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Конфигурация и настройка
+## Настройка и адаптация
 
-### Конфигурация агентов
+### Настройка агентов
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Настройка рабочих процессов
+### Настройка рабочего процесса
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Метрики качества
+### Показатели качества
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Результаты обучения
 
-После изучения этого примера вы освоите:
+После выполнения этого примера вы будете понимать:
 
-1. **Архитектуру мультиагентных систем**
-   - Паттерны координации агентов
+1. **Архитектура мультиагентной системы**
+   - Подходы к координации агентов
    - Стратегии распределения задач
-   - Техники синтеза результатов
+   - Методы обобщения результатов
    - Управление контекстом между агентами
 
-2. **Интеграцию Microsoft Foundry Local**
-   - Реализацию вызова функций
-   - Паттерны интеграции инструментов
-   - Оркестрацию нескольких моделей
-   - Оптимизацию производительности
+2. **Интеграция с Microsoft Foundry Local**
+   - Реализация вызова функций
+   - Подходы к интеграции инструментов
+   - Оркестрация нескольких моделей
+   - Оптимизация производительности
 
-3. **Продвинутую оркестрацию ИИ**
+3. **Расширенная оркестрация ИИ**
    - Проектирование и выполнение рабочих процессов
    - Механизмы контроля качества
    - Обработка ошибок и восстановление
-   - Учет масштабируемости
+   - Аспекты масштабируемости
 
 4. **Проектирование производственных систем**
    - Мониторинг и аналитика
    - Управление конфигурацией
-   - Лучшие практики безопасности
+   - Рекомендации по обеспечению безопасности
    - Настройка производительности
 
 ## Следующие шаги
 
-- **Пример 10**: Foundry Local как интеграция инструментов
-- **Продвинутые темы**: Разработка пользовательских агентов
+- **Пример 10**: Foundry Local в качестве интеграции с инструментами
+- **Расширенные темы**: Разработка пользовательских агентов
 - **Масштабирование**: Распределенные системы агентов
-- **Интеграция**: Интеграция рабочих процессов в корпоративной среде
+- **Интеграция**: Интеграция с корпоративными рабочими процессами
 
-## Вклад
+## Участие в разработке
 
-См. основные рекомендации репозитория для инструкций по внесению вклада.
+Инструкции по участию в разработке см. в основных рекомендациях репозитория.
 
 ## Лицензия
 
-Этот пример следует той же лицензии, что и проект Microsoft Foundry Local.
+На этот пример распространяется та же лицензия, что и на проект Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

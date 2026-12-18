@@ -2,55 +2,61 @@
 
 ## Özet
 
-Microsoft Foundry Local kullanarak ilk yapay zeka modellerinizi nasıl kuracağınızı, yapılandıracağınızı ve çalıştıracağınızı öğrenin. Bu uygulamalı oturum, kurulumdan Phi-4, Qwen ve DeepSeek gibi modellerle ilk sohbet uygulamanızı oluşturmaya kadar yerel çıkarım için adım adım bir giriş sunar.
+Microsoft Foundry Local'ı kullanarak ilk yapay zekâ modellerinizi yüklemeyi, yapılandırmayı ve çalıştırmayı öğrenin. Bu uygulamalı oturum, Phi-4, Qwen ve DeepSeek gibi modelleri kullanarak kurulumdan ilk sohbet uygulamanızı oluşturmaya kadar yerel çıkarıma adım adım giriş sunar.
+
+**Sürüm durumu:** Foundry Local GA sürümünde bir üründür, ancak mevcut Python SDK
+paketi PyPI'da Alpha olarak sınıflandırılmıştır ve CLI, Preview sürümündedir. Bu atölye
+örneklerinde mevcut SDK paketini [kullanır](https://pypi.org/project/foundry-local-sdk/)
+; bu arayüzleri üretimde kullanmadan önce [CLI yaşam döngüsünü](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+kontrol edin.
 
 ## Öğrenme Hedefleri
 
-Bu oturumun sonunda:
+Bu oturumun sonunda şunları yapabileceksiniz:
 
-- **Kurulum ve Yapılandırma**: Foundry Local'ı doğru bir şekilde kurup doğrulama yapmayı öğrenin
-- **CLI İşlemlerinde Ustalaşma**: Foundry Local CLI'yi model yönetimi ve dağıtımı için kullanın
-- **İlk Modelinizi Çalıştırın**: Yerel bir yapay zeka modelini başarıyla dağıtın ve etkileşimde bulunun
-- **Sohbet Uygulaması Oluşturun**: Foundry Local Python SDK kullanarak temel bir sohbet uygulaması oluşturun
-- **Yerel Yapay Zekayı Anlayın**: Yerel çıkarım ve model yönetiminin temellerini kavrayın
+- **Yükleme ve Yapılandırma**: Foundry Local'ı uygun yükleme doğrulamasıyla kurma
+- **CLI İşlemlerinde Uzmanlaşma**: Model yönetimi ve dağıtımı için Foundry Local CLI'ı kullanma
+- **İlk Modelinizi Çalıştırma**: Yerel bir yapay zekâ modelini başarıyla dağıtma ve onunla etkileşim kurma
+- **Sohbet Uygulaması Oluşturma**: Foundry Local Python SDK'sını kullanarak temel bir sohbet uygulaması oluşturma
+- **Yerel Yapay Z zekâyı Anlama**: Yerel çıkarım ve model yönetiminin temellerini kavrama
 
-## Ön Koşullar
+## Önkoşullar
 
 ### Sistem Gereksinimleri
 
-- **Windows**: Windows 11 (22H2 veya üstü) VEYA **macOS**: macOS 11+ (sınırlı destek)
-- **RAM**: Minimum 8GB, önerilen 16GB+
-- **Depolama**: Modeller için 10GB+ boş alan
-- **Python**: 3.10 veya üstü kurulu
-- **Yönetici Erişimi**: Kurulum için yönetici yetkileri
+- **Windows**: Windows 11 (22H2 veya üzeri) VEYA **macOS**: macOS 11+ (sınırlı destek)
+- **RAM**: En az 8 GB, 16 GB+ önerilir
+- **Depolama**: Modeller için 10 GB+ boş alan
+- **Python**: 3.11 veya üzeri yüklü olmalı
+- **Yönetici Erişimi**: Yükleme için yönetici ayrıcalıkları
 
 ### Geliştirme Ortamı
 
-- Python uzantısı ile Visual Studio Code (önerilir)
-- Komut satırı erişimi (Windows'ta PowerShell, macOS'ta Terminal)
+- Python uzantısıyla Visual Studio Code (önerilir)
+- Komut satırı erişimi (Windows'ta PowerShell, macOS'te Terminal)
 - Depoları klonlamak için Git (isteğe bağlı)
 
 ## Atölye Akışı (30 dakika)
 
-### Adım 1: Foundry Local'ı Kurun (5 dakika)
+### 1. Adım: Foundry Local'ı Yükleme (5 dakika)
 
-#### Windows Kurulumu
+#### Windows'a Yükleme
 
-Foundry Local'ı Windows paket yöneticisi kullanarak kurun:
+Foundry Local'ı Windows paket yöneticisini kullanarak yükleyin:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-Alternatif: [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install) üzerinden doğrudan indirin
+Alternatif: Doğrudan şu adresten indirin: [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### macOS Kurulumu (Sınırlı Destek)
+#### macOS'a Yükleme (Sınırlı Destek)
 
-> [!NOTE] 
-> macOS desteği şu anda önizleme aşamasındadır. En son kullanılabilirlik için resmi belgeleri kontrol edin.
+> [!NOTE]
+> macOS desteği şu anda önizleme aşamasındadır. En güncel kullanılabilirlik bilgileri için resmi belgelere bakın.
 
-Homebrew kullanarak kurulum yapın:
+Kullanılabiliyorsa Homebrew kullanarak yükleyin:
 
 ```bash
 # If Homebrew formula is available
@@ -64,12 +70,12 @@ sudo ./install.sh
 ```
 
 **macOS kullanıcıları için alternatif:**
-- Windows 11 VM (Parallels/UTM) kullanarak Windows adımlarını takip edin
-- Mevcutsa bir konteyner üzerinden çalıştırın ve `FOUNDRY_LOCAL_ENDPOINT` yapılandırmasını yapın
+- Windows 11 sanal makinesi kullanın (Parallels/UTM) ve Windows adımlarını izleyin
+- Kullanılabiliyorsa kapsayıcı üzerinden çalıştırıp yapılandırın `FOUNDRY_LOCAL_ENDPOINT`
 
-### Adım 2: Kurulumu Doğrulayın (3 dakika)
+### 2. Adım: Yüklemeyi Doğrulama (3 dakika)
 
-Kurulumdan sonra terminalinizi yeniden başlatın ve Foundry Local'ın çalıştığını doğrulayın:
+Yüklemeden sonra terminalinizi yeniden başlatın ve Foundry Local'ın çalıştığını doğrulayın:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,9 +85,9 @@ foundry --version
 foundry --help
 ```
 
-Beklenen çıktı, sürüm bilgilerini ve mevcut komutları göstermelidir.
+Beklenen çıktı, sürüm bilgilerini ve kullanılabilir komutları göstermelidir.
 
-### Adım 3: Python Ortamını Ayarlayın (5 dakika)
+### 3. Adım: Python Ortamını Kurma (5 dakika)
 
 Bu atölye için özel bir Python ortamı oluşturun:
 
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,25 +114,25 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Adım 4: İlk Modelinizi Çalıştırın (7 dakika)
+### 4. Adım: İlk Modelinizi Çalıştırma (7 dakika)
 
-Şimdi ilk yapay zeka modelimizi yerel olarak çalıştıralım!
+Şimdi ilk yapay zekâ modelimizi yerel olarak çalıştıralım!
 
-#### Phi-4 Mini ile Başlayın (Önerilen İlk Model)
+#### Phi-4 Mini ile başlayın (Önerilen İlk Model)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> Bu komut modeli indirir (ilk kez) ve Foundry Local hizmetini otomatik olarak başlatır.
+> Bu komut modeli ilk (kullanımda) indirir ve Foundry Local hizmetini otomatik olarak başlatır.
 
 #### Çalışanları Kontrol Edin
 
@@ -135,7 +141,7 @@ foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -143,73 +149,82 @@ foundry cache list
 
 #### Farklı Modelleri Deneyin
 
-Phi-4-mini çalıştıktan sonra diğer modelleri deneyin:
+phi-4-mini çalıştıktan sonra diğer modelleri deneyin:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### Adım 5: İlk Sohbet Uygulamanızı Oluşturun (10 dakika)
+### 5. Adım: İlk Sohbet Uygulamanızı Oluşturma (10 dakika)
 
-Şimdi başlattığımız modelleri kullanan bir Python uygulaması oluşturalım.
+Şimdi, az önce başlattığımız modelleri kullanan bir Python uygulaması oluşturalım.
 
-#### Sohbet Scriptini Oluşturun
+#### Sohbet Betiğini Oluşturma
 
-`my_first_chat.py` adlı yeni bir dosya oluşturun (veya sağlanan örneği kullanın):
+Şu adla yeni bir dosya oluşturun: `my_first_chat.py` (veya sağlanan örneği kullanın):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,29 +236,29 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **İlgili Örnekler**: Daha gelişmiş kullanım için şunlara bakın:
+> **İlgili Örnekler**: Daha gelişmiş kullanımlar için şunlara bakın:
 >
 > - **Python Örneği**: `Workshop/samples/session01/chat_bootstrap.py` - Akış yanıtları ve hata yönetimi içerir
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Ayrıntılı açıklamalarla interaktif versiyon
+> - **Jupyter Not Defteri**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Ayrıntılı açıklamalar içeren etkileşimli sürüm
 
-#### Sohbet Uygulamanızı Test Edin
+#### Sohbet Uygulamanızı Test Etme
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
@@ -256,49 +271,49 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-Veya interaktif notebook'u keşfedin  
-Workshop/notebooks/session01_chat_bootstrap.ipynb dosyasını VS Code'da açın
+Ya da etkileşimli not defterini inceleyin
+Atölye/notebooks/session01_chat_bootstrap.ipynb dosyasını VS Code'da açın
 
-Bu örnek konuşmaları deneyin:
+Şu örnek konuşmaları deneyin:
 
 - "Microsoft Foundry Local nedir?"
-- "Yerel yapay zeka modellerini çalıştırmanın 3 faydasını listele"
-- "Edge AI'yi anlamama yardımcı ol"
+- "Yapay zekâ modellerini yerel olarak çalıştırmanın 3 avantajını listele"
+- "Uç bilişimi anlamama yardımcı ol"
 
-## Başardıklarınız
+## Neler Başardınız
 
-Tebrikler! Başarıyla:
+Tebrikler! Şunları başarıyla yaptınız:
 
-1. ✅ **Foundry Local'ı kurdunuz** ve çalıştığını doğruladınız
-2. ✅ **İlk yapay zeka modelinizi** (phi-4-mini) yerel olarak başlattınız
-3. ✅ **Farklı modelleri** komut satırı üzerinden test ettiniz
-4. ✅ **Bir sohbet uygulaması oluşturdunuz** ve yerel yapay zekaya bağlandınız
-5. ✅ **Yerel yapay zeka çıkarımını** bulut bağımlılığı olmadan deneyimlediniz
+1. ✅ **Foundry Local'ı yüklediniz** ve çalıştığını doğruladınız
+2. ✅ **İlk yapay zekâ modelinizi başlattınız** (qwen3-0.6b) yerel olarak
+3. ✅ **Farklı modelleri test ettiniz** komut satırı üzerinden
+4. ✅ **Bir sohbet uygulaması oluşturdunuz** ve uygulama yerel yapay zekânıza bağlanıyor
+5. ✅ **Yerel yapay zekâ çıkarımını deneyimlediniz** bulut bağımlılığı olmadan
 
-## Ne Olduğunu Anlama
+## Neler Olduğunu Anlama
 
-### Yerel Yapay Zeka Çıkarımı
+### Yerel Yapay Zekâ Çıkarımı
 
-- Yapay zeka modelleriniz tamamen bilgisayarınızda çalışır
-- Hiçbir veri buluta gönderilmez
-- Yanıtlar CPU/GPU'nuz kullanılarak yerel olarak üretilir
+- Yapay zekâ modelleriniz tamamen bilgisayarınızda çalışır
+- Buluta hiçbir veri gönderilmez
+- Yanıtlar CPU'nuz/veya GPU'nuz kullanılarak yerel olarak oluşturulur
 - Gizlilik ve güvenlik korunur
 
 ### Model Yönetimi
 
-- `foundry model run` modelleri indirir ve başlatır
-- **FoundryLocalManager SDK** hizmet başlatma ve model yüklemeyi otomatik olarak yönetir
-- Modeller gelecekteki kullanım için yerel olarak önbelleğe alınır
-- Birden fazla model indirilebilir ancak genellikle bir model çalışır
-- Hizmet model yaşam döngüsünü otomatik olarak yönetir
+- `foundry run` modelleri indirir ve başlatır
+- **Foundry Local SDK 2.5.0** yöneticiyi, isteğe bağlı web hizmetini ve katalog modelini başlatır
+- Modeller ileride kullanılmak üzere yerel olarak önbelleğe alınır
+- Birden fazla model indirilebilir, ancak genellikle aynı anda yalnızca biri çalışır
+- Hizmet, model yaşam döngüsünü otomatik olarak yönetir
 
 ### SDK ve CLI Yaklaşımları
 
-- **CLI Yaklaşımı**: `foundry model run <model>` ile manuel model yönetimi
-- **SDK Yaklaşımı**: `FoundryLocalManager(alias)` ile otomatik hizmet + model yönetimi
-- **Öneri**: Uygulamalar için SDK, test ve keşif için CLI kullanın
+- **CLI Yaklaşımı**: ile manuel model yönetimi `foundry run <model>`
+- **SDK Yaklaşımı**: Şunu başlatın: `FoundryLocalManager` ile `Configuration`, ardından indirin ve/katalog modelini yükleyin
+- **Öneri**: Uygulamalar için SDK'yı, test ve keşif için CLI'ı kullanın
 
-## Sık Kullanılan Komutlar Referansı
+## Sık Kullanılan Komutlar Başvurusu
 
 ### Temel CLI Komutları
 
@@ -309,22 +324,23 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
 ### Model Önerileri
 
-- **phi-4-mini**: En iyi başlangıç modeli - hızlı, hafif, kaliteli
-- **qwen2.5-0.5b**: En hızlı çıkarım, minimum bellek kullanımı
+- **qwen3-0.6b**: CPU'da çalışabilen küçük başlangıç modeli
+- **phi-4-mini**: Daha büyük, genel amaçlı model
+- **qwen2.5-0.5b**: En hızlı çıkarım, en düşük bellek kullanımı
 - **gpt-oss-20b**: Daha kaliteli yanıtlar, daha fazla kaynak gerektirir
-- **deepseek-coder-1.3b**: Programlama ve kod görevleri için optimize edilmiş
+- **qwen2.5-coder-0.5b**: Programlama ve kodlama görevleri için optimize edilmiştir
 
 ## Sorun Giderme
 
@@ -344,76 +360,77 @@ $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Localhost'ta bağlantı reddedildi"
+### "localhost bağlantısı reddedildi"
 
 **Çözüm:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Sonraki Adımlar
 
-### Hemen Yapılacaklar
+### Hemen Yapılabilecekler
 
-1. **Farklı modeller ve istemlerle** deney yapın
-2. Sohbet uygulamanızı **değiştirerek** farklı modelleri deneyin
-3. **Kendi istemlerinizi oluşturun** ve yanıtları test edin
-4. **Oturum 2'yi keşfedin**: RAG uygulamaları oluşturma
+1. **Farklı modelleri ve istemleri** deneyin
+2. **Sohbet uygulamanızı farklı modelleri denemek için** değiştirin
+3. **Kendi istemlerinizi** oluşturun ve yanıtları test edin
+4. **Şunu keşfedin:** Oturum 2: RAG uygulamaları oluşturma
 
 ### İleri Düzey Öğrenme Yolu
 
-1. **Oturum 2**: RAG (Retrieval-Augmented Generation) ile yapay zeka çözümleri oluşturma
+1. **Oturum 2**: RAG ile yapay zekâ çözümleri oluşturma (Getirme Artırımlı Üretim)
 2. **Oturum 3**: Farklı açık kaynak modelleri karşılaştırma
-3. **Oturum 4**: En son modellerle çalışma
-4. **Oturum 5**: Çoklu ajan yapay zeka sistemleri oluşturma
+3. **Oturum 4**: En yeni modellerle çalışma
+4. **Oturum 5**: Çok etmenli yapay zekâ sistemleri oluşturma
 
 ## Ortam Değişkenleri (İsteğe Bağlı)
 
-Daha gelişmiş kullanım için şu ortam değişkenlerini ayarlayabilirsiniz:
+Daha gelişmiş kullanımlar için şu ortam değişkenlerini ayarlayabilirsiniz:
 
 | Değişken | Amaç | Örnek |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Kullanılacak varsayılan model | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Endpoint URL'sini geçersiz kıl | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | Kullanılacak varsayılan model | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Uç nokta URL'sini geçersiz kılma | `http://localhost:<port>/v1` |
 
 Proje dizininizde bir `.env` dosyası oluşturun:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Şunu değiştirin: `<port>` ile; kullanılan bağlantı noktasını `foundry server status`.
 
 ## Ek Kaynaklar
 
 ### Belgeler
 
-- [Foundry Local Python SDK Referansı](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local Kurulum Kılavuzu](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Foundry Local Python SDK Başvurusu](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Local Yükleme Kılavuzu](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [Model Kataloğu](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### Örnek Kod
 
-- **Session01 Python Örneği**: `Workshop/samples/session01/chat_bootstrap.py` - Akışlı tam sohbet uygulaması
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - İnteraktif eğitim  
-- [Module08 Örnek 01](../Module08/samples/01/README.md) - REST Sohbet Hızlı Başlangıç
-- [Module08 Örnek 02](../Module08/samples/02/README.md) - OpenAI SDK Entegrasyonu
-- [Module08 Örnek 03](../Module08/samples/03/README.md) - Model Keşfi ve Karşılaştırma
+- **Session01 Python Örneği**: `Workshop/samples/session01/chat_bootstrap.py` Akış özelliğine sahip eksiksiz sohbet uygulaması
+- **Session01 Not Defteri**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` Etkileşimli eğitim
+- [Module08 Sample 01](../Module08/samples/01/README.md) REST Sohbet Hızlı Başlangıç Kılavuzu
+- [Module08 Sample 02](../Module08/samples/02/README.md) OpenAI SDK Entegrasyonu
+- [Module08 Sample 03](../Module08/samples/03/README.md) Model Keşfi ve Karşılaştırması
 
 ### Topluluk
 
@@ -422,21 +439,21 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 
 ---
 
-**Oturum Süresi**: 30 dakika uygulamalı + 15 dakika Soru-Cevap  
-**Zorluk Seviyesi**: Başlangıç  
-**Ön Koşullar**: Windows 11/macOS 11+, Python 3.10+, Yönetici erişimi
+**Oturum Süresi**: 30 dakika uygulama + 15 dakika soru-cevap
+**Zorluk Düzeyi**: Başlangıç
+**Önkoşullar**: Windows 11/macOS 11+, Python 3.11+, yönetici erişimi
 
 ## Atölye Örnek Senaryosu
 
 ### Gerçek Dünya Bağlamı
 
-**Senaryo**: Bir kurumsal BT ekibi, hassas çalışan geri bildirimlerini dış hizmetlere göndermeden işlemek için cihaz üzerinde yapay zeka çıkarımını değerlendirmek istiyor.
+**Senaryo**: Bir kurumsal BT ekibinin, hassas çalışan geri bildirimlerini harici hizmetlere veri göndermeden işlemek için cihaz üzerinde yapay zekâ çıkarımını değerlendirmesi gerekiyor.
 
-**Hedefiniz**: Yerel yapay zeka modellerinin, tam veri gizliliği sağlarken alt saniye gecikme ile kaliteli yanıtlar verebileceğini gösterin.
+**Hedefiniz**: Yerel yapay zekâ modellerinin, verilerin tamamen gizli kalmasını sağlarken bir saniyenin altında gecikmeyle kaliteli yanıtlar verebildiğini gösterin.
 
 ### Test İstemleri
 
-Kurulumunuzu doğrulamak için bu istemleri kullanın:
+Kurulumunuzu doğrulamak için şu istemleri kullanın:
 
 ```json
 [
@@ -446,18 +463,18 @@ Kurulumunuzu doğrulamak için bu istemleri kullanın:
 ]
 ```
 
-### Başarı Kriterleri
+### Başarı Ölçütleri
 
-- ✅ Tüm istemler 2 saniyeden kısa sürede yanıt alır
-- ✅ Hiçbir veri yerel makinenizden dışarı çıkmaz
-- ✅ Yanıtlar alakalı ve yardımcıdır
+- ✅ Tüm istemlere 2 saniyeden kısa sürede yanıt alınır
+- ✅ Yerel makinenizden hiçbir veri çıkmaz
+- ✅ Yanıtlar konuyla ilgili ve yararlıdır
 - ✅ Sohbet uygulamanız sorunsuz çalışır
 
-Bu doğrulama, Foundry Local kurulumunuzun Oturum 2-6'daki ileri düzey atölyeler için hazır olduğunu garanti eder.
+Bu doğrulama, Foundry Local kurulumunuzun 2-6. oturumlardaki ileri düzey atölyelere hazır olmasını sağlar.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çeviriler hata veya yanlışlıklar içerebilir. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

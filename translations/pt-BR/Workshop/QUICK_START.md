@@ -1,26 +1,26 @@
-# Guia Rápido do Workshop
+# Guia de início rápido do Workshop
 
 ## Pré-requisitos
 
-### 1. Instalar Foundry Local
+### 1. Instalar o Foundry Local
 
-Siga o guia oficial de instalação:  
+Siga o guia oficial de instalação:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Instalar Dependências do Python
+### 2. Instalar as dependências do Python
 
-A partir do diretório do Workshop:
+No diretório Workshop:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,18 +36,18 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Executando Exemplos do Workshop
+## Executar os exemplos do Workshop
 
-### Sessão 01: Chat Básico
+### Sessão 01: Chat básico
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Variáveis de Ambiente:**  
+**Variáveis de ambiente:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -58,21 +58,21 @@ cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Variáveis de Ambiente:**  
+**Variáveis de ambiente:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Sessão 02: Avaliação RAG (Ragas)
+### Sessão 02: Avaliação de RAG (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Nota**: Requer dependências adicionais instaladas via `requirements.txt`
+**Observação**: Requer dependências adicionais instaladas via `requirements.txt`
 
 ### Sessão 03: Benchmarking
 
@@ -81,9 +81,9 @@ cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Variáveis de Ambiente:**  
+**Variáveis de ambiente:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
@@ -91,42 +91,42 @@ set BENCH_STREAM=1
 
 **Saída**: JSON com métricas de latência, throughput e primeiro token
 
-### Sessão 04: Comparação de Modelos
+### Sessão 04: Comparação de modelos
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Variáveis de Ambiente:**  
+**Variáveis de ambiente:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sessão 05: Orquestração Multi-Agente
+### Sessão 05: Orquestração multiagente
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Variáveis de Ambiente:**  
+**Variáveis de ambiente:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sessão 06: Roteador de Modelos
+### Sessão 06: Roteador de modelos
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testa lógica de roteamento** com múltiplas intenções (código, resumo, classificação)
+**Testa a lógica de roteamento** com várias intenções (código, resumo, classificação)
 
 ### Sessão 06: Pipeline
 
@@ -134,58 +134,58 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**Pipeline complexo de múltiplas etapas** com planejamento, execução e refinamento
+**Pipeline complexo com várias etapas** com planejamento, execução e refinamento
 
 ## Scripts
 
-### Exportar Relatório de Benchmark
+### Exportar relatório de benchmark
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Saída**: Tabela em Markdown + métricas em JSON
+**Saída**: Tabela Markdown + métricas JSON
 
-### Verificar Padrões de CLI no Markdown
+### Padrões de CLI para lint do Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Objetivo**: Detectar padrões de CLI obsoletos na documentação
+**Finalidade**: Detectar padrões de CLI obsoletos na documentação
 
 ## Testes
 
-### Testes de Fumaça
+### Testes de fumaça
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Testes**: Funcionalidade básica dos principais exemplos
+**Testa**: a funcionalidade básica dos principais exemplos
 
-## Solução de Problemas
+## Solução de problemas
 
-### Serviço Não Está Funcionando
+### Serviço não está em execução
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Erros de Importação de Módulos
+### Erros de importação de módulos
 
 ```bash
 # Ensure virtual environment is activated
@@ -196,91 +196,93 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-### Erros de Conexão
+### Erros de conexão
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Modelo Não Encontrado
+### Modelo não encontrado
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Referência de Variáveis de Ambiente
+## Referência de variáveis de ambiente
 
-### Configuração Principal
+### Configuração principal
 | Variável | Padrão | Descrição |
 |----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | Varia | Alias do modelo a ser usado |
-| `FOUNDRY_LOCAL_ENDPOINT` | Automático | Substituir endpoint do serviço |
-| `SHOW_USAGE` | `0` | Mostrar estatísticas de uso de tokens |
-| `RETRY_ON_FAIL` | `1` | Habilitar lógica de repetição |
-| `RETRY_BACKOFF` | `1.0` | Atraso inicial para repetição (segundos) |
+| `FOUNDRY_LOCAL_ENDPOINT` | (vazio) | Conectar a um serviço compatível com OpenAI existente |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL opcional de vinculação do serviço SDK local |
+| `SHOW_USAGE` | `0` | Exibir estatísticas de uso de tokens |
+| `RETRY_ON_FAIL` | `1` | Ativar lógica de repetição |
+| `RETRY_BACKOFF` | `1.0` | Atraso inicial entre tentativas (segundos) |
 
-### Específico da Sessão
+### Específicas da sessão
 | Variável | Padrão | Descrição |
 |----------|---------|-------------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Modelo de embeddings |
-| `RAG_QUESTION` | Ver exemplo | Pergunta de teste RAG |
-| `BENCH_MODELS` | Varia | Modelos separados por vírgula |
-| `BENCH_ROUNDS` | `3` | Iterações de benchmark |
-| `BENCH_PROMPT` | Ver exemplo | Prompt de benchmark |
-| `BENCH_STREAM` | `0` | Medir latência do primeiro token |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Modelo principal do agente |
-| `AGENT_MODEL_EDITOR` | Principal | Modelo editor do agente |
-| `SLM_ALIAS` | `phi-4-mini` | Modelo de linguagem pequeno |
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Modelo de incorporação |
+| `RAG_QUESTION` | Consulte o exemplo | Pergunta do teste de RAG |
+| `BENCH_MODELS` | Varia | Modelos separados por vírgulas |
+| `BENCH_ROUNDS` | `3` | Iterações do benchmark |
+| `BENCH_PROMPT` | Consulte o exemplo | Prompt do benchmark |
+| `BENCH_STREAM` | `0` | Medir a latência do primeiro token |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Modelo do agente principal |
+| `AGENT_MODEL_EDITOR` | Principal | Modelo do agente editor |
+| `SLM_ALIAS` | `qwen3-0.6b` | Modelo de linguagem pequeno |
 | `LLM_ALIAS` | `qwen2.5-7b` | Modelo de linguagem grande |
-| `COMPARE_PROMPT` | Ver exemplo | Prompt de comparação |
+| `COMPARE_PROMPT` | Consulte o exemplo | Prompt de comparação |
 
-## Modelos Recomendados
+## Modelos recomendados
 
-### Desenvolvimento e Testes
-- **phi-4-mini** - Qualidade e velocidade equilibradas
+### Desenvolvimento e testes
+- **qwen3-0.6b** - Ponto de partida pequeno, compatível com CPU
+- **phi-4-mini** - Equilíbrio entre qualidade e velocidade
 - **qwen2.5-0.5b** - Muito rápido para classificação
-- **gemma-2-2b** - Boa qualidade, velocidade moderada
+- **qwen3-1.7b** - Opção maior da família Qwen 3
 
-### Cenários de Produção
+### Cenários de produção
 - **phi-4-mini** - Uso geral
-- **deepseek-coder-1.3b** - Geração de código
+- **qwen2.5-coder-0.5b** - Geração de código
 - **qwen2.5-7b** - Respostas de alta qualidade
 
 ## Documentação do SDK
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **SDK do Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Obtendo Ajuda
+## Obter ajuda
 
-1. Verificar status do serviço: `foundry service status`  
-2. Ver logs: Checar os logs do serviço Foundry Local  
-3. Consultar docs do SDK: https://github.com/microsoft/Foundry-Local  
-4. Revisar código de exemplo: Todos os exemplos possuem docstrings detalhados  
+1. Verifique o status do serviço: `foundry server status`
+2. Ver logs: confira os logs do serviço Foundry Local
+3. Consulte a documentação do SDK: https://github.com/microsoft/Foundry-Local
+4. Revise o código de exemplo: todos os exemplos têm docstrings detalhadas
 
-## Próximos Passos
+## Próximas etapas
 
-1. Complete todas as sessões do workshop na ordem  
-2. Experimente diferentes modelos  
-3. Modifique os exemplos para seus casos de uso  
+1. Conclua todas as sessões do Workshop na ordem
+2. Experimente diferentes modelos
+3. Modifique os exemplos para seus casos de uso
 
 ---
 
-**Última Atualização**: 08/01/2025  
+**Última atualização**: 2025-01-08  
 **Versão do Workshop**: Mais recente  
-**SDK**: Foundry Local Python SDK  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

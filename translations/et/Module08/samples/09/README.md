@@ -1,10 +1,10 @@
-# Multi-agent Orkestreerimissüsteem - Foundry Local
+# Mitme agendi orkestreerimissüsteem – Foundry Local
 
-Täiustatud multi-agent süsteem, mida toetab Microsoft Foundry Local, näitab intelligentsete agentide koordineerimist, spetsialiseeritud ülesannete jaotamist ja koostööl põhinevaid probleemilahendusmustreid.
+Microsoft Foundry Localil põhinev täiustatud mitme agendi süsteem, mis demonstreerib intelligentset agentide koordineerimist, eriülesannete delegeerimist ja koostööpõhiseid probleemilahendusmustreid.
 
 ## Ülevaade
 
-See näidis illustreerib, kuidas luua keerukaid AI-agentide süsteeme Foundry Locali abil, rakendades Microsofti ametlikke mustreid funktsioonide kutsumiseks, agentide orkestreerimiseks ja koostööl põhinevate AI-töövoogude loomiseks.
+See näidis tutvustab keerukate tehisintellekti agendisüsteemide loomist Foundry Locali abil ning rakendab Microsofti ametlikke mustreid funktsioonikutsete, agentide orkestreerimise ja koostööpõhiste tehisintellekti töövoogude jaoks.
 
 ## Arhitektuur
 
@@ -34,42 +34,42 @@ See näidis illustreerib, kuidas luua keerukaid AI-agentide süsteeme Foundry Lo
 ## Põhifunktsioonid
 
 ### 🤖 **Intelligentne agentide koordineerimine**
-- Dünaamiline ülesannete analüüs ja agentide valik
-- Automaatne töökoormuse jaotamine
+- Ülesannete dünaamiline analüüs ja agentide valimine
+- Töökoormuse automaatne jaotamine
 - Tulemuste koondamine ja süntees
-- Agentidevahelised suhtlusprotokollid
+- Agentidevahelise suhtluse protokollid
 
-### 🔧 **Spetsialiseeritud agentide tüübid**
-- **Koodi ekspert**: Programmeerimine, silumine, koodide ülevaatus
-- **Andmeanalüütik**: Andmete töötlemine, visualiseerimine, analüüs
-- **Uurimisassistent**: Info kogumine, kokkuvõtete tegemine
-- **Kirjutamise spetsialist**: Sisu loomine, toimetamine, dokumentatsioon
-- **Probleemilahendaja**: Keeruline arutlemine, otsuste tegemine
+### 🔧 **Spetsialiseerunud agenditüübid**
+- **Koodiekspert**: Programmeerimine, silumine, koodi ülevaatus
+- **Andmeanalüütik**: Andmetöötlus, visualiseerimine, teadmised
+- **Uurimisassistent**: Teabe kogumine, kokkuvõtete tegemine
+- **Kirjutamisspetsialist**: Sisu loomine, toimetamine, dokumenteerimine
+- **Probleemilahendaja**: Keerukas arutlemine, otsuste tegemine
 
-### ⚡ **Täiustatud funktsioonide kutsumine**
-- Microsoft Foundry Locali funktsioonide kutsumise mustrid
-- Tüübikindlad tööriistade definitsioonid
-- Automaatne parameetrite valideerimine
+### ⚡ **Täiustatud funktsioonikutsed**
+- Microsoft Foundry Locali funktsioonikutsete mustrid
+- Tüübikindlad tööriistade määratlused
+- Parameetrite automaatne valideerimine
 - Vigade käsitlemine ja taastamine
-- Tööriistade ahelad ja koostamine
+- Tööriistade aheldamine ja kombineerimine
 
 ### 🎯 **Nutikas ülesannete suunamine**
-- Kavatsuste klassifitseerimine ja analüüs
-- Agentide võimekuse sobitamine
+- Kavatsuse klassifitseerimine ja analüüs
+- Agentide võimekuste sobitamine
 - Koormuse tasakaalustamine ja optimeerimine
-- Tagavarameetmed ja redundantsuse käsitlemine
+- Varuvariantide ja üleliigsuse käsitlemine
 
 ## Eeltingimused
 
 ### Süsteeminõuded
-- **Python**: 3.9+ koos asyncio toega
-- **Mälu**: Soovitatavalt 16GB+ mitme agendi jaoks
-- **Salvestusruum**: 15GB+ mitme mudeli jaoks
-- **CPU/GPU**: Mitmetuumaline protsessor, GPU soovitatav
+- **Python**: 3.11–3.13 koos asyncio toega
+- **Mälu**: Mitme agendi jaoks on soovitatav vähemalt 16 GB
+- **Salvestusruum**: Mitme mudeli jaoks vähemalt 15 GB
+- **CPU/GPU**: Mitmetuumaline protsessor; GPU on soovitatav
 
 ### Sõltuvused
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Foundry Locali seadistamine
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Kiire alustamine
 
-### 1. Põhiline multi-agent töövoog
+### 1. Mitme agendi põhitöövoog
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Kohandatud agentide loomine
+### 2. Kohandatud agendi loomine
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Funktsioonide kutsumise integreerimine
+### 3. Funktsioonikutsete integreerimine
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Agentide tüüpide süvaanalüüs
+## Agenditüüpide põhjalik käsitlus
 
-### 1. Koodi eksperdi agent
+### 1. Koodieksperdi agent
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dünaamiline agentide valik
+### 3. Agentide dünaamiline valimine
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Funktsioonide kutsumise integreerimine
+## Funktsioonikutsete integreerimine
 
 ### Microsoft Foundry Locali mustrid
 ```python
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## Täiustatud koordineerimisfunktsioonid
@@ -428,16 +437,16 @@ class QualityController:
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Vahemälu ja mälu kasutamine
+### 2. Vahemällu salvestamine ja mälu
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Näide 2: Uurimistöö ja analüüs
+### Näide 2: Uurimine ja analüüs
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Konfiguratsioon ja kohandamine
+## Konfigureerimine ja kohandamine
 
-### Agentide konfiguratsioon
+### Agendi konfiguratsioon
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Jälgimine ja analüütika
+## Seire ja analüütika
 
 ### Jõudluse jälgimine
 ```python
@@ -622,50 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Õpitulemused
+## Õpiväljundid
 
-Pärast selle näidise läbimist mõistate:
+Pärast selle näidise läbimist mõistate järgmist:
 
-1. **Multi-agent süsteemi arhitektuur**
-   - Agentide koordineerimismustrid
+1. **Mitme agendi süsteemi arhitektuur**
+   - Agentide koordineerimise mustrid
    - Ülesannete jaotamise strateegiad
-   - Tulemuste sünteesitehnikad
+   - Tulemuste sünteesimise meetodid
    - Konteksti haldamine agentide vahel
 
 2. **Microsoft Foundry Locali integreerimine**
-   - Funktsioonide kutsumise rakendamine
+   - Funktsioonikutsete teostus
    - Tööriistade integreerimise mustrid
    - Mitme mudeli orkestreerimine
    - Jõudluse optimeerimine
 
-3. **Täiustatud AI orkestreerimine**
-   - Töövoo disain ja täitmine
+3. **Täiustatud tehisintellekti orkestreerimine**
+   - Töövoogude kavandamine ja käivitamine
    - Kvaliteedi tagamise mehhanismid
    - Vigade käsitlemine ja taastamine
-   - Skaalautuvuse kaalutlused
+   - Skaleeritavuse kaalutlused
 
-4. **Tootmissüsteemi disain**
-   - Jälgimine ja analüütika
+4. **Tootmissüsteemi kavandamine**
+   - Seire ja analüütika
    - Konfiguratsiooni haldamine
-   - Turvalisuse parimad praktikad
+   - Turvalisuse head tavad
    - Jõudluse häälestamine
 
 ## Järgmised sammud
 
-- **Näidis 10**: Foundry Local tööriistade integreerimiseks
+- **Näidis 10**: Foundry Locali integreerimine tööriistadena
 - **Täiustatud teemad**: Kohandatud agentide arendamine
-- **Skaalautuvus**: Hajutatud agentide süsteemid
-- **Integreerimine**: Ettevõtte töövoogude integreerimine
+- **Skaleerimine**: Hajutatud agendisüsteemid
+- **Integreerimine**: Ettevõtte töövoogudega integreerimine
 
 ## Kaastöö
 
-Vaadake peamise repositooriumi juhiseid kaastöö tegemiseks.
+Kaastöö juhised leiate põhihoidla suunistest.
 
 ## Litsents
 
-See näidis järgib sama litsentsi nagu Microsoft Foundry Local projekt.
+See näidis kasutab sama litsentsi nagu Microsoft Foundry Locali projekt.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

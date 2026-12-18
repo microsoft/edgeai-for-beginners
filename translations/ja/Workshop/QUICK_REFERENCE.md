@@ -1,6 +1,6 @@
-# ワークショップサンプル - クイックリファレンスカード
+# ワークショップサンプル — クイックリファレンス
 
-**最終更新日**: 2025年10月8日
+<strong>最終更新日</strong>: 2025年10月8日
 
 ---
 
@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,18 +21,18 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 サンプル概要
+## 📂 サンプルの概要
 
-| セッション | サンプル | 目的 | 時間 |
-|------------|----------|------|------|
-| 01 | `chat_bootstrap.py` | 基本的なチャット + ストリーミング | 約30秒 |
-| 02 | `rag_pipeline.py` | 埋め込みを使用したRAG | 約45秒 |
-| 02 | `rag_eval_ragas.py` | RAG評価 | 約60秒 |
-| 03 | `benchmark_oss_models.py` | モデルのベンチマーク | 約2分 |
-| 04 | `model_compare.py` | SLMとLLMの比較 | 約45秒 |
-| 05 | `agents_orchestrator.py` | マルチエージェントシステム | 約60秒 |
-| 06 | `models_router.py` | インテントルーティング | 約45秒 |
-| 06 | `models_pipeline.py` | マルチステップパイプライン | 約60秒 |
+| セッション | サンプル | 目的 | 所要時間 |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | 基本的なチャット + ストリーミング | ~30秒 |
+| 02 | `rag_pipeline.py` | 埋め込みを使ったRAG | ~45秒 |
+| 02 | `rag_eval_ragas.py` | RAGの評価 | ~60秒 |
+| 03 | `benchmark_oss_models.py` | モデルのベンチマーク | ~2分 |
+| 04 | `model_compare.py` | SLMとLLMの比較 | ~45秒 |
+| 05 | `agents_orchestrator.py` | マルチエージェントシステム | ~60秒 |
+| 06 | `models_router.py` | インテントルーティング | ~45秒 |
+| 06 | `models_pipeline.py` | マルチステップパイプライン | ~60秒 |
 
 ---
 
@@ -41,10 +41,13 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### 必須
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
@@ -57,16 +60,16 @@ set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -98,17 +101,17 @@ python scripts/test_samples.py --verbose
 ### 接続エラー
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### インポートエラー
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
@@ -117,16 +120,16 @@ pip install -r Workshop/requirements.txt
 ### モデルが見つからない
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### パフォーマンスが遅い
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,7 +137,7 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 共通パターン
+## 📖 よく使われるパターン
 
 ### 基本的なチャット
 ```python
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### クライアント取得
+### クライアントの取得
 ```python
 from workshop_utils import get_client
 
@@ -158,13 +161,13 @@ manager, client, model_id = get_client(
 )
 ```
 
-### エラーハンドリング
+### エラー処理
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -183,15 +186,16 @@ for chunk in stream:
 
 ---
 
-## 📊 モデル選択
+## 📊 モデルの選択
 
-| モデル | サイズ | 最適用途 | スピード |
-|--------|--------|----------|----------|
-| `qwen2.5-0.5b` | 0.5B | 高速分類 | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | 素早いコード生成 | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | 創造的な文章作成 | ⚡⚡ |
+| モデル | サイズ | 最適な用途 | 速度 |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0.5B | 高速な分類 | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0.5B | 手早いコード生成 | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1.7B | 創作的な文章作成 | ⚡⚡ |
 | `phi-3.5-mini` | 3.5B | コード、リファクタリング | ⚡⚡ |
-| `phi-4-mini` | 4B | 一般的な用途、要約 | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | 汎用、要約 | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | 汎用、要約 | ⚡⚡ |
 | `qwen2.5-7b` | 7B | 複雑な推論 | ⚡ |
 
 ---
@@ -199,23 +203,23 @@ for chunk in stream:
 ## 🔗 リソース
 
 - **SDKドキュメント**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **クイックリファレンス**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- <strong>クイックリファレンス</strong>: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 ヒント
 
-1. **クライアントをキャッシュする**: `workshop_utils`が自動でキャッシュします
-2. **小さいモデルを使用する**: テストには`qwen2.5-0.5b`を使用
-3. **使用状況統計を有効化する**: `SHOW_USAGE=1`を設定してトークンを追跡
-4. **バッチ処理**: 複数のプロンプトを順次処理
-5. **max_tokensを減らす**: 応答の遅延を減らすため
+1. <strong>クライアントをキャッシュする</strong>: `workshop_utils` が自動でキャッシュします
+2. <strong>小さいモデルを使う</strong>: テストでは `qwen3-0.6b` から始めましょう
+3. <strong>使用状況の統計情報を有効にする</strong>: トークンを追跡するには `SHOW_USAGE=1` を設定します
+4. <strong>バッチ処理</strong>: 複数のプロンプトを順番に処理する
+5. **下げる max_tokens**: 応答をすばやく返す場合のレイテンシが低減します
 
 ---
 
-## 🎯 サンプルワークフロー
+## 🎯 サンプルのワークフロー
 
-### 全てをテストする
+### すべてをテスト
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
@@ -224,7 +228,7 @@ python scripts/test_samples.py --quick
 ### モデルのベンチマーク
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**クイックヘルプ**: `samples`ディレクトリから`--help`を使用して任意のサンプルを実行するか、ドックストリングを確認してください:
+<strong>クイックヘルプ</strong>: 任意のサンプルを次の方法で実行します： `--help` ディレクトリにある `samples` またはdocstringを確認してください：
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**すべてのサンプルは2025年10月にFoundry Local SDKのベストプラクティスで更新済み** ✨
+**すべてのサンプルは、Foundry Local SDKのベストプラクティスに沿って2025年10月に更新されました ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてご参照ください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

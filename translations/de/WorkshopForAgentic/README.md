@@ -43,11 +43,11 @@ Dieser Workshop unterstützt verschiedene Hardware-Umgebungen:
 ## Was Du Brauchst
 
 ### Software-Checkliste ✅
-- **Python 3.10+** (Deine Programmiersprache)
+- **Python 3.11+** (Deine Programmiersprache)
 - **Ollama** (Führt KI-Modelle auf deinem Rechner aus)
 - **VS Code** (Dein Code-Editor)
-- **Python Extension** (Macht VS Code schlauer)
-- **Git** (Um Code zu holen)
+- **Python-Erweiterung** (Macht VS Code intelligenter)
+- **Git** (Zum Abrufen von Code)
 
 ### Hardware-Check 💻
 - **Kann ich das ausführen?**: 8GB RAM, 10GB freier Speicher (funktioniert, könnte aber langsam sein)
@@ -58,11 +58,11 @@ Dieser Workshop unterstützt verschiedene Hardware-Umgebungen:
 
 ### Schritt 1: Python Power-Up
 
-Stelle sicher, dass du Python 3.10 oder neuer installiert hast:
+Stelle sicher, dass du Python 3.11 oder neuer hast:
 
 ```bash
 python --version
-# Sollte Python 3.10.x oder höher anzeigen
+# Should show Python 3.11.x or higher
 ```
 
 Kein Python? Hol es dir kostenlos von [python.org](https://python.org)!
@@ -107,10 +107,19 @@ Ernsthaft, jetzt kannst du loslegen. Lass uns AI-Magie bauen!
 Installiere alle benötigten Abhängigkeiten für den Workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Dadurch werden Microsoft Agent Framework und alle nötigen Pakete installiert. Hol dir einen Kaffee – die Erstinstallation kann einige Minuten dauern! ☕*
+
+Führen Sie diesen Befehl im Stammverzeichnis des Repositorys aus. Die Anforderungen legen kompatible Versionen von Agent Framework
+und Ollama Python fest; DevUI und die Ollama-Integration sind Vorschaupakete.
+Kopieren Sie `WorkshopForAgentic/code/.env.example` nach `WorkshopForAgentic/code/.env`
+und setzen Sie `OLLAMA_CHAT_MODEL_ID` auf `qwen3:8b`, das in der
+[Ollama-Modellbibliothek](https://ollama.com/library/qwen3). Für die Suchbeispiele
+benötigen außerdem einen Ollama-API-Schlüssel in `OLLAMA_API_KEY`: Die Websuche ist ein gehosteter
+Dienst und sendet Suchanfragen an Ollama, obwohl der Chat lokal ausgeführt wird.
+Committen Sie Ihren Schlüssel niemals. Starten Sie den Ollama-Server, bevor Sie die Beispiele ausführen.
 
 ## Workshop-Anleitung
 
@@ -144,6 +153,6 @@ Bug gefunden? Idee? Erstelle ein Issue oder PR! Wir lieben die Community-Vibes. 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir auf Genauigkeit achten, können automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten. Das Originaldokument in seiner ursprünglichen Sprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -14,9 +14,9 @@ Foundry Local ന്റെ കുറഞ്ഞ വൈകിയുള്ളതു�
 
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
-- സെഷനുകൾ 1–4 പൂർത്തിയായി  
-- Python `foundry-local-sdk`, `openai`, ഐച്ഛികം `chainlit`  
-- ലോക്കൽ മോഡലുകൾ പ്രവർത്തനക്ഷമം (കുറഞ്ഞത് `phi-4-mini`)  
+- സെഷനുകൾ 1–4 പൂർത്തിയായി
+- Python ഉപയോഗിച്ച് `foundry-local-sdk`, `openai`, ഐച്ഛികമായി `chainlit`
+- പ്രാദേശിക മോഡലുകൾ പ്രവർത്തിക്കുന്നു (കുറഞ്ഞത് `qwen3-0.6b`)
 
 ### ക്രോസ്-പ്ലാറ്റ്ഫോം പരിസ്ഥിതി സ്നിപ്പറ്റ്
 
@@ -25,22 +25,22 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS-ൽ നിന്ന് റിമോട്ട് Windows ഹോസ്റ്റ് സർവീസിനെതിരെ ഏജന്റുകൾ ഓടിക്കുന്നുവെങ്കിൽ:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
+
 ## ഡെമോ ഫ്ലോ (30 മിനിറ്റ്)
 
 ### 1. ഏജന്റ് റോളുകളും മെമ്മറിയും നിർവചിക്കുക (7 മിനിറ്റ്)
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -79,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -110,13 +110,13 @@ def demo():
 if __name__ == "__main__":
     demo()
 ```
-  
+
 ### 2. CLI സ്കാഫോൾഡിംഗ് മാതൃക (3 മിനിറ്റ്)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
-  
+
 ### 3. ടൂൾ വിളിക്കൽ ചേർക്കുക (7 മിനിറ്റ്)
 
 `samples/05-agents/tools.py` ഉപയോഗിച്ച് വിപുലീകരിക്കുക:  
@@ -137,7 +137,7 @@ TOOLS = {
     "estimate_tokens": tool_estimate_tokens
 }
 ```
-  
+
 `agents_core.py` ലളിതമായ ടൂൾ സിന്റാക്സ് അനുവദിക്കാൻ മാറ്റം വരുത്തുക: ഉപയോക്താവ് `#tool:get_time` എഴുതുമ്പോൾ ഏജന്റ് ടൂൾ ഔട്ട്പുട്ട് സൃഷ്ടിക്കുമ്ബോൾ കോൺടെക്സ്റ്റിലേക്ക് വിപുലീകരിക്കും.
 
 ### 4. ഓർക്കസ്ട്രേറ്റഡ് വർക്ക്ഫ്ലോ (6 മിനിറ്റ്)
@@ -149,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -171,7 +171,7 @@ if __name__ == '__main__':
     for k,v in result.items():
         print(f"== {k.upper()} ==\n{v}\n")
 ```
-  
+
 ### 5. സ്റ്റാർട്ടർ പ്രോജക്ട്: `05-agent-architecture` വിപുലീകരിക്കുക (7 മിനിറ്റ്)
 
 ചേർക്കുക:  
@@ -183,10 +183,10 @@ if __name__ == '__main__':
 ## സാധുത പരിശോധന പട്ടിക
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
-  
+
 ടൂൾ ഇൻജക്ഷൻ കുറിപ്പോടെ ഘടനാപരമായ പൈപ്പ്‌ലൈൻ ഔട്ട്പുട്ട് പ്രതീക്ഷിക്കുക.
 
 ## മെമ്മറി തന്ത്രങ്ങൾ അവലോകനം
@@ -209,7 +209,7 @@ evaluation = {
   "model": model_used
 }
 ```
-  
+
 ## പ്രശ്നപരിഹാരം
 
 | പ്രശ്നം | കാരണം | പരിഹാരം |
@@ -242,11 +242,11 @@ evaluation = {
 ### ഉദാഹരണ മൾട്ടി-മോഡൽ പരിസ്ഥിതി  
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
-  
+
 ### ട്രേസ് ഘടന (ഐച്ഛികം)  
 ```json
 {
@@ -255,10 +255,10 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
-  
+
 പ്രതിയ ഘട്ടവും JSONL ഫയലായി സ്ഥിരമാക്കുക പിന്നീട് റൂബ്രിക് സ്കോറിംഗിനായി.
 
 ### ഐച്ഛിക മെച്ചപ്പെടുത്തലുകൾ
@@ -287,19 +287,19 @@ trace.append({
     "tools_used": list(tool_calls)
 })
 ```
-  
+
 #### ലളിതമായ മൂല്യനിർണയ പ്രോംപ്റ്റ്
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
-  
+
 (`answer`, `rating`) ജോഡികൾ സ്ഥിരമാക്കി ചരിത്ര ഗുണനിലവാര ഗ്രാഫ് നിർമ്മിക്കുക.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ പ്രാമാണികമായ ഉറവിടമായി കണക്കാക്കണം. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

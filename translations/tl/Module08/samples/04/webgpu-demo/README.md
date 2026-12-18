@@ -1,23 +1,23 @@
-# WebGPU + ONNX Runtime Demo
+# Demo ng WebGPU + ONNX Runtime
 
-Ang demo na ito ay nagpapakita kung paano patakbuhin ang mga AI model nang direkta sa browser gamit ang WebGPU para sa hardware acceleration at ONNX Runtime Web.
+Ipinapakita ng demo na ito kung paano direktang magpatakbo ng mga AI model sa browser gamit ang WebGPU para sa hardware acceleration at ONNX Runtime Web.
 
-## Ano ang Ipinapakita Nito
+## Mga Ipinapakita ng Demo
 
-- **AI sa Browser**: Patakbuhin ang mga model nang buo sa browser
-- **WebGPU Acceleration**: Pinabilis na inference gamit ang hardware kapag available
-- **Pribado**: Walang data na lumalabas sa iyong device
-- **Walang Installasyon**: Gumagana sa anumang compatible na browser
-- **Maayos na Paglipat**: Awtomatikong lilipat sa CPU kung hindi available ang WebGPU
+- **AI na Tumatakbo sa Browser**: Patakbuhin ang mga modelo nang buo sa browser
+- **Acceleration gamit ang WebGPU**: Inference na pinabilis ng hardware kapag available
+- **Pagkapribado ang Prayoridad**: Walang data na umaalis sa iyong device
+- **Walang Kailangang I-install**: Gumagana sa anumang katugmang browser
+- **Maayos na Paglipat sa Fallback**: Gumagamit ng CPU bilang fallback kung hindi available ang WebGPU
 
 ## Mga Kinakailangan
 
-**Compatibility ng Browser:**
-- Chrome/Edge 113+ na may WebGPU na naka-enable
-- Tingnan ang status ng WebGPU: `chrome://gpu`
-- I-enable ang WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+**Pagkakatugma ng Browser:**
+- Chrome/Edge 113+ na naka-enable ang WebGPU
+- Suriin ang status ng WebGPU: `chrome://gpu`
+- I-enable ang WebGPU sa: `chrome://flags/#enable-unsafe-webgpu`
 
-## Paano Patakbuhin ang Demo
+## Pagpapatakbo ng Demo
 
 ### Opsyon 1: Lokal na Server (Inirerekomenda)
 
@@ -33,81 +33,85 @@ python -m http.server 5173
 
 ### Opsyon 2: VS Code Live Server
 
-1. I-install ang "Live Server" extension sa VS Code
-2. I-right-click ang `index.html` → "Open with Live Server"
-3. Awtomatikong magbubukas ang demo sa browser
+1. I-install ang extension na "Live Server" sa VS Code
+2. Mag-right-click `index.html` → "Buksan gamit ang Live Server"
+3. Awtomatikong bubukas ang demo sa browser
 
 ## Ano ang Makikita Mo
 
-1. **Pag-detect ng WebGPU**: Sinusuri ang compatibility ng browser
-2. **Pag-load ng Model**: Dina-download at ini-initialize ang MNIST classifier
-3. **Pagpapatakbo ng Inference**: Gumagawa ng prediction gamit ang sample data
+1. **Pagtukoy sa WebGPU**: Sinusuri ang pagkakatugma ng browser
+2. **Pag-load ng Modelo**: Nagda-download at nag-i-initialize ng MNIST classifier
+3. **Pagpapatakbo ng Inference**: Nagpapatakbo ng prediksyon sa sample na data
 4. **Mga Sukatan ng Performance**: Ipinapakita ang oras ng pag-load at bilis ng inference
-5. **Pagpapakita ng Resulta**: Confidence ng prediction at raw outputs
+5. **Pagpapakita ng mga Resulta**: Kumpiyansa sa prediksyon at mga raw output
 
 ## Inaasahang Performance
 
-| Execution Provider | Pag-load ng Model | Inference | Mga Tala |
-|-------------------|------------------|-----------|----------|
+| Execution Provider | Pag-load ng Modelo | Inference | Mga Tala |
+|-------------------|------------|-----------|-------|
 | **WebGPU** | ~2-5s | ~10-50ms | Pinabilis ng hardware |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Software fallback |
+| **CPU (WASM)** | ~2-5s | ~50-200ms | Fallback na software |
 
-## Pag-aayos ng Problema
+## Pag-troubleshoot
 
 **Hindi Available ang WebGPU:**
 - Mag-update sa Chrome/Edge 113+
 - I-enable ang WebGPU sa `chrome://flags`
-- Siguraduhing updated ang GPU drivers
-- Awtomatikong lilipat ang demo sa CPU
+- Tiyaking napapanahon ang mga GPU driver
+- Awtomatikong gagamit ng CPU bilang fallback ang demo
 
 **Mga Error sa Pag-load:**
-- Siguraduhing nagsisilbi ka gamit ang HTTP (hindi file://)
-- Suriin ang koneksyon sa network para sa pag-download ng model
-- Siguraduhing hindi hinaharang ng CORS ang ONNX model
+- Tiyaking naghahatid ka ng content gamit ang HTTP (hindi file://)
+- Suriin ang koneksyon sa network para ma-download ang modelo
+- Tiyaking hindi hinaharangan ng CORS ang ONNX model
 
-**Mga Isyu sa Performance:**
-- Malaki ang bilis na ibinibigay ng WebGPU kumpara sa CPU
-- Maaaring mas mabagal ang unang run dahil sa pag-download ng model
-- Ang mga susunod na run ay gagamit ng browser cache
+**Mga Problema sa Performance:**
+- Malaki ang ipinapabilis ng WebGPU kumpara sa CPU
+- Maaaring mas mabagal ang unang pagpapatakbo dahil sa pag-download ng modelo
+- Gagamitin sa mga susunod na pagpapatakbo ang cache ng browser
 
-## Integrasyon sa Foundry Local
+## Pagsasama sa Foundry Local
 
-Ang WebGPU demo na ito ay umaakma sa Foundry Local sa pamamagitan ng pagpapakita ng:
+Karagdagang pagpapakita ang WebGPU demo na ito sa Foundry Local ng mga sumusunod:
 
-- **Inference sa client-side** para sa ultimate privacy
-- **Offline capabilities** kapag walang internet  
-- **Deployment sa edge** para sa mga environment na may limitadong resources
-- **Hybrid architectures** na pinagsasama ang local at server inference
+- **Inference sa client side** para sa lubos na pagkapribado
+- **Mga kakayahang gumana offline** kapag walang internet  
+- **Pag-deploy sa edge** para sa mga kapaligirang limitado ang mga resource
+- **Mga hybrid na arkitektura** na pinagsasama ang lokal at server-side na inference
 
-Para sa mga production application, isaalang-alang:
-- Gamitin ang Foundry Local para sa server-side inference
-- Gamitin ang WebGPU para sa preprocessing/postprocessing sa client-side
-- Magpatupad ng intelligent routing sa pagitan ng local/remote inference
+Para sa mga production application, isaalang-alang ang mga sumusunod:
+- Gamitin ang Foundry Local para sa server-side na inference
+- Gamitin ang WebGPU para sa preprocessing sa client side/postprocessing
+- Magpatupad ng matalinong pag-route sa pagitan ng lokal na/remote na inference
 
 ## Mga Teknikal na Detalye
 
-**Model na Ginamit:**
+**Ginamit na Modelo:**
 - MNIST digit classifier (ONNX format)
-- Input: 28x28 grayscale images
-- Output: 10-class probability distribution
+- Input: 28x28 grayscale na mga larawan
+- Output: probability distribution na may 10 klase
 - Laki: ~500KB (mabilis i-download)
 
 **ONNX Runtime Web:**
 - WebGPU execution provider para sa GPU acceleration
 - WASM execution provider para sa CPU fallback
-- Awtomatikong optimization at graph optimization
+- Awtomatikong pag-optimize at pag-optimize ng graph
 
 **Mga Browser API:**
-- WebGPU para sa hardware access
-- Web Workers para sa background processing (sa hinaharap)
-- WebAssembly para sa efficient computation
+- WebGPU para sa access sa hardware
+- Web Workers para sa pagproseso sa background (pagpapahusay sa hinaharap)
+- WebAssembly para sa mahusay na pagkukuwenta
 
 ## Mga Susunod na Hakbang
 
-- Subukan gamit ang custom ONNX models
-- Magpatupad ng real image upload at classification
-- Magdagdag ng streaming inference para sa mas malalaking model
-- Isama ang input mula sa camera/microphone
+- Subukan gamit ang mga custom na ONNX model
+- Magpatupad ng aktuwal na pag-upload at pag-uuri ng larawan
+- Magdagdag ng streaming inference para sa mas malalaking modelo
+- Isama ang camera/input mula sa mikropono
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,820 +1,760 @@
 # EdgeAI for begyndere: Læringsforløb og studieplan
 
-### Koncentreret læringsforløb (1 uge)
+Kurset omfatter en introduktion og modulerne 01–08. Brug forløbene nedenfor til at
+vælge en rækkefølge, der passer til dine mål, og vælg derefter de tilhørende øvelser og
+eksempler.
 
-| Dag | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Dag 0 | Modul 0: Introduktion til EdgeAI | 1-2 timer |
-| Dag 1 | Modul 1: EdgeAI-grundlæggende | 3 timer |
-| Dag 2 | Modul 2: SLM-grundlag | 3 timer |
-| Dag 3 | Modul 3: SLM-implementering | 2 timer |
-| Dag 4-5 | Modul 4: Modeloptimering (6 frameworks) | 4 timer |
-| Dag 6 | Modul 5: SLMOps | 3 timer |
-| Dag 7 | Modul 6-7: AI-agenter & udviklingsværktøjer | 4 timer |
-| Dag 8 | Modul 8: Foundry Local Toolkit (moderne implementering) | 1 time |
-
-### Koncentreret læringsforløb (2 uger)
-
-| Dag | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Dag 1-2 | Modul 1: EdgeAI-grundlæggende | 3 timer |
-| Dag 3-4 | Modul 2: SLM-grundlag | 3 timer |
-| Dag 5-6 | Modul 3: SLM-implementering | 2 timer |
-| Dag 7-8 | Modul 4: Modeloptimering | 4 timer |
-| Dag 9-10 | Modul 5: SLMOps | 3 timer |
-| Dag 11-12 | Modul 6: AI-agenter | 2 timer |
-| Dag 13-14 | Modul 7: Udviklingsværktøjer | 3 timer |
-
-### Deltidsstudie (4 uger)
-
-| Uge | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Uge 1 | Modul 1-2: Grundlæggende & SLM-grundlag | 6 timer |
-| Uge 2 | Modul 3-4: Implementering & optimering | 6 timer |
-| Uge 3 | Modul 5-6: SLMOps & AI-agenter | 5 timer |
-| Uge 4 | Modul 7: Udviklingsværktøjer & integration | 3 timer |
-
-| Dag | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Dag 0 | Modul 0: Introduktion til EdgeAI | 1-2 timer |
-| Dag 1-2 | Modul 1: EdgeAI-grundlæggende | 3 timer |
-| Dag 3-4 | Modul 2: SLM-grundlag | 3 timer |
-| Dag 5-6 | Modul 3: SLM-implementering | 2 timer |
-| Dag 7-8 | Modul 4: Modeloptimering | 4 timer |
-| Dag 9-10 | Modul 5: SLMOps | 3 timer |
-| Dag 11-12 | Modul 6: SLM-agentiske systemer | 2 timer |
-| Dag 13-14 | Modul 7: EdgeAI-implementeringsprøver | 2 timer |
-
-| Modul | Afslutningsdato | Brugte timer | Vigtige pointer |
-|--------|----------------|-------------|--------------|
-| Modul 0: Introduktion til EdgeAI | | | |
-| Modul 1: EdgeAI-grundlæggende | | | |
-| Modul 2: SLM-grundlag | | | |
-| Modul 3: SLM-implementering | | | |
-| Modul 4: Modeloptimering (6 frameworks) | | | |
-| Modul 5: SLMOps | | | |
-| Modul 6: SLM-agentiske systemer | | | |
-| Modul 7: EdgeAI-implementeringsprøver | | | |
-| Praktiske øvelser | | | |
-| Mini-projekt | | | |
-
-### Deltidsstudie (4 uger)
-
-| Uge | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Uge 1 | Modul 1-2: Grundlæggende & SLM-grundlag | 6 timer |
-| Uge 2 | Modul 3-4: Implementering & optimering | 6 timer |
-| Uge 3 | Modul 5-6: SLMOps & AI-agenter | 5 timer |
-| Uge 4 | Modul 7: Udviklingsværktøjer & integration | 3 timer |
+Arkivet angiver ikke én valideret samlet varighed. Module08 angiver
+estimater for afsnittene, men nogle afsnit bruger de samme eksempler. Betragt disse
+estimater som vejledende for hvert afsnit, ikke som den tid, der kræves til et unikt
+kursusforløb fra start til slut.
 
 ## Introduktion
 
-Velkommen til EdgeAI for begyndere studieguide! Dette dokument er designet til at hjælpe dig med at navigere i kursusmaterialet effektivt og maksimere din læringsoplevelse. Det giver strukturerede læringsforløb, foreslåede studieplaner, nøglebegrebssammendrag og supplerende ressourcer til at uddybe din forståelse af Edge AI-teknologier.
+Velkommen til EdgeAI-studievejledningen for begyndere! Dette dokument er udarbejdet for at hjælpe dig med at navigere effektivt i kursusmaterialet og få mest muligt ud af din læring. Det indeholder strukturerede læringsforløb, forslag til studieplaner, oversigter over centrale begreber og supplerende ressourcer, der kan uddybe din forståelse af Edge AI-teknologier.
 
-Dette er et kortfattet 20-timers kursus, der leverer essentiel viden om EdgeAI i et tidsbesparende format, hvilket gør det perfekt til travle fagfolk og studerende, der hurtigt ønsker at opnå praktiske færdigheder inden for dette fremvoksende felt.
+Brug denne vejledning til at planlægge dine studier, ikke som et kursus med en fast varighed. Den
+nødvendige tid afhænger af, hvilke moduler, valgfrie eksempler og øvelser du
+gennemfører.
 
 ## Kursusoversigt
 
-Dette kursus er organiseret i otte omfattende moduler:
+Kurset består af en introduktion efterfulgt af otte moduler:
 
-0. **Introduktion til EdgeAI** - Grundlag og kontekst med industrirelevante anvendelser og læringsmål  
-1. **EdgeAI-grundlæggende og transformation** - Forståelse af kernekoncepter og teknologiskift  
-2. **Small Language Model-grundlag** - Udforskning af forskellige SLM-familier og deres arkitekturer  
-3. **Small Language Model-implementering** - Praktiske implementeringsstrategier  
-4. **Modelformatkonvertering og kvantisering** - Avanceret optimering med 6 frameworks, herunder OpenVINO  
-5. **SLMOps - Small Language Model Operations** - Produktionslivscyklusstyring og implementering  
-6. **SLM-agentiske systemer** - AI-agenter, funktionskald og Model Context Protocol  
-7. **EdgeAI-implementeringsprøver** - AI Toolkit, Windows-udvikling og platformspecifikke implementeringer  
-8. **Microsoft Foundry Local – Komplet udviklerværktøjssæt** - Lokal-først udvikling med hybrid Azure-integration (Modul 08)
+0. **Introduktion til EdgeAI** - Grundlag og kontekst med brancheanvendelser og læringsmål
+1. **Grundlæggende EdgeAI og transformation** - Forståelse af de centrale begreber og det teknologiske skifte
+2. **Grundlæggende viden om små sprogmodeller** - Udforskning af forskellige SLM-familier og deres arkitekturer
+3. **Udrulning af små sprogmodeller** - Implementering af praktiske udrulningsstrategier
+4. **Konvertering af model-formater og kvantisering** - Avanceret optimering med 6 frameworks, herunder OpenVINO
+5. **SLMOps – drift af små sprogmodeller** - Håndtering af produktionslivscyklus og udrulning
+6. **Agentbaserede SLM-systemer** - AI-agenter, funktionskald og Model Context Protocol
+7. **Eksempler på EdgeAI-implementering** - AI Toolkit, Windows-udvikling og platformspecifikke implementeringer
+8. **Microsoft Foundry Local – komplet udviklerværktøjskasse** - Lokal-først-udvikling med hybrid Azure-integration (Modul 08)
 
-## Sådan bruger du denne studieguide
+## Sådan bruger du denne studievejledning
 
-- **Progressiv læring**: Følg modulerne i rækkefølge for den mest sammenhængende læringsoplevelse  
-- **Videnskontrolpunkter**: Brug selvvurderingsspørgsmål efter hver sektion  
-- **Praktisk øvelse**: Udfør de foreslåede øvelser for at styrke teoretiske begreber  
-- **Supplerende ressourcer**: Udforsk yderligere materialer for emner, der interesserer dig mest  
+- **Progressiv læring**: Følg modulerne i rækkefølge for at få det mest sammenhængende læringsforløb
+- **Videnskontrolpunkter**: Brug spørgsmålene til selvevaluering efter hvert afsnit
+- **Praktisk øvelse**: Gennemfør de foreslåede øvelser for at styrke forståelsen af teoretiske begreber
+- **Supplerende ressourcer**: Udforsk yderligere materialer om de emner, der interesserer dig mest
 
-## Studieplan anbefalinger
+## Anbefalinger til studieplan
 
-### Koncentreret læringsforløb (1 uge)
+### Intensivt læringsforløb
 
-| Dag | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Dag 0 | Modul 0: Introduktion til EdgeAI | 1-2 timer |
-| Dag 1-2 | Modul 1: EdgeAI-grundlæggende | 6 timer |
-| Dag 3-4 | Modul 2: SLM-grundlag | 8 timer |
-| Dag 5 | Modul 3: SLM-implementering | 3 timer |
-| Dag 6 | Modul 8: Foundry Local Toolkit | 3 timer |
+Gennemgå introduktionen og modulerne 01–08 i rækkefølge. Fokuser på hvert
+moduls læringsmål, og vælg derefter de øvelser, der passer til din
+erfaring og det tilgængelige opsætning.
 
-### Deltidsstudie (3 uger)
+### Studieforløb på deltid
 
-| Uge | Fokus | Estimerede timer |
-|------|-------|------------------|
-| Uge 1 | Modul 0: Introduktion + Modul 1: EdgeAI-grundlæggende | 7-9 timer |
-| Uge 2 | Modul 2: SLM-grundlag | 7-8 timer |
-| Uge 3 | Modul 3: SLM-implementering (3t) + Modul 8: Foundry Local Toolkit (2-3t) | 5-6 timer |
+| Studieblok | Fokus |
+|-------------|-------|
+| 1 | Moduler 01–02: Grundlæggende Edge AI og SLM-modelfamilier |
+| 2 | Moduler 03–04: Lokal og cloudbaseret udrulning samt modeloptimering |
+| 3 | Moduler 05–07: SLMOps, AI-agenter og platformimplementering |
+| 4 | Modul 08: Foundry Local-eksempler og valgfrie avancerede emner |
 
 ## Modul 0: Introduktion til EdgeAI
 
-### Vigtige læringsmål
+### Centrale læringsmål
 
-- Forstå, hvad Edge AI er, og hvorfor det er vigtigt i dagens teknologilandskab  
-- Identificer store industrier, der er transformeret af Edge AI, og deres specifikke anvendelser  
-- Forstå fordelene ved Small Language Models (SLMs) til edge-implementering  
-- Etablér klare læringsforventninger og resultater for hele kurset  
-- Genkend karrieremuligheder og færdighedskrav inden for Edge AI  
+- Forstå, hvad Edge AI er, og hvorfor det er vigtigt i dagens teknologiske landskab
+- Identificér de vigtigste brancher, der er forandret af Edge AI, og deres specifikke anvendelser
+- Forstå fordelene ved små sprogmodeller (SLM'er) til udrulning på edge-enheder
+- Fastlæg tydelige læringsforventninger og resultater for hele kurset
+- Bliv bekendt med karrieremuligheder og kompetencekrav inden for Edge AI
 
-### Studieområder
+### Fokusområder for studiet
 
-#### Sektion 1: Edge AI-paradigme og definition
-- **Prioriterede begreber**:  
-  - Edge AI vs. traditionel cloud AI-behandling  
-  - Sammenfletning af hardware, modeloptimering og forretningsbehov  
-  - Realtids-, privatlivsbevarende og omkostningseffektiv AI-implementering  
+#### Afsnit 1: Edge AI-paradigmet og definition
+- **Centrale begreber**: 
+  - Edge AI sammenlignet med traditionel cloud-AI-behandling
+  - Sammenfaldet mellem hardware, modeloptimering og forretningsbehov
+  - AI-udrulning i realtid, der beskytter privatlivet og er omkostningseffektiv
 
-#### Sektion 2: Industrielle anvendelser
-- **Prioriterede begreber**:  
-  - Produktion & Industri 4.0: Prædiktiv vedligeholdelse og kvalitetskontrol  
-  - Sundhedssektoren: Diagnostisk billedbehandling og patientovervågning  
-  - Autonome systemer: Selvkørende køretøjer og transport  
-  - Smarte byer: Trafikstyring og offentlig sikkerhed  
-  - Forbrugerteknologi: Smartphones, wearables og smarte hjem  
+#### Afsnit 2: Brancheanvendelser
+- **Centrale begreber**: 
+  - Produktion og Industri 4.0: Forudsigende vedligeholdelse og kvalitetskontrol
+  - Sundhedspleje: Diagnostisk billedbehandling og patientovervågning
+  - Autonome systemer: Selvkørende køretøjer og transport
+  - Smarte byer: Trafikstyring og offentlig sikkerhed
+  - Forbrugerteknologi: Smartphones, wearables og intelligente hjem
 
-#### Sektion 3: Small Language Models-grundlag
-- **Prioriterede begreber**:  
-  - SLM-egenskaber og præstationssammenligninger  
-  - Parameter-effektivitet vs. kapabilitetsafvejninger  
-  - Edge-implementeringsbegrænsninger og optimeringsstrategier  
+#### Afsnit 3: Grundlæggende viden om små sprogmodeller
+- **Centrale begreber**: 
+  - SLM-egenskaber og sammenligning af ydeevne
+  - Afvejning mellem parametereffektivitet og funktionalitet
+  - Begrænsninger ved edge-udrulning og optimeringsstrategier
 
-#### Sektion 4: Læringsramme og karrierevej
-- **Prioriterede begreber**:  
-  - Kursusarkitektur og progressiv mestringstilgang  
-  - Tekniske færdigheder og praktiske implementeringsmål  
-  - Karriereudviklingsmuligheder og industrielle anvendelser  
+#### Afsnit 4: Læringsramme og karrierevej
+- **Centrale begreber**: 
+  - Kursusstruktur og tilgang til gradvis beherskelse
+  - Tekniske færdigheder og mål for praktisk implementering
+  - Karrieremuligheder og brancheanvendelser
 
-### Selv-vurderingsspørgsmål
+### Spørgsmål til selvevaluering
 
-1. Hvad er de tre vigtigste teknologiske tendenser, der har muliggjort Edge AI?  
-2. Sammenlign fordelene og udfordringerne ved Edge AI vs. cloud-baseret AI.  
-3. Nævn tre industrier, hvor Edge AI giver kritisk forretningsværdi, og forklar hvorfor.  
-4. Hvordan gør Small Language Models Edge AI praktisk til implementering i den virkelige verden?  
-5. Hvilke nøglefærdigheder vil du udvikle gennem dette kursus?  
-6. Beskriv den fire-fasede læringstilgang, der bruges i dette kursus.  
+1. Hvilke tre vigtigste teknologiske tendenser har muliggjort Edge AI?
+2. Sammenlign fordelene og udfordringerne ved Edge AI og cloudbaseret AI.
+3. Nævn tre brancher, hvor Edge AI skaber væsentlig forretningsværdi, og forklar hvorfor.
+4. Hvordan gør små sprogmodeller Edge AI praktisk anvendelig til udrulning i den virkelige verden?
+5. Hvilke centrale tekniske færdigheder vil du udvikle i løbet af dette kursus?
+6. Beskriv den firefasede læringstilgang, der bruges på dette kursus.
 
 ### Praktiske øvelser
 
-1. **Industriforskning**: Vælg en industriel anvendelse og undersøg en virkelig Edge AI-implementering (30 minutter)  
-2. **Modeludforskning**: Gennemse tilgængelige Small Language Models på Hugging Face og sammenlign deres parameterantal og kapabiliteter (30 minutter)  
-3. **Læringsplanlægning**: Gennemgå hele kursusstrukturen og opret din personlige studieplan (15 minutter)  
+1. **Brancheundersøgelse**: Vælg en brancheanvendelse, og undersøg en Edge AI-implementering fra den virkelige verden (30 minutter)
+2. **Udforskning af modeller**: Gennemse tilgængelige små sprogmodeller på Hugging Face, og sammenlign deres parametertal og funktioner (30 minutter)
+3. **Planlægning af læring**: Gennemgå hele kursusstrukturen, og lav din personlige studieplan (15 minutter)
 
 ### Supplerende materialer
 
-- [Edge AI Market Overview - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)  
-- [Small Language Models Overview - Hugging Face](https://huggingface.co/blog/small-language-models)  
-- [Edge Computing Foundation](https://www.edgecomputing.org/)  
+- [Oversigt over Edge AI-markedet – McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [Oversigt over små sprogmodeller – Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Edge Computing Foundation](https://www.edgecomputing.org/)
 
-## Modul 1: EdgeAI-grundlæggende og transformation
+## Modul 1: Grundlæggende EdgeAI og transformation
 
-### Vigtige læringsmål
+### Centrale læringsmål
 
-- Forstå forskellene mellem cloud-baseret og edge-baseret AI  
-- Mestre kerneoptimeringsteknikker for ressourcebegrænsede miljøer  
-- Analysér virkelige anvendelser af EdgeAI-teknologier  
-- Opsæt et udviklingsmiljø til EdgeAI-projekter  
+- Forstå forskellene mellem cloudbaseret og edgebaseret AI
+- Behersk centrale optimeringsteknikker til miljøer med begrænsede ressourcer
+- Analysér virkelige anvendelser af EdgeAI-teknologier
+- Opsæt et udviklingsmiljø til EdgeAI-projekter
 
-### Studieområder
+### Fokusområder for studiet
 
-#### Sektion 1: EdgeAI-grundlæggende
-- **Prioriterede begreber**:  
-  - Edge vs. Cloud computing-paradigmer  
-  - Modelkvantiseringsteknikker  
-  - Hardwareaccelerationsmuligheder (NPUs, GPUs, CPUs)  
-  - Privatlivs- og sikkerhedsfordele  
+#### Afsnit 1: Grundlæggende EdgeAI
+- **Centrale begreber**: 
+  - Paradigmer inden for edge- og cloudcomputing
+  - Modelkvantiseringsteknikker
+  - Muligheder for hardwareacceleration (NPU'er, GPU'er, CPU'er)
+  - Fordele for privatliv og sikkerhed
 
-- **Supplerende materialer**:  
-  - [TensorFlow Lite Dokumentation](https://www.tensorflow.org/lite)  
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)  
-  - [Edge Impulse Dokumentation](https://docs.edgeimpulse.com)  
+- **Supplerende materialer**:
+  - [TensorFlow Lite-dokumentation](https://www.tensorflow.org/lite)
+  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
+  - [Edge Impulse-dokumentation](https://docs.edgeimpulse.com)
 
-#### Sektion 2: Virkelige casestudier
-- **Prioriterede begreber**:  
-  - Microsoft Phi & Mu modeløkosystem  
-  - Praktiske implementeringer på tværs af industrier  
-  - Implementeringsovervejelser  
+#### Afsnit 2: Casestudier fra den virkelige verden
+- **Centrale begreber**: 
+  - Microsoft Phi- og Mu-modeløkosystemet
+  - Praktiske implementeringer på tværs af brancher
+  - Overvejelser ved udrulning
 
-#### Sektion 3: Praktisk implementeringsguide
-- **Prioriterede begreber**:  
-  - Opsætning af udviklingsmiljø  
-  - Kvantisering og optimeringsværktøjer  
-  - Vurderingsmetoder for EdgeAI-implementeringer  
+#### Afsnit 3: Praktisk implementeringsvejledning
+- **Centrale begreber**: 
+  - Opsætning af udviklingsmiljø
+  - Værktøjer til kvantisering og optimering
+  - Vurderingsmetoder for EdgeAI-implementeringer
 
-#### Sektion 4: Edge-implementeringshardware
-- **Prioriterede begreber**:  
-  - Sammenligning af hardwareplatforme  
-  - Optimeringsstrategier for specifik hardware  
-  - Implementeringsovervejelser  
+#### Afsnit 4: Hardware til edge-udrulning
+- **Centrale begreber**: 
+  - Sammenligning af hardwareplatforme
+  - Optimeringsstrategier til specifik hardware
+  - Overvejelser ved udrulning
 
-### Selv-vurderingsspørgsmål
+### Spørgsmål til selvevaluering
 
-1. Sammenlign og kontrast cloud-baseret AI med edge-baseret AI-implementeringer.  
-2. Forklar tre nøgleteknikker til optimering af modeller til edge-implementering.  
-3. Hvad er de primære fordele ved at køre AI-modeller på kanten?  
-4. Beskriv processen med at kvantisere en model, og hvordan det påvirker ydeevnen.  
-5. Forklar, hvordan forskellige hardwareacceleratorer (NPUs, GPUs, CPUs) påvirker EdgeAI-implementering.  
+1. Sammenlign cloudbaserede AI-implementeringer med edgebaserede AI-implementeringer.
+2. Forklar tre centrale teknikker til optimering af modeller til edge-udrulning.
+3. Hvad er de primære fordele ved at køre AI-modeller på edge-enheder?
+4. Beskriv processen med at kvantisere en model, og hvordan det påvirker ydeevnen.
+5. Forklar, hvordan forskellige hardwareacceleratorer (NPU'er, GPU'er, CPU'er) påvirker EdgeAI-udrulning.
 
 ### Praktiske øvelser
 
-1. **Hurtig miljøopsætning**: Konfigurer et minimalt udviklingsmiljø med de essentielle pakker (30 minutter)  
-2. **Modeludforskning**: Download og undersøg en forudtrænet lille sproglig model (1 time)  
-3. **Grundlæggende kvantisering**: Prøv simpel kvantisering på en lille model (1 time)  
+1. **Hurtig opsætning af miljø**: Konfigurér et minimalt udviklingsmiljø med de nødvendige pakker (30 minutter)
+2. **Udforskning af modeller**: Download og undersøg en forhåndstrænet lille sprogmodel (1 time)
+3. **Grundlæggende kvantisering**: Prøv enkel kvantisering på en lille model (1 time)
 
-## Modul 2: Small Language Model-grundlag
+## Modul 2: Grundlæggende viden om små sprogmodeller
+
+### Centrale læringsmål
+
+- Forstå de arkitektoniske principper i forskellige SLM-familier
+- Sammenlign modellernes funktioner på tværs af forskellige parameterskalaer
+- Vurder modeller ud fra effektivitet, funktionalitet og krav til udrulning
+- Identificér passende anvendelser for forskellige modelfamilier
+
+### Fokusområder for studiet
+
+#### Afsnit 1: Microsoft Phi-modelfamilien
+- **Centrale begreber**: 
+  - Udviklingen i designfilosofien
+  - Arkitektur med fokus på effektivitet
+  - Specialiserede funktioner
+
+#### Afsnit 2: Qwen-familien
+- **Centrale begreber**: 
+  - Bidrag til open source
+  - Skalerbare udrulningsmuligheder
+  - Avanceret ræsonneringsarkitektur
+
+#### Afsnit 3: Gemma-familien
+- **Centrale begreber**: 
+  - Forskningsdrevet innovation
+  - Multimodale funktioner
+  - Optimering til mobilenheder
+
+#### Afsnit 4: BitNET-familien
+- **Centrale begreber**: 
+  - 1-bit-kvantiseringsteknologi
+  - Framework til optimering af inferens
+  - Overvejelser om bæredygtighed
+
+#### Afsnit 5: Microsoft Mu-modellen
+- **Centrale begreber**: 
+  - Arkitektur med enhedsfokus
+  - Systemintegration med Windows
+  - Drift, der beskytter privatlivet
+
+#### Afsnit 6: Phi-Silica
+- **Centrale begreber**: 
+  - NPU-optimeret arkitektur
+  - Ydeevnemålinger
+  - Udviklerintegration
+
+### Spørgsmål til selvevaluering
+
+1. Sammenlign de arkitektoniske tilgange i Phi- og Qwen-modelfamilierne.
+2. Forklar, hvordan BitNETs kvantiseringsteknologi adskiller sig fra traditionel kvantisering.
+3. Hvilke særlige fordele har Mu-modellen ved integration med Windows?
+4. Beskriv, hvordan Phi-Silica udnytter NPU-hardware til at optimere ydeevnen.
+5. Hvilken modelfamilie ville være bedst egnet til en mobilapp med begrænset forbindelse, og hvorfor?
+
+### Praktiske øvelser
+
+1. **Sammenligning af modeller**: Hurtig benchmarktest af to forskellige SLM-modeller (1 time)
+2. **Enkel tekstgenerering**: Grundlæggende implementering af tekstgenerering med en lille model (1 time)
+3. **Hurtig optimering**: Anvend én optimeringsteknik for at forbedre inferenshastigheden (1 time)
+
+## Modul 3: Udrulning af små sprogmodeller
+
+### Centrale læringsmål
+
+- Vælg passende modeller ud fra begrænsningerne ved udrulningen
+- Behersk optimeringsteknikker til forskellige udrulningsscenarier
+- Implementér SLM'er i både lokale og cloudbaserede miljøer
+- Udform produktionsklare konfigurationer til EdgeAI-applikationer
+
+### Fokusområder for studiet
+
+#### Afsnit 1: Avanceret læring om SLM'er
+- **Centrale begreber**: 
+  - Ramme for klassificering af parametre
+  - Avancerede optimeringsteknikker
+  - Strategier for anskaffelse af modeller
+
+#### Afsnit 2: Udrulning i lokalt miljø
+- **Centrale begreber**: 
+  - Udrulning på Ollama-platformen
+  - Lokale Microsoft Foundry-løsninger
+  - Sammenlignende analyse af frameworks
+
+#### Afsnit 3: Cloud-udrulning i containere
+- **Centrale begreber**: 
+  - Højtydende inferens med vLLM
+  - Orkestrering af containere
+  - Implementering af ONNX Runtime
+
+### Spørgsmål til selvevaluering
+
+1. Hvilke faktorer bør overvejes, når man vælger mellem lokal udrulning og cloud-udrulning?
+2. Sammenlign Ollama og Microsoft Foundry Local som muligheder for udrulning.
+3. Forklar fordelene ved containerisering ved udrulning af SLM'er.
+4. Hvilke centrale ydeevnemålinger bør overvåges for en SLM, der er udrullet på edge-enheder?
+5. Beskriv et komplet udrulningsforløb fra valg af model til implementering i produktion.
+
+### Praktiske øvelser
+
+1. **Grundlæggende lokal udrulning**: Udrul en enkel SLM ved hjælp af Ollama (1 time)
+2. **Kontrol af ydeevne**: Kør en hurtig benchmarktest af din udrullede model (30 minutter)
+3. **Enkel integration**: Opret en minimal applikation, der bruger din udrullede model (1 time)
+
+## Modul 4: Konvertering af model-formater og kvantisering
+
+### Centrale læringsmål
+
+- Behersk avancerede kvantiseringsteknikker fra 1-bit til 8-bit præcision
+- Forstå strategier for formatkonvertering (GGUF, ONNX)
+- Implementér optimering på tværs af seks frameworks (Llama.cpp, Olive, OpenVINO, MLX, syntese af arbejdsgange)
+- Udrul optimerede modeller i produktionsklare edge-miljøer på tværs af Intel-, Apple- og hardware på tværs af platforme
+
+### Fokusområder for studiet
+
+#### Afsnit 1: Grundlæggende kvantisering
+- **Centrale begreber**: 
+  - Ramme for præcisionsklassificering
+  - Afvejning mellem ydeevne og nøjagtighed
+  - Optimering af hukommelsesforbrug
+
+#### Afsnit 2: Implementering med Llama.cpp
+- **Centrale begreber**: 
+  - Udrulning på tværs af platforme
+  - Optimering af GGUF-format
+  - Teknikker til hardwareacceleration
+
+#### Afsnit 3: Microsoft Olive-pakken
+- **Centrale begreber**: 
+  - Hardwarebevidst optimering
+  - Udrulning i virksomhedsklasse
+  - Automatiserede optimeringsarbejdsgange
+
+#### Afsnit 4: OpenVINO Toolkit
+- **Centrale begreber**: 
+  - Optimering til Intel-hardware
+  - Komprimeringsframework til neurale netværk (NNCF)
+  - Inferensudrulning på tværs af platforme
+  - OpenVINO GenAI til udrulning af LLM'er
+
+#### Afsnit 5: Apple MLX-frameworket
+- **Centrale begreber**: 
+  - Optimering til Apple Silicon
+  - Arkitektur med samlet hukommelse
+  - Muligheder for LoRA-finjustering
+
+#### Afsnit 6: Syntese af arbejdsgange til Edge AI-udvikling
+- **Centrale begreber**: 
+  - Samlet arkitektur for arbejdsgange
+  - Beslutningstræer til valg af framework
+  - Validering af produktionsparathed
+  - Strategier til fremtidssikring
+
+### Spørgsmål til selvevaluering
+
+1. Sammenlign kvantiseringsstrategier på tværs af forskellige præcisionsniveauer (1-bit til 8-bit).
+2. Forklar fordelene ved GGUF-formatet til edge-udrulning.
+3. Hvordan forbedrer hardwarebevidst optimering i Microsoft Olive effektiviteten af udrulningen?
+4. Hvad er de vigtigste fordele ved OpenVINOs NNCF til modelkomprimering?
+5. Beskriv, hvordan Apple MLX udnytter arkitekturen med samlet hukommelse til optimering.
+6. Hvordan hjælper syntese af arbejdsgange med at vælge de optimale optimeringsframeworks?
+
+### Praktiske øvelser
+
+1. **Modelkvantisering**: Anvend forskellige kvantiseringsniveauer på en model, og sammenlign resultaterne (1 time)
+2. **OpenVINO-optimering**: Brug NNCF til at komprimere en model til Intel-hardware (1 time)
+3. **Sammenligning af frameworks**: Test den samme model på tværs af tre forskellige optimeringsframeworks (1 time)
+4. **Performancebenchmarking**: Mål optimeringens effekt på inferenshastighed og hukommelsesforbrug (1 time)
+
+## Modul 5: SLMOps – drift af små sprogmodeller
 
 ### Vigtige læringsmål
 
-- Forstå de arkitektoniske principper for forskellige SLM-familier  
-- Sammenlign modelkapabiliteter på tværs af forskellige parameterstørrelser  
-- Evaluer modeller baseret på effektivitet, kapabilitet og implementeringskrav  
-- Genkend passende anvendelser for forskellige modelfamilier  
-
-### Studieområder
-
-#### Sektion 1: Microsoft Phi-modelfamilie
-- **Prioriterede begreber**:  
-  - Designfilosofi og udvikling  
-  - Effektivitet-først arkitektur  
-  - Specialiserede kapabiliteter  
-
-#### Sektion 2: Qwen-familie
-- **Prioriterede begreber**:  
-  - Open source-bidrag  
-  - Skalerbare implementeringsmuligheder  
-  - Avanceret ræsonnementarkitektur  
-
-#### Sektion 3: Gemma-familie
-- **Prioriterede begreber**:  
-  - Forskningsdrevet innovation  
-  - Multimodale kapabiliteter  
-  - Mobiloptimering  
-
-#### Sektion 4: BitNET-familie
-- **Prioriterede begreber**:  
-  - 1-bit kvantiseringsteknologi  
-  - Inference-optimeringsframework  
-  - Bæredygtighedsovervejelser  
-
-#### Sektion 5: Microsoft Mu-model
-- **Prioriterede begreber**:  
-  - Enheds-først arkitektur  
-  - Systemintegration med Windows  
-  - Privatlivsbevarende drift  
-
-#### Sektion 6: Phi-Silica
-- **Prioriterede begreber**:  
-  - NPU-optimeret arkitektur  
-  - Ydelsesmålinger  
-  - Udviklerintegration  
-
-### Selv-vurderingsspørgsmål
-
-1. Sammenlign de arkitektoniske tilgange for Phi- og Qwen-modelfamilierne.  
-2. Forklar, hvordan BitNET's kvantiseringsteknologi adskiller sig fra traditionel kvantisering.  
-3. Hvad er de unikke fordele ved Mu-modellen for Windows-integration?
-4. Beskriv, hvordan Phi-Silica udnytter NPU-hardware til performanceoptimering.
-5. For en mobilapplikation med begrænset forbindelse, hvilken modelfamilie ville være mest passende, og hvorfor?
-
-### Praktiske Øvelser
-
-1. **Model Sammenligning**: Hurtig benchmark af to forskellige SLM-modeller (1 time)
-2. **Enkel Tekstgenerering**: Grundlæggende implementering af tekstgenerering med en lille model (1 time)
-3. **Hurtig Optimering**: Anvend en optimeringsteknik for at forbedre inferenshastighed (1 time)
-
-## Modul 3: Udrulning af Små Sprogmodeller
-
-### Centrale Læringsmål
-
-- Vælg passende modeller baseret på udrulningsbegrænsninger
-- Mestre optimeringsteknikker til forskellige udrulningsscenarier
-- Implementer SLM'er i både lokale og cloud-miljøer
-- Design produktionsklare konfigurationer til EdgeAI-applikationer
-
-### Studieområder
-
-#### Sektion 1: Avanceret Læring om SLM
-- **Prioriterede Begreber**: 
-  - Parameterklassifikationsramme
-  - Avancerede optimeringsteknikker
-  - Strategier for modelanskaffelse
-
-#### Sektion 2: Lokal Udrulning
-- **Prioriterede Begreber**: 
-  - Ollama-platformudrulning
-  - Microsoft Foundry lokale løsninger
-  - Sammenlignende analyse af frameworks
-
-#### Sektion 3: Containeriseret Cloud-udrulning
-- **Prioriterede Begreber**: 
-  - vLLM højtydende inferens
-  - Containerorkestrering
-  - Implementering af ONNX Runtime
-
-### Selv-evalueringsspørgsmål
-
-1. Hvilke faktorer bør overvejes, når man vælger mellem lokal udrulning og cloud-udrulning?
-2. Sammenlign Ollama og Microsoft Foundry Local som udrulningsmuligheder.
-3. Forklar fordelene ved containerisering for SLM-udrulning.
-4. Hvad er de vigtigste performance-metrics at overvåge for en edge-udrullet SLM?
-5. Beskriv en komplet udrulningsworkflow fra modelvalg til produktionsimplementering.
-
-### Praktiske Øvelser
-
-1. **Grundlæggende Lokal Udrulning**: Udrul en simpel SLM ved hjælp af Ollama (1 time)
-2. **Performance Tjek**: Kør en hurtig benchmark på din udrullede model (30 minutter)
-3. **Enkel Integration**: Opret en minimal applikation, der bruger din udrullede model (1 time)
-
-## Modul 4: Modelformatkonvertering og Kvantisering
-
-### Centrale Læringsmål
-
-- Mestre avancerede kvantiseringsteknikker fra 1-bit til 8-bit præcision
-- Forstå strategier for formatkonvertering (GGUF, ONNX)
-- Implementer optimering på tværs af seks frameworks (Llama.cpp, Olive, OpenVINO, MLX, workflow-syntese)
-- Udrul optimerede modeller til produktions-edge-miljøer på Intel, Apple og tværplatform-hardware
-
-### Studieområder
-
-#### Sektion 1: Grundlag for Kvantisering
-- **Prioriterede Begreber**: 
-  - Præcisionsklassifikationsramme
-  - Trade-offs mellem performance og nøjagtighed
-  - Optimering af hukommelsesforbrug
-
-#### Sektion 2: Implementering af Llama.cpp
-- **Prioriterede Begreber**: 
-  - Tværplatform-udrulning
-  - GGUF-formatoptimering
-  - Hardwareaccelerationsmetoder
-
-#### Sektion 3: Microsoft Olive Suite
-- **Prioriterede Begreber**: 
-  - Hardwarebevidst optimering
-  - Udrulning i virksomhedsklasse
-  - Automatiserede optimeringsworkflows
-
-#### Sektion 4: OpenVINO Toolkit
-- **Prioriterede Begreber**: 
-  - Optimering til Intel-hardware
-  - Neural Network Compression Framework (NNCF)
-  - Tværplatform-inferensudrulning
-  - OpenVINO GenAI til LLM-udrulning
-
-#### Sektion 5: Apple MLX Framework
-- **Prioriterede Begreber**: 
-  - Optimering til Apple Silicon
-  - Unified memory-arkitektur
-  - LoRA finjusteringsmuligheder
-
-#### Sektion 6: Workflow-syntese til Edge AI-udvikling
-- **Prioriterede Begreber**: 
-  - Unified workflow-arkitektur
-  - Beslutningstræer for frameworkvalg
-  - Validering af produktionsklarhed
-  - Strategier for fremtidssikring
-
-### Selv-evalueringsspørgsmål
-
-1. Sammenlign kvantiseringstrategier på tværs af forskellige præcisionsniveauer (1-bit til 8-bit).
-2. Forklar fordelene ved GGUF-formatet til edge-udrulning.
-3. Hvordan forbedrer hardwarebevidst optimering i Microsoft Olive udrulningseffektiviteten?
-4. Hvad er de vigtigste fordele ved OpenVINOs NNCF til modelkomprimering?
-5. Beskriv, hvordan Apple MLX udnytter unified memory-arkitektur til optimering.
-6. Hvordan hjælper workflow-syntese med at vælge optimale optimeringsframeworks?
-
-### Praktiske Øvelser
-
-1. **Modelkvantisering**: Anvend forskellige kvantiseringniveauer på en model og sammenlign resultater (1 time)
-2. **OpenVINO Optimering**: Brug NNCF til at komprimere en model til Intel-hardware (1 time)
-3. **Framework Sammenligning**: Test den samme model på tværs af tre forskellige optimeringsframeworks (1 time)
-4. **Performance Benchmarking**: Mål optimeringens effekt på inferenshastighed og hukommelsesforbrug (1 time)
-
-## Modul 5: SLMOps - Drift af Små Sprogmodeller
-
-### Centrale Læringsmål
-
 - Forstå principperne for livscyklusstyring i SLMOps
-- Mestre distillation og finjusteringsteknikker til edge-udrulning
-- Implementer produktionsudrulningsstrategier med overvågning
-- Byg workflows til drift og vedligeholdelse af SLM'er i virksomhedsklasse
+- Behersk destillering og finjusteringsteknikker til edge-implementering
+- Implementer strategier for produktionsimplementering med overvågning
+- Opbyg arbejdsgange for SLM-drift og -vedligeholdelse på virksomhedsniveau
 
-### Studieområder
+### Fokusområder
 
-#### Sektion 1: Introduktion til SLMOps
-- **Prioriterede Begreber**: 
-  - Paradigmeskift i AI-drift med SLMOps
-  - Omkostningseffektivitet og privatlivsfokuseret arkitektur
-  - Strategisk forretningspåvirkning og konkurrencefordele
+#### Afsnit 1: Introduktion til SLMOps
+- **Vigtige begreber**: 
+  - Paradigmeskiftet fra AI-drift til SLMOps
+  - Omkostningseffektivitet og arkitektur med privatliv først
+  - Strategisk forretningsmæssig effekt og konkurrencefordele
 
-#### Sektion 2: Modeldistillation
-- **Prioriterede Begreber**: 
-  - Teknikker til vidensoverførsel
-  - Implementering af to-trins distillationsprocesser
-  - Distillationsworkflows i Azure ML
+#### Afsnit 2: Modeldestillering
+- **Vigtige begreber**: 
+  - Teknikker til videnoverførsel
+  - Implementering af destillering i to trin
+  - Arbejdsgange for destillering i Azure ML
 
-#### Sektion 3: Finjusteringsstrategier
-- **Prioriterede Begreber**: 
+#### Afsnit 3: Strategier for finjustering
+- **Vigtige begreber**: 
   - Parameter-effektiv finjustering (PEFT)
-  - Avancerede metoder som LoRA og QLoRA
-  - Multi-adapter træning og hyperparameteroptimering
+  - Avancerede LoRA- og QLoRA-metoder
+  - Træning med flere adaptere og optimering af hyperparametre
 
-#### Sektion 4: Produktionsudrulning
-- **Prioriterede Begreber**: 
+#### Afsnit 4: Produktionsimplementering
+- **Vigtige begreber**: 
   - Modelkonvertering og kvantisering til produktion
-  - Konfiguration af Foundry Local-udrulning
+  - Konfiguration af Foundry Local-implementering
   - Performancebenchmarking og kvalitetsvalidering
 
-### Selv-evalueringsspørgsmål
+### Spørgsmål til selvevaluering
 
 1. Hvordan adskiller SLMOps sig fra traditionel MLOps?
-2. Forklar fordelene ved modeldistillation til edge-udrulning.
-3. Hvad er de vigtigste overvejelser ved finjustering af SLM'er i ressourcebegrænsede miljøer?
-4. Beskriv en komplet produktionsudrulningspipeline til Edge AI-applikationer.
+2. Forklar fordelene ved modeldestillering til edge-implementering.
+3. Hvad er de vigtigste overvejelser ved finjustering af SLM'er i miljøer med begrænsede ressourcer?
+4. Beskriv en komplet pipeline til produktionsimplementering af edge-AI-applikationer.
 
-### Praktiske Øvelser
+### Praktiske øvelser
 
-1. **Grundlæggende Distillation**: Opret en mindre model fra en større lærer-model (1 time)
-2. **Finjusteringseksperiment**: Finjuster en model til et specifikt domæne (1 time)
-3. **Udrulningspipeline**: Opsæt en grundlæggende CI/CD-pipeline til modeludrulning (1 time)
+1. **Grundlæggende destillering**: Opret en mindre model ud fra en større lærermodel (1 time)
+2. **Finjusteringseksperiment**: Finjuster en model til et bestemt domæne (1 time)
+3. **Implementeringspipeline**: Opsæt en grundlæggende CI/CD-pipeline til modelimplementering (1 time)
 
-## Modul 6: SLM Agentiske Systemer - AI-agenter og Funktionskald
+## Modul 6: Agentbaserede SLM-systemer – AI-agenter og funktionskald
 
-### Centrale Læringsmål
+### Vigtige læringsmål
 
 - Byg intelligente AI-agenter til edge-miljøer ved hjælp af små sprogmodeller
-- Implementer funktionskald med systematiske workflows
-- Mestre Model Context Protocol (MCP) integration for standardiseret værktøjsinteraktion
-- Skab sofistikerede agentiske systemer med minimal menneskelig indgriben
+- Implementer funktioner til funktionskald med systematiske arbejdsgange
+- Behersk Model Context Protocol (MCP) integration til standardiseret værktøjsinteraktion
+- Skab avancerede agentbaserede systemer med minimal menneskelig indgriben
 
-### Studieområder
+### Fokusområder
 
-#### Sektion 1: AI-agenter og SLM-grundlag
-- **Prioriterede Begreber**: 
-  - Klassifikationsramme for agenter (refleks, modelbaseret, målbaseret, lærende agenter)
-  - Analyse af trade-offs mellem SLM og LLM
-  - Designmønstre specifikt til edge-agenter
+#### Afsnit 1: AI-agenter og SLM-grundlag
+- **Vigtige begreber**: 
+  - Klassifikationsramme for agenter (refleksbaserede, modelbaserede, målorienterede og lærende agenter)
+  - Analyse af afvejninger mellem SLM og LLM
+  - Designmønstre for agenter til edge-miljøer
   - Ressourceoptimering for agenter
 
-#### Sektion 2: Funktionskald i Små Sprogmodeller
-- **Prioriterede Begreber**: 
-  - Implementering af systematiske workflows (intentiondetektion, JSON-output, ekstern eksekvering)
-  - Platformspecifikke implementeringer (Phi-4-mini, udvalgte Qwen-modeller, Microsoft Foundry Local)
-  - Avancerede eksempler (multi-agent samarbejde, dynamisk værktøjsvalg)
-  - Produktionsovervejelser (ratebegrænsning, audit-logning, sikkerhedsforanstaltninger)
+#### Afsnit 2: Funktionskald i små sprogmodeller
+- **Vigtige begreber**: 
+  - Implementering af systematiske arbejdsgange (intensionsregistrering, JSON-output, ekstern udførelse)
+  - Platformsspecifikke implementeringer (Phi-4-mini, udvalgte Qwen-modeller, Microsoft Foundry Local)
+  - Avancerede eksempler (samarbejde mellem flere agenter, dynamisk valg af værktøjer)
+  - Overvejelser ved produktion (hastighedsbegrænsning, revisionslogning, sikkerhedsforanstaltninger)
 
-#### Sektion 3: Model Context Protocol (MCP) Integration
-- **Prioriterede Begreber**: 
+#### Afsnit 3: Model Context Protocol (MCP) integration
+- **Vigtige begreber**: 
   - Protokolarkitektur og lagdelt systemdesign
-  - Multi-backend support (Ollama til udvikling, vLLM til produktion)
-  - Forbindelsesprotokoller (STDIO og SSE modes)
-  - Virkelige anvendelser (webautomatisering, databehandling, API-integration)
+  - Understøttelse af flere backends (Ollama til udvikling, vLLM til produktion)
+  - Forbindelsesprotokoller (STDIO- og SSE-tilstande)
+  - Anvendelser fra den virkelige verden (webautomatisering, databehandling, API-integration)
 
-### Selv-evalueringsspørgsmål
+### Spørgsmål til selvevaluering
 
-1. Hvad er de vigtigste arkitektoniske overvejelser for edge AI-agenter?
-2. Hvordan forbedrer funktionskald agentens kapabiliteter?
-3. Forklar rollen af Model Context Protocol i agentkommunikation.
+1. Hvad er de vigtigste arkitektoniske overvejelser for edge-AI-agenter?
+2. Hvordan forbedrer funktionskald agenters funktioner?
+3. Forklar Model Context Protocols rolle i agentkommunikation.
 
-### Praktiske Øvelser
+### Praktiske øvelser
 
-1. **Enkel Agent**: Byg en grundlæggende AI-agent med funktionskald (1 time)
-2. **MCP Integration**: Implementer MCP i en agentapplikation (30 minutter)
+1. **Enkel agent**: Byg en grundlæggende AI-agent med funktionskald (1 time)
+2. **MCP-integration**: Implementer MCP i en agentapplikation (30 minutter)
 
-## Workshop: Praktisk Læringssti
+## Workshop: Praktisk læringsforløb
 
-### Centrale Læringsmål
+### Vigtige læringsmål
 
-- Byg produktionsklare AI-applikationer ved hjælp af Foundry Local SDK og bedste praksis
-- Implementer omfattende fejlbehandling og brugerfeedbackmønstre
+- Byg produktionsklare AI-applikationer med Foundry Local SDK og bedste praksis
+- Implementer omfattende mønstre for fejlhåndtering og brugerfeedback
 - Opret RAG-pipelines med kvalitetsvurdering og performanceovervågning
-- Udvikl multi-agent systemer med koordinator-mønstre
-- Mestre intelligent model-routing til opgavebaseret modelvalg
-- Udrul lokal-først AI-løsninger med privatlivsbevarende arkitekturer
+- Udvikl multiagentsystemer med koordinator mønstre
+- Behersk intelligent modelrouting til opgavebaseret modelvalg
+- Implementer lokale AI-løsninger med arkitekturer, der beskytter privatlivet
 
-### Studieområder
+### Fokusområder
 
 #### Session 01: Kom godt i gang med Foundry Local
-- **Prioriterede Begreber**:
-  - Integration af FoundryLocalManager SDK og automatisk serviceopdagelse
-  - Grundlæggende og streaming chat-implementeringer
-  - Fejlbehandlingsmønstre og brugerfeedback
-  - Konfiguration baseret på miljø
+- **Vigtige begreber**:
+  - Integration af FoundryLocalManager SDK og automatisk tjenesteopdagelse
+  - Grundlæggende chat og streamingchat
+  - Mønstre for fejlhåndtering og brugerfeedback
+  - Miljøbaseret konfiguration
 
 #### Session 02: Byg AI-løsninger med RAG
-- **Prioriterede Begreber**:
-  - In-memory vektorindlejring med sentence-transformers
+- **Vigtige begreber**:
+  - In-memory-vektorembeddings med sentence-transformers
   - Implementering af RAG-pipeline (hent → generer)
-  - Kvalitetsvurdering med RAGAS-metrics
-  - Import-sikkerhed for valgfrie afhængigheder
+  - Kvalitetsvurdering med RAGAS-målinger
+  - Sikker import af valgfrie afhængigheder
 
-#### Session 03: Open Source Modeller
-- **Prioriterede Begreber**:
-  - Strategier for multi-model benchmarking
-  - Måling af latenstid og gennemløb
-  - Graciøs nedbrydning og fejlgenopretning
+#### Session 03: Open source-modeller
+- **Vigtige begreber**:
+  - Strategier for benchmarking af flere modeller
+  - Målinger af latenstid og gennemløb
+  - Kontrolleret degradering og fejlgendannelse
   - Performance-sammenligning på tværs af modelfamilier
 
-#### Session 04: Cutting-Edge Modeller
-- **Prioriterede Begreber**:
-  - Metodologi for sammenligning af SLM og LLM
-  - Type hints og omfattende outputformatering
-  - Fejlbehandling pr. model
+#### Session 04: Banebrydende modeller
+- **Vigtige begreber**:
+  - Metode til sammenligning af SLM og LLM
+  - Typehint og omfattende outputformatering
+  - Fejlhåndtering pr. model
   - Strukturerede resultater til analyse
 
-#### Session 05: AI-drevne Agenter
-- **Prioriterede Begreber**:
-  - Multi-agent orkestrering med koordinator-mønster
+#### Session 05: AI-drevne agenter
+- **Vigtige begreber**:
+  - Orkestrering af flere agenter med koord inatormønster
   - Agenthukommelsesstyring og tilstandssporing
-  - Pipeline-fejlbehandling og trinlogning
-  - Performanceovervågning og statistik
+  - Fejlhåndtering i pipelines og logning af trin
+  - Performancemonitorering og statistik
 
-#### Session 06: Modeller som Værktøjer
-- **Prioriterede Begreber**:
-  - Intentiondetektion og mønstermatching
-  - Algoritmer til model-routing baseret på nøgleord
-  - Multi-step pipelines (planlæg → udfør → forfin)
+#### Session 06: Modeller som værktøjer
+- **Vigtige begreber**:
+  - Intensionsregistrering og mønstermatchning
+  - Nøgleordsbaserede algoritmer til modelrouting
+  - Pipelines med flere trin (planlæg → udfør → forfin)
   - Omfattende funktionsdokumentation
 
-### Selv-evalueringsspørgsmål
+### Spørgsmål til selvevaluering
 
-1. Hvordan forenkler FoundryLocalManager servicestyring sammenlignet med manuelle REST-kald?
-2. Forklar vigtigheden af importguards for valgfrie afhængigheder som sentence-transformers.
-3. Hvilke strategier sikrer graciøs nedbrydning i multi-model benchmarking?
-4. Hvordan orkestrerer koordinator-mønsteret flere specialistagenter?
-5. Beskriv komponenterne i en intelligent model-router.
-6. Hvad er de vigtigste elementer i produktionsklar fejlbehandling?
+1. Hvordan forenkler FoundryLocalManager tjenesteadministration sammenlignet med manuelle REST-kald?
+2. Forklar betydningen af importkontroller for valgfrie afhængigheder som sentence-transformers.
+3. Hvilke strategier sikrer kontrolleret degradering ved benchmarking af flere modeller?
+4. Hvordan orkestrerer koordinatormønsteret flere specialiserede agenter?
+5. Beskriv komponenterne i en intelligent modelrouter.
+6. Hvad er de vigtigste elementer i produktionsklar fejlhåndtering?
 
-### Praktiske Øvelser
+### Praktiske øvelser
 
-1. **Chat-applikation**: Implementer streaming chat med fejlbehandling (45 minutter)
-2. **RAG Pipeline**: Byg minimal RAG med kvalitetsvurdering (1 time)
-3. **Model Benchmarking**: Sammenlign 3+ modeller på performance (1 time)
-4. **Multi-Agent System**: Opret koordinator med 2 specialistagenter (1,5 time)
-5. **Intelligent Router**: Byg opgavebaseret modelvalg (1 time)
-6. **Produktionsudrulning**: Tilføj overvågning og omfattende fejlbehandling (45 minutter)
+1. **Chatapplikation**: Implementer streamingchat med fejlhåndtering (45 minutter)
+2. **RAG-pipeline**: Byg en minimal RAG-løsning med kvalitetsvurdering (1 time)
+3. **Modelbenchmarking**: Sammenlign mindst 3 modeller med hensyn til ydeevne (1 time)
+4. **Multiagentsystem**: Opret en koordinator med 2 specialiserede agenter (1,5 time)
+5. **Intelligent router**: Byg opgavebaseret modelvalg (1 time)
+6. **Produktionsimplementering**: Tilføj overvågning og omfattende fejlhåndtering (45 minutter)
 
-### Tidsallokering
+### Tidsplan
 
-**Koncentreret Læring (1 uge)**:
+**Intensivt læringsforløb (1 uge)**:
 - Dag 1: Session 01-02 (Chat + RAG) - 3 timer
-- Dag 2: Session 03-04 (Benchmarking + Sammenligning) - 3 timer
-- Dag 3: Session 05-06 (Agenter + Routing) - 3 timer
-- Dag 4: Praktiske øvelser og validering - 2 timer
+- Dag 2: Session 03-04 (Benchmarking + sammenligning) - 3 timer
+- Dag 3: Session 05-06 (Agenter + routing) - 3 timer
+- Dag 4: Praktiske øvelser og validering – 2 timer
 
-**Deltidsstudie (2 uger)**:
-- Uge 1: Sessioner 01-03 (6 timer i alt)
-- Uge 2: Sessioner 04-06 + øvelser (5 timer i alt)
+**Deltidsstudium (2 uger)**:
+- Uge 1: Sessioner 01–03
+- Uge 2: Sessioner 04–06 og udvalgte øvelser
 
-## Modul 7: EdgeAI Implementeringsprøver
+## Modul 7: Eksempler på EdgeAI-implementering
 
-### Centrale Læringsmål
+### Vigtige læringsmål
 
-- Mestre AI Toolkit til Visual Studio Code for omfattende EdgeAI-udviklingsworkflows
-- Få ekspertise i Windows AI Foundry-platformen og NPU-optimeringsstrategier
-- Implementer EdgeAI på tværs af flere hardwareplatforme og udrulningsscenarier
+- Behersk AI Toolkit for Visual Studio Code til omfattende EdgeAI-udviklingsarbejdsgange
+- Opnå ekspertise i Windows AI Foundry-platformen og strategier for NPU-optimering
+- Implementer EdgeAI på flere hardwareplatforme og i forskellige implementeringsscenarier
 - Byg produktionsklare EdgeAI-applikationer med platformspecifikke optimeringer
 
-### Studieområder
+### Fokusområder
 
-#### Sektion 1: AI Toolkit til Visual Studio Code
-- **Prioriterede Begreber**: 
-  - Omfattende Edge AI-udviklingsmiljø inden for VS Code
-  - Modelkatalog og opdagelse til edge-udrulning
-  - Lokal testning, optimering og agentudviklingsworkflows
-  - Performanceovervågning og evaluering for edge-scenarier
+#### Afsnit 1: AI Toolkit for Visual Studio Code
+- **Vigtige begreber**: 
+  - Omfattende udviklingsmiljø til Edge AI i VS Code
+  - Modelkatalog og søgning efter modeller til edge-implementering
+  - Arbejdsgange for lokal test, optimering og agentudvikling
+  - Performancemonitorering og evaluering af edge-scenarier
 
-#### Sektion 2: Windows EdgeAI Udviklingsguide
-- **Prioriterede Begreber**: 
+#### Afsnit 2: Udviklingsvejledning til Windows EdgeAI
+- **Vigtige begreber**: 
   - Omfattende oversigt over Windows AI Foundry-platformen
   - Phi Silica API til effektiv NPU-inferens
-  - Computer Vision API'er til billedbehandling og OCR
-  - Foundry Local CLI til lokal udvikling og testning
+  - Computer Vision-API'er til billedbehandling og OCR
+  - Foundry Local CLI til lokal udvikling og test
 
-#### Sektion 3: Platforms-specifikke Implementeringer
-- **Prioriterede Begreber**: 
-  - NVIDIA Jetson Orin Nano-udrulning (67 TOPS AI-performance)
+#### Afsnit 3: Platformsspecifikke implementeringer
+- **Vigtige begreber**: 
+  - Implementering på NVIDIA Jetson Orin Nano (67 TOPS AI-ydeevne)
   - Mobilapplikationer med .NET MAUI og ONNX Runtime GenAI
-  - Azure EdgeAI-løsninger med cloud-edge hybridarkitektur
-  - Windows ML-optimering med universel hardwareunderstøttelse
+  - Azure EdgeAI-løsninger med hybridarkitektur mellem cloud og edge
+  - Windows ML-optimering med universel hardwaresupport
   - Foundry Local-applikationer med privatlivsfokuseret RAG-implementering
 
-### Selv-evalueringsspørgsmål
+### Spørgsmål til selvevaluering
 
-1. Hvordan strømliner AI Toolkit EdgeAI-udviklingsworkflowet?
-2. Sammenlign udrulningsstrategier på tværs af forskellige hardwareplatforme.
+1. Hvordan effektiviserer AI Toolkit arbejdsgangen for EdgeAI-udvikling?
+2. Sammenlign implementeringsstrategier på tværs af forskellige hardwareplatforme.
 3. Hvad er fordelene ved Windows AI Foundry til edge-udvikling?
-4. Forklar rollen af NPU-optimering i moderne Edge AI-applikationer.  
-5. Hvordan udnytter Phi Silica API NPU-hardware til performanceoptimering?  
-6. Sammenlign fordelene ved lokal vs. cloud-implementering for applikationer med fokus på privatliv.  
+4. Forklar NPU-optimeringens rolle i moderne edge-AI-applikationer.
+5. Hvordan udnytter Phi Silica API NPU-hardware til at optimere ydeevnen?
+6. Sammenlign fordelene ved lokal implementering kontra cloud-implementering for applikationer med følsomme personoplysninger.
 
-### Praktiske Øvelser  
+### Praktiske øvelser
 
-1. **AI Toolkit Opsætning**: Konfigurer AI Toolkit og optimer en model (1 time)  
-2. **Windows AI Foundry**: Byg en simpel Windows AI-applikation ved hjælp af Phi Silica API (1 time)  
-3. **Cross-Platform Implementering**: Implementer den samme model på to forskellige platforme (1 time)  
-4. **NPU Optimering**: Test NPU-performance med Windows AI Foundry-værktøjer (30 minutter)  
+1. **Opsætning af AI Toolkit**: Konfigurer AI Toolkit, og optimer en model (1 time)
+2. **Windows AI Foundry**: Byg en enkel Windows AI-applikation med Phi Silica API (1 time)
+3. **Implementering på tværs af platforme**: Implementer den samme model på to forskellige platforme (1 time)
+4. **NPU-optimering**: Test NPU-ydeevne med værktøjerne i Windows AI Foundry (30 minutter)
 
-## Modul 8: Microsoft Foundry Local – Komplet Udviklerværktøj (Moderniseret)  
+## Modul 8: Microsoft Foundry Local – komplet værktøjssæt til udviklere (Moderniseret)
 
-### Centrale Læringsmål  
+### Vigtige læringsmål
 
-- Installér og konfigurer Foundry Local med moderne SDK-integration  
-- Implementér avancerede multi-agent-systemer med koordinator-mønstre  
-- Byg intelligente modelroutere med automatisk opgavebaseret udvælgelse  
-- Implementér produktionsklare AI-løsninger med omfattende overvågning  
-- Integrér med Azure AI Foundry for hybride implementeringsscenarier  
-- Mestre moderne SDK-mønstre med FoundryLocalManager og OpenAI-klient  
+- Installer og konfigurer Foundry Local med moderne SDK-integration
+- Implementer avancerede multiagentsystemer med koordinatormønstre
+- Byg intelligente modelroutere med automatisk opgavebaseret valg
+- Implementer produktionsklare AI-løsninger med omfattende overvågning
+- Integrer med Azure AI Foundry til hybride implementeringsscenarier
+- Behersk moderne SDK-mønstre med FoundryLocalManager og OpenAI-klienten
 
-### Studieområder  
+### Fokusområder
 
-#### Sektion 1: Moderne Installation og Konfiguration  
-- **Prioriterede Koncepter**:  
-  - FoundryLocalManager SDK-integration  
-  - Automatisk serviceopdagelse og sundhedsovervågning  
-  - Konfigurationsmønstre baseret på miljø  
-  - Overvejelser ved produktionsimplementering  
+#### Afsnit 1: Moderne installation og konfiguration
+- **Vigtige begreber**: 
+  - Integration af FoundryLocalManager SDK
+  - Automatisk tjenesteopdagelse og tilstandsovervågning
+  - Mønstre for miljøbaseret konfiguration
+  - Overvejelser ved produktionsimplementering
 
-#### Sektion 2: Avancerede Multi-Agent-Systemer  
-- **Prioriterede Koncepter**:  
-  - Koordinator-mønster med specialiserede agenter  
-  - Specialisering af agenter til hentning, ræsonnement og udførelse  
-  - Feedback-loop-mekanismer til forbedring  
-  - Performanceovervågning og statistiksporing  
+#### Afsnit 2: Avancerede multiagentsystemer
+- **Vigtige begreber**: 
+  - Koordinatormønster med specialiserede agenter
+  - Specialisering af agenter inden for hentning, ræsonnement og udførelse
+  - Feedbackmekanismer til forfining
+  - Performancemonitorering og statistiksporing
 
-#### Sektion 3: Intelligent Modelrouting  
-- **Prioriterede Koncepter**:  
-  - Algoritmer til modeludvælgelse baseret på nøgleord  
-  - Understøttelse af flere modeller (generel, ræsonnement, kode, kreativ)  
-  - Konfiguration af miljøvariabler for fleksibilitet  
-  - Sundhedstjek af tjenester og fejlhåndtering  
+#### Afsnit 3: Intelligent modelrouting
+- **Vigtige begreber**: 
+  - Nøgleordsbaserede algoritmer til modelvalg
+  - Understøttelse af flere modeller (generel, ræsonnement, kode, kreativ)
+  - Konfiguration af miljøvariabler for fleksibilitet
+  - Kontrol af tjenestetilstand og fejlhåndtering
 
-#### Sektion 4: Produktionsklar Implementering  
-- **Prioriterede Koncepter**:  
-  - Omfattende fejlhåndtering og fallback-mekanismer  
-  - Overvågning af forespørgsler og performance-tracking  
-  - Interaktive Jupyter-notebooks med benchmarks  
-  - Integrationsmønstre med eksisterende applikationer  
+#### Afsnit 4: Produktionsklar implementering
+- **Vigtige begreber**: 
+  - Omfattende fejlhåndtering og reservemekanismer
+  - Anmodningsovervågning og performancesporing
+  - Interaktive Jupyter Notebook-eksempler med benchmarks
+  - Integrationsmønstre med eksisterende applikationer
 
-### Selvtest-Spørgsmål  
+### Spørgsmål til selvevaluering
 
-1. Hvordan adskiller den moderne FoundryLocalManager-tilgang sig fra manuelle REST-kald?  
-2. Forklar koordinator-mønsteret og hvordan det orkestrerer specialiserede agenter.  
-3. Hvordan vælger den intelligente router passende modeller baseret på forespørgselsindhold?  
-4. Hvad er de vigtigste komponenter i et produktionsklart AI-agent-system?  
-5. Hvordan implementerer du omfattende sundhedsovervågning for Foundry Local-tjenester?  
-6. Sammenlign fordelene ved den moderniserede tilgang vs. traditionelle implementeringsmønstre.  
+1. Hvordan adskiller den moderne FoundryLocalManager-tilgang sig fra manuelle REST-kald?
+2. Forklar koordinatormønsteret, og hvordan det orkestrerer specialiserede agenter.
+3. Hvordan vælger den intelligente router passende modeller ud fra forespørgslens indhold?
+4. Hvad er de vigtigste komponenter i et produktionsklart AI-agentsystem?
+5. Hvordan implementerer man omfattende tilstandsovervågning af Foundry Local-tjenester?
+6. Sammenlign fordelene ved den moderniserede tilgang med traditionelle implementeringsmønstre.
 
-### Praktiske Øvelser  
+### Praktiske øvelser
 
-1. **Moderne SDK Opsætning**: Konfigurer FoundryLocalManager med automatisk serviceopdagelse (30 minutter)  
-2. **Multi-Agent-System**: Kør den avancerede koordinator med specialiserede agenter (30 minutter)  
-3. **Intelligent Routing**: Test modelrouteren med forskellige forespørgselstyper (30 minutter)  
-4. **Interaktiv Udforskning**: Brug Jupyter-notebooks til at udforske avancerede funktioner (45 minutter)  
-5. **Produktionsimplementering**: Implementér overvågnings- og fejlhåndteringsmønstre (30 minutter)  
-6. **Hybrid Integration**: Konfigurer Azure AI Foundry fallback-scenarier (30 minutter)  
+1. **Opsætning af moderne SDK**: Konfigurer FoundryLocalManager med automatisk tjenesteopdagelse (30 minutter)
+2. **Multiagentsystem**: Kør den avancerede koordinator med specialiserede agenter (30 minutter)
+3. **Intelligent routing**: Test modelrouteren med forskellige typer forespørgsler (30 minutter)
+4. **Interaktiv udforskning**: Brug Jupyter-notesbøgerne til at udforske avancerede funktioner (45 minutter)
+5. **Produktionsimplementering**: Implementer mønstre for overvågning og fejlhåndtering (30 minutter)
+6. **Hybrid integration**: Konfigurer Azure AI Foundry-reservescenarier (30 minutter)
 
-## Tidsallokeringsguide  
 
-For at hjælpe dig med at få mest muligt ud af det udvidede 30-timers kursus (inklusive workshop), er her en foreslået tidsfordeling:  
+## Vejledning til tidsplanlægning
 
-| Aktivitet | Tidsallokering | Beskrivelse |  
-|-----------|----------------|-------------|  
-| Læsning af Kernematerialer | 12 timer | Fokus på de essentielle koncepter i hvert modul |  
-| Praktiske Øvelser | 10 timer | Praktisk implementering af nøgleteknikker (inklusive workshop) |  
-| Selvtest | 3 timer | Test din forståelse gennem spørgsmål og refleksion |  
-| Mini-Projekt | 5 timer | Anvend viden på en lille praktisk implementering |  
+Planlæg tiden ud fra de emner og praktiske opgaver, du vælger. Lageret angiver
+ikke en valideret samlet varighed for kurset og Workshoppen tilsammen.
 
-### Fokusområder baseret på tidsbegrænsning  
+| Aktivitet | Anbefalet fokus |
+|----------|-----------------|
+| Kernemateriale | Læs de moduler, der passer til dine læringsmål. |
+| Praktiske øvelser | Vælg øvelser til de kørselsmiljøer og den hardware, du har til rådighed. |
+| Selvevaluering | Brug spørgsmålene efter hvert afsnit til at kontrollere din forståelse. |
+| Miniprojekt | Anvend et eller flere kursusbegreber i et mindre praktisk projekt. |
 
-**Hvis du kun har 10 timer:**  
-- Fuldfør Modul 0 (Introduktion) og Modulerne 1, 2 og 3 (kerne EdgeAI-koncepter)  
-- Lav mindst én praktisk øvelse pr. modul  
-- Fokusér på at forstå de grundlæggende koncepter frem for implementeringsdetaljer  
+### Vælg et læringsomfang
 
-**Hvis du kan afsætte de fulde 20 timer:**  
-- Fuldfør alle otte moduler (inklusive Introduktion)  
-- Udfør nøglepraktiske øvelser fra hvert modul  
-- Fuldfør ét mini-projekt fra Modul 7  
-- Udforsk mindst 2-3 supplerende ressourcer  
+**Til en kort introduktion:**
+- Læs introduktionen, og vælg de centrale begreber fra modul 01–03.
+- Gennemfør én øvelse, der kan køres i dit tilgængelige miljø.
 
-**Hvis du har mere end 20 timer:**  
-- Fuldfør alle moduler (inklusive Introduktion) med detaljerede øvelser  
-- Byg flere mini-projekter  
-- Udforsk avancerede optimeringsteknikker i Modul 4  
-- Implementér produktionsimplementering fra Modul 5  
+**Til et kursusoverblik:**
+- Arbejd dig gennem læringsmålene i modul 01–08.
+- Vælg praktiske øvelser og et miniprojekt ud fra dine interesser.
 
-## Væsentlige Ressourcer  
+**Til mere dybdegående øvelse:**
+- Gennemfør valgfrie eksempler og notesbøger ud over modulundervisningen.
+- Medtag materialer fra Workshop eller WorkshopForAgentic, hvor det er relevant.
 
-Disse nøje udvalgte ressourcer giver mest værdi for din begrænsede studietid:  
+## Vigtige ressourcer
 
-### Skal-Læses Dokumentation  
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - Det mest effektive værktøj til modeloptimering  
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - Hurtigste måde at implementere SLM'er lokalt  
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Reference for en førende edge-optimeret model  
-- [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) - Intels omfattende optimeringsværktøj  
-- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integreret EdgeAI-udviklingsmiljø  
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows-specifik EdgeAI-udviklingsplatform  
+Disse nøje udvalgte ressourcer giver mest værdi, når du har begrænset studietid:
 
-### Tidsbesparende Værktøjer  
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Hurtig adgang til og implementering af modeller  
-- [Gradio](https://www.gradio.app/docs/interface) - Hurtig UI-udvikling til AI-demos  
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Forenklet modeloptimering  
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Effektiv CPU-inferens  
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Framework til neural netværkskompression  
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Toolkit til implementering af store sprogmodeller  
+### Dokumentation, du bør læse
+- [Kom godt i gang med ONNX Runtime](https://onnxruntime.ai/docs/get-started/with-python.html) - Det mest effektive værktøj til modeloptimering
+- [Hurtig start med Ollama](https://github.com/ollama/ollama#get-started) - Den hurtigste måde at implementere SLM'er lokalt på
+- [Microsoft Phi-modeller](https://ai.azure.com/explore/models?q=phi) - Gennemse det aktuelle Phi-modelkatalog
+- [OpenVINO-dokumentation](https://docs.openvino.ai/2025/index.html) - Intels omfattende optimeringsværktøjssæt
+- [AI Toolkit til VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integreret udviklingsmiljø til EdgeAI
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows-specifik udviklingsplatform til EdgeAI
 
-## Fremgangssporingsskabelon  
+### Tidsbesparende værktøjer
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Hurtig adgang til modeller og implementering
+- [Gradio](https://www.gradio.app/docs/interface) - Hurtig udvikling af brugergrænseflader til AI-demoer
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Forenklet modeloptimering
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Effektiv CPU-inferens
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Komprimeringsrammeværk til neurale netværk
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Værktøjssæt til implementering af store sprogmodeller
 
-Brug denne forenklede skabelon til at spore din læringsfremgang gennem det 20-timers kursus:  
+## Skabelon til fremdriftssporing
 
-| Modul | Afslutningsdato | Timer Brugte | Vigtige Læringspunkter |  
-|-------|-----------------|--------------|------------------------|  
-| Modul 0: Introduktion til EdgeAI | | | |  
-| Modul 1: EdgeAI Grundlæggende | | | |  
-| Modul 2: SLM Grundlag | | | |  
-| Modul 3: SLM Implementering | | | |  
-| Modul 4: Modeloptimering | | | |  
-| Modul 5: SLMOps | | | |  
-| Modul 6: AI Agenter | | | |  
-| Modul 7: Udviklingsværktøjer | | | |  
-| Workshop: Praktisk Læring | | | |  
-| Modul 8: Foundry Local Toolkit | | | |  
-| Praktiske Øvelser | | | |  
-| Mini-Projekt | | | |  
+Brug denne skabelon til at følge din læringsfremgang:
 
-## Mini-Projekt Idéer  
+| Modul | Afslutningsdato | Anvendte timer | Vigtigste pointer |
+|--------|----------------|-------------|---------------|
+| Modul 0: Introduktion til EdgeAI | | | |
+| Modul 1: Grundlæggende EdgeAI | | | |
+| Modul 2: Grundlæggende SLM | | | |
+| Modul 3: Implementering af SLM | | | |
+| Modul 4: Modeloptimering | | | |
+| Modul 5: SLMOps | | | |
+| Modul 6: AI-agenter | | | |
+| Modul 7: Udviklingsværktøjer | | | |
+| Workshop: Praktisk læring | | | |
+| Modul 8: Foundry Local-værktøjssæt | | | |
+| Praktiske øvelser | | | |
+| Miniprojekt | | | |
 
-Overvej at fuldføre et af disse projekter for at øve EdgeAI-koncepter (hver designet til at tage 2-4 timer):  
+## Idéer til miniprojekter
 
-### Begynderprojekter (2-3 timer hver)  
-1. **Edge Tekstassistent**: Skab et simpelt offline tekstfuldførelsesværktøj ved hjælp af en lille sprogmodel  
-2. **Model Sammenligningsdashboard**: Byg en grundlæggende visualisering af performance-metrics på tværs af forskellige SLM'er  
-3. **Optimeringseksperiment**: Mål effekten af forskellige kvantiseringsniveauer på den samme basismodel  
+Overvej at gennemføre et af disse projekter for at øve dig i EdgeAI-begreber (hvert projekt er beregnet til at tage 2-4 timer):
 
-### Mellemprojekter (3-4 timer hver)  
-4. **AI Toolkit Workflow**: Brug VS Code AI Toolkit til at optimere og implementere en model fra start til slut  
-5. **Windows AI Foundry Applikation**: Skab en Windows-app ved hjælp af Phi Silica API og NPU-optimering  
-6. **Cross-Platform Implementering**: Implementer den samme optimerede model på Windows (OpenVINO) og mobil (.NET MAUI)  
-7. **Funktionskaldende Agent**: Byg en AI-agent med funktionskaldskapacitet til edge-scenarier  
+### Begynderprojekter (2-3 timer hver)
+1. **Tekstassistent på kanten**: Opret et enkelt offlineværktøj til tekstfuldførelse ved hjælp af en lille sprogmodel
+2. **Dashboard til sammenligning af modeller**: Lav en enkel visualisering af præstationsmålinger på tværs af forskellige SLM'er
+3. **Optimeringseksperiment**: Mål effekten af forskellige kvantiseringsniveauer på den samme grundmodel
 
-### Avancerede Integrationsprojekter (4-5 timer hver)  
-8. **OpenVINO Optimeringspipeline**: Implementér komplet modeloptimering ved hjælp af NNCF og GenAI-toolkit  
-9. **SLMOps Pipeline**: Implementér en komplet modellivscyklus fra træning til edge-implementering  
-10. **Multi-Model Edge System**: Implementer flere specialiserede modeller, der arbejder sammen på edge-hardware  
-11. **MCP Integrationssystem**: Byg et agentbaseret system ved hjælp af Model Context Protocol til værktøjsinteraktion  
+### Mellemniveauprojekter (3-4 timer hver)
+4. **Arbejdsgang med AI Toolkit**: Brug VS Code AI Toolkit til at optimere og implementere en model fra start til slut
+5. **Windows AI Foundry-program**: Opret en Windows-app ved hjælp af Phi Silica API og NPU-optimering
+6. **Implementering på tværs af platforme**: Implementer den samme optimerede model på Windows (OpenVINO) og mobilenheder (.NET MAUI)
+7. **Agent med funktionskald**: Byg en AI-agent med funktioner til funktionskald til Edge-scenarier
 
-## Referencer  
+### Projekter med avanceret integration (4-5 timer hver)
+8. **Optimeringspipeline til OpenVINO**: Implementer komplet modeloptimering ved hjælp af NNCF og GenAI-værktøjssættet
+9. **SLMOps-pipeline**: Implementer en komplet model-livscyklus fra træning til Edge-implementering
+10. **Edge-system med flere modeller**: Implementer flere specialiserede modeller, der arbejder sammen på Edge-hardware
+11. **MCP-integrationssystem**: Byg et agentsystem, der bruger Model Context Protocol til interaktion med værktøjer
 
-- Microsoft Learn (Foundry Local)  
-  - Oversigt: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/  
-  - Kom i gang: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started  
-  - CLI-reference: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli  
-  - Integrér med inferens-SDK'er: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks  
-  - Åbn WebUI vejledning: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui  
-  - Kompiler Hugging Face-modeller: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models  
-- Azure AI Foundry  
-  - Oversigt: https://learn.microsoft.com/en-us/azure/ai-foundry/  
-  - Agenter (oversigt): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview  
-- Optimerings- og Inferensværktøjer  
-  - Microsoft Olive (docs): https://microsoft.github.io/Olive/  
-  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive  
-  - ONNX Runtime (kom i gang): https://onnxruntime.ai/docs/get-started/with-python.html  
-  - ONNX Runtime Olive integration: https://onnxruntime.ai/docs/performance/olive.html  
-  - OpenVINO (docs): https://docs.openvino.ai/2025/index.html  
-  - Apple MLX (docs): https://ml-explore.github.io/mlx/build/html/index.html  
-- Implementeringsframeworks og Modeller  
-  - Llama.cpp: https://github.com/ggml-ai/llama.cpp  
-  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index  
-  - vLLM (docs): https://docs.vllm.ai/  
-  - Ollama (quick start): https://github.com/ollama/ollama#get-started  
-- Udviklerværktøjer (Windows og VS Code)  
-  - AI Toolkit for VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview  
-  - Windows ML (oversigt): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview  
+## Referencer
 
-## Læringsfællesskab  
+- Microsoft Learn (Foundry Local)
+  - Oversigt: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
+  - Kom godt i gang: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
+  - CLI-reference: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
+  - Integrer med inferens-SDK'er: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Vejledning til Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Kompilér Hugging Face-modeller: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Azure AI Foundry
+  - Oversigt: https://learn.microsoft.com/en-us/azure/ai-foundry/
+  - Agenter (oversigt): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Værktøjer til optimering og inferens
+  - Microsoft Olive (dokumentation): https://microsoft.github.io/Olive/
+  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
+  - ONNX Runtime (kom godt i gang): https://onnxruntime.ai/docs/get-started/with-python.html
+  - ONNX Runtime Olive-integration: https://onnxruntime.ai/docs/performance/olive.html
+  - OpenVINO (dokumentation): https://docs.openvino.ai/2025/index.html
+  - Apple MLX (dokumentation): https://ml-explore.github.io/mlx/build/html/index.html
+- Implementeringsrammeværk og modeller
+  - Llama.cpp: https://github.com/ggml-ai/llama.cpp
+  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
+  - vLLM (dokumentation): https://docs.vllm.ai/
+  - Ollama (hurtig start): https://github.com/ollama/ollama#get-started
+- Udviklerværktøjer (Windows og VS Code)
+  - AI Toolkit til VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - Windows ML (oversigt): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
-Deltag i diskussionen og forbind med andre lærende:  
-- GitHub Diskussioner på [EdgeAI for Beginners repository](https://github.com/microsoft/edgeai-for-beginners/discussions)  
-- [Microsoft Tech Community](https://techcommunity.microsoft.com/)  
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)  
+## Læringsfællesskab
 
-## Konklusion  
+Deltag i diskussionen, og kom i kontakt med andre, der lærer med:
+- GitHub Discussions for [EdgeAI for Beginners-lageret](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- [Microsoft Tech Community](https://techcommunity.microsoft.com/)
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
-EdgeAI repræsenterer grænsen for implementering af kunstig intelligens, der bringer kraftfulde kapaciteter direkte til enheder, samtidig med at kritiske bekymringer om privatliv, latenstid og tilslutning adresseres. Dette 20-timers kursus giver dig den essentielle viden og praktiske færdigheder til straks at begynde at arbejde med EdgeAI-teknologier.  
+## Konklusion
 
-Kurset er bevidst kortfattet og fokuseret på de vigtigste koncepter, så du hurtigt kan opnå værdifuld ekspertise uden en overvældende tidsforpligtelse. Husk, at praktisk øvelse, selv med enkle eksempler, er nøglen til at styrke det, du har lært.  
+EdgeAI bringer AI-funktioner tættere på de enheder og tjenester, der bruger dem. Denne vejledning hjælper dig med at opbygge et grundlag, øve dig med udvalgte eksempler og udforske avancerede emner i dit eget tempo.
 
-God læring!  
+Kurset er bevidst kort og fokuseret på de vigtigste begreber, så du hurtigt kan opnå værdifuld ekspertise uden at skulle bruge uforholdsmæssigt meget tid. Husk, at praktisk øvelse, selv med enkle eksempler, er nøglen til at styrke det, du har lært.
+
+God fornøjelse med læringen!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

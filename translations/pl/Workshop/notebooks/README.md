@@ -1,34 +1,34 @@
-# Notatniki Warsztatowe
+# Notatniki warsztatowe
 
 > **Interaktywne notatniki Jupyter do praktycznej nauki Edge AI**
 >
-> Stopniowe, samodzielne samouczki, które rozwijają się od podstawowych uzupełnień czatu do zaawansowanych systemów wieloagentowych, wykorzystując Microsoft Foundry Local i Small Language Models.
+> Stopniowe, realizowane we własnym tempie samouczki, które prowadzą od podstawowych uzupełnień czatu do zaawansowanych systemów wieloagentowych z użyciem Microsoft Foundry Local i małych modeli językowych.
 
 ---
 
 ## 📖 Wprowadzenie
 
-Witamy w kolekcji **EdgeAI dla Początkujących - Notatniki Warsztatowe**. Te interaktywne notatniki Jupyter oferują praktyczne doświadczenie w nauce, gdzie będziesz pisać, uruchamiać i eksperymentować z kodem Edge AI w czasie rzeczywistym.
+Witamy w kolekcji **notatników warsztatowych EdgeAI dla początkujących** . Te interaktywne notatniki Jupyter zapewniają praktyczną naukę: piszesz, uruchamiasz i testujesz kod Edge AI w czasie rzeczywistym.
 
 ### Dlaczego notatniki Jupyter?
 
-W przeciwieństwie do tradycyjnych samouczków, te notatniki oferują:
+W przeciwieństwie do tradycyjnych samouczków te notatniki oferują:
 
-- **Interaktywną naukę**: Uruchamiaj komórki kodu i natychmiast zobacz wyniki  
-- **Eksperymentowanie**: Modyfikuj parametry i obserwuj zmiany w czasie rzeczywistym  
-- **Dokumentację**: Wyjaśnienia wbudowane w komórki markdown prowadzą Cię przez koncepcje  
-- **Reprodukowalność**: Kompletny działający kod, który możesz wykorzystać ponownie  
-- **Wizualizację**: Wyświetlaj metryki wydajności, osadzenia i wyniki bezpośrednio w notatniku  
+- **Interaktywną naukę**: Uruchamiaj komórki kodu i od razu oglądaj wyniki
+- **Eksperymentowanie**: Modyfikuj parametry i obserwuj zmiany w czasie rzeczywistym
+- **Dokumentację**: Objaśnienia i komórki Markdown w tekście przeprowadzą Cię przez poszczególne zagadnienia
+- **Powtarzalność**: Kompletne, działające przykłady, do których możesz wracać i z których możesz ponownie korzystać
+- **Wizualizację**: Wyświetlaj w tekście metryki wydajności, osadzenia i wyniki
 
 ### Co wyróżnia te notatniki?
 
-Każdy notatnik został zaprojektowany zgodnie z **najlepszymi praktykami produkcyjnymi**:
+Każdy notatnik opracowano zgodnie z **najlepszymi praktykami gotowymi do zastosowania w produkcji**:
 
-✅ **Kompleksowa obsługa błędów** - Łagodne degradacje i informacyjne komunikaty o błędach  
-✅ **Podpowiedzi typów i dokumentacja** - Jasne sygnatury funkcji i docstringi  
-✅ **Monitorowanie wydajności** - Śledzenie użycia tokenów i pomiary opóźnień  
-✅ **Modularny design** - Wzorce wielokrotnego użytku, które możesz dostosować do swoich projektów  
-✅ **Stopniowa złożoność** - Systematyczne budowanie na podstawie poprzednich sesji  
+✅ **Kompleksowa obsługa błędów** — łagodne ograniczanie funkcjonalności i czytelne komunikaty o błędach  
+✅ **Wskazówki typów i dokumentacja** — czytelne sygnatury funkcji i ciągi dokumentacyjne  
+✅ **Monitorowanie wydajności** — śledzenie użycia tokenów i pomiary opóźnień  
+✅ **Modułowa konstrukcja** — wzorce wielokrotnego użytku, które możesz dostosować do swoich projektów  
+✅ **Stopniowo rosnąca złożoność** — systematyczne rozwijanie zagadnień z poprzednich sesji
 
 ---
 
@@ -38,41 +38,41 @@ Każdy notatnik został zaprojektowany zgodnie z **najlepszymi praktykami produk
 
 Pracując z tymi notatnikami, opanujesz:
 
-1. **Zarządzanie lokalnymi usługami AI**
-   - Konfiguracja i zarządzanie usługami Microsoft Foundry Local  
-   - Wybór i ładowanie odpowiednich modeli dla Twojego sprzętu  
-   - Monitorowanie wykorzystania zasobów i optymalizacja wydajności  
-   - Obsługa wykrywania usług i sprawdzania ich stanu  
+1. **Zarządzanie lokalną usługą AI**
+   - Konfigurowanie i zarządzanie usługami Microsoft Foundry Local
+   - Wybieranie i ładowanie modeli odpowiednich dla danego sprzętu
+   - Monitorowanie wykorzystania zasobów i optymalizowanie wydajności
+   - Wykrywanie usług i sprawdzanie ich stanu
 
 2. **Tworzenie aplikacji AI**
-   - Implementacja lokalnych uzupełnień czatu zgodnych z OpenAI  
-   - Budowanie interfejsów strumieniowych dla lepszego doświadczenia użytkownika  
-   - Projektowanie skutecznych promptów dla Small Language Models  
-   - Integracja lokalnych modeli z aplikacjami  
+   - Lokalne wdrażanie uzupełnień czatu zgodnych z OpenAI
+   - Tworzenie interfejsów strumieniowych zapewniających lepsze wrażenia użytkownika
+   - Projektowanie skutecznych promptów dla małych modeli językowych
+   - Integracja modeli lokalnych z aplikacjami
 
-3. **Generacja wspomagana wyszukiwaniem (RAG)**
-   - Tworzenie wyszukiwania semantycznego z osadzeniami wektorowymi  
-   - Ugruntowanie odpowiedzi LLM w dokumentach specyficznych dla domeny  
-   - Ocena jakości RAG za pomocą metryk RAGAS  
-   - Skalowanie od prototypu do produkcji  
+3. **Generowanie wspomagane wyszukiwaniem (RAG)**
+   - Tworzenie wyszukiwania semantycznego z użyciem osadzeń wektorowych
+   - Opieranie odpowiedzi LLM na dokumentach z określonej dziedziny
+   - Ocena jakości RAG za pomocą metryk RAGAS
+   - Skalowanie od prototypu do rozwiązania produkcyjnego
 
 4. **Optymalizacja wydajności**
-   - Systematyczne porównywanie wielu modeli  
-   - Pomiar opóźnień, przepustowości i czasu pierwszego tokena  
-   - Porównanie Small Language Models z Large Language Models  
-   - Wybór optymalnych modeli na podstawie kompromisów wydajności/jakości  
+   - Systematyczne testowanie porównawcze wielu modeli
+   - Pomiar opóźnienia, przepustowości i czasu do pierwszego tokenu
+   - Porównywanie małych modeli językowych z dużymi modelami językowymi
+   - Wybieranie optymalnych modeli na podstawie wydajności/i jakości
 
-5. **Orkiestracja wieloagentowa**
-   - Projektowanie wyspecjalizowanych agentów do różnych zadań  
-   - Implementacja pamięci agentów i zarządzania kontekstem  
-   - Koordynacja wielu agentów w złożonych przepływach pracy  
-   - Budowanie wzorców koordynatorów dla współpracy agentów  
+5. **Orkiestracja wielu agentów**
+   - Projektowanie wyspecjalizowanych agentów do różnych zadań
+   - Implementowanie pamięci agentów i zarządzania kontekstem
+   - Koordynowanie wielu agentów w złożonych przepływach pracy
+   - Tworzenie wzorców koordynatora na potrzeby współpracy agentów
 
-6. **Inteligentne kierowanie modelami**
-   - Implementacja wykrywania intencji i dopasowywania wzorców  
-   - Automatyczne kierowanie zapytań do odpowiednich modeli  
-   - Budowanie wieloetapowych pipeline'ów (plan → wykonanie → poprawa)  
-   - Projektowanie skalowalnych architektur model-as-tools  
+6. **Inteligentne kierowanie do modeli**
+   - Implementowanie wykrywania intencji i dopasowywania wzorców
+   - Automatyczne kierowanie zapytań do odpowiednich modeli
+   - Tworzenie wieloetapowych potoków (planowanie → wykonanie → udoskonalanie)
+   - Projektowanie skalowalnych architektur, w których modele są narzędziami
 
 ---
 
@@ -80,18 +80,18 @@ Pracując z tymi notatnikami, opanujesz:
 
 ### Co zbudujesz
 
-| Notatnik | Rezultat | Demonstrowane umiejętności | Trudność |
-|----------|----------|---------------------------|----------|
-| **Sesja 01** | Aplikacja czatu ze strumieniowaniem | Konfiguracja usług, podstawowe uzupełnienia, UX strumieniowy | ⭐ Początkujący |
-| **Sesja 02 (RAG)** | Pipeline RAG z oceną | Osadzenia, wyszukiwanie semantyczne, metryki jakości | ⭐⭐ Średniozaawansowany |
-| **Sesja 02 (Eval)** | Ocena jakości RAG | Metryki RAGAS, systematyczna ocena | ⭐⭐ Średniozaawansowany |
-| **Sesja 03** | Benchmark wielu modeli | Pomiar wydajności, porównanie modeli | ⭐⭐ Średniozaawansowany |
-| **Sesja 04** | Porównanie SLM vs LLM | Analiza kompromisów, strategie optymalizacji | ⭐⭐⭐ Zaawansowany |
+| Notatnik | Rezultat | Prezentowane umiejętności | Poziom trudności |
+|----------|-------------|---------------------|------------|
+| **Sesja 01** | Aplikacja czatu ze strumieniowaniem | Konfiguracja usługi, podstawowe uzupełnienia, strumieniowy interfejs użytkownika | ⭐ Początkujący |
+| **Sesja 02 (RAG)** | Potok RAG z ewaluacją | Osadzenia, wyszukiwanie semantyczne, metryki jakości | ⭐⭐ Średnio zaawansowany |
+| **Sesja 02 (Ewaluacja)** | Ewaluator jakości RAG | Metryki RAGAS, systematyczna ewaluacja | ⭐⭐ Średnio zaawansowany |
+| **Sesja 03** | Test porównawczy wielu modeli | Pomiar wydajności, porównywanie modeli | ⭐⭐ Średnio zaawansowany |
+| **Sesja 04** | Porównywarka SLM i LLM | Analiza kompromisów, strategie optymalizacji | ⭐⭐⭐ Zaawansowany |
 | **Sesja 05** | Orkiestrator wieloagentowy | Projektowanie agentów, pamięć, koordynacja | ⭐⭐⭐ Zaawansowany |
 | **Sesja 06 (Router)** | Inteligentny system kierowania | Wykrywanie intencji, wybór modelu | ⭐⭐⭐ Zaawansowany |
-| **Sesja 06 (Pipeline)** | Wieloetapowy pipeline | Przepływy plan/wykonanie/poprawa | ⭐⭐⭐ Zaawansowany |
+| **Sesja 06 (Potok)** | Potok wieloetapowy | Planowanie/wykonanie/udoskonalanie przepływów pracy | ⭐⭐⭐ Zaawansowany |
 
-### Postęp kompetencji
+### Rozwój kompetencji
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -106,66 +106,66 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ## 📅 Harmonogram warsztatów
 
-### 🚀 Warsztat półdniowy (3,5 godziny)
+### 🚀 Warsztaty półdniowe (3,5 godziny)
 
-**Idealny dla: Szkolenia zespołowe, hackathony, warsztaty konferencyjne**
+**Idealne dla: szkoleń zespołowych, hackatonów, warsztatów konferencyjnych**
 
-| Czas | Czas trwania | Sesja | Tematy | Aktywności |
-|------|--------------|-------|--------|------------|
+| Godzina | Czas trwania | Sesja | Tematy | Aktywności |
+|------|----------|---------|--------|------------|
 | **0:00** | 30 min | Konfiguracja i wprowadzenie | Konfiguracja środowiska, instalacja Foundry Local | Instalacja zależności, weryfikacja konfiguracji |
-| **0:30** | 30 min | Sesja 01 | Podstawowe uzupełnienia czatu, strumieniowanie | Uruchamianie notatnika, modyfikacja promptów |
-| **1:00** | 45 min | Sesja 02 | Pipeline RAG, osadzenia, ocena | Budowanie systemu RAG, testowanie zapytań |
+| **0:30** | 30 min | Sesja 01 | Podstawowe uzupełnienia czatu, strumieniowanie | Uruchom notatnik, zmodyfikuj prompty |
+| **1:00** | 45 min | Sesja 02 | Potok RAG, osadzenia, ewaluacja | Zbuduj system RAG, przetestuj zapytania |
 | **1:45** | 15 min | Przerwa | ☕ Kawa i pytania | — |
-| **2:00** | 30 min | Sesja 03 | Benchmarkowanie wielu modeli | Porównanie 3+ modeli |
-| **2:30** | 30 min | Sesja 04 | Kompromisy SLM vs LLM | Analiza wydajności/jakości |
-| **3:00** | 30 min | Sesja 05-06 | Systemy wieloagentowe i kierowanie | Eksploracja zaawansowanych wzorców |
+| **2:00** | 30 min | Sesja 03 | Testy porównawcze wielu modeli | Porównaj co najmniej 3 modele |
+| **2:30** | 30 min | Sesja 04 | Kompromisy między SLM a LLM | Analiza wydajności/jakość |
+| **3:00** | 30 min | Sesje 05–06 | Systemy wieloagentowe i kierowanie | Poznaj zaawansowane wzorce |
 
-**Rezultat**: Uczestnicy opuszczają warsztat z 6 działającymi aplikacjami Edge AI i wzorcami kodu gotowymi do produkcji.
+**Rezultat**: Uczestnicy zakończą warsztaty z 6 działającymi aplikacjami Edge AI i wzorcami kodu gotowymi do zastosowania w produkcji.
 
 ---
 
-### 🎓 Warsztat całodniowy (6 godzin)
+### 🎓 Warsztaty całodniowe (6 godzin)
 
-**Idealny dla: Dogłębne szkolenia, bootcampy, kursy uniwersyteckie**
+**Idealne dla: szkoleń pogłębionych, intensywnych kursów, zajęć uniwersyteckich**
 
-| Czas | Czas trwania | Sesja | Tematy | Aktywności |
-|------|--------------|-------|--------|------------|
-| **0:00** | 45 min | Konfiguracja i teoria | Konfiguracja środowiska, podstawy Edge AI | Instalacja, weryfikacja, dyskusja o przypadkach użycia |
-| **0:45** | 45 min | Sesja 01 | Szczegółowe uzupełnienia czatu | Implementacja podstawowych i strumieniowych czatów |
+| Godzina | Czas trwania | Sesja | Tematy | Aktywności |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 min | Konfiguracja i teoria | Konfiguracja środowiska, podstawy Edge AI | Instalacja, weryfikacja, omówienie przypadków użycia |
+| **0:45** | 45 min | Sesja 01 | Szczegółowe omówienie uzupełnień czatu | Implementacja podstawowego czatu i czatu strumieniowego |
 | **1:30** | 30 min | Przerwa | ☕ Kawa i networking | — |
-| **2:00** | 60 min | Sesja 02 (obie) | Pipeline RAG + ocena RAGAS | Budowanie kompletnego systemu RAG |
-| **3:00** | 30 min | Laboratorium praktyczne 1 | Własny RAG dla Twojej domeny | Zastosowanie do własnych dokumentów |
+| **2:00** | 60 min | Sesja 02 (obie) | Potok RAG + ewaluacja RAGAS | Zbuduj kompletny system RAG |
+| **3:00** | 30 min | Laboratorium praktyczne 1 | Dostosuj RAG do swojej dziedziny | Zastosuj go do własnych dokumentów |
 | **3:30** | 30 min | Lunch | 🍽️ | — |
-| **4:00** | 45 min | Sesja 03 | Metodologia benchmarkowania | Systematyczne porównanie modeli |
-| **4:45** | 45 min | Sesja 04 | Strategie optymalizacji | Analiza SLM vs LLM |
-| **5:30** | 60 min | Sesja 05-06 | Zaawansowana orkiestracja | Systemy wieloagentowe, kierowanie |
-| **6:30** | 30 min | Laboratorium praktyczne 2 | Budowanie własnego systemu agentów | Projektowanie własnego orkiestratora |
+| **4:00** | 45 min | Sesja 03 | Metodyka testów porównawczych | Systematyczne porównanie modeli |
+| **4:45** | 45 min | Sesja 04 | Strategie optymalizacji | Analiza SLM i LLM |
+| **5:30** | 60 min | Sesje 05–06 | Zaawansowana orkiestracja | Systemy wieloagentowe, kierowanie |
+| **6:30** | 30 min | Laboratorium praktyczne 2 | Zbuduj własny system agentów | Zaprojektuj własny orkiestrator |
 
-**Rezultat**: Dogłębne zrozumienie wzorców Edge AI oraz 2 projekty własne.
+**Rezultat**: Dogłębne zrozumienie wzorców Edge AI oraz 2 własne projekty.
 
 ---
 
 ### 📚 Nauka we własnym tempie (2 tygodnie)
 
-**Idealna dla: Indywidualnych uczniów, kursów online, samodzielnej nauki**
+**Idealne dla: osób uczących się indywidualnie, kursów online, samodzielnej nauki**
 
 #### Tydzień 1: Podstawy (6 godzin)
 
-| Dzień | Temat | Czas trwania | Notatniki | Zadanie domowe |
-|-------|-------|--------------|-----------|----------------|
-| **Pon** | Konfiguracja i podstawy | 1,5 godz. | Sesja 01 | Modyfikacja promptów, testowanie strumieniowania |
-| **Śr** | Podstawy RAG | 2 godz. | Sesja 02 (obie) | Dodanie własnych dokumentów |
-| **Pt** | Benchmarking | 1,5 godz. | Sesja 03 | Porównanie dodatkowych modeli |
-| **Sob** | Przegląd i praktyka | 1 godz. | Wszystkie z tygodnia 1 | Ukończenie ćwiczeń, debugowanie |
+| Dzień | Zakres | Czas trwania | Notatniki | Praca domowa |
+|-----|-------|----------|-----------|----------|
+| **Pon.** | Konfiguracja i podstawy | 1,5 godz. | Sesja 01 | Zmodyfikuj prompty, przetestuj strumieniowanie |
+| **Śr.** | Podstawy RAG | 2 godz. | Sesja 02 (obie) | Dodaj własne dokumenty |
+| **Pt.** | Testy porównawcze | 1,5 godz. | Sesja 03 | Porównaj dodatkowe modele |
+| **Sob.** | Powtórka i ćwiczenia | 1 godz. | Cały tydzień 1 | Wykonaj ćwiczenia, debuguj |
 
-#### Tydzień 2: Zaawansowane (5 godzin)
+#### Tydzień 2: Zaawansowane zagadnienia (5 godzin)
 
-| Dzień | Temat | Czas trwania | Notatniki | Zadanie domowe |
-|-------|-------|--------------|-----------|----------------|
-| **Pon** | Optymalizacja | 1,5 godz. | Sesja 04 | Dokumentowanie kompromisów |
-| **Śr** | Systemy wieloagentowe | 2 godz. | Sesja 05 | Projektowanie własnych agentów |
-| **Pt** | Inteligentne kierowanie | 1,5 godz. | Sesja 06 (obie) | Budowanie logiki kierowania |
-| **Sob** | Projekt końcowy | 2 godz. | Integracja | Łączenie wielu wzorców |
+| Dzień | Zakres | Czas trwania | Notatniki | Praca domowa |
+|-----|-------|----------|-----------|----------|
+| **Pon.** | Optymalizacja | 1,5 godz. | Sesja 04 | Opisz kompromisy |
+| **Śr.** | Systemy wieloagentowe | 2 godz. | Sesja 05 | Zaprojektuj własnych agentów |
+| **Pt.** | Inteligentne kierowanie | 1,5 godz. | Sesja 06 (obie) | Zbuduj logikę kierowania |
+| **Sob.** | Projekt końcowy | 2 godz. | Integracja | Połącz wiele wzorców |
 
 **Rezultat**: Opanowanie wzorców Edge AI oraz projekt do portfolio.
 
@@ -173,159 +173,175 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ## 📔 Opisy notatników
 
-### 📘 Sesja 01: Podstawy czatu
+### 📘 Sesja 01: Uruchomienie czatu
 **Plik**: `session01_chat_bootstrap.ipynb`  
-**Czas trwania**: 20-30 minut  
+**Czas trwania**: 20–30 minut  
 **Wymagania wstępne**: Brak  
-**Trudność**: ⭐ Początkujący
+**Poziom trudności**: ⭐ Początkujący
 
 **Czego się nauczysz**:
-- Instalacja i konfiguracja Foundry Local Python SDK  
-- Użycie `FoundryLocalManager` do automatycznego wykrywania usług  
-- Implementacja podstawowych uzupełnień czatu zgodnych z API OpenAI  
-- Budowanie odpowiedzi strumieniowych dla lepszego doświadczenia użytkownika  
-- Obsługa błędów i niedostępności usług  
+- Instalować i konfigurować pakiet Foundry Local Python SDK
+- Używać `FoundryLocalManager` do automatycznego wykrywania usług
+- Implementować podstawowe uzupełnienia czatu za pomocą interfejsu API zgodnego z OpenAI
+- Tworzyć strumieniowe odpowiedzi, aby zapewnić lepsze wrażenia użytkownika
+- Sprawnie obsługiwać błędy i niedostępność usługi
 
-**Kluczowe koncepcje**: Zarządzanie usługami, uzupełnienia czatu, strumieniowanie, obsługa błędów  
+**Kluczowe pojęcia**: Zarządzanie usługami, uzupełnienia czatu, strumieniowanie, obsługa błędów
 
-**Co zbudujesz**: Interaktywna aplikacja czatu ze wsparciem strumieniowym  
+**Co zbudujesz**: Interaktywną aplikację czatu z obsługą strumieniowania
 
 ---
 
-### 📗 Sesja 02: Pipeline RAG
+### 📗 Sesja 02: Potok RAG
 **Plik**: `session02_rag_pipeline.ipynb`  
-**Czas trwania**: 30-45 minut  
+**Czas trwania**: 30–45 minut  
 **Wymagania wstępne**: Sesja 01  
-**Trudność**: ⭐⭐ Średniozaawansowany
+**Poziom trudności**: ⭐⭐ Średnio zaawansowany
 
 **Czego się nauczysz**:
-- Implementacja wzorca Retrieval Augmented Generation (RAG)  
-- Tworzenie osadzeń wektorowych za pomocą sentence-transformers  
-- Budowanie wyszukiwania semantycznego z podobieństwem cosinusowym  
-- Ugruntowanie odpowiedzi LLM w dokumentach domenowych  
-- Obsługa opcjonalnych zależności za pomocą import guards  
+- Implementować generowanie wspomagane wyszukiwaniem (RAG) wzorzec
+- Tworzyć osadzenia wektorowe za pomocą sentence-transformers
+- Budować wyszukiwanie semantyczne z podobieństwem cosinusowym
+- Opierać odpowiedzi LLM na dokumentach dotyczących danej dziedziny
+- Obsługiwać opcjonalne zależności za pomocą warunków importu
 
-**Kluczowe koncepcje**: Architektura RAG, osadzenia, wyszukiwanie semantyczne, podobieństwo wektorowe  
+**Kluczowe pojęcia**: Architektura RAG, osadzenia, wyszukiwanie semantyczne, podobieństwo wektorowe
 
-**Co zbudujesz**: System pytań i odpowiedzi oparty na dokumentach  
+**Co zbudujesz**: System odpowiadania na pytania w oparciu o dokumenty
 
 ---
 
-### 📗 Sesja 02: Ocena RAG z RAGAS
+### 📗 Sesja 02: Ewaluacja RAG za pomocą RAGAS
 **Plik**: `session02_rag_eval_ragas.ipynb`  
-**Czas trwania**: 30-45 minut  
-**Wymagania wstępne**: Pipeline RAG z Sesji 02  
-**Trudność**: ⭐⭐ Średniozaawansowany
+**Czas trwania**: 30–45 minut  
+**Wymagania wstępne**: Sesja 02: potok RAG  
+**Poziom trudności**: ⭐⭐ Średnio zaawansowany
 
 **Czego się nauczysz**:
-- Ocena jakości RAG za pomocą standardowych metryk branżowych  
-- Pomiar trafności kontekstu, trafności odpowiedzi, wierności  
-- Użycie frameworka RAGAS do systematycznej oceny  
-- Identyfikacja i naprawa problemów jakości RAG  
-- Tworzenie zestawów danych oceny dla swojej domeny  
+- Oceniać jakość RAG za pomocą standardowych w branży metryk
+- Mierzyć trafność kontekstu, trafność odpowiedzi i wierność
+- Korzystać z frameworka RAGAS do systematycznej ewaluacji
+- Rozpoznawać i naprawiać problemy z jakością RAG
+- Tworzyć zbiory danych ewaluacyjnych dla swojej dziedziny
 
-**Kluczowe koncepcje**: Ocena RAG, metryki RAGAS, pomiar jakości, testowanie systematyczne  
+**Kluczowe pojęcia**: Ewaluacja RAG, metryki RAGAS, pomiar jakości, testowanie systematyczne
 
-**Co zbudujesz**: Framework oceny jakości RAG  
+**Co zbudujesz**: Framework do ewaluacji jakości RAG
 
 ---
 
-### 📙 Sesja 03: Benchmark modeli OSS
+### 📙 Sesja 03: Testy porównawcze modeli OSS
 **Plik**: `session03_benchmark_oss_models.ipynb`  
-**Czas trwania**: 30-45 minut  
+**Czas trwania**: 30–45 minut  
 **Wymagania wstępne**: Sesja 01  
-**Trudność**: ⭐⭐ Średniozaawansowany
+**Poziom trudności**: ⭐⭐ Średnio zaawansowany
 
 **Czego się nauczysz**:
-- Systematyczne benchmarkowanie wielu modeli  
-- Pomiar opóźnień, przepustowości, czasu pierwszego tokena  
-- Implementacja łagodnej degradacji w przypadku awarii modeli  
-- Porównanie wydajności w różnych rodzinach modeli  
-- Wizualizacja i analiza wyników benchmarków  
+- Systematycznie testować porównawczo wiele modeli
+- Mierzyć opóźnienie, przepustowość i czas do pierwszego tokenu
+- Wdrażać łagodne ograniczanie funkcjonalności w przypadku awarii modeli
+- Porównywać wydajność różnych rodzin modeli
+- Wizualizować i analizować wyniki testów porównawczych
 
-**Kluczowe koncepcje**: Benchmarking wydajności, pomiar opóźnień, porównanie modeli, analiza statystyczna  
+**Kluczowe pojęcia**: Testy porównawcze wydajności, pomiar opóźnienia, porównywanie modeli, analiza statystyczna
 
-**Co zbudujesz**: Suite benchmarkowania wielu modeli  
+**Co zbudujesz**: Pakiet do testów porównawczych wielu modeli
 
 ---
 
-### 📙 Sesja 04: Porównanie modeli (SLM vs LLM)
+### 📙 Sesja 04: Porównanie modeli (SLM a LLM)
 **Plik**: `session04_model_compare.ipynb`  
-**Czas trwania**: 30-45 minut  
+**Czas trwania**: 30–45 minut  
 **Wymagania wstępne**: Sesje 01, 03  
-**Trudność**: ⭐⭐⭐ Zaawansowany
+**Poziom trudności**: ⭐⭐⭐ Zaawansowany
 
 **Czego się nauczysz**:
-- Porównanie Small Language Models z Large Language Models  
-- Analiza kompromisów wydajności vs jakości  
-- Pomiar metryk przydatności na krawędzi  
-- Wybór optymalnych modeli dla ograniczeń wdrożeniowych  
-- Dokumentowanie kryteriów decyzji dotyczących wyboru modelu  
+- Porównywać małe modele językowe z dużymi modelami językowymi
+- Analizować kompromisy między wydajnością a jakością
+- Mierzyć metryki przydatności na urządzeniach brzegowych
+- Wybierać optymalne modele z uwzględnieniem ograniczeń wdrożeniowych
+- Dokumentować kryteria wyboru modeli
 
-**Kluczowe koncepcje**: Wybór modelu, analiza kompromisów, strategie optymalizacji, planowanie wdrożenia  
+**Kluczowe pojęcia**: Wybór modelu, analiza kompromisów, strategie optymalizacji, planowanie wdrożenia
 
-**Co zbudujesz**: Framework porównania SLM vs LLM  
+**Co zbudujesz**: Framework do porównywania SLM i LLM
 
 ---
 
 ### 📕 Sesja 05: Orkiestrator wieloagentowy
 **Plik**: `session05_agents_orchestrator.ipynb`  
-**Czas trwania**: 45-60 minut  
-**Wymagania wstępne**: Sesje 01-02  
-**Trudność**: ⭐⭐⭐ Zaawansowany
+**Czas trwania**: 45–60 minut  
+**Wymagania wstępne**: Sesje 01–02  
+**Poziom trudności**: ⭐⭐⭐ Zaawansowany
 
 **Czego się nauczysz**:
-- Projektowanie wyspecjalizowanych agentów do różnych zadań  
-- Implementacja pamięci agentów i zarządzania kontekstem  
-- Budowanie wzorców koordynatorów dla współpracy agentów  
-- Obsługa komunikacji między agentami i przekazywania zadań  
-- Monitorowanie wydajności systemu wieloagentowego  
+- Projektować wyspecjalizowanych agentów do różnych zadań
+- Implementować pamięć agentów i zarządzanie kontekstem
+- Tworzyć wzorce koordynatora na potrzeby współpracy agentów
+- Obsługiwać komunikację i przekazywanie zadań między agentami
+- Monitorować wydajność systemu wieloagentowego
 
-**Kluczowe koncepcje**: Architektura agentów, wzorce koordynatorów, zarządzanie pamięcią, orkiestracja agentów  
+**Kluczowe pojęcia**: Architektura agentów, wzorce koordynatora, zarządzanie pamięcią, orkiestracja agentów
 
-**Co zbudujesz**: System wieloagentowy z koordynatorem i specjalistami  
+**Co zbudujesz**: System wieloagentowy z koordynatorem i wyspecjalizowanymi agentami
 
 ---
 
 ### 📕 Sesja 06: Router modeli
 **Plik**: `session06_models_router.ipynb`  
-**Czas trwania**: 30-45 minut  
+**Czas trwania**: 30–45 minut  
 **Wymagania wstępne**: Sesje 01, 03  
-**Trudność**: ⭐⭐⭐ Zaawansowany
+**Poziom trudności**: ⭐⭐⭐ Zaawansowany
 
 **Czego się nauczysz**:
-- Implementacja wykrywania intencji i dopasowywania wzorców  
-- Budowanie kierowania modeli opartego na słowach kluczowych  
-- Automatyczne kierowanie zapytań do odpowiednich modeli  
-- Konfiguracja rejestrów wielu modeli  
-- Monitorowanie decyzji kierowania i wydajności  
+- Implementować wykrywanie intencji i dopasowywanie wzorców
+- Tworzyć kierowanie do modeli na podstawie słów kluczowych
+- Automatycznie kierować zapytania do odpowiednich modeli
+- Konfigurować rejestry wielu modeli
+- Monitorować decyzje dotyczące kierowania i wydajność
 
-**Kluczowe koncepcje**: Wykrywanie intencji, kierowanie modelami, dopasowywanie wzorców, intelig
-- Projektowanie skalowalnych architektur model-as-tools
+**Kluczowe pojęcia**: Wykrywanie intencji, kierowanie do modeli, dopasowywanie wzorców, inteligentny wybór
 
-**Kluczowe pojęcia**: Architektura pipeline, przetwarzanie wieloetapowe, odzyskiwanie błędów, wzorce skalowalności
-
-**Co zbudujesz**: Wieloetapowy inteligentny pipeline z routingiem
+**Co zbudujesz**: Inteligentny system kierowania do modeli
 
 ---
 
-## 🚀 Pierwsze kroki
+### 📕 Sesja 06: Potok wieloetapowy
+**Plik**: `session06_models_pipeline.ipynb`  
+**Czas trwania**: 30–45 minut  
+**Wymagania wstępne**: Sesje 01, 06: Router  
+**Poziom trudności**: ⭐⭐⭐ Zaawansowany
+
+**Czego się nauczysz**:
+- Tworzyć wieloetapowe potoki AI (planowanie → wykonanie → udoskonalanie)
+- Integrować router na potrzeby inteligentnego wyboru modelu
+- Implementować obsługę błędów i odzyskiwanie działania potoku
+- Monitorować wydajność i etapy potoku
+- Projektować skalowalne architektury, w których modele są narzędziami
+
+**Kluczowe pojęcia**: Architektura potoku, przetwarzanie wieloetapowe, odzyskiwanie po błędach, wzorce skalowalności
+
+**Co zbudujesz**: Inteligentny potok wieloetapowy z kierowaniem
+
+---
+
+## 🚀 Rozpoczęcie pracy
 
 ### Wymagania wstępne
 
 **Wymagania systemowe**:
 - **System operacyjny**: Windows 10/11, macOS 11+ lub Linux (Ubuntu 20.04+)
-- **RAM**: Minimum 8GB, zalecane 16GB+
-- **Dysk**: Co najmniej 10GB wolnego miejsca na modele
-- **Sprzęt**: CPU z AVX2; GPU (CUDA, Qualcomm NPU) opcjonalnie
+- **Pamięć RAM**: minimum 8 GB, zalecane 16 GB lub więcej
+- **Pamięć masowa**: co najmniej 10 GB wolnego miejsca na modele
+- **Sprzęt**: procesor z AVX2; GPU (CUDA, Qualcomm NPU) opcjonalnie
 
 **Wymagania dotyczące oprogramowania**:
-- **Python 3.8+** z pip
+- **Python 3.11+** z pip
 - **Jupyter Notebook** lub **VS Code** z rozszerzeniem Jupyter
-- **Microsoft Foundry Local** zainstalowany i skonfigurowany
-- **Git** (do klonowania repozytorium)
+- **Microsoft Foundry Local** zainstalowane i skonfigurowane
+- **Git** (do sklonowania repozytorium)
 
-### Kroki instalacji
+### Etapy instalacji
 
 #### 1. Zainstaluj Foundry Local
 
@@ -368,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Uruchom Jupyter
@@ -386,80 +402,93 @@ code notebooks/
 
 ### Szybka weryfikacja
 
-Uruchom poniższy kod w komórce Pythona, aby zweryfikować konfigurację:
+Uruchom to w komórce Pythona, aby zweryfikować konfigurację:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Oczekiwany wynik**: Powitanie od lokalnego modelu.
+**Oczekiwany wynik**: Powitanie wygenerowane przez model lokalny.
 
 ---
 
-## 📝 Najlepsze praktyki warsztatowe
+## 📝 Dobre praktyki warsztatowe
 
 ### Dla prowadzących
 
-**Przed warsztatem**:
-- ✅ Wyślij instrukcje instalacji tydzień wcześniej
-- ✅ Przetestuj wszystkie notatniki na docelowym sprzęcie
+**Przed warsztatami**:
+- ✅ Wyślij instrukcje instalacji z tygodniowym wyprzedzeniem
+- ✅ Przetestuj wszystkie notesy na docelowym sprzęcie
 - ✅ Przygotuj przewodnik rozwiązywania typowych problemów
-- ✅ Miej gotowe modele zapasowe (phi-3.5-mini, jeśli phi-4-mini zawiedzie)
+- ✅ Przygotuj modele zapasowe (phi-3.5-mini, jeśli phi-4-mini nie działa)
 - ✅ Utwórz wspólny kanał czatu na pytania
 
-**Podczas warsztatu**:
-- ✅ Rozpocznij od szybkiej weryfikacji środowiska (5 minut)
-- ✅ Udostępniaj zasoby do rozwiązywania problemów natychmiast
-- ✅ Zachęcaj do eksperymentowania i modyfikacji
-- ✅ Planuj przerwy strategicznie (po każdych 2 sesjach)
-- ✅ Miej asystentów dostępnych do pomocy 1-na-1
+**Podczas warsztatów**:
+- ✅ Zacznij od szybkiego sprawdzenia środowiska (5 minut)
+- ✅ Od razu udostępnij zasoby dotyczące rozwiązywania problemów
+- ✅ Zachęcaj do eksperymentowania i wprowadzania modyfikacji
+- ✅ Planuj przerwy z głową (po każdych 2 sesjach)
+- ✅ Zapewnij dostępność asystentów do indywidualnej pomocy
 
-**Po warsztacie**:
-- ✅ Udostępnij kompletne działające notatniki i rozwiązania
-- ✅ Podaj linki do dodatkowych zasobów
-- ✅ Stwórz ankietę z opiniami dla ulepszeń
-- ✅ Zaproponuj godziny konsultacji na pytania uzupełniające
+**Po warsztatach**:
+- ✅ Udostępnij kompletne, działające notesy i rozwiązania
+- ✅ Udostępnij linki do dodatkowych materiałów
+- ✅ Przygotuj ankietę z opiniami, aby usprawnić warsztaty
+- ✅ Zorganizuj dyżury konsultacyjne, by odpowiedzieć na dodatkowe pytania
 
 ### Dla uczestników
 
-**Maksymalizuj naukę**:
-- ✅ Ukończ konfigurację przed rozpoczęciem warsztatu
-- ✅ Uruchamiaj każdą komórkę kodu samodzielnie (nie tylko czytaj)
+**Wykorzystaj naukę jak najlepiej**:
+- ✅ Przygotuj środowisko przed rozpoczęciem warsztatów
+- ✅ Samodzielnie uruchom każdą komórkę kodu (nie ograniczaj się do czytania)
 - ✅ Eksperymentuj z parametrami i promptami
-- ✅ Rób notatki z wniosków i trudności
-- ✅ Zadawaj pytania, gdy utkniesz (inni mogą mieć podobne pytania)
+- ✅ Notuj spostrzeżenia i potencjalne problemy
+- ✅ Zadawaj pytania, gdy napotkasz trudności (inni prawdopodobnie mają to samo pytanie)
 
-**Typowe błędy do uniknięcia**:
-- ❌ Pomijanie kolejności wykonywania komórek (uruchamiaj sekwencyjnie)
-- ❌ Nieczytanie komunikatów o błędach
-- ❌ Pośpiech bez zrozumienia
-- ❌ Ignorowanie wyjaśnień w markdown
-- ❌ Nie zapisywanie zmodyfikowanych notatników
+**Typowe pułapki, których należy unikać**:
+- ❌ Pomijanie kolejności uruchamiania komórek (uruchamiaj je po kolei)
+- ❌ Niedokładne czytanie komunikatów o błędach
+- ❌ Pośpiech i brak zrozumienia
+- ❌ Ignorowanie objaśnień w Markdown
+- ❌ Niezapisywanie zmodyfikowanych notesów
 
-**Porady dotyczące debugowania**:
-1. **Usługa nie działa**: Sprawdź `foundry service status`
-2. **Błędy importu**: Upewnij się, że aktywowane jest wirtualne środowisko
-3. **Model nie znaleziony**: Uruchom `foundry model ls`, aby wyświetlić załadowane modele
-4. **Wolne działanie**: Sprawdź użycie RAM, zamknij inne aplikacje
-5. **Nieoczekiwane wyniki**: Zrestartuj kernel i uruchom wszystkie komórki od góry
+**Wskazówki dotyczące debugowania**:
+1. **Usługa nie działa**: Sprawdź `foundry server status`
+2. **Błędy importu**: Sprawdź, czy środowisko wirtualne jest aktywne
+3. **Nie znaleziono modelu**: Uruchom `foundry model list` aby wyświetlić listę załadowanych modeli
+4. **Niska wydajność**: Sprawdź użycie pamięci RAM i zamknij inne aplikacje
+5. **Nieoczekiwane wyniki**: Uruchom ponownie jądro i wykonaj wszystkie komórki od początku
 
 ---
 
@@ -467,113 +496,115 @@ print(response.choices[0].message.content)
 
 ### Materiały warsztatowe
 
-- **[Główny przewodnik warsztatowy](../Readme.md)** - Przegląd, cele nauki, wyniki kariery
-- **[Przykłady Python](../../../../Workshop/samples)** - Odpowiednie skrypty Python dla każdej sesji
-- **[Przewodniki sesji](../../../../Workshop)** - Szczegółowe przewodniki markdown (Sesja01-06)
+- **[Główny przewodnik warsztatowy](../Readme.md)** - Przegląd, cele nauczania, efekty zawodowe
+- **[Przykłady w Pythonie](../../../../Workshop/samples)** - Odpowiednie skrypty Pythona do każdej sesji
+- **[Przewodniki po sesjach](../../../../Workshop)** - Szczegółowe przewodniki w formacie Markdown (Session01-06)
 - **[Skrypty](../../../../Workshop/scripts)** - Narzędzia do walidacji i testowania
 - **[Rozwiązywanie problemów](./TROUBLESHOOTING.md)** - Typowe problemy i rozwiązania
-- **[Szybki start](./quickstart.md)** - Przewodnik szybkiego startu
+- **[Szybki start](./quickstart.md)** - Skrócony przewodnik dla początkujących
 
 ### Dokumentacja
 
 - **[Dokumentacja Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Oficjalna dokumentacja Microsoft
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Referencja SDK OpenAI
-- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentacja modeli embedding
-- **[RAGAS Framework](https://docs.ragas.io/)** - Metryki oceny RAG
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Dokumentacja referencyjna OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentacja modeli osadzających
+- **[Framework RAGAS](https://docs.ragas.io/)** - Metryki oceny RAG
 
 ### Społeczność
 
-- **[Dyskusje na GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Zadawaj pytania, dziel się projektami
-- **[Discord Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Wsparcie społeczności w czasie rzeczywistym
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Pytania techniczne i odpowiedzi
+- **[Dyskusje na GitHubie](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Zadawaj pytania, dziel się projektami
+- **[Discord Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Bieżące wsparcie społeczności
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Pytania i odpowiedzi techniczne
 
 ---
 
-## 🎯 Rekomendacje ścieżki nauki
+## 🎯 Zalecane ścieżki nauki
 
-### Ścieżka dla początkujących (zacznij tutaj)
+### Ścieżka dla początkujących (Zacznij tutaj)
 
-1. **Sesja 01** - Chat Bootstrap
-2. **Sesja 02** - Pipeline RAG
-3. **Sesja 03** - Benchmark modeli
+1. **Sesja 01** - Uruchomienie czatu
+2. **Sesja 02** - Potok RAG
+3. **Sesja 03** - Testy porównawcze modeli
 
-**Czas**: ~2 godziny | **Skupienie**: Podstawowe wzorce
+**Czas**: ~2 godziny | **Zakres**: Podstawowe wzorce
 
 ---
 
-### Ścieżka średniozaawansowana
+### Ścieżka średnio zaawansowana
 
 1. Ukończ ścieżkę dla początkujących
 2. **Sesja 02** - Ocena RAG
 3. **Sesja 04** - Porównanie modeli
 
-**Czas**: ~4 godziny | **Skupienie**: Jakość i optymalizacja
+**Czas**: ~4 godziny | **Zakres**: Jakość i optymalizacja
 
 ---
 
-### Ścieżka zaawansowana (pełny warsztat)
+### Ścieżka zaawansowana (Całe warsztaty)
 
-1. Ukończ ścieżkę średniozaawansowaną
+1. Ukończ ścieżkę średnio zaawansowaną
 2. **Sesja 05** - Orkiestrator wieloagentowy
 3. **Sesja 06** - Router modeli
-4. **Sesja 06** - Pipeline wieloetapowy
+4. **Sesja 06** - Potok wieloetapowy
 
-**Czas**: ~6 godzin | **Skupienie**: Wzorce produkcyjne
-
----
-
-### Ścieżka projektu niestandardowego
-
-1. Ukończ ścieżkę dla początkujących (Sesje 01-03)
-2. Wybierz JEDNĄ zaawansowaną sesję w zależności od celu:
-   - **Budowanie aplikacji RAG?** → Sesja 02 Ocena
-   - **Optymalizacja wydajności?** → Sesja 04 Porównanie
-   - **Złożone przepływy pracy?** → Sesja 05 Orkiestrator
-   - **Skalowalna architektura?** → Sesja 06 Router + Pipeline
-
-**Czas**: ~3 godziny | **Skupienie**: Umiejętności specyficzne dla projektu
+**Czas**: ~6 godzin | **Zakres**: Wzorce dla środowisk produkcyjnych
 
 ---
 
-## 📊 Metryki sukcesu
+### Ścieżka projektu własnego
 
-Śledź postępy za pomocą tych kamieni milowych:
+1. Ukończ ścieżkę dla początkujących (Sesje 01–03)
+2. Wybierz JEDNĄ zaawansowaną sesję zależnie od celu:
+   - **Tworzenie aplikacji RAG?** → Ocena w sesji 02
+   - **Optymalizacja wydajności?** → Porównanie w sesji 04
+   - **Złożone przepływy pracy?** → Orkiestrator w sesji 05
+   - **Skalowalna architektura?** → Router + potok w sesji 06
 
-- [ ] **Konfiguracja ukończona** - Foundry Local działa, wszystkie zależności zainstalowane
-- [ ] **Pierwszy chat** - Sesja 01 ukończona, działający streaming chat
-- [ ] **Zbudowany RAG** - Sesja 02 ukończona, funkcjonalny system QA dokumentów
-- [ ] **Benchmark modeli** - Sesja 03 ukończona, zebrane dane wydajności
-- [ ] **Analiza kompromisów** - Sesja 04 ukończona, udokumentowane kryteria wyboru modelu
-- [ ] **Orkiestracja agentów** - Sesja 05 ukończona, działający system wieloagentowy
-- [ ] **Routing zaimplementowany** - Sesja 06 ukończona, funkcjonalny inteligentny wybór modelu
-- [ ] **Projekt niestandardowy** - Zastosowanie wzorców warsztatowych do własnego przypadku użycia
+**Czas**: ~3 godziny | **Zakres**: Umiejętności związane z konkretnym projektem
+
+---
+
+## 📊 Miary sukcesu
+
+Śledź postępy, korzystając z tych kamieni milowych:
+
+- [ ] **Konfiguracja gotowa** - Foundry Local działa, wszystkie zależności są zainstalowane
+- [ ] **Pierwszy czat** - Ukończono sesję 01, czat strumieniowy działa
+- [ ] **Utworzono RAG** - Ukończono sesję 02, system pytań i odpowiedzi na podstawie dokumentów działa
+- [ ] **Przetestowano modele** - Ukończono sesję 03, zebrano dane o wydajności
+- [ ] **Przeanalizowano kompromisy** - Ukończono sesję 04, udokumentowano kryteria wyboru modelu
+- [ ] **Skoordynowano agentów** - Ukończono sesję 05, system wieloagentowy działa
+- [ ] **Wdrożono routing** - Ukończono sesję 06, inteligentny wybór modelu działa
+- [ ] **Projekt własny** - Zastosowano wzorce z warsztatów we własnym przypadku użycia
 
 ---
 
 ## 🤝 Współtworzenie
 
-Znalazłeś problem lub masz sugestię? Zapraszamy do współtworzenia!
+Znalazłeś problem lub masz sugestię? Zachęcamy do współtworzenia!
 
-- **Zgłaszanie problemów**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Propozycje ulepszeń**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Przesyłanie PR**: Postępuj zgodnie z [Wytycznymi współtworzenia](../../AGENTS.md)
+- **Zgłoś problem**: [Zgłoszenia w GitHubie](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Zaproponuj ulepszenia**: [Dyskusje na GitHubie](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Prześlij PR-y**: Zapoznaj się z [Wytycznymi dotyczącymi współtworzenia](../../AGENTS.md)
 
 ---
 
 ## 📄 Licencja
 
-Ten warsztat jest częścią repozytorium [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) i jest licencjonowany na podstawie [Licencji MIT](../../../../LICENSE).
+Te warsztaty są częścią repozytorium [EdgeAI dla początkujących](https://github.com/microsoft/edgeai-for-beginners) i są udostępniane na licencji [MIT](../../../../LICENSE).
 
 ---
 
-**Gotowy na budowanie aplikacji Edge AI gotowych do produkcji?**  
-**Rozpocznij od [Sesji 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Gotowy, by tworzyć gotowe do wdrożenia aplikacje Edge AI?**  
+**Zacznij od [Sesja 01: Uruchomienie czatu](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Ostatnia aktualizacja: 8 października 2025 | Wersja warsztatu: 2.0*
+*Ostatnia aktualizacja: 8 października 2025 | Wersja warsztatów: 2.0*
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

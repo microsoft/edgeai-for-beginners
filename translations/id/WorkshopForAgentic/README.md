@@ -43,10 +43,10 @@ Workshop ini mendukung berbagai lingkungan perangkat keras:
 ## Yang Akan Anda Butuhkan
 
 ### Checklist Perangkat Lunak ✅
-- **Python 3.10+** (Bahasa pemrograman Anda)
-- **Ollama** (Menjalankan model AI di mesin Anda)
+- **Python 3.11+** (Bahasa pemrograman Anda)
+- **Ollama** (Menjalankan model AI di komputer Anda)
 - **VS Code** (Editor kode Anda)
-- **Ekstensi Python** (Membuat VS Code lebih pintar)
+- **Python Extension** (Membuat VS Code lebih cerdas)
 - **Git** (Untuk mengambil kode)
 
 ### Pemeriksaan Perangkat Keras 💻
@@ -58,11 +58,11 @@ Workshop ini mendukung berbagai lingkungan perangkat keras:
 
 ### Langkah 1: Upgrade Python
 
-Pastikan Anda memiliki Python 3.10 atau lebih baru:
+Pastikan Anda menggunakan Python 3.11 atau yang lebih baru:
 
 ```bash
 python --version
-# Harus menampilkan Python 3.10.x atau lebih tinggi
+# Should show Python 3.11.x or higher
 ```
 
 Belum ada Python? Dapatkan di [python.org](https://python.org) — gratis!
@@ -107,10 +107,19 @@ Serius, Anda sudah siap bermain AI. Mari buat keajaiban AI!
 Pasang semua dependensi yang diperlukan untuk workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Ini akan menginstal Microsoft Agent Framework dan semua paket yang dibutuhkan. Sambil ngopi ya — setup pertama bisa makan waktu beberapa menit! ☕*
+
+Jalankan perintah ini dari direktori root repositori. Persyaratan menetapkan versi Agent Framework yang kompatibel
+dan rilis Python Ollama; DevUI dan integrasi Ollama adalah paket pratinjau.
+Salin `WorkshopForAgentic/code/.env.example` ke `WorkshopForAgentic/code/.env`
+dan atur `OLLAMA_CHAT_MODEL_ID` ke `qwen3:8b`, yang tercantum di
+[pustaka model Ollama](https://ollama.com/library/qwen3). Contoh penelusuran
+juga memerlukan kunci API Ollama di `OLLAMA_API_KEY`: penelusuran web merupakan layanan yang dihosting
+dan mengirimkan kueri penelusuran ke Ollama, meskipun obrolan berjalan secara lokal.
+Jangan pernah commit kunci Anda. Jalankan server Ollama sebelum menjalankan contoh.
 
 ## Instruksi Workshop
 
@@ -144,6 +153,6 @@ Ketik bug? Ada ide? Buat Issue atau PR! Kami suka suasana komunitas. ✨
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk menghasilkan terjemahan yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi penting, disarankan menggunakan jasa terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau salah tafsir yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

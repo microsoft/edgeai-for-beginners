@@ -1,146 +1,146 @@
-# వర్క్‌షాప్ నోట్‌బుక్స్ - త్వరిత ప్రారంభ గైడ్
+# వర్క్‌షాప్ నోట్‌బుక్‌లు - త్వరిత ప్రారంభ మార్గదర్శిని
 
 ## విషయ సూచిక
 
-- [ముందస్తు అవసరాలు](../../../../Workshop/notebooks)
-- [ప్రాథమిక సెటప్](../../../../Workshop/notebooks)
-- [సెషన్ 04: మోడల్ పోలిక](../../../../Workshop/notebooks)
-- [సెషన్ 05: బహుళ-ఏజెంట్ ఆర్కెస్ట్రేటర్](../../../../Workshop/notebooks)
-- [సెషన్ 06: ఉద్దేశ్య ఆధారిత మోడల్ రౌటింగ్](../../../../Workshop/notebooks)
-- [పరిసర వేరియబుల్స్](../../../../Workshop/notebooks)
-- [సాధారణ ఆదేశాలు](../../../../Workshop/notebooks)
+- [ముందస్తు అవసరాలు](#prerequisites)
+- [ప్రారంభ సెటప్](#initial-setup)
+- [సెషన్ 04: మోడల్‌ల పోలిక](#session-04-model-comparison)
+- [సెషన్ 05: బహుళ-ఏజెంట్ ఆర్కెస్ట్రేటర్](#session-05-multi-agent-orchestrator)
+- [సెషన్ 06: ఉద్దేశ్య-ఆధారిత మోడల్ రూటింగ్](#session-06-intent-based-model-routing)
+- [పర్యావరణ వేరియబుల్స్](#environment-variables)
+- [సాధారణ ఆదేశాలు](#common-commands)
 
 ---
 
 ## ముందస్తు అవసరాలు
 
-### 1. Foundry Local ఇన్‌స్టాల్ చేయండి
+### 1. Foundry Localను ఇన్‌స్టాల్ చేయండి
 
-**విండోస్:**
+**Windows:**
 ```bash
 winget install Microsoft.FoundryLocal
 ```
 
-**మ్యాక్OS:**
+**macOS:**
 ```bash
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**ఇన్‌స్టాలేషన్ నిర్ధారించండి:**
+**ఇన్‌స్టాలేషన్‌ను ధృవీకరించండి:**
 ```bash
 foundry --version
 ```
 
-### 2. Python ఆధారాలు ఇన్‌స్టాల్ చేయండి
+### 2. Python డిపెండెన్సీలను ఇన్‌స్టాల్ చేయండి
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-లేదా విడిగా ఇన్‌స్టాల్ చేయండి:
+లేదా ఒక్కొక్కటిగా ఇన్‌స్టాల్ చేయండి:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## ప్రాథమిక సెటప్
+## ప్రారంభ సెటప్
 
-### Foundry Local సర్వీస్ ప్రారంభించండి
+### Foundry Local సేవను ప్రారంభించండి
 
-**ఏ నోట్‌బుక్ నడపడానికి ముందు అవసరం:**
+**ఏదైనా నోట్‌బుక్‌ను అమలు చేయడానికి ముందు తప్పనిసరి:**
 
 ```bash
-# సేవను ప్రారంభించండి
-foundry service start
+# Start the service
+foundry server start
 
-# ఇది నడుస్తున్నదని నిర్ధారించుకోండి
-foundry service status
+# Verify it's running
+foundry server status
 ```
 
-అంచనా అవుట్‌పుట్:
+ఆశించిన అవుట్‌పుట్:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### మోడల్స్ డౌన్లోడ్ చేసి లోడ్ చేయండి
+### మోడల్‌లను డౌన్‌లోడ్ చేసి లోడ్ చేయండి
 
-నోట్‌బుక్స్ డిఫాల్ట్‌గా ఈ మోడల్స్ ఉపయోగిస్తాయి:
+నోట్‌బుక్‌లు డిఫాల్ట్‌గా ఈ మోడల్‌లను ఉపయోగిస్తాయి:
 
 ```bash
-# మోడల్స్ డౌన్లోడ్ చేయండి (మొదటి సారి మాత్రమే - కొన్ని నిమిషాలు పట్టవచ్చు)
+# Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
-# మోడల్స్‌ను మెమరీలో లోడ్ చేయండి
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+# Load models into memory
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### సెటప్ నిర్ధారించండి
+### సెటప్‌ను ధృవీకరించండి
 
 ```bash
-# లోడ్ చేసిన మోడల్స్ జాబితా
-foundry model ls
+# List loaded models
+foundry model list
 
-# సేవ ఆరోగ్యాన్ని తనిఖీ చేయండి
-curl http://localhost:59959/v1/models
+# Check service health
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## సెషన్ 04: మోడల్ పోలిక
+## సెషన్ 04: మోడల్‌ల పోలిక
 
 ### ఉద్దేశ్యం
-చిన్న భాషా మోడల్స్ (SLM) మరియు పెద్ద భాషా మోడల్స్ (LLM) మధ్య పనితీరు పోల్చండి.
+చిన్న భాషా మోడల్‌ల పనితీరును పోల్చండి (SLM) మరియు పెద్ద భాషా మోడల్‌ల పనితీరును (LLM).
 
 ### త్వరిత సెటప్
 
 ```bash
-# సేవ ప్రారంభించండి (ఇప్పటికే నడుస్తున్నట్లయితే కాదు)
-foundry service start
+# Start service (if not already running)
+foundry server start
 
-# అవసరమైన మోడల్స్ లోడ్ చేయండి
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load required models
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### నోట్‌బుక్ నడపడం
+### నోట్‌బుక్‌ను అమలు చేయడం
 
-1. **తెరవండి** `session04_model_compare.ipynb` VS కోడ్ లేదా జూపిటర్‌లో
-2. **కర్నెల్ రీస్టార్ట్ చేయండి** (Kernel → Restart Kernel)
-3. **అన్ని సెల్స్‌ను** క్రమంగా నడపండి
+1. **తెరవండి** `session04_model_compare.ipynb` VS Code లేదా Jupyterలో
+2. **కెర్నల్‌ను పునఃప్రారంభించండి** (Kernel → Restart Kernel)
+3. **అన్ని సెల్‌లను అమలు చేయండి** క్రమంగా
 
-### ముఖ్య కాన్ఫిగరేషన్
+### ముఖ్యమైన కాన్ఫిగరేషన్
 
-**డిఫాల్ట్ మోడల్స్:**
+**డిఫాల్ట్ మోడల్‌లు:**
 - **SLM:** `phi-4-mini` (~4GB RAM, వేగంగా)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, మెమరీ-ఆప్టిమైజ్డ్)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, మెమరీకి అనుకూలీకరించబడింది)
 
-**పరిసర వేరియబుల్స్ (ఐచ్ఛికం):**
+**పర్యావరణ వేరియబుల్స్ (ఐచ్ఛికం):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### అంచనా అవుట్‌పుట్
+### ఆశించిన అవుట్‌పుట్
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,70 +148,70 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### అనుకూలీకరణ
 
-**వేరే మోడల్స్ ఉపయోగించండి:**
+**వేరే మోడల్‌లను ఉపయోగించండి:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**కస్టమ్ ప్రాంప్ట్:**
+**అనుకూల ప్రాంప్ట్:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### ధృవీకరణ చెక్లిస్ట్
+### ధృవీకరణ తనిఖీ జాబితా
 
-- [ ] సెల్ 12 లో సరైన మోడల్స్ చూపించబడినవి (phi-4-mini, qwen2.5-3b)
-- [ ] సెల్ 12 లో సరైన ఎండ్‌పాయింట్ చూపించబడినది (పోర్ట్ 59959)
-- [ ] సెల్ 16 డయాగ్నోస్టిక్ పాస్ అయింది (✅ సర్వీస్ నడుస్తోంది)
-- [ ] సెల్ 20 ప్రీ-ఫ్లైట్ చెక్ పాస్ అయింది (రెండు మోడల్స్ సరిగ్గా ఉన్నాయి)
-- [ ] సెల్ 22 పోలిక పూర్తయింది లేటెన్సీ విలువలతో
-- [ ] సెల్ 24 ధృవీకరణలో 🎉 అన్ని చెక్స్ పాస్ అయ్యాయి!
+- [ ] సెల్ 12లో సరైన మోడల్‌లు కనిపిస్తాయి (phi-4-mini, qwen2.5-1.5b)
+- [ ] సెల్ 12లో సరైన ఎండ్‌పాయింట్ కనిపిస్తుంది (పోర్ట్ <port>)
+- [ ] సెల్ 16 డయాగ్నస్టిక్ తనిఖీ విజయవంతమవుతుంది (✅ సేవ నడుస్తోంది)
+- [ ] సెల్ 20 ప్రీ-ఫ్లైట్ తనిఖీ విజయవంతమవుతుంది (రెండు మోడల్‌లు సరిగ్గా ఉన్నాయి)
+- [ ] సెల్ 22లో జాప్య విలువలతో పోలిక పూర్తవుతుంది
+- [ ] సెల్ 24 ధృవీకరణలో 🎉 అన్ని తనిఖీలు విజయవంతమయ్యాయని కనిపిస్తుంది!
 
 ### సమయ అంచనా
-- **మొదటి నడుపు:** 5-10 నిమిషాలు (మోడల్ డౌన్లోడ్లు సహా)
-- **తదుపరి నడుపులు:** 1-2 నిమిషాలు
+- **మొదటి రన్:** 5-10 నిమిషాలు (మోడల్‌ల డౌన్‌లోడ్‌తో సహా)
+- **తదుపరి రన్‌లు:** 1-2 నిమిషాలు
 
 ---
 
 ## సెషన్ 05: బహుళ-ఏజెంట్ ఆర్కెస్ట్రేటర్
 
 ### ఉద్దేశ్యం
-Foundry Local SDK ఉపయోగించి బహుళ-ఏజెంట్ సహకారాన్ని ప్రదర్శించండి - ఏజెంట్లు కలిసి మెరుగైన అవుట్‌పుట్‌లను ఉత్పత్తి చేస్తారు.
+Foundry Local SDKను ఉపయోగించి బహుళ ఏజెంట్‌ల సహకారాన్ని ప్రదర్శిస్తుంది - మెరుగుపరచిన అవుట్‌పుట్‌లను రూపొందించడానికి ఏజెంట్‌లు కలిసి పనిచేస్తాయి.
 
 ### త్వరిత సెటప్
 
 ```bash
-# సేవ ప్రారంభించండి
-foundry service start
+# Start service
+foundry server start
 
-# మోడల్స్ లోడ్ చేయండి
-foundry model run phi-4-mini  # ప్రాథమిక మోడల్
-foundry model run qwen2.5-7b  # ఐచ్ఛికం: ఉన్నత నాణ్యత ఎడిటర్
+# Load models
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### నోట్‌బుక్ నడపడం
+### నోట్‌బుక్‌ను అమలు చేయడం
 
 1. **తెరవండి** `session05_agents_orchestrator.ipynb`
-2. **కర్నెల్ రీస్టార్ట్ చేయండి**
-3. **అన్ని సెల్స్‌ను** క్రమంగా నడపండి
+2. **కెర్నల్‌ను పునఃప్రారంభించండి**
+3. **అన్ని సెల్‌లను అమలు చేయండి** క్రమంగా
 
-### ముఖ్య కాన్ఫిగరేషన్
+### ముఖ్యమైన కాన్ఫిగరేషన్
 
-**డిఫాల్ట్ సెటప్ (రెండు ఏజెంట్లకు ఒకే మోడల్):**
+**డిఫాల్ట్ సెటప్ (రెండు ఏజెంట్‌లకు ఒకే మోడల్):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
-EDITOR_ALIAS = 'phi-4-mini'  # అదే మోడల్ ఉపయోగిస్తుంది
+EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**అధునాతన సెటప్ (వేరే మోడల్స్):**
+**అధునాతన సెటప్ (వేర్వేరు మోడల్‌లు):**
 ```python
 import os
-os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # పరిశోధన కోసం వేగంగా
-os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # ఎడిటింగ్ కోసం ఉన్నతమైన నాణ్యత
+os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
+os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # High quality for editing
 ```
 
-### నిర్మాణం
+### ఆర్కిటెక్చర్
 
 ```
 User Question
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### అంచనా అవుట్‌పుట్
+### ఆశించిన అవుట్‌పుట్
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### విస్తరణలు
 
-**మరిన్ని ఏజెంట్లు జోడించండి:**
+**మరిన్ని ఏజెంట్‌లను జోడించండి:**
 ```python
 critic = Agent(
     name='Critic',
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**బ్యాచ్ టెస్టింగ్:**
+**బ్యాచ్ పరీక్ష:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -271,50 +271,50 @@ for q in test_questions:
 ```
 
 ### సమయ అంచనా
-- **మొదటి నడుపు:** 3-5 నిమిషాలు
-- **తదుపరి నడుపులు:** ప్రతి ప్రశ్నకు 1-2 నిమిషాలు
+- **మొదటి రన్:** 3-5 నిమిషాలు
+- **తదుపరి రన్‌లు:** ప్రతి ప్రశ్నకు 1-2 నిమిషాలు
 
 ---
 
-## సెషన్ 06: ఉద్దేశ్య ఆధారిత మోడల్ రౌటింగ్
+## సెషన్ 06: ఉద్దేశ్య-ఆధారిత మోడల్ రూటింగ్
 
 ### ఉద్దేశ్యం
-గుర్తించిన ఉద్దేశ్యంపై ఆధారపడి ప్రాంప్ట్‌లను ప్రత్యేక మోడల్స్‌కు తెలివిగా రౌట్ చేయండి.
+గుర్తించిన ఉద్దేశ్యం ఆధారంగా ప్రాంప్ట్‌లను ప్రత్యేక మోడల్‌లకు తెలివిగా మళ్లిస్తుంది.
 
 ### త్వరిత సెటప్
 
 ```bash
-# సేవ ప్రారంభించండి
-foundry service start
+# Start service
+foundry server start
 
-# అన్ని రౌటింగ్ మోడల్స్‌ను లోడ్ చేయండి (CPU వేరియంట్లు సిఫార్సు చేయబడతాయి)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+# Load all routing models (CPU variants recommended)
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**గమనిక:** సెషన్ 06 డిఫాల్ట్‌గా CPU మోడల్స్ కోసం ఉంటుంది గరిష్ట అనుకూలత కోసం.
+**గమనిక:** గరిష్ట అనుకూలత కోసం సెషన్ 06లో డిఫాల్ట్‌గా CPU మోడల్‌లు ఉపయోగించబడతాయి.
 
-### నోట్‌బుక్ నడపడం
+### నోట్‌బుక్‌ను అమలు చేయడం
 
 1. **తెరవండి** `session06_models_router.ipynb`
-2. **కర్నెల్ రీస్టార్ట్ చేయండి**
-3. **అన్ని సెల్స్‌ను** క్రమంగా నడపండి
+2. **కెర్నల్‌ను పునఃప్రారంభించండి**
+3. **అన్ని సెల్‌లను అమలు చేయండి** క్రమంగా
 
-### ముఖ్య కాన్ఫిగరేషన్
+### ముఖ్యమైన కాన్ఫిగరేషన్
 
-**డిఫాల్ట్ క్యాటలాగ్ (CPU మోడల్స్):**
+**డిఫాల్ట్ కేటలాగ్ (CPU మోడల్‌లు):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**వికల్పం (GPU మోడల్స్):**
+**ప్రత్యామ్నాయం (GPU మోడల్‌లు):**
 ```python
-# మీకు సరిపడిన VRAM (8GB+) ఉంటే సెల్ #6 లో GPU క్యాటలాగ్‌ను అనకమెంట్ చేయండి
+# Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
     'phi-4-mini': {'capabilities':['general','summarize'],'priority':2},
     'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
@@ -324,31 +324,31 @@ CATALOG = {
 
 ### ఉద్దేశ్య గుర్తింపు
 
-రౌటర్ regex నమూనాలను ఉపయోగించి ఉద్దేశ్యాన్ని గుర్తిస్తుంది:
+ఉద్దేశ్యాన్ని గుర్తించడానికి రూటర్ రెజెక్స్ నమూనాలను ఉపయోగిస్తుంది:
 
-| ఉద్దేశ్యం | నమూనా ఉదాహరణలు | రౌట్ చేయబడింది |
+| ఉద్దేశ్యం | నమూనా ఉదాహరణలు | దీనికి మళ్లించబడుతుంది |
 |--------|-----------------|-----------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | మిగతావన్నీ | phi-4-mini-cpu |
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | మిగతావన్నీ | qwen3-0.6b |
 
-### అంచనా అవుట్‌పుట్
+### ఆశించిన అవుట్‌పుట్
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,244 +357,245 @@ Prompt: Categorize this email as urgent or normal
 
 ### అనుకూలీకరణ
 
-**కస్టమ్ ఉద్దేశ్యం జోడించండి:**
+**అనుకూల ఉద్దేశ్యాన్ని జోడించండి:**
 ```python
 import re
 
-# నియమాలకు జోడించండి
+# Add to RULES
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
-# క్యాటలాగ్ చేయడానికి సామర్థ్యం జోడించండి
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+# Add capability to catalog
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**టోకెన్ ట్రాకింగ్ ప్రారంభించండి:**
+**టోకెన్ ట్రాకింగ్‌ను ప్రారంభించండి:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### GPU మోడల్స్‌కు మారడం
+### GPU మోడల్‌లకు మారడం
 
 మీ వద్ద 8GB+ VRAM ఉంటే:
 
-1. **సెల్ #6** లో CPU క్యాటలాగ్‌ను కామెంట్ చేయండి
-2. GPU క్యాటలాగ్‌ను అన్‌కామెంట్ చేయండి
-3. GPU మోడల్స్ లోడ్ చేయండి:
+1. లో **సెల్ #6**, CPU కేటలాగ్‌ను వ్యాఖ్యగా మార్చండి
+2. GPU కేటలాగ్ వ్యాఖ్యను తొలగించండి
+3. GPU మోడల్‌లను లోడ్ చేయండి:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. కర్నెల్ రీస్టార్ట్ చేసి నోట్‌బుక్ మళ్లీ నడపండి
+4. కెర్నల్‌ను పునఃప్రారంభించి నోట్‌బుక్‌ను మళ్లీ అమలు చేయండి
 
 ### సమయ అంచనా
-- **మొదటి నడుపు:** 5-10 నిమిషాలు (మోడల్ లోడింగ్)
-- **తదుపరి నడుపులు:** ప్రతి పరీక్షకు 30-60 సెకన్లు
+- **మొదటి రన్:** 5-10 నిమిషాలు (మోడల్ లోడ్ కావడానికి)
+- **తదుపరి రన్‌లు:** ప్రతి పరీక్షకు 30-60 సెకన్లు
 
 ---
 
-## పరిసర వేరియబుల్స్
+## పర్యావరణ వేరియబుల్స్
 
 ### గ్లోబల్ కాన్ఫిగరేషన్
 
-Jupyter/VS కోడ్ ప్రారంభించే ముందు సెట్ చేయండి:
+Jupyterను ప్రారంభించే ముందు సెట్ చేయండి/VS Code:
 
-**విండోస్ (కమాండ్ ప్రాంప్ట్):**
+**Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
-**విండోస్ (పవర్‌షెల్):**
+**Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
-**మ్యాక్OS/లినక్స్:**
+**macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### నోట్‌బుక్ లో కాన్ఫిగరేషన్
+### నోట్‌బుక్‌లో కాన్ఫిగరేషన్
 
-ఏ నోట్‌బుక్ ప్రారంభంలో సెట్ చేయండి:
+ఏదైనా నోట్‌బుక్ ప్రారంభంలో సెట్ చేయండి:
 
 ```python
 import os
 
-# ఫౌండ్రీ లోకల్ కాన్ఫిగరేషన్
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+# Foundry Local configuration
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
-# మోడల్ ఎంపిక
+# Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
-# ఏజెంట్ మోడల్స్
+# Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
 os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'
 
-# డీబగ్గింగ్
-os.environ['SHOW_USAGE'] = '1'       # టోకెన్ వినియోగం చూపించు
-os.environ['RETRY_ON_FAIL'] = '1'    # రీట్రైలను ప్రారంభించు
-os.environ['RETRY_BACKOFF'] = '2.0'  # రీట్రై ఆలస్యం
+# Debugging
+os.environ['SHOW_USAGE'] = '1'       # Show token usage
+os.environ['RETRY_ON_FAIL'] = '1'    # Enable retries
+os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 ```
 
 ---
 
 ## సాధారణ ఆదేశాలు
 
-### సర్వీస్ నిర్వహణ
+### సేవ నిర్వహణ
 
 ```bash
-# సేవ ప్రారంభించండి
-foundry service start
+# Start service
+foundry server start
 
-# స్థితిని తనిఖీ చేయండి
-foundry service status
+# Check status
+foundry server status
 
-# సేవ నిలిపివేయండి
-foundry service stop
+# Stop service
+foundry server stop
 
-# లాగ్‌లను వీక్షించండి
-foundry service logs
+# View logs
+foundry server logs
 ```
 
 ### మోడల్ నిర్వహణ
 
 ```bash
-# క్యాటలాగ్‌లో అందుబాటులో ఉన్న అన్ని మోడల్స్‌ను జాబితా చేయండి
-foundry model catalog
+# List all available models in catalog
+foundry model list
 
-# లోడ్ చేసిన మోడల్స్‌ను జాబితా చేయండి
-foundry model ls
+# List loaded models
+foundry model list
 
-# ఒక మోడల్‌ను డౌన్లోడ్ చేయండి
+# Download a model
 foundry model download phi-4-mini
 
-# ఒక మోడల్‌ను లోడ్ చేయండి
-foundry model run phi-4-mini
+# Load a model
+foundry run phi-4-mini
 
-# ఒక మోడల్‌ను అన్‌లోడ్ చేయండి
+# Unload a model
 foundry model unload phi-4-mini
 
-# ఒక మోడల్‌ను తొలగించండి
-foundry model remove phi-4-mini
+# Remove a model
+foundry cache remove phi-4-mini
 
-# మోడల్ సమాచారం పొందండి
+# Get model info
 foundry model info phi-4-mini
 ```
 
-### ఎండ్‌పాయింట్ల పరీక్ష
+### ఎండ్‌పాయింట్‌లను పరీక్షించడం
 
 ```bash
-# సేవా ఆరోగ్యాన్ని తనిఖీ చేయండి
-curl http://localhost:59959/health
+# Check service health
+curl http://localhost:<port>/health
 
-# API ద్వారా అందుబాటులో ఉన్న మోడల్స్ జాబితా చేయండి
-curl http://localhost:59959/v1/models
+# List available models via API
+curl http://localhost:<port>/v1/models
 
-# మోడల్ పూర్తి పరీక్షించండి
-curl http://localhost:59959/v1/chat/completions \
+# Test model completion
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### డయాగ్నోస్టిక్ ఆదేశాలు
+### డయాగ్నస్టిక్ ఆదేశాలు
 
 ```bash
-# అన్నింటినీ తనిఖీ చేయండి
+# Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
-# GPU స్థితి (NVIDIA)
+# GPU status (NVIDIA)
 nvidia-smi
 
-# NPU స్థితి (Qualcomm)
+# NPU status (Qualcomm)
 foundry device info
 ```
 
 ---
 
-## ఉత్తమ ఆచారాలు
+## ఉత్తమ పద్ధతులు
 
-### ఏ నోట్‌బుక్ ప్రారంభించే ముందు
+### ఏదైనా నోట్‌బుక్ ప్రారంభించే ముందు
 
-1. **సర్వీస్ నడుస్తుందో లేదో తనిఖీ చేయండి:**
+1. **సేవ నడుస్తోందో లేదో తనిఖీ చేయండి:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **మోడల్స్ లోడ్ అయ్యాయో లేదో నిర్ధారించండి:**
+2. **మోడల్‌లు లోడ్ అయ్యాయో లేదో ధృవీకరించండి:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **మళ్లీ నడపాలంటే నోట్‌బుక్ కర్నెల్ రీస్టార్ట్ చేయండి**
+3. **నోట్‌బుక్ కెర్నల్‌ను పునఃప్రారంభించండి** మళ్లీ అమలు చేస్తుంటే
 
-4. **శుభ్రమైన నడుపు కోసం అన్ని అవుట్‌పుట్‌లను క్లియర్ చేయండి**
+4. **అన్ని అవుట్‌పుట్‌లను క్లియర్ చేయండి** శుభ్రమైన రన్ కోసం
 
 ### వనరుల నిర్వహణ
 
-1. **డిఫాల్ట్‌గా CPU మోడల్స్ ఉపయోగించండి** అనుకూలత కోసం
-2. **8GB+ VRAM ఉంటే GPU మోడల్స్‌కు మారండి**
-3. **నోట్‌బుక్ నడపడానికి ముందు ఇతర GPU అప్లికేషన్లను మూసివేయండి**
-4. **నోట్‌బుక్ సెషన్ల మధ్య సర్వీస్ నడిపించండి**
-5. **టాస్క్ మేనేజర్ / nvidia-smi తో వనరుల వినియోగాన్ని పర్యవేక్షించండి**
+1. **డిఫాల్ట్‌గా CPU మోడల్‌లను ఉపయోగించండి** అనుకూలత కోసం
+2. **GPU మోడల్‌లకు మారండి** మీ వద్ద 8GB+ VRAM ఉంటే మాత్రమే
+3. **ఇతర GPU అప్లికేషన్‌లను మూసివేయండి** అమలు చేయడానికి ముందు
+4. **సేవను నడుస్తూనే ఉంచండి** నోట్‌బుక్ సెషన్‌ల మధ్య
+5. **వనరుల వినియోగాన్ని పర్యవేక్షించండి** Task Managerతో / nvidia-smi
 
-### సమస్య పరిష్కారం
+### లోపాల పరిష్కారం
 
-1. **కోడ్ డీబగ్గింగ్ ముందు ఎప్పుడూ సర్వీస్ తనిఖీ చేయండి**
-2. **పాత కాన్ఫిగరేషన్ కనిపిస్తే కర్నెల్ రీస్టార్ట్ చేయండి**
-3. **ఏ మార్పుల తర్వాత డయాగ్నోస్టిక్ సెల్స్ మళ్లీ నడపండి**
-4. **లోడ్ అయిన మోడల్స్ పేర్లు సరిపోతున్నాయో తనిఖీ చేయండి**
-5. **సర్వీస్ స్థితి సరిపోతున్న ఎండ్‌పాయింట్ పోర్ట్ తనిఖీ చేయండి**
+1. **ఎల్లప్పుడూ ముందుగా సేవను తనిఖీ చేయండి** కోడ్‌లో లోపాలను వెతకడానికి ముందు
+2. **కెర్నల్‌ను పునఃప్రారంభించండి** పాత కాన్ఫిగరేషన్ కనిపిస్తే
+3. **డయాగ్నస్టిక్ సెల్‌లను మళ్లీ అమలు చేయండి** ఏవైనా మార్పుల తర్వాత
+4. **మోడల్ పేర్లను తనిఖీ చేయండి** లోడ్ చేసిన మోడల్‌లతో సరిపోలాలి
+5. **ఎండ్‌పాయింట్ పోర్ట్‌ను ధృవీకరించండి** సేవ స్థితితో సరిపోలాలి
 
 ---
 
-## త్వరిత సూచిక: మోడల్ అలియాసులు
+## త్వరిత సూచన: మోడల్ అలియాస్‌లు
 
-### సాధారణ మోడల్స్
+### సాధారణ మోడల్‌లు
 
-| అలియాస్ | పరిమాణం | ఉత్తమ ఉపయోగం | RAM/VRAM | వేరియంట్లు |
+| అలియాస్ | పరిమాణం | ఉత్తమంగా ఉపయోగపడేది | RAM/VRAM | వేరియంట్‌లు |
 |-------|------|----------|----------|----------|
-| `phi-4-mini` | ~4B | సాధారణ చాట్, సారాంశం | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | కోడ్ జనరేషన్, రిఫాక్టరింగ్ | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | సాధారణ పనులు, సమర్థవంతం | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | వేగవంతమైన, తక్కువ వనరు | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | వర్గీకరణ, కనిష్ట వనరు | 1-2GB | `-cpu`, `-cuda-gpu` |
+| `phi-4-mini` | ~4B | సాధారణ చాట్, సారాంశీకరణ | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | కోడ్ రూపొందించడం, రీఫ్యాక్టరింగ్ | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | సాధారణ పనులు, సమర్థవంతమైనది | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | వేగవంతమైనది, తక్కువ వనరులు | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | వర్గీకరణ, అతి తక్కువ వనరులు | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### వేరియంట్ నామకరణం
+### వేరియంట్ పేరు పెట్టడం
 
-- **బేస్ పేరు** (ఉదా: `phi-4-mini`): మీ హార్డ్‌వేర్‌కు ఉత్తమ వేరియంట్ ఆటో-సెలెక్ట్ చేస్తుంది
-- **`-cpu`**: CPU-ఆప్టిమైజ్డ్, ఎక్కడైనా పనిచేస్తుంది
-- **`-cuda-gpu`**: NVIDIA GPU ఆప్టిమైజ్డ్, 8GB+ VRAM అవసరం
-- **`-npu`**: Qualcomm NPU ఆప్టిమైజ్డ్, NPU డ్రైవర్స్ అవసరం
+- **మూల పేరు** (ఉదా., `phi-4-mini`): మీ హార్డ్‌వేర్‌కు సరిపోయే ఉత్తమ వేరియంట్‌ను స్వయంచాలకంగా ఎంచుకుంటుంది
+- **`-cpu`**: CPUకు అనుకూలీకరించబడింది, ప్రతిచోటా పనిచేస్తుంది
+- **`-cuda-gpu`**: NVIDIA GPUకు అనుకూలీకరించబడింది, 8GB+ VRAM అవసరం
+- **`-npu`**: Qualcomm NPUకు అనుకూలీకరించబడింది, NPU డ్రైవర్‌లు అవసరం
 
-**సిఫార్సు:** బేస్ పేర్లను (సఫిక్స్ లేకుండా) ఉపయోగించి Foundry Local ఉత్తమ వేరియంట్ ఆటో-సెలెక్ట్ చేయనివ్వండి.
+**సిఫార్సు:** మూల పేర్లను ఉపయోగించండి (సఫిక్స్ లేకుండా) ఉత్తమ వేరియంట్‌ను Foundry Local స్వయంచాలకంగా ఎంచుకోనివ్వండి.
 
 ---
 
 ## విజయ సూచికలు
 
-మీరు సిద్ధంగా ఉన్నారు అంటే:
+మీకు ఇవి కనిపిస్తే, మీరు సిద్ధంగా ఉన్నట్టే:
 
-✅ `foundry service status` "running" చూపిస్తుంది  
-✅ `foundry model ls` మీ అవసరమైన మోడల్స్ చూపిస్తుంది  
-✅ సర్వీస్ సరైన ఎండ్‌పాయింట్ వద్ద అందుబాటులో ఉంది  
-✅ హెల్త్ చెక్ 200 OK రిటర్న్ చేస్తుంది  
-✅ నోట్‌బుక్ డయాగ్నోస్టిక్ సెల్స్ పాస్ అయ్యాయి  
+✅ `foundry server status` "running" అని చూపిస్తుంది
+✅ `foundry model list` మీకు అవసరమైన మోడల్‌లను చూపిస్తుంది
+✅ సరైన ఎండ్‌పాయింట్‌లో సేవను చేరుకోవచ్చు
+✅ హెల్త్ చెక్ 200 OKని అందిస్తుంది
+✅ నోట్‌బుక్ డయాగ్నస్టిక్ సెల్‌లు విజయవంతమవుతాయి
 ✅ అవుట్‌పుట్‌లో కనెక్షన్ లోపాలు లేవు
 
 ---
@@ -604,21 +605,21 @@ foundry device info
 ### డాక్యుమెంటేషన్
 - **ప్రధాన రిపాజిటరీ**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI సూచిక**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **సమస్య పరిష్కారం**: ఈ డైరెక్టరీలో `troubleshooting.md` చూడండి
+- **CLI సూచన**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **లోపాల పరిష్కారం**: చూడండి `troubleshooting.md` ఈ డైరెక్టరీలో
 
-### GitHub Issues
+### GitHub సమస్యలు
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**చివరిసారిగా నవీకరించబడింది:** అక్టోబర్ 8, 2025  
-**సంస్కరణ:** వర్క్‌షాప్ నోట్‌బుక్స్ 2.0
+**చివరిగా నవీకరించిన తేదీ:** అక్టోబర్ 8, 2025
+**వెర్షన్:** వర్క్‌షాప్ నోట్‌బుక్‌లు 2.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

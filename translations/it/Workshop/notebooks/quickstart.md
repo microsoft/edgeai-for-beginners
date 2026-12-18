@@ -1,20 +1,20 @@
-# Workshop Notebooks - Guida Rapida
+# Taccuini del workshop - Guida introduttiva
 
 ## Indice
 
-- [Prerequisiti](../../../../Workshop/notebooks)
-- [Configurazione Iniziale](../../../../Workshop/notebooks)
-- [Sessione 04: Confronto Modelli](../../../../Workshop/notebooks)
-- [Sessione 05: Orchestratore Multi-Agente](../../../../Workshop/notebooks)
-- [Sessione 06: Routing Basato su Intent](../../../../Workshop/notebooks)
-- [Variabili d'Ambiente](../../../../Workshop/notebooks)
-- [Comandi Comuni](../../../../Workshop/notebooks)
+- [Prerequisiti](#prerequisites)
+- [Configurazione iniziale](#initial-setup)
+- [Sessione 04: confronto tra modelli](#session-04-model-comparison)
+- [Sessione 05: orchestratore multi-agente](#session-05-multi-agent-orchestrator)
+- [Sessione 06: instradamento dei modelli basato sull'intento](#session-06-intent-based-model-routing)
+- [Variabili di ambiente](#environment-variables)
+- [Comandi comuni](#common-commands)
 
 ---
 
 ## Prerequisiti
 
-### 1. Installare Foundry Local
+### 1. Installa Foundry Local
 
 **Windows:**
 ```bash
@@ -27,120 +27,120 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verifica dell'Installazione:**
+**Verifica dell'installazione:**
 ```bash
 foundry --version
 ```
 
-### 2. Installare le Dipendenze Python
+### 2. Installa le dipendenze Python
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-Oppure installare singolarmente:
+Oppure installale singolarmente:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## Configurazione Iniziale
+## Configurazione iniziale
 
-### Avviare il Servizio Foundry Local
+### Avvia il servizio Foundry Local
 
-**Necessario prima di eseguire qualsiasi notebook:**
+**Obbligatorio prima di eseguire qualsiasi taccuino:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 Output previsto:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Scaricare e Caricare i Modelli
+### Scarica e carica i modelli
 
-I notebook utilizzano questi modelli di default:
+I taccuini usano questi modelli per impostazione predefinita:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Verifica della Configurazione
+### Verifica della configurazione
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Sessione 04: Confronto Modelli
+## Sessione 04: confronto tra modelli
 
-### Scopo
-Confrontare le prestazioni tra Small Language Models (SLM) e Large Language Models (LLM).
+### Obiettivo
+Confronta le prestazioni dei modelli linguistici di piccole dimensioni (SLM) e dei modelli linguistici di grandi dimensioni (LLM).
 
-### Configurazione Rapida
+### Configurazione rapida
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Esecuzione del Notebook
+### Esecuzione del taccuino
 
-1. **Aprire** `session04_model_compare.ipynb` in VS Code o Jupyter
-2. **Riavviare il kernel** (Kernel → Restart Kernel)
-3. **Eseguire tutte le celle** in ordine
+1. **Apri** `session04_model_compare.ipynb` in VS Code o Jupyter
+2. **Riavvia il kernel** (Kernel → Riavvia kernel)
+3. **Esegui tutte le celle** in ordine
 
-### Configurazione Principale
+### Configurazione principale
 
-**Modelli Predefiniti:**
-- **SLM:** `phi-4-mini` (~4GB RAM, più veloce)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, ottimizzato per la memoria)
+**Modelli predefiniti:**
+- **SLM:** `phi-4-mini` (~4 GB di RAM, più veloce)
+- **LLM:** `qwen2.5-1.5b` (~3 GB di RAM, ottimizzato per la memoria)
 
-**Variabili d'Ambiente (opzionali):**
+**Variabili di ambiente (facoltativo):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Output Previsto
+### Output previsto
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,7 +148,7 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### Personalizzazione
 
-**Utilizzare modelli diversi:**
+**Usa modelli diversi:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
@@ -159,52 +159,52 @@ os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Checklist di Validazione
+### Lista di controllo per la convalida
 
-- [ ] La cella 12 mostra i modelli corretti (phi-4-mini, qwen2.5-3b)
-- [ ] La cella 12 mostra l'endpoint corretto (porta 59959)
-- [ ] La cella 16 diagnostica correttamente (✅ Servizio in esecuzione)
-- [ ] La cella 20 pre-flight check supera (entrambi i modelli ok)
-- [ ] La cella 22 completa il confronto con valori di latenza
-- [ ] La cella 24 validazione mostra 🎉 TUTTI I CONTROLLI SUPERATI!
+- [ ] La cella 12 mostra i modelli corretti (phi-4-mini, qwen2.5-1.5b)
+- [ ] La cella 12 mostra l'endpoint corretto (porta <port>)
+- [ ] La diagnostica della cella 16 viene superata (✅ Il servizio è in esecuzione)
+- [ ] Il controllo preliminare della cella 20 viene superato (entrambi i modelli sono ok)
+- [ ] Il confronto della cella 22 termina mostrando i valori di latenza
+- [ ] La convalida della cella 24 mostra 🎉 TUTTI I CONTROLLI SUPERATI!
 
-### Stima del Tempo
+### Tempo stimato
 - **Prima esecuzione:** 5-10 minuti (incluso il download dei modelli)
 - **Esecuzioni successive:** 1-2 minuti
 
 ---
 
-## Sessione 05: Orchestratore Multi-Agente
+## Sessione 05: orchestratore multi-agente
 
-### Scopo
-Dimostrare la collaborazione multi-agente utilizzando Foundry Local SDK - gli agenti lavorano insieme per produrre output raffinati.
+### Obiettivo
+Mostra la collaborazione multi-agente usando Foundry Local SDK: gli agenti lavorano insieme per produrre risultati perfezionati.
 
-### Configurazione Rapida
+### Configurazione rapida
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Esecuzione del Notebook
+### Esecuzione del taccuino
 
-1. **Aprire** `session05_agents_orchestrator.ipynb`
-2. **Riavviare il kernel**
-3. **Eseguire tutte le celle** in ordine
+1. **Apri** `session05_agents_orchestrator.ipynb`
+2. **Riavvia il kernel**
+3. **Esegui tutte le celle** in ordine
 
-### Configurazione Principale
+### Configurazione principale
 
-**Configurazione Predefinita (Stesso Modello per Entrambi gli Agenti):**
+**Configurazione predefinita (Stesso modello per entrambi gli agenti):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Configurazione Avanzata (Modelli Diversi):**
+**Configurazione avanzata (Modelli diversi):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Output Previsto
+### Output previsto
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### Estensioni
 
-**Aggiungere più agenti:**
+**Aggiungi altri agenti:**
 ```python
 critic = Agent(
     name='Critic',
@@ -270,45 +270,45 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Stima del Tempo
+### Tempo stimato
 - **Prima esecuzione:** 3-5 minuti
 - **Esecuzioni successive:** 1-2 minuti per domanda
 
 ---
 
-## Sessione 06: Routing Basato su Intent
+## Sessione 06: instradamento dei modelli basato sull'intento
 
-### Scopo
-Instradare in modo intelligente i prompt verso modelli specializzati in base all'intent rilevato.
+### Obiettivo
+Instrada in modo intelligente i prompt verso modelli specializzati in base all'intento rilevato.
 
-### Configurazione Rapida
+### Configurazione rapida
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Nota:** La Sessione 06 utilizza modelli CPU per massima compatibilità.
+**Nota:** La sessione 06 usa per impostazione predefinita modelli CPU per garantire la massima compatibilità.
 
-### Esecuzione del Notebook
+### Esecuzione del taccuino
 
-1. **Aprire** `session06_models_router.ipynb`
-2. **Riavviare il kernel**
-3. **Eseguire tutte le celle** in ordine
+1. **Apri** `session06_models_router.ipynb`
+2. **Riavvia il kernel**
+3. **Esegui tutte le celle** in ordine
 
-### Configurazione Principale
+### Configurazione principale
 
-**Catalogo Predefinito (Modelli CPU):**
+**Catalogo predefinito (Modelli CPU):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Rilevamento Intent
+### Rilevamento dell'intento
 
-Il router utilizza pattern regex per rilevare l'intent:
+Il router usa espressioni regolari per rilevare l'intento:
 
-| Intent | Esempi di Pattern | Instradato a |
-|--------|-------------------|--------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Tutto il resto | phi-4-mini-cpu |
+| Intento | Esempi di pattern | Instradato a |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Tutto il resto | qwen3-0.6b |
 
-### Output Previsto
+### Output previsto
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### Personalizzazione
 
-**Aggiungere intent personalizzati:**
+**Aggiungi un intento personalizzato:**
 ```python
 import re
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Abilitare il tracciamento dei token:**
+**Abilita il tracciamento dei token:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Passaggio ai Modelli GPU
+### Passaggio ai modelli GPU
 
-Se disponi di 8GB+ di VRAM:
+Se hai almeno 8 GB di VRAM:
 
-1. Nella **Cella #6**, commenta il catalogo CPU
-2. Decommenta il catalogo GPU
+1. In **Cella #6**, commenta il catalogo CPU
+2. Rimuovi il commento dal catalogo GPU
 3. Carica i modelli GPU:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Riavvia il kernel e riesegui il notebook
+4. Riavvia il kernel e riesegui il taccuino
 
-### Stima del Tempo
-- **Prima esecuzione:** 5-10 minuti (caricamento modelli)
+### Tempo stimato
+- **Prima esecuzione:** 5-10 minuti (caricamento dei modelli)
 - **Esecuzioni successive:** 30-60 secondi per test
 
 ---
 
-## Variabili d'Ambiente
+## Variabili di ambiente
 
-### Configurazione Globale
+### Configurazione globale
 
-Impostare prima di avviare Jupyter/VS Code:
+Imposta prima di avviare Jupyter/VS Code:
 
-**Windows (Prompt dei Comandi):**
+**Windows (Prompt dei comandi):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### Configurazione nel Notebook
+### Configurazione nel taccuino
 
-Impostare all'inizio di qualsiasi notebook:
+Imposta all'inizio di qualsiasi taccuino:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,75 +447,76 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## Comandi Comuni
+## Comandi comuni
 
-### Gestione del Servizio
+### Gestione del servizio
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### Gestione dei Modelli
+### Gestione dei modelli
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Test degli Endpoint
+### Test degli endpoint
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### Comandi Diagnostici
+### Comandi diagnostici
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## Migliori Pratiche
+## Procedure consigliate
 
-### Prima di Iniziare Qualsiasi Notebook
+### Prima di avviare qualsiasi taccuino
 
-1. **Verificare che il servizio sia in esecuzione:**
+1. **Controlla che il servizio sia in esecuzione:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Verificare che i modelli siano caricati:**
+2. **Verifica che i modelli siano caricati:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Riavviare il kernel del notebook** se si esegue nuovamente
+3. **Riavvia il kernel del taccuino** se lo esegui di nuovo
 
-4. **Cancellare tutti gli output** per un'esecuzione pulita
+4. **Cancella tutti gli output** per un'esecuzione pulita
 
-### Gestione delle Risorse
+### Gestione delle risorse
 
-1. **Utilizzare modelli CPU di default** per compatibilità
-2. **Passare ai modelli GPU** solo se si dispone di 8GB+ di VRAM
-3. **Chiudere altre applicazioni GPU** prima di eseguire
-4. **Mantenere il servizio in esecuzione** tra le sessioni notebook
-5. **Monitorare l'utilizzo delle risorse** con Task Manager / nvidia-smi
+1. **Usa i modelli CPU per impostazione predefinita** per garantire la compatibilità
+2. **Passa ai modelli GPU** solo se hai almeno 8 GB di VRAM
+3. **Chiudi le altre applicazioni GPU** prima dell'esecuzione
+4. **Mantieni il servizio in esecuzione** tra una sessione del taccuino e l'altra
+5. **Monitora l'utilizzo delle risorse** con Gestione attività / nvidia-smi
 
-### Risoluzione dei Problemi
+### Risoluzione dei problemi
 
-1. **Controllare sempre il servizio prima** di eseguire il debug del codice
-2. **Riavviare il kernel** se si notano configurazioni obsolete
-3. **Rieseguire le celle diagnostiche** dopo eventuali modifiche
-4. **Verificare che i nomi dei modelli** corrispondano a quelli caricati
-5. **Controllare che la porta dell'endpoint** corrisponda allo stato del servizio
+1. **Controlla sempre prima il servizio** prima di eseguire il debug del codice
+2. **Riavvia il kernel** se rilevi una configurazione obsoleta
+3. **Esegui di nuovo le celle diagnostiche** dopo ogni modifica
+4. **Controlla che i nomi dei modelli** corrispondano a quelli caricati
+5. **Verifica che la porta dell'endpoint** corrisponda allo stato del servizio
 
 ---
 
-## Riferimento Rapido: Alias Modelli
+## Riferimento rapido: alias dei modelli
 
-### Modelli Comuni
+### Modelli comuni
 
-| Alias | Dimensione | Ideale per | RAM/VRAM | Varianti |
-|-------|------------|------------|----------|----------|
-| `phi-4-mini` | ~4B | Chat generali, riassunti | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Generazione codice, refactoring | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Attività generali, efficiente | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Veloce, basso consumo | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Classificazione, risorse minime | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Alias | Dimensioni | Ideale per | RAM/VRAM | Varianti |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Chat generica, riepiloghi | 4-6 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | Generazione e refactoring del codice | 3-5 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Attività generiche, efficiente | 3-4 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Veloce, poche risorse | 2-3 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Classificazione, uso minimo di risorse | 1-2 GB | `-cpu`, `-cuda-gpu` |
 
-### Nomenclatura delle Varianti
+### Nomi delle varianti
 
-- **Nome base** (es. `phi-4-mini`): Seleziona automaticamente la variante migliore per il tuo hardware
+- **Nome di base** (ad es., `phi-4-mini`): seleziona automaticamente la variante più adatta al tuo hardware
 - **`-cpu`**: Ottimizzato per CPU, funziona ovunque
-- **`-cuda-gpu`**: Ottimizzato per GPU NVIDIA, richiede 8GB+ di VRAM
-- **`-npu`**: Ottimizzato per NPU Qualcomm, richiede driver NPU
+- **`-cuda-gpu`**: Ottimizzato per GPU NVIDIA, richiede almeno 8 GB di VRAM
+- **`-npu`**: Ottimizzato per NPU Qualcomm, richiede i driver NPU
 
-**Raccomandazione:** Utilizzare i nomi base (senza suffisso) e lasciare che Foundry Local selezioni automaticamente la variante migliore.
-
----
-
-## Indicatori di Successo
-
-Sei pronto quando vedi:
-
-✅ `foundry service status` mostra "running"  
-✅ `foundry model ls` mostra i modelli richiesti  
-✅ Servizio accessibile all'endpoint corretto  
-✅ Health check restituisce 200 OK  
-✅ Celle diagnostiche del notebook superate  
-✅ Nessun errore di connessione nell'output  
+**Consiglio:** Usa i nomi di base (senza suffisso) e lascia che Foundry Local selezioni automaticamente la variante più adatta.
 
 ---
 
-## Ottenere Aiuto
+## Indicatori di esito positivo
+
+La configurazione è pronta quando vedi:
+
+✅ `foundry server status` mostra "running"
+✅ `foundry model list` mostra i modelli richiesti
+✅ Servizio raggiungibile all'endpoint corretto
+✅ Il controllo dello stato restituisce 200 OK
+✅ Le celle diagnostiche del taccuino vengono superate
+✅ Nessun errore di connessione nell'output
+
+---
+
+## Assistenza
 
 ### Documentazione
-- **Repository Principale**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
-- **Riferimento CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md  
-- **Risoluzione Problemi**: Vedi `troubleshooting.md` in questa directory  
+- **Repository principale**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Riferimento CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Risoluzione dei problemi**: Consulta `troubleshooting.md` in questa directory
 
 ### Problemi su GitHub
-- https://github.com/microsoft/Foundry-Local/issues  
-- https://github.com/microsoft/edgeai-for-beginners/issues  
+- https://github.com/microsoft/Foundry-Local/issues
+- https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**Ultimo Aggiornamento:** 8 ottobre 2025  
-**Versione:** Workshop Notebooks 2.0  
+**Ultimo aggiornamento:** 8 ottobre 2025
+**Versione:** Taccuini del workshop 2.0
 
 ---
 
-**Clausola di esclusione della responsabilità**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

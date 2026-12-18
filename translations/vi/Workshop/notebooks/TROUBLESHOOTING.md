@@ -1,41 +1,41 @@
-# Sổ Tay Workshop - Hướng Dẫn Khắc Phục Sự Cố
+# Sổ tay Workshop - Hướng dẫn khắc phục sự cố
 
-## Mục Lục
+## Mục lục
 
-- [Các Vấn Đề Chung và Giải Pháp](../../../../Workshop/notebooks)
-- [Vấn Đề Cụ Thể của Buổi 04](../../../../Workshop/notebooks)
-- [Vấn Đề Cụ Thể của Buổi 05](../../../../Workshop/notebooks)
-- [Vấn Đề Cụ Thể của Buổi 06](../../../../Workshop/notebooks)
-- [Vấn Đề Liên Quan Đến Phần Cứng](../../../../Workshop/notebooks)
-- [Lệnh Chẩn Đoán](../../../../Workshop/notebooks)
-- [Nhận Hỗ Trợ](../../../../Workshop/notebooks)
+- [Các sự cố thường gặp và cách giải quyết](#common-issues-and-solutions)
+- [Các sự cố riêng của Buổi 04](#session-04-specific-issues)
+- [Các sự cố riêng của Buổi 05](#session-05-specific-issues)
+- [Các sự cố riêng của Buổi 06](#session-06-specific-issues)
+- [Các sự cố riêng theo phần cứng](#hardware-specific-issues)
+- [Lệnh chẩn đoán](#diagnostic-commands)
+- [Nhận trợ giúp](#getting-help)
 
 ---
 
-## Các Vấn Đề Chung và Giải Pháp
+## Các sự cố thường gặp và cách giải quyết
 
-### 🔴 CUDA Out of Memory
+### 🔴 Hết bộ nhớ CUDA
 
-**Thông Báo Lỗi:**
+**Thông báo lỗi:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Nguyên Nhân:** GPU không có đủ VRAM để tải mô hình.
+**Nguyên nhân gốc rễ:** GPU không có đủ VRAM để tải mô hình.
 
-**Giải Pháp:**
+**Giải pháp:**
 
-#### Lựa Chọn 1: Sử Dụng Biến Thể CPU (Khuyến Nghị)
+#### Tùy chọn 1: Dùng các phiên bản CPU (Được khuyến nghị)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Lựa Chọn 2: Sử Dụng Mô Hình Nhỏ Hơn trên GPU
+#### Tùy chọn 2: Dùng mô hình nhỏ hơn trên GPU
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,98 +43,98 @@ CATALOG = {
 }
 ```
 
-#### Lựa Chọn 3: Xóa Bộ Nhớ GPU
+#### Tùy chọn 3: Giải phóng bộ nhớ GPU
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Lựa Chọn 4: Tăng Bộ Nhớ GPU (nếu có thể)
-- Đóng các tab trình duyệt, trình chỉnh sửa video, hoặc ứng dụng sử dụng GPU khác
+#### Tùy chọn 4: Tăng bộ nhớ GPU (nếu có thể)
+- Đóng các tab trình duyệt, trình chỉnh sửa video hoặc ứng dụng GPU khác
 - Giảm hiệu ứng hình ảnh của Windows
-- Sử dụng GPU chuyên dụng nếu bạn có cả GPU tích hợp và chuyên dụng
+- Dùng GPU chuyên dụng nếu bạn có cả GPU tích hợp và GPU chuyên dụng
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Lỗi kết nối
 
-**Thông Báo Lỗi:**
+**Thông báo lỗi:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Nguyên Nhân:** Dịch vụ Foundry Local không chạy hoặc không thể truy cập.
+**Nguyên nhân gốc rễ:** Dịch vụ Foundry Local chưa chạy hoặc không thể truy cập.
 
-**Giải Pháp:**
+**Giải pháp:**
 
-#### Bước 1: Kiểm Tra Trạng Thái Dịch Vụ
+#### Bước 1: Kiểm tra trạng thái dịch vụ
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Bước 2: Khởi Động Dịch Vụ Nếu Đã Dừng
+#### Bước 2: Khởi động dịch vụ nếu đang dừng
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Bước 3: Xác Minh Endpoint
+#### Bước 3: Xác minh điểm cuối
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### Bước 4: Tải Các Mô Hình Cần Thiết
+#### Bước 4: Tải các mô hình cần thiết
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Bước 5: Khởi Động Lại Kernel của Notebook
-Sau khi khởi động dịch vụ và tải mô hình, khởi động lại kernel của notebook và chạy lại tất cả các ô.
+#### Bước 5: Khởi động lại kernel notebook
+Sau khi khởi động dịch vụ và tải mô hình, hãy khởi động lại kernel notebook rồi chạy lại tất cả các ô.
 
 ---
 
-### 🔴 Model Not Found in Catalog
+### 🔴 Không tìm thấy mô hình trong danh mục
 
-**Thông Báo Lỗi:**
+**Thông báo lỗi:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Nguyên Nhân:** Mô hình chưa được tải xuống hoặc chưa được tải vào Foundry Local.
+**Nguyên nhân gốc rễ:** Mô hình chưa được tải xuống hoặc nạp vào Foundry Local.
 
-**Giải Pháp:**
+**Giải pháp:**
 
-#### Lựa Chọn 1: Tải Xuống và Tải Mô Hình
+#### Tùy chọn 1: Tải xuống và nạp mô hình
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Lựa Chọn 2: Sử Dụng Chế Độ Tự Động Chọn
-Cập nhật CATALOG để sử dụng tên mô hình cơ bản (không có hậu tố `-cpu`):
+#### Tùy chọn 2: Dùng chế độ tự động chọn
+Cập nhật CATALOG để dùng tên mô hình cơ sở (mà không có `-cpu` hậu tố):
 
 ```python
 CATALOG = {
@@ -144,191 +144,192 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK sẽ tự động chọn biến thể tốt nhất (CPU, GPU, hoặc NPU) cho phần cứng của bạn.
+Foundry Local SDK sẽ tự động chọn biến thể phù hợp nhất (CPU, GPU hoặc NPU) với phần cứng của bạn.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Failed Loading Model
+### 🔴 HttpResponseError: 500 - Tải mô hình không thành công
 
-**Thông Báo Lỗi:**
+**Thông báo lỗi:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Nguyên Nhân:** Tệp mô hình bị hỏng hoặc không tương thích với phần cứng.
+**Nguyên nhân gốc rễ:** Tệp mô hình bị hỏng hoặc không tương thích với phần cứng.
 
-**Giải Pháp:**
+**Giải pháp:**
 
-#### Tải Lại Mô Hình
+#### Tải lại mô hình
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### Sử Dụng Biến Thể Khác
+#### Dùng biến thể khác
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: Không tìm thấy mô-đun
 
-**Thông Báo Lỗi:**
+**Thông báo lỗi:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Nguyên Nhân:** Gói foundry-local-sdk chưa được cài đặt.
+**Nguyên nhân gốc rễ:** Gói foundry-local-sdk chưa được cài đặt.
 
-**Giải Pháp:**
+**Giải pháp:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Yêu Cầu Đầu Tiên Chậm
+### � Yêu cầu đầu tiên chậm
 
-**Triệu Chứng:** Lần hoàn thành đầu tiên mất hơn 30 giây, các yêu cầu sau đó nhanh hơn.
+**Triệu chứng:** Lần tạo nội dung đầu tiên mất hơn 30 giây, các lần sau nhanh.
 
-**Nguyên Nhân:** Đây là hành vi bình thường - dịch vụ đang tải mô hình vào bộ nhớ trong lần yêu cầu đầu tiên.
+**Nguyên nhân gốc rễ:** Đây là hành vi bình thường - dịch vụ đang tải mô hình vào bộ nhớ ở yêu cầu đầu tiên.
 
-**Giải Pháp:**
+**Giải pháp:**
 
-#### Tải Trước Mô Hình
+#### Nạp sẵn mô hình
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Giữ Dịch Vụ Chạy
+#### Để dịch vụ luôn chạy
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Vấn Đề Cụ Thể của Buổi 04
+## Các sự cố riêng của Buổi 04
 
-### Cấu Hình Cổng Sai
+### Cấu hình cổng không chính xác
 
-**Vấn Đề:** Notebook kết nối với cổng sai (55769 vs 59959 vs 57127)
+**Sự cố:** Notebook đang dùng điểm cuối cũ hoặc không chính xác.
 
-**Giải Pháp:**
+**Giải pháp:**
 
-1. Kiểm tra cổng mà Foundry Local đang sử dụng:
+1. Kiểm tra điểm cuối mà Foundry Local đang sử dụng:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
 2. Cập nhật Ô 10 trong notebook:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
 3. Khởi động lại kernel và chạy lại các ô 6, 8, 10, 12, 16, 20, 22
 
 ---
 
-### Chọn Sai Mô Hình
+### Chọn sai mô hình
 
-**Vấn Đề:** Notebook hiển thị gpt-oss-20b hoặc qwen2.5-7b thay vì qwen2.5-3b
+**Sự cố:** Notebook hiển thị gpt-oss-20b hoặc qwen2.5-7b thay vì qwen2.5-1.5b
 
-**Giải Pháp:**
+**Giải pháp:**
 
-1. Khởi động lại kernel của notebook (xóa trạng thái biến cũ)
-2. Chạy lại Ô 10 (Đặt Bí Danh Mô Hình)
-3. Chạy lại Ô 12 (Hiển Thị Cấu Hình)
-4. **Xác Minh:** Ô 12 phải hiển thị `LLM Model: qwen2.5-3b`
+1. Khởi động lại kernel notebook (xóa trạng thái biến cũ)
+2. Chạy lại Ô 10 (Đặt bí danh mô hình)
+3. Chạy lại Ô 12 (Hiển thị cấu hình)
+4. **Xác minh:** Ô 12 sẽ hiển thị `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Ô Chẩn Đoán Không Hoạt Động
+### Ô chẩn đoán không hoạt động
 
-**Vấn Đề:** Ô 16 hiển thị "❌ Foundry Local service not found!"
+**Sự cố:** Ô 16 hiển thị "❌ Không tìm thấy dịch vụ Foundry Local!"
 
-**Giải Pháp:**
+**Giải pháp:**
 
 1. Xác minh dịch vụ đang chạy:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. Kiểm tra endpoint thủ công:
+2. Kiểm tra điểm cuối theo cách thủ công:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. Nếu curl hoạt động nhưng notebook không:
-   - Khởi động lại kernel của notebook
+3. Nếu curl hoạt động nhưng notebook không hoạt động:
+   - Khởi động lại kernel notebook
    - Chạy lại các ô theo thứ tự: 6, 8, 10, 12, 14, 16
 
 4. Nếu curl không hoạt động:
-   - Khởi động dịch vụ: `foundry service start`
-   - Tải mô hình: `foundry model run phi-4-mini` và `foundry model run qwen2.5-3b`
+   - Khởi động dịch vụ: `foundry server start`
+   - Tải mô hình: `foundry run phi-4-mini` và `foundry run qwen2.5-1.5b`
 
 ---
 
-### Kiểm Tra Trước Khi Chạy Không Thành Công
+### Kiểm tra trước khi chạy không thành công
 
-**Vấn Đề:** Ô 20 hiển thị lỗi kết nối mặc dù chẩn đoán đã thành công
+**Sự cố:** Ô 20 hiển thị lỗi kết nối dù bước chẩn đoán đã đạt
 
-**Giải Pháp:**
+**Giải pháp:**
 
-1. Kiểm tra các mô hình đã được tải:
+1. Kiểm tra các mô hình đã được nạp:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
 2. Nếu thiếu mô hình:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Chạy lại Ô 20 sau khi các mô hình đã được tải
+3. Chạy lại Ô 20 sau khi đã nạp mô hình
 
 ---
 
-### So Sánh Thất Bại với Giá Trị None
+### So sánh không thành công với các giá trị None
 
-**Vấn Đề:** Ô 22 hoàn thành nhưng hiển thị độ trễ là None
+**Sự cố:** Ô 22 chạy xong nhưng độ trễ hiển thị là None
 
-**Giải Pháp:**
+**Giải pháp:**
 
-1. Kiểm tra rằng kiểm tra trước đã thành công (Ô 20)
-2. Chạy lại Ô 22 - các mô hình có thể cần khởi động trong lần yêu cầu đầu tiên
-3. Xác minh cả hai mô hình đã được tải: `foundry model ls`
+1. Trước tiên, kiểm tra bước kiểm tra trước khi chạy đã đạt (Ô 20)
+2. Chạy lại Ô 22 - các mô hình có thể cần làm nóng ở yêu cầu đầu tiên
+3. Xác minh cả hai mô hình đã được nạp: `foundry model list`
 
 ---
 
-## Vấn Đề Cụ Thể của Buổi 05
+## Các sự cố riêng của Buổi 05
 
-### Agent Sử Dụng Sai Mô Hình
+### Tác tử dùng sai mô hình
 
-**Vấn Đề:** Agent không sử dụng mô hình mong đợi
+**Sự cố:** Tác tử không dùng mô hình như mong đợi
 
-**Giải Pháp:**
+**Giải pháp:**
 
 Xác minh cấu hình:
 ```python
@@ -341,29 +342,29 @@ Khởi động lại kernel nếu mô hình không chính xác.
 
 ---
 
-### Tràn Bộ Nhớ Ngữ Cảnh
+### Tràn ngữ cảnh bộ nhớ
 
-**Vấn Đề:** Phản hồi của agent giảm chất lượng theo thời gian
+**Sự cố:** Phản hồi của tác tử giảm chất lượng theo thời gian
 
-**Giải Pháp:** Đã được xử lý tự động - các agent chỉ giữ lại 6 tin nhắn cuối trong bộ nhớ.
+**Giải pháp:** Đã được xử lý tự động - tác tử chỉ giữ 6 tin nhắn gần nhất trong bộ nhớ.
 
 ---
 
-## Vấn Đề Cụ Thể của Buổi 06
+## Các sự cố riêng của Buổi 06
 
-### Nhầm Lẫn Giữa Mô Hình CPU và GPU
+### Nhầm lẫn giữa mô hình CPU và GPU
 
-**Vấn Đề:** Gặp lỗi CUDA khi sử dụng cấu hình mặc định
+**Sự cố:** Gặp lỗi CUDA khi dùng cấu hình mặc định
 
-**Giải Pháp:** Cấu hình mặc định hiện sử dụng mô hình CPU. Nếu bạn gặp lỗi CUDA:
+**Giải pháp:** Cấu hình mặc định hiện dùng mô hình CPU. Nếu bạn gặp lỗi CUDA:
 
-1. Xác minh bạn đang sử dụng catalog CPU mặc định:
+1. Xác minh bạn đang dùng danh mục CPU mặc định:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -371,13 +372,13 @@ CATALOG = {
 
 ---
 
-### Phát Hiện Ý Định Không Hoạt Động
+### Phát hiện ý định không hoạt động
 
-**Vấn Đề:** Các prompt được chuyển hướng đến mô hình sai
+**Sự cố:** Lời nhắc được chuyển đến sai mô hình
 
-**Giải Pháp:**
+**Giải pháp:**
 
-Kiểm tra phát hiện ý định:
+Kiểm tra tính năng phát hiện ý định:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
@@ -385,62 +386,62 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Cập nhật RULES nếu cần điều chỉnh mẫu.
+Cập nhật RULES nếu cần điều chỉnh các mẫu.
 
 ---
 
-## Vấn Đề Liên Quan Đến Phần Cứng
+## Các sự cố riêng theo phần cứng
 
 ### GPU NVIDIA
 
-**Kiểm Tra Trạng Thái GPU:**
+**Kiểm tra trạng thái GPU:**
 ```bash
 nvidia-smi
 ```
 
-**Các Vấn Đề Thường Gặp:**
-- **Driver lỗi thời**: Cập nhật driver NVIDIA
-- **Không khớp phiên bản CUDA**: Cài đặt lại Foundry Local
+**Các sự cố thường gặp:**
+- **Trình điều khiển đã cũ**: Cập nhật trình điều khiển NVIDIA
+- **Phiên bản CUDA không khớp**: Cài đặt lại Foundry Local
 - **Bộ nhớ GPU bị phân mảnh**: Khởi động lại hệ thống
 
-### Qualcomm NPU
+### NPU Qualcomm
 
-**Kiểm Tra Trạng Thái NPU:**
+**Kiểm tra trạng thái NPU:**
 ```bash
 foundry device info
 ```
 
-**Các Vấn Đề Thường Gặp:**
-- **Driver NPU chưa được cài đặt**: Cài đặt driver Qualcomm NPU
-- **Không có biến thể NPU**: Sử dụng biến thể CPU
+**Các sự cố thường gặp:**
+- **Chưa cài đặt trình điều khiển NPU**: Cài đặt trình điều khiển NPU Qualcomm
+- **Không có biến thể NPU**: Dùng biến thể CPU
 - **Phiên bản Windows quá cũ**: Cập nhật lên Windows 11 mới nhất
 
-### Hệ Thống Chỉ Dùng CPU
+### Hệ thống chỉ có CPU
 
-**Mô Hình Khuyến Nghị:**
+**Mô hình được khuyến nghị:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**Mẹo Tăng Hiệu Suất:**
-- Sử dụng mô hình nhỏ nhất
+**Mẹo cải thiện hiệu năng:**
+- Dùng mô hình nhỏ nhất
 - Giảm max_tokens
-- Kiên nhẫn với yêu cầu đầu tiên
+- Kiên nhẫn hơn với yêu cầu đầu tiên
 
 ---
 
-## Lệnh Chẩn Đoán
+## Lệnh chẩn đoán
 
-### Kiểm Tra Tất Cả
+### Kiểm tra mọi thứ
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### Trong Python
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,94 +475,96 @@ except Exception as e:
 
 ---
 
-## Nhận Hỗ Trợ
+## Nhận trợ giúp
 
-### 1. Kiểm Tra Nhật Ký
+### 1. Kiểm tra nhật ký
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. Vấn Đề trên GitHub
-- Tìm kiếm các vấn đề hiện có: https://github.com/microsoft/Foundry-Local/issues
-- Tạo vấn đề mới với:
-  - Thông báo lỗi (toàn bộ nội dung)
-  - Kết quả của `foundry service status`
+### 2. Vấn đề trên GitHub
+- Tìm các vấn đề hiện có: https://github.com/microsoft/Foundry-Local/issues
+- Tạo vấn đề mới kèm theo:
+  - Thông báo lỗi (toàn bộ văn bản)
+  - Kết quả của `foundry server status`
   - Kết quả của `foundry --version`
-  - Thông tin GPU/NPU (nvidia-smi, v.v.)
-  - Các bước để tái hiện vấn đề
+  - GPU/thông tin NPU (nvidia-smi, v.v.)
+  - Các bước tái hiện
 
-### 3. Tài Liệu
-- **Kho Chính:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Tham Khảo CLI:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Khắc Phục Sự Cố:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+### 3. Tài liệu
+- **Kho lưu trữ chính**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Tài liệu tham khảo CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Khắc phục sự cố**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Danh Sách Kiểm Tra Sửa Lỗi Nhanh
+## Danh sách kiểm tra cách khắc phục nhanh
 
-Khi gặp sự cố, hãy thử các bước sau theo thứ tự:
+Khi gặp sự cố, hãy thử lần lượt các bước sau:
 
-- [ ] Kiểm tra dịch vụ đang chạy: `foundry service status`
-- [ ] Khởi động lại dịch vụ: `foundry service stop && foundry service start`
-- [ ] Xác minh mô hình tồn tại: `foundry model ls | grep phi-4-mini`
-- [ ] Tải các mô hình cần thiết: `foundry model run phi-4-mini`
+- [ ] Kiểm tra dịch vụ đang chạy: `foundry server status`
+- [ ] Khởi động lại dịch vụ: `foundry server stop && foundry server start`
+- [ ] Xác minh mô hình tồn tại: `foundry model list | grep phi-4-mini`
+- [ ] Tải các mô hình cần thiết: `foundry run phi-4-mini`
 - [ ] Kiểm tra bộ nhớ GPU: `nvidia-smi` (nếu dùng NVIDIA)
-- [ ] Thử biến thể CPU: Sử dụng `phi-4-mini-cpu` thay vì `phi-4-mini`
-- [ ] Khởi động lại kernel của notebook
-- [ ] Xóa đầu ra của notebook và chạy lại tất cả các ô
-- [ ] Cài đặt lại SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
+- [ ] Dùng bí danh cơ sở có hỗ trợ CPU, chẳng hạn như `qwen3-0.6b`; để danh mục tự chọn biến thể
+- [ ] Khởi động lại kernel notebook
+- [ ] Xóa đầu ra notebook và chạy lại tất cả các ô
+- [ ] Cài đặt lại SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
 - [ ] Khởi động lại hệ thống (biện pháp cuối cùng)
 
 ---
 
-## Mẹo Phòng Ngừa
+## Mẹo phòng tránh
 
-### Thực Hành Tốt Nhất
+### Các phương pháp tốt nhất
 
 1. **Luôn kiểm tra dịch vụ trước:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Sử dụng biến thể CPU theo mặc định:**
+2. **Mặc định dùng các biến thể CPU:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Tải trước mô hình trước khi chạy notebook:**
+3. **Nạp sẵn mô hình trước khi chạy notebook:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Giữ dịch vụ chạy:**
-   - Không dừng/khởi động lại dịch vụ không cần thiết
-   - Để dịch vụ chạy nền giữa các buổi làm việc
+4. **Để dịch vụ luôn chạy:**
+   - Không dừng rồi/khởi động dịch vụ khi không cần thiết
+   - Để dịch vụ chạy nền giữa các phiên làm việc
 
-5. **Giám sát tài nguyên:**
+5. **Theo dõi tài nguyên:**
    - Kiểm tra bộ nhớ GPU trước khi chạy
    - Đóng các ứng dụng GPU không cần thiết
-   - Sử dụng Task Manager / nvidia-smi
+   - Dùng Trình quản lý tác vụ / nvidia-smi
 
 6. **Cập nhật thường xuyên:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**Cập Nhật Lần Cuối:** Ngày 8 tháng 10 năm 2025
+**Cập nhật lần cuối:** Ngày 8 tháng 10 năm 2025
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

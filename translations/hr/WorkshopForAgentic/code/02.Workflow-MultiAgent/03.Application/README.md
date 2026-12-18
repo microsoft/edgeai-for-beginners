@@ -10,22 +10,21 @@ python podcast_app.py
 
 ## Radni tijek
 
-1. **Dobrodošlica** - Aplikacija pozdravlja korisnika
+1. **Dobro došli** - Aplikacija pozdravlja korisnika
 2. **Unos teme** - Korisnik unosi temu za podcast
-3. **Agent za pretraživanje** - Traži relevantne informacije
-4. **Agent za generiranje skripte** - Stvara podcast skriptu
-5. **Pregled** - Korisnik pregledava i odobrava/odbacuje skriptu
-6. **Spremanje** - Odobrena skripta se sprema u `podcast.md`
+3. **Agent za pretraživanje** - Pretražuje relevantne informacije
+4. **Agent za generiranje skripte** - Stvara skriptu za podcast
+5. **Pregled** - Korisnik pregledava i odobrava/- odbacuje skriptu
+6. **Spremanje** - Odobrena skripta sprema se u `podcast.txt`
 
 ## Zahtjevi
 
-- Python 3.12+
-- agent_framework
-- Sve ovisnosti iz 02.WorkflowDevUI
+- Python 3.11+ i paketi u `code/Installations/requirements.txt`
+- Model Ollama i konfiguracija okruženja opisani u README-u radionice
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:
-Ovaj dokument je preveden pomoću AI usluge za prijevod [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati službenim i autentičnim izvorom. Za važne informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

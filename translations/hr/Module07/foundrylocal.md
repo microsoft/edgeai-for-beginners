@@ -1,69 +1,71 @@
-# Foundry Local na Windowsu i Macu
+# Foundry Local u sustavu Windows i na Macu
 
-Ovaj vodič pomaže vam instalirati, pokrenuti i integrirati Microsoft Foundry Local na Windowsu i Macu. Svi koraci i naredbe provjereni su prema Microsoft Learn dokumentaciji.
+Ovaj vam vodič pomaže instalirati i pokrenuti Microsoft Foundry Local te ga integrirati u sustavu Windows i na Macu. Svi su koraci i naredbe provjereni prema dokumentaciji Microsoft Learn.
 
-- Početak: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Početak rada: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Arhitektura: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI Referenca: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Referenca za CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - Integracija SDK-ova: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Kompilacija HF modela (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- Windows AI: Lokalno vs Cloud: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- Kompilacija HF modela (Donesite vlastiti model): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: lokalno ili u oblaku: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) Instalacija / Nadogradnja na Windowsu
+## 1) Instalacija / Nadogradnja u sustavu Windows
 
 - Instalacija:
 ```cmd
 winget install Microsoft.FoundryLocal
 ```
-- Nadogradnja:
+Nadogradnja:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
-- Provjera verzije:
+Provjera verzije:
 ```cmd
 foundry --version
 ```
      
 **Instalacija / Mac**
 
-**MacOS**: 
+**macOS**: 
 Otvorite terminal i pokrenite sljedeću naredbu:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
 ```
 
-## 2) Osnove CLI-a (Tri kategorije)
+## 2) Osnove CLI-ja (Tri kategorije)
 
 - Model:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
-- Servis:
+Usluga:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
-- Cache:
+Predmemorija:
 ```cmd
 foundry cache --help
 foundry cache list
 ```
 
 Napomene:
-- Servis izlaže REST API kompatibilan s OpenAI-jem. Port za endpoint se dinamički dodjeljuje; koristite `foundry service status` za otkrivanje.
-- Koristite SDK-ove radi praktičnosti; oni automatski otkrivaju endpoint gdje je podržano.
+- Usluga izlaže REST API kompatibilan s OpenAI-jem. Port krajnje točke dodjeljuje se dinamički; upotrijebite `foundry server status` da biste ga otkrili.
+- Radi praktičnosti koristite SDK-ove; oni automatski otkrivaju krajnju točku, ako je ta mogućnost podržana.
+- Za Foundry Local v2.5.0 u sustavu Windows, alias small-chat `qwen3-0.6b` razrješava se u `qwen3-0.6b-generic-cpu:4`. Upotrijebite alias s CLI-jem, a razrijeđeni ID varijante u zahtjevima kompatibilnima s OpenAI-jem. Unosi kataloga i dostupne varijante ovise o uređaju, hardveru i dostupnosti kataloga; provjerite `foundry model list` na ciljnom računalu.
+- Pogledajte [napomene o izdanju Foundry Local v2.5.0](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [brze vodiče za SDK v2.5.0](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), kao i [aktualnu referencu za SDK](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) Otkrivanje lokalnog endpointa (Dinamički port)
+## 3) Otkrivanje lokalne krajnje točke (Dinamički port)
 
-Foundry Local dodjeljuje dinamički port svaki put kad se servis pokrene:
+Foundry Local dodjeljuje dinamički port svaki put kada se usluga pokrene:
 ```cmd
-foundry service status
+foundry server status
 ```
-Koristite prijavljeni `http://localhost:<PORT>` kao vaš `base_url` s OpenAI-kompatibilnim putanjama (na primjer, `/v1/chat/completions`).
+Upotrijebite prijavljeni `http://localhost:<PORT>` kao svoj `base_url` s putanjama kompatibilnima s OpenAI-jem (na primjer, `/v1/chat/completions`).
 
 ## 4) Brzi test putem OpenAI Python SDK-a
 
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -83,47 +85,49 @@ PY
 Reference:
 - Integracija SDK-a: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) Donošenje vlastitog modela (Kompilacija s Olive)
+## 5) Donesite vlastiti model (Kompilacija s Oliveom)
 
-Ako vam je potreban model koji nije u katalogu, kompilirajte ga u ONNX za Foundry Local koristeći Olive.
+Ako vam je potreban model koji nije u katalogu, kompilirajte ga u ONNX za Foundry Local pomoću alata Olive.
 
-Visokorazinski tijek (pogledajte dokumentaciju za korake):
+Tijek rada na visokoj razini (u dokumentaciji potražite korake):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 Dokumentacija:
-- Kompilacija BYOM: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Kompilacija BYOM-a: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) Rješavanje problema
+## 6) Otklanjanje poteškoća
 
-- Provjera statusa servisa i logova:
+- Provjerite status usluge i zapisnike:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- Brisanje ili premještanje cachea:
+Izbrišite ili premjestite predmemoriju:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- Nadogradnja na najnoviji pregled:
+Ažurirajte na najnoviju pretpreglednu verziju:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) Povezano iskustvo za Windows developere
+## 7) Povezane teme za Windows Developer Experience
 
-- Windows lokalne vs cloud AI opcije, uključujući Foundry Local i Windows ML:
+- Mogućnosti lokalne umjetne inteligencije i umjetne inteligencije u oblaku u sustavu Windows, uključujući Foundry Local i Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- VS Code AI Toolkit s Foundry Local (koristite `foundry service status` za dobivanje URL-a za chat endpoint):
+- VS Code AI Toolkit s Foundry Local (upotrijebite `foundry server status` da biste dohvatili URL krajnje točke za chat):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
 [Sljedeći Windows Developer](./windowdeveloper.md)
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

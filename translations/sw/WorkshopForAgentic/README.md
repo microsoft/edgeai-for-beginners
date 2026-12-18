@@ -43,11 +43,11 @@ Warsha hii inaunga mkono mazingira mbalimbali ya vifaa:
 ## Utahitaji Nini
 
 ### Orodha ya Programu ✅
-- **Python 3.10+** (Lugha yako ya kuandika programu)
-- **Ollama** (Inakimbiza mifano ya AI kwenye mashine yako)
-- **VS Code** (Mhariri wako wa msimbo)
-- **Python Extension** (Inafanya VS Code kuwa smart zaidi)
-- **Git** (Kwa kupakua msimbo)
+- **Python 3.11+** (Lugha yako ya kupanga programu)
+- **Ollama** (Huendesha modeli za AI kwenye mashine yako)
+- **VS Code** (Kihariri chako cha msimbo)
+- **Python Extension** (Huifanya VS Code iwe mahiri zaidi)
+- **Git** (Kwa kupata msimbo)
 
 ### Ukaguzi wa Vifaa 💻
 - **Naweza kuendesha?**: RAM 8GB, nafasi ya bure 10GB (inafanya kazi, lakini inaweza kuwa polepole)
@@ -58,11 +58,11 @@ Warsha hii inaunga mkono mazingira mbalimbali ya vifaa:
 
 ### Hatua ya 1: Kuongeza Nguvu za Python
 
-Hakikisha una Python 3.10 au toleo jipya zaidi:
+Hakikisha una Python 3.11 au toleo jipya zaidi:
 
 ```bash
 python --version
-# Inapaswa kuonyesha Python 3.10.x au zaidi
+# Should show Python 3.11.x or higher
 ```
 
 Bila Python? Pakua kutoka [python.org](https://python.org) — ni bure!
@@ -107,10 +107,19 @@ Kweli, uko tayari kuanza kazi. Hebu tufanye uchawi wa AI!
 Sakinisha utegemezi wote unaohitajika kwa warsha:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Hii itasakinisha Microsoft Agent Framework na pakiti zote muhimu. Chukua kahawa — usakinishaji wa kwanza unaweza kuchukua dakika kadhaa! ☕*
+
+Endesha amri hii kutoka kwenye mzizi wa hazina. Mahitaji yanaweka matoleo yanayooana ya Agent Framework
+na Ollama Python; DevUI na muunganisho wa Ollama ni vifurushi vya onyesho la awali.
+Nakili `WorkshopForAgentic/code/.env.example` kwenye `WorkshopForAgentic/code/.env`
+na uweke `OLLAMA_CHAT_MODEL_ID` kuwa `qwen3:8b`, ambayo imeorodheshwa kwenye
+[maktaba ya modeli za Ollama](https://ollama.com/library/qwen3). Mifano ya utafutaji
+pia inahitaji ufunguo wa API wa Ollama katika `OLLAMA_API_KEY`: utafutaji wa wavuti huendeshwa kwenye seva kama
+huduma na hutuma hoja za utafutaji kwa Ollama, ingawa mazungumzo huendeshwa ndani ya kompyuta yako.
+Usiweke ufunguo wako kwenye commit kamwe. Anzisha seva ya Ollama kabla ya kuendesha mifano.
 
 ## Maelekezo ya Warsha
 
@@ -144,6 +153,6 @@ Umegundua hitilafu? Una wazo? Tuma Issue au PR! Tunapenda hali ya ushirikiano wa
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiarifu cha Kutohusika**:
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuwa sahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kasoro. Hati asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo kamili. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatubebei dhamana kwa kufahamu vibaya au tafsiri isiyo sahihi inayoonekana kutokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

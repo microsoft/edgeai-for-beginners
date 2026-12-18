@@ -2,20 +2,20 @@
 
 ## Abstract
 
-Treat models as modular tools within a local AI operating layer. This session demonstrates how to chain multiple specialized SLM/LLM calls, route tasks selectively, and provide a unified SDK interface for applications. You will build a lightweight model router and task planner, integrate it into an application script, and outline the scaling path to Azure AI Foundry for production workloads.
+Treat models as composable tools inside a local AI operating layer. This session shows how to chain multiple specialized SLM/LLM calls, selectively route tasks, and expose a unified SDK surface to applications. You will build a lightweight model router + task planner, integrate it into an app script, and outline the scaling path to Azure AI Foundry for production workloads.
 
 ## Learning Objectives
 
-- **Understand** models as atomic tools with defined capabilities
-- **Route** requests based on intent or heuristic scoring
+- **Conceptualize** models as atomic tools with declared capabilities
+- **Route** requests based on intent / heuristic scoring
 - **Chain** outputs across multi-step tasks (decompose → solve → refine)
 - **Integrate** a unified client API for downstream applications
-- **Scale** design to the cloud (using the same OpenAI-compatible contract)
+- **Scale** design to cloud (same OpenAI-compatible contract)
 
 ## Prerequisites
 
-- Completion of Sessions 1–5
-- Multiple local models cached (e.g., `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Sessions 1–5 completed
+- Multiple local models cached (e.g., `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Cross-Platform Environment Snippet
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,14 +32,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 Remote/VM service access from macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Flow (30 min)
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -63,7 +62,6 @@ CATALOG = {
   }
 }
 ```
-
 
 ### 2. Intent Detection & Routing (8 min)
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,7 +134,6 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
 ### 3. Multi-Step Task Chaining (7 min)
 
 Create `samples/06-tools/pipeline.py`:
@@ -134,7 +144,7 @@ Create `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,11 +176,10 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
 ### 4. Starter Project: Adapt `06-models-as-tools` (5 min)
 
 Enhancements:
-- Add streaming token support (progressive UI updates)
+- Add streaming token support (progressive UI update)
 - Add confidence scoring: lexical overlap or prompt rubric
 - Export trace JSON (intent → model → latency → token usage)
 - Implement cache reuse for repeated substeps
@@ -188,8 +197,8 @@ Enhancements:
 ## Validation Checklist
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
@@ -201,7 +210,7 @@ Expect intent-based model selection and final refined output.
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | All tasks routed to same model | Weak rules | Enrich INTENT_RULES regex set |
-| Pipeline fails mid-step | Missing model loaded | Run `foundry model run <model>` |
+| Pipeline fails mid-step | Missing model loaded | Run `foundry run <model>` |
 | Low output cohesion | No refine phase | Add summarization/validation pass |
 
 ## References
@@ -223,17 +232,16 @@ Expect intent-based model selection and final refined output.
 | `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Multi-step planning & refinement for complex coding assistance task | Decompose → specialized execution → summarization refine step | Same `CATALOG`; steps derived from plan output |
 
 ### Scenario Narrative
-An engineering productivity tool receives diverse tasks: refactor code, summarize architectural notes, classify feedback. To minimize latency and resource usage, a small general model plans and summarizes, a code-specialized model handles refactoring, and a lightweight classification-capable model labels feedback. The pipeline script demonstrates chaining and refinement; the router script isolates adaptive single-prompt routing.
+An engineering productivity tool receives heterogeneous tasks: refactor code, summarize architectural notes, classify feedback. To minimize latency & resource usage, a small general model plans and summarizes, a code‑specialized model handles refactoring, and a lightweight classification-capable model labels feedback. The pipeline script demonstrates chaining + refinement; the router script isolates adaptive single‑prompt routing.
 
 ### Catalog Snapshot
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-
 
 ### Example Test Prompts
 ```json
@@ -244,7 +252,6 @@ CATALOG = {
     "Generate a refactored version of a slow Python loop and summarize performance gains."
 ]
 ```
-
 
 ### Trace Extension (Optional)
 Add per-step trace JSON lines for `models_pipeline.py`:
@@ -258,9 +265,8 @@ trace.append({
 })
 ```
 
-
 ### Escalation Heuristic (Idea)
-If the plan contains keywords like "optimize", "security", or step length > 280 characters → escalate to a larger model (e.g., `gpt-oss-20b`) for that step only.
+If plan contains keywords like "optimize", "security", or step length > 280 chars → escalate to bigger model (e.g., `gpt-oss-20b`) for that step only.
 
 ### Optional Enhancements
 
@@ -289,7 +295,6 @@ trace.append({
 })
 ```
 
-
 #### Adaptive Escalation Sketch
 
 ```python
@@ -297,7 +302,6 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     # escalate to larger reasoning model if available
     alias = 'gpt-oss-20b'
 ```
-
 
 #### Model Catalog Hot Reload
 
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -43,11 +43,11 @@
 ## 你需要準備
 
 ### 軟件清單 ✅
-- **Python 3.10+**（你的程式語言）
-- **Ollama**（在本機運行 AI 模型）
-- **VS Code**（你的程式編輯器）
-- **Python 擴充功能**（讓 VS Code 更聰明）
-- **Git**（用來抓取程式碼）
+- **Python 3.11+** (你的編程語言)
+- **Ollama** (在你的電腦上執行 AI 模型)
+- **VS Code** (你的程式碼編輯器)
+- **Python 擴充功能** (讓 VS Code 更智能)
+- **Git** (用來取得程式碼)
 
 ### 硬件檢查 💻
 - **我能運行嗎？**：8GB 記憶體，10GB 空間（可行，但可能較慢）
@@ -58,11 +58,11 @@
 
 ### 步驟 1：Python 充電
 
-確定你有 Python 3.10 或更新版本：
+請確保您已安裝 Python 3.11 或更新版本：
 
 ```bash
 python --version
-# 應該顯示 Python 3.10.x 或更高版本
+# Should show Python 3.11.x or higher
 ```
 
 沒有 Python？可以在 [python.org](https://python.org) 下載——免費！
@@ -107,10 +107,19 @@ ollama pull qwen3:8b
 安裝本工作坊所有必需的依賴：
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *這會安裝 Microsoft Agent Framework 和所有必要套件。拿杯咖啡，首次設定可能需幾分鐘！☕*
+
+請在存放庫根目錄執行此命令。需求檔會鎖定相容版本的 Agent Framework
+及 Ollama Python 發行版本；DevUI 和 Ollama 整合功能均為預覽套件。
+複製 `WorkshopForAgentic/code/.env.example` 至 `WorkshopForAgentic/code/.env`
+並將 `OLLAMA_CHAT_MODEL_ID` 設為 `qwen3:8b`，該模型列於
+[Ollama 模型庫](https://ollama.com/library/qwen3)。搜尋範例
+亦需要在 `OLLAMA_API_KEY`中設定 Ollama API 金鑰：網絡搜尋是一項託管
+服務，並會將搜尋查詢傳送至 Ollama，儘管聊天功能是在本機執行。
+切勿將金鑰提交至存放庫。執行範例前，請先啟動 Ollama 伺服器。
 
 ## 工作坊說明
 
@@ -144,6 +153,6 @@ MIT 授權 — 創造酷炫東西，分享它，讓世界更美好！🌍
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件係使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議採用專業人工翻譯。我們對因使用本翻譯而引致的任何誤解或誤釋概不負責。
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,64 +1,63 @@
-# សេសชั่นទី ៤៖ ស្វែងយល់ពីគំរូបច្ចេកវិទ្យាចុងក្រោយ – LLMs, SLMs និងការបកស្រាយលើឧបករណ៍ផ្ទាល់ខ្លួន
+# សម័យទី ៤៖ ស្វែងយល់ពីម៉ូដែលទំនើបបំផុត – LLMs, SLMs និងការសន្និដ្ឋានលើឧបករណ៍
 
-## សេចក្ដីសង្ខេប
+## សេចក្តីសង្ខេប
 
-ប្រៀបធៀបគំរូភាសាធំៗ (LLMs) និងគំរូភាសាតូចៗ (SLMs) សម្រាប់ស្ថានភាពបកស្រាយក្នុងតំបន់ និងក្នុងពពក។ เรียนรู้រចនាបទការដាក់ចេញដោយប្រើ ONNX Runtime អូសកម្តៅ, ការប្រតិបត្ដិ WebGPU និងបទពិសោធន៍ RAG ពហុរបៀប។ រួមមានការបង្ហាញ Chainlit RAG ជាមួយគំរូក្នុងតំបន់ និងការស្វែងយល់ OpenWebUI ជាជម្រើស។ អ្នកនឹងប្ដូររចនាបទ WebGPU inference ដំបូង និងវាយតម្លៃសមត្ថភាព Phi ទល់នឹង GPT-OSS-20B និងការជួញដូរសមត្ថភាព/ថ្លៃខ្លួន។
+ប្រៀបធៀប Large Language Models (LLMs) និង Small Language Models (SLMs) សម្រាប់សេណារីយ៉ូការសន្និដ្ឋានក្នុងម៉ាស៊ីនមូលដ្ឋាន និងលើ cloud។ ស្វែងយល់ពីលំនាំដាក់ឱ្យប្រើប្រាស់ ដែលប្រើការបង្កើនល្បឿន ONNX Runtime ការប្រតិបត្តិ WebGPU និងបទពិសោធន៍ RAG បែបកូនកាត់។ រួមមានការបង្ហាញ Chainlit RAG ជាមួយម៉ូដែលមូលដ្ឋាន និងការស្វែងយល់បន្ថែមតាមជម្រើសអំពី OpenWebUI។ អ្នកនឹងកែសម្រួល WebGPU inference starter ហើយវាយតម្លៃសមត្ថភាព និងការដោះដូរផ្នែកចំណាយរវាង Phi និង GPT-OSS-20B/ការដោះដូរផ្នែកប្រសិទ្ធភាព។
 
-## គោលបំណងការរៀន
+## គោលបំណងសិក្សា
 
-- **ប្រៀបធៀប** SLM ទល់នឹង LLM លើកម្រិតការពន្យាការពេល, ជំនាញចងចាំ, គុណភាព
-- **ដាក់ចេញ** គំរូជាមួយ ONNXRuntime និង (នៅកន្លែងគាំទ្រ) WebGPU
-- **រត់** ការបកស្រាយក្នុងកម្មវិធីរកមើល (បង្ហាញអន្តរកម្មថែរក្សាការសម្ងាត់)
-- **បញ្ចូល** ផ្លូវការពារ Chainlit RAG ជាមួយ backend SLM ក្នុងតំបន់
-- **វាយតម្លៃ** ប្រើគន្លងគុណភាព + ថ្លៃខ្លួនស្រាល
+- **ប្រៀបធៀប** SLM និង LLM លើអ័ក្សពេលឆ្លើយតប អង្គចងចាំ និងគុណភាព
+- **ដាក់ឱ្យប្រើប្រាស់** ម៉ូដែលដោយប្រើ ONNXRuntime និង (នៅកន្លែងដែលគាំទ្រ) WebGPU
+- **ដំណើរការ** ការសន្និដ្ឋានផ្អែកលើ browser (ការបង្ហាញអន្តរកម្មដែលការពារឯកជនភាព)
+- **បញ្ចូល** បំពង់ RAG Chainlit ជាមួយ backend SLM មូលដ្ឋាន
+- **វាយតម្លៃ** ដោយប្រើវិធីសាស្ត្រសាមញ្ញសម្រាប់គុណភាព និងចំណាយ
 
-## លក្ខខណ្ឌមុន
+## តម្រូវការជាមុន
 
-- សេសชั่น ១–៣ បានបញ្ចប់
-- `chainlit` ត្រូវបានដំឡើងហើយ (បានបញ្ចូលរួចក្នុង `requirements.txt` សម្រាប់ Module08)
-- កម្មវិធីរកមើលដែលគាំទ្រ WebGPU (Edge / Chrome ថ្មីៗលើ Windows 11)
-- Foundry Local កំពុងដំណើរការ (`foundry service status`)
+- បានបញ្ចប់វគ្គទី 1–3
+- `chainlit` បានដំឡើង (រួចហើយនៅក្នុង `requirements.txt` សម្រាប់ Module08)
+- browser ដែលគាំទ្រ WebGPU (Edge / Chrome កំណែចុងក្រោយលើ Windows 11)
+- Foundry Local កំពុងដំណើរការ (`foundry server status`)
 
-### សម្ដីតាមវេទិកាចម្រុះ
+### កំណត់ចំណាំឆ្លងវេទិកា
 
-Windows ជាទីតាំងបណ្ដាញសំខាន់។ សម្រាប់អ្នកអភិវឌ្ឍ macOS ដែលរង់ចាំឯកតាតែមួយ៖  
-១. រត់ Foundry Local ក្នុង VM Windows 11 (Parallels / UTM) ឬក៏ការិយាល័យបម្រើ Windows ផ្លូវច_remote។  
-២. បើកសេវាកម្ម (ព្រមានសំណុំបែបបទ 5273) ហើយកំណត់នៅ macOS៖  
+Windows នៅតែជាបរិស្ថានគោលដៅចម្បង។ សម្រាប់អ្នកអភិវឌ្ឍន៍ macOS ដែលកំពុងរង់ចាំ binary ដើម៖
+1. ដំណើរការ Foundry Local ក្នុងម៉ាស៊ីននិម្មិត Windows 11 (Parallels / UTM) ឬកុំព្យូទ័រ Windows ពីចម្ងាយ។
+2. បង្ហាញសេវាកម្មតែលើបណ្តាញដែលទុកចិត្តប៉ុណ្ណោះ ប្រើ URL ដែលបង្ហាញដោយ `foundry server status`ហើយកំណត់ endpoint នៅលើ macOS៖
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
-៣. ប្រើជំហាន virtual environment Python ដូចសេសชั่นមុនៗ។
+3. ប្រើជំហានដូចគ្នាសម្រាប់បរិស្ថាននិម្មិត Python ដូចវគ្គមុនៗ។
 
-ការដំឡើង Chainlit (ទាំងពីរវេទិកា):  
+ការដំឡើង Chainlit (ទាំងពីរវេទិកា):
 ```bash
 pip install chainlit
 ```
-  
-## ចរន្តដំណើរការ (៣០ នាទី)
 
-### ១. ប្រៀបធៀប Phi (SLM) ទល់នឹង GPT-OSS-20B (LLM) (៦ នាទី)
+## លំហូរការបង្ហាញ (30 នាទី)
+
+### 1. ប្រៀបធៀប Phi (SLM) និង GPT-OSS-20B (LLM) (6 នាទី)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
-# ការសាកល្បងសមត្ថភាពយ៉ាងរហ័ស (មួយដងមិនអន្តរកម្ម)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+# Quick capability probes (one-shot non-interactive)
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
-# ការធ្វើតេស្តលេខសម្គាល់មូលដ្ឋាន / ពេលយឺត (ធ្វើម្ដងឡើងវិញបន្តិចសម្រាប់យល់ដឹង)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+# Basic token / latency test (repeat a few times for intuition)
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
-  
-តាមដាន: ជម្រៅចម្លើយ, ត្រឹមត្រូវតាមពិត, រស់រវើករចនាសម្ព័ន្ធ, ការពន្យាការពេល។
 
-សង្កេតការផ្លាស់ប្តូរចំនួនដំណើរការបន្ទាប់ពីបើក GPU ទល់នឹង CPU តែម្ដង។
+តាមដាន៖ ជម្រៅនៃចម្លើយ ភាពត្រឹមត្រូវនៃការពិត ភាពសម្បូរបែបនៃរចនាប័ទ្ម និងពេលឆ្លើយតប។
 
-### ៣. ការបកស្រាយ WebGPU ក្នុងកម្មវិធីរកមើល (៦ នាទី)
+សង្កេតការផ្លាស់ប្តូរល្បឿនដំណើរការ បន្ទាប់ពីបើក GPU ប្រៀបធៀបនឹងប្រើ CPU តែប៉ុណ្ណោះ។
 
-ប្ដូររចនាបទចាប់ផ្តើម `04-webgpu-inference` (បង្កើត `samples/04-cutting-edge/webgpu_demo.html`):
+### 3. ការសន្និដ្ឋាន WebGPU ក្នុង Browser (6 នាទី)
+
+កែសម្រួល starter `04-webgpu-inference` (បង្កើត `samples/04-cutting-edge/webgpu_demo.html`):
 
 ```html
 <!DOCTYPE html>
@@ -80,10 +79,10 @@ foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -98,17 +97,18 @@ foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
 </body>
 </html>
 ```
-  
-បើកឯកសារនៅក្នុងកម្មវិធីរកមើល; សង្កេតការត្រឡប់ក្នុងតំបន់ដែលមានការពន្យាការពេលទាប។
 
-### ៤. កម្មវិធី Chainlit RAG Chat (៧ នាទី)
+បើកឯកសារនៅក្នុង browser; សង្កេតការឆ្លើយតបត្រឡប់មកវិញក្នុងមូលដ្ឋានដែលមានពេលយឺតទាប។
 
-`samples/04-cutting-edge/chainlit_app.py` តូចបំផុត៖
+### 4. កម្មវិធីជជែក RAG របស់ Chainlit (7 នាទី)
+
+អប្បបរមា `samples/04-cutting-edge/chainlit_app.py`:
 
 ```python
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -117,10 +117,26 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
-    # ពិន្ទុលេខាឡិចស៊ីកលាយអំណត់
+    # Naive lexical scoring
     scored = sorted(DOCS, key=lambda d: sum(w in d.lower() for w in query.lower().split()), reverse=True)
     return "\n".join(scored[:2])
 
@@ -128,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -138,74 +154,74 @@ async def main(message: cl.Message):
     )
     await cl.Message(content=resp.choices[0].message.content).send()
 ```
-  
-រត់៖
+
+ដំណើរការ៖
 
 ```powershell
 chainlit run samples/04-cutting-edge/chainlit_app.py -w
 ```
-  
-### ៥. គម្រោងចាប់ផ្តើម៖ ប្ដូរ `04-webgpu-inference` (៦ នាទី)
 
-ឯកសារដែលត្រូវផ្ញើ៖  
-- ជំនួសឡូជ៊ីកទាញយក placeholder ជាមួយឈុតបន្ទាត់បញ្ចូន (ប្រើវត្ថុបែប `stream=True` នៅពេលបានបើក)  
-- បន្ថែមតារាងកំណត់ពន្យាការពេល (នៅភាគីអតិថិជន) សម្រាប់ស្លាក phi និង gpt-oss-20b  
-- បញ្ចូលនូវបរិបទ RAG ក្នុងបន្ទាត់ (ប្រអប់អត្ថបទសម្រាប់ឯកសារយោង)
+### 5. គម្រោង Starter៖ កែសម្រួល `04-webgpu-inference` (6 នាទី)
 
-## គន្លងវាយតម្លៃ
+អ្វីដែលត្រូវប្រគល់៖
+- ជំនួសតក្កវិជ្ជា fetch បណ្តោះអាសន្ន ដោយបញ្ចូន token ជាបន្តបន្ទាប់ (ប្រើ `stream=True` វ៉ារ្យ៉ង់ endpoint បន្ទាប់ពីបើកដំណើរការ)
+- បន្ថែមក្រាបពេលឆ្លើយតប (ផ្នែកខាង client) សម្រាប់បិទបើក phi និង gpt-oss-20b
+- បង្កប់បរិបទ RAG នៅក្នុង (textarea សម្រាប់ឯកសារយោង)
+
+## វិធីសាស្ត្រវាយតម្លៃ
 
 | ប្រភេទ | Phi-4-mini | GPT-OSS-20B | ការសង្កេត |
 |----------|------------|-------------|-------------|
-| ការពន្យាការពេល (ត្រជាក់) | លឿន | យឺតជាង | SLM កំដរយ៉ាងឆាប់រហ័ស |
-| ជំនាញចងចាំ | ទាប | ខ្ពស់ | អាចប្រើបានលើឧបករណ៍ |
-| ការអនុលោមបរិបទ | ល្អ | ខ្លាំង | គំរូធំអាចមានច្រើនពាក្យជាង |
-| ថ្លៃ (ក្នុងតំបន់) | តិច | ខ្ពស់ (ធនធាន) | ជួញដូរថាមពល/ពេលវេលា |
-| ករណីប្រើប្រាស់ល្អបំផុត | កម្មវិធីមេដាយកណ្ដាលដែន | ការវិភាគជ្រាលជ្រៅ | អាចមានផ្លូវការពារក្នុងរូប |
+| ពេលឆ្លើយតប (ដំបូង) | លឿន | យឺតជាង | SLM កក់ក្តៅបានលឿន |
+| អង្គចងចាំ | ទាប | ខ្ពស់ | ភាពអាចប្រើបានលើឧបករណ៍ |
+| ការប្រកាន់ខ្ជាប់បរិបទ | ល្អ | ខ្លាំង | ម៉ូដែលធំជាងអាចឆ្លើយវែងជាង |
+| ចំណាយ (ក្នុងមូលដ្ឋាន) | តិចតួចបំផុត | ខ្ពស់ជាង (ធនធាន) | ថាមពល/ការដោះដូរពេលវេលា |
+| ករណីប្រើប្រាស់ល្អបំផុត | កម្មវិធី Edge | ការគិតស៊ីជម្រៅ | អាចប្រើបំពង់បែបកូនកាត់បាន |
 
-## បរិយាកាសផ្ទៀងផ្ទាត់
+## ការផ្ទៀងផ្ទាត់បរិស្ថាន
 
 ```powershell
-# បញ្ជីកាតាឡុក (គ្មានស្លាក --running; ម៉ូឌែលដែលបានផ្ទុកគឺជាម៉ូឌែលដែលអ្នកបានប្រត(est)មុន)
+# List catalog (no --running flag; loaded models are those you have previously run)
 foundry model list
 
-# សម្រាប់មេត្រីក៍រយៈពេលរត់ ប្រើស្គ្រីប Python benchmark (សម័យ 3) និងឧបករណ៍ប្រព័ន្ធប្រតិបត្តិការ (Task Manager / nvidia-smi) ជំនួស 'ស្ថិតិម៉ូឌែល'
-# ឧទាហរណ៍:
+# For runtime metrics use the Python benchmark script (Session 3) and OS tools (Task Manager / nvidia-smi) instead of 'model stats'
+# Example:
 #   cd Workshop/samples
-#   កំណត់ BENCH_MODELS=phi-4-mini,gpt-oss-20b
+#   set BENCH_MODELS=phi-4-mini,gpt-oss-20b
 #   python -m session03.benchmark_oss_models
 ```
-  
+
 ## ការដោះស្រាយបញ្ហា
 
-| រោគសញ្ញា | ហេតុផល | ដំណើរការ |
+| រោគសញ្ញា | មូលហេតុ | សកម្មភាព |
 |---------|-------|--------|
-| មិនអាចទាញយកគេហទំព័រ | CORS ឬសេវាកម្មបិទ | ប្រើ `curl` ដើម្បីផ្ទៀងផ្ទាត់ endpoint; បើក proxy CORS ប្រសិនបើចាំបាច់ |
-| Chainlit បង្ហាញទទេ | បរិយាកាសមិនដំណើរការ | ស្វែងរក venv & ដំឡើងចំណុចសំខាន់ម្តងទៀត |
-| ការពន្យាការពេលខ្ពស់ | គំរូទើបតែផ្ទុកចូល | កំដរជាមួយសំណួរតូចៗជាប់ៗគ្នា |
+| ការទាញយកទំព័របណ្ដាញបរាជ័យ | CORS ឬសេវាកម្មមិនដំណើរការ | ប្រើ `curl` ដើម្បីផ្ទៀងផ្ទាត់ endpoint; បើក CORS proxy ប្រសិនបើចាំបាច់ |
+| Chainlit បង្ហាញទទេ | Env មិនសកម្ម | បើក venv ហើយដំឡើង deps ឡើងវិញ |
+| ពេលឆ្លើយតបខ្ពស់ | ម៉ូដែលទើបតែផ្ទុក | កម្តៅម៉ូដែលដោយលំដាប់ prompt ខ្លីៗ |
 
 ## ឯកសារយោង
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
-- Chainlit Docs: https://docs.chainlit.io  
-- RAG Evaluation (Ragas): https://docs.ragas.io  
+- Foundry Local SDK៖ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- ឯកសារ Chainlit៖ https://docs.chainlit.io
+- ការវាយតម្លៃ RAG (Ragas): https://docs.ragas.io
 
 ---
 
-**រយៈពេលសេសชั่น**៖ ៣០ នាទី  
-**កម្រិតតឹងរ៉ឹង**៖ ជំនាញខ្ពស់
+**រយៈពេលវគ្គ**: 30 នាទី  
+**កម្រិតលំបាក**: កម្រិតខ្ពស់
 
-## ស្ថានភាពគំរូ និងផែនការកម្មវិធីបណ្តុះបណ្តាល
+## សេណារីយ៉ូគំរូ និងការផ្គូផ្គងសិក្ខាសាលា
 
-| សម្ភារៈកិច្ចវគ្គ | ស្ថានភាព | គោលបំណង | ទិន្នន័យ / ប្រភពពាក្យ |
+| ធាតុសិក្ខាសាលា | សេណារីយ៉ូ | គោលបំណង | ទិន្នន័យ / ប្រភព Prompt |
 |--------------------|----------|-----------|----------------------|
-| `samples/session04/model_compare.py` / `notebooks/session04_model_compare.ipynb` | ក្រុមស្ថាបត្យកម្មវាយតម្លៃ SLM ទល់ LLM សម្រាប់ម៉ាស៊ីនបញ្ចូលសង្ខេបសេចក្ដីប្រតិបត្តិការ | គណនាការពន្យាការពេល + ការប្រើប្រាស់ token | បរិយាកាសបរិច្ឆេទតែមួយ `COMPARE_PROMPT` env var |
-| `chainlit_app.py` (បង្ហាញ RAG) | ព្រឹត្តិការណ៍ជំនួយចំណេះដឹងក្នុងស្ថានភាព | ផ្ដល់ចម្លើយខ្លីជាមួយការទាញយកពាក្យតិច | បញ្ជី `DOCS` នៅក្នុងឯកសារ |
-| `webgpu_demo.html` | មើលមុខការបកស្រាយលើកម្មវិធីរកមើលក្នុងឧបករណ៍នាពេលអនាគត | បង្ហាញការត្រឡប់ក្នុងតំបន់មូលដ្ឋានដែលពន្យាការពេលទាប + រឿងនិទានប្រើប្រាស់ | សំណួរប្រើប្រាស់ផ្ទាល់តែប៉ុណ្ណោះ |
+| `samples/session04/model_compare.py` / `notebooks/session04_model_compare.ipynb` | ក្រុមស្ថាបត្យកម្មកំពុងវាយតម្លៃ SLM និង LLM សម្រាប់បង្កើតសេចក្តីសង្ខេបសម្រាប់ថ្នាក់ដឹកនាំ | គណនាភាពខុសគ្នានៃពេលឆ្លើយតប និងការប្រើប្រាស់ token | តែមួយ `COMPARE_PROMPT` អថេរ env |
+| `chainlit_app.py` (ការបង្ហាញ RAG) | គំរូដើមជំនួយការចំណេះដឹងផ្ទៃក្នុង | បង្កើតចម្លើយខ្លីៗដោយផ្អែកលើប្រភព ដោយប្រើការទាញយកតាមពាក្យតិចតួច | បញ្ចូលក្នុងបន្ទាត់ `DOCS` បញ្ជីនៅក្នុងឯកសារ |
+| `webgpu_demo.html` | ការមើលជាមុនអនាគតនៃការសន្និដ្ឋាន browser លើឧបករណ៍ | បង្ហាញការឆ្លើយតបត្រឡប់ក្នុងមូលដ្ឋានដែលមានពេលយឺតទាប និងការពន្យល់ UX | មានតែ prompt ផ្ទាល់ពីអ្នកប្រើប្រាស់ |
 
-### រឿងនិទានស្ថានភាព  
-អង្គការផលិតផលចង់មានម៉ាស៊ីនបញ្ចូលសេចក្ដីប្រាប់ផ្ទាល់ជាសង្ខេប។ SLM ទម្ងន់ស្រាល (phi‑4‑mini) សរសេរសង្ខេបដើម; LLM ធំជាង (gpt‑oss‑20b) ប្រហែលតែធ្វើការកំណត់ឡើងវិញសម្រាប់របាយការណ៍អាទិភាពខ្ពស់។ ស្គ្រីបសេស្សិនកត់ត្រា latency និងមាត្រដ្ឋាន token ដើម្បីបញ្ចាក់រចនាបទម៉ាស៊ីនចំរូង ខណៈដែលបង្ហាញ Chainlit បង្ហាញរបៀបទាញយកជំនួយឲ្យចម្លើយគំរូតូចមានត្រឹមត្រូវតាមពិត។ ទំព័រការសិក្សា WebGPU ផ្ដល់ពិធីការដំណើរការលើភាគីអតិថិជនពេញលេញនៅពេលបង្កើនកម្រិត acceleration កម្មវិធីរកមើល។
+### សាច់រឿងសេណារីយ៉ូ
+អង្គភាពផលិតផលចង់បានកម្មវិធីបង្កើតសេចក្តីសង្ខេបសម្រាប់ថ្នាក់ដឹកនាំ។ SLM ទម្ងន់ស្រាល (phi‑4‑mini) រៀបចំសេចក្តីព្រាងសេចក្តីសង្ខេប; LLM ធំជាង (gpt‑oss‑20b) អាចកែលម្អតែរបាយការណ៍អាទិភាពខ្ពស់ប៉ុណ្ណោះ។ ស្គ្រីបវគ្គកត់ត្រាពេលឆ្លើយតប និងសូចនាករ token ជាក់ស្តែង ដើម្បីគាំទ្រការរចនាបែបកូនកាត់ ខណៈការបង្ហាញ Chainlit បង្ហាញពីរបៀបដែលការទាញយកផ្អែកលើប្រភពជួយឱ្យចម្លើយរបស់ម៉ូដែលតូចមានភាពត្រឹមត្រូវ។ ទំព័រគំនិត WebGPU ផ្តល់ផ្លូវចក្ខុវិស័យសម្រាប់ការដំណើរការទាំងស្រុងនៅខាង client នៅពេលការបង្កើនល្បឿន browser មានភាពទំនើប។
 
-### បរិបទ RAG តូចបំផុត (Chainlit)  
+### បរិបទ RAG អប្បបរមា (Chainlit)
 ```python
 DOCS = [
   "Foundry Local enables local model execution with OpenAI-compatible APIs.",
@@ -213,56 +229,56 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."
 ]
 ```
-  
-### បូក/កែប្រែរចនាបទចំរូង (របៀបបង្ហាញ)  
+
+### លំហូរកូនកាត់ សេចក្តីព្រាង→កែលម្អ (សម្មតិកម្ម)
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":prompt}], max_tokens=280)
-if len(draft) < 600:  # heuristic: ប៉ាន់ស្មានលើកម្ដងសម្រាប់សង្ខេបវែងឬប្រធានបទដែលបានសម្គាល់
+if len(draft) < 600:  # heuristic: escalate only for longer briefs or flagged topics
     final = draft
 else:
     final, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Refine and polish:\n{draft}"}], max_tokens=220)
 ```
-  
-តាមដានធាតុ latency ទាំងពីរដើម្បីរាយការណ៍ថ្លៃឈ្នួលមធ្យមចំរូង។
 
-### ការកែប្រែជាជម្រើស
+តាមដានសមាសធាតុពេលឆ្លើយតបទាំងពីរ ដើម្បីរាយការណ៍ចំណាយមធ្យមរួម។
 
-| ផ្នែកផ្តោត | ការកែលម្អ | ហេតុផល | សារាណៈអនុវត្ត |
+### ការកែលម្អជាជម្រើស
+
+| ចំណុចផ្តោត | ការកែលម្អ | មូលហេតុ | គន្លឹះអនុវត្ត |
 |-------|------------|-----|---------------------|
-| មាត្រដ្ឋានប្រៀបធៀប | តាមដានការប្រើប្រាស់ token + ការពន្យាការពេលtokenដំបូង | ចម្រាញ់ទិដ្ឋភាពសមត្ថភាពទូលំទូលាយ | ប្រើស្គ្រីបគំនូសសន្សំប្រសើរឡើង (Sesion 3) ជាមួយ `BENCH_STREAM=1` |
-| ផ្លូវការពារ Hybrid | SLM ត្រាប់ → LLM កែប្រែ | បន្ថយភាពឆ្ងាយ & ថ្លៃខ្លួន | បង្កើតជាមួយ phi-4-mini, កែបញ្ចប់ដោយ gpt-oss-20b |
-| UI បញ្ចូនបន្ត | UX ល្អជាងនៅ Chainlit | តម្រង់តបជាបន្ត | ប្រើ `stream=True` នៅពេលបើកវាសូត្រនៅក្នុងតំបន់; រួមបញ្ចូលដុំទិន្នន័យ |
-| ការផ្ទុក WebGPU | ចាប់ផ្តើម JS លឿន | បន្ថយរត់ compile ឡើងវិញ | ពិនិត្យដុំ shader ដែលបាន compile រួច (សមត្ថភាព runtime អនាគត) |
-| ផ្ដល់QA ដោយការកំណត់លក្ខណៈ | ប្រៀបធៀបគំរូយ៉ាងស្មើ | បំបាត់ភាពបម្លែង | បញ្ជីពាក្យថ្លៃជាក់លាក់ + `temperature=0` សម្រាប់ការប្រតិបត្តិវាយតម្លៃ |
-| ពិន្ទុផលិតផល | កែទស្សនវិស័យគុណភាព | មិនប៉ះពាល់ជា anecdotes | កំណត់មូលដ្ឋានភាគតិច: ភាពសម្របសម្រួល / ត្រឹមត្រូវតាមពិត / តិចតួច (1–5) |
-| សញ្ញាថាមពល / ធនធាន | ពិភាក្សាក្រុមថ្នាក់ | បង្ហាញការជួញដូរ | ប្រើម៉ូនីទ័រ OS (Task Manager, `nvidia-smi`) + លទ្ធផលស្គ្រីបវាយតម្លៃ |
-| បំលែងថ្លៃ | ចំណាំសកម្មភាពមុនពពក | ផែនការពង្រីក | ផ្គូផ្គង token ទៅតំលៃពពកស្មാനുംសម្រាប់រឿង TCO |
-| បំបែកកំណត់ពេល | ស្វែងរកបញ្ហា | គោលដៅកែប្រែ | វាស់កំហែង prompt prep, សំណើ, token ដំបូង, បញ្ចប់ពេញ |
-| RAG + LLM បម្លែងក្រោយ | បណ្តាញសុវត្ថិភាពគុណភាព | បង្កើនសំណួរលំបាក | ប្រសិនបើចម្លើយ SLM តូចជាងកម្រិត ឬ ទាបទំនុកចិត្ត → លើកកម្ពស់ |
+| សូចនាករប្រៀបធៀប | តាមដានការប្រើប្រាស់ token និងពេលទៅដល់ token ដំបូង | ទិដ្ឋភាពប្រសិទ្ធភាពទូលំទូលាយ | ប្រើស្គ្រីប benchmark ដែលបានពង្រឹង (វគ្គ 3) ជាមួយ `BENCH_STREAM=1` |
+| បំពង់កូនកាត់ | SLM រៀបចំសេចក្តីព្រាង → LLM កែលម្អ | កាត់បន្ថយពេលឆ្លើយតប និងចំណាយ | បង្កើតដោយ phi-4-mini កែលម្អសេចក្តីសង្ខេបដោយប្រើ/ gpt-oss-20b |
+| UI បញ្ចូនជាបន្តបន្ទាប់ | បទពិសោធន៍អ្នកប្រើប្រាស់កាន់តែប្រសើរក្នុង Chainlit | មតិត្រឡប់ជាបន្តបន្ទាប់ | ប្រើ `stream=True` នៅពេលការបញ្ចូនជាបន្តបន្ទាប់ក្នុងមូលដ្ឋានត្រូវបានបើក; ប្រមូលផ្នែកអត្ថបទជាបន្តបន្ទាប់ |
+| ការរក្សាទុក WebGPU | ចាប់ផ្តើម JS លឿនជាងមុន | កាត់បន្ថយការចំណាយលើការចងក្រងឡើងវិញ | រក្សាទុកធាតុ shader ដែលបានចងក្រង (សមត្ថភាព runtime នាពេលអនាគត) |
+| សំណុំ QA មានលទ្ធផលកំណត់ជាក់លាក់ | ការប្រៀបធៀបម៉ូដែលដោយយុត្តិធម៌ | លុបបំបាត់ភាពប្រែប្រួល | បញ្ជី prompt ថេរ + `temperature=0` សម្រាប់ដំណើរការវាយតម្លៃ |
+| ការដាក់ពិន្ទុលទ្ធផល | មុំមើលគុណភាពមានរចនាសម្ព័ន្ធ | ឈានហួសពីការរៀបរាប់តាមអារម្មណ៍ | រូបមន្តវាយតម្លៃសាមញ្ញ៖ ភាពស៊ីសង្វាក់គ្នា / ភាពត្រឹមត្រូវនៃការពិត / ភាពខ្លីសង្ខេប (1–5) |
+| ថាមពល / កំណត់ចំណាំអំពីធនធាន | ការពិភាក្សាក្នុងថ្នាក់ | បង្ហាញការដោះដូរ | ប្រើកម្មវិធីតាមដាន OS (Task Manager, `nvidia-smi`) + លទ្ធផលស្គ្រីប benchmark |
+| ការធ្វើគំរូចំណាយ | ហេតុផលមុនប្រើ cloud | រៀបចំផែនការពង្រីក | ផ្គូផ្គង token ទៅនឹងតម្លៃ cloud សម្មតិកម្ម សម្រាប់ការពន្យល់ TCO |
+| ការបំបែកពេលឆ្លើយតប | កំណត់អត្តសញ្ញាណចំណុចរាំងស្ទះ | កំណត់គោលដៅការធ្វើឱ្យប្រសើរ | វាស់ការរៀបចំ prompt ការផ្ញើសំណើ token ដំបូង និងការបញ្ចប់ទាំងស្រុង |
+| RAG + ការបម្រុងទុកដោយ LLM | សំណាញ់សុវត្ថិភាពគុណភាព | កែលម្អសំណួរលំបាក | ប្រសិនបើប្រវែងចម្លើយរបស់ SLM < លើសកម្រិត ឬមានទំនុកចិត្តទាប → បញ្ជូនបន្តទៅម៉ូដែលខ្ពស់ |
 
-#### ឧទាហរណ៍រចនាបទ Hybrid Draft/Refine
+#### ឧទាហរណ៍សេចក្តីព្រាងកូនកាត់/លំនាំកែលម្អ
 
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":task}], max_tokens=300, temperature=0.4)
 refine, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Improve clarity but keep facts:\n{draft}"}], max_tokens=220, temperature=0.3)
 ```
-  
-#### សំណុំបំបែកការពន្យាការពេល
+
+#### គំនូសបង្ហាញការបំបែកពេលឆ្លើយតប
 
 ```python
 import time
-t0 = time.time(); # បង្កើតសារ
+t0 = time.time(); # build messages
 prep_ms = (time.time()-t0)*1000
 t1 = time.time(); text,_ = chat_once(alias, messages=msgs, max_tokens=180)
 full_ms = (time.time()-t1)*1000
 print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ```
-  
-ប្រើសម្ព័ន្ធវាស់វែងដូចគ្នាលើគំរូទាំងអស់សម្រាប់ការប្រៀបធៀបយ៉ាងសមប្រក្រតី។
+
+ប្រើគ្រោងការវាស់វែងដូចគ្នានៅគ្រប់ម៉ូដែល ដើម្បីប្រៀបធៀបដោយយុត្តិធម៌។
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ បើទោះយើងខំប្រឹងប្រែងព្យាយាមឱ្យបានត្រឹមត្រូវ ក៏សូមយល់ដឹងថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាមាតុភាគគួរត្រូវបានមើលឱ្យជាអ្នកផ្តល់ព័ត៌មានដើមដែលមានភាពសុចរិត។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យបកប្រែដោយអ្នកជំនាញមនុស្ស។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំនានា ឬការប្រែប្រួលអ្វីៗកើតមានពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

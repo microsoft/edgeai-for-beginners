@@ -1,20 +1,20 @@
-# वर्कशॉप नोटबुक्स - जलद प्रारंभ मार्गदर्शिका
+# वर्कशॉप नोटबुक्स - द्रुत प्रारंभ मार्गदर्शक
 
-## विषय सूची
+## अनुक्रमणिका
 
-- [पूर्वतयारी](../../../../Workshop/notebooks)
-- [प्रारंभिक सेटअप](../../../../Workshop/notebooks)
-- [सत्र 04: मॉडेल तुलना](../../../../Workshop/notebooks)
-- [सत्र 05: मल्टी-एजंट ऑर्केस्ट्रेटर](../../../../Workshop/notebooks)
-- [सत्र 06: हेतूनुसार मॉडेल रूटिंग](../../../../Workshop/notebooks)
-- [पर्यावरणीय व्हेरिएबल्स](../../../../Workshop/notebooks)
-- [सामान्य कमांड्स](../../../../Workshop/notebooks)
+- [पूर्वतयारी](#prerequisites)
+- [प्रारंभिक सेटअप](#initial-setup)
+- [सत्र 04: मॉडेल्सची तुलना](#session-04-model-comparison)
+- [सत्र 05: मल्टी-एजंट ऑर्केस्ट्रेटर](#session-05-multi-agent-orchestrator)
+- [सत्र 06: इंटेंट-आधारित मॉडेल रूटिंग](#session-06-intent-based-model-routing)
+- [पर्यावरण चल](#environment-variables)
+- [सामान्य कमांड्स](#common-commands)
 
 ---
 
 ## पूर्वतयारी
 
-### 1. फाउंड्री लोकल स्थापित करा
+### 1. Foundry Local इंस्टॉल करा
 
 **Windows:**
 ```bash
@@ -27,108 +27,108 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**स्थापना सत्यापित करा:**
+**इंस्टॉलेशनची पडताळणी करा:**
 ```bash
 foundry --version
 ```
 
-### 2. Python डिपेंडन्सी स्थापित करा
+### 2. Python अवलंबित्वे इंस्टॉल करा
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-किंवा स्वतंत्रपणे स्थापित करा:
+किंवा स्वतंत्रपणे इंस्टॉल करा:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
 ## प्रारंभिक सेटअप
 
-### फाउंड्री लोकल सेवा सुरू करा
+### Foundry Local सेवा सुरू करा
 
-**कोणत्याही नोटबुक चालवण्यापूर्वी आवश्यक:**
+**कोणतेही नोटबुक चालवण्यापूर्वी आवश्यक:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 अपेक्षित आउटपुट:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### मॉडेल्स डाउनलोड आणि लोड करा
+### मॉडेल्स डाउनलोड करा आणि लोड करा
 
-नोटबुक्स खालील मॉडेल्स वापरतात:
+नोटबुक्समध्ये ही मॉडेल्स डीफॉल्टने वापरली जातात:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### सेटअप सत्यापित करा
+### सेटअपची पडताळणी करा
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## सत्र 04: मॉडेल तुलना
+## सत्र 04: मॉडेल्सची तुलना
 
 ### उद्देश
-लहान भाषा मॉडेल्स (SLM) आणि मोठ्या भाषा मॉडेल्स (LLM) यांच्यातील कार्यक्षमता तुलना करा.
+स्मॉल लँग्वेज मॉडेल्समधील कार्यक्षमतेची तुलना करा (SLM) आणि लार्ज लँग्वेज मॉडेल्समधील (LLM).
 
-### जलद सेटअप
+### द्रुत सेटअप
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### नोटबुक चालवणे
 
 1. **उघडा** `session04_model_compare.ipynb` VS Code किंवा Jupyter मध्ये
-2. **कर्नल रीस्टार्ट करा** (Kernel → Restart Kernel)
-3. **सर्व सेल्स चालवा** क्रमाने
+2. **कर्नल रीस्टार्ट करा** (कर्नल → कर्नल रीस्टार्ट करा)
+3. **सर्व सेल चालवा** क्रमाने
 
 ### मुख्य कॉन्फिगरेशन
 
-**डिफॉल्ट मॉडेल्स:**
-- **SLM:** `phi-4-mini` (~4GB RAM, जलद)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, मेमरी-ऑप्टिमाइझ्ड)
+**डीफॉल्ट मॉडेल्स:**
+- **SLM:** `phi-4-mini` (~4GB RAM, अधिक वेगवान)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, मेमरीसाठी अनुकूलित)
 
-**पर्यावरणीय व्हेरिएबल्स (पर्यायी):**
+**पर्यावरण चल (पर्यायी):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### अपेक्षित आउटपुट
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,7 +148,7 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### सानुकूलन
 
-**वेगळे मॉडेल्स वापरा:**
+**वेगळी मॉडेल्स वापरा:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
@@ -159,52 +159,52 @@ os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### सत्यापन चेकलिस्ट
+### पडताळणी तपासणीसूची
 
-- [ ] सेल 12 योग्य मॉडेल्स दर्शवते (phi-4-mini, qwen2.5-3b)
-- [ ] सेल 12 योग्य एंडपॉइंट दर्शवते (पोर्ट 59959)
-- [ ] सेल 16 डायग्नोस्टिक पास होते (✅ सेवा चालू आहे)
-- [ ] सेल 20 प्री-फ्लाइट चेक पास होते (दोन्ही मॉडेल्स ठीक)
-- [ ] सेल 22 तुलना पूर्ण होते लेटन्सी व्हॅल्यूससह
-- [ ] सेल 24 सत्यापन दर्शवते 🎉 सर्व चेक्स पास झाले!
+- [ ] सेल 12 मध्ये योग्य मॉडेल्स दिसतात (phi-4-mini, qwen2.5-1.5b)
+- [ ] सेल 12 मध्ये योग्य एंडपॉइंट दिसतो (पोर्ट <port>)
+- [ ] सेल 16 मधील निदान यशस्वी होते (✅ सेवा सुरू आहे)
+- [ ] सेल 20 मधील पूर्वतपासणी यशस्वी होते (दोन्ही मॉडेल्स ठीक आहेत)
+- [ ] सेल 22 मधील तुलना विलंब मूल्यांसह पूर्ण होते
+- [ ] सेल 24 मधील पडताळणीमध्ये 🎉 सर्व तपासण्या यशस्वी झाल्याचे दिसते!
 
-### वेळ अंदाज
-- **पहिला रन:** 5-10 मिनिटे (मॉडेल डाउनलोडसह)
-- **पुढील रन:** 1-2 मिनिटे
+### अंदाजे वेळ
+- **पहिल्या वेळी:** 5-10 मिनिटे (मॉडेल्स डाउनलोड करण्याच्या वेळेसह)
+- **त्यानंतरच्या वेळी:** 1-2 मिनिटे
 
 ---
 
 ## सत्र 05: मल्टी-एजंट ऑर्केस्ट्रेटर
 
 ### उद्देश
-फाउंड्री लोकल SDK वापरून मल्टी-एजंट सहकार्याचे प्रदर्शन - एजंट्स एकत्रितपणे परिष्कृत आउटपुट तयार करतात.
+Foundry Local SDK वापरून मल्टी-एजंट सहकार्याचे प्रात्यक्षिक - अधिक परिष्कृत आउटपुट तयार करण्यासाठी एजंट एकत्र काम करतात.
 
-### जलद सेटअप
+### द्रुत सेटअप
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### नोटबुक चालवणे
 
 1. **उघडा** `session05_agents_orchestrator.ipynb`
 2. **कर्नल रीस्टार्ट करा**
-3. **सर्व सेल्स चालवा** क्रमाने
+3. **सर्व सेल चालवा** क्रमाने
 
 ### मुख्य कॉन्फिगरेशन
 
-**डिफॉल्ट सेटअप (दोन्ही एजंट्ससाठी समान मॉडेल):**
+**डीफॉल्ट सेटअप (दोन्ही एजंट्ससाठी समान मॉडेल):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**प्रगत सेटअप (वेगळे मॉडेल्स):**
+**प्रगत सेटअप (वेगवेगळी मॉडेल्स):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**बॅच टेस्टिंग:**
+**बॅच चाचणी:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,49 +270,49 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### वेळ अंदाज
-- **पहिला रन:** 3-5 मिनिटे
-- **पुढील रन:** प्रति प्रश्न 1-2 मिनिटे
+### अंदाजे वेळ
+- **पहिल्या वेळी:** 3-5 मिनिटे
+- **त्यानंतरच्या वेळी:** प्रति प्रश्न 1-2 मिनिटे
 
 ---
 
-## सत्र 06: हेतूनुसार मॉडेल रूटिंग
+## सत्र 06: इंटेंट-आधारित मॉडेल रूटिंग
 
 ### उद्देश
-आढळलेल्या हेतूनुसार प्रॉम्प्ट्स विशेष मॉडेल्सकडे बुद्धिमत्तेने रूट करा.
+ओळखलेल्या इंटेंटनुसार प्रॉम्प्ट्सना विशेषीकृत मॉडेल्सकडे हुशारीने रूट करा.
 
-### जलद सेटअप
+### द्रुत सेटअप
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**टीप:** सत्र 06 CPU मॉडेल्सवर डिफॉल्ट आहे जास्तीत जास्त सुसंगततेसाठी.
+**टीप:** कमाल सुसंगततेसाठी सत्र 06 मध्ये डीफॉल्टने CPU मॉडेल्स वापरली जातात.
 
 ### नोटबुक चालवणे
 
 1. **उघडा** `session06_models_router.ipynb`
 2. **कर्नल रीस्टार्ट करा**
-3. **सर्व सेल्स चालवा** क्रमाने
+3. **सर्व सेल चालवा** क्रमाने
 
 ### मुख्य कॉन्फिगरेशन
 
-**डिफॉल्ट कॅटलॉग (CPU मॉडेल्स):**
+**डीफॉल्ट कॅटलॉग (CPU मॉडेल्स):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**पर्यायी (GPU मॉडेल्स):**
+**पर्याय (GPU मॉडेल्स):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### हेतू ओळख
+### इंटेंट शोध
 
-राउटर हेतू ओळखण्यासाठी regex पॅटर्न्स वापरतो:
+इंटेंट शोधण्यासाठी राउटर regex नमुने वापरतो:
 
-| हेतू | पॅटर्न उदाहरणे | रूटेड टू |
-|------|-----------------|----------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | बाकी सर्व | phi-4-mini-cpu |
+| इंटेंट | नमुना उदाहरणे | रूट केलेले मॉडेल |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | इतर सर्व | qwen3-0.6b |
 
 ### अपेक्षित आउटपुट
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### सानुकूलन
 
-**सानुकूल हेतू जोडा:**
+**सानुकूल इंटेंट जोडा:**
 ```python
 import re
 
@@ -365,7 +365,7 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
 **टोकन ट्रॅकिंग सक्षम करा:**
@@ -376,47 +376,47 @@ os.environ['SHOW_USAGE'] = '1'
 
 ### GPU मॉडेल्सवर स्विच करणे
 
-जर तुमच्याकडे 8GB+ VRAM असेल:
+तुमच्याकडे 8GB+ VRAM असल्यास:
 
-1. **Cell #6** मध्ये CPU कॅटलॉग कॉमेंट करा
-2. GPU कॅटलॉग अनकॉमेंट करा
+1. मध्ये **सेल #6**, CPU कॅटलॉगवरील टिप्पणी काढा
+2. GPU कॅटलॉगवरील टिप्पणी काढा
 3. GPU मॉडेल्स लोड करा:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
 4. कर्नल रीस्टार्ट करा आणि नोटबुक पुन्हा चालवा
 
-### वेळ अंदाज
-- **पहिला रन:** 5-10 मिनिटे (मॉडेल लोडिंग)
-- **पुढील रन:** प्रति चाचणी 30-60 सेकंद
+### अंदाजे वेळ
+- **पहिल्या वेळी:** 5-10 मिनिटे (मॉडेल लोड होण्यासह)
+- **त्यानंतरच्या वेळी:** प्रति चाचणी 30-60 सेकंद
 
 ---
 
-## पर्यावरणीय व्हेरिएबल्स
+## पर्यावरण चल
 
-### ग्लोबल कॉन्फिगरेशन
+### जागतिक कॉन्फिगरेशन
 
-Jupyter/VS Code सुरू करण्यापूर्वी सेट करा:
+Jupyter सुरू करण्यापूर्वी सेट करा/VS Code:
 
-**Windows (Command Prompt):**
+**Windows (कमांड प्रॉम्प्ट):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
@@ -429,11 +429,11 @@ export RETRY_ON_FAIL=1
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -453,69 +453,70 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### मॉडेल व्यवस्थापन
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### एंडपॉइंट्स चाचणी
+### एंडपॉइंट्सची चाचणी
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### डायग्नोस्टिक कमांड्स
+### निदान कमांड्स
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -531,92 +532,94 @@ foundry device info
 
 ### कोणतेही नोटबुक सुरू करण्यापूर्वी
 
-1. **सेवा चालू आहे का ते तपासा:**
+1. **सेवा सुरू आहे याची खात्री करा:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **मॉडेल्स लोड झाले आहेत का ते सत्यापित करा:**
+2. **मॉडेल्स लोड झाल्याची पडताळणी करा:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **नोटबुक कर्नल रीस्टार्ट करा** जर पुन्हा चालवत असाल
+3. **नोटबुक कर्नल रीस्टार्ट करा** पुन्हा चालवत असल्यास
 
-4. **सर्व आउटपुट क्लिअर करा** स्वच्छ रनसाठी
+4. **सर्व आउटपुट पुसून टाका** स्वच्छ रनसाठी
 
 ### संसाधन व्यवस्थापन
 
-1. **डिफॉल्टने CPU मॉडेल्स वापरा** सुसंगततेसाठी
-2. **GPU मॉडेल्सवर स्विच करा** फक्त 8GB+ VRAM असल्यास
-3. **इतर GPU अॅप्लिकेशन्स बंद करा** चालवण्यापूर्वी
-4. **सेवा चालू ठेवा** नोटबुक सत्रांदरम्यान
-5. **संसाधन वापर मॉनिटर करा** Task Manager / nvidia-smi सह
+1. **डीफॉल्टने CPU मॉडेल्स वापरा** सुसंगततेसाठी
+2. **GPU मॉडेल्सवर स्विच करा** फक्त तुमच्याकडे 8GB+ VRAM असल्यास
+3. **इतर GPU अनुप्रयोग बंद करा** चालवण्यापूर्वी
+4. **सेवा सुरू ठेवा** नोटबुक सत्रांदरम्यान
+5. **संसाधनांचा वापर निरीक्षणात ठेवा** Task Manager वापरून / nvidia-smi
 
 ### समस्या निवारण
 
-1. **कोड डीबग करण्यापूर्वी नेहमी सेवा तपासा**
-2. **कर्नल रीस्टार्ट करा** जर जुन्या कॉन्फिगरेशन दिसत असेल
-3. **डायग्नोस्टिक सेल्स पुन्हा चालवा** कोणत्याही बदलानंतर
-4. **मॉडेल नावे तपासा** लोड केलेल्या मॉडेल्सशी जुळतात का
-5. **एंडपॉइंट पोर्ट सत्यापित करा** सेवा स्थितीशी जुळते का
+1. **नेहमी आधी सेवा तपासा** कोडमधील दोष शोधण्यापूर्वी
+2. **कर्नल रीस्टार्ट करा** जुनी कॉन्फिगरेशन दिसल्यास
+3. **निदान सेल पुन्हा चालवा** कोणतेही बदल केल्यानंतर
+4. **मॉडेलची नावे तपासा** लोड केलेल्या मॉडेल्सशी जुळतात याची खात्री करा
+5. **एंडपॉइंट पोर्टची पडताळणी करा** ते सेवा स्थितीशी जुळते याची खात्री करा
 
 ---
 
-## जलद संदर्भ: मॉडेल उपनाम
+## द्रुत संदर्भ: मॉडेल उपनावे
 
 ### सामान्य मॉडेल्स
 
-| उपनाम | आकार | सर्वोत्तम उपयोग | RAM/VRAM | प्रकार |
-|-------|------|----------------|----------|-------|
-| `phi-4-mini` | ~4B | सामान्य चॅट, सारांश | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | कोड जनरेशन, रीफॅक्टरिंग | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | सामान्य कार्य, कार्यक्षम | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | जलद, कमी संसाधन | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | वर्गीकरण, किमान संसाधन | 1-2GB | `-cpu`, `-cuda-gpu` |
+| उपनाव | आकार | यासाठी सर्वोत्तम | RAM/VRAM | प्रकार |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | सामान्य गप्पा, सारांश | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | कोड निर्मिती, रिफॅक्टरिंग | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | सामान्य कामे, कार्यक्षम | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | वेगवान, कमी संसाधने | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | वर्गीकरण, अत्यल्प संसाधने | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### प्रकार नामकरण
+### प्रकारांची नावे
 
-- **मूल नाव** (उदा., `phi-4-mini`): तुमच्या हार्डवेअरसाठी सर्वोत्तम प्रकार आपोआप निवडते
-- **`-cpu`**: CPU-ऑप्टिमाइझ्ड, सर्वत्र कार्य करते
-- **`-cuda-gpu`**: NVIDIA GPU ऑप्टिमाइझ्ड, 8GB+ VRAM आवश्यक
-- **`-npu`**: Qualcomm NPU ऑप्टिमाइझ्ड, NPU ड्रायव्हर्स आवश्यक
+- **मूळ नाव** (उदा., `phi-4-mini`): तुमच्या हार्डवेअरसाठी सर्वोत्तम प्रकार आपोआप निवडतो
+- **`-cpu`**: CPU साठी अनुकूलित, सर्वत्र कार्य करते
+- **`-cuda-gpu`**: NVIDIA GPU साठी अनुकूलित, 8GB+ VRAM आवश्यक
+- **`-npu`**: Qualcomm NPU साठी अनुकूलित, NPU ड्रायव्हर्स आवश्यक
 
-**शिफारस:** मूल नावे (शेवटचा प्रत्यय न लावता) वापरा आणि फाउंड्री लोकल सर्वोत्तम प्रकार आपोआप निवडू दे.
+**शिफारस:** मूळ नावे वापरा (प्रत्ययाशिवाय) आणि Foundry Local ला सर्वोत्तम प्रकार आपोआप निवडू द्या.
 
 ---
 
-## यशाचे संकेत
+## यशाची चिन्हे
 
-तुम्ही तयार आहात जेव्हा तुम्हाला दिसते:
+खालील दिसल्यावर तुम्ही तयार आहात:
 
-✅ `foundry service status` "running" दर्शवते  
-✅ `foundry model ls` तुमच्यासाठी आवश्यक मॉडेल्स दर्शवते  
-✅ सेवा योग्य एंडपॉइंटवर प्रवेशयोग्य आहे  
-✅ हेल्थ चेक 200 OK परत करते  
-✅ नोटबुक डायग्नोस्टिक सेल्स पास होतात  
-✅ आउटपुटमध्ये कोणतीही कनेक्शन त्रुटी नाही  
+✅ `foundry server status` मध्ये "running" दिसते
+✅ `foundry model list` तुमची आवश्यक मॉडेल्स दिसतात
+✅ योग्य एंडपॉइंटवर सेवा उपलब्ध आहे
+✅ हेल्थ चेकमध्ये 200 OK मिळते
+✅ नोटबुकमधील निदान सेल यशस्वी होतात
+✅ आउटपुटमध्ये कनेक्शन त्रुटी नाहीत
 
 ---
 
 ## मदत मिळवा
 
 ### दस्तऐवजीकरण
-- **मुख्य रिपॉझिटरी:** https://github.com/microsoft/Foundry-Local  
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
-- **CLI संदर्भ:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md  
-- **समस्या निवारण:** या डिरेक्टरीतील `troubleshooting.md` पहा  
+- **मुख्य रिपॉझिटरी**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI संदर्भ**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **समस्या निवारण**: पहा `troubleshooting.md` या निर्देशिकेत
 
 ### GitHub समस्या
-- https://github.com/microsoft/Foundry-Local/issues  
-- https://github.com/microsoft/edgeai-for-beginners/issues  
+- https://github.com/microsoft/Foundry-Local/issues
+- https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**शेवटचे अद्यतन:** 8 ऑक्टोबर, 2025  
-**आवृत्ती:** वर्कशॉप नोटबुक्स 2.0  
+**शेवटचे अद्यतन:** 8 ऑक्टोबर, 2025
+**आवृत्ती:** वर्कशॉप नोटबुक्स 2.0
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज [Co-op Translator](https://github.com/Azure/co-op-translator) या एआय भाषांतर सेवेचा वापर करून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर केल्यामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

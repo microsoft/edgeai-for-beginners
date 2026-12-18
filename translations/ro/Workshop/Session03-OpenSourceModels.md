@@ -27,22 +27,21 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 Când efectuați benchmarking de pe macOS pe un serviciu gazdă Windows, setați:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
 
 ## Fluxul demonstrației (30 min)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
-  
 
 ### 2. Rulați & Testați rapid (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-  
 
 ### 3. Script de Benchmarking (8 min)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -138,14 +135,12 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-  
 
 Rulați:  
 
 ```powershell
 python samples/03-oss-models/benchmark_models.py
 ```
-  
 
 ### 4. Comparați performanța (5 min)
 
@@ -167,10 +162,10 @@ Creați un generator de rapoarte de comparație a modelelor (extindeți scriptul
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
-  
+
 Toate modelele țintă ar trebui să apară și să răspundă la o cerere de chat de test.
 
 ## Scenariu exemplu & Mapare workshop
@@ -180,11 +175,9 @@ Toate modelele țintă ar trebui să apară și să răspundă la o cerere de ch
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Echipa platformei Edge selectează SLM-ul implicit pentru un sumarizator încorporat | Produceți o comparație a latenței + p95 + tokeni/sec pentru modelele candidate | Variabila `PROMPT` inline + lista de mediu `BENCH_MODELS` |
 
 ### Narațiunea scenariului
-
 Echipa de inginerie a produsului trebuie să aleagă un model implicit de sumarizare ușoară pentru o funcție offline de notițe de întâlnire. Aceștia efectuează benchmark-uri deterministe controlate (temperature=0) pe un set fix de prompturi (vezi exemplul de mai jos) și colectează metrici de latență + debit cu și fără accelerare GPU.
 
 ### Exemplu de set de prompturi JSON (extensibil)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -193,7 +186,7 @@ Echipa de inginerie a produsului trebuie să aleagă un model implicit de sumari
     "Provide two scenarios where an SLM is preferable to an LLM."
 ]
 ```
-  
+
 Parcurgeți fiecare prompt pentru fiecare model, capturați latența per prompt pentru a deriva metrici de distribuție și a detecta valorile anormale.
 
 ## Cadru pentru selecția modelelor
@@ -219,18 +212,17 @@ class CustomModelAdapter:
 
 # Register with local routing (future extensibility point)
 ```
-  
 
 Consultați depozitul oficial pentru interfețe de adaptare în evoluție:  
 https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
 
 ## Depanare
 
-| Problemă | Cauză | Soluție |
-|----------|-------|---------|
-| OOM pe mistral-7b | RAM/GPU insuficient | Opriți alte modele; încercați o variantă mai mică |
-| Răspuns lent la prima cerere | Încărcare la rece | Mențineți activ cu un prompt ușor periodic |
-| Descărcare blocată | Instabilitate rețea | Reîncercați; predescărcați în afara orelor de vârf |
+| Problemă | Cauză | Remediere |
+|-------|-------|-----|
+| Epuizarea memoriei (OOM) la mistral-7b-v0.2 | Memorie RAM insuficientă/GPU insuficient | Opriți celelalte modele; încercați o variantă mai mică |
+| Primul răspuns lent | Încărcare la rece | Mențineți modelul activ cu un prompt ușor, trimis periodic |
+| Descărcarea se blochează | Instabilitate a rețelei | Reîncercați; predescărcați în afara orelor de vârf |
 
 ## Referințe
 
@@ -265,7 +257,6 @@ with open("benchmark_report.md", "w") as f:
         for row in summary:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
-  
 
 #### Exemplu de set de prompturi determinist
 
@@ -276,12 +267,12 @@ with open("benchmark_report.md", "w") as f:
     "Explain when to choose an SLM over an LLM."
 ]
 ```
-  
+
 Parcurgeți lista statică în loc de prompturi aleatorii pentru metrici comparabili între commit-uri.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -10,7 +10,7 @@ AI įrankių rinkinys Visual Studio Code užpildo šią spragą, suteikdamas pil
 
 ## Apžvalga
 
-AI įrankių rinkinys Visual Studio Code yra galinga plėtinys, supaprastinantis agentų kūrimą ir AI programų kūrimą. Šis įrankių rinkinys suteikia išsamių galimybių tyrinėti, vertinti ir diegti AI modelius iš daugybės teikėjų – įskaitant Anthropic, OpenAI, GitHub, Google – ir palaiko vietinį modelių vykdymą naudojant ONNX ir Ollama.
+AI Toolkit for Visual Studio Code yra galingas plėtinys, supaprastinantis agentų ir DI programų kūrimą. Šis įrankių rinkinys suteikia išsamias galimybes tyrinėti, vertinti ir diegti DI modelius iš tokių teikėjų kaip Microsoft Foundry Models, Anthropic, OpenAI ir Google, taip pat leidžia vykdyti modelius vietoje naudojant ONNX ir Ollama.
 
 Kas išskiria AI įrankių rinkinį, tai jo išsamus požiūris į visą AI kūrimo ciklą. Skirtingai nuo tradicinių AI kūrimo įrankių, kurie fokusuoja į atskirus aspektus, AI įrankių rinkinys suteikia integruotą aplinką, apimančią modelių paiešką, eksperimentavimą, agentų kūrimą, vertinimą ir diegimą – visa tai vyksta įprastoje VS Code aplinkoje.
 
@@ -53,10 +53,10 @@ Baigę šį vadovą galėsite:
 ## Pagrindinės Edge AI kūrimo funkcijos
 
 ### 1. Modelių katalogas ir paieška
-- **Daugiaprotektorių palaikymas**: Naršykite ir pasiekite AI modelius iš Anthropic, OpenAI, GitHub, Google ir kitų teikėjų
-- **Vietinė modelių integracija**: Supaprastinta ONNX ir Ollama modelių paieška edge diegimui
-- **GitHub modeliai**: Tiesioginė integracija su GitHub modelių talpinimu sklandžiai prieigai
-- **Modelių palyginimas**: Lyginkite modelius šalia vienas kito, kad rastumėte optimalią pusiausvyrą edge įrenginių apribojimams
+- **Kelių teikėjų palaikymas**: Naršykite ir pasiekite „Microsoft Foundry Models“, „Anthropic“, „OpenAI“, „Google“ ir kitų teikėjų DI modelius
+- **Vietinių modelių integravimas**: Supaprastinta ONNX ir „Ollama“ modelių paieška, skirta diegti įrenginiuose
+- **„Microsoft Foundry Models“**: Prisijunkite prie įdiegtų modelių naudodami „Foundry“ projekto galinį tašką ir API raktą arba „Microsoft Entra“ autentifikavimą
+- **Modelių palyginimas**: Palyginkite modelius greta, kad rastumėte optimalų balansą pagal ribotus galinių įrenginių išteklius
 
 ### 2. Interaktyvus Playground
 - **Interaktyvi bandymų aplinka**: Greitas eksperimentavimas su modelių galimybėmis kontroliuojamoje aplinkoje
@@ -190,11 +190,11 @@ Baigę šį vadovą galėsite:
 - **Aparatūros pagreitinimo įrankiai**: CUDA, OpenVINO arba platformai specifiški pagreitintuvai
 
 ### Pirminiai nustatymai
-1. **Plėtinio aktyvavimas**: Atidarykite VS Code ir patikrinkite, ar AI įrankių rinkinys matomas veiksmo juostoje
-2. **Modelių teikėjo nustatymai**: Sujunkite prie GitHub, OpenAI, Anthropic ar kitų modelių teikėjų
-3. **Vietinė aplinka**: Paruoškite Python aplinką ir įdiekite reikiamus paketus
-4. **Aparatūros pagreitinimas**: Jei įmanoma, konfigūruokite GPU/NPU pagreitinimą
-5. **MCP integracija**: Prireikus nustatykite Model Context Protocol serverius
+1. **Plėtinio aktyvinimas**: Atidarykite VS Code ir patikrinkite, ar AI Toolkit rodomas veiksmų juostoje
+2. **Modelių teikėjų sąranka**: Sukonfigūruokite prieigą prie Microsoft Foundry Models, OpenAI, Anthropic ar kitų modelių teikėjų
+3. **Vietinė aplinka**: Paruoškite Python aplinką ir įdiekite reikalingus paketus
+4. **Aparatinės įrangos spartinimas**: Sukonfigūruokite GPU/NPU spartinimas, jei prieinamas
+5. **MCP integravimas**: Jei reikia, nustatykite Model Context Protocol serverius
 
 ### Pirmojo naudojimo patikrinimo sąrašas
 - [ ] AI įrankių rinkinio plėtinys įdiegtas ir aktyvuotas
@@ -208,27 +208,64 @@ Baigę šį vadovą galėsite:
 
 ### Greito paleidimo vadovas
 
-Rekomenduojame pradėti nuo GitHub talpinamų modelių, kad patirtis būtų kuo sklandesnė:
+Šiame vadove rekomenduojama naudoti „Microsoft Foundry Models“ kaip debesijos modelių sprendimą. „GitHub Models“ veikla buvo nutraukta 2026 m. liepos 30 d., todėl jo „Playground“, katalogas ir išvadų API nebepasiekiami. Vietoj jų naudokite „Foundry“ projekto galinį punktą ir API raktą arba „Microsoft Entra“ autentifikavimą.
 
-1. **Įdiegimas**: Vadovaukitės [įdiegimo vadovu](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup), kad pasiruoštumėte AI įrankių rinkinį savo įrenginyje
-2. **Modelių paieška**: Iš plėtinio medžio peržiūros skiltyje pasirinkite **CATALOG > Models** norėdami tyrinėti turimus modelius
-3. **GitHub modeliai**: Pradėkite nuo GitHub talpinamų modelių, kad būtų užtikrinta optimaliausia integracija
-4. **Playground testavimas**: Iš bet kurios modelio kortelės pasirinkite **Try in Playground**, kad pradėtumėte eksperimentuoti su modelio galimybėmis
+1. **Diegimas**: Vadovaukitės [diegimo vadovu](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) ir nustatykite AI Toolkit savo įrenginyje
+2. **Modelių paieška**: Plėtinio medžio rodinyje pasirinkite **KATALOGAS > Modeliai** ir peržiūrėkite galimus modelius
+3. **Prisijungimas prie Foundry**: Pokalbio rodinyje pasirinkite **Tvarkyti kalbos modelius**, pasirinkite **Pridėti modelių** > **Azure**, ir įveskite Foundry projekto galinį tašką ir API raktą, kaip aprašyta perkėlimo vadove.
+4. **Bandymas „Playground“ aplinkoje**: Bet kurio modelio kortelėje pasirinkite **Išbandyti „Playground“ aplinkoje** ir pradėkite eksperimentuoti su modelio galimybėmis
+
+„Foundry“ projekto galinis punktas ir su „OpenAI“ suderinamo ištekliaus galinis punktas yra skirtingi URL adresai. Projekto galinio punkto formatas yra `https://<resource>.services.ai.azure.com/api/projects/<project>` ir jis naudojamas su „Foundry“ projekto SDK. O „OpenAI“ SDK jungiasi prie `https://<resource>.openai.azure.com/openai/v1/`.
+
+Pavyzdžiui, „Foundry“ projekto SDK gali naudoti „Microsoft Entra“ autentifikavimą:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Programose, tiesiogiai naudojančiose OpenAI SDK, nustatykite `model` į diegimo pavadinimą. Nustatykite `AZURE_INFERENCE_CREDENTIAL` į Foundry API raktą arba vietoj jo naudokite Microsoft Entra prieigos rakto teikėją.
+
+**Diegimo peržiūros politika:** Ši peržiūra reikalauja, kad nuo 2026 m. gruodžio 12 d. būtų likę bent aštuonių mėnesių veikimo laikotarpio atsarga. Diekite tik tikslų GA Microsoft Foundry modelio/versiją/pasiūlymą/regioną, jei oficialūs gyvavimo ciklo duomenys rodo, kad jis nebus paskelbtas nebepalaikomu iki 2027 m. rugpjūčio 12 d. Patikrinkite aktualų [Microsoft Foundry modelių eksploatavimo nutraukimo tvarkaraštį](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) ir [regiono prieinamumą](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Eksploatavimo nutraukimo data, vėlesnė už ribinę datą, neįrodo, kad nebepalaikymo data bus vėlesnė. Jei šaltiniai nepatvirtina reikalaujamo veikimo laikotarpio, palikite diegimą kaip rezervuotą vietą ir neteigkite, kad reikalavimų laikomasi.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Taip išlaikoma įprasta „OpenAI“ SDK darbo eiga: ištekliaus galinis punktas nurodo „Foundry“ išteklių, aplinkos kintamasis pateikia raktą, o `model` nurodo diegimo pavadinimą. Išsamesnės informacijos apie perkėlimą žr. [Perėjimas nuo „GitHub Models“ prie „Microsoft Foundry Models“](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Darbo su „Microsoft Foundry“ SDK pradžia](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), ir [Pereikite prie „OpenAI“ SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Žingsnis po žingsnio Edge AI plėtra
 
 #### 1 žingsnis: modelių tyrinėjimas ir pasirinkimas
-1. Atidarykite AI įrankių rinkinio peržiūrą VS Code Veiksmo juostoje
-2. Naršykite Modelių katalogą, kad rastumėte modelius, tinkamus edge diegimui
-3. Filtruokite pagal teikėją (GitHub, ONNX, Ollama), atsižvelgdami į savo edge reikalavimus
-4. Naudokite **Try in Playground** norėdami iš karto išbandyti modelio galimybes
+1. Atidarykite AI Toolkit rodinį VS Code veiksmų juostoje
+2. Naršykite modelių katalogą ir raskite modelius, tinkamus diegti periferiniuose įrenginiuose
+3. Filtruokite pagal teikėją (Microsoft Foundry Models, ONNX, Ollama) atsižvelgdami į savo periferinių įrenginių reikalavimus
+4. Naudokite funkciją **„Išbandyti Playground“** modelio galimybėms iškart patikrinti
 
 #### 2 žingsnis: agentų kūrimas
 1. Naudokite **Užklausų (Agentų) kūrėją**, kad sukurtumėte edge optimizuotus AI agentus
 2. Generuokite pradines užklausas naudodami natūralių kalbų aprašymus
 3. Iteratyviai tobulinkite užklausas pagal modelio atsakus
 4. Integruokite MCP įrankius, kad pagerintumėte agentų galimybes
-
 
 #### 3 žingsnis: Testavimas ir vertinimas
 1. Naudokite **Bulk Run**, kad išbandytumėte kelis užklausimus skirtingose pasirinktuose modeliuose
@@ -260,8 +297,9 @@ Dokumentacija: Vadovai ir pamokos, padedančios vartotojams suprasti AI įranki�
 Išankstinės sąlygos
 
 - Visual Studio Code
-- AI įrankių rinkinys Visual Studio Code
-- GitHub smulkiai valdomas asmeninis prieigos raktas (PAT)
+- AI Toolkit for Visual Studio Code
+- Microsoft Foundry projekto galinis taškas
+- Foundry API raktas arba Microsoft Entra autentifikavimas
 - Foundry Local
 
 ## Geriausios praktikos kraštinių AI plėtrai
@@ -359,10 +397,15 @@ Išankstinės sąlygos
 ## Ištekliai ir tolesni žingsniai
 
 ### Oficialioji dokumentacija
-- [AI įrankių rinkinio kūrėjo dokumentacija](https://aka.ms/AIToolkit/doc)
-- [Įdiegimo ir sąrankos vadovas](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [VS Code Išmaniųjų programų dokumentacija](https://code.visualstudio.com/docs/intelligentapps)
-- [Model Context Protocol (MCP) dokumentacija](https://modelcontextprotocol.io/)
+- [AI Toolkit kūrėjų dokumentacija](https://aka.ms/AIToolkit/doc)
+- [Diegimo ir konfigūravimo vadovas](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [VS Code išmaniųjų programų dokumentacija](https://code.visualstudio.com/docs/intelligentapps)
+- [Perėjimas nuo GitHub Models prie Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models galiniai punktai](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Microsoft Foundry modelių eksploatavimo nutraukimo tvarkaraštis](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Perėjimas nuo Azure AI Inference SDK prie OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Darbo su Microsoft Foundry SDK pradžia](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Modelio konteksto protokolas (MCP) dokumentacija](https://modelcontextprotocol.io/)
 
 ### Bendruomenė ir palaikymas
 - [AI įrankių rinkinio GitHub saugykla](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ Išankstinės sąlygos
 
 ## Išvada
 
-AI įrankių rinkinys Visual Studio Code yra visapusiška platforma šiuolaikinei AI plėtrai, siūlanti sklandų agentų kūrimo procesą, itin vertingą kraštinių AI programoms. Su plačiu modelių katalogu, palaikančiu tiekėjus tokius kaip Anthropic, OpenAI, GitHub ir Google, kartu su vietiniu ONNX ir Ollama vykdymu, įrankių rinkinys suteikia reikalingą lankstumą įvairiems kraštinių diegimo scenarijams.
+AI Toolkit for Visual Studio Code yra išsami šiuolaikinio dirbtinio intelekto kūrimo platforma, suteikianti supaprastintas agentų kūrimo galimybes, kurios ypač vertingos Edge AI programoms. Modelių katalogas palaiko tokius teikėjus kaip Microsoft Foundry Models, Anthropic, OpenAI ir Google, o kartu su vietiniu vykdymu per ONNX ir Ollama įrankių rinkinys suteikia lankstumo, reikalingo įvairiems diegimo kraštiniuose įrenginiuose scenarijams.
 
 Šio rinkinio stiprybė yra integruotas požiūris – nuo modelių atradimo ir eksperimentavimo Playground iki sudėtingo agentų kūrimo su Prompt Builder, įvairesnio vertinimo galimybių ir sklandžios MCP įrankių integracijos. Kraštinių AI kūrėjams tai reiškia greitą AI agentų prototipų kūrimą ir testavimą prieš diegiant kraštuose, su galimybe greitai iteruoti ir optimizuoti išteklius ribojančiose aplinkose.
 

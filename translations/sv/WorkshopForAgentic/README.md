@@ -43,11 +43,11 @@ Denna workshop stödjer olika hårdvarumiljöer:
 ## Vad Du Behöver
 
 ### Programvarukolla ✅
-- **Python 3.10+** (ditt programmeringsspråk)
-- **Ollama** (kör AI-modeller på din dator)
-- **VS Code** (din kodredigerare)
-- **Python-tillägg** (gör VS Code smartare)
-- **Git** (för att hämta koden)
+- **Python 3.11+** (Ditt programmeringsspråk)
+- **Ollama** (Kör AI-modeller på din dator)
+- **VS Code** (Din kodredigerare)
+- **Python Extension** (Gör VS Code smartare)
+- **Git** (För att hämta kod)
 
 ### Hårdvarukoll 💻
 - **Kan jag köra detta?**: 8GB RAM, 10GB ledigt utrymme (funkar, men kan vara långsamt)
@@ -58,11 +58,11 @@ Denna workshop stödjer olika hårdvarumiljöer:
 
 ### Steg 1: Python Power-Up
 
-Se till att du har Python 3.10 eller nyare:
+Se till att du har Python 3.11 eller senare:
 
 ```bash
 python --version
-# Bör visa Python 3.10.x eller högre
+# Should show Python 3.11.x or higher
 ```
 
 Ingen Python? Hämta den från [python.org](https://python.org) — den är gratis!
@@ -107,10 +107,19 @@ Seriöst, nu är du redo att köra. Låt oss skapa lite AI-magi!
 Installera alla nödvändiga beroenden för workshopen:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Detta installerar Microsoft Agent Framework och alla nödvändiga paket. Ta en kaffe — första installationen kan ta några minuter! ☕*
+
+Kör det här kommandot från arkivets rot. Kraven låser kompatibla versioner av Agent Framework
+och Ollama Python; DevUI och Ollama-integrationen är förhandsversioner.
+Kopiera `WorkshopForAgentic/code/.env.example` till `WorkshopForAgentic/code/.env`
+och ställ in `OLLAMA_CHAT_MODEL_ID` till `qwen3:8b`, som finns i
+[Ollamas modellbibliotek](https://ollama.com/library/qwen3). Sökexemplen
+behöver också en Ollama API-nyckel i `OLLAMA_API_KEY`: webbsökning är en externt tillhandahållen tjänst
+och skickar sökfrågor till Ollama, även om chatten körs lokalt.
+Lägg aldrig in din nyckel i versionshanteringen. Starta Ollama-servern innan du kör exemplen.
 
 ## Workshopinstruktioner
 
@@ -145,5 +154,5 @@ Hittade en bugg? Har en idé? Öppna ett Issue eller PR! Vi älskar communitykä
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet bör du vara medveten om att automatiska översättningar kan innehålla fel eller avvikelser. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell översättning av människor. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår från användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

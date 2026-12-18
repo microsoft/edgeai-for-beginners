@@ -2,84 +2,85 @@
 
 ## Introduction
 
-Welcome to Windows Edge AI Development - your all-in-one guide to creating intelligent applications that utilize on-device AI through Microsoft's Windows AI Foundry platform. This guide is tailored for Windows developers aiming to incorporate advanced Edge AI features into their applications while taking full advantage of Windows hardware acceleration.
+Welcome to Windows Edge AI Development - your comprehensive guide to building intelligent applications that harness the power of on-device AI using Microsoft's Windows AI Foundry platform. This guide is specifically designed for Windows developers who want to integrate cutting-edge Edge AI capabilities into their applications while leveraging the full spectrum of Windows hardware acceleration.
 
 ### The Windows AI Advantage
 
-Windows AI Foundry offers a unified, dependable, and secure platform that supports the entire AI development lifecycle—from model selection and fine-tuning to optimization and deployment across CPU, GPU, NPU, and hybrid cloud architectures. This platform democratizes AI development by providing:
+Windows AI Foundry represents a unified, reliable, and secure platform that supports the complete AI developer lifecycle - from model selection and fine-tuning to optimization and deployment across CPU, GPU, NPU, and hybrid cloud architectures. This platform democratizes AI development by providing:
 
-- **Hardware Abstraction**: Effortless deployment across AMD, Intel, NVIDIA, and Qualcomm hardware
-- **On-Device Intelligence**: Privacy-focused AI that operates entirely on local hardware
-- **Optimized Performance**: Models pre-configured for Windows hardware setups
-- **Enterprise-Ready**: Security and compliance features suitable for production environments
+- **Hardware Abstraction**: Seamless deployment across AMD, Intel, NVIDIA, and Qualcomm silicon
+- **On-Device Intelligence**: Privacy-preserving AI that runs entirely on local hardware
+- **Optimized Performance**: Models pre-optimized for Windows hardware configurations
+- **Enterprise-Ready**: Production-grade security and compliance features
 
 ### Windows ML 
-Windows Machine Learning (ML) allows developers using C#, C++, and Python to run ONNX AI models locally on Windows PCs via the ONNX Runtime, with automatic management of execution providers for various hardware (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) supports models from PyTorch, Tensorflow/Keras, TFLite, scikit-learn, and other frameworks.
+Windows Machine Learning (ML) enables C#, C++, and Python developers to run ONNX AI models locally on Windows PCs via the ONNX Runtime, with automatic execution provider management for different hardware (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) can be used with models from PyTorch, Tensorflow/Keras, TFLite, scikit-learn, and other frameworks.
+
 
 ![WindowsML A diagram illustrating an ONNX model going through Windows ML to then reach NPUs, GPUs, and CPUs.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML includes a shared Windows-wide copy of the ONNX Runtime and the ability to dynamically download execution providers (EPs).
+Windows ML provides a shared Windows-wide copy of the ONNX Runtime, plus the ability to dynamically download execution providers (EPs).
 
 ### Why Windows for Edge AI?
 
 **Universal Hardware Support**
-Windows ML automatically optimizes hardware across the Windows ecosystem, ensuring your AI applications perform efficiently regardless of the underlying silicon architecture.
+Windows ML provides automatic hardware optimization across the entire Windows ecosystem, ensuring your AI applications perform optimally regardless of the underlying silicon architecture.
 
 **Integrated AI Runtime**
-The built-in Windows ML inference engine simplifies setup, enabling developers to focus on application logic rather than infrastructure.
+The built-in Windows ML inference engine eliminates complex setup requirements, allowing developers to focus on application logic rather than infrastructure concerns.
 
 **Copilot+ PC Optimization**
-Specialized APIs designed for next-generation Windows devices with dedicated Neural Processing Units (NPUs) deliver outstanding performance per watt.
+Purpose-built APIs designed specifically for next-generation Windows devices with dedicated Neural Processing Units (NPUs) delivering exceptional performance per watt.
 
 **Developer Ecosystem**
-Comprehensive tools, including Visual Studio integration, detailed documentation, and sample applications, accelerate development cycles.
+Rich tooling including Visual Studio integration, comprehensive documentation, and sample applications that accelerate development cycles.
 
 ## Learning Objectives
 
-By completing this Windows Edge AI development guide, you will acquire the essential skills to create production-ready AI applications on the Windows platform.
+By completing this Windows Edge AI development guide, you will master the essential skills for building production-ready AI applications on the Windows platform.
 
 ### Core Technical Competencies
 
 **Windows AI Foundry Mastery**
-- Understand the architecture and components of the Windows AI Foundry platform
-- Navigate the full AI development lifecycle within the Windows ecosystem
-- Apply security best practices for on-device AI applications
-- Optimize applications for various Windows hardware configurations
+- Understand the architecture and components of Windows AI Foundry platform
+- Navigate the complete AI development lifecycle within the Windows ecosystem
+- Implement security best practices for on-device AI applications
+- Optimize applications for different Windows hardware configurations
 
 **API Integration Expertise**
 - Master Windows AI APIs for text, vision, and multimodal applications
-- Integrate the Phi Silica language model for text generation and reasoning
-- Deploy computer vision features using built-in image processing APIs
+- Implement Phi Silica language model integration for text generation and reasoning
+- Deploy computer vision capabilities using built-in image processing APIs
 - Customize pre-trained models using LoRA (Low-Rank Adaptation) techniques
 
 **Foundry Local Implementation**
-- Explore, evaluate, and deploy open-source language models using Foundry Local CLI
+- Browse, evaluate, and deploy open-source language models using Foundry Local CLI
 - Understand model optimization and quantization for local deployment
-- Implement offline AI capabilities that work without internet connectivity
+- Implement offline AI capabilities that function without internet connectivity
 - Manage model lifecycles and updates in production environments
 
 **Windows ML Deployment**
-- Integrate custom ONNX models into Windows applications using Windows ML
-- Utilize automatic hardware acceleration across CPU, GPU, and NPU architectures
+- Bring custom ONNX models to Windows applications using Windows ML
+- Leverage automatic hardware acceleration across CPU, GPU, and NPU architectures
 - Implement real-time inference with optimal resource utilization
 - Design scalable AI applications for diverse Windows device categories
 
 ### Application Development Skills
 
 **Cross-Platform Windows Development**
-- Create AI-powered applications using .NET MAUI for universal Windows deployment
-- Add AI features to Win32, UWP, and Progressive Web Applications
-- Design responsive UIs that adapt to AI processing states
-- Handle asynchronous AI operations with user-friendly patterns
+- Build AI-powered applications using .NET MAUI for universal Windows deployment
+- Integrate AI capabilities into Win32, UWP, and Progressive Web Applications
+- Implement responsive UI designs that adapt to AI processing states
+- Handle asynchronous AI operations with proper user experience patterns
 
 **Performance Optimization**
-- Profile and enhance AI inference performance across different hardware setups
-- Manage memory efficiently for large language models
-- Design applications that adapt gracefully to available hardware capabilities
-- Implement caching strategies for frequently used AI operations
+- Profile and optimize AI inference performance across different hardware configurations
+- Implement efficient memory management for large language models
+- Design applications that gracefully degrade based on available hardware capabilities
+- Apply caching strategies for frequently used AI operations
 
 **Production Readiness**
-- Develop robust error handling and fallback mechanisms
+- Implement comprehensive error handling and fallback mechanisms
 - Design telemetry and monitoring for AI application performance
 - Apply security best practices for local AI model storage and execution
 - Plan deployment strategies for enterprise and consumer applications
@@ -87,26 +88,26 @@ By completing this Windows Edge AI development guide, you will acquire the essen
 ### Business and Strategic Understanding
 
 **AI Application Architecture**
-- Design hybrid architectures that balance local and cloud AI processing
-- Assess trade-offs between model size, accuracy, and inference speed
-- Plan data flow architectures that ensure privacy while enabling intelligence
-- Develop cost-effective AI solutions that scale with user needs
+- Design hybrid architectures that optimize between local and cloud AI processing
+- Evaluate trade-offs between model size, accuracy, and inference speed
+- Plan data flow architectures that maintain privacy while enabling intelligence
+- Implement cost-effective AI solutions that scale with user demands
 
 **Market Positioning**
-- Understand the competitive advantages of Windows-native AI applications
-- Identify scenarios where on-device AI delivers superior user experiences
-- Create go-to-market strategies for AI-enhanced Windows applications
-- Position applications to leverage the benefits of the Windows ecosystem
+- Understand competitive advantages of Windows-native AI applications
+- Identify use cases where on-device AI provides superior user experiences
+- Develop go-to-market strategies for AI-enhanced Windows applications
+- Position applications to leverage Windows ecosystem benefits
 
 ## Windows App SDK AI Samples
 
-The Windows App SDK offers detailed samples showcasing AI integration across various frameworks and deployment scenarios. These samples are invaluable for understanding Windows AI development patterns.
+The Windows App SDK provides comprehensive samples demonstrating AI integration across multiple frameworks and deployment scenarios. These samples are essential references for understanding Windows AI development patterns.
 
 ### Windows AI Foundry Samples
 
 | Sample | Framework | Focus Area | Key Features |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI APIs Integration | Complete WinUI app demonstrating Windows AI APIs, ARM64 optimization, packaged deployment |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI APIs Integration | Complete WinUI app demonstrating Windows AI apis, ARM64 optimization, packaged deployment |
 
 **Key Technologies:**
 - Windows AI APIs
@@ -198,22 +199,22 @@ All samples automatically detect and utilize available hardware:
 
 ### 1. Windows AI APIs
 
-Windows AI APIs offer ready-to-use AI features powered by on-device models, optimized for efficiency and performance on Copilot+ PC devices with minimal setup required.
+Windows AI APIs provide ready-to-use AI capabilities powered by on-device models, optimized for efficiency and performance on Copilot+ PC devices with minimal setup required.
 
 #### Core API Categories
 
 **Phi Silica Language Model**
-- Compact yet powerful language model for text generation and reasoning
-- Optimized for real-time inference with low power consumption
-- Supports custom fine-tuning using LoRA techniques
-- Integrates with Windows semantic search and knowledge retrieval
+- Small yet powerful language model for text generation and reasoning
+- Optimized for real-time inference with minimal power consumption
+- Support for custom fine-tuning using LoRA techniques
+- Integration with Windows semantic search and knowledge retrieval
 
 **Computer Vision APIs**
 - **Text Recognition (OCR)**: Extract text from images with high accuracy
-- **Image Super Resolution**: Enhance image quality using local AI models
-- **Image Segmentation**: Identify and isolate objects in images
+- **Image Super Resolution**: Upscale images using local AI models
+- **Image Segmentation**: Identify and isolate specific objects in images
 - **Image Description**: Generate detailed text descriptions for visual content
-- **Object Erase**: Remove unwanted objects from images using AI-powered inpainting
+- **Object Erase**: Remove unwanted objects from images with AI-powered inpainting
 
 **Multimodal Capabilities**
 - **Vision-Language Integration**: Combine text and image understanding
@@ -222,11 +223,11 @@ Windows AI APIs offer ready-to-use AI features powered by on-device models, opti
 
 ### 2. Foundry Local
 
-Foundry Local provides developers with quick access to ready-to-use open-source language models on Windows Silicon, enabling browsing, testing, interaction, and deployment of models in local applications.
+Foundry Local provides developers with quick access to ready-to-use open-source language models on Windows Silicon, offering the ability to browse, test, interact, and deploy models in local applications.
 
 #### Foundry Local Sample Applications
 
-The [Foundry Local repository](https://github.com/microsoft/Foundry-Local/tree/main/samples) offers detailed samples across multiple programming languages and frameworks, showcasing various integration patterns and use cases.
+The [Foundry Local repository](https://github.com/microsoft/Foundry-Local/tree/main/samples) provides comprehensive samples across multiple programming languages and frameworks, demonstrating various integration patterns and use cases.
 
 | Sample | Language/Framework | Focus Area | Key Features |
 |--------|-------------------|------------|-------------|
@@ -302,8 +303,8 @@ npm start
 
 **JavaScript/Python/Rust Samples:**
 ```powershell
-# Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
 # Run respective sample
 node src/app.js          # JavaScript
@@ -661,5 +662,7 @@ Whether you're building consumer applications, enterprise solutions, or speciali
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

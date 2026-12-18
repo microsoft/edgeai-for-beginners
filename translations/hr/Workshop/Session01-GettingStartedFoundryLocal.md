@@ -1,56 +1,62 @@
-# Sesija 1: Početak rada s Foundry Local
+# Sesija 1: Početak rada s Foundry Localom
 
 ## Sažetak
 
-Naučite kako instalirati, konfigurirati i pokrenuti svoje prve AI modele koristeći Microsoft Foundry Local. Ova praktična sesija pruža korak-po-korak uvod u lokalnu inferenciju, od instalacije do izrade vaše prve aplikacije za chat koristeći modele poput Phi-4, Qwen i DeepSeek.
+Naučite instalirati, konfigurirati i pokrenuti svoje prve modele umjetne inteligencije pomoću Microsoft Foundry Locala. Ova praktična sesija pruža detaljan uvod u lokalno izvođenje modela, od instalacije do izrade prve aplikacije za čavrljanje pomoću modela kao što su Phi-4, Qwen i DeepSeek.
+
+**Status izdanja:** Foundry Local je proizvod opće dostupnosti, ali trenutačni Python SDK
+paket na PyPI-ju klasificiran je kao Alpha, a CLI je u pretpregledu. Ova radionica
+za primjere koristi trenutačni SDK paket; provjerite [status paketa](https://pypi.org/project/foundry-local-sdk/)
+i [životni ciklus CLI-ja](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+prije upotrebe tih sučelja u produkciji.
 
 ## Ciljevi učenja
 
-Na kraju ove sesije, moći ćete:
+Do kraja ove sesije moći ćete:
 
-- **Instalirati i konfigurirati**: Postaviti Foundry Local uz pravilnu provjeru instalacije
-- **Savladati CLI operacije**: Koristiti Foundry Local CLI za upravljanje modelima i njihovo postavljanje
-- **Pokrenuti svoj prvi model**: Uspješno postaviti i interaktirati s lokalnim AI modelom
-- **Izraditi aplikaciju za chat**: Kreirati osnovnu aplikaciju za chat koristeći Foundry Local Python SDK
-- **Razumjeti lokalni AI**: Shvatiti osnove lokalne inferencije i upravljanja modelima
+- **Instalacija i konfiguracija**: Postaviti Foundry Local i ispravno provjeriti instalaciju
+- **Ovladavanje CLI operacijama**: Koristiti Foundry Local CLI za upravljanje modelima i njihovu implementaciju
+- **Pokretanje prvog modela**: Uspješno implementirati lokalni model umjetne inteligencije i komunicirati s njim
+- **Izrada aplikacije za čavrljanje**: Izraditi osnovnu aplikaciju za čavrljanje pomoću Foundry Local Python SDK-a
+- **Razumijevanje lokalne umjetne inteligencije**: Shvatiti osnove lokalnog izvođenja modela i upravljanja modelima
 
 ## Preduvjeti
 
 ### Sistemski zahtjevi
 
 - **Windows**: Windows 11 (22H2 ili noviji) ILI **macOS**: macOS 11+ (ograničena podrška)
-- **RAM**: Minimalno 8GB, preporučeno 16GB+
-- **Pohrana**: 10GB+ slobodnog prostora za modele
-- **Python**: Verzija 3.10 ili novija
-- **Administratorski pristup**: Privilegije administratora za instalaciju
+- **RAM**: Najmanje 8 GB, preporučuje se 16 GB ili više
+- **Prostor za pohranu**: 10 GB ili više slobodnog prostora za modele
+- **Python**: Instalirana verzija 3.11 ili novija
+- **Administratorski pristup**: Administratorske ovlasti za instalaciju
 
 ### Razvojno okruženje
 
-- Visual Studio Code s Python ekstenzijom (preporučeno)
-- Pristup naredbenom retku (PowerShell na Windowsu, Terminal na macOS-u)
-- Git za kloniranje repozitorija (opcionalno)
+- Visual Studio Code s proširenjem za Python (preporučeno)
+- Pristup naredbenom retku (PowerShell u sustavu Windows, Terminal u sustavu macOS)
+- Git za kloniranje repozitorija (neobavezno)
 
 ## Tijek radionice (30 minuta)
 
-### Korak 1: Instalacija Foundry Local (5 minuta)
+### Korak 1: Instalacija Foundry Locala (5 minuta)
 
-#### Instalacija na Windowsu
+#### Instalacija u sustavu Windows
 
-Instalirajte Foundry Local koristeći Windows upravitelj paketa:
+Instalirajte Foundry Local pomoću upravitelja paketa za Windows:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-Alternativa: Preuzmite direktno s [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+Druga mogućnost: preuzmite izravno s web-mjesta [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### Instalacija na macOS-u (ograničena podrška)
+#### Instalacija u sustavu macOS (Ograničena podrška)
 
-> [!NOTE] 
-> Podrška za macOS trenutno je u fazi pregleda. Provjerite službenu dokumentaciju za najnovije informacije.
+> [!NOTE]
+> Podrška za macOS trenutačno je u pretpregledu. Najnovije informacije o dostupnosti potražite u službenoj dokumentaciji.
 
-Ako je dostupno, instalirajte koristeći Homebrew:
+Ako je dostupan, instalirajte ga pomoću Homebrewa:
 
 ```bash
 # If Homebrew formula is available
@@ -63,13 +69,13 @@ tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**Alternativa za korisnike macOS-a:**
-- Koristite Windows 11 VM (Parallels/UTM) i slijedite korake za Windows
-- Pokrenite putem kontejnera ako je dostupno i konfigurirajte `FOUNDRY_LOCAL_ENDPOINT`
+**Druga mogućnost za korisnike macOS-a:**
+- Upotrijebite virtualni stroj sa sustavom Windows 11 (Parallels/UTM) i slijedite korake za Windows
+- Pokrenite ga putem spremnika ako je dostupan i konfigurirajte ga `FOUNDRY_LOCAL_ENDPOINT`
 
 ### Korak 2: Provjera instalacije (3 minute)
 
-Nakon instalacije, ponovno pokrenite terminal i provjerite radi li Foundry Local:
+Nakon instalacije ponovno pokrenite terminal i provjerite radi li Foundry Local:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-Očekivani izlaz trebao bi prikazati informacije o verziji i dostupnim naredbama.
+Očekivani izlaz trebao bi prikazati informacije o verziji i dostupne naredbe.
 
 ### Korak 3: Postavljanje Python okruženja (5 minuta)
 
-Kreirajte posvećeno Python okruženje za ovu radionicu:
+Izradite namjensko Python okruženje za ovu radionicu:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,25 +114,25 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Korak 4: Pokrenite svoj prvi model (7 minuta)
+### Korak 4: Pokretanje prvog modela (7 minuta)
 
-Sada pokrenimo naš prvi AI model lokalno!
+Sada pokrenimo prvi model umjetne inteligencije lokalno!
 
-#### Početak s Phi-4 Mini (preporučeni prvi model)
+#### Započnite s Phi-4 Mini (Preporučeni prvi model)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> Ova naredba preuzima model (prvi put) i automatski pokreće Foundry Local uslugu.
+> Ova naredba preuzima model (pri prvom pokretanju) i automatski pokreće uslugu Foundry Local.
 
 #### Provjerite što je pokrenuto
 
@@ -135,7 +141,7 @@ foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -143,73 +149,82 @@ foundry cache list
 
 #### Isprobajte različite modele
 
-Kada phi-4-mini radi, eksperimentirajte s drugim modelima:
+Kada phi-4-mini proradi, isprobajte i druge modele:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### Korak 5: Izradite svoju prvu aplikaciju za chat (10 minuta)
+### Korak 5: Izrada prve aplikacije za čavrljanje (10 minuta)
 
-Sada kreirajmo Python aplikaciju koja koristi modele koje smo upravo pokrenuli.
+Sada izradimo Python aplikaciju koja upotrebljava modele koje smo upravo pokrenuli.
 
-#### Kreirajte skriptu za chat
+#### Izrada skripte za čavrljanje
 
-Kreirajte novu datoteku pod nazivom `my_first_chat.py` (ili koristite priloženi uzorak):
+Izradite novu datoteku pod nazivom `my_first_chat.py` (ili upotrijebite priloženi primjer):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Povezani primjeri**: Za naprednije korištenje, pogledajte:
+> **Povezani primjeri**: Za napredniju upotrebu pogledajte:
 >
-> - **Python uzorak**: `Workshop/samples/session01/chat_bootstrap.py` - Uključuje streaming odgovora i rukovanje greškama
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktivna verzija s detaljnim objašnjenjima
+> - **Python primjer**: `Workshop/samples/session01/chat_bootstrap.py` - Uključuje strujanje odgovora i obradu pogrešaka
+> - **Jupyter bilježnica**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktivna verzija s detaljnim objašnjenjima
 
-#### Testirajte svoju aplikaciju za chat
+#### Testiranje aplikacije za čavrljanje
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Alternativa: Koristite priložene uzorke direktno
+Druga mogućnost: izravno upotrijebite priložene primjere
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,47 +271,47 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-Ili istražite interaktivni notebook
-Otvorite Workshop/notebooks/session01_chat_bootstrap.ipynb u VS Code
+Ili istražite interaktivnu bilježnicu
+Otvorite radionicu/bilježnice/session01_chat_bootstrap.ipynb u VS Codeu
 
 Isprobajte ove primjere razgovora:
 
 - "Što je Microsoft Foundry Local?"
-- "Navedite 3 prednosti pokretanja AI modela lokalno"
-- "Pomozite mi razumjeti edge AI"
+- "Navedite 3 prednosti lokalnog pokretanja modela umjetne inteligencije"
+- "Pomozite mi razumjeti umjetnu inteligenciju na rubu mreže"
 
 ## Što ste postigli
 
 Čestitamo! Uspješno ste:
 
 1. ✅ **Instalirali Foundry Local** i provjerili da radi
-2. ✅ **Pokrenuli svoj prvi AI model** (phi-4-mini) lokalno
+2. ✅ **Pokrenuli svoj prvi model umjetne inteligencije** (qwen3-0.6b) lokalno
 3. ✅ **Testirali različite modele** putem naredbenog retka
-4. ✅ **Izradili aplikaciju za chat** koja se povezuje s vašim lokalnim AI-jem
-5. ✅ **Iskusili lokalnu AI inferenciju** bez ovisnosti o oblaku
+4. ✅ **Izradili aplikaciju za čavrljanje** koja se povezuje s vašom lokalnom umjetnom inteligencijom
+5. ✅ **Iskusili lokalno izvođenje modela umjetne inteligencije** bez ovisnosti o oblaku
 
 ## Razumijevanje što se dogodilo
 
-### Lokalna AI inferencija
+### Lokalno izvođenje modela umjetne inteligencije
 
-- Vaši AI modeli rade potpuno na vašem računalu
-- Nijedni podaci se ne šalju u oblak
-- Odgovori se generiraju lokalno koristeći vaš CPU/GPU
-- Privatnost i sigurnost su očuvani
+- Vaši modeli umjetne inteligencije rade u cijelosti na vašem računalu
+- Podaci se ne šalju u oblak
+- Odgovori se generiraju lokalno pomoću procesora/grafičkog procesora
+- Privatnost i sigurnost su očuvane
 
 ### Upravljanje modelima
 
-- `foundry model run` preuzima i pokreće modele
-- **FoundryLocalManager SDK** automatski upravlja pokretanjem usluge i učitavanjem modela
-- Modeli se lokalno pohranjuju za buduću upotrebu
-- Više modela može biti preuzeto, ali obično se pokreće samo jedan odjednom
+- `foundry run` preuzima i pokreće modele
+- **Foundry Local SDK 2.5.0** inicijalizira upravitelj, neobaveznu web-uslugu i model iz kataloga
+- Modeli se predmemoriraju lokalno za buduću upotrebu
+- Možete preuzeti više modela, no obično se istodobno izvodi samo jedan
 - Usluga automatski upravlja životnim ciklusom modela
 
-### SDK vs CLI pristupi
+### Pristupi SDK-a i CLI-ja
 
-- **CLI pristup**: Ručno upravljanje modelima s `foundry model run <model>`
-- **SDK pristup**: Automatsko upravljanje uslugom i modelima s `FoundryLocalManager(alias)`
-- **Preporuka**: Koristite SDK za aplikacije, CLI za testiranje i istraživanje
+- **Pristup CLI-jem**: Ručno upravljanje modelima pomoću `foundry run <model>`
+- **Pristup SDK-om**: Inicijalizirajte `FoundryLocalManager` pomoću `Configuration`, a zatim preuzmite/učitajte model iz kataloga
+- **Preporuka**: Za aplikacije upotrijebite SDK, a za testiranje i istraživanje CLI
 
 ## Referenca za uobičajene naredbe
 
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
 ### Preporuke za modele
 
-- **phi-4-mini**: Najbolji početni model - brz, lagan, dobre kvalitete
-- **qwen2.5-0.5b**: Najbrža inferencija, minimalna potrošnja memorije
+- **qwen3-0.6b**: Mali početni model koji može raditi na procesoru
+- **phi-4-mini**: Veći model opće namjene
+- **qwen2.5-0.5b**: Najbrže izvođenje, minimalna upotreba memorije
 - **gpt-oss-20b**: Kvalitetniji odgovori, zahtijeva više resursa
-- **deepseek-coder-1.3b**: Optimiziran za programiranje i zadatke vezane uz kod
+- **qwen2.5-coder-0.5b**: Optimiziran za programiranje i rad s kodom
 
-## Rješavanje problema
+## Otklanjanje poteškoća
 
-### "Foundry naredba nije pronađena"
+### "Naredba Foundry nije pronađena"
 
 **Rješenje:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Model nije uspio učitati"
+### "Učitavanje modela nije uspjelo"
 
 **Rješenje:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Veza odbijena na localhostu"
+### "Veza s localhostom odbijena"
 
 **Rješenje:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Sljedeći koraci
 
-### Neposredne sljedeće akcije
+### Neposredni sljedeći koraci
 
 1. **Eksperimentirajte** s različitim modelima i upitima
-2. **Modificirajte** svoju aplikaciju za chat kako biste isprobali različite modele
-3. **Kreirajte** vlastite upite i testirajte odgovore
+2. **Izmijenite** aplikaciju za čavrljanje kako biste isprobali različite modele
+3. **Izradite** vlastite upite i testirajte odgovore
 4. **Istražite** Sesiju 2: Izrada RAG aplikacija
 
-### Napredni put učenja
+### Napredni plan učenja
 
-1. **Sesija 2**: Izradite AI rješenja s RAG (Retrieval-Augmented Generation)
-2. **Sesija 3**: Usporedite različite open-source modele
+1. **Sesija 2**: Izradite AI rješenja pomoću RAG-a (generiranja potpomognutog dohvaćanjem)
+2. **Sesija 3**: Usporedite različite modele otvorenog koda
 3. **Sesija 4**: Radite s najnovijim modelima
-4. **Sesija 5**: Izradite AI sustave s više agenata
+4. **Sesija 5**: Izradite višestruke AI sustave s agentima
 
-## Varijable okruženja (opcionalno)
+## Varijable okruženja (Neobavezno)
 
-Za naprednije korištenje, možete postaviti ove varijable okruženja:
+Za napredniju upotrebu možete postaviti sljedeće varijable okruženja:
 
-| Varijabla | Svrha | Primjer |
-|-----------|-------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Zadani model za korištenje | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Prekoračenje URL-a za endpoint | `http://localhost:5273/v1` |
+| Varijabla | Namjena | Primjer |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Zadani model za upotrebu | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Nadjačavanje URL-a krajnje točke | `http://localhost:<port>/v1` |
 
-Kreirajte `.env` datoteku u direktoriju vašeg projekta:
+Izradite datoteku `.env` u direktoriju projekta:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Zamijenite `<port>` prikazanim priključkom `foundry server status`.
 
 ## Dodatni resursi
 
 ### Dokumentacija
 
-- [Foundry Local Python SDK Referenca](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Vodič za instalaciju Foundry Local](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Referenca za Foundry Local Python SDK](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Vodič za instalaciju Foundry Locala](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [Katalog modela](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
-### Uzorci koda
+### Primjer koda
 
-- **Session01 Python uzorak**: `Workshop/samples/session01/chat_bootstrap.py` - Kompletna aplikacija za chat sa streamingom
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktivni vodič  
-- [Module08 Sample 01](../Module08/samples/01/README.md) - REST Chat Quickstart
-- [Module08 Sample 02](../Module08/samples/02/README.md) - Integracija OpenAI SDK-a
-- [Module08 Sample 03](../Module08/samples/03/README.md) - Otkriće modela i benchmarking
+- **Python primjer za Session01**: `Workshop/samples/session01/chat_bootstrap.py` - Cjelovita aplikacija za čavrljanje s podrškom za strujanje
+- **Bilježnica za Session01**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktivni vodič
+- [Primjer 01 za Module08](../Module08/samples/01/README.md) - Brzi početak rada s REST čavrljanjem
+- [Primjer 02 za Module08](../Module08/samples/02/README.md) - Integracija s OpenAI SDK-om
+- [Primjer 03 za Module08](../Module08/samples/03/README.md) - Otkrivanje modela i usporedno testiranje
 
 ### Zajednica
 
-- [Foundry Local GitHub Rasprave](https://github.com/microsoft/Foundry-Local/discussions)
-- [Azure AI Zajednica](https://techcommunity.microsoft.com/category/artificialintelligence)
+- [Rasprave na GitHubu o Foundry Localu](https://github.com/microsoft/Foundry-Local/discussions)
+- [Zajednica Azure AI](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Trajanje sesije**: 30 minuta praktičnog rada + 15 minuta pitanja i odgovora  
-**Razina težine**: Početnik  
-**Preduvjeti**: Windows 11/macOS 11+, Python 3.10+, administratorski pristup
+**Trajanje sesije**: 30 minuta praktičnog rada + 15 minuta pitanja i odgovora
+**Razina težine**: Početna
+**Preduvjeti**: Windows 11/macOS 11+, Python 3.11+, administratorski pristup
 
 ## Primjer scenarija radionice
 
 ### Kontekst iz stvarnog svijeta
 
-**Scenarij**: IT tim u poduzeću treba procijeniti AI inferenciju na uređaju za obradu osjetljivih povratnih informacija zaposlenika bez slanja podataka vanjskim servisima.
+**Scenarij**: Tim za IT u poduzeću treba procijeniti izvođenje umjetne inteligencije na uređaju radi obrade povratnih informacija zaposlenika koje sadrže osjetljive podatke, bez slanja podataka vanjskim uslugama.
 
-**Vaš cilj**: Demonstrirati da lokalni AI modeli mogu pružiti kvalitetne odgovore s latencijom manjom od sekunde uz potpuno očuvanje privatnosti podataka.
+**Vaš cilj**: Pokazati da lokalni modeli umjetne inteligencije mogu pružiti kvalitetne odgovore s latencijom manjom od jedne sekunde, uz očuvanje potpune privatnosti podataka.
 
-### Testni upiti
+### Probni upiti
 
-Koristite ove upite za validaciju vašeg postava:
+Upotrijebite ove upite za provjeru postavljanja:
 
 ```json
 [
@@ -448,16 +465,16 @@ Koristite ove upite za validaciju vašeg postava:
 
 ### Kriteriji uspjeha
 
-- ✅ Svi upiti dobivaju odgovore u manje od 2 sekunde
-- ✅ Nijedni podaci ne napuštaju vaše lokalno računalo
+- ✅ Na sve upite dobivaju se odgovori za manje od 2 sekunde
+- ✅ Nijedan podatak ne napušta vaše lokalno računalo
 - ✅ Odgovori su relevantni i korisni
-- ✅ Vaša aplikacija za chat radi glatko
+- ✅ Aplikacija za čavrljanje radi besprijekorno
 
-Ova validacija osigurava da je vaš Foundry Local postav spreman za napredne radionice u Sesijama 2-6.
+Ova provjera potvrđuje da je vaše okruženje Foundry Local spremno za napredne radionice u sesijama 2–6.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden koristeći AI uslugu za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne odgovaramo za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

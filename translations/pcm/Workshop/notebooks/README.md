@@ -1,78 +1,78 @@
-# Workshop Notebooks
+# Workshop Notebook dem
 
-> **Interactive Jupyter Notebooks wey go help you learn Edge AI wit hands-on**
+> **Jupyter Notebook wey you fit use interactively learn Edge AI by doing**
 >
-> Tutorials wey dey progressive and self-paced, wey go start from basic chat completions go reach advanced multi-agent systems using Microsoft Foundry Local and Small Language Models.
+> Na tutorial wey you fit follow gradually at your own pace, from basic chat completions reach advanced multi-agent systems, using Microsoft Foundry Local and Small Language Models.
 
 ---
 
 ## 📖 Introduction
 
-Welcome to di **EdgeAI for Beginners Workshop Notebooks** collection. Dis Jupyter notebooks go give you chance to learn Edge AI by writing, running, and testing code for real-time.
+Welcome to di **EdgeAI for Beginners Workshop Notebooks** collection. Dis interactive Jupyter notebook dem go give you practical learning experience wey you go write, run, and test Edge AI code as e dey happen.
 
-### Why Jupyter Notebooks?
+### Why Jupyter Notebook?
 
-Unlike di normal tutorials, dis notebooks dey offer:
+Unlike regular tutorial dem, dis notebook dem get:
 
-- **Interactive Learning**: You fit run code cells and see di result sharp sharp  
-- **Experimentation**: Change parameters and see how e go affect di code  
-- **Documentation**: Markdown cells and explanations dey guide you step by step  
-- **Reproducibility**: Complete examples wey you fit use again  
-- **Visualization**: See performance metrics, embeddings, and results directly inside di notebook  
+- **Interactive Learning**: Run code cells and see result sharp-sharp
+- **Experimentation**: Change parameters and watch wetin change immediately
+- **Documentation**: Explanation and markdown cells wey dey inside go guide you through di concepts
+- **Reproducibility**: Complete working examples wey you fit use as reference and reuse
+- **Visualization**: See performance metrics, embeddings, and results inside di notebook
 
-### Wetin Make Dis Notebooks Special?
+### Wetin Make Dis Notebook Dem Special?
 
-Each notebook dey follow **production-ready best practices**:
+Dem design each notebook to follow **best practice wey ready for production**:
 
-✅ **Comprehensive Error Handling** - E dey handle errors well and dey give clear error messages  
-✅ **Type Hints & Documentation** - Functions dey clear with proper docstrings  
-✅ **Performance Monitoring** - E dey track token usage and measure latency  
-✅ **Modular Design** - Patterns wey you fit reuse for your own projects  
-✅ **Progressive Complexity** - E dey build on top di previous sessions step by step  
+✅ **Complete Error Handling** - Graceful fallback and error message wey explain wetin happen  
+✅ **Type Hints & Documentation** - Clear function signatures and docstrings  
+✅ **Performance Monitoring** - Tracking of token usage and latency measurement  
+✅ **Modular Design** - Reusable patterns wey you fit adapt for your project dem  
+✅ **Gradual Complexity** - E dey build systematically on wetin you learn for previous sessions
 
 ---
 
 ## 🎯 Learning Objectives
 
-### Core Skills You Go Learn
+### Main Skills Wey You Go Develop
 
-As you dey work through di notebooks, you go sabi:
+As you dey work through dis notebook dem, you go master:
 
-1. **Local AI Service Management**
-   - How to configure and manage Microsoft Foundry Local services  
-   - Select and load di correct models for your hardware  
-   - Monitor resource usage and make performance better  
-   - Handle service discovery and health checking  
+1. **Managing Local AI Service**
+   - Configure and manage Microsoft Foundry Local services
+   - Choose and load model wey fit your hardware
+   - Monitor resource usage and improve performance
+   - Handle service discovery and health checking
 
-2. **AI Application Development**
-   - Implement OpenAI-compatible chat completions locally  
-   - Build streaming interfaces wey go make user experience better  
-   - Design prompts wey dey effective for Small Language Models  
-   - Integrate local models into applications  
+2. **Developing AI Application**
+   - Implement OpenAI-compatible chat completions locally
+   - Build streaming interface for better user experience
+   - Design effective prompts for Small Language Models
+   - Add local models to applications
 
 3. **Retrieval Augmented Generation (RAG)**
-   - Create semantic search using vector embeddings  
-   - Make LLM responses dey grounded in domain-specific documents  
-   - Use RAGAS metrics to evaluate RAG quality  
-   - Scale from prototype to production  
+   - Create semantic search with vector embeddings
+   - Make LLM responses rely on documents for specific area
+   - Check RAG quality with RAGAS metrics
+   - Scale from prototype reach production
 
-4. **Performance Optimization**
-   - Benchmark different models systematically  
-   - Measure latency, throughput, and first-token time  
-   - Compare Small Language Models vs Large Language Models  
-   - Choose di best models based on performance and quality  
+4. **Improve Performance**
+   - Benchmark plenty models systematically
+   - Measure latency, throughput, and time to first token
+   - Compare Small Language Models with Large Language Models
+   - Choose best model based on performance/and quality trade-off
 
 5. **Multi-Agent Orchestration**
-   - Design agents wey dey specialize for different tasks  
-   - Implement agent memory and context management  
-   - Coordinate multiple agents for complex workflows  
-   - Build coordinator patterns wey go make agents work together  
+   - Design agents wey specialize for different tasks
+   - Set up agent memory and context management
+   - Coordinate plenty agents for complex workflows
+   - Build coordinator patterns so agents fit work together
 
 6. **Intelligent Model Routing**
-   - Implement intent detection and pattern matching  
-   - Route queries to di correct models automatically  
-   - Build multi-step pipelines (plan → execute → refine)  
-   - Design scalable model-as-tools architectures  
+   - Set up intent detection and pattern matching
+   - Automatically send queries go di right models
+   - Build pipeline wey get plenty steps (plan → execute → refine)
+   - Design model-as-tools architecture wey fit scale
 
 ---
 
@@ -80,18 +80,18 @@ As you dey work through di notebooks, you go sabi:
 
 ### Wetin You Go Build
 
-| Notebook | Deliverable | Skills You Go Show | Difficulty |
+| Notebook | Wetin You Go Make | Skills Wey E Show | Difficulty |
 |----------|-------------|---------------------|------------|
-| **Session 01** | Chat app wey dey stream | Service setup, basic completions, streaming UX | ⭐ Beginner |
-| **Session 02 (RAG)** | RAG pipeline wit evaluation | Embeddings, semantic search, quality metrics | ⭐⭐ Intermediate |
+| **Session 01** | Chat app wey get streaming | Service setup, basic completions, streaming UX | ⭐ Beginner |
+| **Session 02 (RAG)** | RAG pipeline wey get evaluation | Embeddings, semantic search, quality metrics | ⭐⭐ Intermediate |
 | **Session 02 (Eval)** | RAG quality evaluator | RAGAS metrics, systematic evaluation | ⭐⭐ Intermediate |
-| **Session 03** | Multi-model benchmark | Performance measurement, model comparison | ⭐⭐ Intermediate |
-| **Session 04** | SLM vs LLM comparator | Trade-off analysis, optimization strategies | ⭐⭐⭐ Advanced |
+| **Session 03** | Benchmark for plenty models | Performance measurement, model comparison | ⭐⭐ Intermediate |
+| **Session 04** | SLM and LLM comparator | Trade-off analysis, optimization strategies | ⭐⭐⭐ Advanced |
 | **Session 05** | Multi-agent orchestrator | Agent design, memory, coordination | ⭐⭐⭐ Advanced |
 | **Session 06 (Router)** | Intelligent routing system | Intent detection, model selection | ⭐⭐⭐ Advanced |
-| **Session 06 (Pipeline)** | Multi-step pipeline | Plan/execute/refine workflows | ⭐⭐⭐ Advanced |
+| **Session 06 (Pipeline)** | Pipeline wey get plenty steps | Plan/execute/refine workflows | ⭐⭐⭐ Advanced |
 
-### Competency Progression
+### How Skill Go Improve
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -108,66 +108,66 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ### 🚀 Half-Day Workshop (3.5 hours)
 
-**Perfect for: Team training sessions, hackathons, conference workshops**
+**E good for: Team training sessions, hackathons, conference workshop dem**
 
 | Time | Duration | Session | Topics | Activities |
 |------|----------|---------|--------|------------|
-| **0:00** | 30 min | Setup & Intro | Environment setup, Foundry Local installation | Install dependencies, verify setup |
-| **0:30** | 30 min | Session 01 | Basic chat completions, streaming | Run notebook, modify prompts |
+| **0:00** | 30 min | Setup & Intro | Environment setup, Foundry Local installation | Install dependencies, confirm say setup don work |
+| **0:30** | 30 min | Session 01 | Basic chat completions, streaming | Run notebook, change prompts |
 | **1:00** | 45 min | Session 02 | RAG pipeline, embeddings, evaluation | Build RAG system, test queries |
-| **1:45** | 15 min | Break | ☕ Coffee & questions | — |
-| **2:00** | 30 min | Session 03 | Multi-model benchmarking | Compare 3+ models |
-| **2:30** | 30 min | Session 04 | SLM vs LLM trade-offs | Analyze performance/quality |
-| **3:00** | 30 min | Session 05-06 | Multi-agent systems & routing | Explore advanced patterns |
+| **1:45** | 15 min | Break | ☕ Coffee and questions | — |
+| **2:00** | 30 min | Session 03 | Benchmark for plenty models | Compare 3+ models |
+| **2:30** | 30 min | Session 04 | SLM and LLM trade-off | Analyze performance/quality |
+| **3:00** | 30 min | Session 05-06 | Multi-agent systems and routing | Explore advanced patterns |
 
-**Output**: Attendees go leave wit 6 working Edge AI applications and production-ready code patterns.
+**Wetin You Go Get**: People wey attend go leave with 6 working Edge AI applications and code patterns wey ready for production.
 
 ---
 
 ### 🎓 Full-Day Workshop (6 hours)
 
-**Perfect for: In-depth training, bootcamps, university courses**
+**E good for: Deep training, bootcamps, university courses**
 
 | Time | Duration | Session | Topics | Activities |
 |------|----------|---------|--------|------------|
-| **0:00** | 45 min | Setup & Theory | Environment setup, Edge AI fundamentals | Install, verify, discuss use cases |
-| **0:45** | 45 min | Session 01 | Chat completions deep dive | Implement basic & streaming chat |
-| **1:30** | 30 min | Break | ☕ Coffee & networking | — |
+| **0:00** | 45 min | Setup & Theory | Environment setup, Edge AI fundamentals | Install, confirm say e work, discuss use cases |
+| **0:45** | 45 min | Session 01 | Deep dive into chat completions | Implement basic and streaming chat |
+| **1:30** | 30 min | Break | ☕ Coffee and networking | — |
 | **2:00** | 60 min | Session 02 (Both) | RAG pipeline + RAGAS evaluation | Build complete RAG system |
-| **3:00** | 30 min | Hands-On Lab 1 | Custom RAG for your domain | Apply to own documents |
+| **3:00** | 30 min | Hands-On Lab 1 | Custom RAG for your area | Use am on your own documents |
 | **3:30** | 30 min | Lunch | 🍽️ | — |
-| **4:00** | 45 min | Session 03 | Benchmarking methodology | Systematic model comparison |
-| **4:45** | 45 min | Session 04 | Optimization strategies | SLM vs LLM analysis |
+| **4:00** | 45 min | Session 03 | Benchmarking method | Systematic model comparison |
+| **4:45** | 45 min | Session 04 | Optimization strategies | SLM and LLM analysis |
 | **5:30** | 60 min | Session 05-06 | Advanced orchestration | Multi-agent systems, routing |
-| **6:30** | 30 min | Hands-On Lab 2 | Build custom agent system | Design your own orchestrator |
+| **6:30** | 30 min | Hands-On Lab 2 | Build your own agent system | Design your own orchestrator |
 
-**Output**: Deep understanding of Edge AI patterns plus 2 custom projects.
+**Wetin You Go Get**: Deep understanding of Edge AI patterns plus 2 custom projects.
 
 ---
 
-### 📚 Self-Paced Learning (2 weeks)
+### 📚 Learn At Your Own Pace (2 weeks)
 
-**Perfect for: Individual learners, online courses, self-study**
+**E good for: People wey dey learn alone, online courses, self-study**
 
 #### Week 1: Foundations (6 hours)
 
-| Day | Focus | Duration | Notebooks | Homework |
+| Day | Focus | Duration | Notebook dem | Homework |
 |-----|-------|----------|-----------|----------|
-| **Mon** | Setup & Basics | 1.5 hrs | Session 01 | Modify prompts, test streaming |
+| **Mon** | Setup & Basics | 1.5 hrs | Session 01 | Change prompts, test streaming |
 | **Wed** | RAG Fundamentals | 2 hrs | Session 02 (both) | Add your own documents |
-| **Fri** | Benchmarking | 1.5 hrs | Session 03 | Compare additional models |
-| **Sat** | Review & Practice | 1 hr | All Week 1 | Complete exercises, debug |
+| **Fri** | Benchmarking | 1.5 hrs | Session 03 | Compare more models |
+| **Sat** | Review & Practice | 1 hr | All Week 1 | Finish exercises, fix bugs |
 
 #### Week 2: Advanced (5 hours)
 
-| Day | Focus | Duration | Notebooks | Homework |
+| Day | Focus | Duration | Notebook dem | Homework |
 |-----|-------|----------|-----------|----------|
-| **Mon** | Optimization | 1.5 hrs | Session 04 | Document trade-offs |
+| **Mon** | Optimization | 1.5 hrs | Session 04 | Write down trade-off dem |
 | **Wed** | Multi-Agent Systems | 2 hrs | Session 05 | Design custom agents |
 | **Fri** | Intelligent Routing | 1.5 hrs | Session 06 (both) | Build routing logic |
-| **Sat** | Final Project | 2 hrs | Integration | Combine multiple patterns |
+| **Sat** | Final Project | 2 hrs | Integration | Combine plenty patterns |
 
-**Output**: Mastery of Edge AI patterns plus portfolio project.
+**Wetin You Go Get**: Mastery of Edge AI patterns plus portfolio project.
 
 ---
 
@@ -176,19 +176,19 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 ### 📘 Session 01: Chat Bootstrap
 **File**: `session01_chat_bootstrap.ipynb`  
 **Duration**: 20-30 minutes  
-**Prerequisites**: None  
+**Prerequisites**: Nothing  
 **Difficulty**: ⭐ Beginner
 
 **Wetin You Go Learn**:
-- Install and configure Foundry Local Python SDK  
-- Use `FoundryLocalManager` for automatic service discovery  
-- Implement basic chat completions wit OpenAI-compatible API  
-- Build streaming responses wey go make user experience better  
-- Handle errors and service unavailability well  
+- Install and configure Foundry Local Python SDK
+- Use `FoundryLocalManager` for automatic service discovery
+- Implement basic chat completions with OpenAI-compatible API
+- Build streaming responses for better user experience
+- Handle errors and service no dey available smoothly
 
-**Key Concepts**: Service management, chat completions, streaming, error handling  
+**Main Concepts**: Service management, chat completions, streaming, error handling
 
-**You Go Build**: Interactive chat application wit streaming support  
+**Wetin You Go Build**: Interactive chat application wey support streaming
 
 ---
 
@@ -199,34 +199,34 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Difficulty**: ⭐⭐ Intermediate
 
 **Wetin You Go Learn**:
-- Implement Retrieval Augmented Generation (RAG) pattern  
-- Create vector embeddings wit sentence-transformers  
-- Build semantic search wit cosine similarity  
-- Ground LLM responses in domain documents  
-- Handle optional dependencies wit import guards  
+- Implement Retrieval Augmented Generation (RAG) pattern
+- Create vector embeddings with sentence-transformers
+- Build semantic search with cosine similarity
+- Make LLM responses rely on documents for your area
+- Handle optional dependencies with import guards
 
-**Key Concepts**: RAG architecture, embeddings, semantic search, vector similarity  
+**Main Concepts**: RAG architecture, embeddings, semantic search, vector similarity
 
-**You Go Build**: Document-grounded question-answering system  
+**Wetin You Go Build**: Question-answering system wey use documents as source
 
 ---
 
-### 📗 Session 02: RAG Evaluation wit RAGAS
+### 📗 Session 02: RAG Evaluation with RAGAS
 **File**: `session02_rag_eval_ragas.ipynb`  
 **Duration**: 30-45 minutes  
 **Prerequisites**: Session 02 RAG Pipeline  
 **Difficulty**: ⭐⭐ Intermediate
 
 **Wetin You Go Learn**:
-- Evaluate RAG quality wit industry-standard metrics  
-- Measure context relevance, answer relevance, faithfulness  
-- Use RAGAS framework for systematic evaluation  
-- Identify and fix RAG quality issues  
-- Build evaluation datasets for your domain  
+- Evaluate RAG quality with standard metrics wey industry dey use
+- Measure context relevance, answer relevance, faithfulness
+- Use RAGAS framework for systematic evaluation
+- Find and fix RAG quality problems
+- Build evaluation datasets for your area
 
-**Key Concepts**: RAG evaluation, RAGAS metrics, quality measurement, systematic testing  
+**Main Concepts**: RAG evaluation, RAGAS metrics, quality measurement, systematic testing
 
-**You Go Build**: RAG quality evaluation framework  
+**Wetin You Go Build**: RAG quality evaluation framework
 
 ---
 
@@ -237,15 +237,15 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Difficulty**: ⭐⭐ Intermediate
 
 **Wetin You Go Learn**:
-- Systematically benchmark multiple models  
-- Measure latency, throughput, first-token time  
-- Implement graceful degradation for model failures  
-- Compare performance across model families  
-- Visualize and analyze benchmark results  
+- Benchmark plenty models systematically
+- Measure latency, throughput, time to first token
+- Set up graceful fallback if model fail
+- Compare performance across model families
+- Show and analyze benchmark results
 
-**Key Concepts**: Performance benchmarking, latency measurement, model comparison, statistical analysis  
+**Main Concepts**: Performance benchmarking, latency measurement, model comparison, statistical analysis
 
-**You Go Build**: Multi-model benchmarking suite  
+**Wetin You Go Build**: Benchmark suite for plenty models
 
 ---
 
@@ -256,15 +256,15 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Difficulty**: ⭐⭐⭐ Advanced
 
 **Wetin You Go Learn**:
-- Compare Small Language Models vs Large Language Models  
-- Analyze performance vs quality trade-offs  
-- Measure edge-suitability metrics  
-- Select optimal models for deployment constraints  
-- Document decision criteria for model selection  
+- Compare Small Language Models with Large Language Models
+- Analyze performance and quality trade-off
+- Measure metrics wey show how good model fit edge devices
+- Choose best models for deployment limits
+- Write down how to choose model
 
-**Key Concepts**: Model selection, trade-off analysis, optimization strategies, deployment planning  
+**Main Concepts**: Model selection, trade-off analysis, optimization strategies, deployment planning
 
-**You Go Build**: SLM vs LLM comparison framework  
+**Wetin You Go Build**: SLM and LLM comparison framework
 
 ---
 
@@ -275,15 +275,15 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Difficulty**: ⭐⭐⭐ Advanced
 
 **Wetin You Go Learn**:
-- Design specialized agents for different tasks  
-- Implement agent memory and context management  
-- Build coordinator patterns for agent collaboration  
-- Handle agent communication and handoffs  
-- Monitor multi-agent system performance  
+- Design agents wey specialize for different tasks
+- Set up agent memory and context management
+- Build coordinator patterns so agents fit work together
+- Handle agent communication and handoffs
+- Monitor multi-agent system performance
 
-**Key Concepts**: Agent architecture, coordinator patterns, memory management, agent orchestration  
+**Main Concepts**: Agent architecture, coordinator patterns, memory management, agent orchestration
 
-**You Go Build**: Multi-agent system wit coordinator and specialists  
+**Wetin You Go Build**: Multi-agent system with coordinator and specialists
 
 ---
 
@@ -294,15 +294,15 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Difficulty**: ⭐⭐⭐ Advanced
 
 **Wetin You Go Learn**:
-- Implement intent detection and pattern matching  
-- Build keyword-based model routing  
-- Route queries to di correct models automatically  
-- Configure multi-model registries  
-- Monitor routing decisions and performance  
+- Set up intent detection and pattern matching
+- Build model routing wey use keywords
+- Automatically send queries go di right models
+- Configure multi-model registries
+- Monitor routing decisions and performance
 
-**Key Concepts**: Intent detection, model routing, pattern matching, intelligent selection  
+**Main Concepts**: Intent detection, model routing, pattern matching, intelligent selection
 
-**You Go Build**: Intelligent model routing system  
+**Wetin You Go Build**: Intelligent model routing system
 
 ---
 
@@ -313,35 +313,35 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Difficulty**: ⭐⭐⭐ Advanced
 
 **Wetin You Go Learn**:
-- Build multi-step AI pipelines (plan → execute → refine)  
-- Integrate router for intelligent model selection  
-- Implement pipeline error handling and recovery  
-- Monitor pipeline performance and stages  
-- Design scalable model-as-tools architectures
+- Build AI pipeline wey get plenty steps (plan → execute → refine)
+- Add router for intelligent model selection
+- Set up pipeline error handling and recovery
+- Monitor pipeline performance and stages
+- Design model-as-tools architecture wey fit scale
 
-**Key Concepts**: Pipeline architecture, multi-stage processing, error recovery, scalability patterns
+**Main Concepts**: Pipeline architecture, multi-stage processing, error recovery, scalability patterns
 
-**You Go Build**: Multi-step intelligent pipeline wey go fit route
+**Wetin You Go Build**: Intelligent pipeline wey get plenty steps and routing
 
 ---
 
 ## 🚀 How to Start
 
-### Wetin You Need Before You Start
+### Prerequisites
 
-**System Requirements**:
-- **OS**: Windows 10/11, macOS 11+, or Linux (Ubuntu 20.04+)
-- **RAM**: At least 8GB, but 16GB+ go better
-- **Storage**: At least 10GB free space for models
-- **Hardware**: CPU wey get AVX2; GPU (CUDA, Qualcomm NPU) na optional
+**System requirements**:
+- **OS**: Windows 10/11, macOS 11+, abi Linux (Ubuntu 20.04+)
+- **RAM**: 8GB minimum, 16GB+ na wetin we recommend
+- **Storage**: Make 10GB+ free space dey for models
+- **Hardware**: CPU wey get AVX2; GPU (CUDA, Qualcomm NPU) optional
 
-**Software Requirements**:
-- **Python 3.8+** wey get pip
+**Software requirements**:
+- **Python 3.11+** wey get pip
 - **Jupyter Notebook** or **VS Code** wey get Jupyter extension
-- **Microsoft Foundry Local** wey don dey install and configure
+- **Microsoft Foundry Local** don install am and configure am
 - **Git** (to clone repository)
 
-### How to Install
+### Steps to install am
 
 #### 1. Install Foundry Local
 
@@ -356,12 +356,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verify Installation**:
+**Check say installation don work**:
 ```bash
 foundry --version
 ```
 
-#### 2. Arrange Python Environment
+#### 2. Set up Python environment
 
 ```bash
 # Navigate to Workshop directory
@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Open Jupyter
@@ -400,102 +400,115 @@ jupyter notebook notebooks/
 code notebooks/
 ```
 
-### Quick Check
+### Quick check
 
-Run this one for Python cell to confirm setup:
+Run this one for Python cell to check say setup don work:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Wetin You Go See**: Greeting response from the local model.
+**Wetin you suppose see**: A greeting response from the local model.
 
 ---
 
-## 📝 Workshop Best Practices
+## 📝 Better ways to run workshop
 
-### For Instructors
+### For instructors
 
-**Before Workshop**:
+**Before the workshop**:
 - ✅ Send installation instructions one week before
-- ✅ Test all notebooks for the hardware wey you go use
-- ✅ Prepare troubleshooting guide for wahala wey fit happen
-- ✅ Get backup models ready (phi-3.5-mini if phi-4-mini no work)
-- ✅ Arrange shared chat channel for questions
+- ✅ Test all notebooks for the hardware wey dem go use
+- ✅ Prepare guide to solve common problems
+- ✅ Keep backup models ready (phi-3.5-mini if phi-4-mini no work)
+- ✅ Set up shared chat channel for questions
 
-**During Workshop**:
+**During the workshop**:
 - ✅ Start with quick environment check (5 minutes)
-- ✅ Share troubleshooting resources quick quick
-- ✅ Make learners try experiment and change things
-- ✅ Use break time well (after every 2 sessions)
-- ✅ Get TAs wey go help learners one-on-one
+- ✅ Share resources to solve problems immediately
+- ✅ Encourage people to experiment and make changes
+- ✅ Use breaks well (after every 2 sessions)
+- ✅ Make TAs dey available to help people one-on-one
 
-**After Workshop**:
-- ✅ Share all the working notebooks and solutions
-- ✅ Give links to extra resources
-- ✅ Create feedback survey to improve
+**After the workshop**:
+- ✅ Share complete working notebooks and solutions
+- ✅ Give links to more resources
+- ✅ Create survey to get feedback and improve
 - ✅ Arrange office hours for follow-up questions
 
-### For Learners
+### For learners
 
-**How You Go Learn Well**:
+**Make your learning better**:
 - ✅ Finish setup before workshop start
-- ✅ Run all code cells by yourself (no just dey read am)
-- ✅ Try change parameters and prompts
-- ✅ Write down wetin you learn and any wahala you see
-- ✅ Ask questions if you no understand (others fit get same question)
+- ✅ Run every code cell by yourself (no just read am)
+- ✅ Experiment with parameters and prompts
+- ✅ Write down wetin you learn and any tricky parts
+- ✅ Ask questions when you stuck (e fit be say other people get the same question)
 
-**Wahala Weh You Fit Avoid**:
-- ❌ No skip the order wey you go run cells (run am one by one)
-- ❌ No ignore error messages, read am well
-- ❌ No rush, try understand wetin you dey do
+**Common mistakes wey you suppose avoid**:
+- ❌ No skip the order to run cells (run dem one after another)
+- ❌ No read error messages well
+- ❌ No rush through without understanding
 - ❌ No ignore markdown explanations
-- ❌ No forget to save your modified notebooks
+- ❌ No forget to save the notebooks wey you change
 
-**Debugging Tips**:
-1. **Service No Start**: Check `foundry service status`
-2. **Import Errors**: Confirm say virtual environment dey active
-3. **Model No Dey**: Run `foundry model ls` to see loaded models
-4. **Slow Performance**: Check RAM usage, close other apps
-5. **Unexpected Results**: Restart kernel and run all cells from top
+**Tips to debug**:
+1. **Service no dey run**: Check `foundry server status`
+2. **Import errors**: Check say virtual environment don activate
+3. **Model no dey**: Run `foundry model list` to list models wey don load
+4. **Performance slow**: Check RAM usage, close other apps
+5. **Results no be wetin you expect**: Restart kernel and run all cells from the beginning
 
 ---
 
-## 🔗 Extra Resources
+## 🔗 More resources
 
-### Workshop Materials
+### Workshop materials
 
-- **[Workshop Main Guide](../Readme.md)** - Overview, wetin you go learn, career benefits
-- **[Python Samples](../../../../Workshop/samples)** - Python scripts for each session
-- **[Session Guides](../../../../Workshop)** - Detailed markdown guides (Session01-06)
-- **[Scripts](../../../../Workshop/scripts)** - Validation and testing tools
-- **[Troubleshooting](./TROUBLESHOOTING.md)** - Common wahala and solutions
-- **[Quick Start](./quickstart.md)** - Fast-track guide to start
+- **[Main workshop guide](../Readme.md)** - Overview, learning objectives, career outcomes
+- **[Python samples](../../../../Workshop/samples)** - Python scripts wey match each session
+- **[Session guides](../../../../Workshop)** - Detailed markdown guides (Session01-06)
+- **[Scripts](../../../../Workshop/scripts)** - Tools to validate and test
+- **[Troubleshooting](./TROUBLESHOOTING.md)** - Common problems and solutions
+- **[Quick start](./quickstart.md)** - Guide to start sharp sharp
 
 ### Documentation
 
 - **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Official Microsoft documentation
 - **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK reference
-- **[Sentence Transformers](https://www.sbert.net/)** - Embedding models documentation
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG evaluation metrics
+- **[Sentence Transformers](https://www.sbert.net/)** - Documentation for embedding models
+- **[RAGAS Framework](https://docs.ragas.io/)** - Metrics to evaluate RAG
 
 ### Community
 
@@ -505,21 +518,21 @@ print(response.choices[0].message.content)
 
 ---
 
-## 🎯 Learning Path Recommendations
+## 🎯 Recommendations for learning path
 
-### Beginner Track (Start Here)
+### Beginner path (Start here)
 
 1. **Session 01** - Chat Bootstrap
 2. **Session 02** - RAG Pipeline
 3. **Session 03** - Benchmark Models
 
-**Time**: ~2 hours | **Focus**: Foundational patterns
+**Time**: ~2 hours | **Focus**: Basic patterns
 
 ---
 
-### Intermediate Track
+### Intermediate path
 
-1. Finish Beginner Track
+1. Finish Beginner path
 2. **Session 02** - RAG Evaluation
 3. **Session 04** - Model Comparison
 
@@ -527,62 +540,62 @@ print(response.choices[0].message.content)
 
 ---
 
-### Advanced Track (Full Workshop)
+### Advanced path (Full workshop)
 
-1. Finish Intermediate Track
+1. Finish Intermediate path
 2. **Session 05** - Multi-Agent Orchestrator
 3. **Session 06** - Model Router
 4. **Session 06** - Multi-Step Pipeline
 
-**Time**: ~6 hours | **Focus**: Production patterns
+**Time**: ~6 hours | **Focus**: Patterns for production
 
 ---
 
-### Custom Project Track
+### Custom project path
 
-1. Finish Beginner Track (Sessions 01-03)
-2. Choose ONE advanced session based on wetin you wan achieve:
-   - **Building RAG app?** → Session 02 Evaluation
-   - **Optimizing performance?** → Session 04 Comparison
+1. Finish Beginner path (Sessions 01-03)
+2. Choose ONE advanced session based on wetin you wan do:
+   - **To build RAG app?** → Session 02 Evaluation
+   - **To make performance better?** → Session 04 Comparison
    - **Complex workflows?** → Session 05 Orchestrator
    - **Scalable architecture?** → Session 06 Router + Pipeline
 
-**Time**: ~3 hours | **Focus**: Project-specific skills
+**Time**: ~3 hours | **Focus**: Skills for your specific project
 
 ---
 
-## 📊 Success Metrics
+## 📊 Success measurements
 
-Track wetin you don achieve with these milestones:
+Track your progress with these milestones:
 
-- [ ] **Setup Complete** - Foundry Local dey run, all dependencies don install
-- [ ] **First Chat** - Session 01 don finish, streaming chat dey work
-- [ ] **RAG Built** - Session 02 don finish, document QA system dey functional
-- [ ] **Models Benchmarked** - Session 03 don finish, performance data don collect
-- [ ] **Trade-offs Analyzed** - Session 04 don finish, model selection criteria don document
-- [ ] **Agents Orchestrated** - Session 05 don finish, multi-agent system dey work
-- [ ] **Routing Implemented** - Session 06 don finish, intelligent model selection dey functional
-- [ ] **Custom Project** - You don use workshop patterns for your own project
+- [ ] **Setup don complete** - Foundry Local dey run, all dependencies don install
+- [ ] **First chat** - Session 01 don complete, streaming chat dey work
+- [ ] **RAG don build** - Session 02 don complete, document QA system dey work
+- [ ] **Models don benchmark** - Session 03 don complete, performance data don collect
+- [ ] **Trade-offs don analyze** - Session 04 don complete, model selection criteria don document
+- [ ] **Agents don orchestrate** - Session 05 don complete, multi-agent system dey work
+- [ ] **Routing don implement** - Session 06 don complete, intelligent model selection dey work
+- [ ] **Custom project** - Use workshop patterns for your own use case
 
 ---
 
 ## 🤝 Contributing
 
-You see wahala or get suggestion? We dey welcome contributions!
+You see problem or get suggestion? We welcome contributions!
 
-- **Report Issues**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Suggest Improvements**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Submit PRs**: Follow [Contributing Guidelines](../../AGENTS.md)
+- **Report problems**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Suggest improvements**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Send PRs**: Follow [Contributing Guidelines](../../AGENTS.md)
 
 ---
 
 ## 📄 License
 
-This workshop dey part of [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository and e dey under [MIT License](../../../../LICENSE).
+This workshop dey inside the [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository and dem license am under the [MIT License](../../../../LICENSE).
 
 ---
 
-**Ready to build production-ready Edge AI applications?**  
+**You ready to build Edge AI applications wey fit work for production?**  
 **Start with [Session 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
 
 ---
@@ -592,6 +605,6 @@ This workshop dey part of [EdgeAI for Beginners](https://github.com/microsoft/ed
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

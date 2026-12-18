@@ -1,14 +1,14 @@
-# ورکشاپ نوٹ بکس - خرابیوں کا پتہ لگانے کی گائیڈ
+# ورکشاپ نوٹ بکس - خرابیوں کا سراغ لگانے کی رہنما
 
 ## فہرستِ مضامین
 
-- [عام مسائل اور ان کے حل](../../../../Workshop/notebooks)
-- [سیشن 04 کے مخصوص مسائل](../../../../Workshop/notebooks)
-- [سیشن 05 کے مخصوص مسائل](../../../../Workshop/notebooks)
-- [سیشن 06 کے مخصوص مسائل](../../../../Workshop/notebooks)
-- [ہارڈویئر کے مخصوص مسائل](../../../../Workshop/notebooks)
-- [تشخیصی کمانڈز](../../../../Workshop/notebooks)
-- [مدد حاصل کریں](../../../../Workshop/notebooks)
+- [عام مسائل اور ان کے حل](#common-issues-and-solutions)
+- [سیشن 04 کے مخصوص مسائل](#session-04-specific-issues)
+- [سیشن 05 کے مخصوص مسائل](#session-05-specific-issues)
+- [سیشن 06 کے مخصوص مسائل](#session-06-specific-issues)
+- [ہارڈویئر سے متعلق مخصوص مسائل](#hardware-specific-issues)
+- [تشخیصی کمانڈز](#diagnostic-commands)
+- [مدد حاصل کریں](#getting-help)
 
 ---
 
@@ -21,21 +21,21 @@
 CUDA failure 2: out of memory
 ```
 
-**وجہ:** GPU کے پاس ماڈل لوڈ کرنے کے لیے کافی VRAM نہیں ہے۔
+**بنیادی وجہ:** ماڈل لوڈ کرنے کے لیے GPU میں کافی VRAM نہیں ہے۔
 
 **حل:**
 
-#### آپشن 1: CPU ویریئنٹس استعمال کریں (تجویز کردہ)
+#### اختیار 1: CPU ویریئنٹس استعمال کریں (تجویز کردہ)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### آپشن 2: GPU پر چھوٹے ماڈلز استعمال کریں
+#### اختیار 2: GPU پر چھوٹے ماڈلز استعمال کریں
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,21 +43,21 @@ CATALOG = {
 }
 ```
 
-#### آپشن 3: GPU میموری صاف کریں
+#### اختیار 3: GPU میموری خالی کریں
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### آپشن 4: GPU میموری بڑھائیں (اگر ممکن ہو)
-- براؤزر ٹیبز، ویڈیو ایڈیٹرز، یا دیگر GPU ایپس بند کریں
-- ونڈوز کے بصری اثرات کم کریں
-- اگر آپ کے پاس انٹیگریٹڈ + ڈیڈیکیٹڈ GPU ہے تو ڈیڈیکیٹڈ GPU استعمال کریں
+#### اختیار 4: GPU میموری بڑھائیں (اگر ممکن ہو)
+- براؤزر ٹیبز، ویڈیو ایڈیٹرز یا GPU استعمال کرنے والی دوسری ایپس بند کریں
+- Windows کے بصری اثرات کم کریں
+- اگر آپ کے پاس مربوط اور مخصوص GPU دونوں ہیں تو مخصوص GPU استعمال کریں
 
 ---
 
@@ -69,72 +69,72 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**وجہ:** Foundry Local سروس چل نہیں رہی یا قابل رسائی نہیں ہے۔
+**بنیادی وجہ:** Foundry Local سروس چل نہیں رہی یا اس تک رسائی ممکن نہیں۔
 
 **حل:**
 
-#### مرحلہ 1: سروس کی حالت چیک کریں
+#### مرحلہ 1: سروس کی حالت دیکھیں
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### مرحلہ 2: سروس شروع کریں اگر بند ہو
+#### مرحلہ 2: اگر سروس رکی ہوئی ہو تو اسے شروع کریں
 ```bash
-foundry service start
+foundry server start
 ```
 
 #### مرحلہ 3: اینڈ پوائنٹ کی تصدیق کریں
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
 #### مرحلہ 4: مطلوبہ ماڈلز لوڈ کریں
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### مرحلہ 5: نوٹ بک کرنل کو دوبارہ شروع کریں
-سروس شروع کرنے اور ماڈلز لوڈ کرنے کے بعد، نوٹ بک کرنل کو دوبارہ شروع کریں اور تمام سیلز دوبارہ چلائیں۔
+#### مرحلہ 5: نوٹ بک کرنل دوبارہ شروع کریں
+سروس شروع کرنے اور ماڈلز لوڈ کرنے کے بعد، نوٹ بک کرنل دوبارہ شروع کریں اور تمام سیلز دوبارہ چلائیں۔
 
 ---
 
-### 🔴 ماڈل کیٹلاگ میں نہیں ملا
+### 🔴 کیٹلاگ میں ماڈل نہیں ملا
 
 **خرابی کا پیغام:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**وجہ:** ماڈل Foundry Local میں ڈاؤنلوڈ یا لوڈ نہیں ہوا۔
+**بنیادی وجہ:** ماڈل ڈاؤن لوڈ یا Foundry Local میں لوڈ نہیں کیا گیا۔
 
 **حل:**
 
-#### آپشن 1: ماڈلز ڈاؤنلوڈ اور لوڈ کریں
+#### اختیار 1: ماڈلز ڈاؤن لوڈ اور لوڈ کریں
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### آپشن 2: آٹو-سیلیکشن موڈ استعمال کریں
-اپنے CATALOG کو بیس ماڈل ناموں کے ساتھ اپ ڈیٹ کریں (بغیر `-cpu` لاحقہ کے):
+#### اختیار 2: خودکار انتخاب کا موڈ استعمال کریں
+اپنے CATALOG کو اپ ڈیٹ کرکے بنیادی ماڈل کے نام استعمال کریں (بغیر `-cpu` سفکس کے):
 
 ```python
 CATALOG = {
@@ -144,7 +144,7 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK خود بخود آپ کے ہارڈویئر کے لیے بہترین ویریئنٹ (CPU، GPU، یا NPU) منتخب کرے گا۔
+Foundry Local SDK خودکار طور پر بہترین ویریئنٹ منتخب کرے گا (CPU، GPU یا NPU) آپ کے ہارڈویئر کے لیے۔
 
 ---
 
@@ -155,14 +155,14 @@ Foundry Local SDK خود بخود آپ کے ہارڈویئر کے لیے بہت�
 HttpResponseError: 500 - Failed loading model
 ```
 
-**وجہ:** ماڈل فائل خراب یا ہارڈویئر کے ساتھ مطابقت نہیں رکھتی۔
+**بنیادی وجہ:** ماڈل کی فائل خراب ہے یا ہارڈویئر کے ساتھ مطابقت نہیں رکھتی۔
 
 **حل:**
 
-#### ماڈل دوبارہ ڈاؤنلوڈ کریں
+#### ماڈل دوبارہ ڈاؤن لوڈ کریں
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
@@ -171,7 +171,7 @@ foundry model download phi-3.5-mini
 #### مختلف ویریئنٹ استعمال کریں
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
@@ -180,47 +180,48 @@ foundry model download phi-3.5-mini-cpu
 
 **خرابی کا پیغام:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**وجہ:** foundry-local-sdk پیکیج انسٹال نہیں ہے۔
+**بنیادی وجہ:** foundry-local-sdk پیکیج انسٹال نہیں ہے۔
 
 **حل:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � پہلا درخواست سست
+### � پہلی درخواست سست ہے
 
-**علامت:** پہلی تکمیل میں 30+ سیکنڈ لگتے ہیں، بعد کی درخواستیں تیز ہوتی ہیں۔
+**علامت:** پہلی تکمیل میں 30 سیکنڈ سے زیادہ لگتے ہیں، بعد کی درخواستیں تیز ہوتی ہیں۔
 
-**وجہ:** یہ عام بات ہے - سروس پہلی درخواست پر ماڈل کو میموری میں لوڈ کر رہی ہے۔
+**بنیادی وجہ:** یہ معمول کی بات ہے—پہلی درخواست پر سروس ماڈل کو میموری میں لوڈ کر رہی ہوتی ہے۔
 
 **حل:**
 
 #### ماڈلز پہلے سے لوڈ کریں
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### سروس کو چلتا رہنے دیں
+#### سروس چلتی رہنے دیں
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
@@ -229,96 +230,96 @@ foundry service start
 
 ### غلط پورٹ کنفیگریشن
 
-**مسئلہ:** نوٹ بک غلط پورٹ سے جڑ رہی ہے (55769 بمقابلہ 59959 بمقابلہ 57127)
+**مسئلہ:** نوٹ بک پرانا یا غلط اینڈ پوائنٹ استعمال کر رہی ہے۔
 
 **حل:**
 
-1. چیک کریں کہ Foundry Local کون سی پورٹ استعمال کر رہا ہے:
+1. دیکھیں کہ Foundry Local کون سا اینڈ پوائنٹ استعمال کر رہا ہے:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. نوٹ بک میں سیل 10 کو اپ ڈیٹ کریں:
+2. نوٹ بک کے سیل 10 کو اپ ڈیٹ کریں:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. کرنل کو دوبارہ شروع کریں اور سیلز 6، 8، 10، 12، 16، 20، 22 دوبارہ چلائیں
+3. کرنل دوبارہ شروع کریں اور سیلز 6، 8، 10، 12، 16، 20، 22 دوبارہ چلائیں
 
 ---
 
 ### غلط ماڈل کا انتخاب
 
-**مسئلہ:** نوٹ بک gpt-oss-20b یا qwen2.5-7b دکھا رہا ہے بجائے qwen2.5-3b کے
+**مسئلہ:** نوٹ بک میں qwen2.5-1.5b کے بجائے gpt-oss-20b یا qwen2.5-7b دکھائی دے رہا ہے
 
 **حل:**
 
-1. نوٹ بک کرنل کو دوبارہ شروع کریں (پرانا ویریبل اسٹیٹ صاف کرتا ہے)
-2. سیل 10 دوبارہ چلائیں (ماڈل عرفیات سیٹ کریں)
+1. نوٹ بک کرنل دوبارہ شروع کریں (اس سے متغیرات کی پرانی حالت صاف ہو جاتی ہے)
+2. سیل 10 دوبارہ چلائیں (ماڈل کے عرفی نام سیٹ کریں)
 3. سیل 12 دوبارہ چلائیں (کنفیگریشن دکھائیں)
-4. **تصدیق کریں:** سیل 12 کو `LLM Model: qwen2.5-3b` دکھانا چاہیے
+4. **تصدیق کریں:** سیل 12 میں یہ دکھائی دینا چاہیے `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### تشخیصی سیل ناکام
+### تشخیصی سیل ناکام ہو رہا ہے
 
-**مسئلہ:** سیل 16 "❌ Foundry Local سروس نہیں ملی!" دکھاتا ہے
+**مسئلہ:** سیل 16 میں یہ دکھائی دیتا ہے: "❌ Foundry Local سروس نہیں ملی!"
 
 **حل:**
 
 1. تصدیق کریں کہ سروس چل رہی ہے:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. اینڈ پوائنٹ کو دستی طور پر ٹیسٹ کریں:
+2. اینڈ پوائنٹ کو دستی طور پر آزمائیں:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 3. اگر curl کام کرتا ہے لیکن نوٹ بک نہیں:
-   - نوٹ بک کرنل کو دوبارہ شروع کریں
-   - سیلز کو ترتیب وار دوبارہ چلائیں: 6، 8، 10، 12، 14، 16
+   - نوٹ بک کرنل دوبارہ شروع کریں
+   - سیلز ترتیب سے دوبارہ چلائیں: 6، 8، 10، 12، 14، 16
 
 4. اگر curl ناکام ہو:
-   - سروس شروع کریں: `foundry service start`
-   - ماڈلز لوڈ کریں: `foundry model run phi-4-mini` اور `foundry model run qwen2.5-3b`
+   - سروس شروع کریں: `foundry server start`
+   - ماڈلز لوڈ کریں: `foundry run phi-4-mini` اور `foundry run qwen2.5-1.5b`
 
 ---
 
-### پری-فلائٹ چیک ناکام
+### ابتدائی جانچ ناکام ہو رہی ہے
 
-**مسئلہ:** سیل 20 کنکشن کی خرابی دکھاتا ہے حالانکہ تشخیص کامیاب ہوئی
+**مسئلہ:** تشخیصی جانچ کامیاب ہونے کے باوجود سیل 20 میں کنکشن کی خرابیاں دکھائی دیتی ہیں
 
 **حل:**
 
-1. چیک کریں کہ ماڈلز لوڈ ہیں:
+1. تصدیق کریں کہ ماڈلز لوڈ ہیں:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. اگر ماڈلز غائب ہیں:
+2. اگر ماڈلز موجود نہیں:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 3. ماڈلز لوڈ ہونے کے بعد سیل 20 دوبارہ چلائیں
 
 ---
 
-### موازنہ None ویلیوز کے ساتھ ناکام
+### موازنہ None قدروں کے ساتھ ناکام ہو رہا ہے
 
-**مسئلہ:** سیل 22 مکمل ہوتا ہے لیکن لیٹنسی کو None دکھاتا ہے
+**مسئلہ:** سیل 22 مکمل ہو جاتا ہے لیکن تاخیر None دکھاتا ہے
 
 **حل:**
 
-1. پہلے پری-فلائٹ پاس ہونے کی تصدیق کریں (سیل 20)
-2. سیل 22 دوبارہ چلائیں - ماڈلز کو پہلی درخواست پر گرم ہونے کی ضرورت ہو سکتی ہے
-3. تصدیق کریں کہ دونوں ماڈلز لوڈ ہیں: `foundry model ls`
+1. پہلے تصدیق کریں کہ ابتدائی جانچ کامیاب ہوئی ہے (سیل 20)
+2. سیل 22 دوبارہ چلائیں—پہلی درخواست پر ماڈلز کو تیار ہونے میں وقت لگ سکتا ہے
+3. تصدیق کریں کہ دونوں ماڈلز لوڈ ہیں: `foundry model list`
 
 ---
 
@@ -337,47 +338,47 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-اگر ماڈلز غلط ہیں تو کرنل کو دوبارہ شروع کریں۔
+اگر ماڈلز غلط ہوں تو کرنل دوبارہ شروع کریں۔
 
 ---
 
-### میموری کانٹیکسٹ اوورفلو
+### میموری کے سیاق و سباق کی حد سے تجاوز
 
-**مسئلہ:** ایجنٹ کے جوابات وقت کے ساتھ خراب ہو رہے ہیں
+**مسئلہ:** وقت کے ساتھ ایجنٹ کے جوابات کا معیار گرتا جا رہا ہے
 
-**حل:** پہلے ہی خودکار طور پر ہینڈل کیا گیا ہے - ایجنٹس میموری میں صرف آخری 6 پیغامات رکھتے ہیں۔
+**حل:** یہ پہلے ہی خودکار طور پر سنبھالا جاتا ہے—ایجنٹس میموری میں صرف آخری 6 پیغامات رکھتے ہیں۔
 
 ---
 
 ## سیشن 06 کے مخصوص مسائل
 
-### CPU بمقابلہ GPU ماڈل کنفیوژن
+### CPU اور GPU ماڈل میں الجھن
 
-**مسئلہ:** ڈیفالٹ کنفیگریشن استعمال کرتے وقت CUDA کی خرابی ہو رہی ہے
+**مسئلہ:** ڈیفالٹ کنفیگریشن استعمال کرتے ہوئے CUDA کی خرابیاں آ رہی ہیں
 
-**حل:** ڈیفالٹ کنفیگریشن اب CPU ماڈلز استعمال کرتا ہے۔ اگر آپ کو CUDA کی خرابی نظر آئے:
+**حل:** اب ڈیفالٹ کنفیگریشن CPU ماڈلز استعمال کرتی ہے۔ اگر CUDA کی خرابیاں نظر آئیں:
 
 1. تصدیق کریں کہ آپ ڈیفالٹ CPU کیٹلاگ استعمال کر رہے ہیں:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. کرنل کو دوبارہ شروع کریں اور تمام سیلز دوبارہ چلائیں
+2. کرنل دوبارہ شروع کریں اور تمام سیلز دوبارہ چلائیں
 
 ---
 
 ### ارادے کی شناخت کام نہیں کر رہی
 
-**مسئلہ:** پرامپٹس غلط ماڈلز کی طرف بھیجے جا رہے ہیں
+**مسئلہ:** پرامپٹس غلط ماڈلز کو بھیجے جا رہے ہیں
 
 **حل:**
 
-ارادے کی شناخت ٹیسٹ کریں:
+ارادے کی شناخت آزمائیں:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
@@ -385,62 +386,62 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-اگر پیٹرنز کو ایڈجسٹ کرنے کی ضرورت ہو تو RULES کو اپ ڈیٹ کریں۔
+اگر پیٹرنز میں تبدیلی درکار ہو تو RULES اپ ڈیٹ کریں۔
 
 ---
 
-## ہارڈویئر کے مخصوص مسائل
+## ہارڈویئر سے متعلق مخصوص مسائل
 
 ### NVIDIA GPU
 
-**GPU کی حالت چیک کریں:**
+**GPU کی حالت دیکھیں:**
 ```bash
 nvidia-smi
 ```
 
 **عام مسائل:**
 - **ڈرائیور پرانا ہے**: NVIDIA ڈرائیورز اپ ڈیٹ کریں
-- **CUDA ورژن کا عدم مطابقت**: Foundry Local دوبارہ انسٹال کریں
-- **GPU میموری بکھری ہوئی ہے**: سسٹم کو دوبارہ شروع کریں
+- **CUDA ورژن میں مطابقت نہیں**: Foundry Local دوبارہ انسٹال کریں
+- **GPU میموری بکھری ہوئی ہے**: سسٹم دوبارہ شروع کریں
 
 ### Qualcomm NPU
 
-**NPU کی حالت چیک کریں:**
+**NPU کی حالت دیکھیں:**
 ```bash
 foundry device info
 ```
 
 **عام مسائل:**
 - **NPU ڈرائیورز انسٹال نہیں ہیں**: Qualcomm NPU ڈرائیورز انسٹال کریں
-- **NPU ویریئنٹ دستیاب نہیں ہے**: CPU ویریئنٹ استعمال کریں
-- **ونڈوز ورژن بہت پرانا ہے**: تازہ ترین ونڈوز 11 پر اپ ڈیٹ کریں
+- **NPU ویریئنٹ دستیاب نہیں**: CPU ویریئنٹ استعمال کریں
+- **Windows کا ورژن بہت پرانا ہے**: تازہ ترین Windows 11 پر اپ ڈیٹ کریں
 
-### صرف CPU والے سسٹمز
+### صرف CPU والے سسٹم
 
 **تجویز کردہ ماڈلز:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**کارکردگی کے نکات:**
+**کارکردگی بہتر بنانے کے طریقے:**
 - سب سے چھوٹے ماڈلز استعمال کریں
-- max_tokens کم کریں
-- پہلی درخواست کے لیے صبر بڑھائیں
+- کم کریں max_tokens
+- پہلی درخواست کے لیے زیادہ وقت دیں
 
 ---
 
 ## تشخیصی کمانڈز
 
-### سب کچھ چیک کریں
+### ہر چیز کی جانچ کریں
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### Python میں
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -476,92 +477,94 @@ except Exception as e:
 
 ## مدد حاصل کریں
 
-### 1. لاگز چیک کریں
+### 1. لاگز دیکھیں
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. GitHub مسائل
+### 2. GitHub پر مسائل
 - موجودہ مسائل تلاش کریں: https://github.com/microsoft/Foundry-Local/issues
-- نیا مسئلہ بنائیں:
+- نیا مسئلہ درج کرتے وقت یہ شامل کریں:
   - خرابی کا پیغام (مکمل متن)
-  - `foundry service status` کا آؤٹ پٹ
-  - `foundry --version` کا آؤٹ پٹ
-  - GPU/NPU معلومات (nvidia-smi، وغیرہ)
-  - دوبارہ پیدا کرنے کے مراحل
+  - آؤٹ پٹ `foundry server status`
+  - آؤٹ پٹ `foundry --version`
+  - GPU/NPU کی معلومات (nvidia-smi وغیرہ)
+  - دوبارہ پیش کرنے کے مراحل
 
 ### 3. دستاویزات
-- **مین ریپوزٹری**: https://github.com/microsoft/Foundry-Local
+- **مرکزی ریپوزٹری**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **CLI حوالہ**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **خرابیوں کا پتہ لگانا**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **خرابیوں کا سراغ لگانا**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## فوری حل چیک لسٹ
+## فوری حل کی فہرست
 
-جب مسائل ہوں، تو ان کو ترتیب وار آزمائیں:
+جب مسائل پیش آئیں تو یہ طریقے ترتیب سے آزمائیں:
 
-- [ ] چیک کریں کہ سروس چل رہی ہے: `foundry service status`
-- [ ] سروس دوبارہ شروع کریں: `foundry service stop && foundry service start`
-- [ ] تصدیق کریں کہ ماڈل موجود ہے: `foundry model ls | grep phi-4-mini`
-- [ ] مطلوبہ ماڈلز لوڈ کریں: `foundry model run phi-4-mini`
-- [ ] GPU میموری چیک کریں: `nvidia-smi` (اگر NVIDIA)
-- [ ] CPU ویریئنٹ آزمائیں: `phi-4-mini-cpu` استعمال کریں بجائے `phi-4-mini`
-- [ ] نوٹ بک کرنل کو دوبارہ شروع کریں
-- [ ] نوٹ بک آؤٹ پٹس صاف کریں اور تمام سیلز دوبارہ چلائیں
-- [ ] SDK دوبارہ انسٹال کریں: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] سسٹم کو دوبارہ شروع کریں (آخری حل)
+- [ ] تصدیق کریں کہ سروس چل رہی ہے: `foundry server status`
+- [ ] سروس دوبارہ شروع کریں: `foundry server stop && foundry server start`
+- [ ] تصدیق کریں کہ ماڈل موجود ہے: `foundry model list | grep phi-4-mini`
+- [ ] مطلوبہ ماڈلز لوڈ کریں: `foundry run phi-4-mini`
+- [ ] GPU میموری دیکھیں: `nvidia-smi` (اگر NVIDIA ہو)
+- [ ] CPU کے قابل بنیادی عرف مثلاً `qwen3-0.6b`استعمال کریں؛ کیٹلاگ کو ویریئنٹ منتخب کرنے دیں
+- [ ] نوٹ بک کرنل دوبارہ شروع کریں
+- [ ] نوٹ بک کے آؤٹ پٹس صاف کریں اور تمام سیلز دوبارہ چلائیں
+- [ ] SDK دوبارہ انسٹال کریں: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] سسٹم دوبارہ شروع کریں (آخری چارہ)
 
 ---
 
-## روک تھام کے نکات
+## بچاؤ کے طریقے
 
-### بہترین طریقے
+### بہترین طریقۂ کار
 
 1. **ہمیشہ پہلے سروس چیک کریں:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **ڈیفالٹ کے طور پر CPU ویریئنٹس استعمال کریں:**
+2. **ڈیفالٹ طور پر CPU ویریئنٹس استعمال کریں:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
 3. **نوٹ بکس چلانے سے پہلے ماڈلز لوڈ کریں:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **سروس کو چلتا رہنے دیں:**
-   - سروس کو غیر ضروری طور پر بند/شروع نہ کریں
-   - سیشنز کے درمیان پس منظر میں چلنے دیں
+4. **سروس چلتی رہنے دیں:**
+   - سروس بند نہ کریں/اور نہ ہی بلا ضرورت شروع کریں
+   - سیشنز کے درمیان اسے پس منظر میں چلنے دیں
 
 5. **وسائل کی نگرانی کریں:**
-   - نوٹ بک چلانے سے پہلے GPU میموری چیک کریں
+   - چلانے سے پہلے GPU میموری چیک کریں
    - غیر ضروری GPU ایپلیکیشنز بند کریں
-   - ٹاسک مینیجر / nvidia-smi استعمال کریں
+   - Task Manager استعمال کریں / nvidia-smi
 
 6. **باقاعدگی سے اپ ڈیٹ کریں:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**آخری اپ ڈیٹ:** 8 اکتوبر، 2025
+**آخری بار اپ ڈیٹ کیا گیا:** 8 اکتوبر، 2025
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

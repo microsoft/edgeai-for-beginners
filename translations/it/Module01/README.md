@@ -1,36 +1,38 @@
-# Capitolo 01: Trasformare il Deployment dell'AI per l'Edge
+# Capitolo 01: trasformare la distribuzione dell’IA ai margini
 
-EdgeAI rappresenta un cambiamento di paradigma nel deployment dell'intelligenza artificiale, spostando le capacità dell'AI dal processamento basato su cloud ai dispositivi locali edge. Questo capitolo esplora i concetti fondamentali, le tecnologie chiave e le applicazioni pratiche che definiscono questo approccio trasformativo all'implementazione dell'AI.
+EdgeAI rappresenta un cambio di paradigma nella distribuzione dell’intelligenza artificiale, spostando le capacità dell’IA dall’elaborazione basata sul cloud ai dispositivi edge locali. Questo capitolo esplora i concetti fondamentali, le tecnologie chiave e le applicazioni pratiche che definiscono questo approccio trasformativo all’implementazione dell’IA.
 
-## Struttura del Modulo
+## Struttura del modulo
 
 ### [Sezione 1: Fondamenti di EdgeAI](./01.EdgeAIFundamentals.md)
-Questa sezione stabilisce le basi confrontando i modelli di AI tradizionali basati su cloud con quelli di deployment edge. Esaminiamo le tecnologie abilitanti fondamentali, tra cui la quantizzazione dei modelli, l'ottimizzazione della compressione e i Small Language Models (SLMs) che superano i limiti computazionali dei dispositivi edge. La discussione sottolinea come queste innovazioni offrano una maggiore protezione della privacy, una latenza ultra-bassa e capacità di processamento offline robuste.
+Questa sezione getta le basi mettendo a confronto l’IA tradizionale basata sul cloud con i modelli di distribuzione dell’IA edge. Esaminiamo le tecnologie abilitanti fondamentali, tra cui la quantizzazione dei modelli, l’ottimizzazione della compressione e i Small Language Models (SLM) che superano i vincoli computazionali dei dispositivi edge. La trattazione sottolinea come queste innovazioni offrano maggiore protezione della privacy, latenza ultra-bassa e solide capacità di elaborazione offline.
 
-### [Sezione 2: Casi di Studio Reali](./02.RealWorldCaseStudies.md)
-Attraverso esempi concreti come gli ecosistemi di modelli Phi e Mu di Microsoft e il sistema di reporting AI di Japan Airlines, questa sezione dimostra implementazioni di successo di EdgeAI in diversi settori. Questi casi di studio convalidano le prestazioni eccezionali degli SLMs in compiti specializzati e illustrano i benefici pratici delle strategie di deployment edge.
+### [Sezione 2: Casi di studio reali](./02.RealWorldCaseStudies.md)
+Attraverso esempi concreti, come gli ecosistemi di modelli Phi e Mu di Microsoft e il sistema di reporting basato sull’IA di Japan Airlines, questa sezione illustra implementazioni riuscite di EdgeAI in diversi settori. Questi casi di studio confermano le prestazioni eccezionali degli SLM nelle attività specializzate e mostrano i vantaggi pratici delle strategie di distribuzione edge.
 
-### [Sezione 3: Guida Pratica all'Implementazione](./03.PracticalImplementationGuide.md)
-Questa sezione fornisce linee guida complete per la preparazione dell'ambiente di apprendimento pratico, coprendo strumenti di sviluppo essenziali, requisiti hardware, risorse principali dei modelli e framework di ottimizzazione. Stabilisce la base tecnica necessaria per consentire ai lettori di costruire e implementare le proprie soluzioni EdgeAI.
+### [Sezione 3: Guida pratica all’implementazione](./03.PracticalImplementationGuide.md)
+Questa sezione fornisce indicazioni complete sulla preparazione dell’ambiente per l’apprendimento pratico, trattando gli strumenti di sviluppo essenziali, i requisiti hardware, le risorse fondamentali per i modelli e i framework di ottimizzazione. Definisce le basi tecniche necessarie affinché chi apprende possa creare e distribuire le proprie soluzioni EdgeAI.
 
-### [Sezione 4: Piattaforme Hardware per il Deployment Edge](./04.EdgeDeployment.md)
-Questa sezione esplora l'ecosistema hardware che consente il deployment dell'AI per l'edge, coprendo piattaforme di Intel, Qualcomm, NVIDIA e Windows AI PCs. Fornisce confronti dettagliati sulle capacità hardware, tecniche di ottimizzazione specifiche per piattaforma e considerazioni pratiche per il deployment in vari scenari di edge computing.
+### [Sezione 4: Piattaforme hardware per la distribuzione dell’IA edge](./04.EdgeDeployment.md)
+Questa sezione esplora l’ecosistema hardware che consente la distribuzione dell’IA edge, considerando piattaforme di Intel, Qualcomm, NVIDIA e i PC Windows AI. Offre confronti dettagliati delle capacità hardware, delle tecniche di ottimizzazione specifiche per piattaforma e delle considerazioni pratiche per la distribuzione nei diversi scenari di edge computing.
 
-## Risultati Chiave dell'Apprendimento
+## Risultati chiave dell’apprendimento
 
-Entro la fine di questo capitolo, i lettori comprenderanno:
-- Le differenze fondamentali tra le architetture AI basate su cloud e quelle edge
-- Le tecniche di ottimizzazione principali per il deployment edge
+Al termine di questo capitolo, i lettori comprenderanno:
+- Le differenze fondamentali tra le architetture di IA cloud ed edge
+- Le principali tecniche di ottimizzazione per la distribuzione edge
 - Applicazioni reali e storie di successo
 - Competenze pratiche per implementare soluzioni EdgeAI
 - La selezione delle piattaforme hardware e gli approcci di ottimizzazione specifici per piattaforma
-- Benchmarking delle prestazioni e migliori pratiche di deployment
+- Il benchmarking delle prestazioni e le migliori pratiche di distribuzione
 
-## Implicazioni Future
+## Implicazioni future
 
-EdgeAI si afferma come una tendenza critica che sta plasmando il futuro del deployment dell'AI, aprendo la strada a sistemi AI distribuiti, efficienti e che preservano la privacy, capaci di operare indipendentemente dalla connettività cloud mantenendo standard di prestazioni elevati.
+EdgeAI si afferma come una tendenza fondamentale che plasmerà il futuro della distribuzione dell’IA, aprendo la strada a sistemi di IA distribuiti, efficienti e capaci di tutelare la privacy, in grado di funzionare indipendentemente dalla connettività cloud mantenendo elevati standard di prestazioni.
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

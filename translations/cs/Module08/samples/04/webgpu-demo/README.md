@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# Ukázka WebGPU + ONNX Runtime
 
-Tato ukázka ukazuje, jak spouštět AI modely přímo v prohlížeči pomocí WebGPU pro hardwarovou akceleraci a ONNX Runtime Web.
+Tato ukázka předvádí, jak spouštět modely AI přímo v prohlížeči s hardwarovou akcelerací pomocí WebGPU a ONNX Runtime Web.
 
-## Co Tato Ukázka Demonstruje
+## Co tato ukázka předvádí
 
 - **AI v prohlížeči**: Spouštění modelů přímo v prohlížeči
-- **Akcelerace pomocí WebGPU**: Hardwarově akcelerované zpracování, pokud je dostupné
-- **Ochrana soukromí**: Žádná data neopouští vaše zařízení
-- **Bez instalace**: Funguje v jakémkoli kompatibilním prohlížeči
-- **Plynulý přechod**: Automaticky přechází na CPU, pokud WebGPU není dostupné
+- **Akcelerace WebGPU**: Hardwarově akcelerované vyhodnocování, je-li dostupné
+- **Důraz na soukromí**: Žádná data neopouštějí vaše zařízení
+- **Bez instalace**: Funguje v každém kompatibilním prohlížeči
+- **Plynulé přepnutí**: Pokud není WebGPU dostupné, použije se CPU
 
 ## Požadavky
 
-**Kompatibilita prohlížeče:**
-- Chrome/Edge 113+ s povoleným WebGPU
-- Zkontrolujte stav WebGPU: `chrome://gpu`
-- Povolení WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+**Kompatibilita s prohlížeči:**
+- Chrome/Edge 113+ se zapnutým WebGPU
+- Zkontrolovat stav WebGPU: `chrome://gpu`
+- Povolit WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Spuštění Ukázky
+## Spuštění ukázky
 
-### Možnost 1: Lokální server (doporučeno)
+### Možnost 1: Lokální server (Doporučeno)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Možnost 2: VS Code Live Server
+### Možnost 2: Live Server ve VS Code
 
-1. Nainstalujte rozšíření "Live Server" ve VS Code
-2. Klikněte pravým tlačítkem na `index.html` → "Open with Live Server"
+1. Nainstalujte rozšíření „Live Server“ ve VS Code
+2. Klikněte pravým tlačítkem `index.html` → „Otevřít pomocí Live Server“
 3. Ukázka se automaticky otevře v prohlížeči
 
-## Co Uvidíte
+## Co uvidíte
 
 1. **Detekce WebGPU**: Kontrola kompatibility prohlížeče
-2. **Načítání modelu**: Stažení a inicializace klasifikátoru MNIST
-3. **Spuštění inference**: Predikce na vzorových datech
-4. **Výkonové metriky**: Zobrazení času načítání a rychlosti inference
-5. **Zobrazení výsledků**: Predikční jistota a surové výstupy
+2. **Načtení modelu**: Stažení a inicializace klasifikátoru MNIST
+3. **Provedení vyhodnocení**: Provede predikci na ukázkových datech
+4. **Metriky výkonu**: Zobrazení doby načítání a rychlosti vyhodnocování
+5. **Zobrazení výsledků**: Míra jistoty predikce a nezpracované výstupy
 
-## Očekávaný Výkon
+## Očekávaný výkon
 
-| Poskytovatel výpočtů | Načítání modelu | Inference | Poznámky |
-|----------------------|-----------------|-----------|----------|
-| **WebGPU**           | ~2-5s          | ~10-50ms  | Hardwarově akcelerováno |
-| **CPU (WASM)**       | ~2-5s          | ~50-200ms | Softwarová záloha |
+| Poskytovatel výpočtů | Načtení modelu | Vyhodnocení | Poznámky |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Hardwarová akcelerace |
+| **CPU (WASM)** | ~2–5 s | ~50–200 ms | Softwarové náhradní řešení |
 
-## Řešení Problémů
+## Řešení problémů
 
 **WebGPU není dostupné:**
-- Aktualizujte na Chrome/Edge 113+
-- Povolení WebGPU v `chrome://flags`
-- Zkontrolujte aktuálnost ovladačů GPU
+- Aktualizujte Chrome/Edge 113+
+- Povolte WebGPU v `chrome://flags`
+- Zkontrolujte, zda jsou ovladače GPU aktuální
 - Ukázka automaticky přejde na CPU
 
 **Chyby při načítání:**
-- Ujistěte se, že používáte HTTP (ne file://)
+- Ujistěte se, že stránku poskytujete přes HTTP (nikoli přes file://)
 - Zkontrolujte síťové připojení pro stažení modelu
-- Ověřte, že CORS neblokuje ONNX model
+- Ověřte, že CORS neblokuje model ONNX
 
 **Problémy s výkonem:**
-- WebGPU poskytuje výrazné zrychlení oproti CPU
+- WebGPU výrazně zrychluje výpočty oproti CPU
 - První spuštění může být pomalejší kvůli stahování modelu
-- Další spuštění využívají cache prohlížeče
+- Při dalších spuštěních se využije mezipaměť prohlížeče
 
 ## Integrace s Foundry Local
 
-Tato ukázka WebGPU doplňuje Foundry Local tím, že ukazuje:
+Tato ukázka WebGPU doplňuje Foundry Local a předvádí:
 
-- **Inference na straně klienta** pro maximální ochranu soukromí
-- **Offline schopnosti** při nedostupnosti internetu  
-- **Nasazení na okraji sítě** pro prostředí s omezenými zdroji
-- **Hybridní architektury** kombinující lokální a serverovou inference
+- **Vyhodnocování na straně klienta** pro maximální soukromí
+- **Možnost práce offline** když není k dispozici internet  
+- **Nasazení na okraji sítě** pro prostředí s omezenými prostředky
+- **Hybridní architektury** kombinující místní a serverové vyhodnocování
 
-Pro produkční aplikace zvažte:
-- Použití Foundry Local pro inference na straně serveru
-- Použití WebGPU pro předzpracování/postprocessing na straně klienta
-- Implementaci inteligentního směrování mezi lokální a vzdálenou inference
+U produkčních aplikací zvažte:
+- Použijte Foundry Local pro serverové vyhodnocování
+- Použijte WebGPU pro předzpracování na straně klienta/následné zpracování
+- Implementujte inteligentní směrování mezi místním/a vzdáleným vyhodnocováním
 
-## Technické Detaily
+## Technické podrobnosti
 
 **Použitý model:**
-- Klasifikátor číslic MNIST (formát ONNX)
-- Vstup: 28x28 obrázky v odstínech šedi
-- Výstup: Pravděpodobnostní rozdělení pro 10 tříd
-- Velikost: ~500KB (rychlé stažení)
+- Klasifikátor číslic MNIST (Formát ONNX)
+- Vstup: obrázky ve stupních šedi o rozměrech 28 × 28
+- Výstup: rozdělení pravděpodobnosti do 10 tříd
+- Velikost: ~500 kB (rychlé stažení)
 
 **ONNX Runtime Web:**
-- Poskytovatel výpočtů WebGPU pro akceleraci na GPU
-- Poskytovatel výpočtů WASM pro zálohu na CPU
+- Poskytovatel výpočtů WebGPU pro akceleraci GPU
+- Poskytovatel výpočtů WASM jako náhradní řešení pro CPU
 - Automatická optimalizace a optimalizace grafu
 
-**API prohlížeče:**
+**Rozhraní API prohlížeče:**
 - WebGPU pro přístup k hardwaru
-- Web Workers pro zpracování na pozadí (budoucí rozšíření)
+- Web Workers pro zpracování na pozadí (budoucí vylepšení)
 - WebAssembly pro efektivní výpočty
 
-## Další Kroky
+## Další kroky
 
-- Vyzkoušejte vlastní ONNX modely
-- Implementujte nahrávání skutečných obrázků a klasifikaci
-- Přidejte streamovací inference pro větší modely
-- Integrujte vstup z kamery/mikrofonu
+- Vyzkoušejte vlastní modely ONNX
+- Implementujte nahrávání a klasifikaci skutečných obrázků
+- Přidejte průběžné vyhodnocování pro větší modely
+- Integrujte kameru/vstup z mikrofonu
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

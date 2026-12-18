@@ -14,44 +14,43 @@
 
 ## ముందస్తు అవసరాలు
 
-- సెషన్లు 1–3 పూర్తి చేయబడినవి  
-- `chainlit` ఇన్‌స్టాల్ చేయబడింది (Module08 కోసం `requirements.txt` లో ఇప్పటికే ఉంది)  
-- WebGPU-సమర్థ బ్రౌజర్ (Windows 11 పై Edge / Chrome తాజా వెర్షన్)  
-- Foundry Local నడుస్తోంది (`foundry service status`)
+- సెషన్‌లు 1–3 పూర్తయ్యాయి
+- `chainlit` ఇన్‌స్టాల్ చేయబడింది (ఇప్పటికే ఉన్న `requirements.txt` Module08 కోసం)
+- WebGPUకు మద్దతు ఉన్న బ్రౌజర్ (Edge / Windows 11లో తాజా Chrome)
+- Foundry Local నడుస్తోంది (`foundry server status`)
 
 ### క్రాస్-ప్లాట్‌ఫారమ్ గమనికలు
 
 Windows ప్రధాన లక్ష్య వాతావరణంగా ఉంటుంది. macOS డెవలపర్లు స్థానిక బైనరీలను ఎదురుచూస్తున్నట్లయితే:  
-1. Windows 11 VM (Parallels / UTM) లేదా రిమోట్ Windows వర్క్‌స్టేషన్‌లో Foundry Local నడపండి.  
-2. సర్వీస్‌ను (డిఫాల్ట్ పోర్ట్ 5273) ఎక్స్‌పోజ్ చేసి macOS లో సెట్ చేయండి:  
+1. Windows 11 VMలో Foundry Localను అమలు చేయండి (Parallels / UTM) లేదా రిమోట్ Windows వర్క్‌స్టేషన్‌లో.
+2. సేవను విశ్వసనీయ నెట్‌వర్క్‌లో మాత్రమే అందుబాటులో ఉంచి, చూపిన URLను ఉపయోగించండి `foundry server status`, అలాగే macOSలో endpointను సెట్ చేయండి:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
 3. గత సెషన్లలో ఉపయోగించినట్లే Python వర్చువల్ ఎన్విరాన్‌మెంట్ దశలను అనుసరించండి.
 
 Chainlit ఇన్‌స్టాల్ (రెండు ప్లాట్‌ఫారమ్‌లకు):  
 ```bash
 pip install chainlit
 ```
-  
+
 ## డెమో ఫ్లో (30 నిమిషాలు)
 
 ### 1. Phi (SLM) vs GPT-OSS-20B (LLM) పోలిక (6 నిమిషాలు)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
-# వేగవంతమైన సామర్థ్య పరీక్షలు (ఒకసారి, ఇంటరాక్టివ్ కాని)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+# Quick capability probes (one-shot non-interactive)
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
-# ప్రాథమిక టోకెన్ / ఆలస్యం పరీక్ష (అనుభూతికి కొన్నిసార్లు పునరావృతం చేయండి)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+# Basic token / latency test (repeat a few times for intuition)
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
-  
+
 ట్రాక్ చేయండి: ప్రతిస్పందన లోతు, వాస్తవ సత్యం, శైలీ సంపద, లేటెన్సీ.
 
 GPU ఎనేబుల్ చేసిన తర్వాత CPU-మాత్రం తో పోల్చి థ్రూపుట్ మార్పులను గమనించండి.
@@ -80,10 +79,10 @@ GPU ఎనేబుల్ చేసిన తర్వాత CPU-మాత్ర
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -98,7 +97,7 @@ GPU ఎనేబుల్ చేసిన తర్వాత CPU-మాత్ర
 </body>
 </html>
 ```
-  
+
 ఫైల్‌ను బ్రౌజర్‌లో తెరవండి; తక్కువ లేటెన్సీ స్థానిక రౌండ్‌ట్రిప్ గమనించండి.
 
 ### 4. Chainlit RAG చాట్ యాప్ (7 నిమిషాలు)
@@ -109,6 +108,7 @@ GPU ఎనేబుల్ చేసిన తర్వాత CPU-మాత్ర
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -117,10 +117,26 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
-    # సాదాసీదా లెక్సికల్ స్కోరింగ్
+    # Naive lexical scoring
     scored = sorted(DOCS, key=lambda d: sum(w in d.lower() for w in query.lower().split()), reverse=True)
     return "\n".join(scored[:2])
 
@@ -128,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -138,13 +154,13 @@ async def main(message: cl.Message):
     )
     await cl.Message(content=resp.choices[0].message.content).send()
 ```
-  
+
 నడపండి:
 
 ```powershell
 chainlit run samples/04-cutting-edge/chainlit_app.py -w
 ```
-  
+
 ### 5. స్టార్టర్ ప్రాజెక్ట్: `04-webgpu-inference` అనుకూలీకరణ (6 నిమిషాలు)
 
 డెలివరబుల్స్:  
@@ -174,7 +190,7 @@ foundry model list
 #   set BENCH_MODELS=phi-4-mini,gpt-oss-20b
 #   python -m session03.benchmark_oss_models
 ```
-  
+
 ## సమస్య పరిష్కారం
 
 | లక్షణం | కారణం | చర్య |
@@ -213,7 +229,7 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."
 ]
 ```
-  
+
 ### హైబ్రిడ్ డ్రాఫ్ట్→రిఫైన్ ఫ్లో (సూక్ష్మ)  
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":prompt}], max_tokens=280)
@@ -222,7 +238,7 @@ if len(draft) < 600:  # heuristic: పొడవైన సంక్షిప్�
 else:
     final, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Refine and polish:\n{draft}"}], max_tokens=220)
 ```
-  
+
 మిశ్రమ సగటు ఖర్చును నివేదించడానికి రెండు లేటెన్సీ భాగాలను ట్రాక్ చేయండి.
 
 ### ఐచ్ఛిక మెరుగుదలలు
@@ -246,7 +262,7 @@ else:
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":task}], max_tokens=300, temperature=0.4)
 refine, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Improve clarity but keep facts:\n{draft}"}], max_tokens=220, temperature=0.3)
 ```
-  
+
 #### లేటెన్సీ విభజన స్కెచ్
 
 ```python
@@ -257,12 +273,12 @@ t1 = time.time(); text,_ = chat_once(alias, messages=msgs, max_tokens=180)
 full_ms = (time.time()-t1)*1000
 print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ```
-  
+
 న్యాయమైన పోలికల కోసం మోడల్స్ అంతటా సुसंगత కొలతా నిర్మాణాన్ని ఉపయోగించండి.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారుల కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

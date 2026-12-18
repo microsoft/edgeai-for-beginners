@@ -1,91 +1,93 @@
-# Kapitola 05: SLMOps - Komplexní průvodce operacemi malých jazykových modelů
+# Kapitola 05: SLMOps – komplexní průvodce provozem malých jazykových modelů
 
 ## Přehled
 
-SLMOps (Small Language Model Operations) představuje revoluční přístup k nasazení AI, který klade důraz na efektivitu, nákladovou efektivnost a schopnosti edge computingu. Tento komplexní průvodce pokrývá celý životní cyklus operací SLM, od pochopení základních konceptů až po implementaci připravenou pro produkční nasazení.
+SLMOps (Provoz malých jazykových modelů) představuje revoluční přístup k nasazování AI, který klade důraz na efektivitu, nákladovou dostupnost a možnosti výpočtů na okraji sítě. Tento komplexní průvodce pokrývá celý životní cyklus provozu SLM, od základních konceptů až po nasazení připravená pro produkční prostředí.
 
 ---
 
-## [Sekce 1: Úvod do SLMOps](./01.IntroduceSLMOps.md)
+## [Část 1: Úvod do SLMOps](./01.IntroduceSLMOps.md)
 
-**Revoluce v AI operacích na okraji sítě**
+**Revoluce v provozu AI na okraji sítě**
 
-Tato úvodní kapitola představuje zásadní změnu od tradičních operací s velkými AI modely k operacím malých jazykových modelů (SLMOps). Zjistíte, jak SLMOps řeší klíčové výzvy při nasazování AI ve velkém měřítku, a přitom zachovává nákladovou efektivitu a dodržování zásad ochrany soukromí.
+Tato úvodní kapitola představuje posun paradigmatu od tradičního provozu rozsáhlé AI k provozu malých jazykových modelů (SLMOps). Zjistíte, jak SLMOps řeší zásadní výzvy spojené s nasazováním AI ve velkém měřítku při zachování nákladové efektivity a souladu s požadavky na ochranu soukromí.
 
 **Co se naučíte:**
-- Vznik a význam SLMOps v moderní AI strategii
-- Jak SLMs spojují výkon a efektivní využití zdrojů
-- Základní operační principy, včetně inteligentního řízení zdrojů a architektury zaměřené na ochranu soukromí
-- Výzvy při implementaci v reálném světě a jejich řešení
-- Strategický obchodní dopad a konkurenční výhody
+- Vznik a význam SLMOps v moderní strategii AI
+- Jak SLM překonávají propast mezi výkonem a efektivním využíváním zdrojů
+- Základní provozní principy včetně inteligentní správy zdrojů a architektury, která klade ochranu soukromí na první místo
+- Výzvy při implementaci v praxi a jejich řešení
+- Strategický dopad na podnikání a konkurenční výhody
 
-**Hlavní myšlenka:** SLMOps demokratizuje nasazení AI tím, že zpřístupňuje pokročilé schopnosti zpracování jazyka organizacím s omezenou technickou infrastrukturou, což umožňuje rychlejší vývojové cykly a předvídatelné provozní náklady.
+**Klíčové poznatky:** SLMOps zpřístupňuje nasazování AI širšímu okruhu organizací tím, že umožňuje využívat pokročilé možnosti zpracování jazyka i organizacím s omezenou technickou infrastrukturou, a přináší tak rychlejší vývojové cykly a předvídatelnější provozní náklady.
 
 ---
 
-## [Sekce 2: Distilace modelů - Od teorie k praxi](./02.SLMOps-Distillation.md)
+## [Část 2: Destilace modelů – od teorie k praxi](./02.SLMOps-Distillation.md)
 
-**Vytváření efektivních modelů prostřednictvím přenosu znalostí**
+**Tvorba efektivních modelů přenosem znalostí**
 
-Distilace modelů je klíčovou technikou pro vytváření menších, efektivnějších modelů, které si zachovávají výkon svých větších protějšků. Tato kapitola poskytuje komplexní návod k implementaci distilačních workflow, které přenášejí znalosti z velkých učitelských modelů na kompaktní studentské modely.
+Destilace modelů je klíčovou technikou pro tvorbu menších a efektivnějších modelů, které si zachovávají výkonnost svých větších protějšků. Tato kapitola nabízí komplexní návod k implementaci pracovních postupů destilace, při nichž se znalosti přenášejí z velkých učitelských modelů do kompaktních žákovských modelů.
 
 **Co se naučíte:**
-- Základní koncepty a výhody distilace modelů
-- Dvoustupňový proces distilace: generování syntetických dat a trénink studentského modelu
-- Praktické strategie implementace s využitím špičkových modelů, jako jsou DeepSeek V3 a Phi-4-mini
-- Distilační workflow v Azure ML s praktickými příklady
-- Nejlepší postupy pro ladění hyperparametrů a strategie hodnocení
-- Případové studie z reálného světa, které ukazují významné zlepšení nákladů a výkonu
+- Základní koncepty a přínosy destilace modelů
+- Dvoustupňový proces destilace: generování syntetických dat a trénování žákovského modelu
+- Praktické strategie implementace s využitím nejmodernějších modelů, jako jsou DeepSeek V3 a Phi-4-mini
+- Pracovní postupy destilace v Azure ML s praktickými příklady
+- Osvědčené postupy pro ladění hyperparametrů a strategie vyhodnocování
+- Případové studie z praxe dokládající významné snížení nákladů a zlepšení výkonu
 
-**Hlavní myšlenka:** Distilace modelů umožňuje organizacím dosáhnout 85% snížení času na inference a 95% snížení požadavků na paměť, přičemž si zachovává 92% přesnosti původního modelu, což činí pokročilé schopnosti AI prakticky nasaditelné.
+**Klíčové poznatky:** Destilace modelů umožňuje organizacím zkrátit dobu inferování o 85 % a snížit nároky na paměť o 95 % při zachování 92 % přesnosti původního modelu, díky čemuž lze pokročilé možnosti AI prakticky nasadit.
 
 ---
 
-## [Sekce 3: Doladění - Přizpůsobení modelů pro specifické úkoly](./03.SLMOps-Finetuing.md)
+## [Část 3: Doladění – přizpůsobení modelů konkrétním úlohám](./03.SLMOps-Finetuing.md)
 
-**Přizpůsobení předtrénovaných modelů vašim jedinečným požadavkům**
+**Přizpůsobení předtrénovaných modelů vašim specifickým požadavkům**
 
-Doladění transformuje obecné modely na specializovaná řešení přizpůsobená vašim konkrétním případům použití a oborům. Tato kapitola pokrývá vše od základního nastavení parametrů až po pokročilé techniky, jako jsou LoRA a QLoRA, pro efektivní přizpůsobení modelů.
+Doladění mění univerzální modely ve specializovaná řešení přizpůsobená vašim konkrétním případům použití a oborům. Tato kapitola pokrývá vše od základních úprav parametrů až po pokročilé techniky, jako jsou LoRA a QLoRA, které umožňují efektivní přizpůsobení modelů.
 
 **Co se naučíte:**
-- Komplexní přehled metod doladění a jejich aplikací
-- Různé typy doladění: plné doladění, doladění s efektivním využitím parametrů (PEFT) a přístupy specifické pro úkoly
-- Praktická implementace pomocí Microsoft Olive s praktickými příklady
-- Pokročilé techniky, včetně tréninku s více adaptéry a optimalizace hyperparametrů
-- Nejlepší postupy pro přípravu dat, konfiguraci tréninku a řízení zdrojů
+- Komplexní přehled metod doladění a jejich využití
+- Různé typy doladění: úplné doladění, doladění efektivní z hlediska parametrů (PEFT), a přístupy specifické pro jednotlivé úlohy
+- Praktická implementace s využitím Microsoft Olive a konkrétních příkladů
+- Pokročilé techniky včetně trénování s více adaptéry a optimalizace hyperparametrů
+- Osvědčené postupy pro přípravu dat, konfiguraci trénování a správu zdrojů
 - Běžné výzvy a osvědčená řešení pro úspěšné projekty doladění
 
-**Hlavní myšlenka:** Doladění s nástroji, jako je Microsoft Olive, umožňuje organizacím efektivně přizpůsobit předtrénované modely specifickým potřebám a zároveň optimalizovat výkon a využití zdrojů, což zpřístupňuje špičkové AI napříč různými aplikacemi.
+**Klíčové poznatky:** Doladění pomocí nástrojů, jako je Microsoft Olive, umožňuje organizacím efektivně přizpůsobovat předtrénované modely konkrétním potřebám a zároveň optimalizovat jejich výkon a nároky na zdroje, čímž zpřístupňuje nejmodernější AI pro širokou škálu aplikací.
 
 ---
 
-## [Sekce 4: Nasazení - Implementace modelů připravených pro produkci](./04.SLMOps.Deployment.md)
+## [Část 4: Nasazení – implementace modelů připravených pro produkční prostředí](./04.SLMOps.Deployment.md)
 
-**Nasazení doladěných modelů do produkce s Foundry Local**
+**Nasazení doladěných modelů do produkčního prostředí pomocí Foundry Local**
 
-Závěrečná kapitola se zaměřuje na klíčovou fázi nasazení, pokrývající konverzi modelů, kvantizaci a konfiguraci pro produkci. Naučíte se, jak nasadit doladěné kvantizované modely pomocí Foundry Local pro optimální výkon a využití zdrojů.
+Závěrečná kapitola se zaměřuje na zásadní fázi nasazení a věnuje se převodu modelů, kvantizaci a konfiguraci pro produkční prostředí. Naučíte se nasazovat doladěné kvantizované modely pomocí Foundry Local pro dosažení optimálního výkonu a využití zdrojů.
 
 **Co se naučíte:**
-- Kompletní postup nastavení prostředí a instalace nástrojů
-- Techniky konverze a kvantizace modelů pro různé scénáře nasazení
-- Konfigurace nasazení Foundry Local s optimalizacemi specifickými pro model
-- Metodologie benchmarkingu výkonu a validace kvality
+- Kompletní postup přípravy prostředí a instalace nástrojů
+- Techniky převodu a kvantizace modelů pro různé scénáře nasazení
+- Konfigurace nasazení ve Foundry Local s optimalizacemi specifickými pro jednotlivé modely
+- Metodiky benchmarkování výkonu a ověřování kvality
 - Řešení běžných problémů při nasazení a strategie optimalizace
-- Nejlepší postupy pro monitorování a údržbu v produkci
+- Osvědčené postupy pro monitorování a údržbu produkčního prostředí
 
-**Hlavní myšlenka:** Správná konfigurace nasazení s technikami kvantizace může dosáhnout až 75% snížení velikosti modelu při zachování přijatelné kvality, což umožňuje efektivní produkční nasazení napříč různými hardwarovými konfiguracemi.
+**Klíčové poznatky:** Správná konfigurace nasazení s využitím technik kvantizace může zmenšit model až o 75 % při zachování přijatelné kvality, což umožňuje efektivní nasazení do produkčního prostředí na různých hardwarových konfiguracích.
 
 ---
 
 ## Začínáme
 
-Tento průvodce je navržen tak, aby vás provedl celou cestou SLMOps, od pochopení základních konceptů až po implementaci připravenou pro produkci. Každá kapitola staví na předchozí, poskytuje jak teoretické znalosti, tak praktické dovednosti pro implementaci.
+Tento průvodce vás provede celou cestou SLMOps, od pochopení základních konceptů až po implementaci nasazení připravených pro produkční prostředí. Každá kapitola navazuje na předchozí a přináší jak teoretické znalosti, tak praktické dovednosti potřebné k implementaci.
 
-Ať už jste datový vědec, který hledá způsoby optimalizace nasazení modelů, DevOps inženýr implementující AI operace, nebo technický lídr zvažující SLMOps pro svou organizaci, tento komplexní průvodce vám poskytne znalosti a nástroje potřebné k úspěšné implementaci operací malých jazykových modelů.
+Ať už jste datový vědec, který chce optimalizovat nasazování modelů, inženýr DevOps implementující provoz AI, nebo technický vedoucí hodnotící SLMOps pro svou organizaci, tento komplexní průvodce vám poskytne znalosti a nástroje potřebné k úspěšné implementaci provozu malých jazykových modelů.
 
-**Připraveni začít?** Začněte kapitolou 1, abyste pochopili základní principy SLMOps a vytvořili si základ pro pokročilé techniky implementace, které jsou pokryty v následujících kapitolách.
+**Jste připraveni začít?** Začněte kapitolou 1, kde se seznámíte se základními principy SLMOps a získáte základy pro pokročilé implementační techniky popsané v následujících kapitolách.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,31 +1,31 @@
 # Workshop Scripts
 
-This directory contains automation and support scripts used to ensure quality and consistency across the Workshop materials.
+This directory contains automation and support scripts used to maintain quality and consistency across the Workshop materials.
 
 ## Contents
 
 | File | Purpose |
 |------|---------|
-| `lint_markdown_cli.py` | Checks markdown code fences for deprecated Foundry Local CLI command patterns. |
-| `export_benchmark_markdown.py` | Executes multi-model latency benchmarks and generates Markdown + JSON reports. |
+| `lint_markdown_cli.py` | Lints markdown code fences to block deprecated Foundry Local CLI command patterns. |
+| `export_benchmark_markdown.py` | Runs multi-model latency benchmark and emits Markdown + JSON reports. |
 
 ## 1. Markdown CLI Pattern Linter
 
-`lint_markdown_cli.py` scans all non-translation `.md` files for disallowed Foundry Local CLI patterns **inside fenced code blocks** (``` ... ```). Informational text can still reference deprecated commands for historical context.
+`lint_markdown_cli.py` scans all non-translation `.md` files for disallowed Foundry Local CLI patterns **inside fenced code blocks** (``` ... ```). Informational prose can still mention deprecated commands for historical context.
 
 ### Deprecated Patterns (Blocked Inside Code Fences)
 
-The linter flags deprecated CLI patterns. Use updated alternatives instead.
+The linter blocks deprecated CLI patterns. Use modern alternatives instead.
 
 ### Required Replacements
 | Deprecated | Use Instead |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
 | `foundry model stats` | Benchmark script + system tools (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Exit Codes
 | Code | Meaning |
@@ -51,15 +51,15 @@ python Workshop/scripts/lint_markdown_cli.py --verbose
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-This prevents commits that introduce deprecated patterns.
+This blocks commits that introduce deprecated patterns.
 
 ### CI Integration
-A GitHub Action workflow (`.github/workflows/markdown-cli-lint.yml`) runs the linter on every push and pull request to `main` and `Reactor` branches. Failing jobs must be resolved before merging.
+A GitHub Action workflow (`.github/workflows/markdown-cli-lint.yml`) runs the linter on every push and pull request to `main` and `Reactor` branches. Failing jobs must be fixed before merging.
 
 ### Adding New Deprecated Patterns
 1. Open `lint_markdown_cli.py`.
-2. Add a tuple `(regex, suggestion)` to the `DEPRECATED` list. Use a raw string and include `\b` word boundaries where applicable.
-3. Run the linter locally to confirm detection.
+2. Append a tuple `(regex, suggestion)` to the `DEPRECATED` list. Use a raw string and include `\b` word boundaries where appropriate.
+3. Run the linter locally to verify detection.
 4. Commit and push; CI will enforce the new rule.
 
 Example addition:
@@ -68,27 +68,27 @@ DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental
 ```
 
 ### Allowing Explanatory Mentions
-Since only fenced code blocks are enforced, you can safely describe deprecated commands in narrative text. If you *must* show them inside a fence for contrast, use a fenced block **without** triple backticks (e.g., indent or quote) or rewrite in pseudo form.
+Because only fenced code blocks are enforced, you may describe deprecated commands in narrative text safely. If you *must* show them inside a fence for contrast, add a fenced block **without** triple backticks (e.g., indent or quote) or rewrite to pseudo form.
 
 ### Skipping Specific Files (Advanced)
-If necessary, place legacy examples in a separate file outside the repo or rename with a different extension while drafting. Translated copies are automatically skipped (paths containing `translations`).
+If needed, wrap legacy examples in a separate file outside the repo or rename with a different extension while drafting. Intentional skips for translated copies are automatic (paths containing `translations`).
 
 ### Troubleshooting
 | Issue | Cause | Resolution |
 |-------|-------|-----------|
-| Linter flags a line you updated | Regex too broad | Refine pattern with additional word boundary (`\b`) or anchors |
+| Linter flags a line you updated | Regex too broad | Narrow pattern with additional word boundary (`\b`) or anchors |
 | CI fails but local passes | Different Python version or uncommitted changes | Re-run locally, ensure clean working tree, check workflow Python version (3.11) |
 | Need to temporarily bypass | Emergency hotfix | Apply fix immediately after; consider using a temporary branch and follow-up PR (avoid adding bypass switches) |
 
 ### Rationale
-Aligning documentation with the *current* stable CLI surface reduces workshop friction, prevents learner confusion, and centralizes performance measurement through maintained Python scripts instead of outdated CLI subcommands.
+Keeping documentation aligned with *current* stable CLI surface prevents workshop friction, avoids learner confusion, and centralizes performance measurement through maintained Python scripts instead of drifting CLI subcommands.
 
 ---
 Maintained as part of the workshop quality toolchain. For enhancements (e.g., auto-fixing suggestions or HTML report generation), open an issue or submit a PR.
 
 ## 2. Sample Validation Script
 
-`validate_samples.py` checks all Python sample files for syntax, imports, and compliance with best practices.
+`validate_samples.py` validates all Python sample files for syntax, imports, and best practices compliance.
 
 ### Usage
 ```bash
@@ -123,7 +123,7 @@ python scripts/validate_samples.py --summary
 
 ## 3. Sample Test Runner
 
-`test_samples.py` runs smoke tests on all samples to ensure they execute without errors.
+`test_samples.py` runs smoke tests on all samples to verify they execute without errors.
 
 ### Usage
 ```bash
@@ -141,8 +141,8 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Prerequisites
-- Foundry Local service running: `foundry service start`
-- Models loaded: `foundry model run phi-4-mini`
+- Foundry Local service running: `foundry server start`
+- Models loaded: `foundry run phi-4-mini`
 - Dependencies installed: `pip install -r requirements.txt`
 
 ### What it tests
@@ -158,7 +158,7 @@ python scripts/test_samples.py --verbose
 ### Expected Failures
 Some tests may fail if optional dependencies are not installed (e.g., `ragas`, `sentence-transformers`). Install with:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Exit Codes
@@ -169,7 +169,7 @@ pip install sentence-transformers ragas datasets
 
 Script: `export_benchmark_markdown.py`
 
-Creates a reproducible performance table for a set of models.
+Generates a reproducible performance table for a set of models.
 
 ### Usage
 ```powershell
@@ -195,11 +195,13 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 Environment variable `BENCH_STREAM=1` adds first token latency measurement.
 
 ### Notes
-- Utilizes `workshop_utils` for consistent model setup & caching.
-- If run from a different working directory, the script attempts path fallbacks to locate `workshop_utils`.
-- For GPU comparison: run once, enable acceleration via CLI config, re-run and compare the JSON.
+- Reuses `workshop_utils` for consistent model bootstrap & caching.
+- If run from a different working directory, script attempts path fallbacks to locate `workshop_utils`.
+- For GPU comparison: run once, enable acceleration via CLI config, re-run and diff the JSON.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

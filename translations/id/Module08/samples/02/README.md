@@ -1,21 +1,25 @@
-# Contoh 02: Integrasi SDK OpenAI
+# Sampel 02: Integrasi OpenAI SDK
 
-Menunjukkan integrasi lanjutan dengan OpenAI Python SDK, mendukung Microsoft Foundry Local dan Azure OpenAI dengan respons streaming dan penanganan kesalahan yang tepat.
+Mendemonstrasikan integrasi tingkat lanjut dengan OpenAI Python SDK, mendukung Microsoft Foundry Local dan Azure OpenAI dengan respons streaming serta penanganan kesalahan yang tepat.
 
-## Gambaran Umum
+## Ikhtisar
 
-Contoh ini menampilkan:
-- Pergantian yang mulus antara Foundry Local dan Azure OpenAI
-- Streaming chat completions untuk pengalaman pengguna yang lebih baik
-- Penggunaan yang tepat dari FoundryLocalManager SDK
-- Penanganan kesalahan yang tangguh dan mekanisme fallback
+Sampel ini menampilkan:
+- Peralihan mulus antara Foundry Local dan Azure OpenAI
+- Penyelesaian obrolan streaming untuk pengalaman pengguna yang lebih baik
+- Penggunaan FoundryLocalManager SDK yang tepat
+- Penanganan kesalahan dan mekanisme fallback yang tangguh
 - Pola kode siap produksi
+
+Jalur cloud Azure menggunakan API Microsoft Foundry Models v1 GA. Atur
+endpoint resource tanpa path; sampel menambahkan `/openai/v1/` dan tidak
+memerlukan `api-version` pengaturan.
 
 ## Prasyarat
 
-- **Foundry Local**: Terinstal dan berjalan (untuk inferensi lokal)
-- **Python**: Versi 3.8 atau lebih baru dengan OpenAI SDK
-- **Azure OpenAI**: Endpoint dan API key yang valid (untuk inferensi cloud)
+- **Foundry Local**: Terpasang (SDK memuat model yang dipilih dan dapat memulai layanan HTTP opsional)
+- **Python**: 3.11–3.13 dengan persyaratan bersama Module08 dan OpenAI SDK
+- **Azure OpenAI**: Endpoint dan kunci API yang valid (untuk inferensi cloud)
 
 ## Instalasi
 
@@ -31,11 +35,13 @@ Contoh ini menampilkan:
    pip install -r requirements.txt
    ```
 
-3. **Mulai Foundry Local (untuk mode lokal):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Pilih model lokal (opsional):** atur `MODEL` ke alias katalog; default-nya adalah `qwen3-0.6b`.
 
+Contoh streaming memberikan peringatan saat model tidak mengembalikan teks yang terlihat atau mencapai batas
+output. Respons sukses HTTP tidak selalu berarti jawabannya lengkap.
+Dengan model Foundry Local Qwen3 default, quickstart menambahkan
+`/no_think` sakelar yang didokumentasikan dan menggunakan setidaknya 512 token output agar demo singkat memiliki ruang
+untuk teks yang terlihat. Provider dan alias model lain tetap menggunakan pengaturan yang ada.
 
 ## Skenario Penggunaan
 
@@ -44,19 +50,9 @@ Contoh ini menampilkan:
 **Opsi 1: Menggunakan FoundryLocalManager (Direkomendasikan)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
-
-**Opsi 2: Konfigurasi Manual**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
-python samples\02\sdk_quickstart.py
-```
-
 
 ### Azure OpenAI
 
@@ -64,42 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
-
 ## Arsitektur Kode
 
-### Pola Client Factory
+### Pola Factory Klien
 
-Contoh ini menggunakan pola factory untuk membuat klien yang sesuai:
+Sampel menggunakan pola factory untuk membuat klien yang sesuai:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
-
 ### Respons Streaming
 
-Contoh ini menunjukkan streaming untuk menghasilkan respons secara real-time:
+Sampel ini mendemonstrasikan streaming untuk menghasilkan respons secara real-time:
 
 ```python
 stream = client.chat.completions.create(
@@ -113,64 +110,59 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-
 ## Variabel Lingkungan
 
 ### Konfigurasi Foundry Local
 
 | Variabel | Deskripsi | Default | Wajib |
 |----------|-------------|---------|----------|
-| `MODEL` | Alias model yang digunakan | `phi-4-mini` | Tidak |
-| `BASE_URL` | Endpoint Foundry Local | `http://localhost:8000` | Tidak |
-| `API_KEY` | API key (opsional untuk lokal) | `""` | Tidak |
+| `MODEL` | Alias Foundry Local atau nama deployment Azure | `qwen3-0.6b` | Tidak |
 
 ### Konfigurasi Azure OpenAI
 
 | Variabel | Deskripsi | Default | Wajib |
 |----------|-------------|---------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Endpoint resource Azure OpenAI | - | Ya |
-| `AZURE_OPENAI_API_KEY` | API key Azure OpenAI | - | Ya |
-| `AZURE_OPENAI_API_VERSION` | Versi API | `2024-08-01-preview` | Tidak |
+| `AZURE_OPENAI_API_KEY` | Kunci API Azure OpenAI | - | Ya |
 | `MODEL` | Nama deployment Azure | `your-deployment-name` | Ya |
 
 ## Fitur Lanjutan
 
 ### Penemuan Layanan Otomatis
 
-Contoh ini secara otomatis mendeteksi layanan yang sesuai berdasarkan variabel lingkungan:
+Sampel secara otomatis mendeteksi layanan yang sesuai berdasarkan variabel lingkungan:
 
-1. **Mode Azure**: Jika `AZURE_OPENAI_ENDPOINT` dan `AZURE_OPENAI_API_KEY` diatur
-2. **Mode Foundry SDK**: Jika Foundry Local SDK tersedia
-3. **Mode Manual**: Fallback ke konfigurasi manual
+1. **Mode Azure**: Jika `AZURE_OPENAI_ENDPOINT` dan `AZURE_OPENAI_API_KEY` ditetapkan
+2. **Foundry Local**: Digunakan secara default saat kredensial Azure tidak dikonfigurasi
 
 ### Penanganan Kesalahan
 
-- Fallback yang mulus dari SDK ke konfigurasi manual
+- Pesan kesalahan yang jelas untuk pemecahan masalah
 - Pesan kesalahan yang jelas untuk pemecahan masalah
 - Penanganan pengecualian yang tepat untuk masalah jaringan
 - Validasi variabel lingkungan yang diperlukan
 
 ## Pertimbangan Performa
 
-### Perbandingan Lokal vs Cloud
+### Kompromi Lokal vs Cloud
 
 **Keunggulan Foundry Local:**
-- ✅ Tidak ada biaya API
-- ✅ Privasi data (data tidak keluar dari perangkat)
+- ✅ Tanpa biaya API
+- ✅ Privasi data (tidak ada data yang keluar dari perangkat)
 - ✅ Latensi rendah untuk model yang didukung
-- ✅ Berfungsi secara offline
+- ✅ Berfungsi offline
 
 **Keunggulan Azure OpenAI:**
 - ✅ Akses ke model besar terbaru
 - ✅ Throughput lebih tinggi
 - ✅ Tidak memerlukan komputasi lokal
-- ✅ SLA tingkat perusahaan
+- ✅ SLA kelas perusahaan
 
 ## Pemecahan Masalah
 
 ### Masalah Umum
 
-1. **Peringatan "Tidak dapat menggunakan Foundry SDK":**
+1. **Kesalahan impor SDK:**
    ```cmd
    pip install foundry-local-sdk
    ```
@@ -184,40 +176,37 @@ Contoh ini secara otomatis mendeteksi layanan yang sesuai berdasarkan variabel l
 
 3. **Model tidak tersedia:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-
 ### Pemeriksaan Kesehatan
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
+## Langkah Berikutnya
 
-## Langkah Selanjutnya
-
-- **Contoh 03**: Penemuan model dan benchmarking
-- **Contoh 04**: Membangun aplikasi Chainlit RAG
-- **Contoh 05**: Orkestrasi multi-agent
-- **Contoh 06**: Routing model-as-tools
+- **Sampel 03**: Penemuan model dan pembandingan kinerja
+- **Sampel 04**: Membangun aplikasi RAG Chainlit
+- **Sampel 05**: Orkestrasi multi-agen
+- **Sampel 06**: Perutean model-sebagai-alat
 
 ## Referensi
 
 - [Dokumentasi Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Referensi SDK Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Siklus hidup API Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Referensi Foundry Local SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [Dokumentasi OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Panduan Streaming Completions](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [Panduan Penyelesaian Streaming](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

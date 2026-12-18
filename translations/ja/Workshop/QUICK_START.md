@@ -2,25 +2,25 @@
 
 ## 前提条件
 
-### 1. Foundry Localをインストール
+### 1. Foundry Localをインストールする
 
-公式インストールガイドに従ってください:  
+公式のインストールガイドに従ってください：
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Python依存関係をインストール
+### 2. Pythonの依存関係をインストールする
 
-ワークショップディレクトリから:
+Workshopディレクトリから実行します：
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,120 +36,120 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## ワークショップサンプルの実行
+## ワークショップのサンプルを実行する
 
-### セッション01: 基本的なチャット
+### セッション01：基本的なチャット
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**環境変数:**  
+**環境変数:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### セッション02: RAGパイプライン
+### セッション02：RAGパイプライン
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**環境変数:**  
+**環境変数:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### セッション02: RAG評価 (Ragas)
+### セッション02：RAG評価 (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**注意**: `requirements.txt`を使用して追加の依存関係をインストールする必要があります
+<strong>注</strong>: 追加の依存関係を次の方法でインストールする必要があります： `requirements.txt`
 
-### セッション03: ベンチマーク
+### セッション03：ベンチマーク
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**環境変数:**  
+**環境変数:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**出力**: レイテンシ、スループット、最初のトークンメトリクスを含むJSON
+<strong>出力</strong>: レイテンシ、スループット、初回トークンの指標を含むJSON
 
-### セッション04: モデル比較
+### セッション04：モデルの比較
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**環境変数:**  
+**環境変数:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### セッション05: マルチエージェントオーケストレーション
+### セッション05：マルチエージェントのオーケストレーション
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**環境変数:**  
+**環境変数:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### セッション06: モデルルーター
+### セッション06：モデルルーター
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**ルーティングロジックをテスト**: 複数の意図 (コード、要約、分類)
+<strong>複数のインテントを使ったルーティングロジックをテストします</strong> 複数のインテントを使って (コード、要約、分類)
 
-### セッション06: パイプライン
+### セッション06：パイプライン
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**複雑なマルチステップパイプライン**: 計画、実行、改良を含む
+<strong>複雑なマルチステップパイプライン</strong> 計画、実行、改善を含む
 
 ## スクリプト
 
-### ベンチマークレポートのエクスポート
+### ベンチマークレポートをエクスポート
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**出力**: Markdownテーブル + JSONメトリクス
+<strong>出力</strong>: Markdownテーブル＋JSONメトリクス
 
 ### Markdown CLIパターンのLint
 
@@ -157,7 +157,7 @@ python export_benchmark_markdown.py \
 python lint_markdown_cli.py --verbose
 ```
 
-**目的**: ドキュメント内の非推奨CLIパターンを検出
+<strong>目的</strong>: ドキュメント内の非推奨CLIパターンを検出する
 
 ## テスト
 
@@ -168,7 +168,7 @@ cd Workshop
 python -m tests.smoke
 ```
 
-**テスト**: 主要なサンプルの基本機能
+<strong>テスト内容</strong>: 主要なサンプルの基本機能
 
 ## トラブルシューティング
 
@@ -176,16 +176,16 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### モジュールインポートエラー
+### モジュールのインポートエラー
 
 ```bash
 # Ensure virtual environment is activated
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### モデルが見つからない
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## 環境変数リファレンス
 
-### コア設定
-| 変数 | デフォルト | 説明 |
-|------|------------|------|
+### 基本設定
+| 変数 | 既定値 | 説明 |
+|----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | 変動 | 使用するモデルのエイリアス |
-| `FOUNDRY_LOCAL_ENDPOINT` | 自動 | サービスエンドポイントを上書き |
-| `SHOW_USAGE` | `0` | トークン使用状況を表示 |
-| `RETRY_ON_FAIL` | `1` | リトライロジックを有効化 |
-| `RETRY_BACKOFF` | `1.0` | 初期リトライ遅延 (秒) |
+| `FOUNDRY_LOCAL_ENDPOINT` | (空) | 既存のOpenAI互換サービスに接続する |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | 任意のローカルSDKサービスのバインドURL |
+| `SHOW_USAGE` | `0` | トークン使用状況の統計を表示する |
+| `RETRY_ON_FAIL` | `1` | 再試行ロジックを有効にする |
+| `RETRY_BACKOFF` | `1.0` | 初回の再試行までの待機時間 (秒) |
 
-### セッション固有
-| 変数 | デフォルト | 説明 |
-|------|------------|------|
+### セッション別
+| 変数 | 既定値 | 説明 |
+|----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | 埋め込みモデル |
-| `RAG_QUESTION` | サンプル参照 | RAGテスト質問 |
+| `RAG_QUESTION` | サンプルを参照 | RAGのテスト用質問 |
 | `BENCH_MODELS` | 変動 | カンマ区切りのモデル |
 | `BENCH_ROUNDS` | `3` | ベンチマークの反復回数 |
-| `BENCH_PROMPT` | サンプル参照 | ベンチマークプロンプト |
-| `BENCH_STREAM` | `0` | 最初のトークンレイテンシを測定 |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | 主エージェントモデル |
-| `AGENT_MODEL_EDITOR` | 主 | エディターエージェントモデル |
-| `SLM_ALIAS` | `phi-4-mini` | 小型言語モデル |
-| `LLM_ALIAS` | `qwen2.5-7b` | 大型言語モデル |
-| `COMPARE_PROMPT` | サンプル参照 | 比較プロンプト |
+| `BENCH_PROMPT` | サンプルを参照 | ベンチマーク用プロンプト |
+| `BENCH_STREAM` | `0` | 初回トークンのレイテンシを測定する |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | プライマリエージェントのモデル |
+| `AGENT_MODEL_EDITOR` | プライマリ | エディターエージェントのモデル |
+| `SLM_ALIAS` | `qwen3-0.6b` | 小規模言語モデル |
+| `LLM_ALIAS` | `qwen2.5-7b` | 大規模言語モデル |
+| `COMPARE_PROMPT` | サンプルを参照 | 比較用プロンプト |
 
 ## 推奨モデル
 
 ### 開発とテスト
-- **phi-4-mini** - 品質と速度のバランスが良い
-- **qwen2.5-0.5b** - 分類に非常に高速
-- **gemma-2-2b** - 良好な品質、適度な速度
+- **qwen3-0.6b** - CPUで動作する小型モデルの出発点
+- **phi-4-mini** - 品質と速度のバランスが良好
+- **qwen2.5-0.5b** - 分類が非常に高速
+- **qwen3-1.7b** - より大型のQwen 3モデル
 
-### 本番シナリオ
+### 本番環境のシナリオ
 - **phi-4-mini** - 汎用
-- **deepseek-coder-1.3b** - コード生成
+- **qwen2.5-coder-0.5b** - コード生成
 - **qwen2.5-7b** - 高品質な応答
 
 ## SDKドキュメント
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local  
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## ヘルプを得る方法
+## ヘルプの利用
 
-1. サービスステータスを確認: `foundry service status`  
-2. ログを確認: Foundry Localサービスログを確認  
-3. SDKドキュメントを確認: https://github.com/microsoft/Foundry-Local  
-4. サンプルコードをレビュー: すべてのサンプルには詳細なdocstringがあります  
+1. サービスの状態を確認する： `foundry server status`
+2. ログを表示する：Foundry Localサービスのログを確認します
+3. SDKドキュメントを確認する： https://github.com/microsoft/Foundry-Local
+4. サンプルコードを確認する：すべてのサンプルに詳細なdocstringがあります
 
 ## 次のステップ
 
-1. ワークショップセッションを順番に完了する  
-2. 異なるモデルを試す  
-3. サンプルを自分のユースケースに合わせて変更する  
+1. ワークショップの全セッションを順番に完了する
+2. さまざまなモデルを試す
+3. 用途に合わせてサンプルを変更する
 
 ---
 
-**最終更新日**: 2025-01-08  
-**ワークショップバージョン**: 最新  
-**SDK**: Foundry Local Python SDK
+<strong>最終更新日</strong>: 2025-01-08  
+<strong>ワークショップのバージョン</strong>: 最新  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求していますが、自動翻訳には誤りや不正確さが含まれる可能性があります。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解について、当社は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

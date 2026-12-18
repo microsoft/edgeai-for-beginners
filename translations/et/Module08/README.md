@@ -1,461 +1,445 @@
-# Moodul 08: Käed külge Microsoft Foundry Localiga - Täielik arendaja tööriistakast
+# Moodul 08: Microsoft Foundry Locali praktiline kasutamine – täielik arendaja tööriistakomplekt
 
 ## Ülevaade
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) esindab järgmise põlvkonna serva AI arendust, pakkudes arendajatele võimsaid tööriistu AI rakenduste kohalikuks loomiseks, juurutamiseks ja skaleerimiseks, säilitades samal ajal sujuva integreerimise Azure AI Foundryga. See moodul hõlmab Foundry Locali kõikehõlmavalt alates installatsioonist kuni täiustatud agentide arenduseni.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) esindab servtehisintellekti arenduse järgmist põlvkonda, pakkudes arendajatele võimsaid tööriistu tehisintellektirakenduste kohalikuks loomiseks, juurutamiseks ja skaleerimiseks ning tagades sujuva integratsiooni Azure AI Foundryga. Moodul käsitleb põhjalikult Foundry Locali alates paigaldamisest kuni täiustatud agentide arendamiseni.
 
 **Põhitehnoloogiad:**
-- Microsoft Foundry Local CLI ja SDK
+- Microsoft Foundry Locali CLI ja SDK
 - Azure AI Foundry integratsioon
-- Mudeli järeldus seadmes
-- Kohalik mudeli vahemälu ja optimeerimine
+- Mudelijärelduste tegemine seadmes
+- Kohalik mudelite vahemällu salvestamine ja optimeerimine
 - Agentidel põhinevad arhitektuurid
 
 ## Õpieesmärgid
 
-Selle mooduli lõpetamisel:
+Pärast selle mooduli läbimist oskad:
 
-- **Valdad Foundry Locali**: Installi, konfigureeri ja optimeeri Windows 11 arenduseks
-- **Juuruta erinevaid mudeleid**: Käivita phi, qwen, deepseek ja GPT mudeleid kohapeal CLI käskude abil
-- **Ehita tootmislahendusi**: Loo AI rakendusi arenenud promptide insenertehnika ja andmete integreerimisega
-- **Kasuta avatud lähtekoodiga ökosüsteemi**: Integreeri Hugging Face mudeleid ja kogukonna panuseid
-- **Arenda AI agente**: Loo intelligentseid agente maandamise ja orkestreerimise võimetega
-- **Rakenda ettevõtte mustreid**: Loo modulaarseid, skaleeritavaid AI lahendusi tootmisse viimiseks
+- **Valda Foundry Locali**: Paigalda, konfigureeri ja optimeeri Windows 11 arenduskeskkonna jaoks
+- **Juuruta eri mudeleid**: Käivita phi-, qwen-, deepseek- ja GPT-mudeleid kohapeal CLI-käskude abil
+- **Loo tootmislahendusi**: Loo täiustatud viipade koostamise ja andmete integreerimisega tehisintellektirakendusi
+- **Kasuta avatud lähtekoodiga ökosüsteemi**: Integreeri Hugging Face'i mudeleid ja kogukonna panuseid
+- **Arenda tehisintellekti agente**: Loo maandamise ja orkestreerimise võimalustega nutikaid agente
+- **Rakenda ettevõttemustreid**: Loo modulaarseid ja skaleeritavaid tehisintellektilahendusi tootmiskeskkonda juurutamiseks
 
-## Sessiooni struktuur
+## Sessioonide ülesehitus
 
-### [1: Foundry Localiga alustamine](./01.FoundryLocalSetup.md)
-**Fookus**: Installatsioon, CLI seadistamine, mudeli juurutus ja riistvara optimeerimine
+### [1: Alustamine Foundry Localiga](./01.FoundryLocalSetup.md)
+**Fookus**: Paigaldamine, CLI seadistamine, mudelite juurutamine ja riistvara optimeerimine
 
-**Põhiteemad**: Täielik installatsioon • CLI käsud • Mudeli vahemälu • Riistvara kiirendus • Mitme mudeli juurutus
+**Põhiteemad**: Täielik paigaldus • CLI-käsud • Mudelite vahemällu salvestamine • Riistvaraline kiirendus • Mitme mudeli juurutamine
 
-**Näited**: [REST Chat Quickstart](./samples/01/README.md) • [OpenAI SDK integratsioon](./samples/02/README.md) • [Mudeli avastamine ja võrdlus](./samples/03/README.md)
+**Näidis**: [REST-vestluse kiirjuhend](./samples/01/README.md) • [OpenAI SDK integreerimine](./samples/02/README.md) • [Mudelite avastamine ja võrdluskatsetused](./samples/03/README.md)
 
-**Kestus**: 2-3 tundi | **Tase**: Algaja
+**Kestus**: 2–3 tundi | **Tase**: Algaja
 
 ---
 
-### [2: AI lahenduste loomine Azure AI Foundryga](./02.AzureAIFoundryIntegration.md)
-**Fookus**: Arenenud promptide insenertehnika, andmete integreerimine ja pilveühendus
+### [2: Tehisintellektilahenduste loomine Azure AI Foundryga](./02.AzureAIFoundryIntegration.md)
+**Fookus**: Täiustatud viipade koostamine, andmete integreerimine ja pilveühendus
 
-**Põhiteemad**: Promptide insenertehnika • Andmete integreerimine • Azure töövood • Tulemuste optimeerimine • Jälgimine
+**Põhiteemad**: Viipade koostamine • Andmete integreerimine • Azure'i töövood • Jõudluse optimeerimine • Seire
 
-**Näide**: [Chainlit RAG rakendus](./samples/04/README.md)
+**Näidis**: [Chainliti RAG-rakendus](./samples/04/README.md)
 
-**Kestus**: 2-3 tundi | **Tase**: Kesktase
+**Kestus**: 2–3 tundi | **Tase**: Kesktase
 
 ---
 
 ### [3: Avatud lähtekoodiga mudelid Foundry Localis](./03.OpenSourceModels.md)
-**Fookus**: Hugging Face integratsioon, BYOM strateegiad ja kogukonna mudelid
+**Fookus**: Hugging Face'i integratsioon, BYOM-strateegiad ja kogukonna mudelid
 
-**Põhiteemad**: HuggingFace integratsioon • Too-enda-mudel (BYOM) • Mudeliteesmaspäevade teadmised • Kogukonna panused • Mudelivalik
+**Põhiteemad**: Hugging Face'i integratsioon • Oma mudeli kasutamine • Model Mondaysi ülevaated • Kogukonna panused • Mudeli valimine
 
-**Näide**: [Mitmeagendi orkestreerimine](./samples/05/README.md)
+**Näidis**: [Mitme agendi orkestreerimine](./samples/05/README.md)
 
-**Kestus**: 2-3 tundi | **Tase**: Kesktase
-
----
-
-### [4: Tippmudelite uurimine](./04.CuttingEdgeModels.md)
-**Fookus**: LLMid vs SLMid, EdgeAI rakendused ja arenenud demo näited
-
-**Põhiteemad**: Mudelite võrdlus • Serva- vs pilvepõhine järeldus • Phi + ONNX Runtime • Chainlit RAG rakendus • WebGPU optimeerimine
-
-**Näide**: [Mudelitööriistade marsruuter](./samples/06/README.md)
-
-**Kestus**: 3-4 tundi | **Tase**: Edasijõudnud
+**Kestus**: 2–3 tundi | **Tase**: Kesktase
 
 ---
 
-### [5: Kiire AI-agentide loomine](./05.AIPoweredAgents.md)
-**Fookus**: Agendi arhitektuurid, süsteemipromptid, maandamine ja orkestreerimine
+### [4: Uute tippmudelite uurimine](./04.CuttingEdgeModels.md)
+**Fookus**: LLM-id vs. SLM-id, EdgeAI rakendamine ja täiustatud demod
 
-**Põhiteemad**: Agendi disainimustrid • Süsteemipromptide insenertehnika • Maandamistehnikad • Mitmeagendi süsteemid • Tootmisse viimine
+**Põhiteemad**: Mudelite võrdlemine • Servtöötlus vs. pilvejäreldused • Phi + ONNX Runtime • Chainliti RAG-rakendus • WebGPU optimeerimine
 
-**Näited**: [Mitmeagendi orkestreerimine](./samples/05/README.md) • [Täiustatud mitmeagendi süsteem](./samples/09/README.md)
+**Näidis**: [Mudelite kui tööriistade ruuter](./samples/06/README.md)
 
-**Kestus**: 3-4 tundi | **Tase**: Edasijõudnud
-
----
-
-### [6: Foundry Local - mudelid tööriistadena](./06.ModelsAsTools.md)
-**Fookus**: Modulaarsetel AI lahendustel, ettevõtte skaleerimisel ja tootmismustritel
-
-**Põhiteemad**: Mudelid tööriistadena • Seadmel juurutamine • SDK/API integratsioon • Ettevõtte arhitektuurid • Skaleerimisstrateegiad
-
-**Näited**: [Mudelitööriistade marsruuter](./samples/06/README.md) • [Foundry tööriistade raamistik](./samples/10/README.md)
-
-**Kestus**: 3-4 tundi | **Tase**: Ekspert
+**Kestus**: 3–4 tundi | **Tase**: Edasijõudnu
 
 ---
 
-### [7: Otsene API integratsiooni mustrid](./samples/07/README.md)
-**Fookus**: Puhtalt REST API integratsioon ilma SDK-de sõltuvusteta maksimaalse kontrolli saavutamiseks
+### [5: Tehisintellektil põhinevate agentide kiire loomine](./05.AIPoweredAgents.md)
+**Fookus**: Agentide arhitektuurid, süsteemiviibad, maandamine ja orkestreerimine
 
-**Põhiteemad**: HTTP kliendi implementeerimine • Kohandatud autentimine • Mudeli tervise jälgimine • Voogedastuse vastused • Tootmises vigade käitlemine
+**Põhiteemad**: Agentide kujundusmustrid • Süsteemiviipade koostamine • Maandamistehnikad • Mitme agendiga süsteemid • Tootmiskeskkonda juurutamine
 
-**Näide**: [Otsene API klient](./samples/07/README.md)
+**Näidis**: [Mitme agendi orkestreerimine](./samples/05/README.md) • [Täiustatud mitme agendiga süsteem](./samples/09/README.md)
 
-**Kestus**: 2-3 tundi | **Tase**: Kesktase
-
----
-
-### [8: Windows 11 natiivse vestlusrakenduse loomine](./samples/08/README.md)
-**Fookus**: Kaasaegsete natiivsete vestlusrakenduste loomine Foundry Locali integreerimisega
-
-**Põhiteemad**: Elektroon arendus • Fluent Designi süsteem • Natiivne Windowsi integreerimine • Reaalaegne voogedastus • Vestluse liidese disain
-
-**Näide**: [Windows 11 vestlusrakendus](./samples/08/README.md)
-
-**Kestus**: 3-4 tundi | **Tase**: Edasijõudnud
+**Kestus**: 3–4 tundi | **Tase**: Edasijõudnu
 
 ---
 
-### [9: Täiustatud mitmeagendi orkestreerimine](./samples/09/README.md)
-**Fookus**: Peenetundeline agentide koordineerimine, spetsialiseerunud ülesannete jagamine ja koostöö AI töövood
+### [6: Foundry Local – mudelid tööriistadena](./06.ModelsAsTools.md)
+**Fookus**: Modulaarsed tehisintellektilahendused, ettevõttetasemel skaleerimine ja tootmismustrid
 
-**Põhiteemad**: Intelligente agentide koordineerimine • Funktsioonikutsumise mustrid • Agendidevaheline suhtlus • Töövoo orkestreerimine • Kvaliteedi tagamise mehhanismid
+**Põhiteemad**: Mudelid tööriistadena • Seadmes juurutamine • SDK/API integreerimine • Ettevõtte arhitektuurid • Skaleerimisstrateegiad
 
-**Näide**: [Täiustatud mitmeagendi süsteem](./samples/09/README.md)
+**Näidis**: [Mudelite kui tööriistade ruuter](./samples/06/README.md) • [Foundry Toolsi raamistik](./samples/10/README.md)
 
-**Kestus**: 4-5 tundi | **Tase**: Ekspert
+**Kestus**: 3–4 tundi | **Tase**: Ekspert
 
 ---
 
-### [10: Foundry Local kui tööriistade raamistik](./samples/10/README.md)
+### [7: Otsese API integreerimise mustrid](./samples/07/README.md)
+**Fookus**: Täielikult REST API-põhine integreerimine ilma SDK-sõltuvusteta, et tagada maksimaalne kontroll
+
+**Põhiteemad**: HTTP-kliendi rakendamine • Kohandatud autentimine • Mudelite seisundi jälgimine • Voogvastused • Tootmiskeskkonna veakäsitlus
+
+**Näidis**: [Otsene API-klient](./samples/07/README.md)
+
+**Kestus**: 2–3 tundi | **Tase**: Kesktase
+
+---
+
+### [8: Windows 11 algupärane vestlusrakendus](./samples/08/README.md)
+**Fookus**: Kaasaegsete algupäraste vestlusrakenduste loomine Foundry Locali integratsiooniga
+
+**Põhiteemad**: Electroni arendus • Fluent Design System • Windowsi algupärane integratsioon • Reaalajas voogedastus • Vestlusliidese kujundus
+
+**Näidis**: [Windows 11 vestlusrakendus](./samples/08/README.md)
+
+**Kestus**: 3–4 tundi | **Tase**: Edasijõudnu
+
+---
+
+### [9: Täiustatud mitme agendi orkestreerimine](./samples/09/README.md)
+**Fookus**: Keerukas agentide koordineerimine, eriülesannete delegeerimine ja koostööl põhinevad tehisintellekti töövood
+
+**Põhiteemad**: Agentide nutikas koordineerimine • Funktsioonide väljakutsumise mustrid • Agentidevaheline suhtlus • Töövoogude orkestreerimine • Kvaliteedi tagamise mehhanismid
+
+**Näidis**: [Täiustatud mitme agendiga süsteem](./samples/09/README.md)
+
+**Kestus**: 4–5 tundi | **Tase**: Ekspert
+
+---
+
+### [10: Foundry Local tööriistade raamistikuna](./samples/10/README.md)
 **Fookus**: Tööriistakeskne arhitektuur Foundry Locali integreerimiseks olemasolevatesse rakendustesse ja raamistikesse
 
-**Põhiteemad**: LangChain integratsioon • Semantiline Kernel funktsioonid • REST API raamistikud • CLI tööriistad • Jupyter integratsioon • Tootmis juurutuse mustrid
+**Põhiteemad**: LangChaini integratsioon • Semantic Kerneli funktsioonid • REST API raamistikud • CLI-tööriistad • Jupyteri integratsioon • Tootmiskeskkonda juurutamise mustrid
 
-**Näide**: [Foundry tööriistade raamistik](./samples/10/README.md)
+**Näidis**: [Foundry Toolsi raamistik](./samples/10/README.md)
 
-**Kestus**: 4-5 tundi | **Tase**: Ekspert
+**Kestus**: 4–5 tundi | **Tase**: Ekspert
 
 ## Eeltingimused
 
+Foundry Local määrab vaikimisi dünaamilise pordi. V2
+SDK-d kasutavad Pythoni näidised käivitavad valikulise HTTP-teenuse ja loevad selle URL-i väärtusest `manager.urls`; välised
+kliendid võivad vajada pordi numbrit, mida näitab `foundry server status`.
+
 ### Süsteeminõuded
 - **Operatsioonisüsteem**: Windows 11 (22H2 või uuem)
-- **Mälu**: 16GB RAM (32GB soovitatav suuremate mudelite jaoks)
-- **Salvestusruum**: 50GB vaba ruumi mudeli vahemäluks
-- **Riistvara**: Soovitatav NPU-toega seade (Copilot+ PC), GPU valikuline
-- **Võrk**: Kiire internet esialgseks mudelite allalaadimiseks
+- **Mälu**: 16 GB RAM-i (Suuremate mudelite jaoks on soovitatav 32 GB)
+- **Salvestusruum**: 50 GB vaba ruumi mudelite vahemällu salvestamiseks
+- **Riistvara**: Soovitatav on NPU-ga seade (Copilot+ PC), GPU on valikuline
+- **Võrk**: Mudelid tuleb esialgu alla laadida kiire internetiühenduse kaudu
 
 ### Arenduskeskkond
-
-- Visual Studio Code koos AI tööriistakomplektiga laiendusega
-- Python 3.10+ ja pip
+- Visual Studio Code koos AI Toolkit laiendusega
+- Python 3.11–3.13 ja pip (ühildub jagatud faili Module08 nõuetega)
 - Git versioonihalduseks
 - PowerShell või käsuviip
-- Azure CLI (pilveintegratsiooni jaoks valikuline)
+- Azure CLI (valikuline pilveintegratsiooni jaoks)
 
-### Teadmiste eeltingimused
-- AI/ML kontseptsioonide põhitõdede mõistmine
-- Käsurea tutvumine
-- Python programmeerimise alused
+### Eelteadmised
+- Tehisintellekti põhialuste mõistmine/Masinõppe (ML) kontseptsioonid
+- Käsurea kasutamise oskus
+- Pythoni programmeerimise alused
 - REST API kontseptsioonid
-- Põhilised teadmised käsuandmisest ja mudelite ennustusest
+- Viipade koostamise ja mudelite järelduste tegemise põhiteadmised
 
 ## Mooduli ajakava
 
-**Kokku hinnatud aeg**: 30-38 tundi
+**Sektsioonide hinnanguline kogukestus**: 28–38 tundi kõigi kümne sektsiooni hinnanguid liites. Mitmes sektsioonis kasutatakse samu näidiseid, seega ei näita see summa iga ainulaadse näidise ühekordseks läbimiseks kuluvat aega.
 
-| Sessioon | Fookusala | Näited | Aeg | Komplekssus |
+| Sessioon | Fookusvaldkond | Näidised | Aeg | Keerukus |
 |---------|------------|---------|------|------------|
-|  1 | Seadistamine & Alused | 01, 02, 03 | 2-3 tundi | Algaja |
-|  2 | AI lahendused | 04 | 2-3 tundi | Kesktase |
-|  3 | Avatud lähtekood | 05 | 2-3 tundi | Kesktase |
-|  4 | Täiustatud mudelid | 06 | 3-4 tundi | Edasijõudnu |
-|  5 | AI agendid | 05, 09 | 3-4 tundi | Edasijõudnu |
-|  6 | Ettevõtte tööriistad | 06, 10 | 3-4 tundi | Ekspert |
-|  7 | Otsene API integratsioon | 07 | 2-3 tundi | Kesktase |
-|  8 | Windows 11 juturakendus | 08 | 3-4 tundi | Edasijõudnu |
-|  9 | Täiustatud mitmeagendi süsteem | 09 | 4-5 tundi | Ekspert |
-| 10 | Tööriistade raamistik | 10 | 4-5 tundi | Ekspert |
+|  1 | Seadistamine ja põhialused | 01, 02, 03 | 2–3 tundi | Algaja |
+|  2 | Tehisintellektilahendused | 04 | 2–3 tundi | Kesktase |
+|  3 | Avatud lähtekood | 05 | 2–3 tundi | Kesktase |
+|  4 | Täiustatud mudelid | 06 | 3–4 tundi | Edasijõudnu |
+|  5 | Tehisintellekti agendid | 05, 09 | 3–4 tundi | Edasijõudnu |
+|  6 | Ettevõttetööriistad | 06, 10 | 3–4 tundi | Ekspert |
+|  7 | Otsene API integreerimine | 07 | 2–3 tundi | Kesktase |
+|  8 | Windows 11 vestlusrakendus | 08 | 3–4 tundi | Edasijõudnu |
+|  9 | Täiustatud mitme agendiga süsteem | 09 | 4–5 tundi | Ekspert |
+| 10 | Tööriistade raamistik | 10 | 4–5 tundi | Ekspert |
 
-## Peamised ressursid
+## Põhiressursid
 
 **Ametlik dokumentatsioon:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Lähtekood ja ametlikud näited
-- [Azure AI Foundry dokumentatsioon](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Täielik seadistus- ja kasutusjuhend
-- [Model Mondays seeria](https://aka.ms/model-mondays) - Igapäevased mudelite tutvustused ja õpetused
+- [Microsoft Foundry Locali GitHub](https://github.com/microsoft/Foundry-Local) – lähtekood ja ametlikud näidised
+- [Azure AI Foundry dokumentatsioon](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) – täielik seadistus- ja kasutusjuhend
+- [Model Mondaysi sari](https://aka.ms/model-mondays) – iganädalased mudelite tutvustused ja õpetused
 
-**Kogukond & Tugi:**
-- [Foundry Local arutelud](https://github.com/microsoft/Foundry-Local/discussions) - Kogukonna K&V ning funktsioonisoovid
-- [Microsoft AI arendajate kogukond](https://techcommunity.microsoft.com/category/artificialintelligence) - Viimased uudised ja parimad praktikad
+**Kogukond ja tugi:**
+- [Foundry Locali arutelud](https://github.com/microsoft/Foundry-Local/discussions) – kogukonna küsimused ja vastused ning funktsioonitaotlused
+- [Microsofti tehisintellekti arendajate kogukond](https://techcommunity.microsoft.com/category/artificialintelligence) – värskeimad uudised ja head tavad
 
 ## Õpitulemused
 
-Pärast selle mooduli lõpetamist oskad sa:
+Pärast mooduli läbimist oskad:
 
-### Tehniline oskus
-- **Paigalda ja halda**: Foundry Local paigaldusi nii arendus- kui ka tootmiskeskkondades
-- **Integreeri mudeleid**: Töötada sujuvalt erinevate Microsofti, Hugging Face’i ja kogukonna mudelitega
-- **Arenda rakendusi**: Loo tootmiskõlblikke AI rakendusi keerukate funktsioonide ja optimeeringutega
-- **Arenda agente**: Rakenda keerukaid AI agente koos taustteadmiste, järelduste ja tööriistade integratsiooniga
+### Tehnilised oskused
+- **Juurutada ja hallata**: Foundry Locali paigaldusi arendus- ja tootmiskeskkondades
+- **Integreerida mudeleid**: Kasutada sujuvalt eri mudeliperesid Microsoftilt, Hugging Face'ilt ja kogukonnast
+- **Luua rakendusi**: Luua tootmisvalmis tehisintellektirakendusi täiustatud funktsioonide ja optimeeringutega
+- **Arendada agente**: Rakendada keerukaid tehisintellekti agente maandamise, arutlusvõime ja tööriistade integreerimisega
 
-### Strateegiline mõistmine
-- **Arhitektuurilised otsused**: Tee teadlikke valikuid lokaalse vs pilvepõhise juurutuse vahel
-- **Jõudluse optimeerimine**: Optimeeri ennustusprotsessi jõudlust erinevatel riistvarasätetel
-- **Ettevõtte skaala**: Kujunda rakendused, mis skaleeruvad lokaalsetest prototüüpidest ettevõttetasemele
-- **Privaatsus ja turvalisus**: Rakenda privaatsust säilitavaid AI lahendusi lokaalse ennustamisega
+### Strateegiline arusaam
+- **Arhitektuuriotsused**: Teha põhjendatud valikuid kohaliku ja pilvepõhise juurutamise vahel
+- **Jõudluse optimeerimine**: Optimeerida järelduste tegemise jõudlust eri riistvarakonfiguratsioonides
+- **Ettevõttetasemel skaleerimine**: Kavandada rakendusi, mis skaleeruvad kohalikest prototüüpidest ettevõttetaseme juurutusteni
+- **Privaatsus ja turvalisus**: Rakendada privaatsust säilitavaid tehisintellektilahendusi kohalike järeldustega
 
 ### Innovatsioonivõimekus
-- **Kiire prototüüpimine**: Ehita ja testi kiiresti AI rakenduste kontseptsioone kõigis 10 näidismustris
-- **Kogukonna integratsioon**: Kasuta avatud lähtekoodiga mudeleid ja panusta ökosüsteemi
-- **Täpsemad mustrid**: Rakenda tipptasemel AI mustreid, sealhulgas RAG, agente ja tööriistade integratsiooni
-- **Raamistiku valdamine**: Eksperditase integratsioon LangChaini, Semantic Kernel’i, Chainliti ja Electroniga
-- **Tootmisse juurutamine**: Juuruta skaleeritavaid AI lahendusi lokaalsetest prototüüpidest ettevõttesüsteemideni
-- **Tulevikuks valmis arendus**: Loo rakendusi, mis on valmis uusimate AI tehnoloogiate ja mustrite jaoks
+- **Kiire prototüüpimine**: Luua ja katsetada kiiresti tehisintellektirakenduste ideid kõigi 10 näidismustri põhjal
+- **Kogukonnaga lõimumine**: Kasutada avatud lähtekoodiga mudeleid ja anda oma panus ökosüsteemi
+- **Täiustatud mustrid**: Rakendada tipptasemel tehisintellektimustreid, sealhulgas RAG-i, agente ja tööriistade integreerimist
+- **Raamistike valdamine**: Eksperditasemel integreerimine LangChaini, Semantic Kerneli, Chainliti ja Electroniga
+- **Tootmiskeskkonda juurutamine**: Juurutada skaleeritavaid tehisintellektilahendusi kohalikest prototüüpidest ettevõttesüsteemideni
+- **Tulevikukindel arendus**: Luua rakendusi, mis on valmis uute tehisintellektitehnoloogiate ja -mustrite kasutuselevõtuks
 
 ## Alustamine
 
-1. **Keskkonna seadistamine**: Veendu, et on olemas Windows 11 soovitatud riistvaraga (vt eeltingimusi)
-2. **Installi Foundry Local**: Järgi sessiooni 1 juhiseid paigalduseks ja seadistuseks
-3. **Käivita näidis 01**: Alusta põhilise REST API integratsiooniga setup’i kontrollimiseks
-4. **Edasi näidistega**: Läbi kõik näited 01-10 põhjalikuks oskuste omandamiseks
+1. **Keskkonna seadistamine**: Veendu, et kasutad Windows 11 ja soovitatud riistvara (vaata eeltingimusi)
+2. **Foundry Locali paigaldamine**: Järgi sessiooni 1 täielikke paigaldus- ja konfigureerimisjuhiseid
+3. **Käivita näidis 01**: Alusta REST API põhiintegratsioonist, et seadistust kontrollida
+4. **Läbi näidised järjest**: Põhjalike oskuste omandamiseks läbi näidised 01–10
 
 ## Edu mõõdikud
 
-Jälgi oma edenemist kõigi 10 põhjalikult läbi töötatud näidise kaudu:
+Jälgi oma edenemist kõigi 10 põhjaliku näidise läbimisel:
 
-### Põhitaseme näited (01-03)
-- [ ] Edukas Foundry Local paigaldus ja seadistus
-- [ ] Täielik REST API integratsioon (näidis 01)
-- [ ] OpenAI SDK ühilduvuse rakendamine (näidis 02)
-- [ ] Mudeli avastamine ja võrdlus (näidis 03)
+### Algtase (Näidised 01–03)
+- [ ] Paigalda ja konfigureeri Foundry Local edukalt
+- [ ] Lõpeta REST API integreerimine (Näidis 01)
+- [ ] Rakenda OpenAI SDK ühilduvus (Näidis 02)
+- [ ] Avasta mudeleid ja tee võrdluskatsetusi (Näidis 03)
 
-### Rakendusetase (04-06)
-- [ ] Juhi ja käivita vähemalt 4 erinevat mudeliperet
-- [ ] Loo funktsionaalne RAG vestlusrakendus (näidis 04)
-- [ ] Loo mitmeagendi orkestreerimissüsteem (näidis 05)
-- [ ] Rakenda intelligentne mudelite marsruutimine (näidis 06)
+### Rakenduste tase (Näidised 04–06)
+- [ ] Juuruta ja käivita vähemalt 4 eri mudeliperet
+- [ ] Loo toimiv RAG-vestlusrakendus (Näidis 04)
+- [ ] Loo mitme agendi orkestreerimissüsteem (Näidis 05)
+- [ ] Rakenda nutikat mudelite suunamist (Näidis 06)
 
-### Täiustatud integratsioonitase (07-10)
-- [ ] Loo tootmiskõlblik API klient (näidis 07)
-- [ ] Arenda Windows 11 natiivne juturakendus (näidis 08)
-- [ ] Rakenda täiustatud mitmeagendi süsteem (näidis 09)
-- [ ] Loo põhjalik tööriistade raamistik (näidis 10)
+### Täiustatud integratsiooni tase (Näidised 07–10)
+- [ ] Loo tootmisvalmis API-klient (Näidis 07)
+- [ ] Arenda Windows 11 algupärane vestlusrakendus (Näidis 08)
+- [ ] Rakenda täiustatud mitme agendiga süsteem (Näidis 09)
+- [ ] Loo terviklik tööriistade raamistik (Näidis 10)
 
-### Oskuse märgid
-- [ ] Käivita edukalt kõik 10 näidist ilma vigadeta
-- [ ] Kohanda vähemalt 3 näidet spetsiifilisteks kasutusjuhtudeks
-- [ ] Juuruta 2+ näidist tootmislaadsetes keskkondades
-- [ ] Panusta näidiskoodi täiustustesse või laiendustesse
-- [ ] Integreeri Foundry Local mustreid isiklikes/professionaalsetes projektides
+### Oskuste valdamise näitajad
+- [ ] Käivita edukalt ja vigadeta kõik 10 näidist
+- [ ] Kohanda vähemalt 3 näidist konkreetseteks kasutusjuhtudeks
+- [ ] Juuruta vähemalt 2 näidist tootmiskeskkonna sarnastes keskkondades
+- [ ] Täienda näidiskoodi või panusta sellesse
+- [ ] Integreeri Foundry Locali mustrid oma isiklikesse/ja tööalastesse projektidesse
 
-## Kiire stardi juhend - kõik 10 näidet
+## Kiirjuhend – kõik 10 näidist
 
-### Keskkonna seadistamine (nõutav kõigi näidiste jaoks)
+### Keskkonna seadistamine (Nõutav kõigi näidiste jaoks)
 
 ```powershell
-# 1. Klooni ja liigu kataloogi Module08
+# 1. Clone and navigate to Module08
 cd Module08
 
-# 2. Loo Python virtuaalne keskkond
+# 2. Create Python virtual environment
 py -m venv .venv
 .\.venv\Scripts\activate
 
-# 3. Paigalda põhisisendid
+# 3. Install base dependencies
 pip install -r requirements.txt
 
-# 4. Paigalda Foundry Local (kui pole veel paigaldatud)
+# 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Kontrolli Foundry Local paigaldust
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Põhinäited (01-06)
+### Põhialuste näidised (01-06)
 
-**Näidis 01: REST Chat kiire käivitus**
+**Näidis 01: REST-vestluse kiirjuhend**
 ```powershell
-# Käivita Foundry Local teenus
-foundry model run phi-4-mini
-
-# Käivita REST vestluse demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Näidis 02: OpenAI SDK integratsioon**
+**Näidis 02: OpenAI SDK integreerimine**
 ```powershell
-# Veenduge, et mudel töötab
-foundry status
-
-# Käivitage SDK demo
+# Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Näidis 03: Mudeli avastamine ja võrdlus**
+**Näidis 03: Mudelite avastamine ja võrdluskatsetused**
 ```powershell
-# Käivita ulatuslik mudelitestimine
+# Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
-# Või käivita üksikud komponendid
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+# Or run individual components
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Näidis 04: Chainlit RAG rakendus**
+**Näidis 04: Chainliti RAG-rakendus**
 ```powershell
-# Paigalda Chainlit sõltuvused
-pip install chainlit langchain chromadb
-
-# Käivita RAG vestlusrakendus
+# Start RAG chat application
 chainlit run samples/04/app.py -w
-# Avab brauseri aadressil http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
-**Näidis 05: Mitmeagendi orkestreerimine**
+**Näidis 05: Mitme agendi orkestreerimine**
 ```powershell
-# Käivita agendi koordinaatori demo
+# Run agent coordinator demo
 python -m samples.05.agents.coordinator
 
-# Käivita spetsiifiliste agendinäidete näited
+# Run specific agent examples
 python samples/05/examples/specialists_demo.py
 ```
 
-**Näidis 06: Mudelid-tööriistadena marsruutimine**
+**Näidis 06: Mudelite kui tööriistade ruuter**
 ```powershell
-# Konfigureeri keskkond
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
-# Käivita intelligentne ruuter
+# Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Täiustatud integratsiooninäited (07-10)
+### Täiustatud integratsiooni näidised (07-10)
 
-**Näidis 07: Otsene API klient**
+**Näidis 07: Otsene API-klient**
 ```powershell
-# Navigeeri näidiskausta
+# Navigate to sample directory
 cd samples/07
 
-# Paigalda täiendavad sõltuvused
+# Install additional dependencies
 pip install -r requirements.txt
 
-# Käivita põhilised API näited
+# Run basic API examples
 python examples/basic_usage.py
 
-# Proovi voogedastatud vastuseid
+# Try streaming responses
 python examples/streaming.py
 
-# Testi tootmismustreid
+# Test production patterns
 python examples/production.py
 ```
 
-**Näidis 08: Windows 11 juturakendus**
+**Näidis 08: Windows 11 vestlusrakendus**
 ```powershell
-# Liigu näidiskataloogi
+# Navigate to sample directory
 cd samples/08
 
-# Paigalda Node.js sõltuvused
+# Install Node.js dependencies
 npm install
 
-# Käivita Electroni rakendus
+# Start Electron application
 npm start
 
-# Või ehita tootmiseks
+# Or build for production
 npm run build
 ```
 
-**Näidis 09: Täiustatud mitmeagendi süsteem**
+**Näidis 09: Täiustatud mitme agendiga süsteem**
 ```powershell
-# Liikuge proovikausta
+# Navigate to sample directory
 cd samples/09
 
-# Paigaldage agendi süsteemi sõltuvused
+# Install agent system dependencies
 pip install -r requirements.txt
 
-# Käivitage põhiline koordineerimise näide
+# Run basic coordination example
 python examples/basic_coordination.py
 
-# Proovige keerukat töövoogu
+# Try complex workflow
 python examples/complex_workflow.py
 
-# Interaktiivne agendi demonstratsioon
+# Interactive agent demo
 python examples/interactive_demo.py
 ```
 
-**Näidis 10: Foundry tööriistade raamistik**
+**Näidis 10: Foundry Toolsi raamistik**
 ```powershell
-# Liigu proovidirektoriumi
+# Navigate to sample directory
 cd samples/10
 
-# Paigalda raamistikusõltuvused
+# Install framework dependencies
 pip install -r requirements.txt
 
-# Käivita põhivahendite demo
+# Run basic tools demo
 python examples/basic_tools.py
 
-# Käivita REST API server
+# Start REST API server
 python examples/rest_api_server.py
-# API saadaval aadressil http://localhost:8080
+# API available at http://localhost:8080
 
-# Proovi käsurea rakendust
+# Try CLI application
 python examples/cli_application.py --help
 
-# Käivita Jupyteri märkmik
+# Launch Jupyter notebook
 jupyter notebook examples/jupyter_notebook.ipynb
 
-# Testi LangChaini integratsiooni
+# Test LangChain integration
 python examples/langchain_demo.py
 ```
 
 ### Levinud probleemide tõrkeotsing
 
-**Foundry Local ühenduse vead**
+**Foundry Locali ühenduse vead**
 ```powershell
-# Kontrolli teenuse olekut
-foundry status
+# Check service status
+foundry model ls
 
-# Taaskäivita vajadusel
+# Restart if needed
 foundry restart
 
-# Kontrolli lõpp-punkti kättesaadavust
-curl http://localhost:5273/v1/models
+# Verify endpoint accessibility
+curl http://localhost:<port>/v1/models
 ```
 
-**Mudelite laadimise probleemid**
+**Mudeli laadimise probleemid**
 ```powershell
-# Kontrolli saadaolevaid mudeleid
-foundry model list --cached
-
-# Laadi puuduvad mudelid alla
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Vajadusel sundlaadi uuesti
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Sõltuvusprobleemid**
 ```powershell
-# Uuenda pipi ja paigalda uuesti
+# Upgrade pip and reinstall
 python -m pip install --upgrade pip
 pip install -r requirements.txt --force-reinstall
 
-# Node.js näidete jaoks
+# For Node.js samples
 npm cache clean --force
 npm install
 ```
 
 ## Kokkuvõte
 
-
-See moodul esindab serva-AI arenduse tipptaset, ühendades Microsofti ettevõtetele mõeldud tööriistad avatud lähtekoodiga ökosüsteemi paindlikkuse ja innovatsiooniga. Õppides põhjalikult Foundry Locali kõiki 10 näidist, asetute AI rakenduste arenduse esiritta.
+See moodul esindab servtehisintellekti arenduse tipptaset, ühendades Microsofti ettevõtetele mõeldud tööriistad avatud lähtekoodiga ökosüsteemi paindlikkuse ja uuenduslikkusega. Õppides põhjalikult tundma Foundry Localit kõigi 10 põhjaliku näite kaudu, oled tehisintellekti rakenduste arenduse esirinnas.
 
 **Täielik õpitee:**
-- **Alused** (näidised 01-03): API integratsioon ja mudelite haldamine
-- **Rakendused** (näidised 04-06): RAG, agendid ja intelligentne marsruutimine
-- **Täiustatud** (näidised 07-10): Tootmise raamistikud ja ettevõtte integratsioon
+- **Alused** (Näited 01–03): API-integratsioon ja mudelite haldus
+- **Rakendused** (Näited 04–06): RAG, agendid ja intelligentne marsruutimine 
+- **Edasijõudnutele** (Näited 07–10): tootmisraamistikud ja ettevõtteintegratsioon
 
-Azure OpenAI integratsiooni jaoks (seanss 2) vaadake üksikute näidiste README-faile, kus on toodud vajalikud keskkonnamuutujad ja API versiooni sätted.
+Azure OpenAI integratsiooni kohta (2. sessioon), vaata nõutavate keskkonnamuutujate ja API versiooni sätete kohta iga näite README-faile.
 
 ---
 

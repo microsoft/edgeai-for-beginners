@@ -2,19 +2,19 @@
 
 ## İçindekiler
 
-- [Ön Koşullar](../../../../Workshop/notebooks)
-- [İlk Kurulum](../../../../Workshop/notebooks)
-- [Oturum 04: Model Karşılaştırması](../../../../Workshop/notebooks)
-- [Oturum 05: Çoklu Ajan Orkestratörü](../../../../Workshop/notebooks)
-- [Oturum 06: Niyet Tabanlı Model Yönlendirme](../../../../Workshop/notebooks)
-- [Ortam Değişkenleri](../../../../Workshop/notebooks)
-- [Ortak Komutlar](../../../../Workshop/notebooks)
+- [Ön koşullar](#prerequisites)
+- [İlk Kurulum](#initial-setup)
+- [Oturum 04: Modelleri Karşılaştırma](#session-04-model-comparison)
+- [Oturum 05: Çoklu Aracı Orkestratörü](#session-05-multi-agent-orchestrator)
+- [Oturum 06: Niyete Dayalı Model Yönlendirme](#session-06-intent-based-model-routing)
+- [Ortam Değişkenleri](#environment-variables)
+- [Sık Kullanılan Komutlar](#common-commands)
 
 ---
 
-## Ön Koşullar
+## Ön koşullar
 
-### 1. Foundry Local'ı Yükleyin
+### 1. Foundry Local'ı Yükleme
 
 **Windows:**
 ```bash
@@ -27,12 +27,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Kurulumu Doğrula:**
+**Yüklemeyi Doğrulama:**
 ```bash
 foundry --version
 ```
 
-### 2. Python Bağımlılıklarını Yükleyin
+### 2. Python Bağımlılıklarını Yükleme
 
 ```bash
 cd Workshop
@@ -41,94 +41,94 @@ pip install -r requirements.txt
 
 Ya da tek tek yükleyin:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
 ## İlk Kurulum
 
-### Foundry Local Servisini Başlatın
+### Foundry Local Hizmetini Başlatma
 
 **Herhangi bir not defterini çalıştırmadan önce gereklidir:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 Beklenen çıktı:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Modelleri İndirin ve Yükleyin
+### Modelleri İndirme ve Yükleme
 
 Not defterleri varsayılan olarak şu modelleri kullanır:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Kurulumu Doğrula
+### Kurulumu Doğrulama
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Oturum 04: Model Karşılaştırması
+## Oturum 04: Modelleri Karşılaştırma
 
 ### Amaç
-Küçük Dil Modelleri (SLM) ile Büyük Dil Modelleri (LLM) arasındaki performansı karşılaştırın.
+Küçük Dil Modellerinin performansını karşılaştırma (SLM) ve Büyük Dil Modellerinin (LLM).
 
 ### Hızlı Kurulum
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### Not Defterini Çalıştırma
 
-1. **Açın** `session04_model_compare.ipynb` dosyasını VS Code veya Jupyter'de
+1. **Açın** `session04_model_compare.ipynb` VS Code veya Jupyter'da
 2. **Çekirdeği yeniden başlatın** (Kernel → Restart Kernel)
-3. **Tüm hücreleri sırayla çalıştırın**
+3. **Tüm hücreleri çalıştırın** sırayla
 
 ### Temel Yapılandırma
 
 **Varsayılan Modeller:**
-- **SLM:** `phi-4-mini` (~4GB RAM, daha hızlı)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, bellek optimizasyonlu)
+- **SLM:** `phi-4-mini` (~4 GB RAM, daha hızlı)
+- **LLM:** `qwen2.5-1.5b` (~3 GB RAM, bellek için optimize edilmiş)
 
 **Ortam Değişkenleri (isteğe bağlı):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### Beklenen Çıktı
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,7 +148,7 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### Özelleştirme
 
-**Farklı modeller kullanın:**
+**Farklı modeller kullanma:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
@@ -161,44 +161,44 @@ os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 
 ### Doğrulama Kontrol Listesi
 
-- [ ] Hücre 12 doğru modelleri gösteriyor (phi-4-mini, qwen2.5-3b)
-- [ ] Hücre 12 doğru uç noktayı gösteriyor (port 59959)
-- [ ] Hücre 16 tanılama geçiyor (✅ Servis çalışıyor)
-- [ ] Hücre 20 ön kontrol geçiyor (her iki model tamam)
-- [ ] Hücre 22 karşılaştırma gecikme değerleriyle tamamlanıyor
-- [ ] Hücre 24 doğrulama 🎉 TÜM KONTROLLER GEÇTİ! mesajını gösteriyor
+- [ ] 12. hücrede doğru modeller görünüyor (phi-4-mini, qwen2.5-1.5b)
+- [ ] 12. hücrede doğru uç nokta görünüyor (bağlantı noktası <port>)
+- [ ] 16. hücre tanılama denetimini geçiyor (✅ Hizmet çalışıyor)
+- [ ] 20. hücre uçuş öncesi denetimini geçiyor (her iki model de hazır)
+- [ ] 22. hücrede karşılaştırma gecikme değerleriyle tamamlanıyor
+- [ ] 24. hücre doğrulaması 🎉 TÜM DENETİMLER BAŞARILI gösteriyor!
 
-### Zaman Tahmini
+### Tahmini Süre
 - **İlk çalıştırma:** 5-10 dakika (model indirmeleri dahil)
 - **Sonraki çalıştırmalar:** 1-2 dakika
 
 ---
 
-## Oturum 05: Çoklu Ajan Orkestratörü
+## Oturum 05: Çoklu Aracı Orkestratörü
 
 ### Amaç
-Foundry Local SDK kullanarak çoklu ajan iş birliğini gösterin - ajanlar birlikte çalışarak daha rafine çıktılar üretir.
+Foundry Local SDK kullanarak çoklu aracı iş birliğini gösterir; aracılar birlikte çalışarak iyileştirilmiş çıktılar üretir.
 
 ### Hızlı Kurulum
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### Not Defterini Çalıştırma
 
 1. **Açın** `session05_agents_orchestrator.ipynb`
 2. **Çekirdeği yeniden başlatın**
-3. **Tüm hücreleri sırayla çalıştırın**
+3. **Tüm hücreleri çalıştırın** sırayla
 
 ### Temel Yapılandırma
 
-**Varsayılan Kurulum (Her İki Ajan İçin Aynı Model):**
+**Varsayılan Kurulum (Her İki Aracı İçin Aynı Model):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
@@ -239,16 +239,16 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
 Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 ```
 
-### Uzantılar
+### Genişletmeler
 
-**Daha fazla ajan ekleyin:**
+**Daha fazla aracı ekleme:**
 ```python
 critic = Agent(
     name='Critic',
@@ -270,45 +270,45 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Zaman Tahmini
+### Tahmini Süre
 - **İlk çalıştırma:** 3-5 dakika
-- **Sonraki çalıştırmalar:** Soru başına 1-2 dakika
+- **Sonraki çalıştırmalar:** soru başına 1-2 dakika
 
 ---
 
-## Oturum 06: Niyet Tabanlı Model Yönlendirme
+## Oturum 06: Niyete Dayalı Model Yönlendirme
 
 ### Amaç
-Tespit edilen niyete göre istemleri özel modellere akıllıca yönlendirin.
+Algılanan niyete göre istemleri uzmanlaşmış modellere akıllıca yönlendirme.
 
 ### Hızlı Kurulum
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Not:** Oturum 06 maksimum uyumluluk için varsayılan olarak CPU modellerini kullanır.
+**Not:** Oturum 06, en yüksek uyumluluk için varsayılan olarak CPU modellerini kullanır.
 
 ### Not Defterini Çalıştırma
 
 1. **Açın** `session06_models_router.ipynb`
 2. **Çekirdeği yeniden başlatın**
-3. **Tüm hücreleri sırayla çalıştırın**
+3. **Tüm hücreleri çalıştırın** sırayla
 
 ### Temel Yapılandırma
 
 **Varsayılan Katalog (CPU Modelleri):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Niyet Tespiti
+### Niyet Algılama
 
-Yönlendirici niyeti tespit etmek için regex desenlerini kullanır:
+Yönlendirici, niyeti algılamak için regex kalıpları kullanır:
 
-| Niyet | Örnek Desenler | Yönlendirildiği Model |
-|-------|-----------------|-----------------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Diğer her şey | phi-4-mini-cpu |
+| Niyet | Kalıp Örnekleri | Yönlendirilen Model |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Diğer her şey | qwen3-0.6b |
 
 ### Beklenen Çıktı
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### Özelleştirme
 
-**Özel niyet ekleyin:**
+**Özel niyet ekleme:**
 ```python
 import re
 
@@ -365,10 +365,10 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Token takibini etkinleştirin:**
+**Belirteç takibini etkinleştirme:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
@@ -376,21 +376,21 @@ os.environ['SHOW_USAGE'] = '1'
 
 ### GPU Modellerine Geçiş
 
-8GB+ VRAM'e sahipseniz:
+8 GB veya üzeri VRAM'iniz varsa:
 
-1. **Hücre #6**'da CPU kataloğunu yorum satırı yapın
-2. GPU kataloğunu yorum satırı olmaktan çıkarın
+1. içinde **Hücre #6**, CPU kataloğunu yorum satırına alın
+2. GPU kataloğunun yorumunu kaldırın
 3. GPU modellerini yükleyin:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Çekirdeği yeniden başlatın ve not defterini tekrar çalıştırın
+4. Çekirdeği yeniden başlatın ve not defterini yeniden çalıştırın
 
-### Zaman Tahmini
+### Tahmini Süre
 - **İlk çalıştırma:** 5-10 dakika (model yükleme)
-- **Sonraki çalıştırmalar:** Test başına 30-60 saniye
+- **Sonraki çalıştırmalar:** test başına 30-60 saniye
 
 ---
 
@@ -398,42 +398,42 @@ os.environ['SHOW_USAGE'] = '1'
 
 ### Genel Yapılandırma
 
-Jupyter/VS Code'u başlatmadan önce ayarlayın:
+Jupyter'ı başlatmadan önce ayarlayın/VS Code:
 
 **Windows (Komut İstemi):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### Not Defteri İçinde Yapılandırma
+### Not Defteri İçi Yapılandırma
 
-Herhangi bir not defterinin başında ayarlayın:
+Herhangi bir not defterinin başlangıcında ayarlayın:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,44 +447,44 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## Ortak Komutlar
+## Sık Kullanılan Komutlar
 
-### Servis Yönetimi
+### Hizmet Yönetimi
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### Model Yönetimi
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
@@ -494,16 +494,17 @@ foundry model info phi-4-mini
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -529,83 +530,83 @@ foundry device info
 
 ## En İyi Uygulamalar
 
-### Herhangi Bir Not Defterine Başlamadan Önce
+### Herhangi Bir Not Defterini Başlatmadan Önce
 
-1. **Servisin çalıştığını kontrol edin:**
+1. **Hizmetin çalıştığını kontrol edin:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Modellerin yüklü olduğunu doğrulayın:**
+2. **Modellerin yüklendiğini doğrulayın:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Not defteri çekirdeğini yeniden başlatın** eğer tekrar çalıştırıyorsanız
+3. **Not defteri çekirdeğini yeniden başlatın** yeniden çalıştırıyorsanız
 
-4. **Tüm çıktıları temizleyin** temiz bir çalışma için
+4. **Tüm çıktıları temizleyin** temiz bir çalıştırma için
 
 ### Kaynak Yönetimi
 
 1. **Varsayılan olarak CPU modellerini kullanın** uyumluluk için
-2. **GPU modellerine geçin** yalnızca 8GB+ VRAM'e sahipseniz
+2. **GPU modellerine geçin** yalnızca 8 GB veya üzeri VRAM'iniz varsa
 3. **Diğer GPU uygulamalarını kapatın** çalıştırmadan önce
-4. **Servisi açık tutun** not defteri oturumları arasında
-5. **Kaynak kullanımını izleyin** Görev Yöneticisi / nvidia-smi ile
+4. **Hizmeti çalışır durumda tutun** not defteri oturumları arasında
+5. **Kaynak kullanımını izleyin** Görev Yöneticisi ile / nvidia-smi
 
 ### Sorun Giderme
 
-1. **Önce her zaman servisi kontrol edin** kodu hata ayıklamadan önce
-2. **Çekirdeği yeniden başlatın** eğer eski yapılandırma görüyorsanız
+1. **Her zaman önce hizmeti kontrol edin** kod hatalarını ayıklamadan önce
+2. **Çekirdeği yeniden başlatın** eski yapılandırma görürseniz
 3. **Tanılama hücrelerini yeniden çalıştırın** herhangi bir değişiklikten sonra
-4. **Model adlarının eşleştiğini kontrol edin** yüklenenlerle
-5. **Uç nokta portunun eşleştiğini doğrulayın** servis durumu ile
+4. **Model adlarının** yüklenen modellerle eşleştiğini kontrol edin
+5. **Uç nokta bağlantı noktasının** hizmet durumuyla eşleştiğini doğrulayın
 
 ---
 
-## Hızlı Referans: Model Takma Adları
+## Hızlı Başvuru: Model Takma Adları
 
-### Yaygın Modeller
+### Sık Kullanılan Modeller
 
-| Takma Ad | Boyut | En İyi Kullanım Alanı | RAM/VRAM | Varyantlar |
-|----------|-------|-----------------------|----------|------------|
-| `phi-4-mini` | ~4B | Genel sohbet, özetleme | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Kod üretimi, yeniden düzenleme | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Genel görevler, verimli | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Hızlı, düşük kaynak | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Sınıflandırma, minimal kaynak | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Takma Ad | Boyut | En Uygun Kullanım | RAM/VRAM | Varyantlar |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Genel sohbet, özetleme | 4-6 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | Kod üretimi, yeniden düzenleme | 3-5 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Genel görevler, verimli | 3-4 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Hızlı, düşük kaynak kullanımı | 2-3 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Sınıflandırma, asgari kaynak kullanımı | 1-2 GB | `-cpu`, `-cuda-gpu` |
 
-### Varyant İsimlendirme
+### Varyant Adlandırması
 
-- **Temel isim** (ör. `phi-4-mini`): Donanımınıza en uygun varyantı otomatik seçer
-- **`-cpu`**: CPU için optimize edilmiş, her yerde çalışır
-- **`-cuda-gpu`**: NVIDIA GPU için optimize edilmiş, 8GB+ VRAM gerektirir
-- **`-npu`**: Qualcomm NPU için optimize edilmiş, NPU sürücüleri gerektirir
+- **Temel ad** (ör. `phi-4-mini`): Donanımınız için en iyi varyantı otomatik olarak seçer
+- **`-cpu`**: CPU için optimize edilmiştir, her yerde çalışır
+- **`-cuda-gpu`**: NVIDIA GPU için optimize edilmiştir, 8 GB veya üzeri VRAM gerektirir
+- **`-npu`**: Qualcomm NPU için optimize edilmiştir, NPU sürücüleri gerektirir
 
-**Öneri:** Temel isimleri (son ek olmadan) kullanın ve Foundry Local'ın en iyi varyantı otomatik seçmesine izin verin.
+**Öneri:** Temel adları kullanın (sonek olmadan) ve en iyi varyantı Foundry Local'ın otomatik olarak seçmesine izin verin.
 
 ---
 
 ## Başarı Göstergeleri
 
-Hazırsınız, eğer:
+Şunları gördüğünüzde hazırsınız:
 
-✅ `foundry service status` "çalışıyor" gösteriyor  
-✅ `foundry model ls` gerekli modellerinizi gösteriyor  
-✅ Servis doğru uç noktada erişilebilir  
-✅ Sağlık kontrolü 200 OK döndürüyor  
-✅ Not defteri tanılama hücreleri geçiyor  
-✅ Çıktıda bağlantı hatası yok  
+✅ `foundry server status` "running" gösteriyor
+✅ `foundry model list` gereken modellerinizi gösteriyor
+✅ Hizmete doğru uç noktadan erişilebiliyor
+✅ Sağlık denetimi 200 OK döndürüyor
+✅ Not defteri tanılama hücreleri başarılı
+✅ Çıktıda bağlantı hatası yok
 
 ---
 
 ## Yardım Alma
 
 ### Belgeler
-- **Ana Depo:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Referansı:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Sorun Giderme:** Bu dizindeki `troubleshooting.md` dosyasına bakın
+- **Ana Depo**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI Başvurusu**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Sorun Giderme**: Bakın `troubleshooting.md` bu dizinde
 
 ### GitHub Sorunları
 - https://github.com/microsoft/Foundry-Local/issues
@@ -613,10 +614,12 @@ Hazırsınız, eğer:
 
 ---
 
-**Son Güncelleme:** 8 Ekim 2025  
+**Son Güncelleme:** 8 Ekim 2025
 **Sürüm:** Atölye Not Defterleri 2.0
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

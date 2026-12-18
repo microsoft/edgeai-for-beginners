@@ -1,8 +1,8 @@
-# Module 08: Hands on With Microsoft Foundry Local - Complete Developer Toolkit
+# Module 08: Hands-on With Microsoft Foundry Local - Complete Developer Toolkit
 
 ## Overview
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) na di next level for edge AI development, e dey give developers strong tools to build, deploy, and scale AI apps for dia local area, and e still dey connect well with Azure AI Foundry. Dis module go show you everything about Foundry Local, from how to install am to how to develop advanced agents.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) na di next generation of edge AI development, e dey give developers powerful tools to build, deploy, and scale AI applications locally while e still dey integrate smoothly with Azure AI Foundry. This module cover Foundry Local well-well, from installation reach advanced agent development.
 
 **Key Technologies:**
 - Microsoft Foundry Local CLI and SDK
@@ -13,21 +13,21 @@
 
 ## Learning Objectives
 
-If you complete dis module, you go fit:
+When you finish this module, you go fit:
 
-- **Sabi Foundry Local well well**: Install, configure, and optimize am for Windows 11 development
-- **Deploy different models**: Run phi, qwen, deepseek, and GPT models for your local area with CLI commands
-- **Build production solutions**: Create AI apps with advanced prompt engineering and data integration
-- **Use open-source ecosystem**: Add Hugging Face models and community contributions
-- **Develop AI agents**: Build smart agents wey sabi grounding and orchestration
-- **Use enterprise patterns**: Create modular, scalable AI solutions for production deployment
+- **Master Foundry Local**: Install, configure, and optimize am for Windows 11 development
+- **Deploy Different Models**: Run phi, qwen, deepseek, and GPT models locally with CLI commands
+- **Build Production Solutions**: Create AI applications with advanced prompt engineering and data integration
+- **Use Open-Source Ecosystem**: Integrate Hugging Face models and contributions from the community
+- **Develop AI Agents**: Build intelligent agents wey get grounding and orchestration capabilities
+- **Use Enterprise Patterns**: Create modular, scalable AI solutions for production deployment
 
 ## Session Structure
 
-### [1: Getting Started with Foundry Local](./01.FoundryLocalSetup.md)
-**Focus**: How to install, set up CLI, deploy model, and optimize hardware
+### [1: Start With Foundry Local](./01.FoundryLocalSetup.md)
+**Focus**: Installation, CLI setup, model deployment, and hardware optimization
 
-**Key Topics**: Complete installation • CLI commands • Model caching • Hardware acceleration • Multi-model deployment
+**Main Topics**: Complete installation • CLI commands • Model caching • Hardware acceleration • Deploy multiple models
 
 **Sample**: [REST Chat Quickstart](./samples/01/README.md) • [OpenAI SDK Integration](./samples/02/README.md) • [Model Discovery & Benchmarking](./samples/03/README.md)
 
@@ -38,7 +38,7 @@ If you complete dis module, you go fit:
 ### [2: Build AI Solutions with Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
 **Focus**: Advanced prompt engineering, data integration, and cloud connectivity
 
-**Key Topics**: Prompt engineering • Data integration • Azure workflows • Performance optimization • Monitoring
+**Main Topics**: Prompt engineering • Data integration • Azure workflows • Performance optimization • Monitoring
 
 **Sample**: [Chainlit RAG Application](./samples/04/README.md)
 
@@ -46,10 +46,10 @@ If you complete dis module, you go fit:
 
 ---
 
-### [3: Open-Source Models Foundry Local](./03.OpenSourceModels.md)
+### [3: Open-Source Models for Foundry Local](./03.OpenSourceModels.md)
 **Focus**: Hugging Face integration, BYOM strategies, and community models
 
-**Key Topics**: HuggingFace integration • Bring-your-own-model • Model Mondays insights • Community contributions • Model selection
+**Main Topics**: HuggingFace integration • Bring-your-own-model • Model Mondays insights • Community contributions • Model selection
 
 **Sample**: [Multi-Agent Orchestration](./samples/05/README.md)
 
@@ -60,7 +60,7 @@ If you complete dis module, you go fit:
 ### [4: Explore Cutting-Edge Models](./04.CuttingEdgeModels.md)
 **Focus**: LLMs vs SLMs, EdgeAI implementation, and advanced demos
 
-**Key Topics**: Model comparison • Edge vs cloud inference • Phi + ONNX Runtime • Chainlit RAG app • WebGPU optimization
+**Main Topics**: Model comparison • Edge vs cloud inference • Phi + ONNX Runtime • Chainlit RAG app • WebGPU optimization
 
 **Sample**: [Models-as-Tools Router](./samples/06/README.md)
 
@@ -71,7 +71,7 @@ If you complete dis module, you go fit:
 ### [5: Build AI-Powered Agents Fast](./05.AIPoweredAgents.md)
 **Focus**: Agent architectures, system prompts, grounding, and orchestration
 
-**Key Topics**: Agent design patterns • System prompt engineering • Grounding techniques • Multi-agent systems • Production deployment
+**Main Topics**: Agent design patterns • System prompt engineering • Grounding techniques • Multi-agent systems • Production deployment
 
 **Sample**: [Multi-Agent Orchestration](./samples/05/README.md) • [Advanced Multi-Agent System](./samples/09/README.md)
 
@@ -82,7 +82,7 @@ If you complete dis module, you go fit:
 ### [6: Foundry Local - Models as Tools](./06.ModelsAsTools.md)
 **Focus**: Modular AI solutions, enterprise scaling, and production patterns
 
-**Key Topics**: Models as tools • On-device deployment • SDK/API integration • Enterprise architectures • Scaling strategies
+**Main Topics**: Models as tools • On-device deployment • SDK/API integration • Enterprise architectures • Scaling strategies
 
 **Sample**: [Models-as-Tools Router](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
 
@@ -91,9 +91,9 @@ If you complete dis module, you go fit:
 ---
 
 ### [7: Direct API Integration Patterns](./samples/07/README.md)
-**Focus**: Pure REST API integration without SDK dependencies for maximum control
+**Focus**: Pure REST API integration without SDK dependencies, so you get maximum control
 
-**Key Topics**: HTTP client implementation • Custom authentication • Model health monitoring • Streaming responses • Production error handling
+**Main Topics**: HTTP client implementation • Custom authentication • Model health monitoring • Streaming responses • Production error handling
 
 **Sample**: [Direct API Client](./samples/07/README.md)
 
@@ -102,9 +102,9 @@ If you complete dis module, you go fit:
 ---
 
 ### [8: Windows 11 Native Chat Application](./samples/08/README.md)
-**Focus**: Building modern native chat applications with Foundry Local integration
+**Focus**: Build modern native chat applications wey integrate with Foundry Local
 
-**Key Topics**: Electron development • Fluent Design System • Native Windows integration • Real-time streaming • Chat interface design
+**Main Topics**: Electron development • Fluent Design System • Native Windows integration • Real-time streaming • Chat interface design
 
 **Sample**: [Windows 11 Chat Application](./samples/08/README.md)
 
@@ -113,9 +113,9 @@ If you complete dis module, you go fit:
 ---
 
 ### [9: Advanced Multi-Agent Orchestration](./samples/09/README.md)
-**Focus**: Sophisticated agent coordination, specialized task delegation, and collaborative AI workflows
+**Focus**: Sophisticated agent coordination, delegation of specialized tasks, and collaborative AI workflows
 
-**Key Topics**: Intelligent agent coordination • Function calling patterns • Cross-agent communication • Workflow orchestration • Quality assurance mechanisms
+**Main Topics**: Intelligent agent coordination • Function calling patterns • Communication between agents • Workflow orchestration • Quality assurance mechanisms
 
 **Sample**: [Advanced Multi-Agent System](./samples/09/README.md)
 
@@ -124,9 +124,9 @@ If you complete dis module, you go fit:
 ---
 
 ### [10: Foundry Local as Tools Framework](./samples/10/README.md)
-**Focus**: Tool-first architecture for integrating Foundry Local into existing applications and frameworks
+**Focus**: Tool-first architecture to integrate Foundry Local into existing applications and frameworks
 
-**Key Topics**: LangChain integration • Semantic Kernel functions • REST API frameworks • CLI tools • Jupyter integration • Production deployment patterns
+**Main Topics**: LangChain integration • Semantic Kernel functions • REST API frameworks • CLI tools • Jupyter integration • Production deployment patterns
 
 **Sample**: [Foundry Tools Framework](./samples/10/README.md)
 
@@ -134,30 +134,34 @@ If you complete dis module, you go fit:
 
 ## Prerequisites
 
+Foundry Local dey assign dynamic port by default. Python samples wey use v2
+SDK dey start the optional HTTP service and read the URL from `manager.urls`; external
+clients fit need the port wey `foundry server status`.
+
 ### System Requirements
-- **Operating System**: Windows 11 (22H2 or later)
-- **Memory**: 16GB RAM (32GB recommended for larger models)
+- **Operating System**: Windows 11 (22H2 or newer)
+- **Memory**: 16GB RAM (Dem recommend 32GB for bigger models)
 - **Storage**: 50GB free space for model caching
-- **Hardware**: NPU-enabled device recommended (Copilot+ PC), GPU optional
-- **Network**: High-speed internet for initial model downloads
+- **Hardware**: Dem recommend device wey get NPU (Copilot+ PC), GPU na optional
+- **Network**: High-speed internet for the first model downloads
 
 ### Development Environment
 - Visual Studio Code with AI Toolkit extension
-- Python 3.10+ and pip
+- Python 3.11–3.13 and pip (e compatible with the shared Module08 requirements)
 - Git for version control
 - PowerShell or Command Prompt
-- Azure CLI (optional for cloud integration)
+- Azure CLI (na optional for cloud integration)
 
 ### Knowledge Prerequisites
 - Basic understanding of AI/ML concepts
-- Command line familiarity
+- Familiarity with command line
 - Python programming basics
 - REST API concepts
 - Basic knowledge of prompting and model inference
 
 ## Module Timeline
 
-**Total Estimated Time**: 30-38 hours
+**Total estimated time for sections**: 28-38 hours if you add the estimated time for all ten sections. Some sections dey use the same samples, so this total no represent the time wey you need to complete each unique sample once.
 
 | Session | Focus Area | Samples | Time | Complexity |
 |---------|------------|---------|------|------------|
@@ -185,67 +189,67 @@ If you complete dis module, you go fit:
 
 ## Learning Outcomes
 
-If you finish dis module, you go sabi:
+When you finish this module, you go get the skills to:
 
 ### Technical Mastery
-- **Deploy and Manage**: Foundry Local installations for development and production environments
-- **Integrate Models**: Work well with different model families from Microsoft, Hugging Face, and community sources
-- **Build Applications**: Create production-ready AI apps with advanced features and optimizations
-- **Develop Agents**: Implement smart AI agents with grounding, reasoning, and tool integration
+- **Deploy and Manage**: Foundry Local installations across development and production environments
+- **Integrate Models**: Work smoothly with different model families from Microsoft, Hugging Face, and community sources
+- **Build Applications**: Create AI applications wey ready for production, with advanced features and optimizations
+- **Develop Agents**: Build sophisticated AI agents wey get grounding, reasoning, and tool integration
 
 ### Strategic Understanding
-- **Architecture Decisions**: Know di difference between local vs cloud deployment
-- **Performance Optimization**: Make inference performance better for different hardware configurations
-- **Enterprise Scaling**: Design apps wey fit scale from local prototypes to enterprise deployments
-- **Privacy and Security**: Create AI solutions wey dey protect privacy with local inference
+- **Architecture Decisions**: Make informed choices between local and cloud deployment
+- **Performance Optimization**: Optimize inference performance across different hardware configurations
+- **Enterprise Scaling**: Design applications wey fit scale from local prototypes reach enterprise deployments
+- **Privacy and Security**: Implement AI solutions wey protect privacy with local inference
 
 ### Innovation Capabilities
-- **Rapid Prototyping**: Quickly build and test AI app ideas across all 10 sample patterns
-- **Community Integration**: Use open-source models and contribute to di ecosystem
-- **Advanced Patterns**: Implement di latest AI patterns like RAG, agents, and tool integration
+- **Rapid Prototyping**: Quickly build and test AI application ideas across all 10 sample patterns
+- **Community Integration**: Use open-source models and contribute to the ecosystem
+- **Advanced Patterns**: Implement cutting-edge AI patterns, including RAG, agents, and tool integration
 - **Framework Mastery**: Expert-level integration with LangChain, Semantic Kernel, Chainlit, and Electron
-- **Production Deployment**: Deploy scalable AI solutions from local prototypes to enterprise systems
-- **Future-Ready Development**: Build apps wey ready for new AI technologies and patterns
+- **Production Deployment**: Deploy scalable AI solutions from local prototypes reach enterprise systems
+- **Future-Ready Development**: Build applications wey ready for new AI technologies and patterns wey dey come
 
 ## Getting Started
 
-1. **Environment Setup**: Make sure say you dey use Windows 11 with di recommended hardware (check Prerequisites)
+1. **Environment Setup**: Make sure say you get Windows 11 and the recommended hardware (check Prerequisites)
 2. **Install Foundry Local**: Follow Session 1 for complete installation and configuration
-3. **Run Sample 01**: Start with basic REST API integration to confirm say setup dey okay
-4. **Progress Through Samples**: Finish samples 01-10 to sabi everything well
+3. **Run Sample 01**: Start with basic REST API integration to check say setup dey work
+4. **Move Through the Samples**: Complete samples 01-10 to get full mastery
 
 ## Success Metrics
 
-Track your progress through all 10 samples:
+Track your progress through all 10 detailed samples:
 
 ### Foundation Level (Samples 01-03)
-- [ ] Install and configure Foundry Local well
-- [ ] Finish REST API integration (Sample 01)
-- [ ] Add OpenAI SDK compatibility (Sample 02)
+- [ ] Successfully install and configure Foundry Local
+- [ ] Complete REST API integration (Sample 01)
+- [ ] Set up OpenAI SDK compatibility (Sample 02)
 - [ ] Do model discovery and benchmarking (Sample 03)
 
 ### Application Level (Samples 04-06)
 - [ ] Deploy and run at least 4 different model families
-- [ ] Build one RAG chat app wey dey work (Sample 04)
+- [ ] Build a working RAG chat application (Sample 04)
 - [ ] Create multi-agent orchestration system (Sample 05)
-- [ ] Implement smart model routing (Sample 06)
+- [ ] Set up intelligent model routing (Sample 06)
 
 ### Advanced Integration Level (Samples 07-10)
-- [ ] Build production-ready API client (Sample 07)
-- [ ] Develop Windows 11 native chat app (Sample 08)
-- [ ] Implement advanced multi-agent system (Sample 09)
+- [ ] Build API client wey ready for production (Sample 07)
+- [ ] Develop Windows 11 native chat application (Sample 08)
+- [ ] Set up advanced multi-agent system (Sample 09)
 - [ ] Create complete tools framework (Sample 10)
 
-### Mastery Indicators
-- [ ] Run all 10 samples without errors
-- [ ] Customize at least 3 samples for your own use cases
-- [ ] Deploy 2+ samples for production-like environments
-- [ ] Add improvements or extensions to sample code
-- [ ] Use Foundry Local patterns for your personal or work projects
+### Signs of Mastery
+- [ ] Run all 10 samples successfully without errors
+- [ ] Customize at least 3 samples for specific use cases
+- [ ] Deploy 2+ samples in production-like environments
+- [ ] Contribute improvements or extensions to sample code
+- [ ] Integrate Foundry Local patterns into your personal/and professional projects
 
 ## Quick Start Guide - All 10 Samples
 
-### Environment Setup (Required for All Samples)
+### Environment Setup (Needed for All Samples)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,27 +265,21 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
 ### Core Foundation Samples (01-06)
 
 **Sample 01: REST Chat Quickstart**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
 **Sample 02: OpenAI SDK Integration**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
@@ -292,19 +290,16 @@ python samples/02/sdk_quickstart.py
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
 **Sample 04: Chainlit RAG Application**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
 **Sample 05: Multi-Agent Orchestration**
@@ -318,10 +313,9 @@ python samples/05/examples/specialists_demo.py
 
 **Sample 06: Models-as-Tools Router**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
@@ -380,7 +374,7 @@ python examples/complex_workflow.py
 python examples/interactive_demo.py
 ```
 
-**Sample 10: Foundry Tools Framework**
+**Sampul 10: Foundry Tools Framework**
 ```powershell
 # Navigate to sample directory
 cd samples/10
@@ -405,35 +399,27 @@ jupyter notebook examples/jupyter_notebook.ipynb
 python examples/langchain_demo.py
 ```
 
-### Troubleshooting Common Issues
+### How to Fix Common Problems
 
 **Foundry Local Connection Errors**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-**Model Loading Issues**
+**Problems When Loading Model**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
-**Dependency Issues**
+**Dependency Problems**
 ```powershell
 # Upgrade pip and reinstall
 python -m pip install --upgrade pip
@@ -445,18 +431,19 @@ npm install
 ```
 
 ## Summary
-Dis module na di latest level for edge AI development, e dey join Microsoft enterprise-level tools wit di flexibility and innovation wey dey for open-source ecosystem. If you sabi Foundry Local well well through di 10 full samples, you go dey for di front line of AI application development.
 
-**Full Learning Path:**
+Dis module dey represent di latest level of edge AI development, as e dey combine Microsoft's enterprise-grade tools wit di flexibility and innovation wey dey open-source ecosystem. As you master Foundry Local through all 10 complete samples, you go dey for di forefront of AI application development.
+
+**Complete Learning Path:**
 - **Foundation** (Samples 01-03): API integration and model management
 - **Applications** (Samples 04-06): RAG, agents, and intelligent routing 
 - **Advanced** (Samples 07-10): Production frameworks and enterprise integration
 
-For Azure OpenAI integration (Session 2), check di README files for di individual sample to see di environment variables wey you need and di API version settings.
+For Azure OpenAI integration (Session 2), check di README files for each sample to see di environment variables and API version settings wey you need.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg make you sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for di native language na di main correct source. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

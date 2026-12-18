@@ -1,30 +1,30 @@
-# Session 6: Foundry Local – Modeller som værktøjer
+# Session 6: Foundry Local – modeller som værktøjer
 
 ## Resumé
 
-Behandl modeller som sammensatte værktøjer i et lokalt AI-operativlag. Denne session viser, hvordan man kæder flere specialiserede SLM/LLM-kald sammen, ruter opgaver selektivt og eksponerer en samlet SDK-overflade til applikationer. Du vil bygge en letvægtsmodel-router + opgaveplanlægger, integrere den i et app-script og skitsere skaleringsvejen til Azure AI Foundry for produktionsarbejdsbelastninger.
+Behandl modeller som sammensættelige værktøjer i et lokalt AI-driftslag. Denne session viser, hvordan man kæder flere specialiserede SLM/LLM-kald sammen, dirigerer opgaver selektivt og stiller en samlet SDK-grænseflade til rådighed for applikationer. Du bygger en letvægtsmodelrouter og opgaveplanlægger, integrerer den i et appscript og skitserer vejen til skalering med Azure AI Foundry til produktionsbelastninger.
 
 ## Læringsmål
 
-- **Konceptualisere** modeller som atomare værktøjer med deklarerede kapaciteter
-- **Rute** forespørgsler baseret på intention / heuristisk scoring
-- **Kæde** output på tværs af opgaver i flere trin (dekomponere → løse → forfine)
-- **Integrere** en samlet klient-API til downstream-applikationer
-- **Skalere** design til skyen (samme OpenAI-kompatible kontrakt)
+- **Begrebsliggør** modeller som atomare værktøjer med erklærede funktioner
+- **Dirigér** anmodninger baseret på hensigt / heuristisk scoring
+- **Kæd** output sammen på tværs af flertrinsopgaver (opdel → løs → forbedr)
+- **Integrér** en samlet klient-API til downstream-applikationer
+- **Skalér** designet til skyen (samme OpenAI-kompatible kontrakt)
 
 ## Forudsætninger
 
-- Sessioner 1–5 gennemført
-- Flere lokale modeller cachet (f.eks. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Session 1–5 gennemført
+- Flere lokale modeller cachelagret (f.eks. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Snippet til tværplatformsmiljø
+### Miljøkode på tværs af platforme
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,18 +32,17 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Fjern-/VM-serviceadgang fra macOS:
+Fjernadgang/adgang til VM-tjenesten fra macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Demoforløb (30 min.)
 
-## Demo Flow (30 min)
-
-### 1. Deklaration af værktøjskapacitet (5 min)
+### 1. Erklæring af værktøjsfunktioner (5 min.)
 
 Opret `samples/06-tools/models_catalog.py`:
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Intentiondetektion og routing (8 min)
+### 2. Hensigtsregistrering og dirigering (8 min.)
 
 Opret `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Kædning af opgaver i flere trin (7 min)
+### 3. Kædning af flertrinsopgaver (7 min.)
 
 Opret `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Opret `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Startprojekt: Tilpas `06-models-as-tools` (5 min)
+### 4. Startprojekt: Tilpas `06-models-as-tools` (5 min.)
 
 Forbedringer:
-- Tilføj streaming-token-understøttelse (progressiv UI-opdatering)
-- Tilføj tillidsscore: leksikalsk overlap eller prompt-rubrik
-- Eksporter trace JSON (intention → model → latenstid → tokenforbrug)
-- Implementer cache-genbrug for gentagne deltrin
+- Tilføj understøttelse af streamingtokens (gradvis opdatering af brugergrænsefladen)
+- Tilføj konfidensscoring: leksikalsk overlap eller promptvurderingskriterier
+- Eksportér sporingsdata som JSON (hensigt → model → latenstid → tokenforbrug)
+- Implementér genbrug af cache til gentagne deltrin
 
-### 5. Skaleringsvej til Azure (5 min)
+### 5. Skaleringsvej til Azure (5 min.)
 
-| Lag | Lokalt (Foundry) | Skyen (Azure AI Foundry) | Overgangsstrategi |
-|-----|------------------|--------------------------|-------------------|
-| Routing | Heuristisk Python | Holdbar mikrotjeneste | Containeriser & deploy API |
-| Modeller | Cachede SLM'er | Administrerede implementeringer | Map lokale navne til implementerings-ID'er |
-| Observabilitet | CLI-statistik/manual | Central logning & metrikker | Tilføj strukturerede trace-hændelser |
-| Sikkerhed | Kun lokal vært | Azure-autentificering / netværk | Introducer nøglevault til hemmeligheder |
-| Omkostninger | Enhedsressource | Forbrugsafregning | Tilføj budgetbegrænsninger |
+| Lag | Lokalt (Foundry) | Sky (Azure AI Foundry) | Overgangsstrategi |
+|-------|-----------------|--------------------------|---------------------|
+| Dirigering | Heuristisk Python | Robust mikrotjeneste | Pak som container, og udrul API'et |
+| Modeller | SLM'er i cache | Administrerede udrulninger | Tilknyt lokale navne til udrulnings-id'er |
+| Observerbarhed | CLI-statistikker/manuelt | Centraliseret logning og målinger | Tilføj strukturerede sporingshændelser |
+| Sikkerhed | Kun lokal vært | Azure-godkendelse / netværk | Indfør et nøglehvælv til hemmeligheder |
+| Omkostninger | Enhedsressourcer | Forbrugsbaseret fakturering | Tilføj budgetbegrænsninger |
 
-## Valideringscheckliste
+## Valideringstjekliste
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Forvent intention-baseret modelvalg og endeligt forfinet output.
+Forvent modelvalg baseret på hensigt og et endeligt, forbedret output.
 
 ## Fejlfinding
 
 | Problem | Årsag | Løsning |
-|---------|-------|---------|
-| Alle opgaver rutes til samme model | Svage regler | Berig INTENT_RULES regex-sæt |
-| Pipeline fejler midt i et trin | Manglende model indlæst | Kør `foundry model run <model>` |
-| Lav output-sammenhæng | Ingen forfiningsfase | Tilføj opsummerings-/valideringspassage |
+|---------|-------|-----|
+| Alle opgaver sendes til den samme model | Svage regler | Udvid INTENT_RULES sættet af regex-udtryk |
+| Pipeline fejler midt i et trin | Model ikke indlæst | Kør `foundry run <model>` |
+| Lav sammenhæng i output | Ingen forbedringsfase | Tilføj opsummering/valideringsrunde |
 
 ## Referencer
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry Docs: https://learn.microsoft.com/azure/ai-foundry
-- Prompt Quality Patterns: Se Session 2
+- Azure AI Foundry-dokumentation: https://learn.microsoft.com/azure/ai-foundry
+- Mønstre for promptkvalitet: Se session 2
 
 ---
 
-**Sessionens varighed**: 30 min  
+**Sessionsvarighed**: 30 min.  
 **Sværhedsgrad**: Ekspert
 
-## Eksempelscenarie & workshopkortlægning
+## Eksempelscenarie og workshoptilknytning
 
-| Workshop-scripts / Notebooks | Scenarie | Mål | Datasæt / Katalogkilde |
-|------------------------------|----------|-----|-------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Udviklerassistent, der håndterer blandede intention-prompter (refaktorere, opsummere, klassificere) | Heuristisk intention → modelalias-routing med tokenforbrug | Inline `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planlægning i flere trin & forfining for kompleks kodningsassistanceopgave | Dekomponere → specialiseret udførelse → opsummeringsforfining | Samme `CATALOG`; trin afledt af planoutput |
+| Workshopscripts / Notebooks | Scenarie | Formål | Datasæt / Katalogkilde |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Udviklerassistent, der håndterer prompts med blandet hensigt (refaktorering, opsummering, klassificering) | Heuristisk hensigt → dirigering til modelalias med tokenforbrug | Indbygget `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Flertrinsplanlægning og forbedring til en kompleks opgave med kodeassistance | Opdeling → specialiseret udførelse → forbedringstrin med opsummering | Samme `CATALOG`; trin udledt af planoutput |
 
-### Scenariefortælling
-Et værktøj til ingeniørproduktivitet modtager heterogene opgaver: refaktorere kode, opsummere arkitektoniske noter, klassificere feedback. For at minimere latenstid & ressourceforbrug planlægger og opsummerer en lille generel model, en kode-specialiseret model håndterer refaktorering, og en let klassifikationsdygtig model mærker feedback. Pipeline-scriptet demonstrerer kædning + forfining; router-scriptet isolerer adaptiv enkelt-prompt-routing.
+### Scenariebeskrivelse
+Et værktøj til at øge ingeniørers produktivitet modtager forskellige opgaver: refaktorér kode, opsummér arkitekturnotater, og klassificér feedback. For at minimere latenstid og ressourceforbrug planlægger og opsummerer en lille generel model, en kodespecialiseret model håndterer refaktorering, og en letvægtsmodel med klassificeringsfunktioner mærker feedback. Pipelinescriptet demonstrerer kædning og forbedring; routerscriptet isolerer adaptiv dirigering af enkeltprompts.
 
 ### Katalogoversigt
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Eksempeltestprompter
+### Eksempel på testprompts
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Trace-udvidelse (valgfri)
-Tilføj JSON-linjer pr. trin til `models_pipeline.py`:
+### Udvidelse af sporing (Valgfrit)
+Tilføj sporingslinjer i JSON-format for hvert trin for `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
-
-### Eskaleringsheuristik (idé)
-Hvis planen indeholder nøgleord som "optimere", "sikkerhed" eller trinlængde > 280 tegn → eskaler til større model (f.eks. `gpt-oss-20b`) kun for det trin.
+### Heuristik for eskalering (Idé)
+Hvis planen indeholder nøgleord som "optimize", "security" eller en trinklængde på > 280 tegn → eskalér til en større model (f.eks. `gpt-oss-20b`) kun for det pågældende trin.
 
 ### Valgfrie forbedringer
 
 | Område | Forbedring | Værdi | Tip |
-|--------|------------|-------|-----|
-| Caching | Genbrug manager + klientobjekter | Lavere latenstid, mindre overhead | Brug `workshop_utils.get_client` |
-| Brugsmetrikker | Fang tokens & latenstid pr. trin | Profilering & optimering | Tidsmål hver routed kald; gem i trace-liste |
-| Adaptiv routing | Tillid / omkostningsbevidst | Bedre kvalitet-omkostningsafvejning | Tilføj scoring: hvis prompt > N tegn eller regex matcher domæne → eskaler til større model |
-| Dynamisk kapacitetsregister | Hot reload katalog | Ingen genstart genimplementering | Indlæs `catalog.json` ved runtime; overvåg filens tidsstempel |
-| Faldback-strategi | Robusthed ved fejl | Højere tilgængelighed | Prøv primær → ved undtagelse faldback-alias |
-| Streaming-pipeline | Tidlig feedback | UX-forbedring | Stream hvert trin og buffer endelig forfiningsinput |
-| Vektorintentionsembeds | Mere nuanceret routing | Højere intentionsnøjagtighed | Embed prompt, cluster & map centroid → kapacitet |
-| Trace-eksport | Reviderbar kæde | Overholdelse/rapportering | Udsend JSON-linjer: trin, intention, model, latenstid_ms, tokens |
-| Omkostningssimulering | Forudsigelse før skyen | Budgetplanlægning | Tildel skønnede omkostninger/token pr. model & aggreger pr. opgave |
-| Deterministisk tilstand | Reproducerbarhed | Stabil benchmarking | Miljø: `temperature=0`, fast antal trin |
+|------|-------------|-------|------|
+| Cachelagring | Genbrug manager- og klientobjekter | Lavere latenstid, mindre overhead | Brug `workshop_utils.get_client` |
+| Forbrugsmålinger | Registrér tokens og latenstid pr. trin | Profilering og optimering | Mål tiden for hvert dirigeret kald; gem den på sporingslisten |
+| Adaptiv dirigering | Konfidens / omkostningsbevidst | Bedre afvejning mellem kvalitet og omkostninger | Tilføj scoring: Hvis prompten > er på N tegn, eller et regex-udtryk matcher domænet → eskalér til en større model |
+| Dynamisk funktionsregister | Genindlæs kataloget dynamisk | Ingen genstart eller genudrulning | Indlæs `catalog.json` ved kørsel; overvåg filens tidsstempel |
+| Fallbackstrategi | Robusthed ved fejl | Højere tilgængelighed | Prøv den primære → brug et fallback-alias ved undtagelse |
+| Streamingpipeline | Tidlig feedback | Forbedret brugeroplevelse | Stream hvert trin, og buffer det endelige input til forbedring |
+| Vektorembeddinger til hensigt | Mere nuanceret dirigering | Større nøjagtighed i hensigtsregistrering | Indlejr prompten, klynge den, og tilknyt tyngdepunktet → funktion |
+| Eksport af sporing | Sporbar kæde | Overholdelse/rapportering | Udsend JSON-linjer: trin, hensigt, model, latency_ms, tokens |
+| Omkostningssimulering | Estimering før overgang til skyen | Budgetplanlægning | Tildel en beregnet omkostning/pr. token for hver model, og beregn summen pr. opgave |
+| Deterministisk tilstand | Genskab reproducerbarheden | Stabil benchmarking | Miljøvariabel: `temperature=0`, fast antal trin |
 
-#### Eksempel på trace-struktur
+#### Eksempel på sporingsstruktur
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Skitse til adaptiv eskalering
+#### Skitse af adaptiv eskalering
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Hot reload af modelkatalog
+#### Genindlæsning af modelkatalog under kørsel
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

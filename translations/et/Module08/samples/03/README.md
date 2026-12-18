@@ -1,6 +1,6 @@
-# Sessioon 3 Näidis: Mudelite avastamine ja kiirtestimine
+# 3. sessiooni näidis: mudelite avastamine ja kiire jõudlustest
 
-Minimalistlik abivahend mudelite loetlemiseks ja ühe käivitamiseks koos üksikasjalike logidega.
+Lihtne abifunktsioon mudelite loetlemiseks ja ühe käivitamiseks üksikasjalike logidega.
 
 ## Käivitamine (cmd.exe)
 ```cmd
@@ -10,10 +10,12 @@ samples\03\list_and_bench.cmd
 ```
 
 ## Viited
-- Foundry Local CLI viide: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Foundry Locali CLI viide: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - Foundry Local GitHub: https://github.com/microsoft/Foundry-Local
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

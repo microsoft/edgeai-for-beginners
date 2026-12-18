@@ -1,20 +1,20 @@
-# Contoh 01: Obrolan Cepat dengan OpenAI SDK
+# Contoh 01: Obrolan Cepat melalui OpenAI SDK
 
-Contoh sederhana obrolan yang menunjukkan cara menggunakan OpenAI SDK dengan Microsoft Foundry Local untuk inferensi AI lokal.
+Contoh obrolan sederhana yang menunjukkan cara menggunakan OpenAI SDK dengan Microsoft Foundry Local untuk inferensi AI lokal.
 
-## Gambaran Umum
+## Ringkasan
 
 Contoh ini menunjukkan cara:
 - Menggunakan OpenAI Python SDK dengan Foundry Local
 - Menangani konfigurasi Azure OpenAI dan Foundry lokal
-- Menerapkan penanganan kesalahan yang tepat dan strategi cadangan
-- Menggunakan FoundryLocalManager untuk manajemen layanan
+- Menerapkan penanganan kesalahan dan strategi fallback yang tepat
+- Menggunakan FoundryLocalManager untuk mengelola layanan
 
 ## Prasyarat
 
-- **Foundry Local**: Terinstal dan tersedia di PATH
-- **Python**: Versi 3.8 atau lebih baru
-- **Model**: Model yang dimuat di Foundry Local (misalnya, `phi-4-mini`)
+- **Foundry Local**: Terpasang dan tersedia di PATH
+- **Python**: 3.11–3.13 (persyaratan bersama Module08)
+- **Model**: Alias model yang tersedia di Foundry Local (default: `qwen3-0.6b`)
 
 ## Instalasi
 
@@ -30,10 +30,7 @@ Contoh ini menunjukkan cara:
    pip install -r requirements.txt
    ```
 
-3. **Mulai layanan Foundry Local dan muat model:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Pilih model (opsional):** atur `MODEL` ke alias katalog Foundry Local. SDK akan mengunduh dan memuatnya.
 
 ## Penggunaan
 
@@ -43,19 +40,19 @@ Contoh ini menunjukkan cara:
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+Jalur cloud menggunakan API Microsoft Foundry Models v1 yang tersedia secara umum di
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; pengaturan versi API bertanggal tidak diperlukan.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
@@ -64,76 +61,64 @@ python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 
 ### Integrasi FoundryLocalManager
 
-Contoh ini menggunakan Foundry Local SDK resmi untuk manajemen layanan yang tepat:
+Contoh ini menggunakan SDK Foundry Local resmi untuk mengelola layanan dengan tepat:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### Penanganan Kesalahan
 
-Penanganan kesalahan yang kuat dengan cadangan ke konfigurasi manual:
-- Penemuan layanan otomatis
-- Penurunan layanan secara bertahap jika SDK tidak tersedia
-- Pesan kesalahan yang jelas untuk pemecahan masalah
+Contoh ini melaporkan kesalahan pemuatan model dan permintaan. Azure OpenAI tetap tersedia jika endpoint dan kuncinya dikonfigurasi.
 
 ## Variabel Lingkungan
 
 | Variabel | Deskripsi | Default | Wajib |
 |----------|-------------|---------|----------|
-| `MODEL` | Alias atau nama model | `phi-4-mini` | Tidak |
-| `BASE_URL` | URL dasar Foundry Local | `http://localhost:8000` | Tidak |
-| `API_KEY` | Kunci API (biasanya tidak diperlukan untuk lokal) | `""` | Tidak |
-| `AZURE_OPENAI_ENDPOINT` | Endpoint Azure OpenAI | - | Untuk Azure |
+| `MODEL` | Alias Foundry Local atau nama deployment Azure | `qwen3-0.6b` | Tidak |
+| `AZURE_OPENAI_ENDPOINT` | Endpoint sumber daya Azure OpenAI, tanpa `/openai/v1/` | - | Untuk Azure |
 | `AZURE_OPENAI_API_KEY` | Kunci API Azure OpenAI | - | Untuk Azure |
-| `AZURE_OPENAI_API_VERSION` | Versi API Azure | `2024-08-01-preview` | Tidak |
 
 ## Pemecahan Masalah
 
 ### Masalah Umum
 
-1. **Peringatan "Tidak dapat menggunakan Foundry SDK":**
-   - Instal foundry-local-sdk: `pip install foundry-local-sdk`
-   - Atau atur variabel lingkungan untuk konfigurasi manual
+1. **Kesalahan impor SDK:** instal persyaratan Module08 yang ditetapkan versinya.
 
 2. **Koneksi ditolak:**
-   - Pastikan Foundry Local berjalan: `foundry service status`
-   - Periksa apakah model telah dimuat: `foundry service ps`
+   - Pastikan alias katalog yang dipilih tersedia dan runtime lokal telah terpasang.
 
 3. **Model tidak ditemukan:**
-   - Daftar model yang tersedia: `foundry model list`
-   - Muat model: `foundry model run phi-4-mini`
+   - Daftar model yang tersedia: `foundry model ls`
+   - Periksa alias dengan `manager.catalog.list_models()` lalu coba unduh lagi.
 
 ### Verifikasi
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## Referensi
 
 - [Dokumentasi Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Foundry Local GitHub](https://github.com/microsoft/Foundry-Local)
-- [Referensi API yang Kompatibel dengan OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
+- [GitHub Foundry Local](https://github.com/microsoft/Foundry-Local)
+- [Referensi API yang kompatibel dengan OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

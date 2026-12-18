@@ -1,26 +1,26 @@
-# Mwongozo wa Haraka wa Warsha
+# Mwongozo wa Kuanza Haraka wa Warsha
 
 ## Mahitaji ya Awali
 
 ### 1. Sakinisha Foundry Local
 
-Fuata mwongozo rasmi wa usakinishaji:  
+Fuata mwongozo rasmi wa usakinishaji:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Sakinisha Mahitaji ya Python
+### 2. Sakinisha Vitegemezi vya Python
 
-Kutoka kwenye folda ya Warsha:
+Kutoka kwenye saraka ya Workshop:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,114 +36,114 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Kuendesha Sampuli za Warsha
+## Kuendesha Sampuli za Workshop
 
-### Kipindi 01: Mazungumzo ya Msingi
+### Kipindi cha 01: Gumzo la Msingi
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Vigezo vya Mazingira:**  
+**Vigezo vya Mazingira:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Kipindi 02: RAG Pipeline
+### Kipindi cha 02: Mchakato wa RAG
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Vigezo vya Mazingira:**  
+**Vigezo vya Mazingira:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Kipindi 02: Tathmini ya RAG (Ragas)
+### Kipindi cha 02: Tathmini ya RAG (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Kumbuka**: Inahitaji mahitaji ya ziada yaliyosakinishwa kupitia `requirements.txt`
+**Dokezo**: Inahitaji vitegemezi vya ziada vilivyosakinishwa kupitia `requirements.txt`
 
-### Kipindi 03: Upimaji wa Utendaji
+### Kipindi cha 03: Upimaji wa Utendaji
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Vigezo vya Mazingira:**  
+**Vigezo vya Mazingira:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Matokeo**: JSON yenye vipimo vya muda wa kusubiri, kasi ya usindikaji, na kipimo cha tokeni ya kwanza
+**Matokeo**: JSON yenye vipimo vya muda wa kusubiri, kasi ya uchakataji na muda hadi tokeni ya kwanza
 
-### Kipindi 04: Ulinganishaji wa Miundo
+### Kipindi cha 04: Ulinganishaji wa Miundo
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Vigezo vya Mazingira:**  
+**Vigezo vya Mazingira:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Kipindi 05: Uratibu wa Wakala Wengi
+### Kipindi cha 05: Uratibu wa Mawakala Wengi
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Vigezo vya Mazingira:**  
+**Vigezo vya Mazingira:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Kipindi 06: Router ya Miundo
+### Kipindi cha 06: Kielekezaji cha Miundo
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Inajaribu mantiki ya usambazaji** kwa nia mbalimbali (kodi, muhtasari, uainishaji)
+**Hujaribu mantiki ya uelekezaji** kwa nia nyingi (code, summarize, classification)
 
-### Kipindi 06: Pipeline
+### Kipindi cha 06: Mchakato wa Hatua kwa Hatua
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Pipeline ya hatua nyingi ngumu** yenye upangaji, utekelezaji, na uboreshaji
+**Mchakato changamano wa hatua nyingi** wenye upangaji, utekelezaji na uboreshaji
 
-## Skripti
+## Hati
 
 ### Hamisha Ripoti ya Upimaji wa Utendaji
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
@@ -157,9 +157,9 @@ python export_benchmark_markdown.py \
 python lint_markdown_cli.py --verbose
 ```
 
-**Madhumuni**: Kugundua mifumo ya CLI iliyopitwa na wakati katika nyaraka
+**Madhumuni**: Hutambua mifumo ya CLI iliyoondolewa kwenye matumizi katika nyaraka
 
-## Upimaji
+## Majaribio
 
 ### Majaribio ya Haraka
 
@@ -168,7 +168,7 @@ cd Workshop
 python -m tests.smoke
 ```
 
-**Majaribio**: Utendaji wa msingi wa sampuli muhimu
+**Hujaribu**: utendaji wa msingi wa sampuli muhimu
 
 ## Utatuzi wa Matatizo
 
@@ -176,16 +176,16 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Hitilafu za Uingizaji wa Moduli
+### Hitilafu za Kuingiza Moduli
 
 ```bash
 # Ensure virtual environment is activated
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Muundo Haujapatikana
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Marejeleo ya Vigezo vya Mazingira
 
-### Usanidi wa Msingi
-| Kigezo | Chaguo-msingi | Maelezo |
-|--------|---------------|----------|
-| `FOUNDRY_LOCAL_ALIAS` | Inatofautiana | Jina la muundo wa kutumia |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Badilisha sehemu ya huduma |
+### Usanidi Mkuu
+| Kigezo | Chaguomsingi | Maelezo |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Hutofautiana | Jina mbadala la modeli ya kutumia |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tupu) | Unganisha kwenye huduma iliyopo inayooana na OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL ya hiari ya kufungamanisha huduma ya SDK ya ndani |
 | `SHOW_USAGE` | `0` | Onyesha takwimu za matumizi ya tokeni |
 | `RETRY_ON_FAIL` | `1` | Washa mantiki ya kujaribu tena |
-| `RETRY_BACKOFF` | `1.0` | Muda wa awali wa kuchelewa kujaribu tena (sekunde) |
+| `RETRY_BACKOFF` | `1.0` | Muda wa awali wa kusubiri kabla ya kujaribu tena (sekunde) |
 
-### Maalum kwa Kipindi
-| Kigezo | Chaguo-msingi | Maelezo |
-|--------|---------------|----------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Muundo wa kuingiza |
-| `RAG_QUESTION` | Tazama sampuli | Swali la majaribio ya RAG |
-| `BENCH_MODELS` | Inatofautiana | Miundo iliyotenganishwa kwa koma |
-| `BENCH_ROUNDS` | `3` | Mizunguko ya upimaji |
-| `BENCH_PROMPT` | Tazama sampuli | Maelekezo ya upimaji |
-| `BENCH_STREAM` | `0` | Pima muda wa tokeni ya kwanza |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Muundo wa wakala wa msingi |
-| `AGENT_MODEL_EDITOR` | Msingi | Muundo wa wakala wa mhariri |
-| `SLM_ALIAS` | `phi-4-mini` | Muundo mdogo wa lugha |
+### Maalum kwa Kila Kipindi
+| Kigezo | Chaguomsingi | Maelezo |
+|----------|---------|-------------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Muundo wa upachikaji |
+| `RAG_QUESTION` | Angalia sampuli | Swali la jaribio la RAG |
+| `BENCH_MODELS` | Hutofautiana | Miundo iliyotenganishwa kwa koma |
+| `BENCH_ROUNDS` | `3` | Marudio ya upimaji wa utendaji |
+| `BENCH_PROMPT` | Angalia sampuli | Kidokezo cha upimaji wa utendaji |
+| `BENCH_STREAM` | `0` | Pima muda wa kusubiri hadi tokeni ya kwanza |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Muundo wa wakala mkuu |
+| `AGENT_MODEL_EDITOR` | Mkuu | Muundo wa wakala wa kuhariri |
+| `SLM_ALIAS` | `qwen3-0.6b` | Muundo mdogo wa lugha |
 | `LLM_ALIAS` | `qwen2.5-7b` | Muundo mkubwa wa lugha |
-| `COMPARE_PROMPT` | Tazama sampuli | Maelekezo ya kulinganisha |
+| `COMPARE_PROMPT` | Angalia sampuli | Kidokezo cha ulinganishaji |
 
 ## Miundo Inayopendekezwa
 
-### Maendeleo na Upimaji
-- **phi-4-mini** - Ubora na kasi ya wastani
-- **qwen2.5-0.5b** - Kasi sana kwa uainishaji
-- **gemma-2-2b** - Ubora mzuri, kasi ya wastani
+### Uendelezaji na Majaribio
+- **qwen3-0.6b** - Chaguo dogo la kuanzia linaloweza kutumia CPU
+- **phi-4-mini** - Uwiano mzuri wa ubora na kasi
+- **qwen2.5-0.5b** - Haraka sana kwa uainishaji
+- **qwen3-1.7b** - Chaguo kubwa zaidi la Qwen 3
 
-### Matumizi ya Uzalishaji
+### Matukio ya Matumizi ya Uzalishaji
 - **phi-4-mini** - Matumizi ya jumla
-- **deepseek-coder-1.3b** - Uzalishaji wa kodi
-- **qwen2.5-7b** - Majibu ya hali ya juu
+- **qwen2.5-coder-0.5b** - Uzalishaji wa msimbo
+- **qwen2.5-7b** - Majibu ya ubora wa juu
 
 ## Nyaraka za SDK
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **SDK ya Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Kupata Msaada
+## Pata Usaidizi
 
-1. Angalia hali ya huduma: `foundry service status`  
-2. Tazama kumbukumbu: Angalia kumbukumbu za huduma za Foundry Local  
-3. Angalia nyaraka za SDK: https://github.com/microsoft/Foundry-Local  
-4. Pitia sampuli za kodi: Sampuli zote zina maelezo ya kina
+1. Angalia hali ya huduma: `foundry server status`
+2. Tazama kumbukumbu: Angalia kumbukumbu za huduma ya Foundry Local
+3. Angalia nyaraka za SDK: https://github.com/microsoft/Foundry-Local
+4. Kagua msimbo wa sampuli: Sampuli zote zina nyaraka za maelezo ya kina ndani ya msimbo
 
-## Hatua Zifuatazo
+## Hatua Zinazofuata
 
-1. Kamilisha vipindi vyote vya warsha kwa mpangilio  
-2. Jaribu miundo tofauti  
-3. Badilisha sampuli kwa matumizi yako
+1. Kamilisha vipindi vyote vya warsha kwa mpangilio
+2. Jaribu miundo tofauti
+3. Rekebisha sampuli kwa matumizi yako
 
 ---
 
-**Imeboreshwa Mwisho**: 2025-01-08  
-**Toleo la Warsha**: La hivi karibuni  
-**SDK**: Foundry Local Python SDK
+**Ilisasishwa Mwisho**: 2025-01-08  
+**Toleo la Warsha**: Hivi karibuni  
+**SDK**: SDK ya Python ya Foundry Local 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

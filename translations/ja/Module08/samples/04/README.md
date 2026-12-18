@@ -1,13 +1,13 @@
-# サンプル 04: Chainlit を使ったプロダクションチャットアプリケーション
+# サンプル 04: Chainlit を使用した本番環境向けチャットアプリケーション
 
-Microsoft Foundry Local を活用し、モダンなウェブインターフェース、ストリーミング応答、最新のブラウザ技術を備えたプロダクション対応のチャットアプリケーションを構築する複数のアプローチを包括的に紹介します。
+Microsoft Foundry Local を使用して、本番環境に対応したチャットアプリケーションを構築する複数の方法を紹介する包括的なサンプルです。最新の Web インターフェイス、ストリーミング応答、最先端のブラウザー技術を取り上げます。
 
-## 含まれる内容
+## 内容
 
-- **🚀 Chainlit チャットアプリ** (`app.py`): ストリーミング対応のプロダクションチャットアプリケーション
-- **🌐 WebGPU デモ** (`webgpu-demo/`): ハードウェアアクセラレーションを活用したブラウザベースのAI推論
-- **🎨 Open WebUI 統合** (`open-webui-guide.md`): プロフェッショナルなChatGPT風インターフェース
-- **📚 教育用ノートブック** (`chainlit_app.ipynb`): インタラクティブな学習教材
+- **🚀 Chainlit チャットアプリ** (`app.py`)：ストリーミングに対応した本番環境向けチャットアプリケーション
+- **🌐 WebGPU デモ** (`webgpu-demo/`)：ハードウェアアクセラレーションを使用したブラウザー内 AI 推論
+- **🎨 Open WebUI との統合** (`open-webui-guide.md`)：ChatGPT のようなプロフェッショナルなインターフェイス
+- **📚 学習用ノートブック** (`chainlit_app.ipynb`)：インタラクティブな学習教材
 
 ## クイックスタート
 
@@ -18,15 +18,15 @@ Microsoft Foundry Local を活用し、モダンなウェブインターフェ�
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-アクセス先: `http://localhost:8080`
+次の場所で開きます： `http://localhost:8080`
 
-### 2. WebGPU ブラウザデモ
+### 2. WebGPU ブラウザーデモ
 
 ```cmd
 # Navigate to WebGPU demo
@@ -36,52 +36,53 @@ cd Module08\samples\04\webgpu-demo
 python -m http.server 5173
 ```
 
-アクセス先: `http://localhost:5173`
+次の場所で開きます： `http://localhost:5173`
 
-### 3. Open WebUI セットアップ
+### 3. Open WebUI のセットアップ
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-アクセス先: `http://localhost:3000`
+次の場所で開きます： `http://localhost:3000`
 
 ## アーキテクチャパターン
 
-### ローカル vs クラウドの意思決定マトリックス
+### ローカルとクラウドの選択基準
 
-| シナリオ | 推奨 | 理由 |
-|----------|------|------|
-| **プライバシーが重要なデータ** | 🏠 ローカル (Foundry) | データがデバイスを離れない |
-| **複雑な推論** | ☁️ クラウド (Azure OpenAI) | 大規模モデルへのアクセス |
-| **リアルタイムチャット** | 🏠 ローカル (Foundry) | 低遅延で高速応答 |
-| **ドキュメント分析** | 🔄 ハイブリッド | 抽出はローカル、分析はクラウド |
-| **コード生成** | 🏠 ローカル (Foundry) | プライバシー + 専用モデル |
-| **研究タスク** | ☁️ クラウド (Azure OpenAI) | 幅広い知識ベースが必要 |
+| シナリオ | 推奨事項 | 理由 |
+|----------|----------------|--------|
+| <strong>プライバシーに配慮が必要なデータ</strong> | 🏠 ローカル (Foundry) | データがデバイスの外に出ない |
+| <strong>複雑な推論</strong> | ☁️ クラウド (Azure OpenAI) | より大規模なモデルを利用可能 |
+| <strong>リアルタイムチャット</strong> | 🏠 ローカル (Foundry) | レイテンシが低く、応答が速い |
+| <strong>ドキュメント分析</strong> | 🔄 ハイブリッド | 抽出はローカル、分析はクラウドで実行 |
+| <strong>コード生成</strong> | 🏠 ローカル (Foundry) | プライバシーと特化型モデル |
+| <strong>調査タスク</strong> | ☁️ クラウド (Azure OpenAI) | 幅広い知識ベースが必要 |
 
-### 技術比較
+### テクノロジーの比較
 
-| 技術 | 使用ケース | 利点 | 欠点 |
-|------|------------|------|------|
-| **Chainlit** | Python開発者、迅速なプロトタイプ作成 | 簡単なセットアップ、ストリーミング対応 | Python限定 |
-| **WebGPU** | 最大限のプライバシー、オフラインシナリオ | ブラウザネイティブ、サーバー不要 | モデルサイズが制限される |
-| **Open WebUI** | プロダクション展開、チーム向け | プロフェッショナルなUI、ユーザー管理 | Dockerが必要 |
+| テクノロジー | ユースケース | メリット | デメリット |
+|------------|----------|------|------|
+| **Chainlit** | Python 開発者、迅速なプロトタイピング | 簡単なセットアップ、ストリーミングに対応 | Python のみ |
+| **WebGPU** | プライバシーを最大限に確保、オフラインでの利用 | ブラウザー内で動作し、サーバー不要 | モデルサイズに制限あり |
+| **Open WebUI** | 本番環境へのデプロイ、チーム利用 | プロフェッショナルな UI、ユーザー管理 | Docker が必要 |
 
-## 必要条件
+## 前提条件
 
-- **Foundry Local**: インストール済みで稼働中 ([ダウンロード](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10以上、仮想環境付き
-- **モデル**: 少なくとも1つロード済み (`foundry model run phi-4-mini`)
-- **ブラウザ**: WebGPU対応のChrome/Edge
-- **Docker**: Open WebUI用 (オプション)
+- **Foundry Local**: インストール済みで、実行中であること ([ダウンロード](https://aka.ms/foundry-local-installer))
+- **Python**: 仮想環境を使用した 3.11～3.13
+- **Chainlit**: 2.12.0、次の場所からインストール `Module08/requirements.txt`
+- <strong>モデル</strong>: 次のような互換性のあるローカルモデル `qwen3-0.6b`
+- <strong>ブラウザー</strong>: Chrome/デモには WebGPU に対応した Edge
+- **Docker**: Open WebUI 用 (任意)
 
 ## インストールとセットアップ
 
-### 1. Python環境のセットアップ
+### 1. Python 環境のセットアップ
 
 ```cmd
 # Navigate to Module08 directory
@@ -102,25 +103,25 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## サンプルアプリケーション
 
 ### Chainlit チャットアプリケーション
 
-**特徴:**
-- 🚀 **リアルタイムストリーミング**: トークンが生成されるとすぐに表示
-- 🛡️ **堅牢なエラーハンドリング**: 優雅な劣化と回復
-- 🎨 **モダンなUI**: プロフェッショナルなチャットインターフェース
-- 🔧 **柔軟な設定**: 環境変数と自動検出
-- 📱 **レスポンシブデザイン**: デスクトップとモバイルで動作
+**機能:**
+- 🚀 <strong>リアルタイムストリーミング</strong>: 生成されたトークンがすぐに表示される
+- 🛡️ <strong>堅牢なエラー処理</strong>: 適切な縮退動作と復旧
+- 🎨 **モダンな UI**: プロフェッショナルなチャットインターフェイスをすぐに利用可能
+- 🔧 <strong>柔軟な構成</strong>: 環境変数と自動検出
+- 📱 <strong>レスポンシブデザイン</strong>: デスクトップとモバイルデバイスで動作
 
 **クイックスタート:**
 ```cmd
@@ -132,53 +133,53 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU ブラウザデモ
+### WebGPU ブラウザーデモ
 
-**特徴:**
-- 🌐 **ブラウザネイティブAI**: サーバー不要、完全にブラウザ内で動作
-- ⚡ **WebGPUアクセラレーション**: 利用可能な場合はハードウェアアクセラレーション
-- 🔒 **最大限のプライバシー**: データがデバイスを離れることはない
-- 🎯 **ゼロインストール**: 互換性のあるブラウザで動作
-- 🔄 **優雅なフォールバック**: WebGPUが利用できない場合はCPUに切り替え
+**機能:**
+- 🌐 **ブラウザー内蔵の AI**: サーバー不要で、すべてブラウザー内で動作
+- ⚡ **WebGPU アクセラレーション**: 利用可能な場合はハードウェアアクセラレーションを使用
+- 🔒 <strong>プライバシーを最大限に確保</strong>: データがデバイスの外に出ることはありません
+- 🎯 <strong>インストール不要</strong>: 互換性のあるブラウザーで動作
+- 🔄 <strong>適切なフォールバック</strong>: WebGPU が利用できない場合は CPU に切り替え
 
-**実行方法:**
+**実行:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Open WebUI 統合
+### Open WebUI との統合
 
-**特徴:**
-- 🎨 **ChatGPT風インターフェース**: プロフェッショナルで馴染みのあるUI
-- 👥 **マルチユーザー対応**: ユーザーアカウントと会話履歴
-- 📁 **ファイル処理**: ドキュメントのアップロードと分析
-- 🔄 **モデル切り替え**: 異なるモデル間の簡単な切り替え
-- 🐳 **Docker展開**: プロダクション対応のコンテナ化セットアップ
+**機能:**
+- 🎨 **ChatGPT のようなインターフェイス**: プロフェッショナルで使い慣れた UI
+- 👥 <strong>複数ユーザーのサポート</strong>: ユーザーアカウントと会話履歴
+- 📁 <strong>ファイル処理</strong>: ドキュメントをアップロードして分析
+- 🔄 <strong>モデルの切り替え</strong>: 異なるモデル間を簡単に切り替え
+- 🐳 **Docker によるデプロイ**: 本番環境に対応したコンテナー化セットアップ
 
 **クイックセットアップ:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## 設定リファレンス
+## 構成リファレンス
 
 ### 環境変数
 
-| 変数 | 説明 | デフォルト | 例 |
-|------|------|------------|----|
+| 変数 | 説明 | 既定値 | 例 |
+|----------|-------------|---------|----------|
 | `MODEL` | 使用するモデルのエイリアス | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local のエンドポイント | 自動検出 | `http://localhost:51211` |
-| `API_KEY` | APIキー (ローカルではオプション) | `""` | `your-api-key` |
+| `BASE_URL` | Foundry Local のエンドポイント | 自動検出 | `http://localhost:<port>` |
+| `API_KEY` | API キー (ローカルでは任意) | `""` | `your-api-key` |
 
 ## トラブルシューティング
 
@@ -189,14 +190,14 @@ docker run -d --name open-webui -p 3000:8080 \
 1. **サービスが利用できない:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **ポート競合:**
+2. **ポートの競合:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Python環境の問題:**
+3. **Python 環境の問題:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -217,20 +218,20 @@ docker run -d --name open-webui -p 3000:8080 \
 
 **WebGPU デモ:**
 
-1. **WebGPUがサポートされていない:**
-   - Chrome/Edge 113以上に更新
-   - WebGPUを有効化: `chrome://flags/#enable-unsafe-webgpu`
-   - GPUステータスを確認: `chrome://gpu`
-   - デモは自動的にCPUにフォールバックします
+1. **WebGPU がサポートされていない:**
+   - Chrome を更新/Edge 113 以降
+   - WebGPU を有効化： `chrome://flags/#enable-unsafe-webgpu`
+   - GPU の状態を確認： `chrome://gpu`
+   - デモは自動的に CPU に切り替わります
 
-2. **モデルのロードエラー:**
-   - モデルダウンロードのためのインターネット接続を確認
-   - ブラウザコンソールでCORSエラーを確認
-   - HTTP経由で提供されていることを確認 (file://ではなく)
+2. **モデルの読み込みエラー:**
+   - モデルをダウンロードするにはインターネット接続を確認してください
+   - ブラウザーのコンソールで CORS エラーを確認してください
+   - HTTP 経由で配信されていることを確認してください (file: ではなく//)
 
 **Open WebUI:**
 
-1. **接続拒否:**
+1. **接続が拒否された:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -245,7 +246,7 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **モデルが表示されない:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
@@ -256,9 +257,9 @@ docker run -d --name open-webui -p 3000:8080 \
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,31 +272,31 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## 高度な使用法
+## 高度な使い方
 
-### パフォーマンス最適化
+### パフォーマンスの最適化
 
 **Chainlit:**
-- ストリーミングを使用して知覚的なパフォーマンスを向上
-- 高い同時接続性のために接続プールを実装
-- 繰り返しクエリのためにモデル応答をキャッシュ
-- 大規模な会話履歴でメモリ使用量を監視
+- ストリーミングを使用して体感パフォーマンスを向上
+- 高い同時実行性に対応するため、コネクションプーリングを実装
+- 繰り返しのクエリに備えてモデルの応答をキャッシュ
+- 会話履歴が大きい場合はメモリ使用量を監視
 
 **WebGPU:**
-- 最大限のプライバシーと速度のためにWebGPUを使用
-- 小型モデルのためにモデル量子化を実装
-- バックグラウンド処理のためにWeb Workersを使用
-- ブラウザストレージにコンパイル済みモデルをキャッシュ
+- プライバシーと速度を最大限に高めるために WebGPU を使用
+- 小型モデル向けにモデル量子化を実装
+- バックグラウンド処理に Web Workers を使用
+- コンパイル済みモデルをブラウザーのストレージにキャッシュ
 
 **Open WebUI:**
-- 会話履歴のために永続ボリュームを使用
-- Dockerコンテナのリソース制限を設定
+- 会話履歴には永続ボリュームを使用
+- Docker コンテナーのリソース制限を設定
 - ユーザーデータのバックアップ戦略を実装
-- SSL終端のためにリバースプロキシを設定
+- SSL 終端用のリバースプロキシを設定
 
 ### 統合パターン
 
-**ローカル/クラウドのハイブリッド:**
+**ハイブリッド（ローカル）/クラウド:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -324,42 +325,44 @@ async def analyze_document(file_path: str):
     return summary
 ```
 
-## プロダクション展開
+## 本番環境へのデプロイ
 
-### セキュリティ考慮事項
+### セキュリティに関する考慮事項
 
-- **APIキー**: 環境変数を使用し、ハードコードしない
-- **ネットワーク**: プロダクションではHTTPSを使用し、チームアクセスにはVPNを検討
-- **アクセス制御**: Open WebUIに認証を実装
-- **データプライバシー**: ローカルに留まるデータとクラウドに送信されるデータを監査
-- **更新**: Foundry Localとコンテナを最新状態に保つ
+- **API キー**: 環境変数を使用し、ハードコードは絶対にしない
+- <strong>ネットワーク</strong>: 本番環境では HTTPS を使用し、チームでのアクセスには VPN を検討
+- <strong>アクセス制御</strong>: Open WebUI に認証を実装
+- <strong>データプライバシー</strong>: ローカルに留まるデータとクラウドに送信されるデータを監査
+- <strong>更新</strong>: Foundry Local とコンテナーを最新の状態に保つ
 
-### 監視と保守
+### 監視とメンテナンス
 
-- **ヘルスチェック**: エンドポイントの監視を実装
-- **ログ**: すべてのコンポーネントからログを集中管理
-- **メトリクス**: 応答時間、エラー率、リソース使用量を追跡
-- **バックアップ**: 会話データと設定の定期的なバックアップ
+- <strong>ヘルスチェック</strong>: エンドポイントの監視を実装
+- <strong>ログ記録</strong>: すべてのコンポーネントのログを一元管理
+- <strong>メトリクス</strong>: 応答時間、エラー率、リソース使用量を追跡
+- <strong>バックアップ</strong>: 会話データと構成を定期的にバックアップ
 
-## 参考文献とリソース
+## 参考資料とリソース
 
 ### ドキュメント
-- [Chainlit Documentation](https://docs.chainlit.io/) - フレームワークの完全ガイド
-- [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsoft公式ドキュメント
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU統合
-- [Open WebUI Documentation](https://docs.openwebui.com/) - 高度な設定
+- [Chainlit ドキュメント](https://docs.chainlit.io/) - フレームワークの包括的なガイド
+- [Foundry Local ドキュメント](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsoft 公式ドキュメント
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU との統合
+- [Open WebUI ドキュメント](https://docs.openwebui.com/) - 高度な構成
 
 ### サンプルファイル
-- [`app.py`](../../../../../Module08/samples/04/app.py) - プロダクションChainlitアプリケーション
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - 教育用ノートブック
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - ブラウザベースのAI推論
-- [`open-webui-guide.md`](./open-webui-guide.md) - 完全なOpen WebUIセットアップ
+- [`app.py`](../../../../../Module08/samples/04/app.py) - 本番環境向け Chainlit アプリケーション
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - 学習用ノートブック
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - ブラウザー内 AI 推論
+- [`open-webui-guide.md`](./open-webui-guide.md) - Open WebUI の完全なセットアップ
 
 ### 関連サンプル
-- [Session 4 Documentation](../../04.CuttingEdgeModels.md) - 完全なセッションガイド
-- [Foundry Local Samples](https://github.com/microsoft/foundry-local/tree/main/samples) - 公式サンプル
+- [セッション 4 のドキュメント](../../04.CuttingEdgeModels.md) - セッションの完全ガイド
+- [Foundry Local のサンプル](https://github.com/microsoft/foundry-local/tree/main/samples) - 公式サンプル
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,51 +1,50 @@
-# セッション6: Foundry Local – ツールとしてのモデル
+# セッション 6：Foundry Local – モデルをツールとして活用
 
 ## 概要
 
-モデルをローカルAIオペレーティングレイヤー内の組み合わせ可能なツールとして扱います。このセッションでは、複数の専門的なSLM/LLM呼び出しを連鎖させ、タスクを選択的にルーティングし、アプリケーションに統一されたSDKインターフェースを公開する方法を紹介します。軽量なモデルルーターとタスクプランナーを構築し、それをアプリスクリプトに統合し、Azure AI Foundryへのスケーリングパスを生産ワークロード向けに概説します。
+モデルをローカル AI オペレーティングレイヤー内で組み合わせ可能なツールとして扱います。このセッションでは、複数の特化型 SLM を連鎖させる方法を紹介します。/LLM 呼び出しを連鎖させ、タスクを選択的にルーティングし、アプリケーションに統合 SDK インターフェイスを公開します。軽量なモデルルーターとタスクプランナーを構築してアプリのスクリプトに統合し、本番ワークロード向けに Azure AI Foundry へスケールする方法を概説します。
 
 ## 学習目標
 
-- **モデルを** 宣言された能力を持つ原子ツールとして概念化する
-- **リクエストを** 意図やヒューリスティックスコアリングに基づいてルーティングする
-- **出力を** 複数ステップのタスクで連鎖させる（分解 → 解決 → 改良）
-- **統一されたクライアントAPIを** 下流アプリケーションに統合する
-- **設計を** クラウドにスケールする（OpenAI互換の契約を維持）
+- <strong>概念化する</strong> 宣言された機能を持つアトミックなツールとしてのモデル
+- <strong>ルーティングする</strong> 意図に基づくリクエストの / ヒューリスティックなスコアリング
+- <strong>連鎖させる</strong> 複数ステップのタスクにおける出力を (分解 → 解決 → 改良)
+- <strong>統合する</strong> 下流アプリケーション向けの統合クライアント API
+- <strong>スケールする</strong> 設計をクラウドへ (同じ OpenAI 互換のコントラクト)
 
 ## 前提条件
 
-- セッション1～5を完了していること
-- 複数のローカルモデルがキャッシュされていること（例: `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`）
+- セッション 1～5 の完了
+- 複数のローカルモデルをキャッシュ済み (例： `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### クロスプラットフォーム環境スニペット
+### クロスプラットフォーム環境のスニペット
 
-Windows PowerShell:
+Windows PowerShell：
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-macOS / Linux:
+macOS / Linux：
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-macOSからのリモート/VMサービスアクセス:
+リモート/macOS からの VM サービスアクセス：
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## デモの流れ (30 分)
 
-## デモフロー (30分)
+### 1. ツール機能の宣言 (5 分)
 
-### 1. ツール能力の宣言 (5分)
-
-`samples/06-tools/models_catalog.py`を作成:
+作成する `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. 意図の検出とルーティング (8 分)
 
-### 2. 意図検出とルーティング (8分)
-
-`samples/06-tools/router.py`を作成:
+作成する `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. 複数ステップのタスク連鎖 (7 分)
 
-### 3. 複数ステップのタスク連鎖 (7分)
-
-`samples/06-tools/pipeline.py`を作成:
+作成する `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
+### 4. スタータープロジェクト：適応 `06-models-as-tools` (5 分)
 
-### 4. スタータープロジェクト: `06-models-as-tools`を適応 (5分)
+機能強化：
+- ストリーミングトークンのサポートを追加 (段階的な UI 更新)
+- 信頼度スコアリングを追加：語彙の重複またはプロンプトの評価基準
+- トレース JSON をエクスポート (意図 → モデル → レイテンシ → トークン使用量)
+- 繰り返されるサブステップでキャッシュを再利用する機能を実装
 
-改善点:
-- ストリーミングトークンのサポートを追加（進行状況のUI更新）
-- 信頼度スコアリングを追加: 語彙の重複やプロンプトルーブリック
-- トレースJSONをエクスポート（意図 → モデル → レイテンシ → トークン使用量）
-- 繰り返しのサブステップに対するキャッシュ再利用を実装
-
-### 5. Azureへのスケーリングパス (5分)
+### 5. Azure へのスケーリングパス (5 分)
 
 | レイヤー | ローカル (Foundry) | クラウド (Azure AI Foundry) | 移行戦略 |
-|---------|--------------------|----------------------------|----------|
-| ルーティング | ヒューリスティックPython | 耐久性のあるマイクロサービス | APIをコンテナ化してデプロイ |
-| モデル | SLMsキャッシュ済み | 管理されたデプロイメント | ローカル名をデプロイメントIDにマッピング |
-| 可観測性 | CLI統計/手動 | 中央ログとメトリクス | 構造化されたトレースイベントを追加 |
-| セキュリティ | ローカルホストのみ | Azure認証/ネットワーキング | シークレット用のキーボルトを導入 |
-| コスト | デバイスリソース | 消費課金 | 予算ガードレールを追加 |
+|-------|-----------------|--------------------------|---------------------|
+| ルーティング | ヒューリスティックな Python | 永続的なマイクロサービス | コンテナー化して API をデプロイ |
+| モデル | SLM をキャッシュ | マネージドデプロイ | ローカル名をデプロイ ID に対応付け |
+| 可観測性 | CLI 統計/手動 | 一元化されたログとメトリクス | 構造化されたトレースイベントを追加 |
+| セキュリティ | ローカルホストのみ | Azure 認証 / ネットワーク | シークレット用のキーコンテナーを導入 |
+| コスト | デバイスリソース | 従量課金 | 予算のガードレールを追加 |
 
 ## 検証チェックリスト
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-意図に基づくモデル選択と最終的な改良された出力を期待。
+意図に基づくモデル選択と、最終的に改良された出力が得られることを確認します。
 
 ## トラブルシューティング
 
-| 問題 | 原因 | 修正 |
-|------|------|------|
-| すべてのタスクが同じモデルにルーティングされる | 弱いルール | INTENT_RULESの正規表現セットを強化 |
-| パイプラインが途中で失敗する | モデルがロードされていない | `foundry model run <model>`を実行 |
-| 出力の一貫性が低い | 改良フェーズがない | 要約/検証パスを追加 |
+| 問題 | 原因 | 修正方法 |
+|---------|-------|-----|
+| すべてのタスクが同じモデルにルーティングされる | ルールが不十分 | 拡充する INTENT_RULES 正規表現セット |
+| パイプラインが途中で失敗する | モデルが読み込まれていない | 実行する `foundry run <model>` |
+| 出力の一貫性が低い | 改良フェーズがない | 要約を追加する/検証パス |
 
 ## 参考資料
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry Docs: https://learn.microsoft.com/azure/ai-foundry
-- プロンプト品質パターン: セッション2を参照
+- Foundry Local SDK： https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- Azure AI Foundry ドキュメント： https://learn.microsoft.com/azure/ai-foundry
+- プロンプト品質のパターン：セッション 2 を参照
 
 ---
 
-**セッション時間**: 30分  
-**難易度**: エキスパート
+<strong>セッション時間</strong>: 30 分  
+<strong>難易度</strong>: 上級
 
-## サンプルシナリオとワークショップマッピング
+## サンプルシナリオとワークショップの対応付け
 
 | ワークショップスクリプト / ノートブック | シナリオ | 目的 | データセット / カタログソース |
-|------------------------------------------|----------|------|-----------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | 混合意図プロンプト（リファクタリング、要約、分類）を処理する開発者アシスタント | ヒューリスティック意図 → モデルエイリアスルーティングとトークン使用 | インライン`CATALOG` + 正規表現`RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | 複雑なコーディング支援タスクのための複数ステップ計画と改良 | 分解 → 専門的な実行 → 要約改良ステップ | 同じ`CATALOG`; ステップは計画出力から派生 |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | 複数の意図が混在するプロンプトに対応する開発者アシスタント (リファクタリング、要約、分類) | ヒューリスティックな意図 → モデルエイリアスのルーティングとトークン使用量 | インライン `CATALOG` + 正規表現 `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | 複雑なコーディング支援タスクのための複数ステップの計画と改良 | 分解 → 特化型の実行 → 要約・改良ステップ | 同じ `CATALOG`；ステップは計画の出力から導出 |
 
-### シナリオナラティブ
-エンジニアリング生産性ツールが異種タスクを受け取ります: コードのリファクタリング、アーキテクチャノートの要約、フィードバックの分類。レイテンシとリソース使用を最小化するため、小型の一般モデルが計画と要約を行い、コード専門モデルがリファクタリングを処理し、軽量な分類対応モデルがフィードバックをラベル付けします。パイプラインスクリプトは連鎖と改良を示し、ルータースクリプトは適応的な単一プロンプトルーティングを分離します。
+### シナリオの説明
+エンジニアリングの生産性向上ツールが、コードのリファクタリング、アーキテクチャに関するメモの要約、フィードバックの分類など、さまざまなタスクを受け取ります。レイテンシとリソース使用量を最小限に抑えるため、小型の汎用モデルが計画と要約を行い、コード特化モデルがリファクタリングを担当し、分類機能を備えた軽量モデルがフィードバックにラベルを付けます。パイプラインスクリプトでは連鎖と改良を示し、ルータースクリプトでは適応型の単一プロンプトルーティングを切り離して実装します。
 
-### カタログスナップショット
+### カタログのスナップショット
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### テストプロンプト例
+### テストプロンプトの例
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### トレース拡張 (オプション)
-`models_pipeline.py`の各ステップトレースJSON行を追加:
+### トレースの拡張 (任意)
+ステップごとのトレース JSON 行を追加： `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
+### エスカレーションのヒューリスティック (アイデア)
+計画に「最適化」「セキュリティ」などのキーワード、またはステップの長さが含まれる場合 > 280 文字 → より大きなモデルにエスカレーション (例： `gpt-oss-20b`) そのステップのみ。
 
-### エスカレーションヒューリスティック (アイデア)
-計画に「最適化」、「セキュリティ」などのキーワードが含まれる場合、またはステップの長さが280文字を超える場合 → そのステップのみ大規模モデル（例: `gpt-oss-20b`）にエスカレーション。
+### 任意の機能強化
 
-### オプションの改善
+| 領域 | 機能強化 | 価値 | ヒント |
+|------|-------------|-------|------|
+| キャッシュ | マネージャーとクライアントオブジェクトを再利用 | レイテンシの低減、オーバーヘッドの削減 | 使用する `workshop_utils.get_client` |
+| 使用状況メトリクス | トークン数とステップごとのレイテンシを記録 | プロファイリングと最適化 | ルーティングされた呼び出しごとに時間を計測し、トレースリストに保存 |
+| 適応型ルーティング | 信頼度 / コストを考慮 | 品質とコストのより良いトレードオフ | スコアリングを追加：プロンプトが > N 文字、または正規表現がドメインに一致する場合は、より大きなモデルにエスカレーション |
+| 動的な機能レジストリ | カタログをホットリロード | 再起動や再デプロイが不要 | 読み込む `catalog.json` 実行時に読み込み、ファイルのタイムスタンプを監視 |
+| フォールバック戦略 | 障害時の堅牢性 | 可用性の向上 | プライマリを試し、例外発生時はフォールバックエイリアスを使用 |
+| ストリーミングパイプライン | 早期のフィードバック | UX の向上 | 各ステップをストリーミングし、最終改良用の入力をバッファリング |
+| ベクトル意図埋め込み | より精緻なルーティング | 意図の精度向上 | プロンプトを埋め込み、クラスタリングして重心を機能に対応付け |
+| トレースのエクスポート | 監査可能な連鎖 | コンプライアンス/レポート | JSON 行を出力：ステップ、意図、モデル、 latency_ms、トークン |
+| コストシミュレーション | クラウド移行前の見積もり | 予算計画 | 仮想コストを割り当てる/モデルごとのトークン単価とタスクごとの合計 |
+| 決定論的モード | 再現性 | 安定したベンチマーク | 環境変数： `temperature=0`、ステップ数を固定 |
 
-| 領域 | 改善 | 価値 | ヒント |
-|------|------|------|-------|
-| キャッシュ | マネージャーとクライアントオブジェクトを再利用 | レイテンシ削減、オーバーヘッド削減 | `workshop_utils.get_client`を使用 |
-| 使用状況メトリクス | トークンと各ステップのレイテンシをキャプチャ | プロファイリングと最適化 | 各ルーティング呼び出しを計測し、トレースリストに保存 |
-| 適応的ルーティング | 信頼度/コスト意識 | 品質とコストのトレードオフ向上 | スコアリングを追加: プロンプトがN文字以上または正規表現がドメインに一致する場合 → 大規模モデルにエスカレーション |
-| 動的能力レジストリ | カタログのホットリロード | 再起動不要の再デプロイ | 実行時に`catalog.json`をロード; ファイルタイムスタンプを監視 |
-| フォールバック戦略 | 障害時の堅牢性 | 可用性向上 | プライマリを試行 → 例外時にフォールバックエイリアス |
-| ストリーミングパイプライン | 早期フィードバック | UX改善 | 各ステップをストリームし、最終改良入力をバッファリング |
-| ベクター意図埋め込み | より微妙なルーティング | 意図精度向上 | プロンプトを埋め込み、クラスタリングし、セントロイドを能力にマッピング |
-| トレースエクスポート | 監査可能な連鎖 | コンプライアンス/報告 | JSON行を出力: ステップ、意図、モデル、レイテンシ_ms、トークン |
-| コストシミュレーション | クラウド前の推定 | 予算計画 | モデルごとのトークンあたりの仮想コストを割り当て、タスクごとに集計 |
-| 決定論的モード | 再現性のあるベンチマーク | 安定したベンチマーク | 環境: `temperature=0`, 固定ステップ数 |
-
-#### トレース構造例
+#### トレース構造の例
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### 適応的エスカレーションスケッチ
+#### 適応型エスカレーションの概要
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### モデルカタログホットリロード
+#### モデルカタログのホットリロード
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてお考えください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解について、当社は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

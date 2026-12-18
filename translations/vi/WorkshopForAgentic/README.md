@@ -43,11 +43,11 @@ Workshop này hỗ trợ nhiều thiết bị phần cứng:
 ## Những gì bạn cần
 
 ### Danh sách phần mềm ✅
-- **Python 3.10+** (Ngôn ngữ lập trình của bạn)
+- **Python 3.11+** (Ngôn ngữ lập trình của bạn)
 - **Ollama** (Chạy các mô hình AI trên máy của bạn)
-- **VS Code** (Trình soạn thảo mã nguồn)
-- **Tiện ích mở rộng Python** (Giúp VS Code thông minh hơn)
-- **Git** (Dùng để lấy mã nguồn)
+- **VS Code** (Trình chỉnh sửa mã của bạn)
+- **Python Extension** (Giúp VS Code thông minh hơn)
+- **Git** (Dùng để lấy mã)
 
 ### Kiểm tra phần cứng 💻
 - **Tôi có chạy được không?**: 8GB RAM, 10GB dung lượng trống (được nhưng có thể chậm)
@@ -58,11 +58,11 @@ Workshop này hỗ trợ nhiều thiết bị phần cứng:
 
 ### Bước 1: Nâng cấp Python
 
-Hãy đảm bảo bạn có Python 3.10 trở lên:
+Hãy đảm bảo bạn đã cài Python 3.11 trở lên:
 
 ```bash
 python --version
-# Nên hiển thị Python 3.10.x hoặc cao hơn
+# Should show Python 3.11.x or higher
 ```
 
 Chưa có Python? Tải về tại [python.org](https://python.org) — miễn phí!
@@ -107,10 +107,19 @@ Thật sự, bạn đã có thể bắt đầu tạo phép màu AI!
 Cài đặt toàn bộ phụ thuộc cần thiết cho workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Việc này sẽ cài Microsoft Agent Framework và tất cả các gói cần thiết. Hãy pha một ly cà phê — lần đầu thiết lập có thể mất vài phút! ☕*
+
+Chạy lệnh này từ thư mục gốc của kho lưu trữ. Tệp requirements ghim các phiên bản tương thích của Agent Framework
+và Ollama Python; DevUI và tích hợp Ollama là các gói xem trước.
+Sao chép `WorkshopForAgentic/code/.env.example` vào `WorkshopForAgentic/code/.env`
+và đặt `OLLAMA_CHAT_MODEL_ID` thành `qwen3:8b`, được liệt kê trong
+[thư viện mô hình Ollama](https://ollama.com/library/qwen3). Các ví dụ tìm kiếm
+cũng cần khóa API Ollama trong `OLLAMA_API_KEY`: tìm kiếm trên web là một dịch vụ được lưu trữ
+và gửi truy vấn tìm kiếm đến Ollama, dù chatbot chạy cục bộ.
+Đừng bao giờ đưa khóa của bạn vào kho lưu trữ. Khởi động máy chủ Ollama trước khi chạy các ví dụ.
 
 ## Hướng dẫn Workshop
 
@@ -144,6 +153,6 @@ Phát hiện lỗi? Có ý tưởng? Hãy tạo Issue hoặc PR! Chúng tôi r�
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi nỗ lực đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ nguyên bản được coi là nguồn chính thống và đáng tin cậy. Đối với thông tin quan trọng, nên sử dụng bản dịch chuyên nghiệp do con người thực hiện. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

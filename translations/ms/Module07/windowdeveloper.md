@@ -1,264 +1,265 @@
-# Panduan Pembangunan AI Edge Windows
+# Panduan Pembangunan Edge AI Windows
 
 ## Pengenalan
 
-Selamat datang ke Pembangunan AI Edge Windows - panduan lengkap anda untuk membina aplikasi pintar yang memanfaatkan kuasa AI pada peranti menggunakan platform Windows AI Foundry Microsoft. Panduan ini direka khusus untuk pembangun Windows yang ingin mengintegrasikan keupayaan AI Edge terkini ke dalam aplikasi mereka sambil memanfaatkan sepenuhnya pecutan perkakasan Windows.
+Selamat datang ke Pembangunan Edge AI Windows — panduan menyeluruh anda untuk membina aplikasi pintar yang memanfaatkan kuasa AI pada peranti menggunakan platform Windows AI Foundry Microsoft. Panduan ini direka khusus untuk pembangun Windows yang ingin mengintegrasikan keupayaan Edge AI terkini ke dalam aplikasi mereka sambil memanfaatkan sepenuhnya pecutan perkakasan Windows.
 
 ### Kelebihan AI Windows
 
-Windows AI Foundry mewakili platform yang bersatu, boleh dipercayai, dan selamat yang menyokong keseluruhan kitaran hayat pembangun AI - daripada pemilihan model dan penalaan kepada pengoptimuman dan penyebaran merentasi seni bina CPU, GPU, NPU, dan awan hibrid. Platform ini mendemokrasikan pembangunan AI dengan menyediakan:
+Windows AI Foundry ialah platform yang menyatukan kebolehpercayaan dan keselamatan, serta menyokong keseluruhan kitar hayat pembangun AI — daripada pemilihan dan penalaan halus model hingga pengoptimuman dan pelaksanaan merentas seni bina CPU, GPU, NPU dan awan hibrid. Platform ini mendemokrasikan pembangunan AI dengan menyediakan:
 
-- **Abstraksi Perkakasan**: Penyebaran lancar merentasi silikon AMD, Intel, NVIDIA, dan Qualcomm
-- **Kecerdasan Pada Peranti**: AI yang melindungi privasi dan berjalan sepenuhnya pada perkakasan tempatan
-- **Prestasi Dioptimumkan**: Model yang telah dioptimumkan untuk konfigurasi perkakasan Windows
-- **Sedia Untuk Perusahaan**: Ciri keselamatan dan pematuhan gred pengeluaran
+- **Abstraksi Perkakasan**: Pelaksanaan lancar merentas cip AMD, Intel, NVIDIA dan Qualcomm
+- **Kecerdasan Pada Peranti**: AI yang memelihara privasi dan berjalan sepenuhnya pada perkakasan setempat
+- **Prestasi Dioptimumkan**: Model yang dioptimumkan terlebih dahulu untuk konfigurasi perkakasan Windows
+- **Sedia untuk Perusahaan**: Ciri keselamatan dan pematuhan bertaraf pengeluaran
 
 ### Windows ML 
-Windows Machine Learning (ML) membolehkan pembangun C#, C++, dan Python menjalankan model AI ONNX secara tempatan pada PC Windows melalui ONNX Runtime, dengan pengurusan penyedia pelaksanaan automatik untuk perkakasan yang berbeza (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) boleh digunakan dengan model daripada PyTorch, Tensorflow/Keras, TFLite, scikit-learn, dan rangka kerja lain.
+Windows Machine Learning (ML) membolehkan pembangun C#, C++, dan Python menjalankan model AI ONNX secara setempat pada PC Windows melalui ONNX Runtime, dengan pengurusan penyedia pelaksanaan automatik untuk perkakasan yang berbeza (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) boleh digunakan dengan model daripada PyTorch, Tensorflow/Keras, TFLite, scikit-learn dan rangka kerja lain.
 
-![WindowsML Diagram yang menggambarkan model ONNX melalui Windows ML untuk mencapai NPU, GPU, dan CPU.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML menyediakan salinan ONNX Runtime yang dikongsi di seluruh Windows, serta keupayaan untuk memuat turun penyedia pelaksanaan (EP) secara dinamik.
+![WindowsML Gambar rajah yang menunjukkan model ONNX melalui Windows ML sebelum disalurkan kepada NPU, GPU dan CPU.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-### Mengapa Windows untuk AI Edge?
+Windows ML menyediakan salinan ONNX Runtime yang dikongsi di seluruh Windows, serta keupayaan untuk memuat turun penyedia pelaksanaan secara dinamik (EP).
 
-**Sokongan Perkakasan Universal**
-Windows ML menyediakan pengoptimuman perkakasan automatik di seluruh ekosistem Windows, memastikan aplikasi AI anda berprestasi secara optimum tanpa mengira seni bina silikon yang mendasari.
+### Mengapa Windows untuk Edge AI?
 
-**Runtime AI Terintegrasi**
-Enjin inferens Windows ML terbina dalam menghapuskan keperluan persediaan yang kompleks, membolehkan pembangun memberi tumpuan kepada logik aplikasi dan bukannya kebimbangan infrastruktur.
+**Sokongan Perkakasan Sejagat**
+Windows ML menyediakan pengoptimuman perkakasan automatik merentas seluruh ekosistem Windows, memastikan aplikasi AI anda berprestasi optimum tanpa mengira seni bina cip yang mendasarinya.
 
-**Pengoptimuman PC Copilot+**
-API yang direka khas untuk peranti Windows generasi akan datang dengan Unit Pemprosesan Neural (NPU) khusus yang memberikan prestasi luar biasa setiap watt.
+**Runtime AI Bersepadu**
+Enjin inferens Windows ML terbina dalam menghapuskan keperluan persediaan yang rumit, membolehkan pembangun menumpukan perhatian pada logik aplikasi dan bukannya isu infrastruktur.
+
+**Pengoptimuman Copilot+ PC**
+API yang dibina khusus untuk peranti Windows generasi seterusnya dengan Unit Pemprosesan Neural khusus (NPU) yang memberikan prestasi luar biasa bagi setiap watt.
 
 **Ekosistem Pembangun**
-Alat yang kaya termasuk integrasi Visual Studio, dokumentasi komprehensif, dan aplikasi sampel yang mempercepatkan kitaran pembangunan.
+Peralatan kaya termasuk penyepaduan Visual Studio, dokumentasi menyeluruh dan aplikasi contoh yang mempercepat kitaran pembangunan.
 
 ## Objektif Pembelajaran
 
-Dengan melengkapkan panduan pembangunan AI Edge Windows ini, anda akan menguasai kemahiran penting untuk membina aplikasi AI yang sedia untuk pengeluaran pada platform Windows.
+Dengan melengkapkan panduan pembangunan Edge AI Windows ini, anda akan menguasai kemahiran penting untuk membina aplikasi AI sedia pengeluaran pada platform Windows.
 
-### Kompetensi Teknikal Teras
+### Kecekapan Teknikal Teras
 
 **Penguasaan Windows AI Foundry**
-- Memahami seni bina dan komponen platform Windows AI Foundry
-- Menavigasi keseluruhan kitaran hayat pembangunan AI dalam ekosistem Windows
-- Melaksanakan amalan terbaik keselamatan untuk aplikasi AI pada peranti
-- Mengoptimumkan aplikasi untuk konfigurasi perkakasan Windows yang berbeza
+- Fahami seni bina dan komponen platform Windows AI Foundry
+- Telusuri keseluruhan kitar hayat pembangunan AI dalam ekosistem Windows
+- Laksanakan amalan terbaik keselamatan untuk aplikasi AI pada peranti
+- Optimumkan aplikasi untuk pelbagai konfigurasi perkakasan Windows
 
-**Kepakaran Integrasi API**
-- Menguasai API AI Windows untuk aplikasi teks, visi, dan multimodal
-- Melaksanakan integrasi model bahasa Phi Silica untuk penjanaan teks dan penaakulan
-- Menyebarkan keupayaan penglihatan komputer menggunakan API pemprosesan imej terbina dalam
-- Menyesuaikan model yang telah dilatih menggunakan teknik LoRA (Low-Rank Adaptation)
+**Kepakaran Penyepaduan API**
+- Kuasai API Windows AI untuk aplikasi teks, penglihatan dan multimodal
+- Laksanakan penyepaduan model bahasa Phi Silica untuk penjanaan teks dan penaakulan
+- Gunakan keupayaan penglihatan komputer melalui API pemprosesan imej terbina dalam
+- Sesuaikan model terlatih menggunakan LoRA (Penyesuaian Pangkat Rendah) teknik
 
-**Pelaksanaan Tempatan Foundry**
-- Melayari, menilai, dan menyebarkan model bahasa sumber terbuka menggunakan CLI Foundry Local
-- Memahami pengoptimuman model dan kuantisasi untuk penyebaran tempatan
-- Melaksanakan keupayaan AI luar talian yang berfungsi tanpa sambungan internet
-- Mengurus kitaran hayat model dan kemas kini dalam persekitaran pengeluaran
+**Pelaksanaan Foundry Local**
+- Semak imbas, nilai dan laksanakan model bahasa sumber terbuka menggunakan CLI Foundry Local
+- Fahami pengoptimuman dan pengkuantitian model untuk pelaksanaan setempat
+- Laksanakan keupayaan AI luar talian yang berfungsi tanpa sambungan Internet
+- Urus kitar hayat dan kemas kini model dalam persekitaran pengeluaran
 
-**Penyebaran Windows ML**
-- Membawa model ONNX tersuai ke aplikasi Windows menggunakan Windows ML
-- Memanfaatkan pecutan perkakasan automatik merentasi seni bina CPU, GPU, dan NPU
-- Melaksanakan inferens masa nyata dengan penggunaan sumber yang optimum
-- Mereka bentuk aplikasi AI yang boleh diskalakan untuk kategori peranti Windows yang pelbagai
+**Pelaksanaan Windows ML**
+- Bawa model ONNX tersuai ke aplikasi Windows menggunakan Windows ML
+- Manfaatkan pecutan perkakasan automatik merentas seni bina CPU, GPU dan NPU
+- Laksanakan inferens masa nyata dengan penggunaan sumber yang optimum
+- Reka aplikasi AI boleh skala untuk pelbagai kategori peranti Windows
 
 ### Kemahiran Pembangunan Aplikasi
 
 **Pembangunan Windows Merentas Platform**
-- Membina aplikasi berkuasa AI menggunakan .NET MAUI untuk penyebaran Windows universal
-- Mengintegrasikan keupayaan AI ke dalam aplikasi Win32, UWP, dan Aplikasi Web Progresif
-- Melaksanakan reka bentuk UI responsif yang menyesuaikan diri dengan keadaan pemprosesan AI
-- Mengendalikan operasi AI asinkron dengan corak pengalaman pengguna yang betul
+- Bina aplikasi berkuasa AI menggunakan .NET MAUI untuk pelaksanaan Windows sejagat
+- Integrasikan keupayaan AI ke dalam aplikasi Win32, UWP dan Progressive Web
+- Laksanakan reka bentuk UI responsif yang menyesuaikan diri dengan keadaan pemprosesan AI
+- Kendalikan operasi AI tak segerak dengan corak pengalaman pengguna yang sesuai
 
 **Pengoptimuman Prestasi**
-- Profil dan mengoptimumkan prestasi inferens AI merentasi konfigurasi perkakasan yang berbeza
-- Melaksanakan pengurusan memori yang cekap untuk model bahasa besar
-- Mereka bentuk aplikasi yang merosot dengan anggun berdasarkan keupayaan perkakasan yang tersedia
-- Mengaplikasikan strategi caching untuk operasi AI yang sering digunakan
+- Profilkan dan optimumkan prestasi inferens AI merentas pelbagai konfigurasi perkakasan
+- Laksanakan pengurusan memori yang cekap untuk model bahasa besar
+- Reka aplikasi yang menurun tarafnya secara beransur-ansur berdasarkan keupayaan perkakasan yang tersedia
+- Gunakan strategi caching untuk operasi AI yang kerap digunakan
 
 **Kesediaan Pengeluaran**
-- Melaksanakan pengendalian ralat yang komprehensif dan mekanisme sandaran
-- Mereka bentuk telemetri dan pemantauan untuk prestasi aplikasi AI
-- Mengaplikasikan amalan terbaik keselamatan untuk penyimpanan dan pelaksanaan model AI tempatan
-- Merancang strategi penyebaran untuk aplikasi perusahaan dan pengguna
+- Laksanakan pengendalian ralat dan mekanisme sandaran yang menyeluruh
+- Reka telemetri dan pemantauan untuk prestasi aplikasi AI
+- Amalkan amalan terbaik keselamatan bagi penyimpanan dan pelaksanaan model AI setempat
+- Rancang strategi pelaksanaan untuk aplikasi perusahaan dan pengguna
 
 ### Pemahaman Perniagaan dan Strategik
 
 **Seni Bina Aplikasi AI**
-- Mereka bentuk seni bina hibrid yang mengoptimumkan antara pemprosesan AI tempatan dan awan
-- Menilai pertukaran antara saiz model, ketepatan, dan kelajuan inferens
-- Merancang seni bina aliran data yang mengekalkan privasi sambil membolehkan kecerdasan
-- Melaksanakan penyelesaian AI yang kos efektif yang boleh diskalakan dengan permintaan pengguna
+- Reka seni bina hibrid yang mengoptimumkan pemprosesan AI setempat dan awan
+- Nilai pertukaran antara saiz model, ketepatan dan kelajuan inferens
+- Rancang seni bina aliran data yang mengekalkan privasi sambil membolehkan kecerdasan
+- Laksanakan penyelesaian AI kos efektif yang boleh diskalakan mengikut permintaan pengguna
 
-**Kedudukan Pasaran**
-- Memahami kelebihan kompetitif aplikasi AI asli Windows
-- Mengenal pasti kes penggunaan di mana AI pada peranti memberikan pengalaman pengguna yang unggul
-- Membangunkan strategi go-to-market untuk aplikasi Windows yang dipertingkatkan AI
-- Memposisikan aplikasi untuk memanfaatkan faedah ekosistem Windows
+**Penentududukan Pasaran**
+- Fahami kelebihan daya saing aplikasi AI natif Windows
+- Kenal pasti kes penggunaan yang memberikan pengalaman pengguna lebih baik dengan AI pada peranti
+- Bangunkan strategi pemasaran untuk aplikasi Windows yang dipertingkatkan AI
+- Letakkan aplikasi untuk memanfaatkan kelebihan ekosistem Windows
 
-## Sampel SDK Aplikasi Windows AI
+## Sampel AI Windows App SDK
 
-SDK Aplikasi Windows menyediakan sampel komprehensif yang menunjukkan integrasi AI merentasi pelbagai rangka kerja dan senario penyebaran. Sampel ini adalah rujukan penting untuk memahami corak pembangunan AI Windows.
+Windows App SDK menyediakan sampel menyeluruh yang menunjukkan penyepaduan AI merentas berbilang rangka kerja dan senario pelaksanaan. Sampel ini ialah rujukan penting untuk memahami corak pembangunan Windows AI.
 
 ### Sampel Windows AI Foundry
 
-| Sampel | Rangka Kerja | Kawasan Fokus | Ciri Utama |
-|--------|--------------|---------------|------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integrasi API AI Windows | Aplikasi WinUI lengkap yang menunjukkan API AI Windows, pengoptimuman ARM64, penyebaran yang dibungkus |
+| Sampel | Rangka Kerja | Bidang Tumpuan | Ciri Utama |
+|--------|-----------|------------|-------------|
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Penyepaduan API Windows AI | Aplikasi WinUI lengkap yang menunjukkan API Windows AI, pengoptimuman ARM64 dan pelaksanaan berpakej |
 
 **Teknologi Utama:**
-- API AI Windows
+- API Windows AI
 - Rangka kerja WinUI 3
 - Pengoptimuman platform ARM64
-- Keserasian PC Copilot+
-- Penyebaran aplikasi yang dibungkus
+- Keserasian Copilot+ PC
+- Pelaksanaan aplikasi berpakej
 
 **Prasyarat:**
-- Windows 11 dengan PC Copilot+ disyorkan
+- Windows 11; Copilot+ PC disyorkan
 - Visual Studio 2022
 - Konfigurasi binaan ARM64
-- SDK Aplikasi Windows 1.8.1+
+- Windows App SDK 1.8.1+
 
 ### Sampel Windows ML
 
 #### Sampel C++
 
-| Sampel | Jenis | Kawasan Fokus | Ciri Utama |
-|--------|-------|---------------|------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplikasi Konsol | Windows ML Asas | Penemuan EP, pilihan baris arahan, penyusunan model |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplikasi Konsol | Penyebaran Rangka Kerja | Runtime yang dikongsi, jejak penyebaran yang lebih kecil |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplikasi Konsol | Penyebaran Berdiri Sendiri | Penyebaran mandiri, tiada pergantungan runtime |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Penggunaan Perpustakaan | WindowsML dalam perpustakaan yang dikongsi, pengurusan memori |
+| Sampel | Jenis | Bidang Tumpuan | Ciri Utama |
+|--------|------|------------|-------------|
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplikasi Konsol | Asas Windows ML | Penemuan EP, pilihan baris perintah, penyusunan model |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplikasi Konsol | Pelaksanaan Rangka Kerja | Runtime dikongsi, jejak pelaksanaan lebih kecil |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplikasi Konsol | Pelaksanaan Serba Lengkap | Pelaksanaan kendiri, tiada kebergantungan runtime |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Penggunaan Pustaka | WindowsML dalam pustaka kongsi, pengurusan memori |
 | [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | Tutorial ResNet | Penukaran model, penyusunan EP, tutorial Build 2025 |
 
-#### Sampel C#
+#### C# Sampel
 
 **Aplikasi Konsol**
 
-| Sampel | Jenis | Kawasan Fokus | Ciri Utama |
-|--------|-------|---------------|------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Aplikasi Konsol | Integrasi C# Asas | Penggunaan pembantu yang dikongsi, antara muka baris arahan |
+| Sampel | Jenis | Bidang Tumpuan | Ciri Utama |
+|--------|------|------------|-------------|
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Aplikasi Konsol | Asas C# Penyepaduan | Penggunaan pembantu kongsi, antara muka baris perintah |
 | [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | Tutorial ResNet | Penukaran model, penyusunan EP, tutorial Build 2025 |
 
 **Aplikasi GUI**
 
-| Sampel | Rangka Kerja | Kawasan Fokus | Ciri Utama |
-|--------|--------------|---------------|------------|
+| Sampel | Rangka Kerja | Bidang Tumpuan | Ciri Utama |
+|--------|-----------|------------|-------------|
 | [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | GUI Desktop | Pengelasan imej dengan antara muka WPF |
 | [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | GUI Tradisional | Pengelasan imej dengan Windows Forms |
 | [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | GUI Moden | Pengelasan imej dengan antara muka WinUI 3 |
 
 #### Sampel Python
 
-| Sampel | Bahasa | Kawasan Fokus | Ciri Utama |
-|--------|--------|---------------|------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Pengelasan Imej | Pengikatan Python WinML, pemprosesan imej secara batch |
+| Sampel | Bahasa | Bidang Tumpuan | Ciri Utama |
+|--------|----------|------------|-------------|
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Pengelasan Imej | Ikatan Python WinML, pemprosesan imej kelompok |
 
 ### Prasyarat Sampel
 
 **Keperluan Sistem:**
-- PC Windows 11 yang menjalankan versi 24H2 (binaan 26100) atau lebih tinggi
+- PC Windows 11 yang menjalankan versi 24H2 (binaan 26100) atau lebih baharu
 - Visual Studio 2022 dengan beban kerja C++ dan .NET
-- SDK Aplikasi Windows 1.8.1 atau lebih baru
+- Windows App SDK 1.8.1 atau lebih baharu
 - Python 3.10-3.13 untuk sampel Python pada peranti x64 dan ARM64
 
-**Spesifik Windows AI Foundry:**
-- PC Copilot+ disyorkan untuk prestasi optimum
-- Konfigurasi binaan ARM64 untuk sampel AI Windows
-- Identiti pakej diperlukan (aplikasi yang tidak dibungkus tidak lagi disokong)
+**Khusus untuk Windows AI Foundry:**
+- Copilot+ PC disyorkan untuk prestasi optimum
+- Konfigurasi binaan ARM64 untuk sampel Windows AI
+- Identiti pakej diperlukan (aplikasi tidak berpakej tidak lagi disokong)
 
-### Aliran Kerja Sampel Biasa
+### Aliran Kerja Sampel Lazim
 
 Kebanyakan sampel Windows ML mengikuti corak standard ini:
 
-1. **Inisialisasi Persekitaran** - Cipta persekitaran ONNX Runtime
-2. **Daftar Penyedia Pelaksanaan** - Temui dan daftar pecutan perkakasan yang tersedia (CPU, GPU, NPU)
-3. **Muatkan Model** - Muatkan model ONNX, secara opsional menyusun untuk perkakasan sasaran
-4. **Praproses Input** - Tukarkan imej/data kepada format input model
-5. **Jalankan Inferens** - Laksanakan model dan dapatkan ramalan
-6. **Proses Hasil** - Terapkan softmax dan paparkan ramalan teratas
+1. **Mulakan Persekitaran** - Cipta persekitaran ONNX Runtime
+2. **Daftarkan Penyedia Pelaksanaan** - Temui dan daftarkan pemecut perkakasan yang tersedia (CPU, GPU, NPU)
+3. **Muatkan Model** - Muatkan model ONNX, dan jika perlu susun untuk perkakasan sasaran
+4. **Pram proses Input** - Tukarkan imej/data kepada format input model
+5. **Jalankan Inferens** - Jalankan model dan dapatkan ramalan
+6. **Proses Hasil** - Gunakan softmax dan paparkan ramalan teratas
 
-### Fail Model Digunakan
+### Fail Model yang Digunakan
 
 | Model | Tujuan | Disertakan | Nota |
-|-------|--------|-----------|------|
-| SqueezeNet | Pengelasan imej ringan | ✅ Disertakan | Telah dilatih, sedia untuk digunakan |
-| ResNet-50 | Pengelasan imej ketepatan tinggi | ❌ Memerlukan penukaran | Gunakan [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) untuk penukaran |
+|-------|---------|----------|-------|
+| SqueezeNet | Pengelasan imej ringan | ✅ Disertakan | Terlatih terlebih dahulu, sedia digunakan |
+| ResNet-50 | Pengelasan imej berketepatan tinggi | ❌ Memerlukan penukaran | Gunakan [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) untuk penukaran |
 
 ### Sokongan Perkakasan
 
-Semua sampel secara automatik mengesan dan menggunakan perkakasan yang tersedia:
-- **CPU** - Sokongan universal di semua peranti Windows
+Semua sampel mengesan dan menggunakan perkakasan yang tersedia secara automatik:
+- **CPU** - Sokongan sejagat merentas semua peranti Windows
 - **GPU** - Pengesanan dan pengoptimuman automatik untuk perkakasan grafik yang tersedia
-- **NPU** - Memanfaatkan Unit Pemprosesan Neural pada peranti yang disokong (PC Copilot+)
+- **NPU** - Memanfaatkan Unit Pemprosesan Neural pada peranti yang disokong (Copilot+ PC)
 
 ## Komponen Platform Windows AI Foundry
 
-### 1. API AI Windows
+### 1. API Windows AI
 
-API AI Windows menyediakan keupayaan AI yang sedia digunakan yang dikuasakan oleh model pada peranti, dioptimumkan untuk kecekapan dan prestasi pada peranti PC Copilot+ dengan persediaan minimum yang diperlukan.
+API Windows AI menyediakan keupayaan AI sedia digunakan yang dikuasakan oleh model pada peranti, dioptimumkan untuk kecekapan dan prestasi pada peranti Copilot+ PC dengan persediaan minimum.
 
 #### Kategori API Teras
 
 **Model Bahasa Phi Silica**
-- Model bahasa kecil tetapi berkuasa untuk penjanaan teks dan penaakulan
-- Dioptimumkan untuk inferens masa nyata dengan penggunaan kuasa minimum
-- Sokongan untuk penalaan tersuai menggunakan teknik LoRA
-- Integrasi dengan carian semantik Windows dan pengambilan pengetahuan
+- Model bahasa yang kecil tetapi berkuasa untuk penjanaan teks dan penaakulan
+- Dioptimumkan untuk inferens masa nyata dengan penggunaan kuasa yang minimum
+- Menyokong penalaan halus tersuai menggunakan teknik LoRA
+- Penyepaduan dengan carian semantik dan pengambilan pengetahuan Windows
 
 **API Penglihatan Komputer**
 - **Pengecaman Teks (OCR)**: Ekstrak teks daripada imej dengan ketepatan tinggi
-- **Resolusi Super Imej**: Tingkatkan imej menggunakan model AI tempatan
-- **Segmentasi Imej**: Kenal pasti dan asingkan objek tertentu dalam imej
-- **Penerangan Imej**: Hasilkan penerangan teks terperinci untuk kandungan visual
-- **Padam Objek**: Buang objek yang tidak diingini daripada imej dengan inpainting berkuasa AI
+- **Peningkatan Resolusi Imej**: Besarkan imej menggunakan model AI setempat
+- **Pembahagian Imej**: Kenal pasti dan asingkan objek tertentu dalam imej
+- **Penerangan Imej**: Jana penerangan teks terperinci untuk kandungan visual
+- **Pemadaman Objek**: Alih keluar objek yang tidak diingini daripada imej menggunakan inpainting berkuasa AI
 
 **Keupayaan Multimodal**
-- **Integrasi Visi-Bahasa**: Gabungkan pemahaman teks dan imej
-- **Carian Semantik**: Benarkan pertanyaan bahasa semula jadi merentasi kandungan multimedia
-- **Pengambilan Pengetahuan**: Bina pengalaman carian pintar dengan data tempatan
+- **Penyepaduan Penglihatan-Bahasa**: Gabungkan pemahaman teks dan imej
+- **Carian Semantik**: Dayakan pertanyaan bahasa semula jadi merentas kandungan multimedia
+- **Pengambilan Pengetahuan**: Bina pengalaman carian pintar menggunakan data setempat
 
 ### 2. Foundry Local
 
-Foundry Local menyediakan pembangun akses cepat kepada model bahasa sumber terbuka yang sedia digunakan pada Windows Silicon, menawarkan keupayaan untuk melayari, menguji, berinteraksi, dan menyebarkan model dalam aplikasi tempatan.
+Foundry Local memberikan pembangun akses pantas kepada model bahasa sumber terbuka sedia digunakan pada Windows Silicon, dengan keupayaan untuk menyemak imbas, menguji, berinteraksi dan melaksanakan model dalam aplikasi setempat.
 
-#### Aplikasi Sampel Foundry Local
+#### Aplikasi Contoh Foundry Local
 
-Repositori [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) menyediakan sampel komprehensif merentasi pelbagai bahasa pengaturcaraan dan rangka kerja, menunjukkan pelbagai corak integrasi dan kes penggunaan.
+Repositori [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) menyediakan sampel menyeluruh merentas berbilang bahasa pengaturcaraan dan rangka kerja, yang menunjukkan pelbagai corak penyepaduan dan kes penggunaan.
 
-| Sampel | Bahasa/Rangka Kerja | Kawasan Fokus | Ciri Utama |
-|--------|----------------------|---------------|------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Pelaksanaan RAG | Integrasi Kernel Semantik, stor vektor Qdrant, embedding JINA, pengambilan dokumen, sembang penstriman |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Aplikasi Sembang Desktop | Sembang merentas platform, penukaran model tempatan/awan, integrasi SDK OpenAI, penstriman masa nyata |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Integrasi Asas | Penggunaan SDK mudah, inisialisasi model, fungsi sembang asas |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Integrasi Asas | Penggunaan SDK Python, respons penstriman, API serasi OpenAI |
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrasi Sistem | Penggunaan SDK peringkat rendah, operasi async, klien HTTP reqwest |
+| Sampel | Bahasa/Rangka Kerja | Bidang Tumpuan | Ciri Utama |
+|--------|-------------------|------------|-------------|
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Pelaksanaan RAG | Penyepaduan Semantic Kernel, stor vektor Qdrant, pembenaman JINA, pengingesan dokumen, sembang penstriman |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Aplikasi Sembang Desktop | Sembang merentas platform, pertukaran model setempat/dan awan, penyepaduan OpenAI SDK, penstriman masa nyata |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Penyepaduan Asas | Penggunaan SDK ringkas, pemulaan model, fungsi sembang asas |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Penyepaduan Asas | Penggunaan Python SDK, respons penstriman, API serasi OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Penyepaduan Sistem | Penggunaan SDK aras rendah, operasi tak segerak, klien HTTP reqwest |
 
-#### Kategori Sampel Berdasarkan Kes Penggunaan
+#### Kategori Sampel Mengikut Kes Penggunaan
 
-**RAG (Retrieval-Augmented Generation)**
-- **dotNET/rag**: Pelaksanaan RAG lengkap menggunakan Semantic Kernel, pangkalan data vektor Qdrant, dan JINA embeddings
-- **Arkitektur**: Pengambilan dokumen → Pemecahan teks → Embedding vektor → Carian keserupaan → Respons yang peka konteks
-- **Teknologi**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX embeddings, penyelesaian sembang secara streaming
+**RAG (Penjanaan Dipertingkat Pengambilan)**
+- **dotNET/rag**: Pelaksanaan RAG lengkap menggunakan Semantic Kernel, pangkalan data vektor Qdrant dan pembenaman JINA
+- **Seni Bina**: Pengingesan dokumen → Pemecahan teks → Pembenaman vektor → Carian keserupaan → Respons peka konteks
+- **Teknologi**: Microsoft.SemanticKernel, Qdrant.Client, pembenaman BERT ONNX, pelengkapan sembang penstriman
 
 **Aplikasi Desktop**
-- **electron/foundry-chat**: Aplikasi sembang sedia untuk pengeluaran dengan penukaran model tempatan/awan
-- **Ciri-ciri**: Pemilih model, respons streaming, pengendalian ralat, penyebaran merentas platform
-- **Arkitektur**: Proses utama Electron, komunikasi IPC, skrip preload yang selamat
+- **electron/foundry-chat**: Aplikasi sembang sedia pengeluaran dengan pertukaran model setempat/dan awan
+- **Ciri**: Pemilih model, respons penstriman, pengendalian ralat, pelaksanaan merentas platform
+- **Seni Bina**: Proses utama Electron, komunikasi IPC, skrip preload selamat
 
-**Contoh Integrasi SDK**
-- **JavaScript (Node.js)**: Interaksi model asas dan respons streaming
-- **Python**: Penggunaan API serasi OpenAI dengan streaming async
-- **Rust**: Integrasi peringkat rendah dengan reqwest dan tokio untuk operasi async
+**Contoh Penyepaduan SDK**
+- **JavaScript (Node.js)**: Interaksi model asas dan respons penstriman
+- **Python**: Penggunaan API serasi OpenAI dengan penstriman tak segerak
+- **Rust**: Penyepaduan aras rendah dengan reqwest dan tokio untuk operasi tak segerak
 
 #### Prasyarat untuk Sampel Foundry Local
 
 **Keperluan Sistem:**
 - Windows 11 dengan Foundry Local dipasang
-- Node.js v16+ untuk sampel JavaScript/Electron
-- .NET 8.0+ untuk sampel C#
+- Node.js v16+ untuk JavaScript/sampel Electron
+- .NET 8.0+ untuk C# sampel
 - Python 3.10+ untuk sampel Python
 - Rust 1.70+ untuk sampel Rust
 
@@ -274,7 +275,7 @@ foundry model list
 
 #### Persediaan Khusus Sampel
 
-**Sampel dotNET RAG:**
+**Sampel RAG dotNET:**
 ```powershell
 # Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
@@ -300,10 +301,10 @@ npm install
 npm start
 ```
 
-**Sampel JavaScript/Python/Rust:**
+**JavaScript/Python/Sampel Rust:**
 ```powershell
-# Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
 # Run respective sample
 node src/app.js          # JavaScript
@@ -315,38 +316,38 @@ cargo run               # Rust
 
 **Katalog Model**
 - Koleksi menyeluruh model sumber terbuka yang telah dioptimumkan
-- Model dioptimumkan merentas CPU, GPU, dan NPU untuk penyebaran segera
-- Sokongan untuk keluarga model popular termasuk Llama, Mistral, Phi, dan model khusus domain
+- Model dioptimumkan merentas CPU, GPU dan NPU untuk penggunaan segera
+- Sokongan untuk keluarga model popular termasuk Llama, Mistral, Phi dan model domain khusus
 
 **Integrasi CLI**
-- Antara muka baris arahan untuk pengurusan dan penyebaran model
-- Aliran kerja pengoptimuman dan kuantisasi automatik
-- Integrasi dengan persekitaran pembangunan popular dan saluran CI/CD
+- Antara muka baris perintah untuk pengurusan dan penggunaan model
+- Aliran kerja pengoptimuman dan pengkuantitian automatik
+- Integrasi dengan persekitaran pembangunan dan saluran paip CI yang popular/saluran paip CD
 
-**Penyebaran Tempatan**
-- Operasi luar talian sepenuhnya tanpa pergantungan awan
+**Penggunaan Setempat**
+- Operasi luar talian sepenuhnya tanpa kebergantungan pada awan
 - Sokongan untuk format dan konfigurasi model tersuai
 - Penyajian model yang cekap dengan pengoptimuman perkakasan automatik
 
 ### 3. Windows ML
 
-Windows ML berfungsi sebagai platform AI teras dan runtime inferensi bersepadu pada Windows, membolehkan pembangun menyebarkan model tersuai dengan cekap merentas ekosistem perkakasan Windows yang luas.
+Windows ML berfungsi sebagai platform AI teras dan masa jalan inferens bersepadu pada Windows, membolehkan pembangun menggunakan model tersuai dengan cekap merentas ekosistem perkakasan Windows yang luas.
 
-#### Kelebihan Arkitektur
+#### Manfaat Seni Bina
 
-**Sokongan Perkakasan Universal**
-- Pengoptimuman automatik untuk silikon AMD, Intel, NVIDIA, dan Qualcomm
-- Sokongan untuk pelaksanaan CPU, GPU, dan NPU dengan penukaran yang telus
+**Sokongan Perkakasan Sejagat**
+- Pengoptimuman automatik untuk cip AMD, Intel, NVIDIA dan Qualcomm
+- Sokongan untuk pelaksanaan CPU, GPU dan NPU dengan pertukaran yang telus
 - Abstraksi perkakasan yang menghapuskan kerja pengoptimuman khusus platform
 
 **Fleksibiliti Model**
 - Sokongan untuk format model ONNX dengan penukaran automatik daripada rangka kerja popular
-- Penyebaran model tersuai dengan prestasi gred pengeluaran
-- Integrasi dengan arkitektur aplikasi Windows sedia ada
+- Penggunaan model tersuai dengan prestasi bertaraf produksi
+- Integrasi dengan seni bina aplikasi Windows sedia ada
 
 **Integrasi Perusahaan**
 - Serasi dengan rangka kerja keselamatan dan pematuhan Windows
-- Sokongan untuk alat penyebaran dan pengurusan perusahaan
+- Sokongan untuk alat penggunaan dan pengurusan perusahaan
 - Integrasi dengan sistem pengurusan dan pemantauan peranti Windows
 
 ## Aliran Kerja Pembangunan
@@ -355,65 +356,65 @@ Windows ML berfungsi sebagai platform AI teras dan runtime inferensi bersepadu p
 
 **Persediaan Persekitaran Pembangunan**
 1. Pasang Visual Studio 2022 dengan beban kerja C++ dan .NET
-2. Pasang Windows App SDK 1.8.1 atau lebih baru
+2. Pasang Windows App SDK 1.8.1 atau yang lebih baharu
 3. Konfigurasikan alat CLI Windows AI Foundry
 4. Sediakan sambungan AI Toolkit untuk Visual Studio Code
-5. Tetapkan alat profil prestasi dan pemantauan
-6. Pastikan konfigurasi binaan ARM64 untuk pengoptimuman PC Copilot+
+5. Sediakan alat pemprofilan dan pemantauan prestasi
+6. Pastikan konfigurasi binaan ARM64 untuk pengoptimuman Copilot+ PC
 
 **Persediaan Repositori Sampel**
-1. Klon repositori [Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Navigasi ke `Samples/WindowsAIFoundry/cs-winui` untuk contoh API AI Windows
-3. Navigasi ke `Samples/WindowsML` untuk contoh Windows ML yang komprehensif
+1. Klon [repositori Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Pergi ke `Samples/WindowsAIFoundry/cs-winui` untuk contoh Windows AI API
+3. Pergi ke `Samples/WindowsML` untuk contoh Windows ML yang menyeluruh
 4. Semak [keperluan binaan](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) untuk platform sasaran anda
 
-**Penerokaan Galeri Pembangunan AI**
+**Penerokaan AI Dev Gallery**
 - Terokai aplikasi sampel dan pelaksanaan rujukan
-- Uji API AI Windows dengan demonstrasi interaktif
-- Semak kod sumber untuk amalan terbaik dan corak
-- Kenal pasti sampel yang relevan untuk kes penggunaan khusus anda
+- Uji Windows AI API dengan demonstrasi interaktif
+- Semak kod sumber untuk amalan dan corak terbaik
+- Kenal pasti sampel yang berkaitan dengan kes penggunaan khusus anda
 
 ### Fasa 2: Pemilihan dan Integrasi Model
 
 **Analisis Keperluan**
-- Tentukan keperluan fungsional untuk keupayaan AI
+- Takrifkan keperluan fungsi untuk keupayaan AI
 - Tetapkan kekangan prestasi dan sasaran pengoptimuman
 - Nilai keperluan privasi dan keselamatan
-- Rancang seni bina penyebaran dan strategi penskalaan
+- Rancang seni bina penggunaan dan strategi penskalaan
 
 **Penilaian Model**
-- Gunakan Foundry Local untuk menguji model sumber terbuka untuk kes penggunaan anda
-- Penanda aras API AI Windows terhadap keperluan model tersuai
-- Nilai pertukaran antara saiz model, ketepatan, dan kelajuan inferensi
-- Prototip pendekatan integrasi dengan model terpilih
+- Gunakan Foundry Local untuk menguji model sumber terbuka bagi kes penggunaan anda
+- Tanda aras Windows AI API berbanding keperluan model tersuai
+- Nilai pertukaran antara saiz model, ketepatan dan kelajuan inferens
+- Bina prototaip pendekatan integrasi dengan model terpilih
 
 ### Fasa 3: Pembangunan Aplikasi
 
 **Integrasi Teras**
-- Laksanakan integrasi API AI Windows dengan pengendalian ralat yang betul
-- Reka bentuk antara muka pengguna yang menampung aliran kerja pemprosesan AI
-- Laksanakan strategi caching dan pengoptimuman untuk inferensi model
-- Tambahkan telemetri dan pemantauan untuk prestasi operasi AI
+- Laksanakan integrasi Windows AI API dengan pengendalian ralat yang sesuai
+- Reka antara muka pengguna yang menampung aliran kerja pemprosesan AI
+- Laksanakan strategi pencachean dan pengoptimuman untuk inferens model
+- Tambahkan telemetri dan pemantauan prestasi operasi AI
 
-**Ujian dan Pengesahan**
+**Pengujian dan Pengesahan**
 - Uji aplikasi merentas konfigurasi perkakasan Windows yang berbeza
-- Sahkan metrik prestasi di bawah pelbagai keadaan beban
-- Laksanakan ujian automatik untuk kebolehpercayaan fungsi AI
-- Lakukan ujian pengalaman pengguna dengan ciri yang dipertingkatkan AI
+- Sahkan metrik prestasi dalam pelbagai keadaan beban
+- Laksanakan pengujian automatik untuk kebolehpercayaan fungsi AI
+- Jalankan pengujian pengalaman pengguna bagi ciri yang dipertingkat AI
 
-### Fasa 4: Pengoptimuman dan Penyebaran
+### Fasa 4: Pengoptimuman dan Penggunaan
 
 **Pengoptimuman Prestasi**
-- Profil prestasi aplikasi merentas konfigurasi perkakasan sasaran
+- Profilkan prestasi aplikasi merentas konfigurasi perkakasan sasaran
 - Optimumkan penggunaan memori dan strategi pemuatan model
 - Laksanakan tingkah laku adaptif berdasarkan keupayaan perkakasan yang tersedia
-- Haluskan pengalaman pengguna untuk senario prestasi yang berbeza
+- Perhalus pengalaman pengguna untuk pelbagai senario prestasi
 
-**Penyebaran Pengeluaran**
-- Pek aplikasi dengan kebergantungan model AI yang betul
+**Penggunaan Produksi**
+- Pakejkan aplikasi dengan kebergantungan model AI yang sesuai
 - Laksanakan mekanisme kemas kini untuk model dan logik aplikasi
-- Konfigurasikan pemantauan dan analitik untuk persekitaran pengeluaran
-- Rancang strategi pelancaran untuk penyebaran perusahaan dan pengguna
+- Konfigurasikan pemantauan dan analitik untuk persekitaran produksi
+- Rancang strategi pelancaran untuk penggunaan perusahaan dan pengguna
 
 ## Contoh Pelaksanaan Praktikal
 
@@ -421,232 +422,232 @@ Windows ML berfungsi sebagai platform AI teras dan runtime inferensi bersepadu p
 
 Bina aplikasi Windows yang memproses dokumen menggunakan pelbagai keupayaan AI:
 
-**Teknologi Digunakan:**
-- Phi Silica untuk penjumlahan dokumen dan menjawab soalan
-- API OCR untuk pengekstrakan teks daripada dokumen yang diimbas
-- API Penerangan Imej untuk analisis carta dan rajah
+**Teknologi yang Digunakan:**
+- Phi Silica untuk ringkasan dokumen dan menjawab soalan
+- API OCR untuk mengekstrak teks daripada dokumen yang diimbas
+- API Penerangan Imej untuk menganalisis carta dan rajah
 - Model ONNX tersuai untuk pengelasan dokumen
 
 **Pendekatan Pelaksanaan:**
-- Reka bentuk seni bina modular dengan komponen AI yang boleh dipasang
-- Laksanakan pemprosesan async untuk kumpulan dokumen besar
-- Tambahkan penunjuk kemajuan dan sokongan pembatalan untuk operasi jangka panjang
-- Sertakan keupayaan luar talian untuk pemprosesan dokumen sensitif
+- Reka seni bina modular dengan komponen AI yang boleh dipasang ganti
+- Laksanakan pemprosesan tak segerak untuk kelompok dokumen yang besar
+- Tambahkan penunjuk kemajuan dan sokongan pembatalan untuk operasi yang mengambil masa lama
+- Sertakan keupayaan luar talian untuk memproses dokumen sensitif
 
 ### Contoh 2: Sistem Pengurusan Inventori Runcit
 
-Cipta sistem inventori berkuasa AI untuk aplikasi runcit:
+Cipta sistem inventori berasaskan AI untuk aplikasi runcit:
 
-**Teknologi Digunakan:**
-- Segmentasi Imej untuk pengenalan produk
+**Teknologi yang Digunakan:**
+- Pembahagian Imej untuk pengecaman produk
 - Model penglihatan tersuai untuk pengelasan jenama dan kategori
-- Penyebaran Foundry Local model bahasa runcit khusus
+- Penggunaan model bahasa khusus runcit melalui Foundry Local
 - Integrasi dengan sistem POS dan inventori sedia ada
 
 **Pendekatan Pelaksanaan:**
 - Bina integrasi kamera untuk pengimbasan produk masa nyata
-- Laksanakan pengenalan produk kod bar dan visual
-- Tambahkan pertanyaan inventori bahasa semula jadi menggunakan model bahasa tempatan
-- Reka bentuk seni bina yang boleh diskalakan untuk penyebaran berbilang kedai
+- Laksanakan pengecaman produk melalui kod bar dan visual
+- Tambahkan pertanyaan inventori bahasa semula jadi menggunakan model bahasa setempat
+- Reka seni bina berskala untuk penggunaan berbilang kedai
 
 ### Contoh 3: Pembantu Dokumentasi Penjagaan Kesihatan
 
-Bangunkan alat dokumentasi penjagaan kesihatan yang memelihara privasi:
+Bangunkan alat dokumentasi penjagaan kesihatan yang melindungi privasi:
 
-**Teknologi Digunakan:**
+**Teknologi yang Digunakan:**
 - Phi Silica untuk penjanaan nota perubatan dan sokongan keputusan klinikal
 - OCR untuk mendigitalkan rekod perubatan tulisan tangan
-- Model bahasa perubatan tersuai yang disebarkan melalui Windows ML
-- Penyimpanan vektor tempatan untuk pengambilan pengetahuan perubatan
+- Model bahasa perubatan tersuai yang digunakan melalui Windows ML
+- Storan vektor setempat untuk mendapatkan semula pengetahuan perubatan
 
 **Pendekatan Pelaksanaan:**
-- Pastikan operasi luar talian sepenuhnya untuk privasi pesakit
-- Laksanakan pengesahan dan cadangan terminologi perubatan
-- Tambahkan log audit untuk pematuhan peraturan
-- Reka bentuk integrasi dengan sistem Rekod Kesihatan Elektronik sedia ada
+- Pastikan operasi luar talian sepenuhnya bagi melindungi privasi pesakit
+- Laksanakan pengesahan dan cadangan istilah perubatan
+- Tambahkan pengelogan audit untuk pematuhan peraturan
+- Reka integrasi dengan sistem Rekod Kesihatan Elektronik sedia ada
 
 ## Strategi Pengoptimuman Prestasi
 
-### Pembangunan Sedar Perkakasan
+### Pembangunan Peka Perkakasan
 
 **Pengoptimuman NPU**
-- Reka bentuk aplikasi untuk memanfaatkan keupayaan NPU pada PC Copilot+
-- Laksanakan fallback yang lancar kepada GPU/CPU pada peranti tanpa NPU
+- Reka aplikasi untuk memanfaatkan keupayaan NPU pada Copilot+ PC
+- Laksanakan sandaran lancar kepada GPU/CPU pada peranti tanpa NPU
 - Optimumkan format model untuk pecutan khusus NPU
-- Pantau penggunaan NPU dan ciri termal
+- Pantau penggunaan NPU dan ciri terma
 
 **Pengurusan Memori**
-- Laksanakan strategi pemuatan dan caching model yang cekap
+- Laksanakan strategi pemuatan dan pencachean model yang cekap
 - Gunakan pemetaan memori untuk model besar bagi mengurangkan masa permulaan
-- Reka bentuk aplikasi yang sedar memori untuk peranti dengan sumber terhad
-- Laksanakan kuantisasi model untuk pengoptimuman memori
+- Reka aplikasi yang menjimatkan memori untuk peranti dengan sumber terhad
+- Laksanakan pengkuantitian model untuk pengoptimuman memori
 
 **Kecekapan Bateri**
 - Optimumkan operasi AI untuk penggunaan kuasa minimum
 - Laksanakan pemprosesan adaptif berdasarkan status bateri
-- Reka bentuk pemprosesan latar belakang yang cekap untuk operasi AI berterusan
-- Gunakan alat profil kuasa untuk mengoptimumkan penggunaan tenaga
+- Reka pemprosesan latar belakang yang cekap untuk operasi AI berterusan
+- Gunakan alat pemprofilan kuasa untuk mengoptimumkan penggunaan tenaga
 
-### Pertimbangan Skalabiliti
+### Pertimbangan Kebolehskalaan
 
-**Multi-Threading**
-- Reka bentuk operasi AI yang selamat benang untuk pemprosesan serentak
+**Berbilang Benang**
+- Reka operasi AI yang selamat untuk benang bagi pemprosesan serentak
 - Laksanakan pengagihan kerja yang cekap merentas teras yang tersedia
-- Gunakan corak async/await untuk operasi AI yang tidak menyekat
-- Rancang pengoptimuman kolam benang untuk konfigurasi perkakasan yang berbeza
+- Gunakan async/corak await untuk operasi AI tak menyekat
+- Rancang pengoptimuman kumpulan benang untuk konfigurasi perkakasan yang berbeza
 
-**Strategi Caching**
-- Laksanakan caching pintar untuk operasi AI yang sering digunakan
-- Reka bentuk strategi pembatalan cache untuk kemas kini model
-- Gunakan caching berterusan untuk operasi prapemprosesan yang mahal
-- Laksanakan caching teragih untuk senario berbilang pengguna
+**Strategi Pencachean**
+- Laksanakan pencachean pintar untuk operasi AI yang kerap digunakan
+- Reka strategi pembatalan cache untuk kemas kini model
+- Gunakan pencachean berterusan untuk operasi prapemprosesan yang mahal
+- Laksanakan pencachean teragih untuk senario berbilang pengguna
 
 ## Amalan Terbaik Keselamatan dan Privasi
 
 ### Perlindungan Data
 
-**Pemprosesan Tempatan**
-- Pastikan data sensitif tidak pernah meninggalkan peranti tempatan
-- Laksanakan penyimpanan selamat untuk model AI dan data sementara
-- Gunakan ciri keselamatan Windows untuk sandboxing aplikasi
-- Terapkan penyulitan untuk model yang disimpan dan hasil pemprosesan sementara
+**Pemprosesan Setempat**
+- Pastikan data sensitif tidak pernah meninggalkan peranti setempat
+- Laksanakan storan selamat untuk model AI dan data sementara
+- Gunakan ciri keselamatan Windows untuk pengasingan aplikasi
+- Gunakan penyulitan pada model tersimpan dan hasil pemprosesan perantaraan
 
 **Keselamatan Model**
 - Sahkan integriti model sebelum pemuatan dan pelaksanaan
 - Laksanakan mekanisme kemas kini model yang selamat
-- Gunakan model yang ditandatangani untuk mencegah gangguan
-- Terapkan kawalan akses untuk fail model dan konfigurasi
+- Gunakan model bertandatangan untuk mencegah pengusikan
+- Gunakan kawalan akses pada fail dan konfigurasi model
 
 ### Pertimbangan Pematuhan
 
-**Penyelarasan Peraturan**
-- Reka bentuk aplikasi untuk memenuhi GDPR, HIPAA, dan keperluan peraturan lain
-- Laksanakan log audit untuk proses membuat keputusan AI
-- Sediakan ciri ketelusan untuk hasil yang dijana AI
-- Benarkan kawalan pengguna ke atas pemprosesan data AI
+**Pematuhan Peraturan**
+- Reka aplikasi untuk memenuhi keperluan GDPR, HIPAA dan peraturan lain
+- Laksanakan pengelogan audit untuk proses membuat keputusan AI
+- Sediakan ciri ketelusan bagi hasil yang dijana AI
+- Berikan pengguna kawalan terhadap pemprosesan data AI
 
 **Keselamatan Perusahaan**
-- Integrasi dengan dasar keselamatan perusahaan Windows
-- Sokongan penyebaran terurus melalui alat pengurusan perusahaan
-- Laksanakan kawalan akses berdasarkan peranan untuk ciri AI
-- Sediakan kawalan pentadbiran untuk fungsi AI
+- Integrasikan dengan dasar keselamatan perusahaan Windows
+- Sokong penggunaan terurus melalui alat pengurusan perusahaan
+- Laksanakan kawalan akses berasaskan peranan untuk ciri AI
+- Sediakan kawalan pentadbiran bagi fungsi AI
 
-## Penyelesaian Masalah dan Debugging
+## Penyelesaian Masalah dan Penyahpepijatan
 
-### Cabaran Pembangunan Biasa
+### Cabaran Pembangunan Lazim
 
 **Isu Konfigurasi Binaan**
-- Pastikan konfigurasi platform ARM64 untuk sampel API AI Windows
+- Pastikan konfigurasi platform ARM64 untuk sampel Windows AI API
 - Sahkan keserasian versi Windows App SDK (1.8.1+ diperlukan)
-- Periksa bahawa identiti pakej dikonfigurasi dengan betul (diperlukan untuk API AI Windows)
+- Pastikan identiti pakej dikonfigurasikan dengan betul (diperlukan untuk Windows AI API)
 - Sahkan bahawa alat binaan menyokong versi rangka kerja sasaran
 
 **Isu Pemuatan Model**
 - Sahkan keserasian model ONNX dengan Windows ML
-- Periksa integriti fail model dan keperluan format
-- Sahkan keperluan keupayaan perkakasan untuk model tertentu
-- Debug isu peruntukan memori semasa pemuatan model
+- Semak integriti fail model dan keperluan format
+- Sahkan keperluan keupayaan perkakasan bagi model tertentu
+- Nyahpepijat isu peruntukan memori semasa pemuatan model
 - Pastikan pendaftaran penyedia pelaksanaan untuk pecutan perkakasan
 
-**Pertimbangan Mod Penyebaran**
-- **Mod Berdiri Sendiri**: Disokong sepenuhnya dengan saiz penyebaran yang lebih besar
-- **Mod Bergantung Rangka Kerja**: Jejak lebih kecil tetapi memerlukan runtime yang dikongsi
-- **Aplikasi Tidak Dikemas**: Tidak lagi disokong untuk API AI Windows
-- Gunakan `dotnet run -p:Platform=ARM64 -p:SelfContained=true` untuk penyebaran ARM64 berdiri sendiri
+**Pertimbangan Mod Penggunaan**
+- **Mod Kendiri**: Disokong sepenuhnya dengan saiz penggunaan yang lebih besar
+- **Mod Bergantung pada Rangka Kerja**: Jejak penggunaan lebih kecil tetapi memerlukan masa jalan kongsi
+- **Aplikasi Tanpa Pakej**: Tidak lagi disokong untuk Windows AI API
+- Gunakan `dotnet run -p:Platform=ARM64 -p:SelfContained=true` untuk penggunaan ARM64 kendiri
 
 **Masalah Prestasi**
-- Profil prestasi aplikasi merentas konfigurasi perkakasan yang berbeza
-- Kenal pasti halangan dalam saluran pemprosesan AI
+- Profilkan prestasi aplikasi merentas konfigurasi perkakasan yang berbeza
+- Kenal pasti kesesakan dalam saluran paip pemprosesan AI
 - Optimumkan operasi prapemprosesan dan pascapemprosesan data
 - Laksanakan pemantauan prestasi dan amaran
 
 **Kesukaran Integrasi**
-- Debug isu integrasi API dengan pengendalian ralat yang betul
+- Nyahpepijat isu integrasi API dengan pengendalian ralat yang sesuai
 - Sahkan format data input dan keperluan prapemprosesan
-- Uji kes tepi dan keadaan ralat dengan teliti
-- Laksanakan log yang komprehensif untuk debugging isu pengeluaran
+- Uji kes pinggir dan keadaan ralat dengan teliti
+- Laksanakan pengelogan menyeluruh untuk menyahpepijat isu produksi
 
-### Alat dan Teknik Debugging
+### Alat dan Teknik Penyahpepijatan
 
 **Integrasi Visual Studio**
-- Gunakan debugger AI Toolkit untuk analisis pelaksanaan model
-- Laksanakan profil prestasi untuk operasi AI
-- Debug operasi AI async dengan pengendalian pengecualian yang betul
-- Gunakan alat profil memori untuk pengoptimuman
+- Gunakan penyahpepijat AI Toolkit untuk menganalisis pelaksanaan model
+- Laksanakan pemprofilan prestasi untuk operasi AI
+- Nyahpepijat operasi AI tak segerak dengan pengendalian pengecualian yang sesuai
+- Gunakan alat pemprofilan memori untuk pengoptimuman
 
 **Alat Windows AI Foundry**
-- Manfaatkan CLI Foundry Local untuk ujian dan pengesahan model
-- Gunakan alat ujian API AI Windows untuk pengesahan integrasi
-- Laksanakan log tersuai untuk pemantauan operasi AI
-- Cipta ujian automatik untuk kebolehpercayaan fungsi AI
+- Manfaatkan CLI Foundry Local untuk pengujian dan pengesahan model
+- Gunakan alat pengujian Windows AI API untuk mengesahkan integrasi
+- Laksanakan pengelogan tersuai untuk memantau operasi AI
+- Cipta pengujian automatik untuk kebolehpercayaan fungsi AI
 
-## Menyediakan Aplikasi Anda untuk Masa Depan
+## Menjadikan Aplikasi Anda Tahan Masa Hadapan
 
-### Teknologi Baru
+### Teknologi Baharu
 
 **Perkakasan Generasi Seterusnya**
-- Reka bentuk aplikasi untuk memanfaatkan keupayaan NPU masa depan
-- Rancang untuk saiz dan kerumitan model yang meningkat
-- Laksanakan seni bina adaptif untuk perkakasan yang berkembang
-- Pertimbangkan algoritma sedia kuantum untuk keserasian masa depan
+- Reka aplikasi untuk memanfaatkan keupayaan NPU masa hadapan
+- Rancang untuk saiz dan kerumitan model yang semakin meningkat
+- Laksanakan seni bina adaptif untuk perkakasan yang terus berkembang
+- Pertimbangkan algoritma sedia kuantum untuk keserasian masa hadapan
 
 **Keupayaan AI Lanjutan**
 - Bersedia untuk integrasi AI multimodal merentas lebih banyak jenis data
-- Rancang untuk AI kolaboratif masa nyata antara pelbagai peranti
-- Reka bentuk untuk keupayaan pembelajaran teragih
-- Pertimbangkan seni bina kecerdasan hibrid tepi-awan
+- Rancang AI kolaboratif masa nyata antara berbilang peranti
+- Reka untuk keupayaan pembelajaran bersekutu
+- Pertimbangkan seni bina kecerdasan hibrid pinggir-awan
 
 ### Pembelajaran dan Penyesuaian Berterusan
 
 **Kemas Kini Model**
 - Laksanakan mekanisme kemas kini model yang lancar
-- Reka bentuk aplikasi untuk menyesuaikan diri dengan keupayaan model yang dipertingkatkan
-- Rancang untuk keserasian ke belakang dengan model sedia ada
+- Reka aplikasi agar dapat menyesuaikan diri dengan keupayaan model yang dipertingkat
+- Rancang keserasian ke belakang dengan model sedia ada
 - Laksanakan ujian A/B untuk penilaian prestasi model
 
 **Evolusi Ciri**
-- Reka bentuk seni bina modular yang menampung keupayaan AI baharu
-- Rancang untuk integrasi API AI Windows yang muncul
-- Laksanakan bendera ciri untuk pelancaran keupayaan secara beransur-ansur
-- Reka bentuk antara muka pengguna yang menyesuaikan diri dengan ciri AI yang dipertingkatkan
+- Reka seni bina modular yang menampung keupayaan AI baharu
+- Rancang integrasi Windows AI API yang baharu muncul
+- Laksanakan bendera ciri untuk pelancaran keupayaan secara berperingkat
+- Reka antara muka pengguna yang menyesuaikan diri dengan ciri AI yang dipertingkat
 
 ## Kesimpulan
 
-Pembangunan Windows Edge AI mewakili pertemuan keupayaan AI yang kuat dengan platform Windows yang kukuh, selamat, dan boleh diskalakan. Dengan menguasai ekosistem Windows AI Foundry, pembangun boleh mencipta aplikasi pintar yang memberikan pengalaman pengguna yang luar biasa sambil mengekalkan piawaian tertinggi privasi, keselamatan, dan prestasi.
+Pembangunan Edge AI Windows merupakan gabungan keupayaan AI yang hebat dengan platform Windows yang teguh, selamat dan boleh diskalakan. Dengan menguasai ekosistem Windows AI Foundry, pembangun boleh mencipta aplikasi pintar yang memberikan pengalaman pengguna luar biasa sambil mengekalkan piawaian privasi, keselamatan dan prestasi tertinggi.
 
-Gabungan API AI Windows, Foundry Local, dan Windows ML menyediakan asas yang tiada tandingan untuk membina generasi seterusnya aplikasi Windows pintar. Apabila AI terus berkembang, platform Windows memastikan aplikasi anda akan berkembang dengan teknologi yang muncul sambil mengekalkan keserasian dan prestasi merentas ekosistem perkakasan Windows yang pelbagai.
+Gabungan Windows AI API, Foundry Local dan Windows ML menyediakan asas yang tiada tandingan untuk membina generasi aplikasi Windows pintar yang seterusnya. Seiring perkembangan AI, platform Windows memastikan aplikasi anda dapat berkembang seiring teknologi baharu sambil mengekalkan keserasian dan prestasi merentas ekosistem perkakasan Windows yang pelbagai.
 
-Sama ada anda membina aplikasi pengguna, penyelesaian perusahaan, atau alat industri khusus, pembangunan Windows Edge AI memberi kuasa kepada anda untuk mencipta pengalaman yang pintar, responsif, dan sangat terintegrasi yang memanfaatkan sepenuhnya potensi peranti Windows moden.
+Sama ada anda membina aplikasi pengguna, penyelesaian perusahaan atau alat industri khusus, pembangunan Edge AI Windows membolehkan anda mencipta pengalaman pintar, responsif dan bersepadu mendalam yang memanfaatkan sepenuhnya potensi peranti Windows moden.
 
 ## Sumber Tambahan
 
 ### Dokumentasi dan Pembelajaran
 - [Dokumentasi Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
-- [Rujukan API AI Windows](https://learn.microsoft.com/windows/ai/apis/)
-- [Mulakan membina aplikasi dengan API AI Windows](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local Getting Started](https://learn.microsoft.com
+- [Rujukan Windows AI API](https://learn.microsoft.com/windows/ai/apis/)
+- [Mulakan pembinaan aplikasi dengan Windows AI API](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Panduan Permulaan Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Gambaran Keseluruhan Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
 - [Keperluan Sistem Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
 - [Persediaan Persekitaran Pembangunan Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Repositori Contoh dan Kod
-- [Contoh Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Contoh Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+### Repositori Sampel dan Kod
+- [Windows App SDK Samples - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
 - [Contoh Inferens ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Repositori Contoh Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Repositori Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### Alat Pembangunan
-- [Toolkit AI untuk Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [Galeri Pembangunan AI](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
-- [Contoh Windows AI](https://learn.microsoft.com/windows/ai/samples/)
+- [AI Toolkit untuk Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Sampel Windows AI](https://learn.microsoft.com/windows/ai/samples/)
 - [Alat Penukaran Model](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
 ### Sokongan Teknikal
 - [Dokumentasi Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Dokumentasi ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Dokumentasi Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Laporkan Isu - Contoh Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Laporkan Isu - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Komuniti dan Sokongan
 - [Komuniti Pembangun Windows](https://developer.microsoft.com/en-us/windows/)
@@ -655,11 +656,13 @@ Sama ada anda membina aplikasi pengguna, penyelesaian perusahaan, atau alat indu
 
 ---
 
-*Panduan ini direka untuk berkembang seiring dengan ekosistem Windows AI yang pesat maju. Kemas kini secara berkala memastikan keselarasan dengan keupayaan platform terkini dan amalan terbaik pembangunan.*
+*Panduan ini direka bentuk untuk berkembang seiring ekosistem Windows AI yang maju dengan pesat. Kemas kini berkala memastikan keselarasan dengan keupayaan platform terkini dan amalan terbaik pembangunan.*
 
-[08. Praktikal Dengan Microsoft Foundry Local - Toolkit Pembangun Lengkap](../Module08/README.md)
+[08. Praktikal dengan Microsoft Foundry Local - Kit Alat Pembangun Lengkap](../Module08/README.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

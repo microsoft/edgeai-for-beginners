@@ -1,210 +1,211 @@
-# Introduktion till Edge AI för Nybörjare
+# Introduktion till Edge AI för nybörjare
 
-![Edge AI Introduktion](../../translated_images/sv/cover.eb18d1b9605d754b.webp)
+![Introduktion till Edge AI](../../translated_images/sv/cover.eb18d1b9605d754b.webp)
 
-Välkommen till din resa inom **Edge Artificial Intelligence** – ett revolutionerande tillvägagångssätt som tar AI:s kraft direkt till där data skapas och beslut behöver fattas. Denna introduktion kommer att lägga grunden för att förstå varför Edge AI representerar framtiden för intelligent databehandling och hur du kan bemästra dess implementering.
+Välkommen till din resa in i **artificiell intelligens vid nätverkskanten** – ett revolutionerande tillvägagångssätt som för AI:s kraft direkt dit data skapas och beslut behöver fattas. Den här introduktionen lägger grunden för att förstå varför Edge AI representerar framtiden för intelligent databehandling och hur du kan bemästra implementeringen.
 
 ## Vad är Edge AI?
 
-Edge AI innebär en grundläggande förändring från traditionell molnbaserad AI-bearbetning till **lokal, enhetsbaserad intelligens**. Istället för att skicka data till avlägsna servrar bearbetar Edge AI information direkt på edge-enheter – smartphones, IoT-sensorer, industriell utrustning, autonoma fordon och inbyggda system.
+Edge AI innebär en grundläggande förändring från traditionell molnbaserad AI-bearbetning till **lokal intelligens på enheten**. I stället för att skicka data till avlägsna servrar bearbetar Edge AI information direkt på edge-enheter – smarttelefoner, IoT-sensorer, industriutrustning, autonoma fordon och inbyggda system.
 
-### Edge AI Paradigmet
+### Edge AI-paradigmet
 
 ```
 Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Denna paradigmskifte eliminerar resan till molnet och möjliggör:
-- **Omedelbara svar** (sub-millisekund latens)
-- **Förbättrad integritet** (data lämnar aldrig enheten)
-- **Tillförlitlig drift** (fungerar utan internetanslutning)
-- **Minskade kostnader** (minimal bandbredd och molnbearbetning)
+När ett program utför inferens lokalt i stället för att anropa en molntjänst kan det undvika en tur och retur över nätverket:
+- **Lägre latens** när modellen och nödvändiga data finns tillgängliga lokalt; den faktiska svarstiden beror på enheten och arbetsbelastningen
+- **Större kontroll över data** eftersom ett program kan bearbeta dem lokalt i stället för att skicka dem till en molntjänst
+- **Funktion utan internetanslutning** när programmet, modellen och dess beroenden inte kräver någon nätverksanslutning
+- **Mindre dataöverföring** och potentiellt lägre användning av molnberäkningar, med avvägningar mot kostnader för lokal maskinvara, energi och underhåll
 
-## Varför Edge AI är Viktigt Nu
+## Därför är Edge AI viktigt just nu
 
-### Den Perfekta Stormen av Innovation
+### Den perfekta innovationsstormen
 
-Tre teknologiska trender har konvergerat för att göra Edge AI inte bara möjligt, utan nödvändigt:
+Tre tekniska trender har sammanfallit och gjort Edge AI inte bara möjligt, utan nödvändigt:
 
-1. **Hårdvarurevolution**: Moderna chipsets (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) packar AI-acceleration i kompakta, energieffektiva paket
-2. **Modelloptimering**: Små språkmodeller (SLMs) som Phi-4, Gemma och Mistral levererar 80-90% av stora modellers prestanda i 10-20% av storleken
-3. **Efterfrågan i verkligheten**: Industrier kräver omedelbar, privat och tillförlitlig AI som molnlösningar inte kan erbjuda
+1. **Hårdvarurevolution**: Moderna kretsuppsättningar (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) rymmer nu AI-acceleration i kompakta, energieffektiva paket
+2. **Modelloptimering**: Små språkmodeller (SLM:er) kan minska kraven vid driftsättning, men kvalitet och resursanvändning beror på modellen, uppgiften, maskinvaran och optimeringsmetoden
+3. **Efterfrågan i verkligheten**: Branscher behöver omedelbar, privat och tillförlitlig AI som molnlösningar inte kan erbjuda
 
-### Kritiska Affärsdrivkrafter
+### Viktiga affärsdrivkrafter
 
-**Integritet & Efterlevnad**
-- Hälsovård: Patientdata måste förbli lokalt (HIPAA-efterlevnad)
-- Finans: Transaktionsbearbetning kräver datasuveränitet
-- Tillverkning: Proprietära processer behöver skydd mot exponering
+**Integritet och regelefterlevnad**
+- Hälso- och sjukvård: Skydda patientinformation och följ de krav som gäller för organisationen och driftsättningen
+- Finans: Tillämpa krav på datastyrning och datalagring vid transaktionshantering
+- Tillverkning: Skydda driftdata och proprietära data från obehörig åtkomst
 
 **Prestandakrav**
-- Autonoma fordon: Livskritiska beslut på millisekunder
-- Industriell automation: Realtidskvalitetskontroll och säkerhetsövervakning
-- Spel & AR/VR: Uppslukande upplevelser kräver noll märkbar latens
+- Autonoma fordon: Säkerhetskritiska beslut på millisekunder
+- Industriell automatisering: Kvalitetskontroll och säkerhetsövervakning i realtid
+- Spel och AR/VR: Uppslukande upplevelser kräver att märkbar latens elimineras
 
-**Ekonomisk Effektivitet**
-- Telekommunikation: Bearbetning av miljontals IoT-sensoravläsningar lokalt
-- Detaljhandel: Butiksanalys utan massiva bandbreddskostnader
-- Smarta städer: Distribuerad intelligens över tusentals enheter
+**Kostnadseffektivitet**
+- Telekommunikation: Lokal bearbetning av miljontals IoT-sensoravläsningar
+- Detaljhandel: Analys i butik utan enorma kostnader för bandbredd
+- Smarta städer: Distribuerad intelligens i tusentals enheter
 
-## Industrier Förändrade av Edge AI
+## Branscher som förändras av Edge AI
 
-### 🏭 **Tillverkning & Industri 4.0**
-- **Prediktivt Underhåll**: AI-modeller på industriell utrustning förutser fel innan de inträffar
-- **Kvalitetskontroll**: Realtidsdetektering av defekter på produktionslinjer
-- **Säkerhetsövervakning**: Omedelbar upptäckt och respons på faror
-- **Försörjningskedja**: Intelligent lagerhantering vid varje nod
+### 🏭 **Tillverkning och Industri 4.0**
+- **Prediktivt underhåll**: AI-modeller i industriutrustning förutsäger fel innan de inträffar
+- **Kvalitetskontroll**: Detektering av defekter i realtid på produktionslinjer
+- **Säkerhetsövervakning**: Omedelbar upptäckt av faror och åtgärder
+- **Leveranskedja**: Intelligent lagerhantering i varje led
 
-**Verklig Effekt**: Siemens använder Edge AI för prediktivt underhåll, vilket minskar driftstopp med 30-50% och underhållskostnader med 25%.
+**Exempel på användningsfall**: En lokal modell kan analysera sensordata från utrustning och hjälpa till att flagga förhållanden som ett underhållsteam bör undersöka.
 
-### 🏥 **Hälsovård & Medicinska Enheter**
-- **Diagnostisk Bildbehandling**: AI-driven analys av röntgen och MRI vid vårdplatsen
+### 🏥 **Hälso- och sjukvård samt medicintekniska produkter**
+- **Diagnostisk bildbehandling**: AI-driven analys av röntgen- och MR-bilder vid vårdtillfället
 - **Patientövervakning**: Kontinuerlig hälsobedömning via bärbara enheter
-- **Kirurgisk Assistans**: Realtidsvägledning under procedurer
-- **Läkemedelsutveckling**: Lokal bearbetning av molekylära simuleringar
+- **Kirurgiskt stöd**: Vägledning i realtid under ingrepp
+- **Läkemedelsutveckling**: Lokal bearbetning av molekylsimuleringar
 
-**Verklig Effekt**: Philips Edge AI-lösningar gör det möjligt för radiologer att diagnostisera tillstånd 40% snabbare samtidigt som de bibehåller 99% noggrannhet.
+**Exempel på användningsfall**: Ett arbetsflöde för bildbehandling kan köra en modell nära enheten för att hjälpa till att prioritera bilder för klinisk granskning. All klinisk användning kräver lämplig validering och tillsyn.
 
-### 🚗 **Autonoma System & Transport**
-- **Självkörande Fordon**: Beslut på bråkdelen av en sekund för navigering och säkerhet
-- **Trafikhantering**: Intelligent kontroll av korsningar och optimering av trafikflöden
-- **Flottoperationer**: Realtidsoptimering av rutter och övervakning av fordonsstatus
+### 🚗 **Autonoma system och transporter**
+- **Självkörande fordon**: Beslutsfattande på bråkdelen av en sekund för navigering och säkerhet
+- **Trafikstyrning**: Intelligent styrning av korsningar och trafikflöde
+- **Flottverksamhet**: Ruttoptimering i realtid och övervakning av fordonsstatus
 - **Logistik**: Autonoma lagerrobotar och leveranssystem
 
-**Verklig Effekt**: Teslas Full Self-Driving-system bearbetar sensordata lokalt och fattar över 40 beslut per sekund för säker autonom navigering.
+**Exempel på användningsfall**: Ett fordon kan bearbeta sensordata lokalt för att stödja navigerings- och förarassistansfunktioner. Säkerhetskritiska system kräver rigorös validering.
 
-### 🏙️ **Smarta Städer & Infrastruktur**
-- **Offentlig Säkerhet**: Realtidsupptäckt av hot och nödsituationer
-- **Energihantering**: Optimering av smarta nät och integration av förnybar energi
-- **Miljöövervakning**: Luftkvalitet, bullerföroreningar och klimatspårning
+### 🏙️ **Smarta städer och infrastruktur**
+- **Allmän säkerhet**: Hotdetektering och räddningsinsatser i realtid
+- **Energihantering**: Optimering av smarta elnät och integrering av förnybar energi
+- **Miljöövervakning**: Luftkvalitet, buller och klimatövervakning
 - **Stadsplanering**: Analys av trafikflöden och optimering av infrastruktur
 
-**Verklig Effekt**: Singapores smarta stadsinitiativ använder över 100,000 Edge AI-sensorer för trafikhantering, vilket minskar pendlingstider med 25%.
+**Exempel på användningsfall**: Ett trafiksystem kan bearbeta data från kameror eller sensorer lokalt och endast dela den information som behövs för trafikstyrningen.
 
-### 📱 **Konsumentteknologi & Mobil**
-- **Smartphone AI**: Förbättrad fotografering, röstassistenter och personalisering
-- **Smarta Hem**: Intelligent automation och säkerhetssystem
-- **Bärbara Enheter**: Hälsomonitorering och optimering av träning
-- **Spel**: Realtidsförbättring av grafik och optimering av spelupplevelser
+### 📱 **Konsumentteknik och mobil teknik**
+- **AI i smarttelefoner**: Förbättrad fotografering, röstassistenter och anpassning
+- **Smarta hem**: Intelligent automatisering och säkerhetssystem
+- **Bärbara enheter**: Hälsoövervakning och träningsoptimering
+- **Spel**: Grafikförbättring och speloptimering i realtid
 
-**Verklig Effekt**: Apples Neural Engine bearbetar 15,8 biljoner operationer per sekund lokalt, vilket möjliggör funktioner som realtidsöversättning och beräkningsfotografi.
+**Exempel på användningsfall**: Telefoner och datorer kan köra bild- och språkmodeller lokalt för funktioner som bildförbättring eller översättning.
 
-## Små Språkmodeller: Motorn bakom Edge AI
+## Små språkmodeller: motorn bakom Edge AI
 
-### Vad är Små Språkmodeller (SLMs)?
+### Vad är små språkmodeller (SLM:er)?
 
-SLMs är **komprimerade, optimerade versioner** av stora språkmodeller, specifikt designade för edge-implementering:
+Små språkmodeller (SLM:er) är språkmodeller som utformats eller anpassats för att använda färre resurser än många stora språkmodeller. Storlek och förmåga varierar mellan olika modeller:
 
-- **Phi-4**: 14B parametrar, optimerad för resonemang och kodgenerering
-- **Gemma 2B/7B**: Googles effektiva modeller för olika NLP-uppgifter
-- **Mistral-7B**: Högprestandamodell med kommersiellt vänlig licensiering
-- **Qwen-serien**: Alibabas flerspråkiga modeller optimerade för mobil implementering
+- **Phi-4**: En modellfamiljsmedlem med 14 miljarder parametrar, utformad för resonemang och språkrelaterade uppgifter
+- **Gemma 3**: Googles modellfamilj, med olika storlekar och förmågor mellan varianterna
+- **Mistral**: En familj av språkmodeller; kontrollera den valda modellens licens och krav för driftsättning
+- **Qwen**: En flerspråkig modellfamilj vars förmågor och licenser varierar mellan versioner
 
-### Fördelarna med SLMs
+### Fördelarna med SLM:er
 
-| Kapacitet | Stora Språkmodeller | Små Språkmodeller |
-|-----------|----------------------|-------------------|
-| **Storlek** | 70B-405B parametrar | 1B-14B parametrar |
-| **Minne** | 40-200GB RAM | 2-16GB RAM |
-| **Inferenshastighet** | 2-10 sekunder | 50-500ms |
-| **Implementering** | Högpresterande servrar | Smartphones, inbyggda enheter |
-| **Kostnad** | $1000s/månad | Engångskostnad för hårdvara |
-| **Integritet** | Data skickas till molnet | Bearbetning sker lokalt |
+| Egenskap | Stora språkmodeller | Små språkmodeller |
+|------------|----------------------|----------------------|
+| **Storlek** | Ofta stora, men varierar mellan modeller | Ofta mindre, men varierar mellan modeller |
+| **Minne** | Beror på modell, kontext och serverkonfiguration | Beror på modell, kvantisering, kontext och körmiljö |
+| **Inferenshastighet** | Mät den för modellen och arbetsbelastningen | Mät den på målenheten och för arbetsbelastningen |
+| **Driftsättning** | Driftsätts ofta på servrar | Kan köras på datorer, telefoner eller inbyggda enheter som uppfyller kraven |
+| **Kostnad** | Kan medföra löpande kostnader för drift och användning | Undviker vissa kostnader för inferens i molnet, men använder fortfarande lokal maskinvara och energi |
+| **Integritet** | Datahanteringen beror på tjänsten och konfigurationen | Lokal bearbetning kan hålla data på enheten när programmet är konfigurerat för det |
 
-### Prestandarealitet
+### Verklighetskontroll av prestanda
 
-Moderna SLMs uppnår anmärkningsvärda kapaciteter:
-- **90% av GPT-3.5 prestanda** i många uppgifter
-- **Realtidskonversation** kapaciteter
-- **Kodgenerering och felsökning**
-- **Flerspråkig översättning**
-- **Dokumentanalys och sammanfattning**
+SLM:er kan utföra användbart arbete på resurssnål maskinvara, men det finns inget enskilt prestandavärde som gäller för alla modeller och uppgifter. Jämför kandidater med representativa instruktioner och mät latens, kvalitet och resursanvändning på den maskinvara du planerar att använda.
+
+Beroende på modell och körmiljö kan SLM-program stödja konversation, kodassistans, översättning och dokumentsammanfattning.
 
 ## Lärandemål
 
-Genom att slutföra denna EdgeAI för Nybörjare-kurs kommer du att:
+När du har slutfört den här kursen EdgeAI för nybörjare kommer du att kunna:
 
-### 🎯 **Grundläggande Kunskaper**
-- Förstå de tekniska och affärsmässiga drivkrafterna bakom Edge AI-adoption
-- Jämföra edge- och moln-AI-arkitekturer och deras lämpliga användningsområden
-- Identifiera egenskaper och kapaciteter hos olika SLM-familjer
-- Analysera hårdvarukraven för Edge AI-implementering
+### 🎯 **Grundläggande kunskaper**
+- Förstå de tekniska och affärsmässiga drivkrafterna bakom införandet av Edge AI
+- Jämföra edge- och molnbaserade AI-arkitekturer och deras lämpliga användningsområden
+- Identifiera egenskaper och förmågor hos olika SLM-familjer
+- Analysera maskinvarukraven för driftsättning av edge-AI
 
-### 🛠️ **Tekniska Färdigheter**
-- Implementera SLMs på olika plattformar (Windows, mobil, inbyggd, moln-edge hybrid)
-- Optimera modeller för edge-begränsningar med kvantisering, beskärning och komprimering
-- Implementera produktionsklara Edge AI-applikationer med övervakning och skalning
-- Bygga multi-agent-system och funktionsanropsramverk för komplexa arbetsflöden
+### 🛠️ **Tekniska färdigheter**
+- Driftsätta SLM:er på olika plattformar (Windows, mobiler, inbyggda system och hybrider mellan moln och edge)
+- Optimera modeller för begränsningar i edge-miljöer med hjälp av kvantisering, beskärning och komprimering
+- Implementera Edge AI-program som är produktionsklara, med övervakning och skalning
+- Bygga system med flera agenter och ramverk för funktionsanrop för komplexa arbetsflöden
 
-### 🏗️ **Praktisk Implementering**
-- Skapa chattapplikationer med lokal modellväxling och konversationshantering
-- Utveckla RAG (Retrieval-Augmented Generation) system med lokal dokumentbearbetning
-- Bygga modellroutrar som intelligent väljer mellan specialiserade AI-modeller
-- Designa API-ramverk med streaming, hälsokontroll och felhantering
+### 🏗️ **Praktisk implementering**
+- Skapa chattprogram med lokal modellväxling och konversationshantering
+- Utveckla RAG (generering med hämtning av kompletterande information) system med lokal dokumentbearbetning
+- Bygga modellroutrar som väljer mellan specialiserade AI-modeller på ett intelligent sätt
+- Utforma API-ramverk med strömning, hälsokontroll och felhantering
 
-### 🚀 **Produktionsimplementering**
-- Etablera SLMOps-pipelines för modellversionering, testning och implementering
-- Implementera säkerhetsbästa praxis för Edge AI-applikationer
-- Designa skalbara arkitekturer som balanserar edge- och molnbearbetning
-- Skapa övervaknings- och underhållsstrategier för produktionsklara Edge AI-system
+### 🚀 **Produktionsdriftsättning**
+- Skapa SLMOps-pipelines för modellversionshantering, testning och driftsättning
+- Implementera bästa praxis för säkerhet i edge-AI-program
+- Utforma skalbara arkitekturer som balanserar edge- och molnbearbetning
+- Skapa strategier för övervakning och underhåll av edge-AI-system i produktion
 
 ## Läranderesultat
 
-Efter kursens slut kommer du att vara utrustad för att:
+När kursen är klar kommer du att ha förutsättningar att:
 
-### **Teknisk Expertis**
-✅ **Implementera produktionsklara Edge AI-lösningar** på Windows, mobil och inbyggda plattformar  
-✅ **Optimera AI-modeller för edge-begränsningar** och uppnå 75% storleksreduktion med 85% prestandabehållning  
-✅ **Bygga intelligenta agentsystem** med funktionsanrop och multi-modell orkestrering  
-✅ **Skapa skalbara edge-moln hybridarkitekturer** för företagsapplikationer  
+### **Teknisk kompetens**
+✅ **Driftsätta produktionsklara Edge AI-lösningar** på Windows, mobila och inbyggda plattformar  
+✅ **Utvärdera modelloptimering för begränsningar i edge-miljöer**, inklusive effekterna på storlek, latens och uppgiftskvalitet
+✅ **Bygga intelligenta agentsystem** med funktionsanrop och orkestrering av flera modeller  
+✅ **Skapa skalbara hybridarkitekturer för edge och moln** för företagsapplikationer
 
-### **Industrianvändningar**
-✅ **Designa tillverkningslösningar** för prediktivt underhåll och kvalitetskontroll  
-✅ **Utveckla hälsovårdsapplikationer** med integritetskompatibel patientdatabearbetning  
-✅ **Bygga fordonsystem** för realtidsbeslut och säkerhet  
-✅ **Skapa smart stadsinfrastruktur** för trafik, säkerhet och miljöövervakning  
+### **Branschtillämpningar**
+✅ **Utforma lösningar för tillverkningsindustrin** för prediktivt underhåll och kvalitetskontroll  
+✅ **Utveckla tillämpningar inom hälso- och sjukvård** med integritetssäker bearbetning av patientdata  
+✅ **Bygga fordonsystem** för beslutsfattande i realtid och säkerhet  
+✅ **Skapa infrastruktur för smarta städer** för trafik-, säkerhets- och miljöövervakning
 
 ### **Karriärutveckling**
-✅ **EdgeAI Lösningsarkitekt**: Designa omfattande Edge AI-strategier  
-✅ **ML Ingenjör (Edge-specialisering)**: Optimera och implementera modeller för edge-miljöer  
-✅ **IoT AI Utvecklare**: Skapa intelligenta IoT-system med lokal bearbetning  
-✅ **Mobil AI Utvecklare**: Bygga AI-drivna mobilapplikationer med lokal inferens  
+✅ **Lösningsarkitekt för Edge AI**: Utforma heltäckande strategier för edge-AI  
+✅ **ML-ingenjör (specialisering inom edge)**: Optimera och driftsätta modeller för edge-miljöer  
+✅ **IoT AI-utvecklare**: Skapa intelligenta IoT-system med lokal bearbetning  
+✅ **Mobil AI-utvecklare**: Bygga AI-drivna mobilappar med lokal inferens
 
-## Kursstruktur
+## Kursens upplägg
 
-Denna kurs följer en **progressiv mästringsmetod**:
+Den här kursen följer en **stegvis metod för att uppnå avancerad kompetens**:
 
-### **Fas 1: Grundläggande** (Moduler 01-02)
-Bygg konceptuell förståelse och utforska modelfamiljer
+### **Fas 1: Grunder** (Moduler 01–02)
+Bygg en begreppsmässig förståelse och utforska modellfamiljer
 
-### **Fas 2: Implementering** (Moduler 03-04) 
-Bemästra implementerings- och optimeringstekniker
+### **Fas 2: Implementering** (Moduler 03–04) 
+Bemästra tekniker för driftsättning och optimering
 
-### **Fas 3: Produktion** (Moduler 05-06)
+### **Fas 3: Produktion** (Moduler 05–06)
 Lär dig SLMOps och avancerade agentramverk
 
-### **Fas 4: Specialisering** (Moduler 07-08)
+### **Fas 4: Specialisering** (Moduler 07–08)
 Plattformsspecifik implementering och omfattande exempel
 
 ## Framgångsmått
 
-Följ din framgång med dessa konkreta resultat:
+Följ dina framsteg med dessa konkreta resultat:
 
-- **Portföljprojekt**: 10+ produktionsklara applikationer som täcker flera industrier
-- **Prestandamått**: Modeller som körs med <500ms inferenstid på edge-enheter
-- **Implementeringsmål**: Applikationer som körs på Windows, mobil och inbyggda plattformar
-- **Företagsberedskap**: Lösningar med övervakning, skalning och säkerhetsramverk
+- **Portföljprojekt**: Slutför och dokumentera ett eller flera exempelprogram
+- **Prestandariktmärken**: Mät modellens latens och resursanvändning på den edge-enhet du väljer
+- **Driftsättningsmål**: Program som körs på Windows, mobila och inbyggda plattformar
+- **Redo för företag**: Lösningar med ramverk för övervakning, skalning och säkerhet
 
 ## Kom igång
 
-Redo att transformera din förståelse för AI-implementering? Din resa börjar med **[Modul 01: EdgeAI Fundamentals](./Module01/README.md)**, där du utforskar de tekniska grunderna som gör Edge AI möjligt och granskar verkliga fallstudier från branschledare.
+Redo att förändra din förståelse av hur AI driftsätts? Din resa börjar med **[Modul 01: Grunderna i EdgeAI](./Module01/README.md)**, där du utforskar de tekniska grunderna som gör Edge AI möjligt och studerar verkliga fallstudier från branschledare.
 
-**Nästa Steg**: [📚 Modul 01 - EdgeAI Fundamentals →](./Module01/README.md)
-
----
-
-**Framtiden för AI är lokal, omedelbar och privat. Bemästra Edge AI för att bygga nästa generation av intelligenta applikationer.**
+**Nästa steg**: [📚 Modul 01 - Grunderna i EdgeAI →](./Module01/README.md)
 
 ---
 
+**AI:s framtid är lokal, omedelbar och privat. Bemästra Edge AI för att bygga nästa generation intelligenta program.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

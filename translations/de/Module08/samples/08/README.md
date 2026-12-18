@@ -1,454 +1,222 @@
-# Windows 11 Chat-Beispiel - Foundry Local
+# Windows 11 Chat-Beispiel – Foundry Local
 
-Eine moderne Chat-Anwendung für Windows 11, die Microsoft Foundry Local mit einer ansprechenden nativen Benutzeroberfläche integriert. Entwickelt mit Electron und basierend auf den offiziellen Foundry Local-Mustern von Microsoft.
+Dieses Electron-Beispiel bietet eine kleine Desktop-Chat-Oberfläche für ein Modell, das
+auf Ihrem Computer ausgeführt wird. Electron verbindet eine Weboberfläche mit einer Desktop-Anwendung.
+Hier können Sie das Laden von Modellen, Chat-Anfragen und eine eingeschränkte Bridge
+zwischen der Oberfläche und dem Hauptanwendungsprozess erkunden.
 
-## Überblick
-
-Dieses Beispiel zeigt, wie man eine produktionsreife Chat-Anwendung erstellt, die lokale KI-Modelle über Foundry Local nutzt. Es ermöglicht datenschutzorientierte KI-Gespräche ohne Cloud-Abhängigkeiten.
-
-## Funktionen
-
-### 🎨 **Windows 11 Native Design**
-- Integration des Fluent Design Systems
-- Mica-Materialeffekte und Transparenz
-- Unterstützung für native Windows 11-Themen
-- Responsives Layout für alle Bildschirmgrößen
-- Automatischer Wechsel zwischen Dunkel-/Hellmodus
-
-### 🤖 **KI-Modellintegration**
-- Integration des Foundry Local-Dienstes
-- Unterstützung mehrerer Modelle mit Hot-Swapping
-- Echtzeit-Streaming-Antworten
-- Wechsel zwischen lokalen und Cloud-Modellen
-- Überwachung und Status der Modellgesundheit
-
-### 💬 **Chat-Erlebnis**
-- Echtzeit-Tippindikatoren
-- Persistenz der Nachrichtenhistorie
-- Export von Chat-Gesprächen
-- Anpassbare System-Prompts
-- Verzweigung und Verwaltung von Gesprächen
-
-### ⚡ **Leistungsmerkmale**
-- Lazy Loading und Virtualisierung
-- Optimiertes Rendering für lange Gespräche
-- Hintergrundvorladen von Modellen
-- Effizientes Speichermanagement
-- Sanfte Animationen und Übergänge
-
-## Architektur
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
+Das Beispiel verwendet das Foundry Local JavaScript SDK **2.5.0**. Es startet den optionalen
+lokalen HTTP-Dienst des SDK und sendet OpenAI-kompatible Anfragen mit der **aufgelösten Modell
+ID**, und nicht mit dem Katalog-Alias. Es verwendet kein Cloud-Modell und erfordert keinen Cloud-Schlüssel.
 
 ## Voraussetzungen
 
-### Systemanforderungen
-- **Betriebssystem**: Windows 11 (22H2 oder später empfohlen)
-- **RAM**: Mindestens 8 GB, 16 GB+ empfohlen für größere Modelle
-- **Speicherplatz**: Mindestens 10 GB freier Speicherplatz für Modelle
-- **GPU**: Optional, aber empfohlen für schnellere Inferenz
+Verwenden Sie Windows 11 auf x64- oder ARM64-Hardware mit mindestens 8 GB RAM und 10 GB freiem
+Speicherplatz. Größere Modelle benötigen mehr Arbeitsspeicher. Für die Installation der
+Abhängigkeiten und den Download eines Modells ist Internetzugang erforderlich; Antworten werden lokal generiert.
 
-### Software-Abhängigkeiten
-- **Node.js**: v18.0.0 oder später
-- **Foundry Local**: Neueste Version von Microsoft
-- **Git**: Zum Klonen und Entwickeln
+Installieren Sie [Node.js 26 LTS](https://nodejs.org/en/download) mit npm **11.21.3 oder neuer**,
+und Git. Für die nachfolgenden Prüfungen wurden Node.js 26.15.0 und npm 11.21.3 verwendet. Das Paket
+unterstützt Node.js 22.12 oder neuer; verwenden Sie jedoch eine unterstützte LTS-Version statt einer
+nicht mehr unterstützten Version. Electron ist eine Projektabhängigkeit, daher benötigen Sie keine globale
+Electron-Installation.
 
-## Installation
+Für optionale Katalogprüfungen über die Befehlszeile installieren Sie Foundry Local **2.5.0**
+gemäß den Anweisungen unter [Foundry Local](https://foundrylocal.ai).
+Die Anwendung verwendet ihren eigenen SDK-Manager; der Start eines separaten CLI-Servers
+konfiguriert den Endpunkt der Anwendung nicht.
 
-### 1. Foundry Local installieren
+## Einrichten und ausführen
+
+Öffnen Sie PowerShell in Ihrem geklonten Repository und wechseln Sie dann in das Beispielverzeichnis.
+Führen Sie die folgenden Befehle weiterhin in diesem Verzeichnis aus, damit sie das Manifest des Beispiels verwenden.
+
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Repository klonen und einrichten
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Umgebung konfigurieren
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Anwendung starten
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Projektstruktur
+`npm ci` installiert die exakten Abhängigkeitsversionen in `package-lock.json`. Das
+Manifest vermerkt außerdem die genehmigte native Installationsskript-Ausführung von Foundry Local
+für neuere npm-Versionen. Dieses Beispiel erstellt NSIS-Installationsprogramme und portable
+ausführbare Dateien und benötigt daher keine Squirrel-Installationspakete von electron-builder.
+Die `.npmrc` des Beispiels legt `legacy-peer-deps=true`fest. Dadurch installiert npm
+diese nicht verwendeten Peer-Pakete nicht automatisch. Führen Sie npm-Befehle in diesem Verzeichnis aus,
+damit npm diese Einstellung verwendet.
 
-```
+Beim ersten Start wird `qwen3-0.6b` heruntergeladen und geladen, bevor das Fenster geöffnet wird.
+Das kann mehrere Minuten dauern. Die Verfügbarkeit im Katalog hängt von Ihrer Hardware ab
+und kann sich ändern; ein aufgeführtes lokales Modell ist keine Garantie für Richtlinien zum Lebenszyklus
+oder zur Einstellung eines Cloud-Modells.
+
+Wählen Sie **Lokales Modell** und **Modell laden** aus, um Modelle zu wechseln. Geben Sie eine Frage ein und
+wählen Sie **Nachricht senden**. aus. Antworten werden angezeigt, sobald die Generierung abgeschlossen ist (Diese Oberfläche
+streamt keine Tokens). **Neue Unterhaltung** löscht den aktuellen Chat-Kontext.
+Beim Wechseln des Modells wird ebenfalls eine neue Unterhaltung begonnen.
+
+### Abhängigkeitsversionen
+
+Die Sperrdatei enthält die folgenden getesteten Versionen (geprüft am 13. Dezember 2026).
+Electron und OpenAI verwenden im Manifest Caret-Bereiche, die Aktualisierungen innerhalb
+derselben Hauptversion ermöglichen, wenn Sie die Sperrdatei bewusst aktualisieren. `npm ci`
+verwendet weiterhin die getesteten Versionen.
+
+| Paket | Getestete Version | Zuletzt geprüfte stabile Version |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+Die neuesten stabilen Versionen Electron 45.7.0 und OpenAI 7.74.0 wurden noch nicht
+mit diesem Beispiel validiert. Es sind keine Vorschaupakete erforderlich. Die App verwendet
+die integrierte Funktion von Node.js `crypto.randomUUID()` anstelle einer separaten UUID-Abhängigkeit.
+
+## Wie das Beispiel aufgebaut ist
+
+Der Renderer ist die in Electron angezeigte Webseite. Sie kann nicht direkt auf Node.js oder
+das Modell zugreifen. Das Preload-Skript stellt eine kleine Auswahl an Methoden für die Interprozess-
+kommunikation (IPC) bereit, damit die Seite das Laden von Modellen und Chat-Anfragen anfordern kann.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Detaillierte Funktionen
+Das SDK löst den Katalog-Alias auf, lädt das ausgewählte Modell herunter und lädt es, und
+startet seinen eingebetteten Webdienst. Der Hauptprozess übergibt `model.id` an den OpenAI
+Client. Modell-Handles verbleiben im Hauptprozess; nur serialisierbare Modell-
+informationen werden über die IPC-Bridge übertragen.
 
-### Windows 11-Integration
+Das OpenAI SDK unterstützt weiterhin `chat.completions.create()`, was zum Foundry
+Local- `/v1/chat/completions` Endpunkt passt. Eine Aktualisierung des Clients erfordert nicht,
+dass dieses Beispiel auf eine Cloud-API umgestellt wird. `electron-store` stellt nun einen ES-Modul-
+Standardexport bereit, der im CommonJS-Hauptprozess als `.default` abgerufen wird.
 
-**Fluent Design System**
-- Mica-Hintergrundmaterialien
-- Acryl-Transparenzeffekte
-- Abgerundete Ecken und modernes Layout
-- Native Windows 11-Farbpalette
-- Semantische Farbtokens für Barrierefreiheit
+## Entwicklung und Paketierung
 
-**Native Windows-Funktionen**
-- Integration der Sprungliste für zuletzt verwendete Chats
-- Windows-Benachrichtigungen für neue Nachrichten
-- Fortschrittsanzeige in der Taskleiste für Modelloperationen
-- Integration in das System-Tray mit Schnellaktionen
-- Unterstützung für Windows Hello-Authentifizierung
+Verwenden Sie den Entwicklungsmodus, um die Entwicklertools von Electron zu öffnen. Unit-Tests verwenden den
+integrierten Test-Runner von Node.js und benötigen kein separates Test-Framework.
 
-### KI-Modellverwaltung
-
-**Lokale Modelle**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Hybrid Cloud/Lokale Unterstützung**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Chat-Oberflächenfunktionen
-
-**Echtzeit-Streaming**
-- Anzeige von Antworten Token für Token
-- Sanfte Tippanimationen
-- Abbrechbare Anfragen
-- Tippindikatoren und Statusanzeige
-
-**Gesprächsverwaltung**
-- Persistente Chat-Historie
-- Export/Import von Gesprächen
-- Nachrichten-Suche und Filterung
-- Verzweigung von Gesprächen
-- Anpassbare System-Prompts pro Gespräch
-
-**Barrierefreiheit**
-- Vollständige Tastaturnavigation
-- Kompatibilität mit Bildschirmlesegeräten
-- Unterstützung für den Hochkontrastmodus
-- Anpassbare Schriftgrößen
-- Integration von Spracheingabe
-
-## Anwendungsbeispiele
-
-### Grundlegende Chat-Integration
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Modellverwaltung
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Einstellungen und Anpassung
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Konfigurationsoptionen
-
-### Anwendungseinstellungen
-- **Thema**: Automatisch, Hell-, Dunkelmodus
-- **Modell**: Standardmodell-Auswahl
-- **Leistung**: Inferenz-Einstellungen
-- **Datenschutz**: Richtlinien zur Datenaufbewahrung
-- **Benachrichtigungen**: Nachrichtenwarnungen
-- **Shortcuts**: Tastenkombinationen
-
-### Chat-Einstellungen
-- **Streaming**: Echtzeit-Antworten aktivieren/deaktivieren
-- **Kontextlänge**: Gesprächsspeicher
-- **Temperatur**: Kreativität der Antworten
-- **Max Tokens**: Begrenzung der Antwortlänge
-- **System-Prompts**: Standardverhalten des Assistenten
-
-### Modelleinstellungen
-- **Auto-Download**: Automatische Modellaktualisierungen
-- **Cache-Größe**: Begrenzung des lokalen Modell-Speichers
-- **Leistungsmodus**: CPU- vs GPU-Präferenzen
-- **Gesundheitschecks**: Überwachungsintervalle
-
-## Entwicklung
-
-### Aus dem Quellcode erstellen
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Der Smoke-Test öffnet die echte Anwendung mit einem temporären Einstellungsprofil,
+lädt das native SDK, prüft den Katalog und die Preload-Bridge und beendet sich. Er
+lädt kein Modell herunter und generiert keine Antwort; Ihre gespeicherten Chats
+bleiben unverändert. Die Unit-Tests senden außerdem eine echte Anfrage des OpenAI SDK an einen lokalen Test-
+server; bei dieser Prüfung wird kein Modell inferiert. Es ist kein
+JavaScript-Lint-Befehl konfiguriert.
 
-# Create installer
+Erstellen Sie die Windows-Ziele unter Windows und verwenden Sie dabei dieselbe Architektur wie auf dem
+Computer, auf dem Sie die Abhängigkeiten installiert haben (x64 auf x64, ARM64 auf ARM64). Der
+Installationsschritt des SDK bereitet native Bibliotheken für diesen Computer vor; verwenden Sie dessen
+`node_modules` Verzeichnis nicht für eine andere Architektur wieder. Es wird das standardmäßige Electron-Symbol verwendet;
+benutzerdefinierte Symbole oder Installationsprogramm-Ressourcen sind nicht erforderlich. Das Anwendungsarchiv von Electron
+(ASAR) ist in diesem Beispiel deaktiviert, damit die Pfade zu den nativen Bibliotheken des SDK auf
+echte Dateien auf der Festplatte verweisen.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Debugging
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Die Installationsausgabe ist nicht signiert und dieses Lehrbeispiel verfügt über keinen Dienst zum Veröffentlichen
+von Updates und ist nicht von einer automatischen Aktualisierung abhängig. Es handelt sich nicht um eine
+produktionsreife Anwendung.
 
-# View developer tools
-# Press F12 in the application
-```
+Unter Windows 11 x64 wurden eine saubere Installation, alle 10 Unit-/API-Tests, der Electron-Smoke-
+Test, der native HTTP- `/v1/models` Endpunkt, der entpackte Build sowie die NSIS-
+und portable Paketierung erfolgreich geprüft. Nach der unten beschriebenen Aktualisierung der Build-Tool-Abhängigkeit
+wurden die saubere Installation, die Unit-/API-Tests, der Smoke-Test, der entpackte
+Build und sowohl die NSIS- als auch die portable Paketierung erneut erfolgreich geprüft. Der entpackte Build
+enthielt dieselben Dateien wie vor der Aktualisierung. Das Herunterladen von Modellen und die Chat-
+Inferenz, die Installation der erstellten ausführbaren Datei und der ARM64-Betrieb wurden nicht
+validiert.
 
-### Tests
-```bash
-# Run unit tests
-npm test
+### Überschreibungen für Build-Tool-Abhängigkeiten
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, die neueste stabile Version, hängt von Versionen von
+`tar`, `glob` und `minimatch` ab, für die bekannte Sicherheitshinweise vorliegen. Diese Pakete werden nur
+von den Build-Tools und nicht von der laufenden Anwendung verwendet. Das `overrides` Feld
+in `package.json` aktualisiert den Builder auf die neueren Versionen, die electron-builder bereits in seiner
+nächsten Hauptversion verwendet:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Überschreibung | Auswirkung |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Ersetzt `glob` 7 durch `glob` 14.0.6 oder neuer |
+| `@electron/universal` `^3.0.6` | Verwendet ASAR 4; nur für macOS-Universal-Builds erforderlich |
+| `minimatch` `^11.0.8` für `app-builder-lib` | Ersetzt die Version des Builders von `minimatch` 10 |
+| `tar` `^8.0.2` für `app-builder-lib` | Der Builder extrahiert heruntergeladene Build-Tools mit `tar` |
 
-## Leistungsoptimierung
+Der `node-gyp` Eintrag belässt `node-gyp` bei `tar` 7. node-gyp 12.4.0, das
+`@electron/rebuild` 4.2.1 verwendet, kann Node.js-Header nicht mit `tar` 8.
+herunterladen. node-gyp 13.2.0 bietet `tar` Unterstützung für 8. Sobald diese Version verfügbar ist, fügen Sie eine
+`node-gyp` `^13.2.0` Überschreibung hinzu, entfernen Sie den `tar` 7-Eintrag und erhöhen Sie den
+`engines.node` Bereich auf die Version passend zu node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Dieses Beispiel verwendet vorkompilierte native Bibliotheken, daher führt die Paketierung node-gyp nicht aus.
 
-### Speichermanagement
-- Effiziente Nachrichtenvirtualisierung
-- Automatische Speicherbereinigung
-- Überwachung des Modell-Speichers
-- Ressourcenbereinigung beim Beenden
+Führen Sie `npm audit` aus, um Abhängigkeitshinweise zu prüfen. Am 13. Dezember 2026 meldete die vollständige
+Überprüfung **1 schwerwiegenden** Befund: `tar` 7.5.24, ausschließlich verwendet von `node-gyp`
+über `@electron/rebuild`. `npm audit --omit=dev` meldete **keine**. Führen Sie
+nicht `npm audit fix --force` blind aus: Dadurch kann sich die getestete Toolchain ändern.
 
-### Rendering-Optimierung
-- Virtuelles Scrollen für lange Gespräche
-- Lazy Loading der Nachrichtenhistorie
-- Optimierte React/DOM-Updates
-- GPU-beschleunigte Animationen
+## Fehlerbehebung und Datenspeicherung
 
-### Netzwerkoptimierung
-- Verbindungspooling
-- Batch-Verarbeitung von Anfragen
-- Automatische Wiederholungslogik
-- Unterstützung für Offline-Modus
+Wenn der Start fehlschlägt, zeigt die Anwendung einen Fehlerdialog an. Prüfen Sie die Meldung,
+den verfügbaren Speicherplatz, den Netzwerkzugriff für den ersten Download und den Modell-
+katalog. Mit `foundry model list` können Sie verfügbare Aliase anzeigen, wenn die
+optionale CLI installiert ist. Ist der Standard-Alias nicht verfügbar, ändern Sie den
+`model` Standardwert in `electron.js` vor dem ersten Start.
 
-## Sicherheitsüberlegungen
+Einstellungen und Unterhaltungsverlauf werden von `electron-store` im
+benutzerspezifischen Anwendungsdatenverzeichnis von Electron gespeichert. Diese Daten sind **nicht verschlüsselt**. Beim Schließen
+der Anwendung wird das aktuelle Modell entladen und der SDK-Manager freigegeben.
+Geben Sie in diesem Lehrbeispiel keine vertraulichen Informationen ein.
 
-### Datenschutz
-- Architektur mit lokalem Fokus
-- Keine Cloud-Datenübertragung (lokaler Modus)
-- Verschlüsselte Speicherung von Gesprächen
-- Sichere Verwaltung von Anmeldedaten
+Wenn Sie bereits eine ältere Version gestartet haben, ersetzt eine Änderung des Quellcodes den gespeicherten
+Modellauswahlwert nicht. Beenden Sie die Anwendung, erstellen Sie eine Sicherungskopie und entfernen Sie
+den `config.json` Ordner aus dem Verzeichnis `Foundry Local Chat` oder
+`foundry-local-chat-windows11` dem Ordner unter `%APPDATA%` zurückzusetzen
+und den Verlauf zu löschen. Der genaue Ordnername hängt davon ab, wie Electron gestartet wurde.
 
-### Anwendungssicherheit
-- Sandboxed Renderer-Prozesse
-- Content Security Policy (CSP)
-- Keine Remote-Code-Ausführung
-- Sichere IPC-Kommunikation
+Cloud-Wechsel, Unterhaltungsverlauf-Export, Mica-Effekte, automatische Updates und
+End-to-End-Tests sind in diesem Beispiel nicht implementiert oder konfiguriert. Die
+Content Security Policy blockiert Netzwerkverbindungen des Renderers; Modellanfragen
+werden ausschließlich vom Hauptprozess gestellt.
 
-## Fehlerbehebung
+## Weiterlernen
 
-### Häufige Probleme
-
-**Foundry Local startet nicht**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Fehler beim Laden von Modellen**
-- Überprüfen Sie den verfügbaren Speicherplatz
-- Stellen Sie sicher, dass die Internetverbindung für Downloads funktioniert
-- Aktualisieren Sie die GPU-Treiber
-- Probieren Sie verschiedene Modellvarianten aus
-
-**Leistungsprobleme**
-- Überwachen Sie die Systemressourcen
-- Passen Sie die Modelleinstellungen an
-- Aktivieren Sie die Hardwarebeschleunigung
-- Schließen Sie andere ressourcenintensive Anwendungen
-
-### Debug-Modus
-Aktivieren Sie das Debug-Logging, indem Sie Umgebungsvariablen setzen:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Beitrag leisten
-
-### Entwicklungssetup
-1. Forken Sie das Repository
-2. Erstellen Sie einen Feature-Branch
-3. Installieren Sie Abhängigkeiten: `npm install`
-4. Nehmen Sie Änderungen vor und testen Sie diese
-5. Reichen Sie einen Pull-Request ein
-
-### Code-Stil
-- ESLint-Konfiguration bereitgestellt
-- Prettier für Code-Formatierung
-- TypeScript für Typensicherheit
-- JSDoc-Kommentare für Dokumentation
-
-## Lernziele
-
-Nach Abschluss dieses Beispiels verstehen Sie:
-
-1. **Native Entwicklung für Windows 11**
-   - Implementierung des Fluent Design Systems
-   - Integration in Windows
-   - Sicherheitsbest-Practices für Electron
-
-2. **KI-Modellintegration**
-   - Architektur des Foundry Local-Dienstes
-   - Lebenszyklusverwaltung von Modellen
-   - Leistungsüberwachung und Optimierung
-
-3. **Echtzeit-Chat-Systeme**
-   - Umgang mit Streaming-Antworten
-   - Verwaltung des Gesprächszustands
-   - Benutzererfahrungsmuster
-
-4. **Entwicklung von Produktionsanwendungen**
-   - Fehlerbehandlung und Wiederherstellung
-   - Leistungsoptimierung
-   - Sicherheitsüberlegungen
-   - Teststrategien
-
-## Nächste Schritte
-
-- **Beispiel 09**: Multi-Agent-Orchestrierungssystem
-- **Beispiel 10**: Foundry Local als Tool-Integration
-- **Fortgeschrittene Themen**: Feinabstimmung von benutzerdefinierten Modellen
-- **Bereitstellung**: Muster für Unternehmensbereitstellungen
-
-## Lizenz
-
-Dieses Beispiel folgt der gleichen Lizenz wie das Microsoft Foundry Local-Projekt.
+Entdecken Sie [Beispiel 09](../09/README.md) für die Orchestrierung mehrerer Agenten oder
+[Beispiel 10](../10/README.md) für die Integration von Tools. Informationen zu den SDK-APIs finden Sie in der
+[Dokumentation zum Foundry Local JavaScript SDK v2](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

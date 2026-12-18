@@ -1,15 +1,15 @@
-# Exemplos de Workshop - Cartão de Referência Rápida
+# Exemplos do Workshop - Guia de Referência Rápida
 
-**Última Atualização**: 8 de outubro de 2025
+**Última atualização**: 8 de outubro de 2025
 
 ---
 
-## 🚀 Início Rápido
+## 🚀 Início rápido
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,52 +21,55 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 Visão Geral dos Exemplos
+## 📂 Resumo dos exemplos
 
-| Sessão | Exemplo | Propósito | Tempo |
-|--------|---------|-----------|-------|
-| 01 | `chat_bootstrap.py` | Chat básico + streaming | ~30s |
-| 02 | `rag_pipeline.py` | RAG com embeddings | ~45s |
-| 02 | `rag_eval_ragas.py` | Avaliação de RAG | ~60s |
-| 03 | `benchmark_oss_models.py` | Benchmarking de modelos | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Sistema multi-agente | ~60s |
-| 06 | `models_router.py` | Roteamento por intenção | ~45s |
-| 06 | `models_pipeline.py` | Pipeline de múltiplas etapas | ~60s |
+| Sessão | Exemplo | Objetivo | Duração |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Chat básico + transmissão em fluxo | ~30 s |
+| 02 | `rag_pipeline.py` | RAG com embeddings | ~45 s |
+| 02 | `rag_eval_ragas.py` | Avaliação de RAG | ~60 s |
+| 03 | `benchmark_oss_models.py` | Avaliação comparativa de modelos | ~2 min |
+| 04 | `model_compare.py` | SLM vs. LLM | ~45 s |
+| 05 | `agents_orchestrator.py` | Sistema multiagente | ~60 s |
+| 06 | `models_router.py` | Encaminhamento por intenção | ~45 s |
+| 06 | `models_pipeline.py` | Pipeline com várias etapas | ~60 s |
 
 ---
 
-## 🛠️ Variáveis de Ambiente
+## 🛠️ Variáveis de ambiente
 
 ### Essenciais
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### Específicas da Sessão
+### Específicas da sessão
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Validação e Testes
+## ✅ Validação e testes
 
 ```bash
 # Validate syntax and imports
@@ -93,40 +96,40 @@ python scripts/test_samples.py --verbose
 
 ---
 
-## 🐛 Resolução de Problemas
+## 🐛 Resolução de problemas
 
-### Erro de Conexão
+### Erro de ligação
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### Erro de Importação
+### Erro de importação
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Modelo Não Encontrado
+### Modelo não encontrado
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Desempenho Lento
+### Desempenho lento
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,9 +137,9 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 Padrões Comuns
+## 📖 Padrões comuns
 
-### Chat Básico
+### Chat básico
 ```python
 from workshop_utils import chat_once
 
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### Obter Cliente
+### Obter cliente
 ```python
 from workshop_utils import get_client
 
@@ -158,17 +161,17 @@ manager, client, model_id = get_client(
 )
 ```
 
-### Tratamento de Erros
+### Tratamento de erros
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### Streaming
+### Transmissão em fluxo
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -183,48 +186,49 @@ for chunk in stream:
 
 ---
 
-## 📊 Seleção de Modelos
+## 📊 Seleção de modelos
 
-| Modelo | Tamanho | Melhor Para | Velocidade |
-|--------|---------|-------------|------------|
-| `qwen2.5-0.5b` | 0.5B | Classificação rápida | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Geração rápida de código | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Escrita criativa | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Código, refatoração | ⚡⚡ |
-| `phi-4-mini` | 4B | Geral, resumo | ⚡⚡ |
+| Modelo | Tamanho | Ideal para | Velocidade |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0,5B | Classificação rápida | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0,5B | Geração rápida de código | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1,7B | Escrita criativa | ⚡⚡ |
+| `phi-3.5-mini` | 3,5B | Código, refatorização | ⚡⚡ |
+| `qwen3-0.6b` | 0,6B | Uso geral, resumos | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Uso geral, resumos | ⚡⚡ |
 | `qwen2.5-7b` | 7B | Raciocínio complexo | ⚡ |
 
 ---
 
 ## 🔗 Recursos
 
-- **Documentação SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Referência Rápida**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **Documentação do SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Referência rápida**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
-## 💡 Dicas
+## 💡 Sugestões
 
-1. **Cache de clientes**: `workshop_utils` faz o cache para você
-2. **Use modelos menores**: Comece com `qwen2.5-0.5b` para testes
-3. **Ative estatísticas de uso**: Defina `SHOW_USAGE=1` para monitorar tokens
-4. **Processamento em lote**: Processe múltiplos prompts sequencialmente
-5. **Reduza max_tokens**: Diminui a latência para respostas rápidas
+1. **Armazene os clientes em cache**: `workshop_utils` armazena em cache para si
+2. **Utilize modelos mais pequenos**: Comece com `qwen3-0.6b` para testar
+3. **Ative as estatísticas de utilização**: Defina `SHOW_USAGE=1` para acompanhar os tokens
+4. **Processamento em lote**: Processe vários prompts sequencialmente
+5. **Reduza max_tokens**: Reduz a latência para respostas rápidas
 
 ---
 
-## 🎯 Fluxos de Trabalho de Exemplos
+## 🎯 Fluxos de trabalho de exemplo
 
-### Testar Tudo
+### Teste tudo
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Benchmark de Modelos
+### Avalie comparativamente os modelos
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
@@ -236,7 +240,7 @@ set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Sistema Multi-Agente
+### Sistema multiagente
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Ajuda Rápida**: Execute qualquer exemplo com `--help` no diretório `samples` ou consulte a docstring:
+**Ajuda rápida**: Execute qualquer exemplo com `--help` a partir do `samples` diretório ou consulte a docstring:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Todos os exemplos atualizados em outubro de 2025 com as melhores práticas do Foundry Local SDK** ✨
+**Todos os exemplos foram atualizados em outubro de 2025, seguindo as melhores práticas do Foundry Local SDK ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

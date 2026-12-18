@@ -1,21 +1,21 @@
-# Sesi 6: Foundry Lokal – Model sebagai Alat
+# Sesi 6: Foundry Local – Model sebagai Alat
 
-## Abstrak
+## Ringkasan
 
-Perlakukan model sebagai alat yang dapat dikomposisi di dalam lapisan operasi AI lokal. Sesi ini menunjukkan cara menghubungkan beberapa panggilan SLM/LLM khusus, mengarahkan tugas secara selektif, dan menyediakan permukaan SDK terpadu untuk aplikasi. Anda akan membangun router model ringan + perencana tugas, mengintegrasikannya ke dalam skrip aplikasi, dan merancang jalur skala ke Azure AI Foundry untuk beban kerja produksi.
+Perlakukan model sebagai alat yang dapat dikomposisikan di dalam lapisan operasi AI lokal. Sesi ini menunjukkan cara merangkai beberapa SLM khusus/dan pemanggilan LLM, merutekan tugas secara selektif, serta mengekspos antarmuka SDK terpadu untuk aplikasi. Anda akan membangun perute model + perencana tugas yang ringan, mengintegrasikannya ke dalam skrip aplikasi, dan menguraikan jalur penskalaannya ke Azure AI Foundry untuk beban kerja produksi.
 
 ## Tujuan Pembelajaran
 
-- **Memahami** model sebagai alat atom dengan kemampuan yang dideklarasikan
-- **Mengalihkan** permintaan berdasarkan niat / penilaian heuristik
-- **Menghubungkan** output dalam tugas multi-langkah (uraikan → selesaikan → perbaiki)
+- **Memahami konsep** model sebagai alat atomik dengan kemampuan yang dinyatakan
+- **Merutekan** permintaan berdasarkan intent / penilaian heuristik
+- **Merangkai** keluaran untuk tugas bertahap (uraikan → selesaikan → sempurnakan)
 - **Mengintegrasikan** API klien terpadu untuk aplikasi hilir
 - **Menskalakan** desain ke cloud (kontrak kompatibel OpenAI yang sama)
 
 ## Prasyarat
 
-- Sesi 1–5 selesai
-- Beberapa model lokal telah di-cache (misalnya, `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Sesi 1–5 telah diselesaikan
+- Beberapa model lokal telah di-cache (misalnya, `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Cuplikan Lingkungan Lintas Platform
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,14 +32,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Akses layanan Remote/VM dari macOS:
+Akses layanan VM jarak jauh dari/macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Alur Demo (30 menit)
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Deteksi Niat & Pengalihan (8 menit)
+### 2. Deteksi dan Perutean Intent (8 menit)
 
 Buat `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Penghubungan Tugas Multi-Langkah (7 menit)
+### 3. Perangkaian Tugas Bertahap (7 menit)
 
 Buat `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Buat `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,43 +176,42 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
 ### 4. Proyek Awal: Adaptasi `06-models-as-tools` (5 menit)
 
-Peningkatan:
+Penyempurnaan:
 - Tambahkan dukungan token streaming (pembaruan UI progresif)
-- Tambahkan penilaian kepercayaan: tumpang tindih leksikal atau rubrik prompt
-- Ekspor JSON jejak (niat → model → latensi → penggunaan token)
-- Implementasikan penggunaan ulang cache untuk sublangkah yang berulang
+- Tambahkan penilaian keyakinan: tumpang tindih leksikal atau rubrik prompt
+- Ekspor JSON jejak (intent → model → latensi → penggunaan token)
+- Terapkan penggunaan ulang cache untuk sublangkah berulang
 
-### 5. Jalur Skala ke Azure (5 menit)
+### 5. Jalur Penskalaan ke Azure (5 menit)
 
 | Lapisan | Lokal (Foundry) | Cloud (Azure AI Foundry) | Strategi Transisi |
-|---------|-----------------|--------------------------|---------------------|
-| Pengalihan | Python Heuristik | Mikroservis yang tahan lama | Containerize & deploy API |
-| Model | SLMs di-cache | Penerapan yang dikelola | Peta nama lokal ke ID penerapan |
-| Observabilitas | Statistik CLI/manual | Logging & metrik terpusat | Tambahkan peristiwa jejak terstruktur |
-| Keamanan | Hanya host lokal | Autentikasi Azure / jaringan | Perkenalkan key vault untuk rahasia |
-| Biaya | Sumber daya perangkat | Penagihan konsumsi | Tambahkan pengendali anggaran |
+|-------|-----------------|--------------------------|---------------------|
+| Perutean | Python heuristik | Layanan mikro yang andal | Kontainerisasi & terapkan API |
+| Model | SLM yang di-cache | Deployment terkelola | Petakan nama lokal ke ID deployment |
+| Observabilitas | Statistik CLI/manual | Pencatatan log & metrik terpusat | Tambahkan peristiwa jejak terstruktur |
+| Keamanan | Hanya host lokal | Autentikasi Azure / jaringan | Gunakan key vault untuk rahasia |
+| Biaya | Sumber daya perangkat | Penagihan berdasarkan penggunaan | Tambahkan batas pengaman anggaran |
 
 ## Daftar Periksa Validasi
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Harapkan pemilihan model berbasis niat dan output akhir yang telah diperbaiki.
+Harapkan pemilihan model berdasarkan intent dan keluaran akhir yang telah disempurnakan.
 
 ## Pemecahan Masalah
 
-| Masalah | Penyebab | Solusi |
-|---------|----------|--------|
-| Semua tugas dialihkan ke model yang sama | Aturan lemah | Perkaya set regex INTENT_RULES |
-| Pipeline gagal di tengah langkah | Model yang dimuat hilang | Jalankan `foundry model run <model>` |
-| Kohesi output rendah | Tidak ada fase perbaikan | Tambahkan langkah peringkasan/pemvalidasian |
+| Masalah | Penyebab | Perbaikan |
+|---------|-------|-----|
+| Semua tugas dirutekan ke model yang sama | Aturan lemah | Perkaya INTENT_RULES kumpulan regex |
+| Pipeline gagal di tengah langkah | Model belum dimuat | Jalankan `foundry run <model>` |
+| Koherensi keluaran rendah | Tidak ada tahap penyempurnaan | Tambahkan peringkasan/tahap validasi |
 
 ## Referensi
 
@@ -215,27 +224,26 @@ Harapkan pemilihan model berbasis niat dan output akhir yang telah diperbaiki.
 **Durasi Sesi**: 30 menit  
 **Tingkat Kesulitan**: Ahli
 
-## Skenario Contoh & Pemetaan Workshop
+## Pemetaan Skenario Contoh & Lokakarya
 
-| Skrip Workshop / Notebook | Skenario | Tujuan | Sumber Dataset / Katalog |
-|----------------------------|----------|--------|---------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Asisten pengembang yang menangani prompt niat campuran (refactor, ringkasan, klasifikasi) | Pengalihan alias model berbasis niat heuristik dengan penggunaan token | `CATALOG` inline + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Perencanaan multi-langkah & perbaikan untuk tugas bantuan pengkodean kompleks | Uraikan → eksekusi khusus → langkah perbaikan peringkasan | `CATALOG` yang sama; langkah-langkah berasal dari output rencana |
+| Skrip Lokakarya / Notebook | Skenario | Tujuan | Dataset / Sumber Katalog |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Asisten pengembang yang menangani prompt dengan intent campuran (refaktor, rangkum, klasifikasikan) | Perutean intent heuristik → alias model dengan penggunaan token | Inline `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Perencanaan bertahap & penyempurnaan untuk tugas bantuan pemrograman yang kompleks | Uraikan → eksekusi khusus → langkah penyempurnaan berupa peringkasan | Sama `CATALOG`; langkah diturunkan dari keluaran rencana |
 
 ### Narasi Skenario
-Alat produktivitas teknik menerima tugas heterogen: refactor kode, ringkasan catatan arsitektur, klasifikasi umpan balik. Untuk meminimalkan latensi & penggunaan sumber daya, model umum kecil merencanakan dan merangkum, model khusus kode menangani refactor, dan model klasifikasi ringan melabeli umpan balik. Skrip pipeline menunjukkan penghubungan + perbaikan; skrip router mengisolasi pengalihan satu-prompt adaptif.
+Alat produktivitas rekayasa menerima beragam tugas: memfaktorkan ulang kode, merangkum catatan arsitektur, dan mengklasifikasikan umpan balik. Untuk meminimalkan latensi & penggunaan sumber daya, model umum kecil membuat rencana dan merangkum, model khusus kode menangani pemfaktoran ulang, dan model ringan yang mampu melakukan klasifikasi memberi label pada umpan balik. Skrip pipeline mendemonstrasikan perangkaian + penyempurnaan; skrip perute mengisolasi perutean adaptif untuk satu prompt.
 
 ### Cuplikan Katalog
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Contoh Prompt Uji
+### Contoh Prompt Pengujian
 ```json
 [
     "Refactor this Python function for readability",
@@ -244,7 +252,6 @@ CATALOG = {
     "Generate a refactored version of a slow Python loop and summarize performance gains."
 ]
 ```
-
 
 ### Ekstensi Jejak (Opsional)
 Tambahkan baris JSON jejak per langkah untuk `models_pipeline.py`:
@@ -258,24 +265,23 @@ trace.append({
 })
 ```
 
+### Heuristik Eskalasi (Gagasan)
+Jika rencana memuat kata kunci seperti "optimalkan", "keamanan", atau panjang langkah > 280 karakter → eskalasi ke model yang lebih besar (misalnya, `gpt-oss-20b`) hanya untuk langkah tersebut.
 
-### Heuristik Eskalasi (Ide)
-Jika rencana berisi kata kunci seperti "optimalkan", "keamanan", atau panjang langkah > 280 karakter → eskalasi ke model yang lebih besar (misalnya, `gpt-oss-20b`) hanya untuk langkah tersebut.
+### Penyempurnaan Opsional
 
-### Peningkatan Opsional
-
-| Area | Peningkatan | Nilai | Petunjuk |
-|------|-------------|-------|----------|
-| Caching | Gunakan kembali objek manajer + klien | Latensi lebih rendah, overhead lebih sedikit | Gunakan `workshop_utils.get_client` |
-| Metrik Penggunaan | Tangkap token & latensi per langkah | Profiling & optimasi | Waktu setiap panggilan yang dialihkan; simpan dalam daftar jejak |
-| Pengalihan Adaptif | Kesadaran kepercayaan / biaya | Perdagangan kualitas-biaya yang lebih baik | Tambahkan penilaian: jika prompt > N karakter atau regex cocok dengan domain → eskalasi ke model yang lebih besar |
-| Registri Kemampuan Dinamis | Katalog muat ulang langsung | Tidak perlu restart redeploy | Muat `catalog.json` saat runtime; pantau stempel waktu file |
-| Strategi Cadangan | Ketahanan saat kegagalan | Ketersediaan lebih tinggi | Coba utama → pada pengecualian alias cadangan |
-| Pipeline Streaming | Umpan balik awal | Peningkatan UX | Streaming setiap langkah dan buffer input perbaikan akhir |
-| Embedding Niat Vektor | Pengalihan lebih bernuansa | Akurasi niat lebih tinggi | Embed prompt, cluster & peta centroid → kemampuan |
-| Ekspor Jejak | Rantai yang dapat diaudit | Kepatuhan/pelaporan | Emit baris JSON: langkah, niat, model, latensi_ms, token |
-| Simulasi Biaya | Estimasi pra-cloud | Perencanaan anggaran | Tetapkan biaya/token notional per model & agregat per tugas |
-| Mode Deterministik | Repro reproduktibilitas | Benchmarking stabil | Env: `temperature=0`, jumlah langkah tetap |
+| Area | Penyempurnaan | Manfaat | Petunjuk |
+|------|-------------|-------|------|
+| Caching | Gunakan kembali objek pengelola + klien | Latensi lebih rendah, overhead lebih kecil | Gunakan `workshop_utils.get_client` |
+| Metrik Penggunaan | Catat token & latensi per langkah | Pembuatan profil & optimisasi | Catat waktu setiap pemanggilan yang dirutekan; simpan dalam daftar jejak |
+| Perutean Adaptif | Keyakinan / memperhitungkan biaya | Keseimbangan kualitas-biaya yang lebih baik | Tambahkan penilaian: jika prompt memiliki > N karakter atau regex cocok dengan domain → eskalasi ke model yang lebih besar |
+| Registri Kemampuan Dinamis | Muat ulang katalog secara langsung | Tanpa memulai ulang atau melakukan deployment ulang | Muat `catalog.json` saat runtime; pantau stempel waktu file |
+| Strategi Fallback | Ketahanan saat terjadi kegagalan | Ketersediaan lebih tinggi | Coba yang utama → jika terjadi pengecualian, gunakan alias fallback |
+| Pipeline Streaming | Umpan balik lebih awal | Peningkatan UX | Alirkan setiap langkah dan simpan input penyempurnaan akhir dalam buffer |
+| Embedding Vektor Intent | Perutean yang lebih terperinci | Akurasi intent lebih tinggi | Buat embedding prompt, kelompokkan & petakan centroid → kemampuan |
+| Ekspor Jejak | Rangkaian yang dapat diaudit | Kepatuhan/pelaporan | Keluarkan baris JSON: langkah, intent, model, latency_ms, token |
+| Simulasi Biaya | Estimasi sebelum cloud | Perencanaan anggaran | Tetapkan biaya perkiraan/per token untuk setiap model & agregat per tugas |
+| Mode Deterministik | Reproduksibilitas yang konsisten | Benchmarking stabil | Lingkungan: `temperature=0`, jumlah langkah tetap |
 
 #### Contoh Struktur Jejak
 
@@ -289,7 +295,6 @@ trace.append({
 })
 ```
 
-
 #### Sketsa Eskalasi Adaptif
 
 ```python
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Muat Ulang Katalog Model
+#### Pemuatan Ulang Katalog Model Secara Langsung
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

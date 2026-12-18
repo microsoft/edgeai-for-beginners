@@ -1,47 +1,54 @@
-# Modul 08 Eksempler: Veiledning for Lokal Utvikling med Foundry
+# Modul 08-eksempler: Veiledning for lokal utvikling med Foundry
 
 ## Oversikt
 
-Denne omfattende samlingen demonstrerer både **Foundry Local SDK** og **Shell Command** tilnærminger for å bygge produksjonsklare AI-applikasjoner. Hvert eksempel viser ulike aspekter av edge AI-utvikling, fra grunnleggende REST-integrasjon til avanserte multi-agent systemer.
+Denne omfattende samlingen demonstrerer både **Foundry Local SDK** og **skallkommandoer** som tilnærminger for å bygge produksjonsklare AI-applikasjoner. Hvert eksempel viser ulike aspekter ved utvikling av kantbasert AI, fra enkel REST-integrasjon til avanserte systemer med flere agenter.
 
-## Utviklingstilnærming: SDK vs Shell Commands
+Python-eksemplene bruker Foundry Local Python SDK 2.5.0. De initialiserer
+`FoundryLocalManager`, laster ned eksplisitt/laster inn en katalogmodell, starter den
+valgfrie HTTP-tjenesten og bruker `manager.urls[0]` til OpenAI-kompatible forespørsler.
+Eksterne klienter kan bruke endepunktet som rapporteres av `foundry server status`.
 
-### Bruk Foundry Local SDK Når:
+## Utviklingstilnærming: SDK kontra skallkommandoer
 
-- **Programmatisk Kontroll**: Du trenger full kontroll over agentens livssyklus, evaluering eller distribusjonsarbeidsflyter
-- **Tilpasset Verktøy**: Bygge automatisering rundt Foundry Local (CI/CD-integrasjon, multi-agent orkestrering)
-- **Detaljert Tilgang**: Krever detaljert agentmetadata, versjonering eller kontroll over evalueringskjøringer
-- **Python-Integrasjon**: Arbeider i Python-tunge miljøer eller integrerer Foundry-logikk i bredere applikasjoner
-- **Bedriftsarbeidsflyter**: Implementerer modulære arbeidsflyter og reproduserbare evalueringspipelines i tråd med Microsofts referansearkitekturer
+### Bruk Foundry Local SDK når du:
 
-### Bruk Shell Commands Når:
+- **Trenger programmatisk kontroll**: trenger full kontroll over agentens livssyklus, evaluerings- eller distribusjonsarbeidsflyter
+- **Trenger egendefinerte verktøy**: bygger automatisering rundt Foundry Local (CI/CD-integrasjon, orkestrering av flere agenter)
+- **Trenger detaljert tilgang**: krever detaljerte agentmetadata, versjonsstyring eller kontroll over evalueringskjøreren
+- **Trenger Python-integrasjon**: jobber i Python-tunge miljøer eller bygger inn Foundry-logikk i større applikasjoner
+- **Jobber med virksomhetsarbeidsflyter**: implementerer modulære arbeidsflyter og reproduserbare evalueringspipeliner i tråd med Microsofts referansearkitekturer
 
-- **Rask Testing**: Utfører rask lokal testing, manuelle agentstarter eller oppsettverifisering
-- **CLI Enkelhet**: Trenger enkle CLI-operasjoner for å starte/stoppe agenter, sjekke logger eller grunnleggende evalueringer
-- **Lettvekts Automatisering**: Skripter enkel automatisering uten behov for full SDK-integrasjon
-- **Rask Iterasjon**: Feilsøking og utviklingssykluser, spesielt i begrensede miljøer eller ressursgruppe-nivå distribusjoner
-- **Oppsett & Validering**: Innledende miljøkonfigurasjon og rask verifisering
+### Bruk skallkommandoer når du:
 
-## Beste Praksis & Anbefalt Arbeidsflyt
+- **Trenger rask testing**: utfører rask lokal testing, starter agenter manuelt eller verifiserer oppsettet
+- **Ønsker en enkel CLI**: trenger enkle CLI-operasjoner for å starte/og stoppe agenter, kontrollere logger eller utføre grunnleggende evalueringer
+- **Trenger lettvektsautomatisering**: skripter enkel automatisering uten krav om full SDK-integrasjon
+- **Jobber med rask iterasjon**: feilsøker og utvikler, særlig i begrensede miljøer eller distribusjoner på ressursgruppenivå
+- **Jobber med oppsett og validering**: konfigurerer miljøet innledningsvis og utfører raske verifiseringsoppgaver
 
-Basert på prinsipper for agentlivssyklusadministrasjon, avhengighetssporing og minst privilegert reproduserbarhet:
+## Beste praksis og anbefalt arbeidsflyt
 
-### Fase 1: Grunnlag & Oppsett
-1. **Start med Shell Commands** for innledende oppsett og rask validering
-2. **Verifiser Miljøet** ved hjelp av CLI-verktøy og grunnleggende modellutplassering
-3. **Test Tilkobling** med enkle REST-anrop og helsesjekker
+Basert på prinsipper for administrasjon av agentens livssyklus, sporing av avhengigheter og reproduserbarhet med minste privilegium:
 
-### Fase 2: Utvikling & Integrasjon
-1. **Overgang til SDK** for skalerbare, sporbare arbeidsflyter
-2. **Implementer Programmatisk Kontroll** for komplekse agentinteraksjoner
-3. **Bygg Tilpassede Verktøy** for fellesskapsklare maler og Azure OpenAI-integrasjon
+### Fase 1: Grunnlag og oppsett
+1. **Start med skallkommandoer** for innledende oppsett og rask validering
+2. **Bekreft miljøet** ved hjelp av CLI-verktøy og enkel modelldistribusjon
+3. **Test tilkoblingen** med enkle REST-kall og helsesjekker
 
-### Fase 3: Produksjon & Skala
-1. **Hybrid Tilnærming** som kombinerer CLI for drift og SDK for applikasjonslogikk
-2. **Bedriftsintegrasjon** med overvåking, logging og distribusjonspipelines
-3. **Fellesskapsbidrag** gjennom gjenbrukbare maler og beste praksis
+### Fase 2: Utvikling og integrasjon
+1. **Gå over til SDK** for skalerbare og sporbare arbeidsflyter
+2. **Implementer programmatisk kontroll** for komplekse samhandlinger mellom agenter
+3. **Bygg egendefinerte verktøy** for maler som er klare for fellesskapet, og integrasjon med Azure OpenAI
+
+### Fase 3: Produksjon og skalering
+1. **Hybrid tilnærming** med CLI for drift og SDK for applikasjonslogikk
+2. **Virksomhetsintegrasjon** med overvåking, logging og distribusjonspipeliner
+3. **Bidrag til fellesskapet** gjennom gjenbrukbare maler og beste praksis
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

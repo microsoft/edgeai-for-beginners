@@ -1,91 +1,93 @@
-# 5. fejezet: SLMOps - Átfogó útmutató a kis nyelvi modellek működtetéséhez
+# 05. fejezet: SLMOps – Átfogó útmutató a kis nyelvi modellek üzemeltetéséhez
 
 ## Áttekintés
 
-Az SLMOps (Small Language Model Operations) egy forradalmi megközelítést képvisel az AI telepítésében, amely az erőforrás-hatékonyságot, költséghatékonyságot és az edge computing képességeket helyezi előtérbe. Ez az átfogó útmutató bemutatja az SLM működésének teljes életciklusát, az alapfogalmak megértésétől a termelésre kész telepítések megvalósításáig.
+SLMOps (a kis nyelvi modellek üzemeltetése) forradalmi megközelítést képvisel az AI bevezetésében, amely a hatékonyságot, a költséghatékonyságot és az élszámítási képességeket helyezi előtérbe. Ez az átfogó útmutató bemutatja az SLM-műveletek teljes életciklusát, az alapvető fogalmak megértésétől az éles környezetben használatra kész bevezetések megvalósításáig.
 
 ---
 
-## [1. szakasz: Bevezetés az SLMOps-ba](./01.IntroduceSLMOps.md)
+## [1. szakasz: Bevezetés az SLMOps világába](./01.IntroduceSLMOps.md)
 
-**Az AI működésének forradalmasítása az edge környezetben**
+**Az AI-műveletek forradalmasítása az edge-en**
 
-Ez az alapvető fejezet bemutatja a hagyományos, nagyméretű AI működésről a kis nyelvi modellek működtetésére (SLMOps) való paradigmaváltást. Megtudhatja, hogyan oldja meg az SLMOps az AI nagy léptékű telepítésének kritikus kihívásait, miközben költséghatékonyságot és adatvédelmi megfelelőséget biztosít.
+Ez az alapozó fejezet bemutatja a hagyományos, nagyléptékű AI-műveletekről a kis nyelvi modellek üzemeltetésére való paradigmaváltást (SLMOps). Megtudhatja, hogyan kezeli az SLMOps az AI nagy léptékű bevezetésének kritikus kihívásait, miközben biztosítja a költséghatékonyságot és az adatvédelmi előírások betartását.
 
-**Amit megtanulhat:**
-- Az SLMOps megjelenése és jelentősége a modern AI stratégiában
+**Amit megtudhat:**
+- Az SLMOps megjelenése és jelentősége a modern AI-stratégiában
 - Hogyan hidalják át az SLM-ek a teljesítmény és az erőforrás-hatékonyság közötti szakadékot
-- Alapvető működési elvek, beleértve az intelligens erőforrás-kezelést és az adatvédelem-központú architektúrát
-- Valós implementációs kihívások és megoldásaik
-- Stratégiai üzleti hatások és versenyelőnyök
+- Az alapvető működési elvek, köztük az intelligens erőforrás-gazdálkodás és az adatvédelmet előtérbe helyező architektúra
+- Valós megvalósítási kihívások és megoldásaik
+- Stratégiai üzleti hatás és versenyelőnyök
 
-**Kulcsfontosságú üzenet:** Az SLMOps demokratizálja az AI telepítést azáltal, hogy fejlett nyelvi feldolgozási képességeket tesz elérhetővé korlátozott technikai infrastruktúrával rendelkező szervezetek számára, lehetővé téve gyorsabb fejlesztési ciklusokat és kiszámíthatóbb működési költségeket.
-
----
-
-## [2. szakasz: Modell desztilláció - Elmélettől a gyakorlatig](./02.SLMOps-Distillation.md)
-
-**Hatékony modellek létrehozása tudásátadás révén**
-
-A modell desztilláció az alapvető technika kisebb, hatékonyabb modellek létrehozására, amelyek megtartják nagyobb társaik teljesítményét. Ez a fejezet átfogó útmutatót nyújt a desztillációs munkafolyamatok megvalósításához, amelyek a nagy tanító modellek tudását adják át kompakt diák modelleknek.
-
-**Amit megtanulhat:**
-- A modell desztilláció alapfogalmai és előnyei
-- Kétlépcsős desztillációs folyamat: szintetikus adatgenerálás és diák modell tanítása
-- Gyakorlati megvalósítási stratégiák olyan korszerű modellekkel, mint a DeepSeek V3 és Phi-4-mini
-- Azure ML desztillációs munkafolyamatok gyakorlati példákkal
-- Legjobb gyakorlatok hiperparaméterek hangolásához és értékelési stratégiákhoz
-- Valós esettanulmányok, amelyek jelentős költség- és teljesítményjavulást mutatnak
-
-**Kulcsfontosságú üzenet:** A modell desztilláció lehetővé teszi a szervezetek számára, hogy az inferencia idejét 85%-kal, a memóriaigényt pedig 95%-kal csökkentsék, miközben az eredeti modell pontosságának 92%-át megtartják, így az AI képességek gyakorlatilag telepíthetővé válnak.
+**Legfontosabb tanulság:** Az SLMOps demokratizálja az AI bevezetését: a fejlett nyelvfeldolgozási képességeket olyan szervezetek számára is elérhetővé teszi, amelyek korlátozott műszaki infrastruktúrával rendelkeznek, így gyorsabb fejlesztési ciklusokat és kiszámíthatóbb működési költségeket tesz lehetővé.
 
 ---
 
-## [3. szakasz: Finomhangolás - Modellek testreszabása specifikus feladatokra](./03.SLMOps-Finetuing.md)
+## [2. szakasz: Modelllepárlás – az elmélettől a gyakorlatig](./02.SLMOps-Distillation.md)
 
-**Előre betanított modellek adaptálása az egyedi igényekhez**
+**Hatékony modellek létrehozása tudásátadással**
 
-A finomhangolás átalakítja az általános célú modelleket speciális megoldásokká, amelyek az Ön konkrét felhasználási eseteihez és területeihez igazodnak. Ez a fejezet mindent lefed az alapvető paraméterek beállításától a fejlett technikákig, mint például a LoRA és QLoRA, a hatékony modell testreszabás érdekében.
+A modelllepárlás az alapvető technika olyan kisebb, hatékonyabb modellek létrehozásához, amelyek megőrzik nagyobb társaik teljesítményét. Ez a fejezet átfogó útmutatót ad olyan lepárlási munkafolyamatok megvalósításához, amelyek a nagy tanármodellek tudását kompakt diákként használt modellekbe viszik át.
 
-**Amit megtanulhat:**
-- Átfogó áttekintés a finomhangolási módszerekről és alkalmazásaikról
-- A finomhangolás különböző típusai: teljes finomhangolás, paraméter-hatékony finomhangolás (PEFT) és feladatspecifikus megközelítések
-- Gyakorlati megvalósítás Microsoft Olive használatával, gyakorlati példákkal
-- Fejlett technikák, beleértve a többadapteres tanítást és hiperparaméter-optimalizálást
-- Legjobb gyakorlatok az adat-előkészítéshez, tanítási konfigurációhoz és erőforrás-kezeléshez
-- Gyakori kihívások és bevált megoldások sikeres finomhangolási projektekhez
+**Amit megtudhat:**
+- A modelllepárlás alapvető fogalmai és előnyei
+- A lepárlás kétlépéses folyamata: szintetikus adatok előállítása és a diákmodell tanítása
+- Gyakorlati megvalósítási stratégiák korszerű modellekkel, például a DeepSeek V3 és a Phi-4-mini használatával
+- Azure ML-lepárlási munkafolyamatok gyakorlati példákkal
+- A hiperparaméterek hangolásának és az értékelési stratégiáknak a bevált gyakorlatai
+- Jelentős költség- és teljesítményjavulást bemutató valós esettanulmányok
 
-**Kulcsfontosságú üzenet:** A finomhangolás olyan eszközökkel, mint a Microsoft Olive, lehetővé teszi a szervezetek számára, hogy hatékonyan adaptálják az előre betanított modelleket specifikus igényekhez, miközben optimalizálják a teljesítményt és az erőforrás-felhasználást, így a legmodernebb AI széles körű alkalmazásokban elérhetővé válik.
+**Legfontosabb tanulság:** A modelllepárlással a szervezetek 85%-kal csökkenthetik a következtetés végrehajtási idejét, és 95%-kal mérsékelhetik a memóriaigényt, miközben megőrzik az eredeti modell pontosságának 92%-át, így a fejlett AI-képességek gyakorlati bevezetése is lehetővé válik.
 
 ---
 
-## [4. szakasz: Telepítés - Termelésre kész modellek megvalósítása](./04.SLMOps.Deployment.md)
+## [3. szakasz: Finomhangolás – modellek testreszabása konkrét feladatokra](./03.SLMOps-Finetuing.md)
 
-**Finomhangolt modellek telepítése Foundry Local segítségével**
+**Előtanított modellek igazítása az Ön egyedi igényeihez**
 
-Az utolsó fejezet a kritikus telepítési szakaszra összpontosít, amely magában foglalja a modell konverziót, kvantálást és termelési konfigurációt. Megtanulhatja, hogyan telepítsen finomhangolt, kvantált modelleket Foundry Local segítségével az optimális teljesítmény és erőforrás-használat érdekében.
+A finomhangolás az általános célú modelleket az adott felhasználási esetekhez és szakterületekhez igazított, specializált megoldásokká alakítja. Ez a fejezet az alapvető paraméterbeállítástól a hatékony modell-testreszabást lehetővé tevő fejlett technikákig, például a LoRA-ig és a QLoRA-ig mindent bemutat.
 
-**Amit megtanulhat:**
-- Teljes környezetbeállítási és eszköztelepítési eljárások
-- Modell konverzió és kvantálási technikák különböző telepítési forgatókönyvekhez
-- Foundry Local telepítési konfiguráció modell-specifikus optimalizálásokkal
-- Teljesítmény-benchmarking és minőségellenőrzési módszerek
-- Gyakori telepítési problémák elhárítása és optimalizálási stratégiák
-- Termelési monitorozás és karbantartás legjobb gyakorlatai
+**Amit megtudhat:**
+- A finomhangolási módszertanok és alkalmazásaik átfogó áttekintése
+- A finomhangolás különböző típusai: teljes finomhangolás, paraméterhatékony finomhangolás (PEFT), valamint feladatspecifikus megközelítések
+- Gyakorlati megvalósítás a Microsoft Olive használatával
+- Fejlett technikák, többek között több adapterrel végzett tanítás és hiperparaméter-optimalizálás
+- Az adat-előkészítés, a tanítási konfiguráció és az erőforrás-gazdálkodás bevált gyakorlatai
+- Gyakori kihívások és bevált megoldások a sikeres finomhangolási projektekhez
 
-**Kulcsfontosságú üzenet:** A megfelelő telepítési konfiguráció kvantálási technikákkal akár 75%-os méretcsökkentést is elérhet, miközben elfogadható modellminőséget tart fenn, lehetővé téve hatékony termelési telepítéseket különböző hardverkonfigurációkban.
+**Legfontosabb tanulság:** A Microsoft Olive-hoz hasonló eszközökkel végzett finomhangolás lehetővé teszi a szervezetek számára, hogy hatékonyan igazítsák az előtanított modelleket egyedi igényeikhez, miközben optimalizálják a teljesítményt és az erőforrás-felhasználást. Így a legkorszerűbb AI a legkülönfélébb alkalmazások számára is elérhetővé válik.
+
+---
+
+## [4. szakasz: Bevezetés – modellek éles környezetben történő használata](./04.SLMOps.Deployment.md)
+
+**Finomhangolt modellek éles környezetbe helyezése a Foundry Local használatával**
+
+Az utolsó fejezet a bevezetés kritikus szakaszára összpontosít, és kitér a modellkonverzióra, a kvantálásra és az éles környezet konfigurálására. Megtanulhatja, hogyan helyezhet üzembe kvantált, finomhangolt modelleket a Foundry Local használatával, az optimális teljesítmény és erőforrás-kihasználás érdekében.
+
+**Amit megtudhat:**
+- A környezet teljes beállításának és az eszközök telepítésének lépései
+- Modellkonverziós és kvantálási technikák különböző bevezetési forgatókönyvekhez
+- A Foundry Local bevezetési konfigurációja modellspecifikus optimalizálásokkal
+- Teljesítménytesztelési és minőségellenőrzési módszerek
+- Gyakori bevezetési problémák elhárítása és optimalizálási stratégiák
+- Az éles környezet felügyeletének és karbantartásának bevált gyakorlatai
+
+**Legfontosabb tanulság:** A kvantálási technikákkal kiegészített, megfelelő bevezetési konfiguráció akár 75%-os méretcsökkenést is eredményezhet a modell elfogadható minőségének megőrzése mellett, így különféle hardverkonfigurációkon is hatékonyan bevezethetők modellek éles környezetben.
 
 ---
 
 ## Első lépések
 
-Ez az útmutató arra készült, hogy végigvezesse Önt az SLMOps teljes folyamatán, az alapfogalmak megértésétől a termelésre kész telepítések megvalósításáig. Minden fejezet az előzőre épül, elméleti megértést és gyakorlati megvalósítási készségeket egyaránt biztosítva.
+Ez az útmutató végigvezeti Önt az SLMOps teljes folyamatán, az alapfogalmak megértésétől az éles környezetben használatra kész bevezetések megvalósításáig. Minden fejezet az előzőre épül, elméleti ismereteket és gyakorlati megvalósítási készségeket egyaránt biztosítva.
 
-Akár adatkutatóként szeretné optimalizálni a modell telepítést, DevOps mérnökként AI működést valósít meg, vagy technikai vezetőként értékeli az SLMOps lehetőségeit a szervezetében, ez az átfogó útmutató biztosítja azokat az ismereteket és eszközöket, amelyek szükségesek a kis nyelvi modellek működtetésének sikeres megvalósításához.
+Akár adattudósként szeretné optimalizálni a modellek bevezetését, akár DevOps-mérnökként valósít meg AI-műveleteket, akár műszaki vezetőként értékeli az SLMOps bevezetését a szervezeténél, ez az átfogó útmutató biztosítja a kis nyelvi modellek üzemeltetésének sikeres megvalósításához szükséges ismereteket és eszközöket.
 
-**Készen áll a kezdésre?** Kezdje az 1. fejezettel, hogy megértse az SLMOps alapelveit, és építse fel az alapot a következő fejezetekben tárgyalt fejlett megvalósítási technikákhoz.
+**Készen áll a kezdésre?** Kezdje az 1. fejezettel, hogy megismerje az SLMOps alapelveit, és megalapozza a későbbi fejezetekben tárgyalt fejlett megvalósítási technikák elsajátítását.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

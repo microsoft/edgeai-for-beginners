@@ -1,34 +1,40 @@
-# Sitzung 1: Einführung in Foundry Local
+# Sitzung 1: Erste Schritte mit Foundry Local
 
 ## Zusammenfassung
 
-Lernen Sie, wie Sie Ihre ersten KI-Modelle mit Microsoft Foundry Local installieren, konfigurieren und ausführen. Diese praktische Sitzung bietet eine schrittweise Einführung in die lokale Inferenz, von der Installation bis hin zur Erstellung Ihrer ersten Chat-Anwendung mit Modellen wie Phi-4, Qwen und DeepSeek.
+Lerne, deine ersten KI-Modelle mit Microsoft Foundry Local zu installieren, zu konfigurieren und auszuführen. Diese praxisorientierte Sitzung bietet eine schrittweise Einführung in die lokale Inferenz – von der Installation bis zum Erstellen deiner ersten Chat-Anwendung mit Modellen wie Phi-4, Qwen und DeepSeek.
+
+**Versionsstatus:** Foundry Local ist ein GA-Produkt, aber das aktuelle Python-SDK
+-Paket ist auf PyPI als Alpha eingestuft und die CLI befindet sich in der Vorschau. Dieser Workshop
+verwendet für seine Beispiele das aktuelle SDK-Paket. Prüfe den [Paketstatus](https://pypi.org/project/foundry-local-sdk/)
+und den [Lebenszyklus der CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+, bevor du diese Schnittstellen in der Produktion verwendest.
 
 ## Lernziele
 
-Am Ende dieser Sitzung werden Sie:
+Am Ende dieser Sitzung kannst du:
 
-- **Installieren und Konfigurieren**: Foundry Local korrekt einrichten und die Installation überprüfen
-- **CLI-Operationen meistern**: Foundry Local CLI für Modellverwaltung und -bereitstellung nutzen
-- **Ihr erstes Modell ausführen**: Ein lokales KI-Modell erfolgreich bereitstellen und damit interagieren
-- **Eine Chat-App erstellen**: Eine einfache Chat-Anwendung mit dem Foundry Local Python SDK entwickeln
-- **Lokale KI verstehen**: Die Grundlagen der lokalen Inferenz und Modellverwaltung begreifen
+- **Installation und Konfiguration**: Foundry Local einrichten und die Installation ordnungsgemäß überprüfen
+- **CLI-Bedienung meistern**: Die Foundry Local CLI zur Modellverwaltung und Bereitstellung verwenden
+- **Dein erstes Modell ausführen**: Ein lokales KI-Modell erfolgreich bereitstellen und damit interagieren
+- **Eine Chat-App erstellen**: Eine einfache Chat-Anwendung mit dem Foundry Local Python SDK erstellen
+- **Lokale KI verstehen**: Die Grundlagen der lokalen Inferenz und Modellverwaltung verstehen
 
 ## Voraussetzungen
 
 ### Systemanforderungen
 
-- **Windows**: Windows 11 (22H2 oder später) ODER **macOS**: macOS 11+ (eingeschränkte Unterstützung)
-- **RAM**: Mindestens 8GB, empfohlen 16GB+
-- **Speicherplatz**: Mindestens 10GB freier Speicherplatz für Modelle
-- **Python**: Version 3.10 oder später installiert
+- **Windows**: Windows 11 (22H2 oder höher) ODER **macOS**: macOS 11+ (eingeschränkte Unterstützung)
+- **Arbeitsspeicher**: Mindestens 8 GB, 16 GB oder mehr empfohlen
+- **Speicherplatz**: Mindestens 10 GB freier Speicherplatz für Modelle
+- **Python**: Version 3.11 oder höher installiert
 - **Administratorzugriff**: Administratorrechte für die Installation
 
 ### Entwicklungsumgebung
 
 - Visual Studio Code mit Python-Erweiterung (empfohlen)
-- Zugriff auf die Kommandozeile (PowerShell unter Windows, Terminal unter macOS)
-- Git zum Klonen von Repositories (optional)
+- Zugriff auf die Befehlszeile (PowerShell unter Windows, Terminal unter macOS)
+- Git zum Klonen von Repositorys (optional)
 
 ## Ablauf des Workshops (30 Minuten)
 
@@ -36,7 +42,7 @@ Am Ende dieser Sitzung werden Sie:
 
 #### Installation unter Windows
 
-Installieren Sie Foundry Local mit dem Windows-Paketmanager:
+Installiere Foundry Local mit dem Windows-Paketmanager:
 
 ```powershell
 # Install via winget (recommended)
@@ -45,12 +51,12 @@ winget install Microsoft.FoundryLocal
 
 Alternative: Direkt herunterladen von [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### Installation unter macOS (eingeschränkte Unterstützung)
+#### Installation unter macOS (Eingeschränkte Unterstützung)
 
-> [!NOTE] 
-> Die Unterstützung für macOS befindet sich derzeit in der Vorschau. Überprüfen Sie die offizielle Dokumentation für die neuesten Informationen.
+> [!NOTE]
+> Die Unterstützung für macOS befindet sich derzeit in der Vorschau. Aktuelle Informationen zur Verfügbarkeit findest du in der offiziellen Dokumentation.
 
-Falls verfügbar, installieren Sie Foundry Local mit Homebrew:
+Falls verfügbar, installiere es mit Homebrew:
 
 ```bash
 # If Homebrew formula is available
@@ -64,12 +70,12 @@ sudo ./install.sh
 ```
 
 **Alternative für macOS-Nutzer:**
-- Verwenden Sie eine Windows 11 VM (Parallels/UTM) und folgen Sie den Windows-Schritten
-- Führen Sie Foundry Local über einen Container aus, falls verfügbar, und konfigurieren Sie `FOUNDRY_LOCAL_ENDPOINT`
+- Verwende eine Windows-11-VM (Parallels/UTM) und führe die Windows-Schritte aus
+- Führe es, falls verfügbar, in einem Container aus und konfiguriere es `FOUNDRY_LOCAL_ENDPOINT`
 
 ### Schritt 2: Installation überprüfen (3 Minuten)
 
-Starten Sie nach der Installation Ihr Terminal neu und überprüfen Sie, ob Foundry Local funktioniert:
+Starte nach der Installation dein Terminal neu und überprüfe, ob Foundry Local funktioniert:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -83,7 +89,7 @@ Die erwartete Ausgabe sollte Versionsinformationen und verfügbare Befehle anzei
 
 ### Schritt 3: Python-Umgebung einrichten (5 Minuten)
 
-Erstellen Sie eine dedizierte Python-Umgebung für diesen Workshop:
+Erstelle für diesen Workshop eine dedizierte Python-Umgebung:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,108 +114,117 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Schritt 4: Ihr erstes Modell ausführen (7 Minuten)
+### Schritt 4: Dein erstes Modell ausführen (7 Minuten)
 
-Jetzt führen wir unser erstes KI-Modell lokal aus!
+Führen wir jetzt unser erstes KI-Modell lokal aus!
 
-#### Starten Sie mit Phi-4 Mini (empfohlenes erstes Modell)
+#### Beginne mit Phi-4 Mini (Als erstes Modell empfohlen)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> Dieser Befehl lädt das Modell (beim ersten Mal) herunter und startet den Foundry Local-Dienst automatisch.
+> Dieser Befehl lädt das Modell (beim ersten Mal) herunter und startet automatisch den Foundry Local-Dienst.
 
-#### Überprüfen, was läuft
+#### Aktive Prozesse überprüfen
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
 ```
 
-#### Verschiedene Modelle ausprobieren
+#### Andere Modelle ausprobieren
 
-Sobald phi-4-mini funktioniert, experimentieren Sie mit anderen Modellen:
+Sobald phi-4-mini funktioniert, kannst du mit anderen Modellen experimentieren:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### Schritt 5: Ihre erste Chat-Anwendung erstellen (10 Minuten)
+### Schritt 5: Deine erste Chat-Anwendung erstellen (10 Minuten)
 
-Jetzt erstellen wir eine Python-Anwendung, die die Modelle nutzt, die wir gerade gestartet haben.
+Erstellen wir jetzt eine Python-Anwendung, die die soeben gestarteten Modelle verwendet.
 
-#### Das Chat-Skript erstellen
+#### Chat-Skript erstellen
 
-Erstellen Sie eine neue Datei namens `my_first_chat.py` (oder verwenden Sie das bereitgestellte Beispiel):
+Erstelle eine neue Datei mit dem Namen `my_first_chat.py` (oder verwende das bereitgestellte Beispiel):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Verwandte Beispiele**: Für fortgeschrittene Nutzung siehe:
+> **Verwandte Beispiele**: Weitere fortgeschrittene Anwendungsbeispiele findest du hier:
 >
-> - **Python-Beispiel**: `Workshop/samples/session01/chat_bootstrap.py` - Enthält Streaming-Antworten und Fehlerbehandlung
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktive Version mit detaillierten Erklärungen
+> - **Python-Beispiel**: `Workshop/samples/session01/chat_bootstrap.py` – Enthält Streaming-Antworten und Fehlerbehandlung
+> - **Jupyter-Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` – Interaktive Version mit ausführlichen Erläuterungen
 
-#### Ihre Chat-Anwendung testen
+#### Chat-Anwendung testen
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Alternative: Verwenden Sie direkt die bereitgestellten Beispiele
+Alternative: Verwende direkt die bereitgestellten Beispiele
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,49 +271,49 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-Oder erkunden Sie das interaktive Notebook  
-Öffnen Sie Workshop/notebooks/session01_chat_bootstrap.ipynb in VS Code
+Oder sieh dir das interaktive Notebook an
+Öffne das Workshop-/-Notebooks/session01_chat_bootstrap.ipynb in VS Code
 
-Probieren Sie diese Beispielgespräche aus:
+Probiere diese Beispielunterhaltungen aus:
 
-- "Was ist Microsoft Foundry Local?"
-- "Nennen Sie 3 Vorteile der Ausführung von KI-Modellen lokal"
-- "Helfen Sie mir, Edge-KI zu verstehen"
+- „Was ist Microsoft Foundry Local?“
+- „Nenne 3 Vorteile der lokalen Ausführung von KI-Modellen“
+- „Hilf mir, Edge-KI zu verstehen“
 
-## Was Sie erreicht haben
+## Das hast du erreicht
 
-Herzlichen Glückwunsch! Sie haben erfolgreich:
+Glückwunsch! Du hast erfolgreich:
 
 1. ✅ **Foundry Local installiert** und überprüft, dass es funktioniert
-2. ✅ **Ihr erstes KI-Modell gestartet** (phi-4-mini) lokal
-3. ✅ **Verschiedene Modelle getestet** über die Kommandozeile
-4. ✅ **Eine Chat-Anwendung erstellt**, die mit Ihrer lokalen KI verbunden ist
-5. ✅ **Lokale KI-Inferenz erlebt** ohne Cloud-Abhängigkeiten
+2. ✅ **dein erstes KI-Modell gestartet** (qwen3-0.6b) lokal
+3. ✅ **verschiedene Modelle getestet** über die Befehlszeile
+4. ✅ **eine Chat-Anwendung erstellt** die eine Verbindung zu deiner lokalen KI herstellt
+5. ✅ **lokale KI-Inferenz erlebt** ohne Abhängigkeit von der Cloud
 
-## Verständnis der Vorgänge
+## Was ist passiert?
 
 ### Lokale KI-Inferenz
 
-- Ihre KI-Modelle laufen vollständig auf Ihrem Computer
-- Es werden keine Daten in die Cloud gesendet
-- Antworten werden lokal mit Ihrer CPU/GPU generiert
-- Datenschutz und Sicherheit bleiben erhalten
+- Deine KI-Modelle laufen vollständig auf deinem Computer
+- Es werden keine Daten an die Cloud gesendet
+- Antworten werden lokal mit deiner CPU/GPU
+- generiert
 
 ### Modellverwaltung
 
-- `foundry model run` lädt und startet Modelle
-- **FoundryLocalManager SDK** startet automatisch Dienste und lädt Modelle
-- Modelle werden lokal zwischengespeichert für zukünftige Nutzung
-- Mehrere Modelle können heruntergeladen werden, aber typischerweise läuft nur eines gleichzeitig
+- `foundry run` lädt Modelle herunter und startet sie
+- **Foundry Local SDK 2.5.0** initialisiert den Manager, den optionalen Webdienst und das Katalogmodell
+- Modelle werden für die spätere Verwendung lokal zwischengespeichert
+- Es können mehrere Modelle heruntergeladen werden, normalerweise läuft jedoch jeweils nur eines
 - Der Dienst verwaltet den Lebenszyklus der Modelle automatisch
 
-### SDK- vs CLI-Ansätze
+### SDK- und CLI-Ansätze
 
-- **CLI-Ansatz**: Manuelle Modellverwaltung mit `foundry model run <model>`
-- **SDK-Ansatz**: Automatische Dienst- und Modellverwaltung mit `FoundryLocalManager(alias)`
-- **Empfehlung**: SDK für Anwendungen nutzen, CLI für Tests und Erkundung
+- **CLI-Ansatz**: Manuelle Modellverwaltung mit `foundry run <model>`
+- **SDK-Ansatz**: Initialisiere `FoundryLocalManager` mit `Configuration`, lade dann ein Katalogmodell herunter und/lade es
+- **Empfehlung**: Verwende das SDK für Anwendungen und die CLI zum Testen und Erkunden
 
-## Referenz für häufige Befehle
+## Referenz gängiger Befehle
 
 ### Wichtige CLI-Befehle
 
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
-### Modell-Empfehlungen
+### Modellempfehlungen
 
-- **phi-4-mini**: Bestes Einstiegsmodell - schnell, leichtgewichtig, gute Qualität
-- **qwen2.5-0.5b**: Schnellste Inferenz, minimaler Speicherverbrauch
-- **gpt-oss-20b**: Höhere Qualität der Antworten, benötigt mehr Ressourcen
-- **deepseek-coder-1.3b**: Optimiert für Programmier- und Codeaufgaben
+- **qwen3-0.6b**: Kleines Einsteigermodell, das auf der CPU ausgeführt werden kann
+- **phi-4-mini**: Größeres Allzweckmodell
+- **qwen2.5-0.5b**: Schnellste Inferenz bei minimalem Speicherbedarf
+- **gpt-oss-20b**: Höhere Antwortqualität, benötigt mehr Ressourcen
+- **qwen2.5-coder-0.5b**: Optimiert für Programmierung und Codeaufgaben
 
 ## Fehlerbehebung
 
-### "Foundry-Befehl nicht gefunden"
+### „Foundry-Befehl nicht gefunden“
 
 **Lösung:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Modell konnte nicht geladen werden"
+### „Modell konnte nicht geladen werden“
 
 **Lösung:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Verbindung zu localhost verweigert"
+### „Verbindung zu localhost abgelehnt“
 
 **Lösung:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Nächste Schritte
 
-### Sofortige nächste Aktionen
+### Unmittelbar nächste Schritte
 
-1. **Experimentieren** Sie mit verschiedenen Modellen und Eingaben
-2. **Modifizieren** Sie Ihre Chat-Anwendung, um verschiedene Modelle auszuprobieren
-3. **Erstellen** Sie eigene Eingaben und testen Sie die Antworten
-4. **Erkunden** Sie Sitzung 2: Aufbau von RAG-Anwendungen
+1. **Experimentiere** mit verschiedenen Modellen und Prompts
+2. **Passe** deine Chat-Anwendung an, um verschiedene Modelle auszuprobieren
+3. **Erstelle** eigene Prompts und teste die Antworten
+4. **Erkunde** Sitzung 2: RAG-Anwendungen erstellen
 
 ### Fortgeschrittener Lernpfad
 
-1. **Sitzung 2**: KI-Lösungen mit RAG (Retrieval-Augmented Generation) entwickeln
-2. **Sitzung 3**: Vergleich verschiedener Open-Source-Modelle
-3. **Sitzung 4**: Arbeiten mit modernsten Modellen
-4. **Sitzung 5**: Aufbau von Multi-Agenten-KI-Systemen
+1. **Sitzung 2**: Erstelle KI-Lösungen mit RAG (Retrieval-Augmented Generation)
+2. **Sitzung 3**: Vergleiche verschiedene Open-Source-Modelle
+3. **Sitzung 4**: Arbeite mit hochmodernen Modellen
+4. **Sitzung 5**: Erstelle KI-Systeme mit mehreren Agenten
 
-## Umgebungsvariablen (optional)
+## Umgebungsvariablen (Optional)
 
-Für fortgeschrittene Nutzung können Sie diese Umgebungsvariablen setzen:
+Für fortgeschrittenere Anwendungsfälle kannst du diese Umgebungsvariablen festlegen:
 
 | Variable | Zweck | Beispiel |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Standardmodell | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Endpunkt-URL überschreiben | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | Zu verwendendes Standardmodell | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Endpunkt-URL überschreiben | `http://localhost:<port>/v1` |
 
-Erstellen Sie eine `.env`-Datei in Ihrem Projektverzeichnis:
+Erstelle eine `.env` Datei in deinem Projektverzeichnis:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Ersetze `<port>` durch den von `foundry server status`.
 
 ## Zusätzliche Ressourcen
 
 ### Dokumentation
 
-- [Foundry Local Python SDK Referenz](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local Installationsanleitung](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Referenz zum Foundry Local Python SDK](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Installationsanleitung für Foundry Local](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [Modellkatalog](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### Beispielcode
 
-- **Session01 Python-Beispiel**: `Workshop/samples/session01/chat_bootstrap.py` - Vollständige Chat-App mit Streaming
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interaktives Tutorial  
-- [Modul08 Beispiel 01](../Module08/samples/01/README.md) - REST Chat Schnellstart
-- [Modul08 Beispiel 02](../Module08/samples/02/README.md) - OpenAI SDK Integration
-- [Modul08 Beispiel 03](../Module08/samples/03/README.md) - Modellentdeckung & Benchmarking
+- **Python-Beispiel für Sitzung 01**: `Workshop/samples/session01/chat_bootstrap.py` – Vollständige Chat-App mit Streaming
+- **Notebook für Sitzung 01**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` – Interaktives Tutorial
+- [Beispiel 01 für Modul 08](../Module08/samples/01/README.md) – REST-Chat-Schnellstart
+- [Beispiel 02 für Modul 08](../Module08/samples/02/README.md) – OpenAI-SDK-Integration
+- [Beispiel 03 für Modul 08](../Module08/samples/03/README.md) – Modellerkennung und Benchmarking
 
 ### Community
 
-- [Foundry Local GitHub Diskussionen](https://github.com/microsoft/Foundry-Local/discussions)
+- [GitHub-Diskussionen zu Foundry Local](https://github.com/microsoft/Foundry-Local/discussions)
 - [Azure AI Community](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Dauer der Sitzung**: 30 Minuten Praxis + 15 Minuten Q&A  
-**Schwierigkeitsgrad**: Anfänger  
-**Voraussetzungen**: Windows 11/macOS 11+, Python 3.10+, Administratorzugriff
+**Dauer der Sitzung**: 30 Minuten praktische Übungen + 15 Minuten Fragen und Antworten
+**Schwierigkeitsgrad**: Anfänger
+**Voraussetzungen**: Windows 11/macOS 11+, Python 3.11+, Administratorzugriff
 
-## Beispiel-Szenario des Workshops
+## Beispielszenario für den Workshop
 
-### Kontext aus der Praxis
+### Praxiskontext
 
-**Szenario**: Ein IT-Team eines Unternehmens muss die lokale KI-Inferenz evaluieren, um sensible Mitarbeiterfeedbacks zu verarbeiten, ohne Daten an externe Dienste zu senden.
+**Szenario**: Ein IT-Team in einem Unternehmen muss die KI-Inferenz auf dem Gerät für die Verarbeitung sensiblen Mitarbeiterfeedbacks bewerten, ohne Daten an externe Dienste zu senden.
 
-**Ihr Ziel**: Zeigen Sie, dass lokale KI-Modelle qualitativ hochwertige Antworten mit einer Latenzzeit von unter einer Sekunde liefern können, während die Daten vollständig privat bleiben.
+**Dein Ziel**: Zeige, dass lokale KI-Modelle qualitativ hochwertige Antworten mit einer Latenz von unter einer Sekunde liefern und dabei den vollständigen Datenschutz gewährleisten können.
 
-### Testeingaben
+### Test-Prompts
 
-Verwenden Sie diese Eingaben, um Ihre Einrichtung zu validieren:
+Verwende diese Prompts, um deine Einrichtung zu überprüfen:
 
 ```json
 [
@@ -448,16 +465,16 @@ Verwenden Sie diese Eingaben, um Ihre Einrichtung zu validieren:
 
 ### Erfolgskriterien
 
-- ✅ Alle Eingaben liefern Antworten in unter 2 Sekunden
-- ✅ Es werden keine Daten von Ihrem lokalen Rechner gesendet
-- ✅ Antworten sind relevant und hilfreich
-- ✅ Ihre Chat-Anwendung funktioniert reibungslos
+- ✅ Auf alle Prompts erfolgen Antworten in weniger als 2 Sekunden
+- ✅ Keine Daten verlassen deinen lokalen Computer
+- ✅ Die Antworten sind relevant und hilfreich
+- ✅ Deine Chat-Anwendung funktioniert reibungslos
 
-Diese Validierung stellt sicher, dass Ihre Foundry Local-Einrichtung bereit ist für die fortgeschrittenen Workshops in den Sitzungen 2-6.
+Mit dieser Überprüfung stellst du sicher, dass deine Foundry-Local-Einrichtung für die fortgeschrittenen Workshops in den Sitzungen 2 bis 6 bereit ist.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

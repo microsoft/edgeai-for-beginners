@@ -1,41 +1,36 @@
-# 6. munkamenet minta: Modellek mint eszközök
+# 6. minta: modellek eszközként
 
-Ez a minta egy minimális routert és eszközregisztert valósít meg, amely a felhasználói kérés alapján kiválaszt egy modellt, és meghívja a Foundry Local OpenAI-kompatibilis végpontját.
+Ez a minta egy minimális útválasztót és eszközregisztert valósít meg, amely a felhasználói prompt alapján kiválaszt egy modellt, és meghívja a Foundry Local OpenAI-kompatibilis végpontját.
 
 ## Fájlok
-- `router.py`: egyszerű regiszter és heurisztikus útválasztás; végpont felfedezése + állapotellenőrzés.
+- `router.py`: egyszerű regiszter és heurisztikus útválasztás; végpontfelderítés és állapotellenőrzés.
 
 ## Futtatás (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
-
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
 
 ## Megjegyzések
-- A router egyszerű kulcsszó-heurisztikát használ, hogy válasszon a `general`, `reasoning` és `code` eszközök között, és a `/v1/models`-t nyomtatja ki indításkor.
-- Konfigurálás környezeti változókon keresztül:
+- Az útválasztó betölti az összes beállított katalógusmodellt, feloldja a változat azonosítóját, elindítja az opcionális SDK-webszolgáltatást, majd ezekkel az azonosítókkal irányítja a kéréseket.
+- Beállítás környezeti változókkal:
 ```cmd
-set BASE_URL=http://localhost:8000
-set API_KEY=
 REM Override models per tool
-set GENERAL_MODEL=phi-4-mini
-set REASONING_MODEL=deepseek-r1-7b
-set CODE_MODEL=qwen2.5-7b
+set GENERAL_MODEL=qwen3-0.6b
+set REASONING_MODEL=phi-3.5-mini
+set CODE_MODEL=qwen2.5-0.5b
 REM Or provide a full JSON registry
-set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepseek-r1-7b"},"code":{"model":"qwen2.5-7b"}}
+set TOOL_REGISTRY={"general":{"model":"qwen3-0.6b"},"reasoning":{"model":"phi-3.5-mini"},"code":{"model":"qwen2.5-0.5b"}}
 ```
 
 ## Hivatkozások
-- Foundry Local (Tanulás): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Integráció inference SDK-kkal: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Foundry Local (További információ): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- Integráció inferencia-SDK-kkal: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

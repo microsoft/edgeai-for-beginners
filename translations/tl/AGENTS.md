@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **Gabay para sa mga Developer sa Pag-aambag sa EdgeAI para sa mga Baguhan**
+> **Gabay ng Developer sa Pag-aambag sa EdgeAI for Beginners**
 > 
-> Ang dokumentong ito ay nagbibigay ng detalyadong impormasyon para sa mga developer, AI agents, at mga kontribyutor na nagtatrabaho sa repositoryong ito. Saklaw nito ang setup, mga workflow sa pag-develop, testing, at mga pinakamahusay na kasanayan.
+> Nagbibigay ang dokumentong ito ng komprehensibong impormasyon para sa mga developer, AI agent, at contributor na nagtatrabaho sa repositoryong ito. Saklaw nito ang pag-setup, mga workflow sa development at testing, at mga pinakamahuhusay na kagawian.
 > 
-> **Huling Na-update**: Oktubre 30, 2025 | **Bersyon ng Dokumento**: 3.0
+> **Huling Na-update**: Disyembre 12, 2026 | **Bersyon ng Dokumento**: 3.1
 
-## Nilalaman
+## Talaan ng mga Nilalaman
 
-- [Pangkalahatang-ideya ng Proyekto](../..)
-- [Istruktura ng Repositoryo](../..)
-- [Mga Kinakailangan](../..)
-- [Mga Utos sa Setup](../..)
-- [Workflow sa Pag-develop](../..)
-- [Mga Tagubilin sa Pagsusuri](../..)
-- [Mga Alituntunin sa Estilo ng Code](../..)
-- [Mga Alituntunin sa Pull Request](../..)
-- [Sistema ng Pagsasalin](../..)
-- [Integrasyon ng Foundry Local](../..)
-- [Pagbuo at Pag-deploy](../..)
-- [Mga Karaniwang Isyu at Pag-troubleshoot](../..)
-- [Karagdagang Mga Mapagkukunan](../..)
-- [Mga Tala na Partikular sa Proyekto](../..)
-- [Pagkuha ng Tulong](../..)
+- [Pangkalahatang-ideya ng Proyekto](#project-overview)
+- [Istruktura ng Repository](#repository-structure)
+- [Mga Kinakailangan](#prerequisites)
+- [Mga Utos sa Pag-setup](#setup-commands)
+- [Workflow sa Development](#development-workflow)
+- [Mga Tagubilin sa Testing](#testing-instructions)
+- [Mga Alituntunin sa Estilo ng Code](#code-style-guidelines)
+- [Mga Alituntunin sa Pull Request](#pull-request-guidelines)
+- [Sistema ng Pagsasalin](#translation-system)
+- [Integrasyon sa Foundry Local](#foundry-local-integration)
+- [Build at Deployment](#build-and-deployment)
+- [Mga Karaniwang Isyu at Pag-troubleshoot](#common-issues-and-troubleshooting)
+- [Mga Karagdagang Sanggunian](#additional-resources)
+- [Mga Tala na Partikular sa Proyekto](#project-specific-notes)
+- [Humingi ng Tulong](#getting-help)
 
 ## Pangkalahatang-ideya ng Proyekto
 
-Ang EdgeAI para sa mga Baguhan ay isang komprehensibong repositoryo pang-edukasyon na nagtuturo ng pag-develop ng Edge AI gamit ang Small Language Models (SLMs). Saklaw ng kurso ang mga pangunahing kaalaman sa EdgeAI, pag-deploy ng modelo, mga teknik sa pag-optimize, at mga implementasyong handa para sa produksyon gamit ang Microsoft Foundry Local at iba't ibang AI frameworks.
+Isang komprehensibong repositoryong pang-edukasyon ang EdgeAI for Beginners na nagtuturo ng pagbuo ng Edge AI gamit ang Small Language Model (SLM). Sinasaklaw ng kurso ang mga pangunahing kaalaman sa EdgeAI, pag-deploy ng modelo, mga teknik sa pag-optimize, at mga implementasyong handa para sa produksyon gamit ang Microsoft Foundry Local at iba't ibang AI framework.
 
-**Pangunahing Teknolohiya:**
-- Python 3.8+ (pangunahing wika para sa mga AI/ML sample)
+**Mga Pangunahing Teknolohiya:**
+- Python 3.8+ para sa mga pangkalahatang sample; Python 3.11+ para sa mga sample ng Foundry Local SDK
 - .NET C# (AI/ML Samples)
-- JavaScript/Node.js gamit ang Electron (para sa mga desktop application)
+- JavaScript/Node.js na may Electron (para sa mga desktop application)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI Frameworks: LangChain, Semantic Kernel, Chainlit
+- Mga AI Framework: LangChain, Semantic Kernel, Chainlit
 - Pag-optimize ng Modelo: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Uri ng Repositoryo:** Repositoryo ng nilalaman pang-edukasyon na may 8 modules at 10 komprehensibong sample na aplikasyon
+**Uri ng Repository:** Repositoryong may nilalamang pang-edukasyon, na may 8 module at 10 komprehensibong sample application
 
-**Arkitektura:** Multi-module na learning path na may mga praktikal na sample na nagpapakita ng mga pattern sa pag-deploy ng edge AI
+**Arkitektura:** Landas ng pag-aaral na may maraming module at mga praktikal na sample na nagpapakita ng mga pattern sa pag-deploy ng edge AI
 
-## Istruktura ng Repositoryo
+## Istruktura ng Repository
 
 ```
 edgeai-for-beginners/
@@ -68,36 +68,36 @@ edgeai-for-beginners/
 
 ## Mga Kinakailangan
 
-### Mga Kinakailangang Tools
+### Mga Kinakailangang Tool
 
-- **Python 3.8+** - Para sa mga AI/ML sample at notebooks
-- **Node.js 16+** - Para sa Electron sample application
-- **Git** - Para sa version control
+- **Python 3.11+** - Para sa mga sample ng Foundry Local SDK 2.5.0; maaaring may sarili ring mga kinakailangan ang ibang halimbawa
+- **Node.js 16+** - Para sa sample na application ng Electron
+- **Git** - Para sa kontrol ng bersyon
 - **Microsoft Foundry Local** - Para sa pagpapatakbo ng mga AI model nang lokal
 
-### Mga Rekomendadong Tools
+### Mga Inirerekomendang Tool
 
-- **Visual Studio Code** - Na may Python, Jupyter, at Pylance extensions
-- **Windows Terminal** - Para sa mas magandang karanasan sa command-line (Windows users)
-- **Docker** - Para sa containerized development (opsyonal)
+- **Visual Studio Code** - May mga extension na Python, Jupyter, at Pylance
+- **Windows Terminal** - Para sa mas mahusay na karanasan sa command line (Mga gumagamit ng Windows)
+- **Docker** - Para sa development na naka-container (opsyonal)
 
-### Mga Kinakailangan sa Sistema
+### Mga Kinakailangan sa System
 
-- **RAM**: Minimum na 8GB, inirerekomenda ang 16GB+ para sa multi-model scenarios
-- **Storage**: 10GB+ na libreng espasyo para sa mga modelo at dependencies
+- **RAM**: 8GB ang minimum; 16GB+ ang inirerekomenda para sa mga sitwasyong gumagamit ng maraming modelo
+- **Storage**: 10GB+ na bakanteng espasyo para sa mga modelo at dependency
 - **OS**: Windows 10/11, macOS 11+, o Linux (Ubuntu 20.04+)
-- **Hardware**: CPU na may suporta sa AVX2; GPU (CUDA, Qualcomm NPU) opsyonal ngunit inirerekomenda
+- **Hardware**: CPU na sumusuporta sa AVX2; GPU (CUDA, Qualcomm NPU) opsyonal ngunit inirerekomenda
 
 ### Mga Kinakailangang Kaalaman
 
-- Pangunahing kaalaman sa Python programming
-- Pamilyar sa mga command-line interface
-- Pag-unawa sa mga konsepto ng AI/ML (para sa pag-develop ng sample)
+- Pangunahing pag-unawa sa programming gamit ang Python
+- Pamilyaridad sa mga command-line interface
+- Pag-unawa sa mga konsepto ng AI/ML (para sa pagbuo ng mga sample)
 - Mga workflow ng Git at proseso ng pull request
 
-## Mga Utos sa Setup
+## Mga Utos sa Pag-setup
 
-### Setup ng Repositoryo
+### Pag-setup ng Repository
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Setup ng Python Sample (Module08 at mga Workshop sample)
+### Pag-setup ng mga Python Sample (Mga sample ng Module08 at Workshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Setup ng Node.js Sample (Sample 08 - Windows Chat App)
+### Pag-setup ng mga Node.js Sample (Sample 08 - Chat App para sa Windows)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### Setup ng Foundry Local
+### Pag-setup ng Foundry Local
 
-Kinakailangan ang Foundry Local para patakbuhin ang mga sample. I-download at i-install mula sa opisyal na repositoryo:
+Kailangan ang Foundry Local para patakbuhin ang mga sample. I-download at i-install ito mula sa opisyal na repository:
 
 **Pag-install:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manwal**: I-download mula sa [releases page](https://github.com/microsoft/Foundry-Local/releases)
+- **Manwal**: I-download mula sa [pahina ng mga release](https://github.com/microsoft/Foundry-Local/releases)
 
-**Mabilis na Simula:**
+**Mabilisang Pagsisimula:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
 **Tandaan**: Awtomatikong pinipili ng Foundry Local ang pinakamahusay na variant ng modelo para sa iyong hardware (CUDA GPU, Qualcomm NPU, o CPU).
 
-## Workflow sa Pag-develop
+### Status ng GA at Gabay sa API
 
-### Pag-develop ng Nilalaman
+- Inanunsyo ng Microsoft na karaniwang available na ang Foundry Local, ngunit huwag ipagpalagay na pare-pareho ang lifecycle ng bawat SDK o tool. Noong 2026-12-13, Alpha ang klasipikasyon ng pinakabagong Python package, `foundry-local-sdk` 2.5.0, sa PyPI; Alpha rin ang klasipikasyon ng naunang package na 1.2.4. Gamitin ang naka-pin na package na 2.5.0 para sa mga sample na ito, ngunit ilarawan ang Python API nito bilang Alpha hanggang tukuyin ng opisyal na metadata ng package na may GA release na.
+- Preview ang Foundry Local CLI sa Microsoft Learn. Ang pinakabagong CLI release ay `cli-preview-0.14.0`; ilarawan ang mga tagubilin sa CLI bilang Preview, hindi GA.
+- Ginagamit ng mga halimbawa sa kurso para sa Azure cloud ang karaniwang available na Microsoft Foundry Models v1 OpenAI-compatible API. Itakda ang base URL sa `<resource-endpoint>/openai/v1/`; huwag magdagdag ng may petsang parameter na `api-version` . Hindi ito kasalukuyang ginagamit ng kurso, kaya huwag itong idagdag bilang dependency na hindi naman ginagamit. `azure-ai-projects`na hindi naman ginagamit.
+- Ang minimum na bersyon ng Python OpenAI client sa mga environment ng kurso ay `3.68.0`. Panatilihing pare-pareho ang minimum na ito sa lahat ng requirements file at cell ng pag-install sa notebook.
 
-Ang repositoryong ito ay pangunahing naglalaman ng **Markdown educational content**. Kapag gumagawa ng mga pagbabago:
+Mga opisyal na sanggunian sa status:
 
-1. I-edit ang mga `.md` file sa tamang module directories
-2. Sundin ang umiiral na mga pattern ng formatting
-3. Siguraduhing tama at nasubukan ang mga halimbawa ng code
-4. I-update ang kaukulang nilalaman na isinalin kung kinakailangan (o hayaan ang automation na gawin ito)
+- [Anunsyo ng GA ng Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK sa PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Sanggunian ng Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Lifecycle ng Microsoft Foundry Models v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK sa PyPI](https://pypi.org/project/openai/)
 
-### Pag-develop ng Sample Application
+## Workflow sa Development
 
-Para sa Module08 Python samples (samples 01-07, 09-10):
+### Pagbuo ng Nilalaman
+
+Pangunahing binubuo ang repositoryong ito ng **nilalamang pang-edukasyon sa Markdown**. Kapag may binabago:
+
+1. I-edit ang mga `.md` file sa naaangkop na mga direktoryo ng module
+2. Sundin ang mga kasalukuyang pattern sa pag-format
+3. Tiyaking tama at nasubukan ang mga halimbawa ng code
+4. I-update ang katumbas na isinaling nilalaman kung kinakailangan (o hayaang asikasuhin ito ng automation)
+
+### Pagbuo ng mga Sample Application
+
+Para sa mga Python sample ng Module08 (mga sample 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Para sa Workshop Python samples:
+Para sa mga Python sample ng Workshop:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Para sa Electron sample (sample 08):
+Para sa sample ng Electron (sample 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Pagsusuri ng Sample Applications
+### Pagsubok sa mga Sample Application
 
-Ang mga Python sample ay walang automated tests ngunit maaaring i-validate sa pamamagitan ng pagpapatakbo:
+Walang automated test ang mga Python sample, ngunit mabe-validate ang mga ito sa pamamagitan ng pagpapatakbo:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Ang Electron sample ay may test infrastructure:
+May imprastraktura para sa testing ang sample ng Electron:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## Mga Tagubilin sa Pagsusuri
+## Mga Tagubilin sa Testing
 
 ### Pag-validate ng Nilalaman
 
-Ang repositoryo ay gumagamit ng automated translation workflows. Walang kinakailangang manual testing para sa mga pagsasalin.
+Gumagamit ang repository ng mga automated na workflow sa pagsasalin. Hindi kailangan ng manwal na testing para sa mga pagsasalin.
 
 **Manwal na pag-validate para sa mga pagbabago sa nilalaman:**
-1. I-preview ang rendering ng Markdown sa mga `.md` file
-2. Siguraduhing lahat ng link ay tumutukoy sa tamang target
-3. Subukan ang anumang code snippets na kasama sa dokumentasyon
-4. Siguraduhing tama ang pag-load ng mga imahe
+1. Suriin ang pag-render ng Markdown sa pamamagitan ng pag-preview sa mga `.md` file
+2. Tiyaking tumuturo sa mga wastong target ang lahat ng link
+3. Subukan ang anumang snippet ng code na kasama sa dokumentasyon
+4. Tiyaking naglo-load nang tama ang mga larawan
 
-### Pagsusuri ng Sample Application
+### Testing ng mga Sample Application
 
-**Module08/samples/08 (Electron app) ay may komprehensibong pagsusuri:**
+**Mga sample ng/Module08/08 (app ng Electron) ay may komprehensibong testing:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Ang mga Python sample ay dapat na manu-manong masuri:**
+**Dapat manu-manong subukan ang mga Python sample:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -272,23 +287,23 @@ python test_samples.py      # Run smoke tests
 
 ## Mga Alituntunin sa Estilo ng Code
 
-### Nilalaman ng Markdown
+### Nilalaman sa Markdown
 
-- Gumamit ng pare-parehong hierarchy ng heading (# para sa pamagat, ## para sa mga pangunahing seksyon, ### para sa mga subseksyon)
-- Isama ang mga code block na may language specifiers: ```python, ```bash, ```javascript
-- Sundin ang umiiral na formatting para sa mga talahanayan, listahan, at emphasis
-- Panatilihing nababasa ang mga linya (hanggang ~80-100 characters, ngunit hindi mahigpit)
-- Gumamit ng relative links para sa mga internal na reference
+- Gumamit ng pare-parehong herarkiya ng heading (# para sa pamagat, ## para sa mga pangunahing seksyon, ### para sa mga subseksyon)
+- Isama ang mga code block na may mga tagatukoy ng wika: ```python, ```bash, ```javascript
+- Sundin ang kasalukuyang pag-format para sa mga talahanayan, listahan, at pagbibigay-diin
+- Panatilihing madaling basahin ang mga linya (layuning magkaroon ng ~80-100 character, ngunit hindi ito mahigpit na tuntunin)
+- Gumamit ng mga relative link para sa mga panloob na sanggunian
 
 ### Estilo ng Python Code
 
-- Sundin ang PEP 8 conventions
-- Gumamit ng type hints kung naaangkop
-- Isama ang mga docstring para sa mga function at klase
-- Gumamit ng makabuluhang pangalan ng variable
-- Panatilihing nakatuon at maikli ang mga function
+- Sundin ang mga kumbensiyon ng PEP 8
+- Gumamit ng mga type hint kung naaangkop
+- Magsama ng mga docstring para sa mga function at class
+- Gumamit ng makahulugang mga pangalan ng variable
+- Panatilihing nakatuon at maigsi ang mga function
 
-### Estilo ng JavaScript/Node.js Code
+### Estilo ng/Node.js Code
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,29 +313,29 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Pangunahing conventions:**
-- ESLint configuration na ibinigay sa sample 08
-- Prettier para sa pag-format ng code
-- Gumamit ng modernong ES6+ syntax
-- Sundin ang umiiral na mga pattern sa codebase
+**Mga pangunahing kumbensiyon:**
+- May kasamang konfigurasyon ng ESLint sa sample 08
+- Gamitin ang Prettier sa pag-format ng code
+- Gumamit ng makabagong syntax na ES6+
+- Sundin ang mga kasalukuyang pattern sa codebase
 
 ## Mga Alituntunin sa Pull Request
 
-### Workflow ng Kontribusyon
+### Workflow sa Pag-aambag
 
-1. **I-fork ang repositoryo** at gumawa ng bagong branch mula sa `main`
-2. **Gawin ang iyong mga pagbabago** ayon sa mga alituntunin sa estilo ng code
-3. **Subukan nang mabuti** gamit ang mga tagubilin sa pagsusuri sa itaas
-4. **Mag-commit na may malinaw na mga mensahe** ayon sa conventional commits format
+1. **I-fork ang repository** at gumawa ng bagong branch mula sa `main`
+2. **Gawin ang iyong mga pagbabago** nang sumusunod sa mga alituntunin sa estilo ng code
+3. **Subukang mabuti** gamit ang mga tagubilin sa testing sa itaas
+4. **Mag-commit gamit ang malinaw na mga mensahe** na sumusunod sa format ng conventional commits
 5. **I-push sa iyong fork** at gumawa ng pull request
-6. **Tumugon sa feedback** mula sa mga maintainer sa panahon ng review
+6. **Tumugon sa feedback** mula sa mga maintainer habang isinasagawa ang review
 
-### Convention sa Pangalan ng Branch
+### Kumbensiyon sa Pagpapangalan ng Branch
 
 - `feature/<module>-<description>` - Para sa mga bagong feature o nilalaman
-- `fix/<module>-<description>` - Para sa mga bug fix
-- `docs/<description>` - Para sa mga pagpapabuti sa dokumentasyon
-- `refactor/<description>` - Para sa pag-refactor ng code
+- `fix/<module>-<description>` - Para sa mga pag-aayos ng bug
+- `docs/<description>` - Para sa mga pagpapahusay sa dokumentasyon
+- `refactor/<description>` - Para sa refactoring ng code
 
 ### Format ng Mensahe ng Commit
 
@@ -345,54 +360,54 @@ fix(samples/08): resolve Electron build issue
 ```
 [ModuleXX] Brief description of change
 ```
-or
+o
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
 ### Code of Conduct
 
-Ang lahat ng kontribyutor ay dapat sumunod sa [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Mangyaring basahin ang [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) bago mag-ambag.
+Dapat sundin ng lahat ng contributor ang [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Pakisuri ang [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) bago mag-ambag.
 
-### Bago Mag-submit
+### Bago Magsumite
 
 **Para sa mga pagbabago sa nilalaman:**
-- I-preview ang lahat ng binagong Markdown files
-- Siguraduhing gumagana ang mga link at imahe
-- Suriin ang mga typo at grammatical errors
+- I-preview ang lahat ng binagong Markdown file
+- Tiyaking gumagana ang mga link at larawan
+- Suriin kung may mga typo at pagkakamali sa gramatika
 
-**Para sa mga pagbabago sa sample code (Module08/samples/08):**
+**Para sa mga pagbabago sa sample code (mga sample ng/Module08/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **Para sa mga pagbabago sa Python sample:**
-- Subukan ang sample na tumatakbo nang maayos
-- Siguraduhing gumagana ang error handling
-- Suriin ang compatibility sa Foundry Local
+- Subukan kung matagumpay na tumatakbo ang sample
+- Tiyaking gumagana ang paghawak sa error
+- Suriin ang pagiging tugma sa Foundry Local
 
 ### Proseso ng Review
 
-- Ang mga pagbabago sa nilalaman pang-edukasyon ay sinusuri para sa katumpakan at kalinawan
-- Ang mga sample ng code ay sinusuri para sa functionality
-- Ang mga update sa pagsasalin ay awtomatikong pinangangasiwaan ng GitHub Actions
+- Sinusuri kung tumpak at malinaw ang mga pagbabago sa nilalamang pang-edukasyon
+- Sinusubukan kung gumagana ang mga sample ng code
+- Awtomatikong pinangangasiwaan ng GitHub Actions ang mga update sa pagsasalin
 
 ## Sistema ng Pagsasalin
 
-**MAHALAGA:** Ang repositoryong ito ay gumagamit ng automated translation sa pamamagitan ng GitHub Actions.
+**MAHALAGA:** Gumagamit ang repositoryong ito ng awtomatikong pagsasalin sa pamamagitan ng GitHub Actions.
 
-- Ang mga pagsasalin ay nasa `/translations/` directory (50+ na wika)
-- Awtomatikong pinangangasiwaan sa pamamagitan ng `co-op-translator.yml` workflow
-- **HUWAG manu-manong i-edit ang mga file ng pagsasalin** - awtomatikong maa-overwrite ang mga ito
-- I-edit lamang ang mga English source files sa root at module directories
-- Awtomatikong nabubuo ang mga pagsasalin kapag nag-push sa `main` branch
+- Matatagpuan ang mga pagsasalin sa direktoryong `/translations/` na may mahigit 50 wika (mahigit 50 wika)
+- Awtomatiko sa pamamagitan ng workflow na `co-op-translator.yml` workflow
+- **HUWAG manu-manong mag-edit ng mga file ng pagsasalin** - mapapalitan ang mga ito
+- I-edit lamang ang mga English source file sa root at mga direktoryo ng module
+- Awtomatikong ginagawa ang mga pagsasalin kapag nag-push sa branch na `main` branch
 
-## Integrasyon ng Foundry Local
+## Integrasyon sa Foundry Local
 
-Karamihan sa mga Module08 sample ay nangangailangan ng Microsoft Foundry Local na tumatakbo.
+Kailangan tumatakbo ang Microsoft Foundry Local para sa karamihan ng mga sample ng Module08.
 
-### Pag-install at Setup
+### Pag-install at Pag-setup
 
 **I-install ang Foundry Local:**
 ```bash
@@ -406,91 +421,95 @@ brew install foundrylocal
 
 **I-install ang Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Pagsisimula ng Foundry Local
+### Pagsisimula sa Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### Paggamit ng SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Pag-verify ng Foundry Local
+### Pag-verify sa Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### Mga Environment Variable para sa mga Sample
 
-Karamihan sa mga sample ay gumagamit ng mga environment variable na ito:
+Ginagamit ng karamihan ng mga sample ang mga environment variable na ito:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Tandaan**: Kapag gumagamit ng `FoundryLocalManager`, awtomatikong pinangangasiwaan ng SDK ang service discovery at model loading. Ang mga alias ng modelo (tulad ng `phi-3.5-mini`) ay tinitiyak ang pinakamahusay na variant para sa iyong hardware.
+**Tandaan**: Nagpapatakbo ang Foundry Local SDK 2.5.0 ng inference sa loob ng proseso bilang default. Kailangang tahasang simulan ng mga sample na gumagamit ng OpenAI-compatible HTTP ang opsyonal na web service at gamitin ang iniulat nitong URL. Nakadepende sa hardware ang mga alias sa catalog at mga available na variant, at maaari itong magbago sa paglipas ng panahon. Alpha ang klasipikasyon ng Python package; Preview naman ang CLI.
 
-## Pagbuo at Pag-deploy
+## Build at Deployment
 
-### Pag-deploy ng Nilalaman
+### Deployment ng Nilalaman
 
-Ang repositoryong ito ay pangunahing dokumentasyon - walang kinakailangang proseso ng pagbuo para sa nilalaman.
+Pangunahin nang dokumentasyon ang repositoryong ito - hindi kailangan ng proseso ng build para sa nilalaman.
 
-### Pagbuo ng Sample Application
+### Pagbuo ng mga Sample Application
 
-**Electron Application (Module08/samples/08):**
+**Electron Application (mga sample ng/Module08/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,37 +526,37 @@ npm run dist
 npm run pack
 ```
 
-**Python Samples:**
-Walang proseso ng pagbuo - direktang pinapatakbo ang mga sample gamit ang Python interpreter.
+**Mga Python Sample:**
+Walang proseso ng build - direktang pinapatakbo ang mga sample gamit ang Python interpreter.
 
 ## Mga Karaniwang Isyu at Pag-troubleshoot
 
 > **Tip**: Tingnan ang [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) para sa mga kilalang problema at solusyon.
 
-### Mga Kritikal na Isyu (Blocking)
+### Mga Kritikal na Isyu (Nakakaharang)
 
-#### Foundry Local Hindi Tumatakbo
-**Isyu:** Nabigo ang mga sample na may mga error sa koneksyon
+#### Hindi Tumatakbo ang Foundry Local
+**Isyu:** Nagkakaroon ng mga error sa koneksyon ang mga sample
 
 **Solusyon:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Mga Karaniwang Isyu (Moderate)
+### Mga Karaniwang Isyu (Katamtaman)
 
 #### Mga Isyu sa Python Virtual Environment
 **Isyu:** Mga error sa pag-import ng module
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Mga Isyu sa Electron Build
-**Isyu:** npm install o mga pagkabigo sa pagbuo
+#### Mga Isyu sa Build ng Electron
+**Isyu:** Mga pagkabigo sa npm install o build
 
 **Solusyon:**
 ```bash
@@ -566,134 +585,136 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Mga Isyu sa Workflow (Minor)
+### Mga Isyu sa Workflow (Maliit)
 
-#### Mga Konflikto sa Workflow ng Pagsasalin
-**Isyu:** Ang translation PR ay nagkakaroon ng conflict sa iyong mga pagbabago
+#### Mga Salungatan sa Workflow ng Pagsasalin
+**Isyu:** Sumasalungat ang Translation PR sa iyong mga pagbabago
 
 **Solusyon:**
-- I-edit lamang ang mga English source files
-- Hayaan ang automated translation workflow na pangasiwaan ang mga pagsasalin
-- Kung may mga conflict, i-merge ang `main` sa iyong branch pagkatapos ma-merge ang mga pagsasalin
+- I-edit lamang ang mga English source file
+- Hayaang asikasuhin ng automated na workflow ng pagsasalin ang mga pagsasalin
+- Kung magkaroon ng mga salungatan, i-merge ang `main` sa iyong branch kapag na-merge na ang mga pagsasalin
 
 #### Mga Pagkabigo sa Pag-download ng Modelo
-**Isyu:** Nabigo ang Foundry Local na mag-download ng mga modelo
+**Isyu:** Hindi mada-download ng Foundry Local ang mga modelo
 
 **Solusyon:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## Karagdagang Mga Mapagkukunan
+## Mga Karagdagang Sanggunian
 
-### Mga Learning Path
-- **Beginner Path:** Modules 01-02 (7-9 oras)
-- **Intermediate Path:** Modules 03-04 (9-11 oras)
-- **Advanced Path:** Modules 05-07 (12-15 oras)
-- **Expert Path:** Module 08 (8-10 oras)
-- **Hands-On Workshop:** Mga materyales sa workshop (6-8 oras)
+### Mga Landas sa Pag-aaral
+- **Landas para sa Baguhan:** Mga Module 01-02 (7-9 oras)
+- **Landas para sa Nasa Gitnang Antas:** Mga Module 03-04 (9-11 oras)
+- **Landas para sa Advanced:** Mga Module 05-07 (12-15 oras)
+- **Landas para sa Eksperto:** Module 08 (8-10 oras)
+- **Workshop na Praktikal:** Mga materyal ng Workshop (6-8 oras)
 
-### Pangunahing Nilalaman ng Module
-- **Module01:** Mga pangunahing kaalaman sa EdgeAI at mga case study sa totoong mundo
-- **Module02:** Mga pamilya ng Small Language Model (SLM) at arkitektura
-- **Module03:** Mga estratehiya sa pag-deploy nang lokal at sa cloud
-- **Module04:** Pag-optimize ng modelo gamit ang maraming frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+### Pangunahing Nilalaman ng mga Module
+- **Module01:** Mga pangunahing kaalaman sa EdgeAI at mga case study mula sa totoong mundo
+- **Module02:** Small Language Model (SLM) mga pamilya at arkitektura
+- **Module03:** Mga estratehiya sa lokal at cloud na deployment
+- **Module04:** Pag-optimize ng modelo gamit ang maraming framework (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
 - **Module05:** SLMOps - mga operasyon sa produksyon
-- **Module06:** Mga AI agents at function calling
+- **Module06:** Mga AI agent at pagtawag ng function
 - **Module07:** Mga implementasyong partikular sa platform
-- **Module08:** Foundry Local toolkit na may 10 komprehensibong sample
+- **Module08:** Toolkit ng Foundry Local na may 10 komprehensibong sample
 
 ### Mga Panlabas na Dependency
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Lokal na runtime ng AI model na may OpenAI-compatible API
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Runtime ng lokal na AI model na may API na compatible sa OpenAI
   - [Dokumentasyon](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Framework para sa pag-optimize
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - Toolkit para sa pag-optimize ng modelo
 - [OpenVINO](https://docs.openvino.ai/) - Toolkit ng Intel para sa pag-optimize
 
-## Mga Tala na Partikular sa Proyekto
+## Mga Tala Partikular sa Proyekto
 
-### Module08 Sample Applications
+### Mga Sample Application ng Module08
 
-Kasama sa repositoryo ang 10 komprehensibong sample na aplikasyon:
+May 10 komprehensibong sample application ang repository:
 
-1. **01-REST Chat Quickstart** - Pangunahing integrasyon ng OpenAI SDK
+1. **01-REST Chat Quickstart** - Pangunahing integrasyon sa OpenAI SDK
 2. **02-OpenAI SDK Integration** - Mga advanced na feature ng SDK
-3. **03-Model Discovery & Benchmarking** - Mga tool sa paghahambing ng modelo
-4. **04-Chainlit RAG Application** - Retrieval-augmented generation
+3. **03-Model Discovery & Benchmarking** - Mga tool para sa paghahambing ng modelo
+4. **04-Chainlit RAG Application** - Pagbuo na pinalalawak ng retrieval
 5. **05-Multi-Agent Orchestration** - Pangunahing koordinasyon ng agent
-6. **06-Models-as-Tools Router** - Matalinong pag-route ng modelo
-7. **07-Direct API Client** - Low-level API integration
-8. **08-Windows 11 Chat App** - Native Electron desktop application
-9. **09-Advanced Multi-Agent System** - Komplikadong koordinasyon ng agent
-10. **10-Foundry Tools Framework** - Pagsasama ng LangChain/Semantic Kernel
+6. **06-Models-as-Tools Router** - Matalinong pagruruta ng modelo
+7. **07-Direct API Client** - Mababang antas na integrasyon sa API
+8. **08-Windows 11 Chat App** - Native na Electron desktop application
+9. **09-Advanced Multi-Agent System** - Masalimuot na orkestrasyon ng agent
+10. **10-Foundry Tools Framework** - LangChain/integrasyon sa Semantic Kernel
 
-### Mga Halimbawa ng Aplikasyon sa Workshop
+### Mga Sample Application ng Workshop
 
-Ang Workshop ay binubuo ng 6 na progresibong sesyon na may praktikal na implementasyon:
+May 6 na progresibong sesyon ang Workshop na may mga praktikal na implementasyon:
 
-1. **Sisyon 01** - Chat bootstrap gamit ang Foundry Local integration
-2. **Sisyon 02** - RAG pipeline at pagsusuri gamit ang RAGAS
-3. **Sisyon 03** - Benchmarking ng mga open-source na modelo
-4. **Sisyon 04** - Paghahambing at pagpili ng modelo
-5. **Sisyon 05** - Multi-agent orchestration systems
-6. **Sisyon 06** - Pamamahala ng model routing at pipeline
+1. **Sesyon 01** - Pagsisimula ng chat na may integrasyon sa Foundry Local
+2. **Sesyon 02** - RAG pipeline at pagsusuri gamit ang RAGAS
+3. **Sesyon 03** - Pag-benchmark ng mga open-source na modelo
+4. **Sesyon 04** - Paghahambing at pagpili ng modelo
+5. **Sesyon 05** - Mga sistema para sa orkestrasyon ng maraming agent
+6. **Sesyon 06** - Pagruruta ng modelo at pamamahala ng pipeline
 
-Ang bawat halimbawa ay nagpapakita ng iba't ibang aspeto ng pag-develop ng edge AI gamit ang Foundry Local.
+Ipinakikita ng bawat sample ang iba't ibang aspekto ng pagbuo ng edge AI gamit ang Foundry Local.
 
-### Mga Pagsasaalang-alang sa Pagganap
+### Mga Pagsasaalang-alang sa Performance
 
-- Ang SLMs ay na-optimize para sa edge deployment (2-16GB RAM)
-- Ang lokal na inference ay nagbibigay ng 50-500ms na response times
-- Ang mga teknik sa quantization ay nakakamit ng 75% na pagbawas sa laki na may 85% na pagpapanatili ng pagganap
-- Kakayahan sa real-time na pag-uusap gamit ang mga lokal na modelo
+- In-optimize ang mga SLM para sa edge deployment (2-16GB RAM)
+- Nagbibigay ang lokal na inference ng mga oras ng pagtugon na 50-500ms
+- Nakakamit ng mga teknik sa quantization ang 75% na pagbawas sa laki habang napapanatili ang 85% ng performance
+- Mga kakayahan sa real-time na pakikipag-usap gamit ang mga lokal na modelo
 
 ### Seguridad at Privacy
 
-- Ang lahat ng pagproseso ay nangyayari nang lokal - walang data na ipinapadala sa cloud
-- Angkop para sa mga aplikasyon na sensitibo sa privacy (healthcare, finance)
-- Tumutugon sa mga kinakailangan sa data sovereignty
-- Ang Foundry Local ay tumatakbo nang buo sa lokal na hardware
+- Lokal na nagaganap ang lahat ng pagproseso - walang datos na ipinapadala sa cloud
+- Angkop para sa mga application na sensitibo sa privacy (pangangalagang pangkalusugan, pananalapi)
+- Tumutugon sa mga kinakailangan sa soberanya ng datos
+- Ganap na tumatakbo ang Foundry Local sa lokal na hardware
 
-## Pagkuha ng Tulong
+## Paghingi ng Tulong
 
 ### Dokumentasyon
 
-- **Pangunahing README**: [README.md](README.md) - Pangkalahatang-ideya ng repository at mga landas sa pag-aaral
-- **Study Guide**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Mga mapagkukunan sa pag-aaral at timeline
-- **Suporta**: [SUPPORT.md](SUPPORT.md) - Paano makakuha ng tulong
+- **Pangunahing README**: [README.md](README.md) - Pangkalahatang-ideya ng repository at mga landas ng pagkatuto
+- **Gabay sa Pag-aaral**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Mga mapagkukunan sa pag-aaral at takdang panahon
+- **Suporta**: [SUPPORT.md](SUPPORT.md) - Paano humingi ng tulong
 - **Seguridad**: [SECURITY.md](SECURITY.md) - Pag-uulat ng mga isyu sa seguridad
 
 ### Suporta ng Komunidad
 
-- **GitHub Issues**: [Mag-ulat ng mga bug o humiling ng mga tampok](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [Magtanong at magbahagi ng mga ideya](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Mga teknikal na isyu sa Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **Mga Isyu sa GitHub**: [Mag-ulat ng mga bug o humiling ng mga feature](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Mga Talakayan sa GitHub**: [Magtanong at magbahagi ng mga ideya](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Mga Isyu sa Foundry Local**: [Mga teknikal na isyu sa Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
-### Kontak
+### Makipag-ugnayan
 
-- **Mga Tagapangalaga**: Tingnan ang [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Mga Isyu sa Seguridad**: Sundin ang responsible disclosure sa [SECURITY.md](SECURITY.md)
-- **Suporta ng Microsoft**: Para sa enterprise support, makipag-ugnayan sa customer service ng Microsoft
+- **Mga Tagapangasiwa**: Tingnan ang [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Mga Isyu sa Seguridad**: Sundin ang responsableng pagsisiwalat sa [SECURITY.md](SECURITY.md)
+- **Suporta ng Microsoft**: Para sa suporta sa enterprise, makipag-ugnayan sa serbisyo sa customer ng Microsoft
 
-### Karagdagang Mga Mapagkukunan
+### Mga Karagdagang Mapagkukunan
 
 - **Microsoft Learn**: [Mga Landas sa Pag-aaral ng AI at Machine Learning](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Dokumentasyon ng Foundry Local**: [Opisyal na Dokumento](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Mga Halimbawa ng Komunidad**: Tingnan ang [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) para sa mga kontribusyon ng komunidad
+- **Dokumentasyon ng Foundry Local**: [Opisyal na Dokumentasyon](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Mga Sample ng Komunidad**: Tingnan ang [Mga Talakayan sa GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) para sa mga kontribusyon ng komunidad
 
 ---
 
-**Ito ay isang pang-edukasyong repository na nakatuon sa pagtuturo ng pag-develop ng Edge AI. Ang pangunahing pattern ng kontribusyon ay ang pagpapabuti ng nilalaman pang-edukasyon at ang pagdaragdag/pagpapahusay ng mga halimbawa ng aplikasyon na nagpapakita ng mga konsepto ng Edge AI.**
+**Isa itong repositoryong pang-edukasyon na nakatuon sa pagtuturo ng pagbuo ng Edge AI. Pangunahing paraan ng pag-aambag ang pagpapahusay sa pang-edukasyong nilalaman at pagdaragdag at/pagpapahusay ng mga sample application na nagpapakita ng mga konsepto ng Edge AI.**
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -43,11 +43,11 @@ Questo workshop supporta vari ambienti hardware:
 ## Cosa Ti Serve
 
 ### Checklist Software ✅
-- **Python 3.10+** (il tuo linguaggio di programmazione)
-- **Ollama** (esegue modelli AI sulla tua macchina)
-- **VS Code** (il tuo editor di codice)
-- **Estensione Python** (rende VS Code più smart)
-- **Git** (per scaricare il codice)
+- **Python 3.11+** (Il tuo linguaggio di programmazione)
+- **Ollama** (Esegue modelli di IA sul tuo computer)
+- **VS Code** (Il tuo editor di codice)
+- **Estensione Python** (Rende VS Code più intelligente)
+- **Git** (Per scaricare il codice)
 
 ### Lista Hardware 💻
 - **Posso farlo girare?**: RAM 8GB, 10GB spazio libero (funziona, ma lento)
@@ -58,11 +58,11 @@ Questo workshop supporta vari ambienti hardware:
 
 ### Passo 1: Potenziamento Python
 
-Assicurati di avere Python 3.10 o superiore:
+Assicurati di avere Python 3.11 o una versione successiva:
 
 ```bash
 python --version
-# Deve mostrare Python 3.10.x o superiore
+# Should show Python 3.11.x or higher
 ```
 
 Niente Python? Scaricalo da [python.org](https://python.org) — è gratis!
@@ -107,10 +107,19 @@ Davvero, sei pronto per partire. Creiamo un po’ di magia AI!
 Installa tutte le dipendenze necessarie per il laboratorio:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Questo installerà Microsoft Agent Framework e tutti i pacchetti richiesti. Preparati un caffè — il setup iniziale può richiedere qualche minuto! ☕*
+
+Esegui questo comando dalla radice del repository. I requisiti fissano versioni compatibili di Agent Framework
+e di Ollama per Python; DevUI e l'integrazione di Ollama sono pacchetti in anteprima.
+Copia `WorkshopForAgentic/code/.env.example` in `WorkshopForAgentic/code/.env`
+e imposta `OLLAMA_CHAT_MODEL_ID` su `qwen3:8b`, che è elencato nella
+[libreria dei modelli di Ollama](https://ollama.com/library/qwen3). Gli esempi di ricerca
+richiedono anche una chiave API di Ollama in `OLLAMA_API_KEY`: la ricerca sul Web è un
+servizio ospitato e invia le query di ricerca a Ollama, anche se le chat vengono eseguite localmente.
+Non eseguire mai il commit della chiave. Avvia il server Ollama prima di eseguire gli esempi.
 
 ## Istruzioni del Laboratorio
 
@@ -145,5 +154,5 @@ Hai trovato un bug? Hai un’idea? Apri un Issue o una PR! Amiamo la community. 
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica AI [Co-op Translator](https://github.com/Azure/co-op-translator). Pur facendo il possibile per garantire l’accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche si raccomanda una traduzione professionale effettuata da un umano. Non ci assumiamo alcuna responsabilità per eventuali incomprensioni o interpretazioni errate derivanti dall’uso di questa traduzione.
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

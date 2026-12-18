@@ -1,35 +1,35 @@
 # AGENTS.md
 
-> **Developer Guide wey go help you contribute to EdgeAI for Beginners**
+> **Guide for Developers wey dey Contribute to EdgeAI for Beginners**
 > 
-> Dis document dey give full gist for developers, AI agents, and people wey wan contribute for dis repository. E cover setup, how to dey work on am, testing, and better ways to do am.
+> Dis document dey give full information for developers, AI agents, and contributors wey dey work with dis repository. E cover setup, development workflows, testing, and better practices.
 > 
-> **Last Update**: October 30, 2025 | **Document Version**: 3.0
+> **Last Update**: December 12, 2026 | **Document Version**: 3.1
 
 ## Table of Contents
 
-- [Project Overview](../..)
-- [Repository Structure](../..)
-- [Prerequisites](../..)
-- [Setup Commands](../..)
-- [Development Workflow](../..)
-- [Testing Instructions](../..)
-- [Code Style Guidelines](../..)
-- [Pull Request Guidelines](../..)
-- [Translation System](../..)
-- [Foundry Local Integration](../..)
-- [Build and Deployment](../..)
-- [Common Issues and Troubleshooting](../..)
-- [Additional Resources](../..)
-- [Project-Specific Notes](../..)
-- [Getting Help](../..)
+- [Project Overview](#project-overview)
+- [Repository Structure](#repository-structure)
+- [Wetin You Need Before You Start](#prerequisites)
+- [Setup Commands](#setup-commands)
+- [Development Workflow](#development-workflow)
+- [Testing Instructions](#testing-instructions)
+- [Code Style Guidelines](#code-style-guidelines)
+- [Pull Request Guidelines](#pull-request-guidelines)
+- [Translation System](#translation-system)
+- [Foundry Local Integration](#foundry-local-integration)
+- [Build and Deployment](#build-and-deployment)
+- [Common Problems and How to Fix Them](#common-issues-and-troubleshooting)
+- [More Resources](#additional-resources)
+- [Notes About Dis Project](#project-specific-notes)
+- [How to Get Help](#getting-help)
 
 ## Project Overview
 
-EdgeAI for Beginners na one educational repository wey dey teach Edge AI development with Small Language Models (SLMs). Di course dey cover EdgeAI basics, how to deploy model, optimization techniques, and how to use am for production with Microsoft Foundry Local and different AI frameworks.
+EdgeAI for Beginners na complete educational repository wey dey teach Edge AI development with Small Language Models (SLMs). Di course cover EdgeAI fundamentals, how to deploy models, optimization techniques, and implementations wey ready for production, using Microsoft Foundry Local and different AI frameworks.
 
-**Key Technologies:**
-- Python 3.8+ (na di main language for AI/ML samples)
+**Main Technologies:**
+- Python 3.8+ for general samples; Python 3.11+ for Foundry Local SDK samples
 - .NET C# (AI/ML Samples)
 - JavaScript/Node.js with Electron (for desktop applications)
 - Microsoft Foundry Local SDK
@@ -39,9 +39,9 @@ EdgeAI for Beginners na one educational repository wey dey teach Edge AI develop
 - AI Frameworks: LangChain, Semantic Kernel, Chainlit
 - Model Optimization: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Repository Type:** Educational content repository wey get 8 modules and 10 full sample applications
+**Repository Type:** Educational content repository wey get 8 modules and 10 complete sample applications
 
-**Architecture:** Multi-module learning path wey dey show practical samples for how to deploy edge AI
+**Architecture:** Learning path wey get many modules and practical samples wey dey show edge AI deployment patterns
 
 ## Repository Structure
 
@@ -66,34 +66,34 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## Prerequisites
+## Wetin You Need Before You Start
 
-### Tools wey you need
+### Tools Wey You Need
 
-- **Python 3.8+** - For AI/ML samples and notebooks
+- **Python 3.11+** - For Foundry Local SDK 2.5.0 samples; other examples fit get their own requirements
 - **Node.js 16+** - For Electron sample application
 - **Git** - For version control
-- **Microsoft Foundry Local** - To run AI models for your system
+- **Microsoft Foundry Local** - To run AI models for your own device
 
-### Tools wey go make your work easy
+### Tools Wey We Recommend
 
 - **Visual Studio Code** - With Python, Jupyter, and Pylance extensions
-- **Windows Terminal** - For better command-line experience (Windows users)
-- **Docker** - For containerized development (optional)
+- **Windows Terminal** - To make command-line use better (for people wey dey use Windows)
+- **Docker** - For development inside containers (optional)
 
 ### System Requirements
 
-- **RAM**: At least 8GB, but 16GB+ go better for multi-model work
-- **Storage**: At least 10GB free space for models and dependencies
+- **RAM**: 8GB minimum; 16GB+ na wetin we recommend for when you dey use many models
+- **Storage**: 10GB+ free space for models and dependencies
 - **OS**: Windows 10/11, macOS 11+, or Linux (Ubuntu 20.04+)
-- **Hardware**: CPU wey get AVX2 support; GPU (CUDA, Qualcomm NPU) optional but e go help
+- **Hardware**: CPU wey support AVX2; GPU (CUDA, Qualcomm NPU) optional but na wetin we recommend
 
-### Knowledge wey you need
+### Wetin You Need to Know
 
-- Small knowledge of Python programming
-- Know how to use command-line
-- Understand AI/ML concepts (to work on samples)
-- Know how Git workflows and pull request dey work
+- Basic understanding of Python programming
+- Know small about command-line interfaces
+- Understand AI/ML concepts (to develop samples)
+- Git workflows and pull request processes
 
 ## Setup Commands
 
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -147,37 +147,52 @@ npm run dist
 
 ### Foundry Local Setup
 
-Foundry Local na wetin you need to run di samples. Download and install am from di official repository:
+You need Foundry Local to run the samples. Download and install am from the official repository:
 
 **Installation:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manual**: Download from [releases page](https://github.com/microsoft/Foundry-Local/releases)
+- **Manual**: Download am from [releases page](https://github.com/microsoft/Foundry-Local/releases)
 
 **Quick Start:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Note**: Foundry Local dey automatically choose di best model variant for your hardware (CUDA GPU, Qualcomm NPU, or CPU).
+**Note**: Foundry Local dey automatically choose the best model variant for your hardware (CUDA GPU, Qualcomm NPU, or CPU).
+
+### GA Status and API Guidance
+
+- Microsoft announce say Foundry Local don generally available, but no assume say every SDK or tool get the same lifecycle. As of 2026-12-13, the latest Python package, `foundry-local-sdk` 2.5.0, dey classified as Alpha for PyPI; the earlier 1.2.4 package dey classified as Alpha too. Use the pinned 2.5.0 package for dis samples, but describe e Python API as Alpha until official package metadata identify one GA release.
+- Foundry Local CLI na Preview for Microsoft Learn. The latest CLI release na `cli-preview-0.14.0`; describe CLI instructions as Preview, no be GA.
+- The Azure cloud examples for dis course dey use the generally available Microsoft Foundry Models v1 OpenAI-compatible API. Set the base URL to `<resource-endpoint>/openai/v1/`; no add dated `api-version` parameter. The course no dey use `azure-ai-projects`, so no add am as dependency wey no dey used.
+- The minimum OpenAI Python client version for course environments na `3.68.0`. Make sure say the minimum dey the same for requirements files and notebook install cells.
+
+Official status references:
+
+- [Foundry Local GA announcement](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK on PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI reference](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK on PyPI](https://pypi.org/project/openai/)
 
 ## Development Workflow
 
 ### Content Development
 
-Dis repository na mainly **Markdown educational content**. If you wan make changes:
+Dis repository mainly get **Markdown educational content**. When you dey make changes:
 
-1. Edit `.md` files for di correct module directories
-2. Follow di formatting wey dey already dey
-3. Make sure say di code examples dey correct and dem don test am
-4. Update di translated content if e dey necessary (or make automation handle am)
+1. Edit `.md` files inside the correct module directories
+2. Follow the formatting patterns wey dey already
+3. Make sure code examples correct and don test am
+4. Update the translated content wey match am if e need am (or make automation handle am)
 
 ### Sample Application Development
 
@@ -201,7 +216,7 @@ npm run dev  # Development with hot reload
 
 ### Testing Sample Applications
 
-Python samples no get automated tests but you fit validate am by running dem:
+Python samples no get automated tests, but you fit check dem by running dem:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### Content Validation
 
-Di repository dey use automated translation workflows. No need manual testing for translations.
+Dis repository dey use automated translation workflows. You no need do manual testing for translations.
 
-**Manual validation for content changes:**
-1. Check how Markdown dey render by previewing `.md` files
-2. Make sure say all links dey go correct place
-3. Test any code snippets wey dey inside di documentation
-4. Confirm say images dey load well
+**Manual check for content changes:**
+1. Check how Markdown go render by previewing `.md` files
+2. Make sure all links dey point to correct places
+3. Test any code snippets wey dey inside the documentation
+4. Check say images dey load well
 
 ### Sample Application Testing
 
-**Module08/samples/08 (Electron app) get full testing:**
+**Module08/samples/08 (Electron app) get complete testing:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python samples suppose dey test manually:**
+**You suppose test Python samples by hand:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -274,19 +289,19 @@ python test_samples.py      # Run smoke tests
 
 ### Markdown Content
 
-- Use di same heading hierarchy (# for title, ## for main sections, ### for subsections)
+- Use heading levels consistently (# for title, ## for main sections, ### for subsections)
 - Add code blocks with language specifiers: ```python, ```bash, ```javascript
-- Follow di formatting wey dey already dey for tables, lists, and emphasis
-- Make lines dey readable (aim for ~80-100 characters, but no strict)
-- Use relative links for internal references
+- Follow the formatting wey dey already for tables, lists, and emphasis
+- Make lines easy to read (try make dem ~80-100 characters, but no be strict rule)
+- Use relative links for references inside the repository
 
 ### Python Code Style
 
-- Follow PEP 8 rules
-- Use type hints if e dey necessary
+- Follow PEP 8 conventions
+- Use type hints where e make sense
 - Add docstrings for functions and classes
-- Use better variable names
-- Make functions dey focused and short
+- Use variable names wey get meaning
+- Make functions do one clear thing and no too long
 
 ### JavaScript/Node.js Code Style
 
@@ -298,22 +313,22 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Key rules:**
-- ESLint configuration dey for sample 08
-- Prettier for code formatting
+**Main conventions:**
+- ESLint configuration dey inside sample 08
+- Use Prettier to format code
 - Use modern ES6+ syntax
-- Follow di patterns wey dey di codebase
+- Follow patterns wey dey already for the codebase
 
 ## Pull Request Guidelines
 
 ### Contribution Workflow
 
-1. **Fork di repository** and create new branch from `main`
-2. **Make your changes** follow di code style guidelines
-3. **Test well well** using di testing instructions wey dey above
-4. **Commit with clear messages** follow conventional commits format
-5. **Push to your fork** and create pull request
-6. **Answer feedback** from maintainers during review
+1. **Fork the repository** and create new branch from `main`
+2. **Make your changes** as the code style guidelines talk
+3. **Test everything well** using the testing instructions wey dey above
+4. **Commit with clear messages** as conventional commits format talk
+5. **Push am to your fork** and create pull request
+6. **Reply to feedback** from maintainers during review
 
 ### Branch Naming Convention
 
@@ -352,14 +367,14 @@ or
 
 ### Code of Conduct
 
-All contributors must follow di [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Abeg check [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before you contribute.
+All contributors must follow the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Abeg review [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before you contribute.
 
-### Before Submitting
+### Before You Submit
 
 **For content changes:**
-- Preview all di Markdown files wey you change
-- Confirm say links and images dey work
-- Check for typos and grammar errors
+- Preview all Markdown files wey you change
+- Make sure links and images dey work
+- Check for spelling and grammar mistakes
 
 **For sample code changes (Module08/samples/08):**
 ```bash
@@ -368,25 +383,25 @@ npm test
 ```
 
 **For Python sample changes:**
-- Test say di sample dey run well
-- Confirm say error handling dey work
-- Check say e dey compatible with Foundry Local
+- Test say the sample dey run well
+- Make sure error handling dey work
+- Check compatibility with Foundry Local
 
 ### Review Process
 
-- Educational content changes go dey check for accuracy and clarity
-- Code samples go dey test for functionality
-- Translation updates go dey handle automatically by GitHub Actions
+- Dem dey review educational content changes to check say dem accurate and clear
+- Dem dey test code samples to make sure say dem dey work
+- GitHub Actions dey handle translation updates automatically
 
 ## Translation System
 
-**IMPORTANT:** Dis repository dey use automated translation via GitHub Actions.
+**IMPORTANT:** Dis repository dey use GitHub Actions to translate automatically.
 
-- Translations dey for `/translations/` directory (50+ languages)
-- Automation dey via `co-op-translator.yml` workflow
-- **NO TOUCH translation files manually** - dem go dey overwrite
+- Translations dey inside `/translations/` directory (50+ languages)
+- Automated through `co-op-translator.yml` workflow
+- **NO edit translation files by hand** - dem go overwrite am
 - Edit only English source files for root and module directories
-- Translations go dey automatically generate when you push to `main` branch
+- Dem dey generate translations automatically when you push to `main` branch
 
 ## Foundry Local Integration
 
@@ -406,89 +421,93 @@ brew install foundrylocal
 
 **Install Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Starting Foundry Local
+### Start Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK Usage (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Verifying Foundry Local
+### Check say Foundry Local dey work
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### Environment Variables for Samples
 
-Most samples dey use dis environment variables:
+Most samples dey use these environment variables:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Note**: If you dey use `FoundryLocalManager`, di SDK go automatically handle service discovery and model loading. Model aliases (like `phi-3.5-mini`) go make sure say di best variant dey select for your hardware.
+**Note**: Foundry Local SDK 2.5.0 dey run inference inside the process by default. Samples wey dey use OpenAI-compatible HTTP must start the optional web service by hand and use the URL wey e report. Catalog aliases and the variants wey dey available depend on hardware and fit change as time dey go. The Python package dey classified as Alpha; the CLI na Preview.
 
 ## Build and Deployment
 
 ### Content Deployment
 
-Dis repository na mainly documentation - no need build process for content.
+Dis repository na mainly documentation - you no need build anything for the content.
 
-### Sample Application Building
+### Building Sample Applications
 
 **Electron Application (Module08/samples/08):**
 ```bash
@@ -508,39 +527,39 @@ npm run pack
 ```
 
 **Python Samples:**
-No build process - samples dey run directly with Python interpreter.
+No build process - run samples directly with Python interpreter.
 
-## Common Issues and Troubleshooting
+## Common Problems and How to Fix Them
 
-> **Tip**: Check [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) for known problems and solutions.
+> **Tip**: Check [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) to see known problems and solutions.
 
-### Critical Issues (Blocking)
+### Serious Problems (Blocking)
 
 #### Foundry Local No Dey Run
-**Issue:** Samples dey fail with connection errors
+**Problem:** Samples dey fail with connection errors
 
 **Solution:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Common Issues (Moderate)
+### Common Problems (Moderate)
 
-#### Python Virtual Environment Wahala
-**Issue:** Module import errors
+#### Python Virtual Environment Problems
+**Problem:** Module import errors
 
 **Solution:**
 ```bash
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Electron Build Wahala
-**Issue:** npm install or build dey fail
+#### Electron Build Problems
+**Problem:** npm install or build failures
 
 **Solution:**
 ```bash
@@ -566,31 +585,31 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Workflow Wahala (Minor)
+### Workflow Problems (Minor)
 
 #### Translation Workflow Conflicts
-**Issue:** Translation PR dey conflict with your changes
+**Problem:** Translation PR dey conflict with your changes
 
 **Solution:**
 - Edit only English source files
-- Make di automated translation workflow handle translations
-- If conflicts dey, merge `main` into your branch after translations don merge
+- Make the automated translation workflow handle translations
+- If conflict happen, merge `main` inside your branch after translations don merge
 
-#### Model Download Wahala
-**Issue:** Foundry Local dey fail to download models
+#### Model Download Failures
+**Problem:** Foundry Local dey fail to download models
 
 **Solution:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## Additional Resources
+## More Resources
 
 ### Learning Paths
 - **Beginner Path:** Modules 01-02 (7-9 hours)
@@ -599,103 +618,103 @@ foundry model run <model-alias>
 - **Expert Path:** Module 08 (8-10 hours)
 - **Hands-On Workshop:** Workshop materials (6-8 hours)
 
-### Key Module Content
-- **Module01:** EdgeAI basics and real-world case studies
+### Main Module Content
+- **Module01:** EdgeAI fundamentals and real-world case studies
 - **Module02:** Small Language Model (SLM) families and architectures
 - **Module03:** Local and cloud deployment strategies
-- **Module04:** Model optimization with different frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - production operations
+- **Module04:** Optimize model wit plenty frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - operations for production
 - **Module06:** AI agents and function calling
-- **Module07:** Platform-specific implementations
-- **Module08:** Foundry Local toolkit with 10 full samples
+- **Module07:** Implementations for different platforms
+- **Module08:** Foundry Local toolkit wit 10 complete examples
 
 ### External Dependencies
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Local AI model runtime with OpenAI-compatible API
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Local AI model runtime wit API wey dey compatible wit OpenAI
   - [Documentation](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimization framework
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - Model optimization toolkit
-- [OpenVINO](https://docs.openvino.ai/) - Intel's optimization toolkit
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Framework for optimization
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - Toolkit for model optimization
+- [OpenVINO](https://docs.openvino.ai/) - Intel optimization toolkit
 
-## Project-Specific Notes
+## Notes for This Project
 
 ### Module08 Sample Applications
 
-Di repository get 10 full sample applications:
+This repository get 10 complete sample applications:
 
 1. **01-REST Chat Quickstart** - Basic OpenAI SDK integration
 2. **02-OpenAI SDK Integration** - Advanced SDK features
-3. **03-Model Discovery & Benchmarking** - Model comparison tools
-4. **04-Chainlit RAG Application** - Retrieval-augmented generation
-5. **05-Multi-Agent Orchestration** - Basic agent coordination
-6. **06-Models-as-Tools Router** - Intelligent model routing
+3. **03-Model Discovery & Benchmarking** - Tools to compare models
+4. **04-Chainlit RAG Application** - Generation wey retrieval don improve
+5. **05-Multi-Agent Orchestration** - Basic coordination of agents
+6. **06-Models-as-Tools Router** - Smart model routing
 7. **07-Direct API Client** - Low-level API integration
 8. **08-Windows 11 Chat App** - Native Electron desktop application
-9. **09-Advanced Multi-Agent System** - Complex agent orchestration
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel integration
+9. **09-Advanced Multi-Agent System** - Complex coordination of agents
+10. **10-Foundry Tools Framework** - LangChain/Integration wit Semantic Kernel
 
 ### Workshop Sample Applications
 
-Di Workshop get 6 sessions wey dey progress step by step wit practical examples:
+The Workshop get 6 sessions wey dey build on each other, wit practical implementations:
 
-1. **Session 01** - Chat setup wit Foundry Local integration
+1. **Session 01** - Start chat wit Foundry Local integration
 2. **Session 02** - RAG pipeline and evaluation wit RAGAS
-3. **Session 03** - Test open-source models performance
-4. **Session 04** - Compare and choose model
-5. **Session 05** - Multi-agent orchestration systems
+3. **Session 03** - Benchmark open-source models
+4. **Session 04** - Compare and choose models
+5. **Session 05** - Systems for coordinating plenty agents
 6. **Session 06** - Model routing and pipeline management
 
-Each example dey show different parts of edge AI development wit Foundry Local.
+Each sample show different parts of edge AI development wit Foundry Local.
 
-### Performance Considerations
+### Things to Consider About Performance
 
-- SLMs don dey optimized for edge deployment (2-16GB RAM)
-- Local inference dey give 50-500ms response time
-- Quantization techniques fit reduce size by 75% and still keep 85% performance
-- E fit do real-time conversation wit local models
+- Dem dey optimize SLMs for edge deployment (2-16GB RAM)
+- Local inference dey give response time of 50-500ms
+- Quantization techniques fit reduce size by 75% and still retain 85% performance
+- You fit get real-time conversation wit local models
 
 ### Security and Privacy
 
-- All processing dey happen for local - no data dey go cloud
-- E good for applications wey need privacy (healthcare, finance)
-- E dey meet data sovereignty requirements
-- Foundry Local dey run completely for local hardware
+- All processing dey happen locally - dem no dey send data go cloud
+- E fit work for applications wey need strong privacy (healthcare, finance)
+- E meet data sovereignty requirements
+- Foundry Local dey run fully on local hardware
 
-## Getting Help
+## Get Help
 
 ### Documentation
 
-- **Main README**: [README.md](README.md) - Repository overview and learning paths
+- **Main README**: [README.md](README.md) - Overview of repository and learning paths
 - **Study Guide**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Learning resources and timeline
 - **Support**: [SUPPORT.md](SUPPORT.md) - How to get help
 - **Security**: [SECURITY.md](SECURITY.md) - How to report security issues
 
 ### Community Support
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Issues**: [Report bugs or ask for new features](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **GitHub Discussions**: [Ask questions and share ideas](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - **Foundry Local Issues**: [Technical issues wit Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Contact
 
-- **Maintainers**: Check [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Maintainers**: See [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
 - **Security Issues**: Follow responsible disclosure for [SECURITY.md](SECURITY.md)
 - **Microsoft Support**: For enterprise support, contact Microsoft customer service
 
-### Additional Resources
+### More Resources
 
-- **Microsoft Learn**: [AI and Machine Learning Learning Paths](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Microsoft Learn**: [Learning paths for AI and Machine Learning](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **Foundry Local Documentation**: [Official Docs](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Community Samples**: Check [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) for community contributions
+- **Community Samples**: Check [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) for contributions from the community
 
 ---
 
-**Dis na educational repository wey dey focus on teaching Edge AI development. Di main way to contribute na to improve di educational content and add or make better sample applications wey dey show Edge AI concepts.**
+**Na educational repository wey focus on teaching Edge AI development. The main way to contribute na to improve educational content and add/and improve sample applications wey dey show Edge AI concepts.**
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

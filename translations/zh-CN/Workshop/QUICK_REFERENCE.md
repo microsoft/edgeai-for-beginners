@@ -1,6 +1,6 @@
-# 工作坊示例 - 快速参考卡
+# Workshop 示例 - 快速参考卡
 
-**最后更新**：2025年10月8日
+<strong>最后更新</strong>: 2025年10月8日
 
 ---
 
@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -23,50 +23,53 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ## 📂 示例概览
 
-| 会话 | 示例 | 目的 | 时间 |
-|------|------|------|------|
+| 会话 | 示例 | 用途 | 耗时 |
+|---------|--------|---------|------|
 | 01 | `chat_bootstrap.py` | 基础聊天 + 流式传输 | ~30秒 |
-| 02 | `rag_pipeline.py` | 使用嵌入的RAG | ~45秒 |
-| 02 | `rag_eval_ragas.py` | RAG评估 | ~60秒 |
+| 02 | `rag_pipeline.py` | 使用嵌入的 RAG | ~45秒 |
+| 02 | `rag_eval_ragas.py` | RAG 评估 | ~60秒 |
 | 03 | `benchmark_oss_models.py` | 模型基准测试 | ~2分钟 |
-| 04 | `model_compare.py` | SLM与LLM对比 | ~45秒 |
-| 05 | `agents_orchestrator.py` | 多代理系统 | ~60秒 |
+| 04 | `model_compare.py` | SLM 与 LLM | ~45秒 |
+| 05 | `agents_orchestrator.py` | 多智能体系统 | ~60秒 |
 | 06 | `models_router.py` | 意图路由 | ~45秒 |
-| 06 | `models_pipeline.py` | 多步骤管道 | ~60秒 |
+| 06 | `models_pipeline.py` | 多步流水线 | ~60秒 |
 
 ---
 
 ## 🛠️ 环境变量
 
-### 必需
+### 必需项
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### 会话特定
+### 特定会话
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -98,35 +101,35 @@ python scripts/test_samples.py --verbose
 ### 连接错误
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### 导入错误
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### 模型未找到
+### 未找到模型
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### 性能缓慢
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -164,7 +167,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -185,12 +188,13 @@ for chunk in stream:
 
 ## 📊 模型选择
 
-| 模型 | 大小 | 最适合 | 速度 |
-|------|------|--------|------|
+| 模型 | 大小 | 适用场景 | 速度 |
+|-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | 快速分类 | ⚡⚡⚡ |
 | `qwen2.5-coder-0.5b` | 0.5B | 快速代码生成 | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | 创意写作 | ⚡⚡ |
+| `qwen3-1.7b` | 1.7B | 创意写作 | ⚡⚡ |
 | `phi-3.5-mini` | 3.5B | 代码、重构 | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | 通用、摘要 | ⚡⚡⚡ |
 | `phi-4-mini` | 4B | 通用、摘要 | ⚡⚡ |
 | `qwen2.5-7b` | 7B | 复杂推理 | ⚡ |
 
@@ -198,18 +202,18 @@ for chunk in stream:
 
 ## 🔗 资源
 
-- **SDK文档**：https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **快速参考**：`Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **SDK 文档**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- <strong>快速参考</strong>: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 提示
 
-1. **缓存客户端**：`workshop_utils`会为你缓存
-2. **使用较小的模型**：测试时从`qwen2.5-0.5b`开始
-3. **启用使用统计**：设置`SHOW_USAGE=1`以跟踪令牌使用情况
-4. **批量处理**：顺序处理多个提示
-5. **降低max_tokens**：减少延迟以获得快速响应
+1. <strong>缓存客户端</strong>: `workshop_utils` 会为你缓存
+2. <strong>使用较小的模型</strong>: 从 `qwen3-0.6b` 开始测试
+3. <strong>启用用量统计</strong>: 设置 `SHOW_USAGE=1` 以跟踪令牌用量
+4. <strong>批处理</strong>: 按顺序处理多个提示
+5. **降低 max_tokens**: 可降低延迟，快速返回响应
 
 ---
 
@@ -221,22 +225,22 @@ python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### 基准测试模型
+### 对模型进行基准测试
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG管道
+### RAG 流水线
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### 多代理系统
+### 多智能体系统
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**快速帮助**：在`samples`目录中运行任何示例并使用`--help`，或查看文档字符串：
+<strong>快速帮助</strong>: 运行任意示例时使用 `--help` 来自 `samples` 目录中的内容，或查看文档字符串：
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**所有示例已于2025年10月更新，采用Foundry Local SDK最佳实践** ✨
+**所有示例均已于2025年10月更新，采用 Foundry Local SDK 最佳实践** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -14,18 +14,18 @@ Local နှင့် Cloud inference အခြေအနေများအတွ
 
 ## ကြိုတင်လိုအပ်ချက်များ
 
-- အစည်းအဝေး ၁–၃ ကို ပြီးစီးထားရမည်
-- `chainlit` ကို install လုပ်ထားရမည် (`requirements.txt` တွင် Module08 အတွက် ရှိပြီးသား)
-- WebGPU-capable browser (Windows 11 အတွက် Edge / Chrome နောက်ဆုံးဗားရှင်း)
-- Foundry Local ကို run လုပ်ထားရမည် (`foundry service status`)
+- Session 1–3 ပြီးစီးပြီး
+- `chainlit` ထည့်သွင်းပြီး (တွင် ရှိနှင့်ပြီး `requirements.txt` Module08 အတွက်)
+- WebGPU အသုံးပြုနိုင်သော browser (Edge / Windows 11 တွင် နောက်ဆုံးဗားရှင်း Chrome)
+- Foundry Local လုပ်ဆောင်နေသည် (`foundry server status`)
 
 ### Cross-Platform မှတ်ချက်များ
 
 Windows သည် အဓိကပစ်မှတ်ပတ်ဝန်းကျင်ဖြစ်သည်။ macOS developer များအတွက် native binaries ကို စောင့်ဆိုင်းနေစဉ်:
-1. Foundry Local ကို Windows 11 VM (Parallels / UTM) OR remote Windows workstation တွင် run လုပ်ပါ။
-2. Service ကို (default port 5273) expose လုပ်ပြီး macOS တွင် set လုပ်ပါ:
+1. Windows 11 VM တစ်ခုတွင် Foundry Local ကို လုပ်ဆောင်ပါ (Parallels / UTM) သို့မဟုတ် အဝေးမှ Windows workstation တစ်ခုကို အသုံးပြုပါ။
+2. ဝန်ဆောင်မှုကို ယုံကြည်စိတ်ချရသော ကွန်ရက်တွင်သာ ဖွင့်ထားပြီး၊ URL ကို `foundry server status`မှ ပြထားသည့်အတိုင်း အသုံးပြုပြီး၊ macOS တွင် endpoint ကို သတ်မှတ်ပါ:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. အစည်းအဝေးများတွင် အသုံးပြုခဲ့သော Python virtual environment အဆင့်များကို အသုံးပြုပါ။
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### ၁. Phi (SLM) နှင့် GPT-OSS-20B (LLM) ကို နှိုင်းယှဉ်ပါ (၆ မိနစ်)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Track: response depth, factual accuracy, stylistic richness, latency.
@@ -79,10 +79,10 @@ Starter `04-webgpu-inference` ကို ပြင်ဆင်ပါ (create `sam
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -108,6 +108,7 @@ Minimal `samples/04-cutting-edge/chainlit_app.py`:
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -262,6 +279,6 @@ Model များအတွက် fair comparisons အတွက် consistent me
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

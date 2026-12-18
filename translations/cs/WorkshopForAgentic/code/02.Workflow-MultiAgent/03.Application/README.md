@@ -10,22 +10,21 @@ python podcast_app.py
 
 ## Pracovní postup
 
-1. **Uvítání** - Aplikace pozdraví uživatele
+1. **Vítejte** - Aplikace pozdraví uživatele
 2. **Zadání tématu** - Uživatel zadá téma podcastu
-3. **Vyhledávací agent** - Vyhledává relevantní informace
-4. **Agent pro generování scénáře** - Vytváří scénář podcastu
-5. **Revize** - Uživatel zkontroluje a schválí/odmítne scénář
-6. **Uložení** - Schválený scénář je uložen do `podcast.md`
+3. **Vyhledávací agent** - Vyhledá relevantní informace
+4. **Agent pro generování scénáře** - Vytvoří scénář podcastu
+5. **Kontrola** - Uživatel zkontroluje a schválí/zamítne scénář
+6. **Uložit** - Schválený scénář se uloží do `podcast.txt`
 
 ## Požadavky
 
-- Python 3.12+
-- agent_framework
-- Všechny závislosti z 02.WorkflowDevUI
+- Python 3.11+ a balíčky uvedené v `code/Installations/requirements.txt`
+- Model Ollama a konfigurace prostředí popsané v README workshopu
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:
-Tento dokument byl přeložen pomocí služby automatického překladu AI [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace je doporučen profesionální lidský překlad. Nejsme odpovědní za jakékoliv nedorozumění nebo chybné interpretace vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

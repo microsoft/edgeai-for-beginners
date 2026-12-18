@@ -11,30 +11,37 @@ OpenAI Python SDK-യുമായി ആധുനിക ഇന്റഗ്രേ
 - ശക്തമായ പിശക് കൈകാര്യം ചെയ്യലും ഫാൾബാക്ക് മെക്കാനിസങ്ങളുമാണ്
 - പ്രൊഡക്ഷൻ-സജ്ജമായ കോഡ് മാതൃകകൾ
 
+Azure ക്ലൗഡ് പാത്ത് GA Microsoft Foundry Models v1 API ഉപയോഗിക്കുന്നു. സജ്ജീകരിക്കുക
+പാത്തില്ലാത്ത റിസോഴ്‌സ് എൻഡ്‌പോയിന്റായി; സാമ്പിൾ ചേർക്കുന്നു `/openai/v1/` കൂടാതെ ഇത് ആവശ്യപ്പെടുന്നില്ല
+ഒരു `api-version` ക്രമീകരണം.
+
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
-- **Foundry Local**: ഇൻസ്റ്റാൾ ചെയ്ത് പ്രവർത്തനക്ഷമമാക്കി (ലോകൽ ഇൻഫറൻസ്‌ക്കായി)
-- **Python**: 3.8 അല്ലെങ്കിൽ അതിനുശേഷം OpenAI SDK-യോടുകൂടി
-- **Azure OpenAI**: സാധുവായ എൻഡ്‌പോയിന്റും API കീയും (ക്ലൗഡ് ഇൻഫറൻസ്‌ക്കായി)
+- **Foundry Local**: ഇൻസ്റ്റാൾ ചെയ്തു (SDK തിരഞ്ഞെടുത്ത മോഡൽ ലോഡ് ചെയ്യുകയും ഐച്ഛിക HTTP സേവനം ആരംഭിക്കുകയും ചെയ്യാം)
+- **Python**: പങ്കിട്ട Module08 ആവശ്യകതകളും OpenAI SDK-യും സഹിതം 3.11–3.13
+- **Azure OpenAI**: സാധുവായ എൻഡ്‌പോയിന്റും API കീയും (ക്ലൗഡ് ഇൻഫറൻസിനായി)
 
 ## ഇൻസ്റ്റലേഷൻ
 
-1. **Python പരിസ്ഥിതി സജ്ജമാക്കുക:**
+1. **Python പരിസ്ഥിതി സജ്ജീകരിക്കുക:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **ആവശ്യമായ പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക:**
+2. **ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local ആരംഭിക്കുക (ലോകൽ മോഡിനായി):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **ഒരു ലോക്കൽ മോഡൽ തിരഞ്ഞെടുക്കുക (ഐച്ഛികം):** സജ്ജമാക്കുക `MODEL` ഒരു കാറ്റലോഗ് അപരനാമമായി; സ്ഥിരസ്ഥിതി `qwen3-0.6b`.
+
+മോഡൽ ദൃശ്യമാകുന്ന ടെക്സ്റ്റൊന്നും നൽകാതിരിക്കുകയോ അതിന്റെ
+ഔട്ട്പുട്ട് പരിധിയിലെത്തുകയോ ചെയ്യുമ്പോൾ സ്ട്രീമിംഗ് ഉദാഹരണം മുന്നറിയിപ്പ് നൽകുന്നു. HTTP വിജയ പ്രതികരണം എല്ലായ്പ്പോഴും ഉത്തരം പൂർണ്ണമാണെന്ന് അർത്ഥമാക്കുന്നില്ല.
+സ്ഥിരസ്ഥിതിയായ Foundry Local Qwen3 മോഡലിൽ, ക്വിക്ക്സ്റ്റാർട്ട് രേഖപ്പെടുത്തിയിരിക്കുന്ന
+`/no_think` സ്വിച്ച് ചേർക്കുകയും, ചെറിയ ഡെമോയിൽ ദൃശ്യമാകുന്ന ടെക്സ്റ്റിന് മതിയായ ഇടമുണ്ടാകാൻ കുറഞ്ഞത് 512 ഔട്ട്പുട്ട് ടോക്കണുകൾ ഉപയോഗിക്കുകയും ചെയ്യുന്നു
+മറ്റ് പ്രൊവൈഡറുകളും മോഡൽ അപരനാമങ്ങളും അവയുടെ നിലവിലുള്ള ക്രമീകരണങ്ങൾ നിലനിർത്തുന്നു.
 
 ## ഉപയോഗ സാഹചര്യങ്ങൾ
 
@@ -43,16 +50,7 @@ OpenAI Python SDK-യുമായി ആധുനിക ഇന്റഗ്രേ
 **ഓപ്ഷൻ 1: FoundryLocalManager ഉപയോഗിച്ച് (ശുപാർശ ചെയ്യുന്നു)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**ഓപ്ഷൻ 2: മാനുവൽ കോൺഫിഗറേഷൻ**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,7 +60,6 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
@@ -75,20 +72,24 @@ python samples\02\sdk_quickstart.py
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
@@ -113,20 +114,17 @@ for chunk in stream:
 
 ### Foundry Local കോൺഫിഗറേഷൻ
 
-| വേരിയബിള്‍ | വിവരണം | ഡീഫോൾട്ട് | ആവശ്യമാണ് |
+| വേരിയബിൾ | വിവരണം | ഡിഫോൾട്ട് | നിർബന്ധം |
 |----------|-------------|---------|----------|
-| `MODEL` | ഉപയോഗിക്കാനുള്ള മോഡൽ അലിയാസ് | `phi-4-mini` | ഇല്ല |
-| `BASE_URL` | Foundry Local എൻഡ്‌പോയിന്റ് | `http://localhost:8000` | ഇല്ല |
-| `API_KEY` | API കീ (ലോകലിന് ഓപ്ഷണൽ) | `""` | ഇല്ല |
+| `MODEL` | Foundry Local അപരനാമം അല്ലെങ്കിൽ Azure ഡിപ്ലോയ്മെന്റ് പേര് | `qwen3-0.6b` | ഇല്ല |
 
 ### Azure OpenAI കോൺഫിഗറേഷൻ
 
-| വേരിയബിള്‍ | വിവരണം | ഡീഫോൾട്ട് | ആവശ്യമാണ് |
+| വേരിയബിൾ | വിവരണം | സ്ഥിരസ്ഥിതി | ആവശ്യമാണ് |
 |----------|-------------|---------|----------|
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI റിസോഴ്‌സ് എൻഡ്‌പോയിന്റ് | - | അത്യാവശ്യമാണ് |
-| `AZURE_OPENAI_API_KEY` | Azure OpenAI API കീ | - | അത്യാവശ്യമാണ് |
-| `AZURE_OPENAI_API_VERSION` | API പതിപ്പ് | `2024-08-01-preview` | ഇല്ല |
-| `MODEL` | Azure ഡിപ്ലോയ്മെന്റ് പേര് | `your-deployment-name` | അത്യാവശ്യമാണ് |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI റിസോഴ്‌സ് എൻഡ്‌പോയിന്റ് | - | അതെ |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API കീ | - | അതെ |
+| `MODEL` | Azure ഡിപ്ലോയ്‌മെന്റ് പേര് | `your-deployment-name` | അതെ |
 
 ## ആധുനിക സവിശേഷതകൾ
 
@@ -134,16 +132,15 @@ for chunk in stream:
 
 പരിസ്ഥിതി വേരിയബിളുകളുടെ അടിസ്ഥാനത്തിൽ അനുയോജ്യമായ സർവീസ് സ്വയം കണ്ടെത്തുന്നു:
 
-1. **Azure മോഡ്**: `AZURE_OPENAI_ENDPOINT`യും `AZURE_OPENAI_API_KEY`യും സജ്ജമെങ്കിൽ
-2. **Foundry SDK മോഡ്**: Foundry Local SDK ലഭ്യമായാൽ
-3. **മാനുവൽ മോഡ്**: മാനുവൽ കോൺഫിഗറേഷനിലേക്ക് ഫാൾബാക്ക്
+1. **Azure Mode**: എങ്കിൽ `AZURE_OPENAI_ENDPOINT` യും `AZURE_OPENAI_API_KEY` സജ്ജീകരിച്ചിരിക്കുന്നു
+2. **Foundry Local**: Azure ക്രെഡൻഷ്യലുകൾ കോൺഫിഗർ ചെയ്തിട്ടില്ലാത്തപ്പോൾ സ്ഥിരസ്ഥിതിയായി ഉപയോഗിക്കുന്നു
 
 ### പിശക് കൈകാര്യം ചെയ്യൽ
 
-- SDK-യിൽ നിന്ന് മാനുവൽ കോൺഫിഗറേഷനിലേക്ക് സുതാര്യമായ ഫാൾബാക്ക്
 - പ്രശ്നപരിഹാരത്തിനായി വ്യക്തമായ പിശക് സന്ദേശങ്ങൾ
-- നെറ്റ്‌വർക്ക് പ്രശ്നങ്ങൾക്ക് ശരിയായ എക്സെപ്ഷൻ കൈകാര്യം ചെയ്യൽ
-- ആവശ്യമായ പരിസ്ഥിതി വേരിയബിളുകളുടെ സാധുത പരിശോധന
+- പ്രശ്നപരിഹാരത്തിനായി വ്യക്തമായ പിശക് സന്ദേശങ്ങൾ
+- നെറ്റ്‌വർക്ക് പ്രശ്നങ്ങൾക്കായുള്ള ശരിയായ അപവാദ കൈകാര്യം ചെയ്യൽ
+- ആവശ്യമായ പരിസ്ഥിതി വേരിയബിളുകളുടെ സാധുതാ പരിശോധന
 
 ## പ്രകടന പരിഗണനകൾ
 
@@ -165,12 +162,12 @@ for chunk in stream:
 
 ### സാധാരണ പ്രശ്നങ്ങൾ
 
-1. **"Foundry SDK ഉപയോഗിക്കാൻ കഴിഞ്ഞില്ല" മുന്നറിയിപ്പ്:**
+1. **SDK ഇറക്കുമതി പിശക്:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Azure ഓതന്റിക്കേഷൻ പിശകുകൾ:**
+2. **Azure പ്രാമാണീകരണ പിശകുകൾ:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
@@ -179,10 +176,6 @@ for chunk in stream:
 
 3. **മോഡൽ ലഭ്യമല്ല:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
@@ -190,12 +183,10 @@ for chunk in stream:
 ### ഹെൽത്ത് ചെക്കുകൾ
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## അടുത്ത ഘട്ടങ്ങൾ
@@ -208,13 +199,14 @@ curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deploy
 ## റഫറൻസുകൾ
 
 - [Azure OpenAI ഡോക്യുമെന്റേഷൻ](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry Models v1 API ജീവിതചക്രം](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
 - [Foundry Local SDK റഫറൻസ്](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK ഡോക്യുമെന്റേഷൻ](https://github.com/openai/openai-python)
-- [Streaming Completions ഗൈഡ്](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [സ്ട്രീമിംഗ് കംപ്ലീഷനുകൾക്കുള്ള ഗൈഡ്](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

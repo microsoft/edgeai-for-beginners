@@ -1,113 +1,115 @@
-# Kapitola 02: Základy malých jazykových modelů
+# Kapitola 02: Základy malých jazykových modelů 
 
-Tato komplexní úvodní kapitola poskytuje zásadní přehled o malých jazykových modelech (SLM), zahrnující teoretické principy, praktické strategie implementace a řešení připravená pro nasazení v produkci. Kapitola vytváří klíčový znalostní základ pro pochopení moderních efektivních AI architektur a jejich strategického nasazení v různých výpočetních prostředích.
+Tato obsáhlá úvodní kapitola nabízí zásadní přehled malých jazykových modelů (SLM), věnuje se teoretickým principům, praktickým strategiím implementace a řešením připraveným k nasazení v produkčním prostředí. Kapitola vytváří nezbytný znalostní základ pro porozumění moderním efektivním architekturám AI a jejich strategickému nasazování v různých výpočetních prostředích.
 
-## Struktura kapitoly a progresivní vzdělávací rámec
+## Struktura kapitoly a rámec postupného osvojování znalostí
 
-### **[Sekce 1: Základy modelové rodiny Microsoft Phi](./01.PhiFamily.md)**
-Úvodní sekce představuje průlomovou modelovou rodinu Phi od Microsoftu, která ukazuje, jak kompaktní a efektivní modely dosahují pozoruhodného výkonu při výrazně snížených výpočetních nárocích. Tato základní sekce zahrnuje:
+### **[Část 1: Základy modelové rodiny Microsoft Phi](./01.PhiFamily.md)**
+Úvodní část představuje průlomovou modelovou rodinu Phi od Microsoftu a ukazuje, jak kompaktní a efektivní modely dosahují pozoruhodného výkonu při výrazně nižších výpočetních nárocích. Tato základní část se věnuje:
 
-- **Vývoj designové filozofie**: Komplexní přehled vývoje modelové rodiny Phi od Phi-1 po Phi-4, s důrazem na revoluční metodologii tréninku „textbook quality“ a škálování při inferenci
-- **Architektura zaměřená na efektivitu**: Detailní analýza optimalizace parametrů, schopností multimodální integrace a optimalizací specifických pro hardware na CPU, GPU a edge zařízeních
-- **Specializované schopnosti**: Hloubkový přehled variant zaměřených na konkrétní oblasti, včetně Phi-4-mini-reasoning pro matematické úlohy, Phi-4-multimodal pro zpracování obrazu a textu a Phi-3-Silica pro nasazení v systému Windows 11
+- **Vývoji filozofie návrhu**: Podrobnému přehledu vývoje rodiny Phi od Microsoftu, od Phi-1 po Phi-4, se zdůrazněním převratné metodiky trénování na „učebnicově kvalitních“ datech a škálování v době inference
+- **Architektuře zaměřené na efektivitu**: Podrobné analýze optimalizace efektivity parametrů, možností multimodální integrace a optimalizací pro konkrétní hardware napříč procesory CPU, GPU a zařízeními na okraji sítě
+- **Specializovaným schopnostem**: Podrobnému přehledu variant modelů Phi a samostatnému představení Phi Silica a podporovaného rozhraní Windows API
 
-Tato sekce stanovuje základní princip, že efektivita modelu a jeho schopnosti mohou koexistovat díky inovativním metodám tréninku a optimalizaci architektury.
+Tato část objasňuje základní princip, že efektivita modelu může jít ruku v ruce s jeho schopnostmi díky inovativním metodám trénování a optimalizaci architektury.
 
-### **[Sekce 2: Základy modelové rodiny Qwen](./02.QwenFamily.md)**
-Druhá sekce se zaměřuje na komplexní open-source přístup společnosti Alibaba, který ukazuje, jak transparentní a dostupné modely mohou dosáhnout konkurenceschopného výkonu při zachování flexibility nasazení. Klíčové oblasti zahrnují:
+### **[Část 2: Základy rodiny Qwen](./02.QwenFamily.md)**
+Druhá část představuje modelovou rodinu Qwen od společnosti Alibaba a její dostupné váhy. Před použitím nebo dalším šířením konkrétní varianty modelu si prostudujte její licenci. Mezi hlavní témata patří:
 
-- **Excelence v open-source**: Komplexní přehled evoluce Qwen od Qwen 1.0 po Qwen3, s důrazem na masivní škálování tréninku (36 bilionů tokenů) a vícejazyčné schopnosti napříč 119 jazyky
-- **Pokročilá architektura pro uvažování**: Detailní pokrytí inovativních schopností „thinking mode“ u Qwen3, implementace mixture-of-experts a specializovaných variant pro kódování (Qwen-Coder) a matematiku (Qwen-Math)
-- **Škálovatelné možnosti nasazení**: Hloubková analýza rozsahu parametrů od 0,5B do 235B, umožňující nasazení od mobilních zařízení po podnikové clustery
+- **Přehled modelové rodiny**: Představení vybraných generací Qwen a jejich zdokumentovaných schopností
+- **Pokročilá architektura uvažování**: Podrobný přehled inovativních funkcí „režimu uvažování“ v Qwen3, implementací směsi expertů a specializovaných variant pro programování (Qwen-Coder) a matematiku (Qwen-Math)
+- **Škálovatelné možnosti nasazení**: Podrobný rozbor rozsahů velikosti od 0,5B do 235B parametrů, který umožňuje scénáře nasazení od mobilních zařízení až po podnikové clustery
 
-Tato sekce zdůrazňuje demokratizaci AI technologie prostřednictvím open-source přístupu při zachování konkurenceschopných výkonových charakteristik.
+Tato část klade důraz na výběr modelu, možnosti nasazení a důležitost kontroly karty modelu a licence každé varianty.
 
-### **[Sekce 3: Základy modelové rodiny Gemma](./03.GemmaFamily.md)**
-Třetí sekce zkoumá komplexní přístup společnosti Google k open-source multimodální AI, ukazující, jak výzkumem řízený vývoj může přinést dostupné, ale výkonné AI schopnosti. Tato sekce zahrnuje:
+### **[Část 3: Základy rodiny Gemma](./03.GemmaFamily.md)**
+Třetí část představuje modely Gemma s otevřenými vahami od Googlu, které jsou dostupné na základě podmínek Google Gemma Terms. Tato část se věnuje:
 
-- **Inovace řízená výzkumem**: Komplexní pokrytí architektur Gemma 3 a Gemma 3n, zahrnující průlomovou technologii Per-Layer Embeddings (PLE) a strategie optimalizace pro mobilní zařízení
-- **Multimodální excelence**: Detailní průzkum integrace obrazu a textu, schopností zpracování zvuku a funkcí volání, které umožňují komplexní AI zážitky
-- **Architektura zaměřená na mobilní zařízení**: Hloubková analýza revolučních úspěchů v efektivitě u Gemma 3n, poskytující výkon 2B-4B parametrů s paměťovou náročností pouhých 2-3GB
+- **Inovacím založeným na výzkumu**: Podrobnému přehledu architektur Gemma 3 a Gemma 3n, které přinášejí průlomové vkládání na úrovni vrstev (PLE) a strategie optimalizace pro mobilní zařízení
+- **Špičkovým multimodálním schopnostem**: Podrobnému rozboru integrace obrazu a jazyka, možností zpracování zvuku a funkcí volání nástrojů, které umožňují komplexní využití AI
+- **Modelům zaměřeným na mobilní zařízení**: Přehledu variant Gemma 3n a připomenutí, že je třeba ověřit požadavky na paměť pro konkrétní běhové prostředí
 
-Tato sekce ukazuje, jak špičkový výzkum může být přeložen do praktických, dostupných AI řešení, která umožňují nové kategorie aplikací.
+Tato část ukazuje, jak lze nejmodernější výzkum převést do praktických a dostupných řešení AI, která umožňují vznik nových kategorií aplikací.
 
-### **[Sekce 4: Základy modelové rodiny BitNET](./04.BitNETFamily.md)**
-Čtvrtá sekce představuje revoluční přístup společnosti Microsoft k 1-bitové kvantizaci, která představuje hranici ultra-efektivního nasazení AI. Tato pokročilá sekce zahrnuje:
+### **[Část 4: Základy rodiny BitNet](./04.BitNETFamily.md)**
+Čtvrtá část představuje převratný přístup Microsoftu ke kvantizaci na 1 bit, který představuje špičku mimořádně efektivního nasazování AI. Tato pokročilá část se věnuje:
 
-- **Revoluční kvantizace**: Komplexní přehled 1,58-bitové kvantizace s použitím ternárních vah {-1, 0, +1}, dosahující zrychlení 1,37x až 6,17x s 55-82% snížením spotřeby energie
-- **Optimalizovaný inferenční rámec**: Detailní pokrytí implementace bitnet.cpp z [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), specializovaných kernelů a optimalizací napříč platformami, které přinášejí bezprecedentní zisky v efektivitě
-- **Udržitelná AI**: Hloubková analýza environmentálních přínosů, demokratizovaných možností nasazení a nových aplikačních scénářů umožněných extrémní efektivitou
+- **Převratné kvantizaci**: Podrobnému rozboru kvantizace na 1,58 bitu s ternárními váhami {-1, 0, +1}, která dosahuje zrychlení 1,37× až 6,17× a snižuje spotřebu energie o 55–82 %
+- **Optimalizovanému rámci pro inferenci**: Podrobnému přehledu implementace bitnet.cpp z [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), specializovaných jader a multiplatformních optimalizací, které přinášejí dosud nevídané zvýšení efektivity
+- **Udržitelné vedoucí pozici v oblasti AI**: Podrobné analýze přínosů pro životní prostředí, možností demokratizovaného nasazení a nových aplikačních scénářů, které umožňuje mimořádná efektivita
 
-Tato sekce ukazuje, jak revoluční techniky kvantizace mohou dramaticky zlepšit efektivitu AI při zachování konkurenceschopného výkonu.
+Tato část ukazuje, jak mohou převratné techniky kvantizace výrazně zvýšit efektivitu AI při zachování konkurenceschopného výkonu.
 
-### **[Sekce 5: Základy modelu Microsoft Mu](./05.mumodel.md)**
-Pátá sekce zkoumá průlomový model Mu od Microsoftu, navržený speciálně pro nasazení na zařízení v systému Windows. Tato specializovaná sekce zahrnuje:
+### **[Část 5: Základy modelu Microsoft Mu](./05.mumodel.md)**
+Pátá část představuje průlomový model Mu od Microsoftu, navržený speciálně pro nasazení přímo v zařízeních s Windows. Tato specializovaná část se věnuje:
 
-- **Architektura zaměřená na zařízení**: Komplexní přehled specializovaného modelu na zařízení, zabudovaného do zařízení s Windows 11
-- **Integrace systému**: Detailní analýza hluboké integrace s Windows 11, ukazující, jak AI může zlepšit funkčnost systému prostřednictvím nativní implementace
-- **Design zaměřený na ochranu soukromí**: Hloubkový přehled offline provozu, lokálního zpracování a architektury zaměřené na ochranu soukromí, která uchovává uživatelská data na zařízení
+- **Architektuře navržené primárně pro zařízení**: Podrobnému přehledu specializovaného modelu od Microsoftu, který je zabudován do zařízení s Windows 11
+- **Integraci do systému**: Podrobné analýze hluboké integrace s Windows 11, která ukazuje, jak může AI díky nativní implementaci rozšířit funkčnost systému
+- **Návrhu chránícímu soukromí**: Podrobnému přehledu provozu bez připojení, místního zpracování a architektury upřednostňující ochranu soukromí, díky níž zůstávají uživatelská data v zařízení
 
-Tato sekce ukazuje, jak specializované modely mohou zlepšit funkčnost operačního systému Windows 11 při zachování soukromí a výkonu.
+Tato část představuje Phi Silica pro vývoj ve Windows. Dostupnost a hardwarová akcelerace závisejí na podporované verzi Windows a zařízení; před výběrem cílového prostředí pro nasazení si prostudujte oficiální dokumentaci.
 
-### **[Sekce 6: Základy Phi-Silica](./06.phisilica.md)**
-Závěrečná sekce zkoumá model Phi-Silica od Microsoftu, ultra-efektivní jazykový model zabudovaný do Windows 11 pro PC s Copilot+ a NPU hardwarem. Tato pokročilá sekce zahrnuje:
+### **[Část 6: Základy Phi Silica](./06.phisilica.md)**
+Závěrečná část představuje Phi Silica od Microsoftu, model pro použití přímo v zařízení, který je na podporovaných zařízeních dostupný prostřednictvím rozhraní Windows AI API. Tato část se věnuje:
 
-- **Výjimečné metriky efektivity**: Komplexní analýza pozoruhodných výkonových schopností Phi-Silica, poskytující 650 tokenů za sekundu při spotřebě pouhých 1,5 wattů
-- **Optimalizace pro NPU**: Detailní průzkum specializované architektury navržené pro Neural Processing Units v PC s Windows 11 Copilot+
-- **Integrace pro vývojáře**: Hloubkový přehled integrace s Windows App SDK, technik prompt engineeringu a osvědčených postupů pro implementaci Phi-Silica v aplikacích pro Windows 11
+- **Podpoře zařízení**: Postupu, jak ověřit aktuální požadavky na Windows a hardware
+- **Výkonu**: Důvodům, proč naměřené hodnoty závisejí na zařízení, úloze a tom, zda inference využívá NPU, nebo GPU
+- **Integraci pro vývojáře**: Odkazům na podporované rozhraní Windows AI API a jeho aktuální příklady
 
-Tato sekce představuje špičku hardwarově optimalizovaných jazykových modelů na zařízení, ukazující, jak specializované architektury modelů kombinované s dedikovaným neuronovým hardwarem mohou přinést výjimečný výkon AI na spotřebitelských zařízeních s Windows 11.
+Tato část odkazuje na aktuální dokumentaci Windows a nepředpokládá pevně danou rychlost, hodnotu spotřeby energie ani sadu funkcí API.
 
-## Komplexní vzdělávací výsledky
+## Komplexní výsledky učení
 
-Po dokončení této úvodní kapitoly čtenáři dosáhnou mistrovství v:
+Po absolvování této základní kapitoly čtenáři získají odborné znalosti v těchto oblastech:
 
-1. **Porozumění architektuře**: Hluboké pochopení různých designových filozofií SLM a jejich dopadů na scénáře nasazení
-2. **Rovnováha výkonu a efektivity**: Strategické rozhodování při výběru vhodných architektur modelů na základě výpočetních omezení a požadavků na výkon
-3. **Flexibilita nasazení**: Porozumění kompromisům mezi proprietární optimalizací (Phi), open-source přístupem (Qwen), inovací řízenou výzkumem (Gemma) a revoluční efektivitou (BitNET)
-4. **Perspektiva připravená na budoucnost**: Pohled na vznikající trendy v efektivní AI architektuře a jejich dopady na strategie nasazení příští generace
+1. **Porozumění architekturám**: Hluboké porozumění různým filozofiím návrhu SLM a jejich důsledkům pro scénáře nasazení
+2. **Vyvážení výkonu a efektivity**: Schopnost strategicky rozhodovat o výběru vhodných architektur modelů na základě výpočetních omezení a požadavků na výkon
+3. **Flexibilita nasazení**: Porovnávání schopností modelů, hardwarových požadavků a licenčních podmínek napříč rodinami Phi, Qwen, Gemma, BitNet a μModel
+4. **Perspektiva připravená na budoucnost**: Poznatky o vznikajících trendech v efektivních architekturách AI a jejich důsledcích pro strategie nasazení příští generace
 
 ## Zaměření na praktickou implementaci
 
-Kapitola si po celou dobu udržuje silnou praktickou orientaci, zahrnující:
+Kapitola si po celou dobu zachovává silné praktické zaměření a zahrnuje:
 
-- **Kompletní příklady kódu**: Produkčně připravené příklady implementace pro každou modelovou rodinu, včetně postupů jemného ladění, optimalizačních strategií a konfigurací nasazení
-- **Komplexní benchmarking**: Detailní porovnání výkonu napříč různými modelovými architekturami, včetně metrik efektivity, hodnocení schopností a optimalizace pro konkrétní případy použití
-- **Podniková bezpečnost**: Produkčně připravené bezpečnostní implementace, monitorovací strategie a osvědčené postupy pro spolehlivé nasazení
-- **Integrace s frameworky**: Praktické pokyny pro integraci s populárními frameworky, včetně Hugging Face Transformers, vLLM, ONNX Runtime a specializovaných optimalizačních nástrojů
+- **Kompletní ukázky kódu**: Ukázky implementace připravené pro produkční prostředí pro každou modelovou rodinu, včetně postupů dolaďování, optimalizačních strategií a konfigurací nasazení
+- **Komplexní srovnávací testy**: Podrobné porovnání výkonu různých architektur modelů včetně metrik efektivity, hodnocení schopností a optimalizace pro konkrétní případy použití
+- **Zabezpečení v podnikovém prostředí**: Bezpečnostní implementace na produkční úrovni, strategie monitorování a osvědčené postupy pro spolehlivé nasazení
+- **Integrace s rámci**: Praktické pokyny k integraci s oblíbenými rámci, včetně Hugging Face Transformers, vLLM, ONNX Runtime a specializovaných optimalizačních nástrojů
 
-## Strategická technologická roadmapa
+## Strategický plán dalšího vývoje technologií
 
-Kapitola uzavírá analýzou zaměřenou na budoucnost:
+Závěr kapitoly přináší výhledovou analýzu těchto témat:
 
-- **Evoluce architektury**: Vznikající trendy v designu a optimalizaci efektivních modelů
-- **Integrace hardwaru**: Pokroky ve specializovaných AI akcelerátorech a jejich dopad na strategie nasazení
-- **Rozvoj ekosystému**: Standardizační úsilí a zlepšení interoperability napříč různými modelovými rodinami
-- **Podniková adopce**: Strategické úvahy pro plánování nasazení AI v organizacích
+- **Vývoj architektur**: Vznikající trendy v návrhu a optimalizaci efektivních modelů
+- **Integrace hardwaru**: Pokroky ve specializovaných akcelerátorech AI a jejich vliv na strategie nasazení
+- **Rozvoj ekosystému**: Snahy o standardizaci a zlepšování interoperability mezi různými modelovými rodinami
+- **Přijetí v podnicích**: Strategické aspekty plánování nasazení AI v organizacích
 
-## Scénáře reálného použití
+## Scénáře použití v reálném světě
 
-Každá sekce poskytuje komplexní pokrytí praktických aplikací:
+Každá část podrobně rozebírá praktické aplikace:
 
-- **Mobilní a edge computing**: Optimalizované strategie nasazení pro prostředí s omezenými zdroji
-- **Podnikové aplikace**: Škálovatelné řešení pro business intelligence, automatizaci a zákaznický servis
-- **Vzdělávací technologie**: Dostupná AI pro personalizované vzdělávání a generování obsahu
-- **Globální nasazení**: Multijazyčné a mezikulturní AI aplikace
+- **Mobilní zařízení a výpočetní prostředí na okraji sítě**: Optimalizované strategie nasazení v prostředích s omezenými zdroji
+- **Podnikové aplikace**: Škálovatelná řešení pro business intelligence, automatizaci a zákaznické služby
+- **Vzdělávací technologie**: Dostupná AI pro personalizované učení a tvorbu obsahu
+- **Globální nasazení**: Vícejazyčné a mezikulturní aplikace AI
 
-## Standardy technické excelence
+## Standardy technické vyspělosti
 
-Kapitola zdůrazňuje produkčně připravenou implementaci prostřednictvím:
+Kapitola klade důraz na implementaci připravenou pro produkční prostředí prostřednictvím:
 
-- **Mistrovství v optimalizaci**: Pokročilé techniky kvantizace, optimalizace inferencí a správy zdrojů
-- **Monitoring výkonu**: Komplexní sběr metrik, systémy upozornění a analýza výkonu
-- **Implementace bezpečnosti**: Bezpečnostní opatření na podnikové úrovni, ochrana soukromí a rámce pro dodržování předpisů
-- **Plánování škálovatelnosti**: Horizontální a vertikální strategie škálování pro rostoucí výpočetní nároky
+- **Zvládnutí optimalizace**: Pokročilých technik kvantizace, optimalizace inference a správy prostředků
+- **Monitorování výkonu**: Komplexního sběru metrik, výstražných systémů a analytiky výkonu
+- **Implementace zabezpečení**: Bezpečnostních opatření na podnikové úrovni, ochrany soukromí a rámců zajišťujících soulad s předpisy
+- **Plánování škálovatelnosti**: Strategií horizontálního i vertikálního škálování s ohledem na rostoucí výpočetní nároky
 
-Tato úvodní kapitola slouží jako nezbytný předpoklad pro pokročilé strategie nasazení SLM, poskytující jak teoretické porozumění, tak praktické schopnosti nezbytné pro úspěšnou implementaci. Komplexní pokrytí zajišťuje, že čtenáři jsou dobře vybaveni k informovanému rozhodování o architektuře a implementaci robustních, efektivních AI řešení, která splňují jejich specifické organizační požadavky a zároveň se připravují na budoucí technologický vývoj.
+Tato základní kapitola je nezbytným předpokladem pro pokročilé strategie nasazení SLM a poskytuje teoretické znalosti i praktické schopnosti potřebné k úspěšné implementaci. Komplexní výklad zajišťuje, že čtenáři budou dobře připraveni činit informovaná rozhodnutí o architektuře a implementovat robustní a efektivní řešení AI, která splňují konkrétní požadavky jejich organizace a zároveň jim umožní připravit se na budoucí technologický vývoj.
 
-Kapitola překonává propast mezi špičkovým AI výzkumem a praktickými realitami nasazení, zdůrazňujíc, že moderní SLM architektury mohou poskytovat výjimečný výkon při zachování provozní efektivity, nákladové efektivnosti a environmentální udržitelnosti.
+Kapitola propojuje špičkový výzkum AI s praktickou realitou jejího nasazení a zdůrazňuje, že moderní architektury SLM mohou nabídnout výjimečný výkon a zároveň zůstat provozně efektivní, nákladově úsporné a šetrné k životnímu prostředí.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

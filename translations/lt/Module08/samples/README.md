@@ -1,47 +1,54 @@
-# 08 modulio pavyzdžiai: Foundry vietinio kūrimo vadovas
+# 08 modulis. „Foundry Local“ pavyzdžiai: kūrimo vadovas
 
 ## Apžvalga
 
-Ši išsami kolekcija demonstruoja tiek **Foundry vietinio SDK**, tiek **komandų eilutės** metodus, skirtus kurti gamybai paruoštas AI programas. Kiekvienas pavyzdys atskleidžia skirtingus kraštinių AI kūrimo aspektus – nuo paprastos REST integracijos iki pažangių daugiaveiksnių sistemų.
+Šiame išsamiame rinkinyje pateikiami ir **„Foundry Local“ SDK** ir **komandinės eilutės** metodai, skirti kurti gamybai paruoštas DI programas. Kiekviename pavyzdyje parodomi skirtingi DI kūrimo kraštiniuose įrenginiuose aspektai – nuo bazinės REST integracijos iki pažangių kelių agentų sistemų.
 
-## Kūrimo metodas: SDK vs komandų eilutės
+„Python“ pavyzdžiuose naudojamas „Foundry Local“ „Python“ SDK 2.5.0. Jie inicijuoja
+`FoundryLocalManager`, aiškiai atsisiunčia/katalogo modelį, jį įkelia ir paleidžia
+pasirenkamą HTTP paslaugą bei naudoja `manager.urls[0]` su „OpenAI“ suderinamoms užklausoms.
+Išoriniai klientai gali naudoti galinį punktą, kurį nurodo `foundry server status`.
 
-### Naudokite Foundry vietinį SDK, kai:
+## Kūrimo metodas: SDK ar komandinės eilutės komandos
 
-- **Programinė kontrolė**: Reikia visiškos kontrolės agento gyvavimo ciklui, vertinimui ar diegimo procesams
-- **Individualūs įrankiai**: Automatizacijos kūrimas aplink Foundry Local (CI/CD integracija, daugiaveiksnių agentų orkestracija)
-- **Detalus priėjimas**: Reikia išsamios agento metaduomenų, versijų ar vertinimo vykdyklės kontrolės
-- **Python integracija**: Dirbate Python aplinkoje arba įterpiate Foundry logiką į platesnes programas
-- **Įmonės darbo procesai**: Moduliniai darbo procesai ir atkartojamos vertinimo sistemos, suderintos su Microsoft referencinėmis architektūromis
+### Naudokite „Foundry Local“ SDK, kai:
 
-### Naudokite komandų eilutę, kai:
+- **Programinis valdymas**: reikia visiškai valdyti agento gyvavimo ciklą, vertinimą ar diegimo darbo eigas
+- **Individualūs įrankiai**: kuriate automatizavimą aplink „Foundry Local“ (CI//CD integraciją, kelių agentų orkestravimą)
+- **Išsami prieigos kontrolė**: reikia išsamios agento metaduomenų, versijų ar vertinimo vykdiklio valdymo kontrolės
+- **„Python“ integracija**: dirbate aplinkose, kuriose daug naudojama „Python“, arba įtraukiate „Foundry“ logiką į platesnes programas
+- **Įmonės darbo eigos**: kuriate modulines darbo eigas ir atkuriamus vertinimo procesus, suderintus su „Microsoft“ etaloninėmis architektūromis
 
-- **Greitas testavimas**: Atliekate greitą vietinį testavimą, rankinį agentų paleidimą ar nustatymų patikrinimą
-- **Komandų eilutės paprastumas**: Reikia paprastų CLI operacijų agentų paleidimui/sustabdymui, žurnalų tikrinimui ar pagrindiniams vertinimams
-- **Lengva automatizacija**: Skriptų kūrimas paprastai automatizacijai be pilno SDK integracijos poreikio
-- **Greitas iteravimas**: Derinimo ir kūrimo ciklai, ypač ribotose aplinkose ar išteklių grupės lygio diegimuose
-- **Nustatymas ir patikrinimas**: Pradinė aplinkos konfigūracija ir greiti patikrinimo uždaviniai
+### Naudokite komandinės eilutės komandas, kai:
 
-## Geriausia praktika ir rekomenduojamas darbo procesas
+- **Greitas testavimas**: atliekate greitus vietinius bandymus, rankiniu būdu paleidžiate agentus arba tikrinate sąranką
+- **Paprastas CLI naudojimas**: reikia paprastų CLI operacijų agentams paleisti/ir sustabdyti, žurnalams tikrinti ar baziniams vertinimams atlikti
+- **Paprastas automatizavimas**: kuriate paprastus automatizavimo scenarijus, kuriems nereikia visavertės SDK integracijos
+- **Greita iteracija**: derinate ir kuriate, ypač ribotų išteklių aplinkose arba diegdami išteklių grupės lygmeniu
+- **Sąranka ir tikrinimas**: pradinis aplinkos konfigūravimas ir greitos patikros
 
-Remiantis agento gyvavimo ciklo valdymu, priklausomybių stebėjimu ir minimalios privilegijos atkartojamumo principais:
+## Geriausia praktika ir rekomenduojama darbo eiga
 
-### 1 etapas: Pagrindai ir nustatymas
-1. **Pradėkite nuo komandų eilutės** pradiniam nustatymui ir greitam patikrinimui
-2. **Patikrinkite aplinką** naudodami CLI įrankius ir pagrindinį modelio diegimą
-3. **Testuokite ryšį** su paprastais REST užklausomis ir sveikatos patikrinimais
+Remiantis agentų gyvavimo ciklo valdymo, priklausomybių sekimo ir mažiausių privilegijų principu pagrįsto atkuriamumo principais:
 
-### 2 etapas: Kūrimas ir integracija
-1. **Pereikite prie SDK** siekiant mastelio ir atsekamų darbo procesų
-2. **Įgyvendinkite programinę kontrolę** sudėtingoms agentų sąveikoms
-3. **Kurkite individualius įrankius** bendruomenei skirtoms šablonams ir Azure OpenAI integracijai
+### 1 etapas: pagrindai ir sąranka
+1. **Pradėkite nuo komandų eilutės komandų** pradinei sąrankai ir greitam patikrinimui
+2. **Patikrinkite aplinką** naudodami CLI įrankius ir atlikdami bazinį modelio diegimą
+3. **Patikrinkite ryšį** atlikdami paprastas REST užklausas ir būklės patikras
 
-### 3 etapas: Gamyba ir mastelis
-1. **Hibridinis metodas** derinant CLI operacijoms ir SDK programų logikai
-2. **Įmonės integracija** su stebėjimu, žurnalų tvarkymu ir diegimo procesais
-3. **Bendruomenės indėlis** per pakartotinai naudojamus šablonus ir geriausią praktiką
+### 2 etapas: kūrimas ir integravimas
+1. **Pereikite prie SDK** kad darbo eigos būtų plečiamos ir atsekamos
+2. **Įgyvendinkite programinį valdymą** sudėtingoms agentų sąveikoms
+3. **Kurkite individualius įrankius** bendruomenės šablonams ir „Azure OpenAI“ integracijai
+
+### 3 etapas: gamyba ir mastelio didinimas
+1. **Hibridinis metodas** derinant CLI operacijoms ir SDK programos logikai
+2. **Įmonės integracija** su stebėsena, registravimu ir diegimo procesais
+3. **Bendruomenės indėlis** dalijantis pakartotinai naudojamais šablonais ir geriausia praktika
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

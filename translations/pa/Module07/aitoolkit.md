@@ -10,7 +10,7 @@
 
 ## ਓਵਰਵਿਊ
 
-ਵਿਜ਼ੂਅਲ ਸਟੂਡੀਓ ਕੋਡ ਲਈ ਏਆਈ ਟੂਲਕਿਟ ਇੱਕ ਸ਼ਕਤੀਸ਼ਾਲੀ ਐਕਸਟੇਂਸ਼ਨ ਹੈ ਜੋ ਏਜੈਂਟ ਵਿਕਾਸ ਅਤੇ ਏਆਈ ਐਪਲੀਕੇਸ਼ਨ ਸਿਰਜਣਾ ਨੂੰ ਸੁਚੱਜਾ ਬਣਾਉਂਦਾ ਹੈ। ਇਹ ਟੂਲਕਿਟ ਵਿਆਪਕ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਜਿਵੇਂ ਕਿ ਅੰਥਰੋਪਿਕ, ਓਪਨਏਆਈ, GitHub, ਗੂਗਲ ਸਹਿਤ ਕਈ ਸਪਲਾਇਰਾਂ ਤੋਂ ਏਆਈ ਮਾਡਲਾਂ ਦੀ ਖੋਜ, ਮੂਲਾਂਕਣ ਅਤੇ ਤੈਯਾਰ ਕਰਨ ਲਈ—ਸਥਾਨਕ ਮਾਡਲ ਚਲਾਉਣ ਲਈ ONNX ਅਤੇ ਓਲਾਮਾ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+AI Toolkit for Visual Studio Code ਇੱਕ ਸ਼ਕਤੀਸ਼ਾਲੀ ਐਕਸਟੈਂਸ਼ਨ ਹੈ ਜੋ ਏਜੰਟ ਵਿਕਾਸ ਅਤੇ AI ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਉਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਸੁਚਾਰੂ ਬਣਾਉਂਦੀ ਹੈ। ਇਹ ਟੂਲਕਿੱਟ Microsoft Foundry Models, Anthropic, OpenAI ਅਤੇ Google ਵਰਗੇ ਪ੍ਰਦਾਤਾਵਾਂ ਦੇ AI ਮਾਡਲਾਂ ਦੀ ਪੜਚੋਲ, ਮੁਲਾਂਕਣ ਅਤੇ ਤੈਨਾਤੀ ਲਈ ਵਿਆਪਕ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ, ਨਾਲ ਹੀ ONNX ਅਤੇ Ollama ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਮਾਡਲ ਚਲਾਉਣ ਦਾ ਸਮਰਥਨ ਕਰਦੀ ਹੈ।
 
 ਜੋ ਕਹਾਣੀ ਨੂੰ ਵਿਜ਼ੂਅਲ ਸਟੂਡੀਓ ਕੋਡ ਲਈ ਏਆਈ ਟੂਲਕਿਟ ਨਾਲ ਵਿਲੱਖਣ ਬਣਾਉਂਦਾ ਹੈ, ਉਹ ਹੈ ਪੂਰੇ ਏਆਈ ਵਿਕਾਸ ਜ਼ਿੰਦਗੀ ਚੱਕਰ ਲਈ ਇਸ ਦਾ ਸਮਾਗਮਕ ਤਰੀਕਾ। ਪਰੰਪਰਾਗਤ ਏਆਈ ਵਿਕਾਸ ਸੰਦਾਂ ਦੇ ਮੁਕਾਬਲੇ ਜਿਹੜੇ ਕੇਵਲ ਇਕ ਪੱਖ ਵੱਲ ਧਿਆਨ ਕੇਂਦ੍ਰਿਤ ਕਰਦੇ ਹਨ, ਏਆਈ ਟੂਲਕਿਟ ਇੱਕ ਇਕੱਠੇ ਹੋਏ ਮਾਹੌਲ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ ਜੋ ਮਾਡਲ ਖੋਜ, ਤਜਰਬਾ, ਏਜੈਂਟ ਵਿਕਾਸ, ਮੂਲਾਂਕਣ ਅਤੇ ਸ਼ੁਰੂਆਤੀ ਨੂੰ VS ਕੋਡ ਦੇ ਜਾਣੂ ਮਾਹੌਲ ਵਿੱਚ ਕਵਰ ਕਰਦਾ ਹੈ।
 
@@ -53,10 +53,10 @@
 ## ਏਜ ਏਆਈ ਵਿਕਾਸ ਲਈ ਮੁੱਖ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
 
 ### 1. ਮਾਡਲ ਕੈਟਲਾਗ ਅਤੇ ਖੋਜ
-- **ਅਨੇਕ ਸਪਲਾਇਰ ਸਹਾਇਤਾ**: Anthropic, OpenAI, GitHub, Google ਅਤੇ ਹੋਰ ਸਪਲਾਇਰਾਂ ਤੋਂ ਏਆਈ ਮਾਡਲਾਂ ਨੂੰ ਵੇਖੋ ਅਤੇ ਪ੍ਰਾਪਤ ਕਰੋ
-- **ਸਥਾਨਕ ਮਾਡਲ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ਏਜ ਡਿਪਲੋਇਮੈਂਟ ਲਈ ONNX ਅਤੇ ਓਲਾਮਾ ਮਾਡਲਾਂ ਦੀ ਸਾਦੀ ਖੋਜ
-- **GitHub ਮਾਡਲ**: GitHub ਦੇ ਮਾਡਲ ਹੋਸਟਿੰਗ ਨਾਲ ਸਿੱਧਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲਈ
-- **ਮਾਡਲ ਤੁਲਨਾ**: ਮਾਡਲਾਂ ਨੂੰ ਪਾਸ-ਪਾਸੇ ਤੁਲਨਾ ਕਰਕੇ ਏਜ ਡਿਵਾਇਸ ਸੀਮਾਵਾਂ ਲਈ ਉਚਿਤ ਸੰਤੁਲਨ ਲੱਭੋ
+- **ਬਹੁ-ਪ੍ਰਦਾਤਾ ਸਹਾਇਤਾ**: Microsoft Foundry Models, Anthropic, OpenAI, Google ਅਤੇ ਹੋਰ ਪ੍ਰਦਾਤਾਵਾਂ ਦੇ AI ਮਾਡਲਾਂ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਅਤੇ ਉਹਨਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋ
+- **ਸਥਾਨਕ ਮਾਡਲ ਏਕੀਕਰਨ**: ਐਜ ਡਿਪਲੌਇਮੈਂਟ ਲਈ ONNX ਅਤੇ Ollama ਮਾਡਲਾਂ ਦੀ ਖੋਜ ਨੂੰ ਸਰਲ ਬਣਾਉਣਾ
+- **Microsoft Foundry Models**: Foundry ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ ਅਤੇ API ਕੁੰਜੀ ਜਾਂ Microsoft Entra ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡਿਪਲੌਇ ਕੀਤੇ ਮਾਡਲਾਂ ਨਾਲ ਕਨੈਕਟ ਕਰੋ
+- **ਮਾਡਲ ਤੁਲਨਾ**: ਐਜ ਡਿਵਾਈਸ ਦੀਆਂ ਸੀਮਾਵਾਂ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਸੰਤੁਲਨ ਲੱਭਣ ਵਾਸਤੇ ਮਾਡਲਾਂ ਦੀ ਨਾਲ-ਨਾਲ ਤੁਲਨਾ ਕਰੋ
 
 ### 2. ਇੰਟਰਐਕਟਿਵ ਖੇਡ ਮੈਦਾਨ
 - **ਇੰਟਰਐਕਟਿਵ ਟੈਸਟਿੰਗ ਮਾਹੌਲ**: ਨਿਯੰਤ੍ਰਿਤ ਮਾਹੌਲ ਵਿੱਚ ਮਾਡਲ ਸਮਰੱਥਾਵਾਂ ਨਾਲ ਤੁਰੰਤ ਤਜਰਬਾ
@@ -190,11 +190,11 @@
 - **ਹਾਰਡਵੇਅਰ ਤੇਜ਼ ਕਰਨ ਵਾਲੇ ਸੰਦ**: CUDA, OpenVINO ਜਾਂ ਪਲੇਟਫਾਰਮ ਖ਼ਾਸ ਐਕਸਲੇਟਰ
 
 ### ਸ਼ੁਰੂਆਤੀ ਸੰਰਚਨਾ
-1. **ਐਕਸਟੈਂਸ਼ਨ ਐਕਟੀਵੇਸ਼ਨ**: VS ਕੋਡ ਖੋਲ੍ਹੋ ਅਤੇ ਐਕਟੀਵਿਟੀ ਬਾਰ ਵਿੱਚ AI Toolkit ਦੇ ਪ੍ਰਗਟ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
-2. **ਮਾਡਲ ਸਪਲਾਇਰ ਸੰਰਚਨਾ**: GitHub, OpenAI, Anthropic ਜਾਂ ਹੋਰ ਮਾਡਲ ਸਪਲਾਇਰਾਂ ਦੀ ਪ੍ਰਾਪਤੀ ਸੰਰਚਿਤ ਕਰੋ
-3. **ਸਥਾਨਕ ਮਾਹੌਲ**: Python ਮਾਹੌਲ ਸੈੱਟ ਕਰੋ ਅਤੇ ਜਰੂਰੀ ਪੈਕੇਜਾਂ ਇੰਸਟਾਲ ਕਰੋ
-4. **ਹਾਰਡਵੇਅਰ ਤੇਜ਼ੀ**: ਜੇ ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ GPU/NPU ਤੇਜ਼ੀ ਸੰਰਚਿਤ ਕਰੋ
-5. **MCP ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ਜੇ ਲੋੜ ਹੋਏ ਤਾਂ ਮਾਡਲ ਸੰਦਰਭ ਪ੍ਰੋਟੋਕੋਲ ਸਰਵਰ ਸੈੱਟਅਪ ਕਰੋ
+1. **ਐਕਸਟੈਂਸ਼ਨ ਸਰਗਰਮੀ**: VS Code ਖੋਲ੍ਹੋ ਅਤੇ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ AI Toolkit ਐਕਟੀਵਿਟੀ ਬਾਰ ਵਿੱਚ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ
+2. **ਮਾਡਲ ਪ੍ਰਦਾਤਾ ਸੈੱਟਅੱਪ**: Microsoft Foundry Models, OpenAI, Anthropic ਜਾਂ ਹੋਰ ਮਾਡਲ ਪ੍ਰਦਾਤਾਵਾਂ ਤੱਕ ਪਹੁੰਚ ਕੌਂਫਿਗਰ ਕਰੋ
+3. **ਸਥਾਨਕ ਵਾਤਾਵਰਣ**: Python ਵਾਤਾਵਰਣ ਸੈੱਟ ਅੱਪ ਕਰੋ ਅਤੇ ਲੋੜੀਂਦੇ ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰੋ
+4. **ਹਾਰਡਵੇਅਰ ਐਕਸੇਲੇਰੇਸ਼ਨ**: GPU ਕੌਂਫਿਗਰ ਕਰੋ/ਜੇ ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ NPU ਐਕਸੇਲੇਰੇਸ਼ਨ
+5. **MCP ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ਜੇ ਲੋੜ ਹੋਵੇ ਤਾਂ Model Context Protocol ਸਰਵਰ ਸੈੱਟ ਅੱਪ ਕਰੋ
 
 ### ਪਹਿਲੀ ਵਾਰੀ ਸੈਟਅਪ ਚੈੱਕਲਿਸਟ
 - [ ] ਏਆਈ ਟੂਲਕਿਟ ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕੀਤਾ ਅਤੇ ਐਕਟੀਵੇਟ ਕੀਤਾ
@@ -208,20 +208,58 @@
 
 ### ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ ਮਾਰਗਦਰਸ਼ਿਕਾ
 
-ਅਸੀਂ ਸਿਫ਼ਾਰਸ਼ ਕਰਦੇ ਹਾਂ ਕਿ ਸਭ ਤੋਂ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਅਨੁਭਵ ਲਈ GitHub ਦੁਆਰਾ ਹੋਸਟ ਕੀਤੇ ਗਏ ਮਾਡਲਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ:
+ਇਸ ਗਾਈਡ ਲਈ Microsoft Foundry Models ਸਿਫ਼ਾਰਸ਼ ਕੀਤਾ ਕਲਾਊਡ-ਮਾਡਲ ਵਿਕਲਪ ਹੈ। GitHub Models 30 ਜੁਲਾਈ, 2026 ਨੂੰ ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ, ਇਸ ਲਈ ਇਸਦਾ ਪਲੇਗ੍ਰਾਊਂਡ, ਕੈਟਾਲੌਗ ਅਤੇ ਇਨਫ਼ਰੈਂਸ API ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹਨ। ਇਸਦੀ ਬਜਾਏ Foundry ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ ਅਤੇ API ਕੁੰਜੀ ਜਾਂ Microsoft Entra ਪ੍ਰਮਾਣੀਕਰਨ ਵਰਤੋ।
 
-1. **ਇੰਸਟਾਲੇਸ਼ਨ**: ਆਪਣੇ ਡਿਵਾਇਸ ਲਈ AI Toolkit ਸੈੱਟ ਕਰਨ ਲਈ [ਇੰਸਟਾਲੇਸ਼ਨ ਮਾਰਗਦਰਸ਼ਿਕਾ](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) ਨੂੰ ਫੋਲੋ ਕਰੋ
-2. **ਮਾਡਲ ਖੋਜ**: ਐਕਸਟੈਂਸ਼ਨ ਟਰੀ ਵਿਉ ਤੋਂ, **CATALOG > Models** ਚੁਣੋ ਤਾਂ ਜੋ ਉਪਲਬਧ ਮਾਡਲਾਂ ਨੂੰ ਖੋਜ ਸਕੋ
-3. **GitHub ਮਾਡਲ**: ਬਿਹਤਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲਈ GitHub ਦੁਆਰਾ ਹੋਸਟ ਕੀਤੇ ਮਾਡਲਾਂ ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ
-4. **ਖੇਡ ਮੈਦਾਨ ਟੈਸਟਿੰਗ**: ਕਿਸੇ ਵੀ ਮਾਡਲ ਕਾਰਡ ਤੋਂ **Try in Playground** ਚੁਣੋ ਤਾਂ ਕਿ ਮਾਡਲ ਸਮਰੱਥਾਵਾਂ ਨਾਲ ਤਜਰਬਾ ਸ਼ੁਰੂ ਕੀਤਾ ਜਾ ਸਕੇ
+1. **ਸਥਾਪਨਾ**: ਹੇਠਾਂ ਦਿੱਤੀ [ਸਥਾਪਨਾ ਗਾਈਡ](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) ਦੇ ਅਨੁਸਾਰ ਆਪਣੇ ਡਿਵਾਈਸ ਲਈ AI Toolkit ਸੈੱਟ ਅੱਪ ਕਰੋ
+2. **ਮਾਡਲ ਖੋਜ**: ਐਕਸਟੈਂਸ਼ਨ ਟ੍ਰੀ ਵਿਊ ਤੋਂ, ਚੁਣੋ **ਕੈਟਾਲਾਗ > ਮਾਡਲ** ਉਪਲਬਧ ਮਾਡਲਾਂ ਦੀ ਪੜਚੋਲ ਕਰਨ ਲਈ
+3. **Foundry ਨਾਲ ਕਨੈਕਟ ਕਰੋ**: ਚੈਟ ਵਿਊ ਵਿੱਚ, ਚੁਣੋ **ਭਾਸ਼ਾ ਮਾਡਲਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ**, ਚੁਣੋ **ਮਾਡਲ ਸ਼ਾਮਲ ਕਰੋ** > **Azure**, ਅਤੇ ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ ਵਿੱਚ ਦੱਸੇ ਅਨੁਸਾਰ Foundry ਪ੍ਰੋਜੈਕਟ ਦਾ ਐਂਡਪੌਇੰਟ ਅਤੇ API ਕੁੰਜੀ ਦਰਜ ਕਰੋ।
+4. **ਪਲੇਗ੍ਰਾਊਂਡ ਜਾਂਚ**: ਕਿਸੇ ਵੀ ਮਾਡਲ ਕਾਰਡ ਤੋਂ, ਚੁਣੋ **ਪਲੇਗ੍ਰਾਊਂਡ ਵਿੱਚ ਅਜ਼ਮਾਓ** ਮਾਡਲ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਨਾਲ ਪ੍ਰਯੋਗ ਕਰਨਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ
+
+ਇੱਕ ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ ਦਾ ਰੂਪ ਇਹ ਹੁੰਦਾ ਹੈ `https://<resource>.services.ai.azure.com/api/projects/<project>` ਅਤੇ ਇਸਨੂੰ Foundry ਪ੍ਰੋਜੈਕਟ SDK ਨਾਲ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ, OpenAI SDK ਕਨੈਕਟ ਕਰਦਾ ਹੈ `https://<resource>.openai.azure.com/openai/v1/`.
+
+ਉਦਾਹਰਨ ਲਈ, Foundry ਪ੍ਰੋਜੈਕਟ SDK Microsoft Entra ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦਾ ਹੈ:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+OpenAI SDK ਨੂੰ ਸਿੱਧੇ ਤੌਰ 'ਤੇ ਵਰਤਣ ਵਾਲੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ, ਸੈੱਟ ਕਰੋ `model` ਨੂੰ ਡਿਪਲਾਇਮੈਂਟ ਨਾਮ ਵਜੋਂ। ਸੈੱਟ ਕਰੋ `AZURE_INFERENCE_CREDENTIAL` ਨੂੰ Foundry API ਕੁੰਜੀ ਵਜੋਂ, ਜਾਂ ਇਸ ਦੀ ਬਜਾਏ Microsoft Entra ਟੋਕਨ ਪ੍ਰਦਾਤਾ ਵਰਤੋ।
+
+**ਤੈਨਾਤੀ ਸਮੀਖਿਆ ਨੀਤੀ:** ਇਸ ਸਮੀਖਿਆ ਲਈ 12 ਦਸੰਬਰ 2026 ਤੋਂ ਘੱਟੋ-ਘੱਟ ਅੱਠ ਮਹੀਨਿਆਂ ਦੀ ਬਾਕੀ ਮਿਆਦ ਲਾਜ਼ਮੀ ਹੈ। ਸਿਰਫ਼ ਇੱਕ ਸਹੀ GA Microsoft Foundry ਮਾਡਲ/ਸੰਸਕਰਣ/ਪੇਸ਼ਕਸ਼/ਖੇਤਰ ਨੂੰ ਤੈਨਾਤ ਕਰੋ, ਜਦੋਂ ਅਧਿਕਾਰਤ ਜੀਵਨ-ਚੱਕਰ ਦੇ ਸਬੂਤ ਦਿਖਾਉਂਦੇ ਹੋਣ ਕਿ ਇਸਨੂੰ 12 ਅਗਸਤ 2027 ਤੋਂ ਪਹਿਲਾਂ ਬੰਦ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ। ਮੌਜੂਦਾ [Microsoft Foundry ਮਾਡਲ ਰਿਟਾਇਰਮੈਂਟ ਸਮਾਂ-ਸਾਰਣੀ](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) ਅਤੇ [ਖੇਤਰ ਦੀ ਉਪਲਬਧਤਾ](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)ਦੀ ਜਾਂਚ ਕਰੋ। ਕਟਆਫ਼ ਤੋਂ ਬਾਅਦ ਦੀ ਰਿਟਾਇਰਮੈਂਟ ਮਿਤੀ ਇਹ ਸਾਬਤ ਨਹੀਂ ਕਰਦੀ ਕਿ ਬੰਦ ਕਰਨ ਦੀ ਮਿਤੀ ਵੀ ਉਸ ਤੋਂ ਬਾਅਦ ਹੋਵੇਗੀ। ਜੇ ਸਰੋਤ ਲੋੜੀਂਦੀ ਬਾਕੀ ਮਿਆਦ ਦਾ ਸਬੂਤ ਨਹੀਂ ਦਿੰਦੇ, ਤਾਂ ਤੈਨਾਤੀ ਨੂੰ ਪਲੇਸਹੋਲਡਰ ਵਜੋਂ ਹੀ ਰੱਖੋ ਅਤੇ ਨਿਯਮਾਂ ਦੀ ਪਾਲਣਾ ਦਾ ਦਾਅਵਾ ਨਾ ਕਰੋ।
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+ਇਹ ਜਾਣੀ-ਪਛਾਣੀ OpenAI SDK ਵਰਕਫ਼ਲੋ ਨੂੰ ਕਾਇਮ ਰੱਖਦਾ ਹੈ: ਰਿਸੋਰਸ ਐਂਡਪੌਇੰਟ Foundry ਰਿਸੋਰਸ ਦੀ ਪਛਾਣ ਕਰਦਾ ਹੈ, ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਕੁੰਜੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ `model` ਡਿਪਲੋਇਮੈਂਟ ਦਾ ਨਾਮ ਦਿੰਦਾ ਹੈ। ਮਾਈਗ੍ਰੇਸ਼ਨ ਦੇ ਵੇਰਵਿਆਂ ਲਈ ਵੇਖੋ [GitHub Models ਤੋਂ Microsoft Foundry Models ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Microsoft Foundry SDK ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), ਅਤੇ [OpenAI SDK ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### ਕਦਮ-ਦਰ-কਦਮ ਏਜ ਏਆਈ ਵਿਕਾਸ
 
 #### ਕਦਮ 1: ਮਾਡਲ ਖੋਜ ਅਤੇ ਚੋਣ
-1. VS ਕੋਡ ਦੀ ਐਕਟੀਵਿਟੀ ਬਾਰ ਵਿੱਚ AI Toolkit ਵਿਊ ਖੋਲ੍ਹੋ
-2. ਮਾਡਲ ਕੈਟਲਾਗ ਵਿੱਚ ਵੱਡੇ ਪੱਧਰ 'ਤੇ ਖੋਜ ਕਰੋ ਜੋ ਖੇਤਰ ਡਿਪਲੋਇਮੈਂਟ ਲਈ ਮਾੜਾ ਹੈ
-3. ਆਪਣੀਆਂ ਖੇਤਰ ਲੋੜਾਂ ਦੇ ਅਨੁਸਾਰ ਸਪਲਾਇਰ (GitHub, ONNX, Ollama) ਨਾਲ ਛਾਂਟੀ ਕਰੋ
-4. ਤੁਰੰਤ ਟੈਸਟਿੰਗ ਲਈ **Try in Playground** ਵਰਤੋਂ
+1. VS Code Activity Bar ਵਿੱਚ AI Toolkit ਵਿਊ ਖੋਲ੍ਹੋ
+2. Edge ਤੈਨਾਤੀ ਲਈ ਢੁਕਵੇਂ ਮਾਡਲਾਂ ਵਾਸਤੇ Model Catalog ਵੇਖੋ
+3. ਪ੍ਰਦਾਤਾ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ (Microsoft Foundry Models, ONNX, Ollama) ਤੁਹਾਡੀਆਂ Edge ਲੋੜਾਂ ਦੇ ਆਧਾਰ ’ਤੇ
+4. ਵਰਤੋ **Playground ਵਿੱਚ ਅਜ਼ਮਾਓ** ਮਾਡਲ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਨੂੰ ਤੁਰੰਤ ਪਰਖਣ ਲਈ
 
 #### ਕਦਮ 2: ਏਜੈਂਟ ਵਿਕਾਸ
 1. ਖੇਤਰ-ਅਨੁਕੂਲਿਤ ਏਆਈ ਏਜੈਂਟ ਬਣਾਉਣ ਲਈ **ਪ੍ਰੋੰਪਟ (ਏਜੈਂਟ) ਬਿਲਡਰ** ਦੀ ਵਰਤੋਂ ਕਰੋ
@@ -259,10 +297,11 @@
 ਦਸਤਾਵੇਜ਼ੀ: ਹਦਾਇਤਾਂ ਅਤੇ ਟਿਊਟੋਰਿਅਲ, ਜੋ ਉਪਭੋਗਤਾਵਾਂ ਨੂੰ AI ਟੂਲਕਿੱਟ ਖਾਸਿਯਤਾਂ ਸਮਝਣ ਅਤੇ ਵਰਤਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।
 ਜ਼ਰੂਰੀ ਸ਼ਰਤਾਂ
 
-- ਵਿਜ਼ੁਅਲ ਸਟੂਡੀਓ ਕੋਡ
-- ਵਿਜ਼ੁਅਲ ਸਟੂਡੀਓ ਕੋਡ ਲਈ AI ਟੂਲਕਿੱਟ
-- ਗਿਟਹੱਬ ਫਾਈਨ-ਗ੍ਰੇਨਡ ਨਿੱਜੀ ਐਕਸੈਸ ਟੋਕਨ (PAT)
-- ਫਾਊਂਡਰੀ ਲੋਕਲ
+- Visual Studio Code
+- Visual Studio Code ਲਈ AI Toolkit
+- Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ
+- Foundry API ਕੁੰਜੀ ਜਾਂ Microsoft Entra ਪ੍ਰਮਾਣੀਕਰਨ
+- Foundry Local
 
 ## ਐਜ AI ਵਿਕਾਸ ਲਈ ਸ੍ਰੇਸ਼ਠ ਅਭਿਆਸ
 
@@ -359,10 +398,15 @@
 ## ਸਰੋਤ ਅਤੇ ਅਗਲੇ ਕਦਮ
 
 ### ਅਧਿਕਾਰਿਕ ਦਸਤਾਵੇਜ਼ੀ
-- [AI ਟੂਲਕਿੱਟ ਵਿਕਾਸਕਾਰ ਦਸਤਾਵੇਜ਼ੀ](https://aka.ms/AIToolkit/doc)
-- [ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਸੈਟਅੱਪ ਗਾਈਡ](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [VS ਕੋਡ ਇੰਟੈਲੀਜੈਂਟ ਐਪਸ ਦਸਤਾਵੇਜ਼ੀ](https://code.visualstudio.com/docs/intelligentapps)
-- [ਮਾਡਲ ਕਾਂਟੈਕਸਟ ਪ੍ਰੋਟੋਕਾਲ (MCP) ਦਸਤਾਵੇਜ਼ੀ](https://modelcontextprotocol.io/)
+- [AI Toolkit ਡਿਵੈਲਪਰ ਦਸਤਾਵੇਜ਼](https://aka.ms/AIToolkit/doc)
+- [ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਸੈੱਟਅੱਪ ਗਾਈਡ](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [VS Code ਇੰਟੈਲੀਜੈਂਟ ਐਪਸ ਦਸਤਾਵੇਜ਼](https://code.visualstudio.com/docs/intelligentapps)
+- [GitHub Models ਤੋਂ Microsoft Foundry Models ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models ਐਂਡਪੌਇੰਟ](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Microsoft Foundry ਮਾਡਲਾਂ ਦਾ ਰਿਟਾਇਰਮੈਂਟ ਸ਼ਡਿਊਲ](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Azure AI Inference SDK ਤੋਂ OpenAI SDK ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Microsoft Foundry SDK ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [ਮਾਡਲ ਕਾਂਟੈਕਸਟ ਪ੍ਰੋਟੋਕੋਲ (MCP) ਦਸਤਾਵੇਜ਼](https://modelcontextprotocol.io/)
 
 ### ਕਮੇਊਨਿਟੀ ਅਤੇ ਸਹਿਯੋਗ
 - [AI ਟੂਲਕਿੱਟ GitHub ਰਿਪੋਜਿਟਰੀ](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +434,7 @@
 
 ## ਨਤੀਜਾ
 
-ਵਿਜ਼ੁਅਲ ਸਟੂਡੀਓ ਕੋਡ ਲਈ AI ਟੂਲਕਿੱਟ ਆਧੁਨਿਕ AI ਵਿਕਾਸ ਲਈ ਇੱਕ ਸਮੱਗਰੀ ਪਲੇਟਫਾਰਮ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ, ਜੋ ਖ਼ਾਸ ਤੌਰ 'ਤੇ ਐਜ AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਮੁਹੱਈਆ ਕਰਾਈਆਂ ਸਾਧਾਰਾਂ ਨਾਲ ਏਜੰਟ ਵਿਕਾਸ ਦੀ ਸਮਰੱਥਾ ਦਿੰਦਾ ਹੈ। ਇਸ ਦੇ ਵਿਸਤ੍ਰਿਤ ਮਾਡਲ ਕੈਟਾਲਾਗ ਵਿੱਚ Anthropic, OpenAI, GitHub, ਅਤੇ Google ਵਰਗੇ ਪ੍ਰਦਾਤਾਵਾਂ ਦੀ ਸਹਾਇਤਾ ਹੈ, ਗੈਰ-ਆਨਲਾਈਨ ਚਲਾਓਣ ਲਈ ONNX ਅਤੇ Ollama ਦੇ ਸਥਾਨਕ ਐਕਜ਼ੀਕਿਊਸ਼ਨ ਨਾਲ ਮਿਲ ਕੇ, ਇਹ ਟੂਲਕਿੱਟ ਵੱਖ-ਵੱਖ ਐਜ ਡਿਪਲੋਇਮੈਂਟ ਸਥਿਤੀਆਂ ਲਈ ਲਚੀਲਾਪਣ ਦਿੰਦਾ ਹੈ।
+AI Toolkit for Visual Studio Code ਆਧੁਨਿਕ ਏਆਈ ਵਿਕਾਸ ਲਈ ਇੱਕ ਵਿਆਪਕ ਪਲੇਟਫਾਰਮ ਹੈ, ਜੋ ਏਜੰਟ ਵਿਕਾਸ ਦੀਆਂ ਸੁਚਾਰੂ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਅਤੇ Edge AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਖ਼ਾਸ ਤੌਰ ’ਤੇ ਲਾਭਦਾਇਕ ਹੈ। Microsoft Foundry Models, Anthropic, OpenAI ਅਤੇ Google ਵਰਗੇ ਪ੍ਰਦਾਤਾਵਾਂ ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲੀ ਇਸਦੀ ਮਾਡਲ ਕੈਟਾਲਾਗ ਦੇ ਨਾਲ, ONNX ਅਤੇ Ollama ਰਾਹੀਂ ਸਥਾਨਕ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਦੀ ਸਹੂਲਤ ਵੀ ਹੈ। ਇਹ ਟੂਲਕਿੱਟ ਵੱਖ-ਵੱਖ ਐਜ ਡਿਪਲੌਇਮੈਂਟ ਦ੍ਰਿਸ਼ਾਂ ਲਈ ਲੋੜੀਂਦੀ ਲਚਕਤਾ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।
 
 ਟੂਲਕਿੱਟ ਦੀ ਤਾਕਤ ਇਸ ਦੀ ਇੱਕਜੁਟ ਪਹੁੰਚ ਵਿੱਚ ਹੈ—ਪਲੇਗਰਾਊਂਡ ਵਿੱਚ ਮਾਡਲ ਖੋਜ ਅਤੇ ਪ੍ਰਯੋਗ ਤੋਂ ਲੈ ਕੇ ਪ੍ਰੰਪਟ ਬਿਲਡਰ ਨਾਲ ਸੁਗੰਧਿਤ ਏਜੰਟ ਵਿਕਾਸ ਤੱਕ, ਵਿਸਤ੍ਰਿਤ ਮੁਲਾਂਕਣ ਸਮਰੱਥਾਵਾਂ, ਅਤੇ ਸੀਧੇ MCP ਸੰਦ ਏਕੀਕਰਨ ਤੱਕ। ਐਜ AI ਵਿਕਾਸਕਾਰਾਂ ਲਈ, ਇਹ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਐਜ ਡਿਪਲੋਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ AI ਏਜੰਟਾਂ ਦਾ ਤੇਜ਼ ਪ੍ਰੋਟੋਟਾਈਪਿੰਗ ਅਤੇ ਟੈਸਟਿੰਗ, ਤੇਜ਼ ਸੰਸ਼ੋਧਨ ਅਤੇ ਸਾਧਨ ਸੀਮਤ ਵਾਤਾਵਰਣ ਲਈ ਅਪਟਿਮਾਈਜੇਸ਼ਨ ਦੀ ਯੋਗਤਾ।
 

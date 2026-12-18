@@ -2,19 +2,19 @@
 
 ## 目次
 
-- [前提条件](../../../../Workshop/notebooks)
-- [初期設定](../../../../Workshop/notebooks)
-- [セッション04: モデル比較](../../../../Workshop/notebooks)
-- [セッション05: マルチエージェントオーケストレーター](../../../../Workshop/notebooks)
-- [セッション06: 意図ベースのモデルルーティング](../../../../Workshop/notebooks)
-- [環境変数](../../../../Workshop/notebooks)
-- [共通コマンド](../../../../Workshop/notebooks)
+- [前提条件](#prerequisites)
+- [初期設定](#initial-setup)
+- [セッション 04：モデルの比較](#session-04-model-comparison)
+- [セッション 05：マルチエージェントオーケストレーター](#session-05-multi-agent-orchestrator)
+- [セッション 06：インテントベースのモデルルーティング](#session-06-intent-based-model-routing)
+- [環境変数](#environment-variables)
+- [よく使うコマンド](#common-commands)
 
 ---
 
 ## 前提条件
 
-### 1. Foundry Localのインストール
+### 1. Foundry Local をインストールする
 
 **Windows:**
 ```bash
@@ -27,108 +27,108 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**インストール確認:**
+**インストールを確認する:**
 ```bash
 foundry --version
 ```
 
-### 2. Python依存関係のインストール
+### 2. Python の依存関係をインストールする
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-または個別にインストール:
+または個別にインストールします：
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
 ## 初期設定
 
-### Foundry Localサービスの開始
+### Foundry Local サービスを起動する
 
 **ノートブックを実行する前に必須:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
-期待される出力:
+期待される出力：
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### モデルのダウンロードとロード
+### モデルをダウンロードして読み込む
 
-ノートブックでは以下のモデルがデフォルトで使用されます:
+ノートブックでは、既定で次のモデルを使用します：
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### 設定確認
+### 設定を確認する
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## セッション04: モデル比較
+## セッション 04：モデルの比較
 
 ### 目的
-Small Language Models (SLM) と Large Language Models (LLM) の性能を比較します。
+小規模言語モデルのパフォーマンスを比較する (SLM) と大規模言語モデルのパフォーマンスを比較する (LLM).
 
 ### クイックセットアップ
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### ノートブックの実行
 
-1. **開く** `session04_model_compare.ipynb` をVS CodeまたはJupyterで
-2. **カーネルを再起動** (Kernel → Restart Kernel)
-3. **すべてのセルを順番に実行**
+1. <strong>開く</strong> `session04_model_compare.ipynb` を VS Code または Jupyter で
+2. <strong>カーネルを再起動</strong> (カーネル → カーネルを再起動)
+3. <strong>すべてのセルを実行</strong> 順番に
 
-### 主な設定
+### 主要な設定
 
-**デフォルトモデル:**
-- **SLM:** `phi-4-mini` (~4GB RAM、高速)
-- **LLM:** `qwen2.5-3b` (~3GB RAM、メモリ最適化)
+**既定のモデル:**
+- **SLM:** `phi-4-mini` (~4GB の RAM、高速)
+- **LLM:** `qwen2.5-1.5b` (~3GB の RAM、メモリ最適化)
 
-**環境変数 (オプション):**
+**環境変数 (任意):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### 期待される出力
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,7 +148,7 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### カスタマイズ
 
-**異なるモデルを使用:**
+**別のモデルを使用する:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
@@ -161,50 +161,50 @@ os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 
 ### 検証チェックリスト
 
-- [ ] セル12に正しいモデルが表示される (phi-4-mini, qwen2.5-3b)
-- [ ] セル12に正しいエンドポイントが表示される (ポート59959)
-- [ ] セル16の診断が成功する (✅ サービスが稼働中)
-- [ ] セル20の事前チェックが成功する (両モデルOK)
-- [ ] セル22の比較が遅延値とともに完了する
-- [ ] セル24の検証で 🎉 ALL CHECKS PASSED! が表示される
+- [ ] セル 12 に正しいモデルが表示される (phi-4-mini、qwen2.5-1.5b)
+- [ ] セル 12 に正しいエンドポイントが表示される (ポート <port>)
+- [ ] セル 16 の診断に合格する (✅ サービスが実行中)
+- [ ] セル 20 の実行前チェックに合格する (両方のモデルが正常)
+- [ ] セル 22 の比較がレイテンシ値とともに完了する
+- [ ] セル 24 の検証に「🎉 すべてのチェックに合格」と表示される!
 
 ### 所要時間
-- **初回実行:** 5-10分 (モデルダウンロードを含む)
-- **2回目以降:** 1-2分
+- **初回実行:** 5～10 分 (モデルのダウンロードを含む)
+- **2 回目以降の実行:** 1～2 分
 
 ---
 
-## セッション05: マルチエージェントオーケストレーター
+## セッション 05：マルチエージェントオーケストレーター
 
 ### 目的
-Foundry Local SDKを使用して、複数のエージェントが協力して洗練された出力を生成する方法を示します。
+Foundry Local SDK を使用したマルチエージェント連携を実演します。エージェントが協力して、より洗練された出力を作成します。
 
 ### クイックセットアップ
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### ノートブックの実行
 
-1. **開く** `session05_agents_orchestrator.ipynb`
-2. **カーネルを再起動**
-3. **すべてのセルを順番に実行**
+1. <strong>開く</strong> `session05_agents_orchestrator.ipynb`
+2. <strong>カーネルを再起動</strong>
+3. <strong>すべてのセルを実行</strong> 順番に
 
-### 主な設定
+### 主要な設定
 
-**デフォルト設定 (両エージェントに同じモデルを使用):**
+**既定の設定 (両方のエージェントで同じモデルを使用):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**高度な設定 (異なるモデルを使用):**
+**詳細設定 (異なるモデル):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### 拡張
 
-**エージェントを追加:**
+**エージェントを追加する:**
 ```python
 critic = Agent(
     name='Critic',
@@ -271,48 +271,48 @@ for q in test_questions:
 ```
 
 ### 所要時間
-- **初回実行:** 3-5分
-- **2回目以降:** 質問ごとに1-2分
+- **初回実行:** 3～5 分
+- **2 回目以降の実行:** 質問ごとに 1～2 分
 
 ---
 
-## セッション06: 意図ベースのモデルルーティング
+## セッション 06：インテントベースのモデルルーティング
 
 ### 目的
-検出された意図に基づいてプロンプトを専門モデルにインテリジェントにルーティングします。
+検出されたインテントに基づいて、プロンプトを専門モデルにインテリジェントにルーティングします。
 
 ### クイックセットアップ
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**注意:** セッション06は最大限の互換性を確保するためにCPUモデルをデフォルトとしています。
+**注:** セッション 06 では、互換性を最大限に高めるため、既定で CPU モデルを使用します。
 
 ### ノートブックの実行
 
-1. **開く** `session06_models_router.ipynb`
-2. **カーネルを再起動**
-3. **すべてのセルを順番に実行**
+1. <strong>開く</strong> `session06_models_router.ipynb`
+2. <strong>カーネルを再起動</strong>
+3. <strong>すべてのセルを実行</strong> 順番に
 
-### 主な設定
+### 主要な設定
 
-**デフォルトカタログ (CPUモデル):**
+**既定のカタログ (CPU モデル):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**代替 (GPUモデル):**
+**代替 (GPU モデル):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### 意図検出
+### インテント検出
 
-ルーターは正規表現パターンを使用して意図を検出します:
+ルーターは正規表現パターンを使用してインテントを検出します：
 
-| 意図 | パターン例 | ルーティング先 |
-|------|------------|----------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | その他すべて | phi-4-mini-cpu |
+| インテント | パターンの例 | ルーティング先 |
+|--------|-----------------|-----------|
+| `code` | 「refactor」、「implement function」 | phi-3.5-mini |
+| `classification` | 「categorize」、「classify this」 | qwen2.5-0.5b |
+| `summarize` | 「summarize」、「tl;dr」 | qwen3-0.6b |
+| `general` | その他すべて | qwen3-0.6b |
 
 ### 期待される出力
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### カスタマイズ
 
-**カスタム意図を追加:**
+**カスタムインテントを追加する:**
 ```python
 import re
 
@@ -365,32 +365,32 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**トークントラッキングを有効化:**
+**トークン追跡を有効にする:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### GPUモデルへの切り替え
+### GPU モデルに切り替える
 
-8GB以上のVRAMがある場合:
+VRAM が 8GB 以上ある場合：
 
-1. **セル#6**でCPUカタログをコメントアウト
-2. GPUカタログをアンコメント
-3. GPUモデルをロード:
+1. 「 **セル #6**, で CPU カタログをコメントアウトする
+2. GPU カタログのコメントアウトを解除する
+3. GPU モデルを読み込む：
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. カーネルを再起動し、ノートブックを再実行
+4. カーネルを再起動してノートブックを再実行する
 
 ### 所要時間
-- **初回実行:** 5-10分 (モデルロード)
-- **2回目以降:** テストごとに30-60秒
+- **初回実行:** 5～10 分 (モデルの読み込み)
+- **2 回目以降の実行:** テストごとに 30～60 秒
 
 ---
 
@@ -398,42 +398,42 @@ os.environ['SHOW_USAGE'] = '1'
 
 ### グローバル設定
 
-Jupyter/VS Codeを開始する前に設定:
+Jupyter を起動する前に設定する/VS Code：
 
 **Windows (コマンドプロンプト):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### ノートブック内設定
+### ノートブック内の設定
 
-任意のノートブックの開始時に設定:
+任意のノートブックの冒頭で設定します：
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,63 +447,64 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## 共通コマンド
+## よく使うコマンド
 
 ### サービス管理
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### モデル管理
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### エンドポイントテスト
+### エンドポイントのテスト
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -531,91 +532,94 @@ foundry device info
 
 ### ノートブックを開始する前に
 
-1. **サービスが稼働中か確認:**
+1. **サービスが実行中か確認する:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **モデルがロードされているか確認:**
+2. **モデルが読み込まれていることを確認する:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **ノートブックカーネルを再起動** 再実行する場合
-4. **すべての出力をクリア** クリーンな実行のため
+3. <strong>ノートブックのカーネルを再起動する</strong> 再実行する場合
+
+4. <strong>すべての出力を消去する</strong> クリーンな状態で実行するため
 
 ### リソース管理
 
-1. **デフォルトでCPUモデルを使用** 互換性のため
-2. **GPUモデルに切り替え** 8GB以上のVRAMがある場合のみ
-3. **他のGPUアプリケーションを閉じる** 実行前に
-4. **サービスを稼働状態に保つ** ノートブックセッション間で
-5. **リソース使用状況を監視** タスクマネージャー / nvidia-smiで
+1. **既定では CPU モデルを使用する** 互換性のため
+2. **GPU モデルに切り替える** VRAM が 8GB 以上ある場合のみ
+3. **他の GPU アプリケーションを終了する** 実行前に
+4. <strong>サービスを実行したままにする</strong> ノートブックのセッション間も
+5. <strong>リソース使用量を監視する</strong> タスクマネージャーで / nvidia-smi
 
 ### トラブルシューティング
 
-1. **まずサービスを確認** コードをデバッグする前に
-2. **カーネルを再起動** 古い設定が表示される場合
-3. **診断セルを再実行** 変更後
-4. **モデル名を確認** ロードされているものと一致するか
-5. **エンドポイントポートを確認** サービスステータスと一致するか
+1. <strong>まず必ずサービスを確認する</strong> コードのデバッグを始める前に
+2. <strong>カーネルを再起動する</strong> 古い設定が表示される場合
+3. <strong>診断セルを再実行する</strong> 変更を加えた後に
+4. <strong>モデル名を確認する</strong> 読み込まれているモデルと一致すること
+5. <strong>エンドポイントのポートを確認する</strong> サービスの状態と一致すること
 
 ---
 
-## クイックリファレンス: モデルエイリアス
+## クイックリファレンス：モデルのエイリアス
 
-### 一般的なモデル
+### よく使うモデル
 
-| エイリアス | サイズ | 最適用途 | RAM/VRAM | バリアント |
-|------------|--------|----------|----------|------------|
-| `phi-4-mini` | ~4B | 一般的なチャット、要約 | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | コード生成、リファクタリング | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | 一般的なタスク、効率的 | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | 高速、低リソース | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | 分類、最小リソース | 1-2GB | `-cpu`, `-cuda-gpu` |
+| エイリアス | サイズ | 最適な用途 | RAM/VRAM | バリエーション |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | 一般的なチャット、要約 | 4～6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | コード生成、リファクタリング | 3～5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | 一般的なタスク、効率性 | 3～4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | 高速、低リソース | 2～3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | 分類、最小限のリソース | 1～2GB | `-cpu`, `-cuda-gpu` |
 
-### バリアント命名
+### バリエーションの命名
 
-- **基本名** (例: `phi-4-mini`): ハードウェアに最適なバリアントを自動選択
-- **`-cpu`**: CPU最適化、どこでも動作
-- **`-cuda-gpu`**: NVIDIA GPU最適化、8GB以上のVRAMが必要
-- **`-npu`**: Qualcomm NPU最適化、NPUドライバーが必要
+- <strong>ベース名</strong> (例： `phi-4-mini`)：ハードウェアに最適なバリエーションを自動選択します
+- **`-cpu`**: CPU 最適化版。あらゆる環境で動作
+- **`-cuda-gpu`**: NVIDIA GPU 最適化版。VRAM が 8GB 以上必要
+- **`-npu`**: Qualcomm NPU 最適化版。NPU ドライバーが必要
 
-**推奨:** 基本名 (サフィックスなし) を使用し、Foundry Localに最適なバリアントを自動選択させる。
+**推奨:** ベース名を使用し (サフィックスを付けずに) Foundry Local に最適なバリエーションを自動選択させます。
 
 ---
 
-## 成功の指標
+## 成功の目安
 
-以下が確認できれば準備完了です:
+次の状態が確認できれば準備完了です：
 
-✅ `foundry service status` が "running" を表示  
-✅ `foundry model ls` が必要なモデルを表示  
-✅ サービスが正しいエンドポイントでアクセス可能  
-✅ ヘルスチェックが200 OKを返す  
-✅ ノートブック診断セルが成功  
-✅ 出力に接続エラーがない  
+✅ `foundry server status` に「running」と表示される
+✅ `foundry model list` に必要なモデルが表示される
+✅ 正しいエンドポイントでサービスにアクセスできる
+✅ ヘルスチェックが 200 OK を返す
+✅ ノートブックの診断セルに合格する
+✅ 出力に接続エラーがない
 
 ---
 
 ## ヘルプを得る
 
 ### ドキュメント
-- **メインリポジトリ**: https://github.com/microsoft/Foundry-Local
+- <strong>メインリポジトリ</strong>: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLIリファレンス**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **トラブルシューティング**: このディレクトリ内の `troubleshooting.md` を参照
+- **CLI リファレンス**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- <strong>トラブルシューティング</strong>: 参照先： `troubleshooting.md` このディレクトリ内
 
-### GitHub Issues
+### GitHub の問題
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**最終更新日:** 2025年10月8日  
+**最終更新日:** 2025年10月8日
 **バージョン:** ワークショップノートブック 2.0
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてお考えください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

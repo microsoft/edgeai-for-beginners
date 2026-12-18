@@ -1,85 +1,85 @@
 # Bab 07: Contoh EdgeAI
 
-Edge AI adalah perpaduan antara kecerdasan buatan dan komputasi edge, memungkinkan pemrosesan cerdas langsung pada perangkat tanpa bergantung pada konektivitas cloud. Bab ini membahas lima implementasi EdgeAI yang berbeda di berbagai platform dan kerangka kerja, menunjukkan fleksibilitas dan kekuatan menjalankan model AI di edge.
+Edge AI merupakan perpaduan kecerdasan buatan dengan komputasi edge, yang memungkinkan pemrosesan cerdas dilakukan langsung di perangkat tanpa bergantung pada konektivitas cloud. Bab ini membahas lima implementasi EdgeAI berbeda di berbagai platform dan kerangka kerja, serta menampilkan fleksibilitas dan kemampuan menjalankan model AI di edge.
 
 ## 1. EdgeAI di NVIDIA Jetson Orin Nano
 
-NVIDIA Jetson Orin Nano merupakan terobosan dalam komputasi AI edge yang terjangkau, memberikan performa AI hingga 67 TOPS dalam bentuk yang kecil seukuran kartu kredit. Platform AI edge yang kuat ini mendemokratisasi pengembangan AI generatif untuk para hobiis, pelajar, dan pengembang profesional.
+NVIDIA Jetson Orin Nano merupakan terobosan dalam komputasi AI edge yang mudah diakses, dengan performa AI hingga 67 TOPS dalam bentuk ringkas seukuran kartu kredit. Platform AI edge yang andal ini membuka akses pengembangan AI generatif bagi penghobi, pelajar, dan pengembang profesional.
 
 ### Fitur Utama
-- Memberikan performa AI hingga 67 TOPS—peningkatan 1,7X dibandingkan pendahulunya
-- 1024 CUDA core dan hingga 32 Tensor Core untuk pemrosesan AI
-- CPU Arm Cortex-A78AE v8.2 64-bit 6-core dengan frekuensi maksimum 1,5 GHz
-- Harga hanya $249, menyediakan platform yang paling terjangkau dan mudah diakses bagi pengembang, pelajar, dan pembuat
+- Menghadirkan performa AI hingga 67 TOPS—peningkatan 1,7 kali dibandingkan pendahulunya
+- 1024 inti CUDA dan hingga 32 inti Tensor untuk pemrosesan AI
+- CPU Arm Cortex-A78AE v8.2 64-bit 6 inti dengan frekuensi maksimum 1,5 GHz
+- Harganya hanya $249, memberikan platform paling terjangkau dan mudah diakses kepada pengembang, pelajar, dan perakit
 
 ### Aplikasi
-Jetson Orin Nano unggul dalam menjalankan model AI generatif modern termasuk vision transformers, model bahasa besar, dan model vision-language. Dirancang khusus untuk kasus penggunaan GenAI, kini Anda dapat menjalankan beberapa LLM di perangkat seukuran telapak tangan. Kasus penggunaan populer termasuk robotika berbasis AI, drone pintar, kamera cerdas, dan perangkat edge otonom.
+Jetson Orin Nano sangat andal untuk menjalankan model AI generatif modern, termasuk vision transformer, model bahasa besar, dan model visi-bahasa. Perangkat ini dirancang khusus untuk penggunaan GenAI, dan kini Anda dapat menjalankan beberapa LLM di perangkat genggam. Penggunaan populer mencakup robotika bertenaga AI, drone pintar, kamera cerdas, dan perangkat edge otonom.
 
-**Pelajari Lebih Lanjut**: [Superkomputer Jetson Orin Nano NVIDIA: Terobosan Baru di EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**Pelajari Lebih Lanjut**: [SuperComputer Jetson Orin Nano dari NVIDIA: Hal Besar Berikutnya dalam EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. EdgeAI di Aplikasi Mobile dengan .NET MAUI dan ONNX Runtime GenAI
+## 2. EdgeAI dalam Aplikasi Seluler dengan .NET MAUI dan ONNX Runtime GenAI
 
-Solusi ini menunjukkan cara mengintegrasikan AI Generatif dan Model Bahasa Besar (LLM) ke dalam aplikasi mobile lintas platform menggunakan .NET MAUI (Multi-platform App UI) dan ONNX Runtime GenAI. Pendekatan ini memungkinkan pengembang .NET membangun aplikasi mobile canggih berbasis AI yang berjalan secara native di perangkat Android dan iOS.
+Solusi ini menunjukkan cara mengintegrasikan AI Generatif dan Model Bahasa Besar (LLM) ke dalam aplikasi seluler lintas platform menggunakan .NET MAUI (Antarmuka Aplikasi Multiplatform) dan ONNX Runtime GenAI. Pendekatan ini memungkinkan pengembang .NET membuat aplikasi seluler canggih bertenaga AI yang berjalan secara native di perangkat Android dan iOS.
 
 ### Fitur Utama
-- Dibangun di atas kerangka kerja .NET MAUI, menyediakan satu basis kode untuk aplikasi Android dan iOS
-- Integrasi ONNX Runtime GenAI memungkinkan menjalankan model AI generatif langsung di perangkat mobile
-- Mendukung berbagai akselerator perangkat keras yang disesuaikan untuk perangkat mobile, termasuk CPU, GPU, dan prosesor AI khusus
-- Optimasi spesifik platform seperti CoreML untuk iOS dan NNAPI untuk Android melalui ONNX Runtime
-- Mengimplementasikan seluruh loop AI generatif termasuk pra dan pasca pemrosesan, inferensi, pemrosesan logits, pencarian dan sampling, serta manajemen cache KV
+- Dibangun dengan kerangka kerja .NET MAUI, menyediakan satu basis kode untuk aplikasi Android dan iOS
+- Integrasi ONNX Runtime GenAI memungkinkan model AI generatif dijalankan langsung di perangkat seluler
+- Mendukung berbagai akselerator perangkat keras yang disesuaikan untuk perangkat seluler, termasuk CPU, GPU, dan prosesor AI khusus seluler
+- Optimisasi khusus platform seperti CoreML untuk iOS dan NNAPI untuk Android melalui ONNX Runtime
+- Mengimplementasikan seluruh siklus AI generatif, termasuk prapemrosesan dan pascapemrosesan, inferensi, pemrosesan logits, pencarian dan pengambilan sampel, serta pengelolaan cache KV
 
 ### Manfaat Pengembangan
-Pendekatan .NET MAUI memungkinkan pengembang memanfaatkan keterampilan C# dan .NET yang sudah ada sambil membangun aplikasi AI lintas platform. Kerangka kerja ONNX Runtime GenAI mendukung berbagai arsitektur model termasuk Llama, Mistral, Phi, Gemma, dan lainnya. Kernel ARM64 yang dioptimalkan mempercepat perkalian matriks INT4 yang terkuantisasi, memastikan performa efisien pada perangkat keras mobile sambil mempertahankan pengalaman pengembangan .NET yang familiar.
+Pendekatan .NET MAUI memungkinkan pengembang memanfaatkan keterampilan C# dan .NET yang sudah mereka miliki saat membangun aplikasi AI lintas platform. Kerangka kerja ONNX Runtime GenAI mendukung berbagai arsitektur model, termasuk Llama, Mistral, Phi, Gemma, dan banyak lainnya. Kernel ARM64 yang dioptimalkan mempercepat perkalian matriks terkuantisasi INT4, sehingga kinerja pada perangkat keras seluler tetap efisien sekaligus mempertahankan pengalaman pengembangan .NET yang familier.
 
 ### Kasus Penggunaan
-Solusi ini ideal bagi pengembang yang ingin membangun aplikasi mobile berbasis AI menggunakan teknologi .NET, termasuk chatbot cerdas, aplikasi pengenalan gambar, alat penerjemahan bahasa, dan sistem rekomendasi yang dipersonalisasi yang berjalan sepenuhnya di perangkat untuk meningkatkan privasi dan kemampuan offline.
+Solusi ini ideal bagi pengembang yang ingin membuat aplikasi seluler bertenaga AI menggunakan teknologi .NET, termasuk chatbot cerdas, aplikasi pengenalan gambar, alat penerjemahan bahasa, dan sistem rekomendasi yang dipersonalisasi. Semuanya berjalan sepenuhnya di perangkat untuk meningkatkan privasi dan mendukung penggunaan luring.
 
 **Pelajari Lebih Lanjut**: [Contoh .NET MAUI ONNX Runtime GenAI](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI di Azure dengan Mesin Small Language Models
+## 3. EdgeAI di Azure dengan Small Language Models Engine
 
-Solusi EdgeAI berbasis Azure dari Microsoft berfokus pada penerapan Small Language Models (SLM) secara efisien di lingkungan hybrid cloud-edge. Pendekatan ini menjembatani kesenjangan antara layanan AI skala cloud dan kebutuhan penerapan di edge.
+Solusi EdgeAI Microsoft berbasis Azure berfokus pada penerapan Small Language Model (SLM) secara efisien di lingkungan hibrida cloud-edge. Pendekatan ini menjembatani kesenjangan antara layanan AI berskala cloud dan kebutuhan penerapan di edge.
 
 ### Keunggulan Arsitektur
-- Integrasi mulus dengan layanan AI Azure
-- Menjalankan SLM/LLM dan model multi-modal di perangkat dan di cloud dengan ONNX Runtime
+- Integrasi lancar dengan layanan Azure AI
+- Jalankan SLM/LLM dan model multimodal di perangkat maupun di cloud dengan ONNX Runtime
 - Dioptimalkan untuk penerapan skala perusahaan
 - Mendukung pembaruan dan pengelolaan model secara berkelanjutan
 
 ### Kasus Penggunaan
-Implementasi EdgeAI Azure unggul dalam skenario yang membutuhkan penerapan AI tingkat perusahaan dengan kemampuan pengelolaan cloud. Ini mencakup pemrosesan dokumen cerdas, analitik waktu nyata, dan alur kerja AI hybrid yang memanfaatkan sumber daya komputasi cloud dan edge.
+Implementasi Azure EdgeAI unggul dalam skenario yang membutuhkan penerapan AI kelas perusahaan dengan kemampuan pengelolaan cloud. Ini mencakup pemrosesan dokumen cerdas, analitik real-time, dan alur kerja AI hibrida yang memanfaatkan sumber daya komputasi cloud dan edge.
 
-**Pelajari Lebih Lanjut**: [Mesin Azure EdgeAI SLM](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
+**Pelajari Lebih Lanjut**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
 ## [4. EdgeAI dengan Windows ML](./windowdeveloper.md)
 
-Windows ML adalah runtime canggih dari Microsoft yang dioptimalkan untuk inferensi model di perangkat dan penerapan yang disederhanakan, menjadi dasar dari Windows AI Foundry. Platform ini memungkinkan pengembang menciptakan aplikasi Windows berbasis AI yang memanfaatkan seluruh spektrum perangkat keras PC.
+Windows ML merupakan runtime mutakhir dari Microsoft yang dioptimalkan untuk inferensi model di perangkat dengan kinerja tinggi dan penerapan yang lebih sederhana, serta menjadi fondasi Windows AI Foundry. Platform ini memungkinkan pengembang membuat aplikasi Windows bertenaga AI yang memanfaatkan seluruh kemampuan perangkat keras PC.
 
 ### Kemampuan Platform
 - Berfungsi di semua PC Windows 11 yang menjalankan versi 24H2 (build 26100) atau lebih tinggi
-- Berfungsi di semua perangkat keras PC x64 dan ARM64, bahkan PC yang tidak memiliki NPU atau GPU
-- Memungkinkan pengembang membawa model mereka sendiri dan menerapkannya secara efisien di ekosistem mitra silikon termasuk AMD, Intel, NVIDIA, dan Qualcomm yang mencakup CPU, GPU, NPU
-- Dengan memanfaatkan API infrastruktur, pengembang tidak perlu lagi membuat beberapa build aplikasi mereka untuk menargetkan silikon yang berbeda
+- Berfungsi di semua perangkat keras PC x64 dan ARM64, termasuk PC tanpa NPU atau GPU
+- Memungkinkan pengembang menggunakan model mereka sendiri dan menerapkannya secara efisien di seluruh ekosistem mitra silikon, termasuk AMD, Intel, NVIDIA, dan Qualcomm, pada CPU, GPU, dan NPU
+- Dengan memanfaatkan API infrastruktur, pengembang tidak perlu lagi membuat beberapa versi aplikasi untuk mendukung jenis silikon yang berbeda
 
 ### Manfaat bagi Pengembang
-Windows ML mengabstraksi perangkat keras dan penyedia eksekusi, sehingga Anda dapat fokus menulis kode Anda. Selain itu, Windows ML secara otomatis diperbarui untuk mendukung NPU, GPU, dan CPU terbaru saat dirilis. Platform ini menyediakan kerangka kerja terpadu untuk pengembangan AI di ekosistem perangkat keras Windows yang beragam.
+Windows ML mengabstraksikan perangkat keras dan penyedia eksekusi, sehingga Anda dapat berfokus menulis kode. Selain itu, Windows ML diperbarui secara otomatis untuk mendukung NPU, GPU, dan CPU terbaru saat tersedia. Platform ini menyediakan kerangka kerja terpadu untuk pengembangan AI di seluruh ekosistem perangkat keras Windows yang beragam.
 
 **Pelajari Lebih Lanjut**: 
 - [Ikhtisar Windows ML](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
 - [Panduan Pengembangan Windows EdgeAI](./windowdeveloper.md) - Panduan lengkap untuk pengembangan Windows Edge AI
 
-## [5. EdgeAI dengan Aplikasi Lokal Foundry](./foundrylocal.md)
+## [5. EdgeAI dengan Aplikasi Foundry Local](./foundrylocal.md)
 
-Foundry Local memungkinkan pengembang Windows dan Mac membangun aplikasi Retrieval Augmented Generation (RAG) menggunakan sumber daya lokal di .NET, menggabungkan model bahasa lokal dengan kemampuan pencarian semantik. Pendekatan ini menyediakan solusi AI yang berfokus pada privasi yang beroperasi sepenuhnya di infrastruktur lokal.
+Foundry Local memungkinkan pengembang Windows dan Mac membuat aplikasi Retrieval Augmented Generation (RAG) menggunakan sumber daya lokal di .NET, dengan menggabungkan model bahasa lokal dan kemampuan pencarian semantik. Pendekatan ini menyediakan solusi AI yang mengutamakan privasi dan beroperasi sepenuhnya pada infrastruktur lokal.
 
 ### Arsitektur Teknis
-- Menggabungkan model bahasa Phi, Local Embeddings, dan Semantic Kernel untuk menciptakan skenario RAG
-- Menggunakan embeddings sebagai vektor (array) nilai floating-point yang mewakili konten dan makna semantiknya
-- Semantic Kernel bertindak sebagai pengatur utama, mengintegrasikan Phi dan Komponen Cerdas untuk menciptakan pipeline RAG yang mulus
-- Mendukung basis data vektor lokal termasuk SQLite dan Qdrant
+- Menggabungkan model bahasa Phi, Local Embeddings, dan Semantic Kernel untuk membuat skenario RAG
+- Menggunakan embedding sebagai vektor (array) nilai floating-point yang merepresentasikan konten dan makna semantiknya
+- Semantic Kernel berfungsi sebagai orkestrator utama, mengintegrasikan Phi dan Smart Components untuk membentuk alur kerja RAG yang lancar
+- Mendukung basis data vektor lokal, termasuk SQLite dan Qdrant
 
 ### Manfaat Implementasi
-RAG, atau Retrieval Augmented Generation, adalah cara canggih untuk "mencari beberapa informasi dan memasukkannya ke dalam prompt". Implementasi lokal ini memastikan privasi data sambil memberikan respons cerdas yang didasarkan pada basis pengetahuan khusus. Pendekatan ini sangat berharga untuk skenario perusahaan yang membutuhkan kedaulatan data dan kemampuan operasi offline.
+RAG, atau Retrieval Augmented Generation, hanyalah istilah keren untuk mengatakan "cari beberapa informasi lalu masukkan ke dalam prompt". Implementasi lokal ini menjaga privasi data sekaligus memberikan respons cerdas yang berlandaskan basis pengetahuan khusus. Pendekatan ini sangat bermanfaat untuk skenario perusahaan yang membutuhkan kedaulatan data dan kemampuan beroperasi luring.
 
 **Pelajari Lebih Lanjut**: 
 - [Foundry Local](./foundrylocal.md)
@@ -87,14 +87,14 @@ RAG, atau Retrieval Augmented Generation, adalah cara canggih untuk "mencari beb
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local menyediakan server REST yang kompatibel dengan OpenAI yang didukung oleh ONNX Runtime untuk menjalankan model secara lokal di Windows. Berikut adalah ringkasan cepat yang telah divalidasi; lihat dokumen resmi untuk detail lengkap.
+Microsoft Foundry Local menyediakan server REST yang kompatibel dengan OpenAI dan didukung ONNX Runtime untuk menjalankan model secara lokal di Windows. Berikut ringkasan singkat yang telah divalidasi; lihat dokumentasi resmi untuk detail lengkap.
 
-- Memulai: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Mulai: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Arsitektur: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - Referensi CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Panduan lengkap Windows dalam repositori ini: [foundrylocal.md](./foundrylocal.md)
+- Panduan Windows lengkap di repositori ini: [foundrylocal.md](./foundrylocal.md)
 
-Instal atau tingkatkan di Windows (cmd.exe):
+Instal atau tingkatkan versi di Windows (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
@@ -104,68 +104,72 @@ foundry --version
 Jelajahi kategori CLI:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
 Jalankan model dan temukan endpoint dinamis:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Cek REST cepat untuk daftar model (ganti PORT dari status):
+Untuk contoh Windows Foundry Local v2.5.0, `qwen3-0.6b` adalah alias CLI. Ketersediaan model dan varian dapat bergantung pada perangkat target; lihat [panduan Foundry Local](./foundrylocal.md) untuk detail katalog.
+
+Pemeriksaan REST singkat untuk mencantumkan model (ganti PORT dengan nilai dari status):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 Tips:
 - Integrasi SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Bawa model Anda sendiri (kompilasi): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Gunakan model Anda sendiri (kompilasi): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
 ## Sumber Daya Pengembangan Windows EdgeAI
 
-Bagi pengembang yang secara khusus menargetkan platform Windows, kami telah membuat panduan lengkap yang mencakup ekosistem Windows EdgeAI secara menyeluruh. Sumber daya ini menyediakan informasi terperinci tentang Windows AI Foundry, termasuk API, alat, dan praktik terbaik untuk pengembangan EdgeAI di Windows.
+Bagi pengembang yang secara khusus menargetkan platform Windows, kami telah membuat panduan lengkap yang membahas seluruh ekosistem Windows EdgeAI. Sumber daya ini memberikan informasi terperinci tentang Windows AI Foundry, termasuk API, alat, dan praktik terbaik untuk pengembangan EdgeAI di Windows.
 
 ### Platform Windows AI Foundry
-Platform Windows AI Foundry menyediakan rangkaian alat dan API yang komprehensif yang dirancang khusus untuk pengembangan AI Edge di perangkat Windows. Ini mencakup dukungan khusus untuk perangkat keras yang dipercepat NPU, integrasi Windows ML, dan teknik optimasi spesifik platform.
+Platform Windows AI Foundry menyediakan rangkaian alat dan API lengkap yang dirancang khusus untuk pengembangan Edge AI di perangkat Windows. Ini mencakup dukungan khusus untuk perangkat keras dengan akselerasi NPU, integrasi Windows ML, dan teknik optimisasi khusus platform.
 
-**Panduan Lengkap**: [Panduan Pengembangan Windows EdgeAI](../windowdeveloper.md)
+**Panduan Lengkap**: [Panduan Pengembangan Windows EdgeAI](./windowdeveloper.md)
 
-Panduan ini mencakup:
-- Ikhtisar platform Windows AI Foundry dan komponennya
-- API Phi Silica untuk inferensi yang efisien pada perangkat keras NPU
+Panduan ini membahas:
+- Ikhtisar platform dan komponen Windows AI Foundry
+- API Phi Silica untuk inferensi efisien pada perangkat keras NPU
 - API Computer Vision untuk pemrosesan gambar dan OCR
-- Integrasi dan optimasi runtime Windows ML
-- CLI Foundry Local untuk pengembangan dan pengujian lokal
-- Strategi optimasi perangkat keras untuk perangkat Windows
+- Integrasi dan optimisasi runtime Windows ML
+- Foundry Local CLI untuk pengembangan dan pengujian lokal
+- Strategi optimisasi perangkat keras untuk perangkat Windows
 - Contoh implementasi praktis dan praktik terbaik
 
 ### [AI Toolkit untuk Pengembangan Edge AI](./aitoolkit.md)
-Bagi pengembang yang menggunakan Visual Studio Code, ekstensi AI Toolkit menyediakan lingkungan pengembangan yang komprehensif yang dirancang khusus untuk membangun, menguji, dan menerapkan aplikasi Edge AI. Toolkit ini menyederhanakan seluruh alur kerja pengembangan Edge AI dalam VS Code.
+Bagi pengembang yang menggunakan Visual Studio Code, ekstensi AI Toolkit menyediakan lingkungan pengembangan lengkap yang dirancang khusus untuk membangun, menguji, dan menerapkan aplikasi Edge AI. Toolkit ini menyederhanakan seluruh alur kerja pengembangan Edge AI di dalam VS Code.
 
 **Panduan Pengembangan**: [AI Toolkit untuk Pengembangan Edge AI](./aitoolkit.md)
 
-Panduan AI Toolkit mencakup:
+Panduan AI Toolkit membahas:
 - Penemuan dan pemilihan model untuk penerapan di edge
-- Alur kerja pengujian dan optimasi lokal
+- Alur kerja pengujian dan optimisasi lokal
 - Integrasi ONNX dan Ollama untuk model edge
 - Teknik konversi dan kuantisasi model
 - Pengembangan agen untuk skenario edge
-- Evaluasi performa dan pemantauan
+- Evaluasi dan pemantauan kinerja
 - Persiapan penerapan dan praktik terbaik
 
 ## Kesimpulan
 
-Kelima implementasi EdgeAI ini menunjukkan kematangan dan keragaman solusi AI edge yang tersedia saat ini. Dari perangkat edge yang dipercepat perangkat keras seperti Jetson Orin Nano hingga kerangka kerja perangkat lunak seperti ONNX Runtime GenAI dan Windows ML, pengembang memiliki pilihan yang belum pernah ada sebelumnya untuk menerapkan aplikasi cerdas di edge.
+Kelima implementasi EdgeAI ini menunjukkan kematangan dan keberagaman solusi AI edge yang tersedia saat ini. Mulai dari perangkat edge berakselerasi perangkat keras seperti Jetson Orin Nano hingga kerangka kerja perangkat lunak seperti ONNX Runtime GenAI dan Windows ML, pengembang kini memiliki pilihan yang belum pernah ada sebelumnya untuk menerapkan aplikasi cerdas di edge. 
 
-Benang merah di semua platform ini adalah demokratisasi kemampuan AI, membuat pembelajaran mesin canggih dapat diakses oleh pengembang di berbagai tingkat keterampilan dan kasus penggunaan. Baik membangun aplikasi mobile, perangkat lunak desktop, atau sistem tertanam, solusi EdgeAI ini menyediakan fondasi untuk generasi berikutnya dari aplikasi cerdas yang beroperasi secara efisien dan privat di edge.
+Kesamaan semua platform ini adalah demokratisasi kemampuan AI, yang membuat pembelajaran mesin canggih dapat diakses oleh pengembang dengan berbagai tingkat keterampilan dan untuk beragam kasus penggunaan. Baik untuk membangun aplikasi seluler, perangkat lunak desktop, maupun sistem tertanam, solusi EdgeAI ini menjadi fondasi bagi generasi berikutnya aplikasi cerdas yang beroperasi secara efisien dan menjaga privasi di edge.
 
-Setiap platform menawarkan keunggulan unik: Jetson Orin Nano untuk komputasi edge yang dipercepat perangkat keras, ONNX Runtime GenAI untuk pengembangan mobile lintas platform, Azure EdgeAI untuk integrasi cloud-edge tingkat perusahaan, Windows ML untuk aplikasi native Windows, dan Foundry Local untuk implementasi RAG yang berfokus pada privasi. Bersama-sama, mereka mewakili ekosistem yang komprehensif untuk pengembangan EdgeAI.
+Setiap platform menawarkan keunggulan tersendiri: Jetson Orin Nano untuk komputasi edge dengan akselerasi perangkat keras, ONNX Runtime GenAI untuk pengembangan seluler lintas platform, Azure EdgeAI untuk integrasi cloud-edge di lingkungan perusahaan, Windows ML untuk aplikasi native Windows, dan Foundry Local untuk implementasi RAG yang mengutamakan privasi. Bersama-sama, semuanya membentuk ekosistem lengkap untuk pengembangan EdgeAI.
 
 [AI Toolkit Berikutnya](aitoolkit.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

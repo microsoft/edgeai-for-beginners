@@ -1,264 +1,265 @@
-# Windows Edge AI Development Guide
+# Gabay sa Pagbuo ng Edge AI para sa Windows
 
 ## Panimula
 
-Maligayang pagdating sa Windows Edge AI Development - ang iyong komprehensibong gabay sa pagbuo ng mga matatalinong aplikasyon na gumagamit ng kapangyarihan ng on-device AI gamit ang Windows AI Foundry platform ng Microsoft. Ang gabay na ito ay partikular na idinisenyo para sa mga Windows developer na nais isama ang makabagong Edge AI capabilities sa kanilang mga aplikasyon habang ginagamit ang buong potensyal ng Windows hardware acceleration.
+Maligayang pagdating sa Pagbuo ng Edge AI para sa Windows—ang komprehensibong gabay mo sa pagbuo ng matatalinong application na ginagamit ang kapangyarihan ng AI sa mismong device sa pamamagitan ng platform na Windows AI Foundry ng Microsoft. Partikular na ginawa ang gabay na ito para sa mga developer ng Windows na gustong isama sa kanilang mga application ang makabagong kakayahan ng Edge AI habang ginagamit ang buong hanay ng hardware acceleration ng Windows.
 
-### Ang Bentahe ng Windows AI
+### Mga Bentahe ng Windows AI
 
-Ang Windows AI Foundry ay isang pinag-isang, maaasahan, at ligtas na platform na sumusuporta sa buong lifecycle ng AI development - mula sa pagpili ng modelo at fine-tuning hanggang sa optimization at deployment sa CPU, GPU, NPU, at hybrid cloud architectures. Ang platform na ito ay nagbibigay-daan sa mas maraming tao na makapag-develop ng AI sa pamamagitan ng:
+Nagbibigay ang Windows AI Foundry ng pinag-isa, maaasahan, at ligtas na platform na sumusuporta sa buong siklo ng buhay ng pagbuo ng AI—mula sa pagpili at pagsasaayos ng modelo hanggang sa pag-optimize at pag-deploy sa mga arkitekturang CPU, GPU, NPU, at hybrid cloud. Ginagawang bukas sa lahat ng developer ang pagbuo ng AI sa pamamagitan ng pagbibigay ng:
 
-- **Hardware Abstraction**: Walang kahirap-hirap na deployment sa AMD, Intel, NVIDIA, at Qualcomm silicon
-- **On-Device Intelligence**: AI na pinapanatili ang privacy at tumatakbo nang buo sa lokal na hardware
-- **Optimized Performance**: Mga modelong na-optimize para sa Windows hardware configurations
-- **Enterprise-Ready**: Mga tampok na pang-seguridad at compliance na handa para sa produksyon
+- **Abstraksiyon ng Hardware**: Walang sagabal na pag-deploy sa mga chip ng AMD, Intel, NVIDIA, at Qualcomm
+- **Intelligence sa Device**: AI na nangangalaga sa privacy at ganap na tumatakbo sa lokal na hardware
+- **Na-optimize na Performance**: Mga modelong paunang na-optimize para sa mga configuration ng hardware ng Windows
+- **Handa para sa Enterprise**: Mga feature sa seguridad at pagsunod sa mga pamantayan na pang-production
 
 ### Windows ML 
-Ang Windows Machine Learning (ML) ay nagbibigay-daan sa mga developer ng C#, C++, at Python na patakbuhin ang mga ONNX AI model nang lokal sa Windows PCs gamit ang ONNX Runtime, na may awtomatikong pamamahala ng execution provider para sa iba't ibang hardware (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) ay maaaring gamitin sa mga modelo mula sa PyTorch, Tensorflow/Keras, TFLite, scikit-learn, at iba pang frameworks.
+Pinapahintulutan ng Windows Machine Learning (ML) ang mga developer ng C#, C++, at Python na lokal na magpatakbo ng mga ONNX AI model sa mga Windows PC gamit ang ONNX Runtime, na awtomatikong namamahala sa mga execution provider para sa iba't ibang hardware (mga CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) ay magagamit kasama ng mga modelong mula sa PyTorch, Tensorflow/Keras, TFLite, scikit-learn, at iba pang framework.
 
-![WindowsML Isang diagram na nagpapakita ng ONNX model na dumadaan sa Windows ML upang maabot ang NPUs, GPUs, at CPUs.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Ang Windows ML ay nagbibigay ng isang shared Windows-wide na kopya ng ONNX Runtime, pati na rin ang kakayahang mag-download ng execution providers (EPs) nang dinamiko.
+![WindowsML Isang diagram na nagpapakita ng ONNX model na dumaraan sa Windows ML at pagkatapos ay umaabot sa mga NPU, GPU, at CPU.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+
+Nagbibigay ang Windows ML ng iisang kopya ng ONNX Runtime na pinagsasaluhan sa buong Windows, pati ng kakayahang dynamic na mag-download ng mga execution provider (EP).
 
 ### Bakit Windows para sa Edge AI?
 
-**Universal Hardware Support**
-Ang Windows ML ay nagbibigay ng awtomatikong hardware optimization sa buong Windows ecosystem, na tinitiyak na ang iyong AI applications ay gumagana nang optimal anuman ang underlying silicon architecture.
+**Pangkalahatang Suporta sa Hardware**
+Nagbibigay ang Windows ML ng awtomatikong pag-optimize ng hardware sa buong ecosystem ng Windows, upang matiyak na mahusay ang performance ng mga AI application mo anuman ang arkitektura ng chip na ginagamit.
 
-**Integrated AI Runtime**
-Ang built-in na Windows ML inference engine ay nag-aalis ng mga kumplikadong setup requirements, na nagbibigay-daan sa mga developer na mag-focus sa application logic sa halip na sa mga infrastructure concerns.
+**Pinagsamang AI Runtime**
+Inaalis ng built-in na inference engine ng Windows ML ang pangangailangan sa masalimuot na pagse-setup, kaya makapagtutuon ang mga developer sa lohika ng application sa halip na sa mga usapin sa imprastraktura.
 
-**Copilot+ PC Optimization**
-Mga purpose-built APIs na partikular na idinisenyo para sa mga next-generation Windows devices na may dedicated Neural Processing Units (NPUs) na nagbibigay ng pambihirang performance per watt.
+**Pag-optimize para sa Copilot+ PC**
+Mga API na sadyang ginawa para sa mga susunod na henerasyong Windows device na may nakalaang Neural Processing Unit (NPU) na nagbibigay ng pambihirang performance kada watt.
 
-**Developer Ecosystem**
-Mayaman na tooling kabilang ang Visual Studio integration, komprehensibong dokumentasyon, at mga sample na aplikasyon na nagpapabilis sa development cycles.
+**Ecosystem ng Developer**
+Mayamang mga tool, kabilang ang integrasyon sa Visual Studio, komprehensibong dokumentasyon, at mga halimbawang application na nagpapabilis sa mga yugto ng pagbuo.
 
-## Mga Layunin sa Pag-aaral
+## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng gabay na ito sa Windows Edge AI development, matututuhan mo ang mahahalagang kasanayan para sa pagbuo ng mga production-ready AI applications sa Windows platform.
+Sa pagkumpleto ng gabay na ito sa pagbuo ng Edge AI para sa Windows, magkakaroon ka ng mahahalagang kasanayan sa pagbuo ng mga AI application na handa para sa production sa platform ng Windows.
 
-### Mga Pangunahing Teknikal na Kakayahan
+### Mga Pangunahing Kakayahang Teknikal
 
-**Mastery sa Windows AI Foundry**
-- Maunawaan ang arkitektura at mga bahagi ng Windows AI Foundry platform
-- Mag-navigate sa buong lifecycle ng AI development sa Windows ecosystem
-- Magpatupad ng mga pinakamahusay na kasanayan sa seguridad para sa on-device AI applications
-- I-optimize ang mga aplikasyon para sa iba't ibang Windows hardware configurations
+**Kadalubhasaan sa Windows AI Foundry**
+- Unawain ang arkitektura at mga bahagi ng platform na Windows AI Foundry
+- Sundan ang buong siklo ng pagbuo ng AI sa loob ng ecosystem ng Windows
+- Ipatupad ang mga pinakamahuhusay na kasanayan sa seguridad para sa mga AI application sa device
+- I-optimize ang mga application para sa iba't ibang configuration ng hardware ng Windows
 
-**Eksperto sa API Integration**
-- Masterin ang Windows AI APIs para sa text, vision, at multimodal applications
-- Magpatupad ng Phi Silica language model integration para sa text generation at reasoning
-- Mag-deploy ng computer vision capabilities gamit ang built-in na image processing APIs
-- I-customize ang mga pre-trained models gamit ang LoRA (Low-Rank Adaptation) techniques
+**Kadalubhasaan sa Integrasyon ng API**
+- Maging bihasa sa mga Windows AI API para sa mga application ng text, vision, at multimodal
+- Ipatupad ang integrasyon ng language model na Phi Silica para sa pagbuo ng text at pangangatwiran
+- Mag-deploy ng mga kakayahan ng computer vision gamit ang mga built-in na API sa pagproseso ng larawan
+- I-customize ang mga paunang sinanay na modelo gamit ang LoRA (Low-Rank Adaptation) mga teknik
 
-**Foundry Local Implementation**
-- Mag-browse, mag-evaluate, at mag-deploy ng open-source language models gamit ang Foundry Local CLI
-- Maunawaan ang model optimization at quantization para sa lokal na deployment
-- Magpatupad ng offline AI capabilities na gumagana nang walang internet connectivity
-- Pamahalaan ang model lifecycles at updates sa production environments
+**Pagpapatupad ng Foundry Local**
+- Mag-browse, magsuri, at mag-deploy ng mga open-source language model gamit ang Foundry Local CLI
+- Unawain ang pag-optimize at quantization ng modelo para sa lokal na pag-deploy
+- Ipatupad ang mga kakayahan ng AI na gumagana offline nang walang koneksiyon sa internet
+- Pamahalaan ang mga siklo ng buhay at update ng modelo sa mga production environment
 
-**Windows ML Deployment**
-- Dalhin ang custom ONNX models sa Windows applications gamit ang Windows ML
-- Gamitin ang awtomatikong hardware acceleration sa CPU, GPU, at NPU architectures
-- Magpatupad ng real-time inference na may optimal resource utilization
-- Magdisenyo ng scalable AI applications para sa iba't ibang kategorya ng Windows devices
+**Pag-deploy gamit ang Windows ML**
+- Isama ang mga custom na ONNX model sa mga Windows application gamit ang Windows ML
+- Gamitin ang awtomatikong hardware acceleration sa mga arkitekturang CPU, GPU, at NPU
+- Ipatupad ang real-time inference na may mahusay na paggamit ng mga resource
+- Magdisenyo ng mga scalable na AI application para sa iba't ibang kategorya ng Windows device
 
-### Mga Kasanayan sa Application Development
+### Mga Kasanayan sa Pagbuo ng Application
 
-**Cross-Platform Windows Development**
-- Bumuo ng AI-powered applications gamit ang .NET MAUI para sa universal Windows deployment
-- Isama ang AI capabilities sa Win32, UWP, at Progressive Web Applications
-- Magpatupad ng responsive UI designs na umaangkop sa AI processing states
-- Pangasiwaan ang asynchronous AI operations na may tamang user experience patterns
+**Cross-Platform na Pagbuo para sa Windows**
+- Bumuo ng mga application na pinapagana ng AI gamit ang .NET MAUI para sa pangkalahatang pag-deploy sa Windows
+- Isama ang mga kakayahan ng AI sa Win32, UWP, at Progressive Web Applications
+- Magpatupad ng mga responsive na disenyo ng UI na umaangkop sa mga estado ng pagproseso ng AI
+- Pamahalaan ang mga asynchronous na operasyon ng AI gamit ang angkop na mga pattern para sa karanasan ng user
 
-**Performance Optimization**
-- I-profile at i-optimize ang AI inference performance sa iba't ibang hardware configurations
-- Magpatupad ng efficient memory management para sa malalaking language models
-- Magdisenyo ng mga aplikasyon na maayos na nag-a-adjust batay sa available hardware capabilities
-- Mag-apply ng caching strategies para sa madalas na ginagamit na AI operations
+**Pag-optimize ng Performance**
+- Sukatin at i-optimize ang performance ng AI inference sa iba't ibang configuration ng hardware
+- Magpatupad ng mahusay na pamamahala ng memory para sa malalaking language model
+- Magdisenyo ng mga application na maayos na nag-aangkop ng kakayahan batay sa magagamit na hardware
+- Gumamit ng mga diskarte sa caching para sa mga AI operation na madalas gamitin
 
-**Production Readiness**
-- Magpatupad ng komprehensibong error handling at fallback mechanisms
-- Magdisenyo ng telemetry at monitoring para sa AI application performance
-- Mag-apply ng mga pinakamahusay na kasanayan sa seguridad para sa lokal na AI model storage at execution
-- Magplano ng deployment strategies para sa enterprise at consumer applications
+**Kahandaan para sa Production**
+- Magpatupad ng komprehensibong pangangasiwa ng error at mga mekanismo ng fallback
+- Magdisenyo ng telemetry at monitoring para sa performance ng AI application
+- Ilapat ang mga pinakamahuhusay na kasanayan sa seguridad para sa lokal na pag-iimbak at pagpapatakbo ng mga AI model
+- Magplano ng mga diskarte sa pag-deploy para sa mga enterprise at consumer application
 
 ### Pag-unawa sa Negosyo at Estratehiya
 
-**AI Application Architecture**
-- Magdisenyo ng hybrid architectures na nag-o-optimize sa pagitan ng lokal at cloud AI processing
-- Suriin ang mga trade-offs sa pagitan ng laki ng modelo, katumpakan, at bilis ng inference
-- Magplano ng data flow architectures na pinapanatili ang privacy habang nagbibigay ng intelligence
-- Magpatupad ng cost-effective AI solutions na umaangkop sa pangangailangan ng user
+**Arkitektura ng AI Application**
+- Magdisenyo ng mga hybrid na arkitektura na nagbabalanse sa lokal at cloud AI processing
+- Suriin ang mga kompromiso sa pagitan ng laki ng modelo, katumpakan, at bilis ng inference
+- Magplano ng mga arkitektura ng daloy ng data na nangangalaga sa privacy habang nagbibigay-daan sa intelligence
+- Magpatupad ng mga AI solution na matipid at lumalawak kasabay ng pangangailangan ng mga user
 
-**Market Positioning**
-- Maunawaan ang competitive advantages ng Windows-native AI applications
-- Tukuyin ang mga use cases kung saan ang on-device AI ay nagbibigay ng mas mahusay na user experiences
-- Bumuo ng go-to-market strategies para sa AI-enhanced Windows applications
-- Iposisyon ang mga aplikasyon upang magamit ang mga benepisyo ng Windows ecosystem
+**Pagpoposisyon sa Merkado**
+- Unawain ang mga mapagkumpitensyang bentahe ng mga AI application na likas sa Windows
+- Tukuyin ang mga gamit kung saan nagbibigay ng mas mahusay na karanasan sa user ang AI sa device
+- Bumuo ng mga diskarte sa pagpasok sa merkado para sa mga application ng Windows na pinahusay ng AI
+- Iposisyon ang mga application upang mapakinabangan ang mga benepisyo ng ecosystem ng Windows
 
-## Mga Halimbawa ng Windows App SDK AI
+## Mga Sample ng Windows App SDK AI
 
-Ang Windows App SDK ay nagbibigay ng komprehensibong mga halimbawa na nagpapakita ng AI integration sa iba't ibang frameworks at deployment scenarios. Ang mga halimbawa na ito ay mahalagang reference para sa pag-unawa sa Windows AI development patterns.
+Nagbibigay ang Windows App SDK ng komprehensibong mga sample na nagpapakita ng integrasyon ng AI sa iba't ibang framework at sitwasyon ng pag-deploy. Mahahalagang sanggunian ang mga sample na ito para maunawaan ang mga pattern sa pagbuo ng Windows AI.
 
-### Mga Halimbawa ng Windows AI Foundry
+### Mga Sample ng Windows AI Foundry
 
-| Halimbawa | Framework | Pokus na Lugar | Pangunahing Tampok |
-|-----------|-----------|----------------|--------------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI APIs Integration | Kumpletong WinUI app na nagpapakita ng Windows AI APIs, ARM64 optimization, packaged deployment |
+| Sample | Framework | Pokus | Mga Pangunahing Feature |
+|--------|-----------|------------|-------------|
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integrasyon ng Windows AI APIs | Kumpletong WinUI app na nagpapakita ng Windows AI APIs, pag-optimize para sa ARM64, at pag-deploy bilang package |
 
-**Pangunahing Teknolohiya:**
+**Mga Pangunahing Teknolohiya:**
 - Windows AI APIs
 - WinUI 3 framework
-- ARM64 platform optimization
-- Copilot+ PC compatibility
-- Packaged app deployment
+- Pag-optimize ng platform para sa ARM64
+- Pagiging tugma sa Copilot+ PC
+- Pag-deploy ng app bilang package
 
 **Mga Kinakailangan:**
-- Windows 11 na may Copilot+ PC na inirerekomenda
+- Inirerekomenda ang Windows 11 na may Copilot+ PC
 - Visual Studio 2022
-- ARM64 build configuration
+- Configuration ng ARM64 build
 - Windows App SDK 1.8.1+
 
-### Mga Halimbawa ng Windows ML
+### Mga Sample ng Windows ML
 
-#### Mga Halimbawa sa C++
+#### Mga Sample ng C++
 
-| Halimbawa | Uri | Pokus na Lugar | Pangunahing Tampok |
-|-----------|-----|----------------|--------------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Console App | Basic Windows ML | EP discovery, command-line options, model compilation |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Console App | Framework Deployment | Shared runtime, mas maliit na deployment footprint |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Console App | Self-Contained Deployment | Standalone deployment, walang runtime dependencies |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Library Usage | WindowsML sa shared library, memory management |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | ResNet Tutorial | Model conversion, EP compilation, Build 2025 tutorial |
+| Sample | Uri | Pokus | Mga Pangunahing Feature |
+|--------|------|------------|-------------|
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Console App | Pangunahing Windows ML | Pagtuklas ng EP, mga opsiyon sa command line, pag-compile ng modelo |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Console App | Pag-deploy ng Framework | Pinagsasaluhang runtime, mas maliit na footprint ng pag-deploy |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Console App | Sariling-laman na Pag-deploy | Nakabukod na pag-deploy, walang dependency sa runtime |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Paggamit ng Library | WindowsML sa pinagsasaluhang library, pamamahala ng memory |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | Tutorial sa ResNet | Pag-convert ng modelo, pag-compile ng EP, tutorial ng Build 2025 |
 
-#### Mga Halimbawa sa C#
+#### C# Mga Sample
 
-**Console Applications**
+**Mga Console Application**
 
-| Halimbawa | Uri | Pokus na Lugar | Pangunahing Tampok |
-|-----------|-----|----------------|--------------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Console App | Basic C# Integration | Shared helper usage, command-line interface |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | ResNet Tutorial | Model conversion, EP compilation, Build 2025 tutorial |
+| Sample | Uri | Pokus | Mga Pangunahing Feature |
+|--------|------|------------|-------------|
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Console App | Pangunahing Integrasyon ng C# Integrasyon | Paggamit ng pinagsasaluhang helper, interface ng command line |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | Tutorial sa ResNet | Pag-convert ng modelo, pag-compile ng EP, tutorial ng Build 2025 |
 
-**GUI Applications**
+**Mga GUI Application**
 
-| Halimbawa | Framework | Pokus na Lugar | Pangunahing Tampok |
-|-----------|-----------|----------------|--------------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Desktop GUI | Image classification gamit ang WPF interface |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Traditional GUI | Image classification gamit ang Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Modern GUI | Image classification gamit ang WinUI 3 interface |
+| Sample | Framework | Pokus | Mga Pangunahing Feature |
+|--------|-----------|------------|-------------|
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Desktop GUI | Pag-uuri ng larawan gamit ang interface ng WPF |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Tradisyonal na GUI | Pag-uuri ng larawan gamit ang Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Makabagong GUI | Pag-uuri ng larawan gamit ang interface ng WinUI 3 |
 
-#### Mga Halimbawa sa Python
+#### Mga Sample ng Python
 
-| Halimbawa | Wika | Pokus na Lugar | Pangunahing Tampok |
-|-----------|------|----------------|--------------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Image Classification | WinML Python bindings, batch image processing |
+| Sample | Wika | Pokus | Mga Pangunahing Feature |
+|--------|----------|------------|-------------|
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Pag-uuri ng Larawan | Mga binding ng WinML para sa Python, pagproseso ng batch ng mga larawan |
 
-### Mga Kinakailangan sa Halimbawa
+### Mga Kinakailangan sa Sample
 
-**Mga Kinakailangan sa Sistema:**
-- Windows 11 PC na tumatakbo sa bersyon 24H2 (build 26100) o mas mataas
-- Visual Studio 2022 na may C++ at .NET workloads
+**Mga Kinakailangan sa System:**
+- PC na may Windows 11 na nagpapatakbo ng bersiyong 24H2 (build 26100) o mas bago
+- Visual Studio 2022 na may mga workload na C++ at .NET
 - Windows App SDK 1.8.1 o mas bago
-- Python 3.10-3.13 para sa mga halimbawa sa Python sa x64 at ARM64 devices
+- Python 3.10-3.13 para sa mga sample ng Python sa mga x64 at ARM64 device
 
-**Windows AI Foundry Specific:**
-- Copilot+ PC na inirerekomenda para sa optimal na performance
-- ARM64 build configuration para sa Windows AI samples
-- Package identity na kinakailangan (hindi na sinusuportahan ang unpackaged apps)
+**Mga Tiyak na Kinakailangan para sa Windows AI Foundry:**
+- Inirerekomenda ang Copilot+ PC para sa pinakamahusay na performance
+- Configuration ng ARM64 build para sa mga sample ng Windows AI
+- Kinakailangan ang pagkakakilanlan ng package (Hindi na sinusuportahan ang mga app na walang package)
 
-### Karaniwang Workflow ng Halimbawa
+### Karaniwang Daloy ng Paggawa sa mga Sample
 
-Karamihan sa mga halimbawa ng Windows ML ay sumusunod sa standard na pattern na ito:
+Karamihan sa mga sample ng Windows ML ay sumusunod sa karaniwang pattern na ito:
 
-1. **Initialize Environment** - Gumawa ng ONNX Runtime environment
-2. **Register Execution Providers** - Tukuyin at irehistro ang available na hardware accelerators (CPU, GPU, NPU)
-3. **Load Model** - I-load ang ONNX model, opsyonal na i-compile para sa target hardware
-4. **Preprocess Input** - I-convert ang mga imahe/data sa model input format
-5. **Run Inference** - Patakbuhin ang modelo at kunin ang mga prediksyon
-6. **Process Results** - Mag-apply ng softmax at ipakita ang mga nangungunang prediksyon
+1. **I-initialize ang Environment** - Gumawa ng ONNX Runtime environment
+2. **Irehistro ang mga Execution Provider** - Tuklasin at irehistro ang mga magagamit na hardware accelerator (CPU, GPU, NPU)
+3. **I-load ang Modelo** - I-load ang ONNX model at, kung nais, i-compile ito para sa target na hardware
+4. **I-preprocess ang Input** - I-convert ang data ng larawan/sa format ng input ng modelo
+5. **Patakbuhin ang Inference** - Isagawa ang modelo at kunin ang mga prediksiyon
+6. **Iproseso ang mga Resulta** - Ilapat ang softmax at ipakita ang mga prediksiyong may pinakamataas na marka
 
-### Mga Model Files na Ginagamit
+### Mga File ng Modelong Ginagamit
 
 | Modelo | Layunin | Kasama | Mga Tala |
-|--------|---------|--------|----------|
-| SqueezeNet | Magaan na image classification | ✅ Kasama | Pre-trained, handa nang gamitin |
-| ResNet-50 | Mataas na katumpakan sa image classification | ❌ Kailangan ng conversion | Gamitin ang [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) para sa conversion |
+|-------|---------|----------|-------|
+| SqueezeNet | Magaan na pag-uuri ng larawan | ✅ Kasama | Paunang sinanay at handa nang gamitin |
+| ResNet-50 | Pag-uuri ng larawan na may mataas na katumpakan | ❌ Nangangailangan ng conversion | Gamitin ang [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) para sa conversion |
 
 ### Suporta sa Hardware
 
-Ang lahat ng mga halimbawa ay awtomatikong natutukoy at ginagamit ang available na hardware:
-- **CPU** - Universal na suporta sa lahat ng Windows devices
-- **GPU** - Awtomatikong pagtukoy at optimization para sa available na graphics hardware
-- **NPU** - Gumagamit ng Neural Processing Units sa mga suportadong devices (Copilot+ PCs)
+Awtomatikong natutukoy at nagagamit ng lahat ng sample ang magagamit na hardware:
+- **CPU** - Pangkalahatang suporta sa lahat ng Windows device
+- **GPU** - Awtomatikong pagtuklas at pag-optimize para sa magagamit na graphics hardware
+- **NPU** - Ginagamit ang Neural Processing Unit sa mga sinusuportahang device (Copilot+ PC)
 
-## Mga Bahagi ng Windows AI Foundry Platform
+## Mga Bahagi ng Platform na Windows AI Foundry
 
 ### 1. Windows AI APIs
 
-Ang Windows AI APIs ay nagbibigay ng mga handa nang gamitin na AI capabilities na pinapagana ng on-device models, na na-optimize para sa efficiency at performance sa Copilot+ PC devices na may minimal na setup na kinakailangan.
+Nagbibigay ang Windows AI APIs ng mga handa nang gamitin na kakayahan ng AI na pinapagana ng mga modelo sa device at na-optimize para sa kahusayan at performance sa mga Copilot+ PC device, nang kaunti lamang ang kailangang i-setup.
 
 #### Mga Pangunahing Kategorya ng API
 
-**Phi Silica Language Model**
-- Maliit ngunit makapangyarihang language model para sa text generation at reasoning
-- Na-optimize para sa real-time inference na may minimal na power consumption
-- Suporta para sa custom fine-tuning gamit ang LoRA techniques
-- Integration sa Windows semantic search at knowledge retrieval
+**Language Model na Phi Silica**
+- Maliit ngunit makapangyarihang language model para sa pagbuo ng text at pangangatwiran
+- Na-optimize para sa real-time inference na may kaunting konsumo ng kuryente
+- Suporta sa custom na fine-tuning gamit ang mga teknik na LoRA
+- Integrasyon sa semantikong paghahanap at pagkuha ng kaalaman ng Windows
 
-**Computer Vision APIs**
-- **Text Recognition (OCR)**: Mag-extract ng text mula sa mga imahe na may mataas na katumpakan
-- **Image Super Resolution**: Mag-upscale ng mga imahe gamit ang lokal na AI models
-- **Image Segmentation**: Tukuyin at ihiwalay ang mga partikular na bagay sa mga imahe
-- **Image Description**: Bumuo ng detalyadong text descriptions para sa visual content
-- **Object Erase**: Alisin ang mga hindi gustong bagay mula sa mga imahe gamit ang AI-powered inpainting
+**Mga API para sa Computer Vision**
+- **Pagkilala sa Text (OCR)**: Kumuha ng text mula sa mga larawan nang may mataas na katumpakan
+- **Super Resolution ng Larawan**: Palakihin ang resolusyon ng mga larawan gamit ang mga lokal na AI model
+- **Pagse-segment ng Larawan**: Tukuyin at ihiwalay ang mga partikular na bagay sa mga larawan
+- **Paglalarawan ng Larawan**: Bumuo ng detalyadong mga paglalarawan ng biswal na nilalaman sa anyong text
+- **Pagbura ng Bagay**: Alisin sa mga larawan ang mga hindi gustong bagay gamit ang AI-powered na pagpipinta sa loob
 
-**Multimodal Capabilities**
-- **Vision-Language Integration**: Pagsamahin ang text at image understanding
-- **Semantic Search**: Paganahin ang natural language queries sa multimedia content
-- **Knowledge Retrieval**: Bumuo ng intelligent search experiences gamit ang lokal na data
+**Mga Kakayahang Multimodal**
+- **Integrasyon ng Vision at Language**: Pagsamahin ang pag-unawa sa text at larawan
+- **Semantikong Paghahanap**: Paganahin ang mga query sa natural na wika sa nilalamang multimedia
+- **Pagkuha ng Kaalaman**: Bumuo ng matatalinong karanasan sa paghahanap gamit ang lokal na data
 
 ### 2. Foundry Local
 
-Ang Foundry Local ay nagbibigay sa mga developer ng mabilis na access sa mga handa nang gamitin na open-source language models sa Windows Silicon, na nag-aalok ng kakayahang mag-browse, mag-test, mag-interact, at mag-deploy ng mga modelo sa lokal na aplikasyon.
+Nagbibigay ang Foundry Local sa mga developer ng mabilis na access sa mga handa nang gamitin na open-source language model sa Windows Silicon, na nagbibigay-daan sa pag-browse, pagsubok, pakikipag-ugnayan, at pag-deploy ng mga modelo sa mga lokal na application.
 
-#### Mga Halimbawa ng Foundry Local Sample Applications
+#### Mga Halimbawang Application ng Foundry Local
 
-Ang [Foundry Local repository](https://github.com/microsoft/Foundry-Local/tree/main/samples) ay nagbibigay ng komprehensibong mga halimbawa sa iba't ibang programming languages at frameworks, na nagpapakita ng iba't ibang integration patterns at use cases.
+Ang [repositoryo ng Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) ay nagbibigay ng komprehensibong mga sample para sa iba't ibang programming language at framework, na nagpapakita ng iba't ibang pattern ng integrasyon at gamit.
 
-| Halimbawa | Wika/Framework | Pokus na Lugar | Pangunahing Tampok |
-|-----------|----------------|----------------|--------------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG Implementation | Semantic Kernel integration, Qdrant vector store, JINA embeddings, document ingestion, streaming chat |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Desktop Chat App | Cross-platform chat, local/cloud model switching, OpenAI SDK integration, real-time streaming |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Basic Integration | Simple SDK usage, model initialization, basic chat functionality |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Basic Integration | Python SDK usage, streaming responses, OpenAI-compatible API |
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrasyon ng Sistema | Paggamit ng low-level SDK, async na operasyon, reqwest HTTP client |
+| Sample | Wika/Framework | Pokus | Mga Pangunahing Feature |
+|--------|-------------------|------------|-------------|
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Pagpapatupad ng RAG | Integrasyon sa Semantic Kernel, Qdrant vector store, JINA embeddings, pagpasok ng dokumento, streaming chat |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Desktop Chat App | Chat na cross-platform, pagpapalit sa pagitan ng lokal at/cloud na modelo, integrasyon ng OpenAI SDK, real-time streaming |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Pangunahing Integrasyon | Payak na paggamit ng SDK, pagsisimula ng modelo, pangunahing kakayahan sa chat |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Pangunahing Integrasyon | Paggamit ng Python SDK, streaming response, API na tugma sa OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrasyon sa System | Mababang antas na paggamit ng SDK, mga async operation, HTTP client na reqwest |
 
-#### Mga Kategorya ng Sample Batay sa Gamit
+#### Mga Kategorya ng Sample ayon sa Gamit
 
 **RAG (Retrieval-Augmented Generation)**
-- **dotNET/rag**: Kumpletong implementasyon ng RAG gamit ang Semantic Kernel, Qdrant vector database, at JINA embeddings
-- **Arkitektura**: Pag-ingest ng dokumento → Pag-chunk ng teksto → Vector embeddings → Paghahanap ng pagkakatulad → Mga tugon na may konteksto
-- **Teknolohiya**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX embeddings, streaming chat completion
+- **dotNET/rag**: Kumpletong pagpapatupad ng RAG gamit ang Semantic Kernel, Qdrant vector database, at JINA embeddings
+- **Arkitektura**: Pagpasok ng dokumento → Paghahati ng text → Mga vector embedding → Paghahanap ng pagkakatulad → Mga tugong isinasaalang-alang ang konteksto
+- **Mga Teknolohiya**: Microsoft.SemanticKernel, Qdrant.Client, mga BERT ONNX embedding, streaming na pagkumpleto ng chat
 
 **Mga Desktop Application**
-- **electron/foundry-chat**: Production-ready na chat application na may local/cloud model switching
-- **Mga Tampok**: Model selector, streaming responses, error handling, cross-platform deployment
-- **Arkitektura**: Electron main process, IPC communication, secure preload scripts
+- **electron/foundry-chat**: Handa para sa production na chat application na may pagpapalit sa pagitan ng lokal at/cloud na modelo
+- **Mga Feature**: Pumipili ng modelo, streaming response, pangangasiwa ng error, cross-platform na pag-deploy
+- **Arkitektura**: Pangunahing proseso ng Electron, komunikasyon sa IPC, mga ligtas na preload script
 
-**Mga Halimbawa ng SDK Integration**
-- **JavaScript (Node.js)**: Pangunahing interaksyon sa modelo at streaming responses
-- **Python**: Paggamit ng OpenAI-compatible API na may async streaming
-- **Rust**: Low-level na integrasyon gamit ang reqwest at tokio para sa async na operasyon
+**Mga Halimbawa ng Integrasyon ng SDK**
+- **JavaScript (Node.js)**: Pangunahing pakikipag-ugnayan sa modelo at mga streaming response
+- **Python**: Paggamit ng API na tugma sa OpenAI na may asynchronous na streaming
+- **Rust**: Mababang antas na integrasyon sa reqwest at tokio para sa mga async operation
 
-#### Mga Kinakailangan para sa Foundry Local Samples
+#### Mga Kinakailangan para sa mga Sample ng Foundry Local
 
-**Mga Kinakailangan sa Sistema:**
+**Mga Kinakailangan sa System:**
 - Windows 11 na may naka-install na Foundry Local
-- Node.js v16+ para sa mga sample ng JavaScript/Electron
-- .NET 8.0+ para sa mga sample ng C#
+- Node.js v16+ para sa JavaScript/mga sample ng Electron
+- .NET 8.0+ para sa C# mga sample
 - Python 3.10+ para sa mga sample ng Python
 - Rust 1.70+ para sa mga sample ng Rust
 
@@ -272,7 +273,7 @@ foundry --version
 foundry model list
 ```
 
-#### Setup na Partikular sa Sample
+#### Pag-setup na Partikular sa Sample
 
 **dotNET RAG Sample:**
 ```powershell
@@ -300,10 +301,10 @@ npm install
 npm start
 ```
 
-**JavaScript/Python/Rust Samples:**
+**JavaScript/Python/Mga Sample ng Rust:**
 ```powershell
-# Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
 # Run respective sample
 node src/app.js          # JavaScript
@@ -313,353 +314,355 @@ cargo run               # Rust
 
 #### Mga Pangunahing Tampok
 
-**Model Catalog**
-- Komprehensibong koleksyon ng mga pre-optimized na open-source na modelo
-- Mga modelong na-optimize para sa CPUs, GPUs, at NPUs para sa agarang deployment
-- Suporta para sa mga sikat na pamilya ng modelo kabilang ang Llama, Mistral, Phi, at mga espesyal na modelo para sa partikular na domain
+**Katalogo ng mga Modelo**
+- Komprehensibong koleksiyon ng mga open-source na modelong paunang na-optimize
+- Mga modelong na-optimize para sa mga CPU, GPU, at NPU para sa agarang pag-deploy
+- Suporta para sa mga sikat na pamilya ng modelo kabilang ang Llama, Mistral, Phi, at mga modelong espesyalisado sa partikular na domain
 
-**CLI Integration**
-- Command-line interface para sa pamamahala at deployment ng modelo
-- Automated na workflows para sa optimization at quantization
-- Integrasyon sa mga sikat na development environment at CI/CD pipelines
+**Integrasyon ng CLI**
+- Interface ng command line para sa pamamahala at pag-deploy ng mga modelo
+- Mga awtomatikong daloy ng trabaho sa pag-optimize at quantization
+- Integrasyon sa mga sikat na kapaligiran sa pag-develop at/mga pipeline ng CI/CD
 
-**Local Deployment**
-- Kumpletong offline na operasyon nang walang cloud dependencies
-- Suporta para sa custom na mga format ng modelo at configuration
-- Mabisang model serving na may awtomatikong hardware optimization
+**Lokal na Pag-deploy**
+- Ganap na operasyon offline nang walang mga dependency sa cloud
+- Suporta para sa mga custom na format at configuration ng modelo
+- Mahusay na paghahatid ng modelo na may awtomatikong pag-optimize ng hardware
 
 ### 3. Windows ML
 
-Ang Windows ML ay nagsisilbing pangunahing AI platform at integrated inferencing runtime sa Windows, na nagbibigay-daan sa mga developer na mag-deploy ng custom na mga modelo nang epektibo sa malawak na ecosystem ng hardware ng Windows.
+Nagsisilbi ang Windows ML bilang pangunahing AI platform at pinagsamang inferencing runtime sa Windows, na nagbibigay-daan sa mga developer na mahusay na mag-deploy ng mga custom na modelo sa malawak na ecosystem ng Windows hardware.
 
 #### Mga Benepisyo ng Arkitektura
 
-**Universal Hardware Support**
-- Awtomatikong optimization para sa AMD, Intel, NVIDIA, at Qualcomm silicon
-- Suporta para sa CPU, GPU, at NPU execution na may transparent switching
-- Hardware abstraction na nag-aalis ng pangangailangan para sa platform-specific optimization
+**Pangkalahatang Suporta sa Hardware**
+- Awtomatikong pag-optimize para sa mga chip ng AMD, Intel, NVIDIA, at Qualcomm
+- Suporta para sa pagpapatakbo sa CPU, GPU, at NPU na may tuluy-tuloy na pagpapalit
+- Abstraksiyon ng hardware na nag-aalis sa pangangailangan para sa pag-optimize na partikular sa platform
 
-**Model Flexibility**
-- Suporta para sa ONNX model format na may awtomatikong conversion mula sa mga sikat na framework
-- Custom na deployment ng modelo na may production-grade na performance
-- Integrasyon sa umiiral na arkitektura ng Windows application
+**Kakayahang Pumili ng Modelo**
+- Suporta para sa format ng modelo ng ONNX na may awtomatikong conversion mula sa mga sikat na framework
+- Pag-deploy ng custom na modelo na may performance na angkop sa produksyon
+- Integrasyon sa mga kasalukuyang arkitektura ng Windows application
 
-**Enterprise Integration**
-- Compatible sa Windows security at compliance frameworks
-- Suporta para sa enterprise deployment at management tools
-- Integrasyon sa Windows device management at monitoring systems
+**Integrasyon sa Enterprise**
+- Tugma sa mga framework ng seguridad at pagsunod sa regulasyon ng Windows
+- Suporta para sa mga tool sa pag-deploy at pamamahala ng enterprise
+- Integrasyon sa mga sistema ng pamamahala at pagsubaybay sa mga Windows device
 
-## Workflow ng Pag-develop
+## Daloy ng Trabaho sa Pag-develop
 
-### Phase 1: Paghahanda ng Environment at Configuration ng Tools
+### Yugto 1: Pag-setup ng Kapaligiran at Pag-configure ng mga Tool
 
-**Paghahanda ng Development Environment**
-1. I-install ang Visual Studio 2022 na may C++ at .NET workloads
+**Paghahanda ng Kapaligiran sa Pag-develop**
+1. I-install ang Visual Studio 2022 kasama ang mga workload para sa C++ at .NET
 2. I-install ang Windows App SDK 1.8.1 o mas bago
-3. I-configure ang Windows AI Foundry CLI tools
-4. I-set up ang AI Toolkit extension para sa Visual Studio Code
-5. Magtatag ng mga tool para sa performance profiling at monitoring
-6. Siguraduhin ang ARM64 build configuration para sa Copilot+ PC optimization
+3. I-configure ang mga tool ng Windows AI Foundry CLI
+4. I-setup ang extension ng AI Toolkit para sa Visual Studio Code
+5. I-setup ang mga tool sa pag-profile at pagsubaybay ng performance
+6. Tiyaking naka-configure ang ARM64 build para sa pag-optimize sa Copilot+ PC
 
-**Setup ng Sample Repository**
+**Pag-setup ng Sample Repository**
 1. I-clone ang [Windows App SDK Samples repository](https://github.com/microsoft/WindowsAppSDK-Samples)
 2. Pumunta sa `Samples/WindowsAIFoundry/cs-winui` para sa mga halimbawa ng Windows AI API
 3. Pumunta sa `Samples/WindowsML` para sa komprehensibong mga halimbawa ng Windows ML
-4. Suriin ang [mga kinakailangan sa build](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) para sa iyong target na platform
+4. Suriin ang [mga kinakailangan sa build](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) para sa iyong mga target na platform
 
 **Paggalugad sa AI Dev Gallery**
-- Galugarin ang mga sample na application at reference implementations
-- Subukan ang Windows AI APIs gamit ang interactive demonstrations
-- Suriin ang source code para sa best practices at patterns
-- Tukuyin ang mga kaugnay na sample para sa iyong partikular na use case
+- Galugarin ang mga sample application at reference implementation
+- Subukan ang mga Windows AI API gamit ang mga interaktibong demonstrasyon
+- Suriin ang source code para sa pinakamahuhusay na kasanayan at pattern
+- Tukuyin ang mga nauugnay na sample para sa partikular mong gamit
 
-### Phase 2: Pagpili ng Modelo at Integrasyon
+### Yugto 2: Pagpili at Integrasyon ng Modelo
 
-**Pagsusuri ng Mga Kinakailangan**
-- Tukuyin ang mga functional na kinakailangan para sa AI capabilities
-- Magtatag ng mga performance constraints at optimization targets
+**Pagsusuri ng mga Kinakailangan**
+- Tukuyin ang mga kinakailangang function para sa mga kakayahan ng AI
+- Itakda ang mga limitasyon sa performance at mga target sa pag-optimize
 - Suriin ang mga kinakailangan sa privacy at seguridad
-- Magplano ng deployment architecture at scaling strategies
+- Planuhin ang arkitektura ng pag-deploy at mga estratehiya sa pag-scale
 
 **Pagsusuri ng Modelo**
-- Gamitin ang Foundry Local para subukan ang mga open-source na modelo para sa iyong use case
-- I-benchmark ang Windows AI APIs laban sa mga kinakailangan ng custom na modelo
-- Suriin ang trade-offs sa pagitan ng laki ng modelo, katumpakan, at bilis ng inference
-- Mag-prototype ng mga approach sa integrasyon gamit ang napiling mga modelo
+- Gamitin ang Foundry Local upang subukan ang mga open-source na modelo para sa iyong gamit
+- I-benchmark ang mga Windows AI API batay sa mga kinakailangan ng custom na modelo
+- Suriin ang mga kompromiso sa pagitan ng laki ng modelo, katumpakan, at bilis ng inference
+- Gumawa ng prototype ng mga paraan ng integrasyon gamit ang mga napiling modelo
 
-### Phase 3: Pag-develop ng Application
+### Yugto 3: Pag-develop ng Application
 
-**Core Integration**
-- I-implement ang integrasyon ng Windows AI API na may tamang error handling
-- Magdisenyo ng mga user interface na akma sa AI processing workflows
-- I-implement ang caching at optimization strategies para sa model inference
-- Magdagdag ng telemetry at monitoring para sa performance ng AI operation
+**Pangunahing Integrasyon**
+- Ipatupad ang integrasyon ng Windows AI API na may wastong pangangasiwa ng error
+- Magdisenyo ng mga user interface na angkop sa mga daloy ng pagproseso ng AI
+- Ipatupad ang mga estratehiya sa caching at pag-optimize para sa inference ng modelo
+- Magdagdag ng telemetry at pagsubaybay sa performance ng mga operasyon ng AI
 
-**Testing at Validation**
-- Subukan ang mga application sa iba't ibang hardware configuration ng Windows
-- I-validate ang mga performance metrics sa ilalim ng iba't ibang load conditions
-- I-implement ang automated testing para sa reliability ng AI functionality
-- Magsagawa ng user experience testing gamit ang AI-enhanced features
+**Pagsubok at Pagpapatunay**
+- Subukan ang mga application sa iba't ibang configuration ng Windows hardware
+- Patunayan ang mga sukatan ng performance sa iba't ibang kondisyon ng load
+- Ipatupad ang awtomatikong pagsubok para matiyak ang pagiging maaasahan ng mga function ng AI
+- Magsagawa ng pagsubok sa karanasan ng user para sa mga pinahusay na feature gamit ang AI
 
-### Phase 4: Optimization at Deployment
+### Yugto 4: Pag-optimize at Pag-deploy
 
-**Performance Optimization**
-- I-profile ang performance ng application sa iba't ibang hardware configuration
-- I-optimize ang memory usage at model loading strategies
-- I-implement ang adaptive behavior batay sa available hardware capabilities
-- I-fine-tune ang user experience para sa iba't ibang performance scenarios
+**Pag-optimize ng Performance**
+- I-profile ang performance ng application sa mga target na configuration ng hardware
+- I-optimize ang paggamit ng memory at mga estratehiya sa pag-load ng modelo
+- Magpatupad ng adaptive na gawi batay sa mga kakayahan ng magagamit na hardware
+- Iangkop ang karanasan ng user sa iba't ibang sitwasyon ng performance
 
-**Production Deployment**
-- I-package ang mga application na may tamang AI model dependencies
-- I-implement ang update mechanisms para sa mga modelo at application logic
-- I-configure ang monitoring at analytics para sa production environments
-- Magplano ng rollout strategies para sa enterprise at consumer deployments
+**Pag-deploy sa Produksyon**
+- I-package ang mga application kasama ang mga wastong dependency ng modelo ng AI
+- Magpatupad ng mga mekanismo ng pag-update para sa mga modelo at lohika ng application
+- I-configure ang pagsubaybay at analytics para sa mga kapaligiran sa produksyon
+- Planuhin ang mga estratehiya sa pagpapalabas para sa mga pag-deploy sa enterprise at consumer
 
 ## Mga Praktikal na Halimbawa ng Implementasyon
 
-### Halimbawa 1: Intelligent Document Processing Application
+### Halimbawa 1: Application para sa Matalinong Pagproseso ng Dokumento
 
-Gumawa ng Windows application na nagpoproseso ng mga dokumento gamit ang maraming AI capabilities:
-
-**Mga Teknolohiyang Ginamit:**
-- Phi Silica para sa document summarization at question answering
-- OCR APIs para sa text extraction mula sa mga scanned na dokumento
-- Image Description APIs para sa pagsusuri ng mga chart at diagram
-- Custom ONNX models para sa document classification
-
-**Approach sa Implementasyon:**
-- Magdisenyo ng modular architecture na may pluggable AI components
-- I-implement ang async processing para sa malalaking batch ng dokumento
-- Magdagdag ng progress indicators at cancellation support para sa mahahabang operasyon
-- Isama ang offline capability para sa sensitibong pagpoproseso ng dokumento
-
-### Halimbawa 2: Retail Inventory Management System
-
-Gumawa ng AI-powered na inventory system para sa retail applications:
+Bumuo ng Windows application na nagpoproseso ng mga dokumento gamit ang maraming kakayahan ng AI:
 
 **Mga Teknolohiyang Ginamit:**
-- Image Segmentation para sa product identification
-- Custom vision models para sa brand at category classification
-- Foundry Local deployment ng mga specialized retail language models
-- Integrasyon sa umiiral na POS at inventory systems
+- Phi Silica para sa pagbubuod ng dokumento at pagsagot sa mga tanong
+- Mga OCR API para sa pagkuha ng teksto mula sa mga na-scan na dokumento
+- Mga API sa Paglalarawan ng Larawan para sa pagsusuri ng mga tsart at diagram
+- Mga custom na ONNX model para sa pag-uuri ng dokumento
 
-**Approach sa Implementasyon:**
-- Bumuo ng camera integration para sa real-time na pag-scan ng produkto
-- I-implement ang barcode at visual product recognition
-- Magdagdag ng natural language inventory queries gamit ang local language models
-- Magdisenyo ng scalable architecture para sa multi-store deployment
+**Paraan ng Implementasyon:**
+- Magdisenyo ng modular na arkitektura na may mga AI component na maaaring isaksak
+- Magpatupad ng asynchronous na pagproseso para sa malalaking batch ng dokumento
+- Magdagdag ng mga tagapagpahiwatig ng progreso at suporta sa pagkansela para sa matagal na operasyon
+- Magsama ng kakayahang gumana offline para sa pagproseso ng sensitibong dokumento
 
-### Halimbawa 3: Healthcare Documentation Assistant
+### Halimbawa 2: Sistema ng Pamamahala ng Imbentaryo sa Tingiang Kalakalan
 
-Mag-develop ng privacy-preserving na tool para sa healthcare documentation:
+Gumawa ng sistemang pang-imbentaryong pinapagana ng AI para sa mga retail application:
 
 **Mga Teknolohiyang Ginamit:**
-- Phi Silica para sa medical note generation at clinical decision support
-- OCR para sa pag-digitize ng mga handwritten na medical records
-- Custom medical language models na na-deploy gamit ang Windows ML
-- Local vector storage para sa medical knowledge retrieval
+- Image Segmentation para sa pagtukoy ng produkto
+- Mga custom na vision model para sa pag-uuri ng brand at kategorya
+- Pag-deploy ng mga espesyalisadong language model para sa retail gamit ang Foundry Local
+- Integrasyon sa mga kasalukuyang sistema ng POS at imbentaryo
 
-**Approach sa Implementasyon:**
-- Siguraduhin ang kumpletong offline na operasyon para sa privacy ng pasyente
-- I-implement ang medical terminology validation at suggestion
-- Magdagdag ng audit logging para sa regulatory compliance
-- Magdisenyo ng integrasyon sa umiiral na Electronic Health Record systems
+**Paraan ng Implementasyon:**
+- Bumuo ng integrasyon ng kamera para sa real-time na pag-scan ng produkto
+- Magpatupad ng pagkilala sa barcode at biswal na produkto
+- Magdagdag ng mga tanong sa imbentaryo sa natural na wika gamit ang mga lokal na language model
+- Magdisenyo ng nasusukat na arkitektura para sa pag-deploy sa maraming tindahan
 
-## Mga Estratehiya sa Performance Optimization
+### Halimbawa 3: Katulong sa Dokumentasyong Pangkalusugan
 
-### Hardware-Aware Development
+Bumuo ng tool sa dokumentasyong pangkalusugan na nangangalaga sa privacy:
 
-**NPU Optimization**
-- Magdisenyo ng mga application na gumagamit ng NPU capabilities sa Copilot+ PCs
-- I-implement ang graceful fallback sa GPU/CPU sa mga device na walang NPU
-- I-optimize ang mga format ng modelo para sa NPU-specific acceleration
-- I-monitor ang NPU utilization at thermal characteristics
+**Mga Teknolohiyang Ginamit:**
+- Phi Silica para sa pagbuo ng mga medikal na tala at suporta sa klinikal na pagpapasya
+- OCR para sa pag-digitize ng sulat-kamay na mga rekord medikal
+- Mga custom na medical language model na dine-deploy gamit ang Windows ML
+- Lokal na vector storage para sa pagkuha ng kaalamang medikal
 
-**Memory Management**
-- I-implement ang efficient model loading at caching strategies
-- Gumamit ng memory mapping para sa malalaking modelo upang mabawasan ang startup time
-- Magdisenyo ng memory-conscious na application para sa resource-constrained na mga device
-- I-implement ang model quantization para sa memory optimization
+**Paraan ng Implementasyon:**
+- Tiyakin ang ganap na operasyon offline upang mapangalagaan ang privacy ng pasyente
+- Magpatupad ng pagpapatunay at mungkahi para sa mga terminong medikal
+- Magdagdag ng audit logging para sa pagsunod sa regulasyon
+- Magdisenyo ng integrasyon sa mga kasalukuyang sistema ng Electronic Health Record
 
-**Battery Efficiency**
-- I-optimize ang AI operations para sa minimal na power consumption
-- I-implement ang adaptive processing batay sa battery status
-- Magdisenyo ng efficient background processing para sa tuloy-tuloy na AI operations
-- Gumamit ng power profiling tools para sa optimization ng energy usage
+## Mga Estratehiya sa Pag-optimize ng Performance
 
-### Scalability Considerations
+### Pag-develop na Isinasaalang-alang ang Hardware
+
+**Pag-optimize ng NPU**
+- Magdisenyo ng mga application upang mapakinabangan ang mga kakayahan ng NPU sa mga Copilot+ PC
+- Magpatupad ng maayos na fallback sa GPU/at CPU sa mga device na walang NPU
+- I-optimize ang mga format ng modelo para sa pagpapabilis na partikular sa NPU
+- Subaybayan ang paggamit ng NPU at mga katangiang thermal
+
+**Pamamahala ng Memory**
+- Magpatupad ng mahusay na mga estratehiya sa pag-load at pag-cache ng modelo
+- Gumamit ng memory mapping para sa malalaking modelo upang paikliin ang oras ng pagsisimula
+- Magdisenyo ng mga application na matipid sa memory para sa mga device na limitado ang resource
+- Magpatupad ng model quantization para sa pag-optimize ng memory
+
+**Episyensiya ng Baterya**
+- I-optimize ang mga operasyon ng AI upang mabawasan ang konsumo ng kuryente
+- Magpatupad ng adaptive na pagproseso batay sa katayuan ng baterya
+- Magdisenyo ng mahusay na pagproseso sa background para sa tuluy-tuloy na mga operasyon ng AI
+- Gumamit ng mga tool sa pag-profile ng kuryente upang i-optimize ang paggamit ng enerhiya
+
+### Mga Pagsasaalang-alang sa Scalability
 
 **Multi-Threading**
-- Magdisenyo ng thread-safe na AI operations para sa concurrent processing
-- I-implement ang efficient work distribution sa mga available na cores
-- Gumamit ng async/await patterns para sa non-blocking na AI operations
-- Magplano ng thread pool optimization para sa iba't ibang hardware configuration
+- Magdisenyo ng mga operasyong AI na ligtas sa thread para sa sabayang pagproseso
+- Magpatupad ng mahusay na pamamahagi ng gawain sa mga magagamit na core
+- Gumamit ng mga pattern na async/await para sa mga operasyong AI na hindi humaharang
+- Planuhin ang pag-optimize ng thread pool para sa iba't ibang configuration ng hardware
 
-**Caching Strategies**
-- I-implement ang intelligent caching para sa madalas na ginagamit na AI operations
-- Magdisenyo ng cache invalidation strategies para sa model updates
-- Gumamit ng persistent caching para sa mahal na preprocessing operations
-- I-implement ang distributed caching para sa multi-user scenarios
+**Mga Estratehiya sa Caching**
+- Magpatupad ng matalinong caching para sa mga operasyong AI na madalas gamitin
+- Magdisenyo ng mga estratehiya sa pagpapawalang-bisa ng cache kapag ina-update ang mga modelo
+- Gumamit ng persistent caching para sa mga magastos na operasyon sa paunang pagproseso
+- Magpatupad ng distributed caching para sa mga sitwasyong maraming user
 
-## Mga Best Practices sa Seguridad at Privacy
+## Pinakamahuhusay na Kasanayan sa Seguridad at Privacy
 
-### Proteksyon ng Data
+### Proteksiyon ng Data
 
-**Local Processing**
-- Siguraduhin na ang sensitibong data ay hindi lalabas sa local na device
-- I-implement ang secure storage para sa AI models at temporary data
-- Gumamit ng Windows security features para sa application sandboxing
-- Mag-apply ng encryption para sa mga naka-store na modelo at intermediate processing results
+**Lokal na Pagproseso**
+- Tiyaking hindi kailanman umaalis sa lokal na device ang sensitibong data
+- Magpatupad ng ligtas na storage para sa mga modelo ng AI at pansamantalang data
+- Gamitin ang mga feature ng seguridad ng Windows para i-sandbox ang application
+- Maglapat ng encryption sa mga nakaimbak na modelo at resulta ng intermediate na pagproseso
 
-**Model Security**
-- I-validate ang integridad ng modelo bago ang loading at execution
-- I-implement ang secure model update mechanisms
-- Gumamit ng signed models upang maiwasan ang tampering
-- Mag-apply ng access controls para sa model files at configuration
+**Seguridad ng Modelo**
+- Patunayan ang integridad ng modelo bago ito i-load at patakbuhin
+- Magpatupad ng mga ligtas na mekanismo sa pag-update ng modelo
+- Gumamit ng mga pirmadong modelo upang maiwasan ang pakikialam
+- Maglapat ng mga kontrol sa pag-access para sa mga file at configuration ng modelo
 
-### Mga Pagsasaalang-alang sa Compliance
+### Mga Pagsasaalang-alang sa Pagsunod
 
-**Regulatory Alignment**
-- Magdisenyo ng mga application na sumusunod sa GDPR, HIPAA, at iba pang regulatory requirements
-- I-implement ang audit logging para sa AI decision-making processes
-- Magbigay ng transparency features para sa AI-generated results
-- Payagan ang user control sa AI data processing
+**Pagsunod sa mga Regulasyon**
+- Magdisenyo ng mga application upang matugunan ang GDPR, HIPAA, at iba pang kinakailangan sa regulasyon
+- Magpatupad ng audit logging para sa mga proseso ng pagpapasya ng AI
+- Magbigay ng mga feature na nagpapaliwanag sa mga resultang binuo ng AI
+- Bigyan ang user ng kontrol sa pagproseso ng data ng AI
 
-**Enterprise Security**
-- I-integrate sa Windows enterprise security policies
-- Suportahan ang managed deployment sa pamamagitan ng enterprise management tools
-- I-implement ang role-based access controls para sa AI features
-- Magbigay ng administrative controls para sa AI functionality
+**Seguridad ng Enterprise**
+- Isama sa mga patakaran sa seguridad ng Windows enterprise
+- Suportahan ang pinamamahalaang pag-deploy sa pamamagitan ng mga tool sa pamamahala ng enterprise
+- Magpatupad ng mga kontrol sa pag-access batay sa tungkulin para sa mga feature ng AI
+- Magbigay ng mga kontrol na pang-administratibo para sa mga function ng AI
 
-## Troubleshooting at Debugging
+## Pag-troubleshoot at Pag-debug
 
-### Karaniwang Hamon sa Pag-develop
+### Mga Karaniwang Hamon sa Pag-develop
 
-**Mga Isyu sa Build Configuration**
-- Siguraduhin ang ARM64 platform configuration para sa Windows AI API samples
-- I-verify ang compatibility ng Windows App SDK version (1.8.1+ kinakailangan)
-- Suriin na ang package identity ay maayos na naka-configure (kinakailangan para sa Windows AI APIs)
-- I-validate na ang build tools ay sumusuporta sa target framework version
+**Mga Isyu sa Configuration ng Build**
+- Tiyaking naka-configure ang platform na ARM64 para sa mga sample ng Windows AI API
+- Tiyakin ang pagiging tugma ng bersyon ng Windows App SDK (Kinakailangan ang 1.8.1+)
+- Tiyaking maayos ang pagkaka-configure ng identity ng package (kinakailangan para sa mga Windows AI API)
+- Tiyaking sinusuportahan ng mga build tool ang bersyon ng target na framework
 
-**Mga Isyu sa Model Loading**
-- I-validate ang compatibility ng ONNX model sa Windows ML
-- Suriin ang integridad ng model file at mga kinakailangan sa format
-- I-verify ang mga kinakailangan sa hardware capability para sa partikular na mga modelo
-- I-debug ang mga isyu sa memory allocation sa panahon ng model loading
-- Siguraduhin ang execution provider registration para sa hardware acceleration
+**Mga Isyu sa Pag-load ng Modelo**
+- Tiyakin ang pagiging tugma ng ONNX model sa Windows ML
+- Suriin ang integridad ng file ng modelo at mga kinakailangan sa format
+- Tiyakin ang mga kinakailangan sa kakayahan ng hardware para sa mga partikular na modelo
+- I-debug ang mga isyu sa paglalaan ng memory habang naglo-load ng modelo
+- Tiyaking nakarehistro ang execution provider para sa hardware acceleration
 
 **Mga Pagsasaalang-alang sa Deployment Mode**
-- **Self-Contained Mode**: Ganap na suportado ngunit may mas malaking deployment size
-- **Framework-Dependent Mode**: Mas maliit na footprint ngunit nangangailangan ng shared runtime
-- **Unpackaged Applications**: Hindi na suportado para sa Windows AI APIs
-- Gumamit ng `dotnet run -p:Platform=ARM64 -p:SelfContained=true` para sa self-contained ARM64 deployment
+- **Self-Contained Mode**: Ganap na sinusuportahan ngunit mas malaki ang laki ng deployment
+- **Framework-Dependent Mode**: Mas maliit ang footprint ngunit nangangailangan ng shared runtime
+- **Mga Application na Walang Package**: Hindi na sinusuportahan para sa mga Windows AI API
+- Gamitin ang `dotnet run -p:Platform=ARM64 -p:SelfContained=true` para sa self-contained na pag-deploy ng ARM64
 
 **Mga Problema sa Performance**
-- I-profile ang performance ng application sa iba't ibang hardware configuration
-- Tukuyin ang mga bottleneck sa AI processing pipelines
-- I-optimize ang data preprocessing at postprocessing operations
-- I-implement ang performance monitoring at alerting
+- I-profile ang performance ng application sa iba't ibang configuration ng hardware
+- Tukuyin ang mga bottleneck sa mga pipeline ng pagproseso ng AI
+- I-optimize ang mga operasyon ng paunang pagproseso at kasunod na pagproseso ng data
+- Magpatupad ng pagsubaybay at mga alerto sa performance
 
-**Mga Hamon sa Integrasyon**
-- I-debug ang mga isyu sa API integration na may tamang error handling
-- I-validate ang mga input data format at preprocessing requirements
-- Subukan ang mga edge cases at error conditions nang maayos
-- I-implement ang komprehensibong logging para sa debugging ng production issues
+**Mga Kahirapan sa Integrasyon**
+- I-debug ang mga isyu sa integrasyon ng API gamit ang wastong pangangasiwa ng error
+- Tiyakin ang mga format ng input data at mga kinakailangan sa paunang pagproseso
+- Masusing subukan ang mga edge case at kondisyon ng error
+- Magpatupad ng komprehensibong logging upang i-debug ang mga isyu sa produksyon
 
-### Mga Tool at Teknik sa Debugging
+### Mga Tool at Teknik sa Pag-debug
 
-**Visual Studio Integration**
-- Gumamit ng AI Toolkit debugger para sa pagsusuri ng model execution
-- I-implement ang performance profiling para sa AI operations
-- I-debug ang async AI operations na may tamang exception handling
-- Gumamit ng memory profiling tools para sa optimization
+**Integrasyon sa Visual Studio**
+- Gamitin ang AI Toolkit debugger para suriin ang pagpapatakbo ng modelo
+- Magpatupad ng pag-profile ng performance para sa mga operasyon ng AI
+- I-debug ang mga asynchronous na operasyon ng AI gamit ang wastong pangangasiwa ng exception
+- Gumamit ng mga tool sa pag-profile ng memory para sa pag-optimize
 
-**Windows AI Foundry Tools**
-- Gamitin ang Foundry Local CLI para sa model testing at validation
-- Gumamit ng Windows AI API testing tools para sa verification ng integrasyon
-- I-implement ang custom logging para sa monitoring ng AI operations
-- Gumawa ng automated testing para sa reliability ng AI functionality
+**Mga Tool ng Windows AI Foundry**
+- Gamitin ang Foundry Local CLI para sa pagsubok at pagpapatunay ng modelo
+- Gamitin ang mga tool sa pagsubok ng Windows AI API upang beripikahin ang integrasyon
+- Magpatupad ng custom na logging para sa pagsubaybay sa mga operasyon ng AI
+- Gumawa ng awtomatikong pagsubok upang matiyak ang pagiging maaasahan ng mga function ng AI
 
-## Pagpaplano para sa Hinaharap ng Iyong Mga Application
+## Paghahanda sa Hinaharap ng Iyong mga Application
 
-### Mga Umunlad na Teknolohiya
+### Mga Umuusbong na Teknolohiya
 
-**Next-Generation Hardware**
-- Magdisenyo ng mga application na gumagamit ng mga future NPU capabilities
-- Magplano para sa mas malalaking modelo at mas kumplikadong mga proseso
-- I-implement ang adaptive architectures para sa umuunlad na hardware
-- Isaalang-alang ang quantum-ready algorithms para sa future compatibility
+**Hardware ng Susunod na Henerasyon**
+- Magdisenyo ng mga application upang mapakinabangan ang mga kakayahan ng NPU sa hinaharap
+- Magplano para sa paglaki ng mga modelo at pagtaas ng pagiging komplikado ng mga ito
+- Magpatupad ng mga adaptive na arkitektura para sa umuunlad na hardware
+- Isaalang-alang ang mga algorithm na handa para sa quantum upang matiyak ang pagiging tugma sa hinaharap
 
-**Advanced AI Capabilities**
-- Maghanda para sa multimodal AI integration sa mas maraming uri ng data
-- Magplano para sa real-time collaborative AI sa pagitan ng maraming device
-- Magdisenyo para sa federated learning capabilities
-- Isaalang-alang ang edge-cloud hybrid intelligence architectures
+**Mga Advanced na Kakayahan ng AI**
+- Maghanda para sa integrasyon ng multimodal AI sa mas maraming uri ng data
+- Magplano para sa real-time na kolaboratibong AI sa maraming device
+- Magdisenyo para sa mga kakayahan ng federated learning
+- Isaalang-alang ang mga arkitekturang hybrid na edge-cloud intelligence
 
-### Patuloy na Pag-aaral at Adaptasyon
+### Patuloy na Pagkatuto at Pag-angkop
 
-**Model Updates**
-- I-implement ang seamless model update mechanisms
-- Magdisenyo ng mga application na umaangkop sa pinahusay na model capabilities
-- Magplano para sa backward compatibility sa umiiral na mga modelo
-- I-implement ang A/B testing para sa pagsusuri ng performance ng modelo
+**Mga Update ng Modelo**
+- Magpatupad ng tuluy-tuloy na mga mekanismo sa pag-update ng modelo
+- Magdisenyo ng mga application na umaangkop sa mga pinahusay na kakayahan ng modelo
+- Magplano para sa backward compatibility sa mga kasalukuyang modelo
+- Magpatupad ng A/B testing para sa pagsusuri ng performance ng modelo
 
-**Feature Evolution**
-- Magdisenyo ng modular architectures na tumatanggap ng bagong AI capabilities
-- Magplano para sa integrasyon ng umuunlad na Windows AI APIs
-- I-implement ang feature flags para sa gradual capability rollout
-- Magdisenyo ng mga user interface na umaangkop sa pinahusay na AI features
+**Pagbabago ng mga Feature**
+- Magdisenyo ng mga modular na arkitektura na kayang tumanggap ng mga bagong kakayahan ng AI
+- Planuhin ang integrasyon ng mga umuusbong na Windows AI API
+- Magpatupad ng mga feature flag para sa unti-unting pagpapalabas ng mga kakayahan
+- Magdisenyo ng mga user interface na umaangkop sa mga pinahusay na feature ng AI
 
 ## Konklusyon
 
-Ang pag-develop gamit ang Windows Edge AI ay kumakatawan sa pagsasanib ng makapangyarihang AI capabilities sa matatag, secure, at scalable na Windows platform. Sa pamamagitan ng pag-master ng Windows AI Foundry ecosystem, maaaring lumikha ang mga developer ng mga intelligent na application na nagbibigay ng pambihirang karanasan sa user habang pinapanatili ang pinakamataas na pamantayan ng privacy, seguridad, at performance.
+Pinagsasama ng pag-develop ng Windows Edge AI ang makapangyarihang mga kakayahan ng AI at ang matatag, ligtas, at nasusukat na Windows platform. Sa pamamagitan ng paghusay sa ecosystem ng Windows AI Foundry, makakagawa ang mga developer ng matatalinong application na nagbibigay ng pambihirang karanasan sa user habang pinananatili ang pinakamataas na pamantayan sa privacy, seguridad, at performance.
 
-Ang kombinasyon ng Windows AI APIs, Foundry Local, at Windows ML ay nagbibigay ng walang kapantay na pundasyon para sa pagbuo ng susunod na henerasyon ng mga intelligent na Windows application. Habang patuloy na umuunlad ang AI, tinitiyak ng Windows platform na ang iyong mga application ay mag-scale sa umuunlad na teknolohiya habang pinapanatili ang compatibility at performance sa iba't ibang hardware ecosystem ng Windows.
+Nagbibigay ang kombinasyon ng mga Windows AI API, Foundry Local, at Windows ML ng natatanging pundasyon para sa pagbuo ng susunod na henerasyon ng mga matatalinong Windows application. Habang patuloy na umuunlad ang AI, tinitiyak ng Windows platform na makakasabay ang iyong mga application sa mga umuusbong na teknolohiya habang nananatiling tugma at mahusay sa magkakaibang ecosystem ng Windows hardware.
 
-Kung ikaw ay gumagawa ng mga consumer application, enterprise solution, o mga espesyal na tool para sa industriya, ang pag-develop gamit ang Windows Edge AI ay nagbibigay-daan sa iyo na lumikha ng mga intelligent, responsive, at malalim na integrated na karanasan na gumagamit ng buong potensyal ng modernong Windows devices.
+Bumubuo ka man ng mga consumer application, solusyon para sa enterprise, o espesyalisadong tool para sa industriya, binibigyang-kakayahan ka ng pag-develop ng Windows Edge AI na lumikha ng matatalino, madaling tumugon, at malalim na pinagsamang karanasan na lubos na nakikinabang sa mga modernong Windows device.
 
 ## Karagdagang Mga Mapagkukunan
 
 ### Dokumentasyon at Pag-aaral
-- [Windows AI Foundry Documentation](https://learn.microsoft.com/windows/ai/)
-- [Windows AI APIs Reference](https://learn.microsoft.com/windows/ai/apis/)
-- [Get started building an app with Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local Getting Started](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Dokumentasyon ng Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
+- [Sanggunian ng mga Windows AI API](https://learn.microsoft.com/windows/ai/apis/)
+- [Magsimula sa pagbuo ng app gamit ang mga Windows AI API](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Pagsisimula sa Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Pangkalahatang-ideya ng Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Mga Kinakailangan sa Sistema ng Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-- [Pag-set up ng Kapaligiran sa Pag-develop ng Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Mga Kinakailangan sa System ng Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
+- [Pag-setup ng Kapaligiran sa Pag-develop ng Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Mga Sample na Repositoryo at Code
-- [Mga Sample ng Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Mga Sample ng Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+### Mga Sample Repository at Code
+- [Windows App SDK Samples - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
 - [Mga Halimbawa ng ONNX Runtime Inference](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Repositoryo ng Mga Sample ng Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Windows App SDK Samples Repository](https://github.com/microsoft/WindowsAppSDK-Samples)
 
-### Mga Kagamitang Pang-develop
+### Mga Tool sa Pag-develop
 - [AI Toolkit para sa Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
 - [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
 - [Mga Sample ng Windows AI](https://learn.microsoft.com/windows/ai/samples/)
-- [Mga Kagamitan sa Pag-convert ng Modelo](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
+- [Mga Tool sa Conversion ng Modelo](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
 ### Teknikal na Suporta
 - [Dokumentasyon ng Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Dokumentasyon ng ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Dokumentasyon ng Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Mag-ulat ng mga Isyu - Mga Sample ng Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Mag-ulat ng mga Isyu - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Komunidad at Suporta
-- [Komunidad ng Windows Developer](https://developer.microsoft.com/en-us/windows/)
+- [Komunidad ng mga Developer ng Windows](https://developer.microsoft.com/en-us/windows/)
 - [Blog ng Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
-- [Microsoft Learn AI Training](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Pagsasanay sa AI sa Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Ang gabay na ito ay idinisenyo upang umangkop sa mabilis na pag-unlad ng Windows AI ecosystem. Ang regular na pag-update ay nagsisiguro ng pagkakahanay sa pinakabagong kakayahan ng platform at pinakamahusay na kasanayan sa pag-develop.*
+*Dinisenyo ang gabay na ito upang umunlad kasabay ng mabilis na pagsulong ng ecosystem ng Windows AI. Tinitiyak ng mga regular na update ang pagsunod sa pinakabagong mga kakayahan ng platform at pinakamahuhusay na kasanayan sa pag-develop.*
 
 [08. Praktikal na Paggamit ng Microsoft Foundry Local - Kumpletong Toolkit para sa Developer](../Module08/README.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -14,8 +14,8 @@
 
 ## លទ្ធផលដាន
 
-- បានបញ្ចប់សម័យ ១–៥
-- មានម៉ូដែលស្រុកខ្លួនជាច្រើនបានរក្សាទុក (ឧ. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- វគ្គទី 1–5 បានបញ្ចប់
+- បានរក្សាទុកម៉ូដែលក្នុងតំបន់ជាច្រើនក្នុងឃ្លាំងសម្ងាត់ (ឧទាហរណ៍, `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### ក្បាលបរិយាកាសឆ្លងវេទិកា
 
@@ -24,22 +24,21 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 សេវាកម្មឆក់/VM ពី macOS:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
 
 ## សំណុំដំណើរការ​បង្ហាញ (៣០ នាទី)
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -63,7 +62,7 @@ CATALOG = {
   }
 }
 ```
-  
+
 ### ២. ការចាប់បំណងនិងការបញ្ជូន (៨ នាទី)
 
 បង្កើត `samples/06-tools/router.py`៖
@@ -75,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -90,26 +89,39 @@ def detect_intent(prompt: str) -> str:
     return "general"
 
 def select_model(intent: str) -> str:
-    # កាតាឡុកពិន្ទុ៖ ការផ្គូផ្គងសមត្ថភាពជាមុន បន្ទាប់មកលំដាប់អាទិភាព
+    # Score catalog: capability match first, then priority
     scored = []
     for name, meta in CATALOG.items():
         caps = meta["capabilities"]
         match = intent in caps
         scored.append((name, match, meta["priority"]))
-    # តម្រៀប៖ ផ្គូផ្គង True ជាមុន បន្ទាប់មកតម្លៃអាទិភាពដ៏ទាបបំផុត
+    # Sort: match True first, then lowest priority value
     scored.sort(key=lambda t: (not t[1], t[2]))
     return scored[0][0]
 
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -121,7 +133,7 @@ if __name__ == "__main__":
         r = run(t)
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
-  
+
 ### ៣. ភ្ជាប់ភារកិច្ចជាច្រើនជំហាន (៧ នាទី)
 
 បង្កើត `samples/06-tools/pipeline.py`៖
@@ -132,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -163,7 +175,7 @@ if __name__ == '__main__':
     print("PLAN:\n", result['plan'])
     print("FINAL:\n", result['final'][:400])
 ```
-  
+
 ### ៤. គម្រោងចាប់ផ្តើម៖ បង្រួមបង្រួម `06-models-as-tools` (៥ នាទី)
 
 ការកែលម្អ៖  
@@ -185,21 +197,21 @@ if __name__ == '__main__':
 ## បញ្ជីត្រួតពិនិត្យការផ្ទៀងផ្ទាត់
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
-  
+
 រំពឹងថា ការជ្រើសរើសម៉ូដែលដោយផ្អែកលើបំណង និងលទ្ធផលចុងក្រោយបានកែលម្អ។
 
 ## ដោះស្រាយបញ្ហា
 
-| បញ្ហា | មូលហេតុ | ដោះស្រាយ |
+| បញ្ហា | មូលហេតុ | ដំណោះស្រាយ |
 |---------|-------|-----|
-| ភារកិច្ចទាំងអស់បញ្ជូនទៅម៉ូដែលដូចគ្នា | ច្បាប់ខ្សោយ | ពង្រឹងប្រភេទ INTENT_RULES regex |
-| ជំហានមួយក្នុង pipeline បរាជ័យ | ម៉ូដែលដែលខ្វះមិនបានផ្ទុក | ដំណើរការ `foundry model run <model>` |
-| លទ្ធផលខ្វះសម្របសម្រួល | គ្មានដំណាក់កាលកែលម្អ | បន្ថែមជំហានសង្ខេប/ផ្ទៀងផ្ទាត់ |
+| កិច្ចការទាំងអស់ត្រូវបានបញ្ជូនទៅម៉ូដែលដូចគ្នា | ច្បាប់ខ្សោយ | បន្ថែម INTENT_RULES សំណុំ regex |
+| បំពង់ដំណើរការបរាជ័យនៅពាក់កណ្តាលជំហាន | មិនបានផ្ទុកម៉ូដែល | ដំណើរការ `foundry run <model>` |
+| ភាពស៊ីសង្វាក់គ្នានៃលទ្ធផលទាប | គ្មានដំណាក់កាលកែលម្អ | បន្ថែមការសង្ខេប/ជុំផ្ទៀងផ្ទាត់ |
 
 ## ឯកសារយោង
 
@@ -226,11 +238,11 @@ python samples/06-tools/pipeline.py
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-  
+
 ### គំរូសំណួរប្រឡង  
 ```json
 [
@@ -240,7 +252,7 @@ CATALOG = {
     "Generate a refactored version of a slow Python loop and summarize performance gains."
 ]
 ```
-  
+
 ### ផ្នែកបន្ថែមតាមដើរ (ជាជម្រើស)  
 បន្ថែមបន្ទាត់ JSON តាមជំហានសម្រាប់ `models_pipeline.py`:  
 ```python
@@ -252,7 +264,7 @@ trace.append({
     "tokens": getattr(usage,'total_tokens',None)
 })
 ```
-  
+
 ### គំនិតការកើនឡើងពេញចិត្ត (Idea)  
 បើផែនការមានពាក្យគន្លឹះដូចជា "បង្កើតប្រសើរឡើង", "សន្តិសុខ", ឬបន្ទាត់ជំហាន> ២៨០ តួអក្សរ → ធ្វើឲ្យមានម៉ូដែលធំជាង (ឧ. `gpt-oss-20b`) ប្រើសម្រាប់ជំហាននោះតែប៉ុណ្ណោះ។  
 
@@ -282,7 +294,7 @@ trace.append({
   "tokens": getattr(usage,'total_tokens',None)
 })
 ```
-  
+
 #### គំនូរតាងការកើនឡើងបត់បែន
 
 ```python
@@ -290,7 +302,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     # បន្តទៅកាន់គំរូហិរញ្ញវត្ថុដ៏ធំនៅពេលមាន
     alias = 'gpt-oss-20b'
 ```
-  
+
 #### ការផ្ទុកឡើងវិញកាតាឡុកម៉ូដែលដោយកម្តៅ
 
 ```python
@@ -309,6 +321,6 @@ def get_catalog():
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការព្រមាន**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ បើទោះបីយើងខិតខំរកភាពត្រឹមត្រូវក៏ដោយ សូមយកចិត្តទុកដាក់ថាការបកប្រែដោយស្វ័យប្រវត្តិនេះអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមនៅក្នុងភាសាមូលដ្ឋានគួរត្រូវបានគិតថាជា ប្រភពដែលមានសុពលភាពបំផុត។ សម្រាប់ព័ត៌មានសំខាន់ៗ គួរតែប្រើការបកប្រែដោយមនុស្សដែលមានជំនាញ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសចេញពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

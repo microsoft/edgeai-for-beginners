@@ -43,7 +43,7 @@ This workshop supports various hardware environments:
 ## What You'll Need
 
 ### Software Checklist ✅
-- **Python 3.10+** (Your coding language)
+- **Python 3.11+** (Your coding language)
 - **Ollama** (Runs AI models on your machine)
 - **VS Code** (Your code editor)
 - **Python Extension** (Makes VS Code smarter)
@@ -58,11 +58,11 @@ This workshop supports various hardware environments:
 
 ### Step 1: Python Power-Up
 
-Make sure you've got Python 3.10 or newer:
+Make sure you have Python 3.11 or newer:
 
 ```bash
 python --version
-# Should show Python 3.10.x or higher
+# Should show Python 3.11.x or higher
 ```
 
 No Python? Grab it from [python.org](https://python.org) — it's free!
@@ -107,10 +107,19 @@ Seriously, you're ready to rock. Let's build some AI magic!
 Install all required dependencies for the workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *This will install Microsoft Agent Framework and all necessary packages. Grab a coffee — first-time setup might take a few minutes! ☕*
+
+Run this command from the repository root. The requirements pin compatible Agent Framework
+and Ollama Python releases; DevUI and the Ollama integration are preview packages.
+Copy `WorkshopForAgentic/code/.env.example` to `WorkshopForAgentic/code/.env`
+and set `OLLAMA_CHAT_MODEL_ID` to `qwen3:8b`, which is listed in the
+[Ollama model library](https://ollama.com/library/qwen3). The search examples
+also need an Ollama API key in `OLLAMA_API_KEY`: web search is a hosted
+service and sends search queries to Ollama, even though chat runs locally.
+Never commit your key. Start the Ollama server before running the examples.
 
 ## Workshop Instructions
 
@@ -145,5 +154,5 @@ Found a bug? Got an idea? Drop an Issue or PR! We love community vibes. ✨
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

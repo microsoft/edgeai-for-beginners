@@ -1,409 +1,458 @@
-# AI Toolkit för Visual Studio Code - Guide för Edge AI-utveckling
+# AI Toolkit för Visual Studio Code – guide till Edge AI-utveckling
 
 ## Introduktion
 
-Välkommen till den omfattande guiden för att använda AI Toolkit för Visual Studio Code i Edge AI-utveckling. När artificiell intelligens flyttar från centraliserad molnberäkning till distribuerade enheter vid kanten, behöver utvecklare kraftfulla, integrerade verktyg som kan hantera de unika utmaningarna med edge-distribution - från resursbegränsningar till krav på offline-drift.
+Välkommen till den omfattande guiden för användning av AI Toolkit för Visual Studio Code vid Edge AI-utveckling. När artificiell intelligens flyttas från centraliserad molnberäkning till distribuerade kantenheter behöver utvecklare kraftfulla, integrerade verktyg som kan hantera de unika utmaningarna med edge-distribution – från begränsade resurser till krav på offline-drift.
 
-AI Toolkit för Visual Studio Code överbryggar detta gap genom att erbjuda en komplett utvecklingsmiljö som är specifikt utformad för att bygga, testa och optimera AI-applikationer som körs effektivt på edge-enheter. Oavsett om du utvecklar för IoT-sensorer, mobila enheter, inbyggda system eller edge-servrar, förenklar detta verktyg hela din utvecklingsprocess inom den välbekanta VS Code-miljön.
+AI Toolkit för Visual Studio Code överbryggar det här gapet genom att erbjuda en komplett utvecklingsmiljö som är särskilt utformad för att skapa, testa och optimera AI-program som körs effektivt på kantenheter. Oavsett om du utvecklar för IoT-sensorer, mobila enheter, inbäddade system eller edge-servrar effektiviserar verktygslådan hela utvecklingsarbetsflödet i den välbekanta VS Code-miljön.
 
-Denna guide kommer att ta dig igenom de grundläggande koncepten, verktygen och bästa praxis för att utnyttja AI Toolkit i dina Edge AI-projekt, från initial modellval till produktionsdistribution.
+Den här guiden går igenom de grundläggande begreppen, verktygen och rekommenderade arbetssätten för att använda AI Toolkit i dina Edge AI-projekt, från det första modellvalet till produktionsdistribution.
 
 ## Översikt
 
-AI Toolkit för Visual Studio Code är en kraftfull extension som förenklar agentutveckling och skapandet av AI-applikationer. Verktyget erbjuder omfattande funktioner för att utforska, utvärdera och distribuera AI-modeller från en mängd olika leverantörer—inklusive Anthropic, OpenAI, GitHub, Google—samt stöd för lokal modellkörning med ONNX och Ollama.
+AI Toolkit för Visual Studio Code är ett kraftfullt tillägg som effektiviserar agentutveckling och skapande av AI-program. Verktygslådan erbjuder omfattande funktioner för att utforska, utvärdera och distribuera AI-modeller från leverantörer som Microsoft Foundry Models, Anthropic, OpenAI och Google, samtidigt som den stöder lokal körning av modeller med ONNX och Ollama.
 
-Vad som skiljer AI Toolkit från andra är dess heltäckande tillvägagångssätt för hela AI-utvecklingscykeln. Till skillnad från traditionella AI-utvecklingsverktyg som fokuserar på enskilda aspekter, erbjuder AI Toolkit en integrerad miljö som täcker modellupptäckt, experimentering, agentutveckling, utvärdering och distribution—allting inom den välbekanta VS Code-miljön.
+Det som utmärker AI Toolkit är dess heltäckande angreppssätt för hela AI-utvecklingslivscykeln. Till skillnad från traditionella AI-utvecklingsverktyg som fokuserar på enskilda aspekter erbjuder AI Toolkit en integrerad miljö som omfattar modellsökning, experimentering, agentutveckling, utvärdering och distribution – allt i den välbekanta VS Code-miljön.
 
-Plattformen är specifikt utformad för snabb prototypframställning och produktionsdistribution, med funktioner som promptgenerering, snabba startmallar, sömlös integration med MCP (Model Context Protocol)-verktyg och omfattande utvärderingsmöjligheter. För Edge AI-utveckling innebär detta att du effektivt kan utveckla, testa och optimera AI-applikationer för edge-distributionsscenarier samtidigt som du behåller hela utvecklingsarbetsflödet inom VS Code.
+Plattformen är särskilt utformad för snabb prototypframtagning och produktionsdistribution, med funktioner som promptgenerering, snabbstarter, smidiga MCP- (Model Context Protocol) verktygsintegreringar och omfattande utvärderingsfunktioner. För Edge AI-utveckling innebär det att du effektivt kan utveckla, testa och optimera AI-program för distributionsscenarier vid nätverkskanten, samtidigt som hela utvecklingsarbetsflödet finns kvar i VS Code.
 
 ## Lärandemål
 
-I slutet av denna guide kommer du att kunna:
+När du har slutfört den här guiden kan du:
 
-### Grundläggande färdigheter
+### Grundläggande kompetenser
 - **Installera och konfigurera** AI Toolkit för Visual Studio Code för Edge AI-utvecklingsarbetsflöden
-- **Navigera och använda** AI Toolkit-gränssnittet, inklusive Model Catalog, Playground och Agent Builder
-- **Välja och utvärdera** AI-modeller som är lämpliga för edge-distribution baserat på prestanda och resursbegränsningar
-- **Konvertera och optimera** modeller med ONNX-format och kvantiseringstekniker för edge-enheter
+- **Navigera i och använda** AI Toolkit-gränssnittet, inklusive Model Catalog, Playground och Agent Builder
+- **Välja och utvärdera** AI-modeller som lämpar sig för edge-distribution utifrån prestanda och resursbegränsningar
+- **Konvertera och optimera** modeller med ONNX-format och kvantiseringstekniker för kantenheter
 
-### Edge AI-utvecklingsfärdigheter
-- **Designa och implementera** Edge AI-applikationer med den integrerade utvecklingsmiljön
-- **Utföra modelltestning** under edge-liknande förhållanden med lokal inferens och resursövervakning
-- **Skapa och anpassa** AI-agenter optimerade för edge-distributionsscenarier
-- **Utvärdera modellprestanda** med hjälp av metrik som är relevanta för edge-beräkning (latens, minnesanvändning, noggrannhet)
+### Kompetenser inom Edge AI-utveckling
+- **Utforma och implementera** Edge AI-program med den integrerade utvecklingsmiljön
+- **Utföra modelltester** under förhållanden som liknar edge-miljöer med lokal inferens och resursövervakning
+- **Skapa och anpassa** AI-agenter som är optimerade för distributionsscenarier vid nätverkskanten
+- **Utvärdera modellprestanda** med mått som är relevanta för edge computing (latens, minnesanvändning, träffsäkerhet)
 
 ### Optimering och distribution
-- **Tillämpa kvantisering och beskärning** för att minska modellstorlek samtidigt som acceptabel prestanda bibehålls
-- **Optimera modeller** för specifika edge-hårdvaruplattformar inklusive CPU-, GPU- och NPU-acceleration
-- **Implementera bästa praxis** för edge AI-utveckling inklusive resursförvaltning och fallback-strategier
-- **Förbereda modeller och applikationer** för produktionsdistribution på edge-enheter
+- **Tillämpa kvantisering och beskärning** för att minska modellstorleken med bibehållen godtagbar prestanda
+- **Optimera modeller** för specifika edge-maskinvaruplattformar, inklusive CPU-, GPU- och NPU-acceleration
+- **Tillämpa rekommenderade arbetssätt** för Edge AI-utveckling, inklusive resurshantering och reservstrategier
+- **Förbereda modeller och program** för produktionsdistribution på kantenheter
 
-### Avancerade Edge AI-koncept
-- **Integrera med edge AI-ramverk** inklusive ONNX Runtime, Windows ML och TensorFlow Lite
-- **Implementera multimodellarkitekturer** och federerade inlärningsscenarier för edge-miljöer
-- **Felsöka vanliga edge AI-problem** inklusive minnesbegränsningar, inferenshastighet och hårdvarukompatibilitet
-- **Designa övervaknings- och loggningsstrategier** för edge AI-applikationer i produktion
+### Avancerade Edge AI-begrepp
+- **Integrera med Edge AI-ramverk** inklusive ONNX Runtime, Windows ML och TensorFlow Lite
+- **Implementera arkitekturer med flera modeller** och scenarier för federerad inlärning i edge-miljöer
+- **Felsöka vanliga Edge AI-problem** inklusive minnesbegränsningar, inferenshastighet och maskinvarukompatibilitet
+- **Utforma övervaknings- och loggningsstrategier** för Edge AI-program i produktion
 
 ### Praktisk tillämpning
-- **Bygga kompletta Edge AI-lösningar** från modellval till distribution
-- **Visa på kompetens** inom edge-specifika utvecklingsarbetsflöden och optimeringstekniker
-- **Tillämpa inlärda koncept** på verkliga edge AI-användningsfall inklusive IoT, mobila och inbyggda applikationer
-- **Utvärdera och jämföra** olika edge AI-distributionsstrategier och deras kompromisser
+- **Skapa heltäckande Edge AI-lösningar** från modellval till distribution
+- **Visa färdigheter** i utvecklingsarbetsflöden och optimeringstekniker som är specifika för edge
+- **Tillämpa inlärda begrepp** på verkliga Edge AI-användningsfall, däribland IoT, mobila enheter och inbäddade program
+- **Utvärdera och jämföra** olika distributionsstrategier för Edge AI och deras avvägningar
 
-## Nyckelfunktioner för Edge AI-utveckling
+## Viktiga funktioner för Edge AI-utveckling
 
-### 1. Model Catalog och upptäckt
-- **Stöd för flera leverantörer**: Bläddra och få tillgång till AI-modeller från Anthropic, OpenAI, GitHub, Google och andra leverantörer
-- **Integration av lokala modeller**: Förenklad upptäckt av ONNX- och Ollama-modeller för edge-distribution
-- **GitHub-modeller**: Direkt integration med GitHubs modellhosting för smidig åtkomst
-- **Modelljämförelse**: Jämför modeller sida vid sida för att hitta optimal balans för edge-enhetens begränsningar
+### 1. Modellkatalog och sökning
+- **Stöd för flera leverantörer**: Bläddra bland och få åtkomst till AI-modeller från Microsoft Foundry Models, Anthropic, OpenAI, Google och andra leverantörer
+- **Integrering av lokala modeller**: Förenklad sökning efter ONNX- och Ollama-modeller för edge-distribution
+- **Microsoft Foundry Models**: Anslut till distribuerade modeller med en Foundry-projektslutpunkt och API-nyckel eller Microsoft Entra-autentisering
+- **Modelljämförelse**: Jämför modeller sida vid sida för att hitta den bästa balansen för kantenheters begränsningar
 
 ### 2. Interaktiv Playground
-- **Interaktiv testmiljö**: Snabb experimentering med modellens kapacitet i en kontrollerad miljö
-- **Stöd för multimodalitet**: Testa med bilder, text och andra indata som är typiska i edge-scenarier
-- **Omedelbar feedback**: Direkt återkoppling på modellens svar och prestanda
-- **Parameteroptimering**: Finjustera modellparametrar för edge-distributionskrav
+- **Interaktiv testmiljö**: Snabba experiment med modellfunktioner i en kontrollerad miljö
+- **Stöd för flera modaliteter**: Testa med bilder, text och andra typiska indata för edge-scenarier
+- **Experimentering i realtid**: Omedelbar återkoppling om modellsvar och prestanda
+- **Parameteroptimering**: Finjustera modellparametrar för krav vid edge-distribution
 
-### 3. Prompt (Agent) Builder
-- **Naturlig språkgenerering**: Generera startprompter med hjälp av naturliga språkbeskrivningar
-- **Iterativ förfining**: Förbättra prompter baserat på modellens svar och prestanda
-- **Uppgiftsnedbrytning**: Dela upp komplexa uppgifter med promptkedjor och strukturerade utdata
-- **Stöd för variabler**: Använd variabler i prompter för dynamiskt agentbeteende
-- **Generering av produktionskod**: Skapa produktionsklar kod för snabb apputveckling
+### Prompt (Agent) Builder
+- **Generering med naturligt språk**: Generera startprompter med beskrivningar på naturligt språk
+- **Upprepad förfining**: Förbättra prompter utifrån modellsvar och prestanda
+- **Uppgiftsuppdelning**: Dela upp komplexa uppgifter med promptkedjor och strukturerade utdata
+- **Variabelstöd**: Använd variabler i prompter för dynamiskt agentbeteende
+- **Generering av produktionskod**: Generera produktionsklar kod för snabb utveckling av appar
 
 ### 4. Masskörning och utvärdering
-- **Testning av flera modeller**: Kör flera prompter över valda modeller samtidigt
+- **Testning med flera modeller**: Kör flera prompter samtidigt med utvalda modeller
 - **Effektiv testning i stor skala**: Testa olika indata och konfigurationer effektivt
-- **Anpassade testfall**: Kör agenter med testfall för att validera funktionalitet
+- **Anpassade testfall**: Kör agenter med testfall för att verifiera funktionaliteten
 - **Prestandajämförelse**: Jämför resultat mellan olika modeller och konfigurationer
 
-### 5. Modellutvärdering med dataset
-- **Standardmetrik**: Testa AI-modeller med inbyggda utvärderingsverktyg (F1-score, relevans, likhet, sammanhang)
-- **Anpassade utvärderare**: Skapa egna utvärderingsmetoder för specifika användningsområden
-- **Datasetintegration**: Testa modeller mot omfattande dataset
-- **Prestandamätning**: Kvantifiera modellprestanda för beslut om edge-distribution
+### 5. Modellutvärdering med datauppsättningar
+- **Standardmått**: Testa AI-modeller med inbyggda utvärderare (F1-poäng, relevans, likhet, koherens)
+- **Anpassade utvärderare**: Skapa egna utvärderingsmått för specifika användningsfall
+- **Integrering av datauppsättningar**: Testa modeller mot omfattande datauppsättningar
+- **Prestandamätning**: Kvantifiera modellprestanda som underlag för beslut om edge-distribution
 
-### 6. Finjusteringsmöjligheter
-- **Modellanpassning**: Anpassa modeller för specifika användningsområden och domäner
+### 6. Funktioner för finjustering
+- **Modelanpassning**: Anpassa modeller för specifika användningsfall och domäner
 - **Specialiserad anpassning**: Anpassa modeller till specialiserade domäner och krav
-- **Edge-optimering**: Finjustera modeller specifikt för edge-distributionsbegränsningar
-- **Domänspecifik träning**: Skapa modeller anpassade till specifika edge-användningsfall
+- **Edge-optimering**: Finjustera modeller specifikt för begränsningar vid edge-distribution
+- **Domänspecifik träning**: Skapa modeller som är anpassade för specifika edge-användningsfall
 
-### 7. MCP-verktygsintegration
-- **Anslutning till externa verktyg**: Koppla agenter till externa verktyg via Model Context Protocol-servrar
-- **Verkliga åtgärder**: Möjliggör att agenter kan fråga databaser, komma åt API:er eller köra anpassad logik
-- **Befintliga MCP-servrar**: Använd verktyg från kommandon (stdio) eller HTTP (server-sent event)-protokoll
-- **Utveckling av anpassade MCP**: Bygg och skapa nya MCP-servrar med testning i Agent Builder
+### 7. MCP-verktygsintegrering
+- **Anslutning till externa verktyg**: Anslut agenter till externa verktyg via Model Context Protocol-servrar
+- **Verkliga åtgärder**: Gör det möjligt för agenter att fråga databaser, komma åt API:er eller köra anpassad logik
+- **Befintliga MCP-servrar**: Använd verktyg via (stdio) eller HTTP (server-sent event) protokoll
+- **Anpassad MCP-utveckling**: Skapa och ställ in nya MCP-servrar med testning i Agent Builder
 
 ### 8. Agentutveckling och testning
-- **Stöd för funktionsanrop**: Möjliggör att agenter dynamiskt kan anropa externa funktioner
-- **Testning av realtidsintegration**: Testa integrationer med realtidskörningar och verktygsanvändning
-- **Agentversionering**: Versionskontroll för agenter med jämförelsefunktioner för utvärderingsresultat
-- **Felsökning och spårning**: Lokal spårning och felsökningsmöjligheter för agentutveckling
+- **Stöd för funktionsanrop**: Gör det möjligt för agenter att anropa externa funktioner dynamiskt
+- **Integreringstestning i realtid**: Testa integreringar med körningar i realtid och verktygsanvändning
+- **Agentversionshantering**: Versionshantering för agenter med möjlighet att jämföra utvärderingsresultat
+- **Felsökning och spårning**: Lokal spårning och felsökning vid agentutveckling
 
-## Edge AI-utvecklingsarbetsflöde
+## Arbetsflöde för Edge AI-utveckling
 
-### Fas 1: Modellupptäckt och val
-1. **Utforska Model Catalog**: Använd modellkatalogen för att hitta modeller som är lämpliga för edge-distribution
-2. **Jämför prestanda**: Utvärdera modeller baserat på storlek, noggrannhet och inferenshastighet
-3. **Testa lokalt**: Använd Ollama eller ONNX-modeller för att testa lokalt innan edge-distribution
-4. **Bedöm resurskrav**: Fastställ minnes- och beräkningsbehov för mål-edge-enheter
+### Fas 1: Sökning efter och val av modell
+1. **Utforska modellkatalogen**: Använd modellkatalogen för att hitta modeller som lämpar sig för edge-distribution
+2. **Jämför prestanda**: Utvärdera modeller utifrån storlek, träffsäkerhet och inferenshastighet
+3. **Testa lokalt**: Använd Ollama- eller ONNX-modeller för att testa lokalt före edge-distribution
+4. **Bedöm resurskraven**: Fastställ minnes- och beräkningsbehoven för målenheterna vid nätverkskanten
 
 ### Fas 2: Modelloptimering
-1. **Konvertera till ONNX**: Konvertera valda modeller till ONNX-format för edge-kompatibilitet
-2. **Tillämpa kvantisering**: Minska modellstorlek genom INT8- eller INT4-kvantisering
-3. **Hårdvaruoptimering**: Optimera för mål-edge-hårdvara (ARM, x86, specialiserade acceleratorer)
-4. **Prestandavalidering**: Validera att optimerade modeller bibehåller acceptabel noggrannhet
+1. **Konvertera till ONNX**: Konvertera valda modeller till ONNX-format för kompatibilitet med edge
+2. **Tillämpa kvantisering**: Minska modellstorleken med INT8- eller INT4-kvantisering
+3. **Maskinvaruoptimering**: Optimera för målmaskinvaran vid nätverkskanten (ARM, x86, specialiserade acceleratorer)
+4. **Prestandavalidering**: Verifiera att optimerade modeller bibehåller godtagbar träffsäkerhet
 
-### Fas 3: Applikationsutveckling
-1. **Agentdesign**: Använd Agent Builder för att skapa edge-optimerade AI-agenter
-2. **Promptutveckling**: Utveckla prompter som fungerar effektivt med mindre edge-modeller
-3. **Integrationstestning**: Testa agenter under simulerade edge-förhållanden
-4. **Kodgenerering**: Generera produktionskod optimerad för edge-distribution
+### Fas 3: Programutveckling
+1. **Agentutformning**: Använd Agent Builder för att skapa AI-agenter som är optimerade för edge
+2. **Promptutformning**: Ta fram prompter som fungerar effektivt med mindre edge-modeller
+3. **Integreringstestning**: Testa agenter under simulerade edge-förhållanden
+4. **Kodgenerering**: Generera produktionskod som är optimerad för edge-distribution
 
 ### Fas 4: Utvärdering och testning
 1. **Batchutvärdering**: Testa flera konfigurationer för att hitta optimala edge-inställningar
-2. **Prestandaprofilering**: Analysera inferenshastighet, minnesanvändning och noggrannhet
-3. **Edge-simulering**: Testa under förhållanden som liknar mål-edge-distributionsmiljön
-4. **Stresstestning**: Utvärdera prestanda under olika belastningsförhållanden
+2. **Prestandaprofilerning**: Analysera inferenshastighet, minnesanvändning och träffsäkerhet
+3. **Edge-simulering**: Testa under förhållanden som liknar målmiljön för edge-distribution
+4. **Belastningstestning**: Utvärdera prestanda under olika belastningsförhållanden
 
-### Fas 5: Distributionsförberedelse
-1. **Slutlig optimering**: Tillämpa slutliga optimeringar baserat på testresultat
+### Fas 5: Förberedelser inför distribution
+1. **Slutlig optimering**: Tillämpa slutliga optimeringar utifrån testresultaten
 2. **Distributionspaketering**: Paketera modeller och kod för edge-distribution
 3. **Dokumentation**: Dokumentera distributionskrav och konfiguration
-4. **Övervakningsinställning**: Förbered övervakning och loggning för edge-distribution
+4. **Konfigurering av övervakning**: Förbered övervakning och loggning för edge-distribution
 
 ## Målgrupp för Edge AI-utveckling
 
 ### Edge AI-utvecklare
-- Applikationsutvecklare som bygger AI-drivna edge-enheter och IoT-lösningar
-- Utvecklare av inbyggda system som integrerar AI-funktioner i resursbegränsade enheter
-- Mobila utvecklare som skapar AI-applikationer på enheten för smartphones och surfplattor
+- Programutvecklare som skapar AI-drivna kantenheter och IoT-lösningar
+- Utvecklare av inbäddade system som integrerar AI-funktioner i resursbegränsade enheter
+- Mobilutvecklare som skapar AI-program för körning på smartphones och surfplattor
 
 ### Edge AI-ingenjörer
 - AI-ingenjörer som optimerar modeller för edge-distribution och hanterar inferenspipelines
-- DevOps-ingenjörer som distribuerar och hanterar AI-modeller över distribuerad edge-infrastruktur
-- Prestandaingenjörer som optimerar AI-arbetsbelastningar för edge-hårdvarubegränsningar
+- DevOps-ingenjörer som distribuerar och hanterar AI-modeller i distribuerad edge-infrastruktur
+- Prestandaingenjörer som optimerar AI-arbetsbelastningar för begränsningar i edge-maskinvara
 
-### Forskare och utbildare
-- AI-forskare som utvecklar effektiva modeller och algoritmer för edge-beräkning
-- Utbildare som lär ut edge AI-koncept och demonstrerar optimeringstekniker
-- Studenter som lär sig om utmaningar och lösningar inom edge AI-distribution
+### Forskare och lärare
+- AI-forskare som utvecklar effektiva modeller och algoritmer för edge computing
+- Lärare som undervisar i Edge AI-koncept och demonstrerar optimeringstekniker
+- Studenter som lär sig om utmaningar och lösningar vid distribution av Edge AI
 
-## Edge AI-användningsfall
+## Användningsfall för Edge AI
 
 ### Smarta IoT-enheter
-- **Bildigenkänning i realtid**: Distribuera datorvisionsmodeller på IoT-kameror och sensorer
-- **Röstbehandling**: Implementera taligenkänning och naturlig språkbehandling på smarta högtalare
-- **Prediktivt underhåll**: Kör anomalidetektionsmodeller på industriella edge-enheter
-- **Miljöövervakning**: Distribuera sensordataanaly-modeller för miljöapplikationer
+- **Bildigenkänning i realtid**: Distribuera datorseendemodeller på IoT-kameror och sensorer
+- **Röstbearbetning**: Implementera taligenkänning och naturlig språkbehandling på smarta högtalare
+- **Prediktivt underhåll**: Köra anomalidetekteringsmodeller på industriella kantenheter
+- **Miljöövervakning**: Distribuera modeller för analys av sensordata i miljötillämpningar
 
-### Mobila och inbyggda applikationer
+### Mobila och inbäddade program
 - **Översättning på enheten**: Implementera språköversättningsmodeller som fungerar offline
-- **Augmented Reality**: Distribuera realtidsobjektigenkänning och spårning för AR-applikationer
-- **Hälsomonitorering**: Kör hälsanaly-modeller på bärbara enheter och medicinsk utrustning
-- **Autonoma system**: Implementera beslutsfattande modeller för drönare, robotar och fordon
+- **Förstärkt verklighet**: Distribuera objektigenkänning och -spårning i realtid för AR-program
+- **Hälsoövervakning**: Köra hälsoanalysmodeller på bärbara enheter och medicinsk utrustning
+- **Autonoma system**: Implementera beslutsmodeller för drönare, robotar och fordon
 
-### Edge Computing-infrastruktur
-- **Edge-datacenter**: Distribuera AI-modeller i edge-datacenter för låg-latensapplikationer
-- **CDN-integration**: Integrera AI-bearbetningsfunktioner i innehållsleveransnätverk
-- **5G Edge**: Utnyttja 5G edge-beräkning för AI-drivna applikationer
-- **Fog Computing**: Implementera AI-bearbetning i fog computing-miljöer
+### Edge computing-infrastruktur
+- **Edge-datacenter**: Distribuera AI-modeller i edge-datacenter för tillämpningar med låg latens
+- **CDN-integrering**: Integrera AI-bearbetningsfunktioner i innehållsleveransnätverk
+- **5G-edge**: Utnyttja 5G-edge computing för AI-drivna program
+- **Fog computing**: Implementera AI-bearbetning i fog computing-miljöer
 
-## Installation och inställning
+## Installation och konfiguration
 
-### Installation av extension
-Installera AI Toolkit-extensionen direkt från Visual Studio Code Marketplace:
+### Installation av tillägg
+Installera AI Toolkit-tillägget direkt från Visual Studio Code Marketplace:
 
-**Extension ID**: `ms-windows-ai-studio.windows-ai-studio`
+**Tilläggs-ID**: `ms-windows-ai-studio.windows-ai-studio`
 
 **Installationsmetoder**:
-1. **VS Code Marketplace**: Sök efter "AI Toolkit" i Extensions-vyn
+1. **VS Code Marketplace**: Sök efter ”AI Toolkit” i vyn Tillägg
 2. **Kommandorad**: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
-3. **Direkt installation**: Ladda ner från [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+3. **Direktinstallation**: Hämta från [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ### Förutsättningar för Edge AI-utveckling
-- **Visual Studio Code**: Senaste versionen rekommenderas
+- **Visual Studio Code**: Vi rekommenderar den senaste versionen
 - **Python-miljö**: Python 3.8+ med nödvändiga AI-bibliotek
-- **ONNX Runtime** (valfritt): För ONNX-modellinferens
-- **Ollama** (valfritt): För lokal modellservering
-- **Verktyg för hårdvaruacceleration**: CUDA, OpenVINO eller plattformspecifika acceleratorer
+- **ONNX Runtime** (Valfritt): För inferens med ONNX-modeller
+- **Ollama** (Valfritt): För lokal modellbetjäning
+- **Verktyg för maskinvaruacceleration**: CUDA, OpenVINO eller plattformsspecifika acceleratorer
 
-### Initial konfiguration
-1. **Aktivering av extension**: Öppna VS Code och verifiera att AI Toolkit visas i aktivitetsfältet
-2. **Inställning av modellleverantör**: Konfigurera åtkomst till GitHub, OpenAI, Anthropic eller andra modellleverantörer
-3. **Lokal miljö**: Ställ in Python-miljö och installera nödvändiga paket
-4. **Hårdvaruacceleration**: Konfigurera GPU/NPU-acceleration om tillgängligt
-5. **MCP-integration**: Ställ in Model Context Protocol-servrar vid behov
+### Inledande konfiguration
+1. **Aktivering av tillägget**: Öppna VS Code och kontrollera att AI Toolkit visas i aktivitetsfältet
+2. **Konfiguration av modellleverantörer**: Konfigurera åtkomst till Microsoft Foundry Models, OpenAI, Anthropic eller andra modellleverantörer
+3. **Lokal miljö**: Konfigurera Python-miljön och installera nödvändiga paket
+4. **Maskinvaruacceleration**: Konfigurera GPU-/eller NPU-acceleration om sådan finns tillgänglig
+5. **MCP-integrering**: Konfigurera Model Context Protocol-servrar vid behov
 
-### Checklista för första gången
-- [ ] AI Toolkit-extension installerad och aktiverad
-- [ ] Modellkatalog tillgänglig och modeller upptäckbara
+### Checklista för den första konfigurationen
+- [ ] AI Toolkit-tillägget är installerat och aktiverat
+- [ ] Modellkatalogen är tillgänglig och modeller kan hittas
 - [ ] Playground fungerar för modelltestning
-- [ ] Agent Builder tillgänglig för promptutveckling
-- [ ] Lokal utvecklingsmiljö konfigurerad
-- [ ] Hårdvaruacceleration (om tillgängligt) korrekt konfigurerad
+- [ ] Agent Builder är tillgängligt för promptutveckling
+- [ ] Den lokala utvecklingsmiljön är konfigurerad
+- [ ] Maskinvaruacceleration (om tillgänglig) är korrekt konfigurerad
 
 ## Kom igång med AI Toolkit
 
 ### Snabbstartsguide
 
-Vi rekommenderar att börja med modeller som hostas av GitHub för den mest strömlinjeformade upplevelsen:
+Microsoft Foundry Models är den rekommenderade molnmodellsmetoden i den här guiden. GitHub Models avvecklades den 30 juli 2026, så dess Playground, katalog och inferens-API är inte längre tillgängliga. Använd i stället Foundry-projektslutpunkten och en API-nyckel eller Microsoft Entra-autentisering.
 
-1. **Installation**: Följ [installationsguiden](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) för att ställa in AI Toolkit på din enhet
-2. **Modellupptäckt**: Från extensionens trädvy, välj **CATALOG > Models** för att utforska tillgängliga modeller
-3. **GitHub-modeller**: Börja med modeller som hostas av GitHub för optimal integration
-4. **Playground-testning**: Från vilken modellkort som helst, välj **Try in Playground** för att börja experimentera med modellens kapacitet
+1. **Installation**: Följ [installationsguiden](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) för att konfigurera AI Toolkit för din enhet
+2. **Modellsökning**: Välj i tilläggsträdvyn **KATALOG > Modeller** för att utforska tillgängliga modeller
+3. **Anslut till Foundry**: Välj i chattvyn **Hantera språkmodeller**, välj **Lägg till modeller** > **Azure**, och ange Foundry-projektslutpunkten och API-nyckeln enligt beskrivningen i migreringsguiden.
+4. **Testning i Playground**: Välj på valfritt modellkort **Prova i Playground** för att börja experimentera med modellfunktionerna
 
-### Steg-för-steg Edge AI-utveckling
+Foundry-projektslutpunkten och den OpenAI-kompatibla resursslutpunkten är olika URL:er. En projektslutpunkt har formatet `https://<resource>.services.ai.azure.com/api/projects/<project>` och används med Foundry-projekts-SDK:t. OpenAI SDK ansluter i stället till `https://<resource>.openai.azure.com/openai/v1/`.
 
-#### Steg 1: Modellutforskning och val
-1. Öppna AI Toolkit-vyn i VS Code aktivitetsfält
-2. Bläddra i Model Catalog för modeller som är lämpliga för edge-distribution
-3. Fil
-2. Generera startfrågor med hjälp av naturliga språkbeskrivningar  
-3. Iterera och förbättra frågor baserat på modellens svar  
-4. Integrera MCP-verktyg för förbättrade agentfunktioner  
+Till exempel kan Foundry-projekts-SDK:t använda Microsoft Entra-autentisering:
 
-#### Steg 3: Testning och utvärdering  
-1. Använd **Bulk Run** för att testa flera frågor över valda modeller  
-2. Kör agenter med testfall för att validera funktionalitet  
-3. Utvärdera noggrannhet och prestanda med inbyggda eller anpassade mätvärden  
-4. Jämför olika modeller och konfigurationer  
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
 
-#### Steg 4: Finjustering och optimering  
-1. Anpassa modeller för specifika edge-användningsfall  
-2. Utför domänspecifik finjustering  
-3. Optimera för begränsningar vid edge-distribution  
-4. Versionshantera och jämför olika agentkonfigurationer  
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
 
-#### Steg 5: Förberedelse för distribution  
-1. Generera produktionsklar kod med Agent Builder  
-2. Ställ in MCP-serveranslutningar för produktionsanvändning  
-3. Förbered distributionspaket för edge-enheter  
-4. Konfigurera övervaknings- och utvärderingsmätvärden  
+För program som använder OpenAI SDK direkt anger du `model` till distributionsnamnet. Ange `AZURE_INFERENCE_CREDENTIAL` till Foundry API-nyckeln, eller använd i stället en Microsoft Entra-tokenprovider.
 
-## Exempel för AI Toolkit  
+**Granskningspolicy för distribution:** Den här granskningen kräver minst åtta månaders återstående drifttid från och med den 12 december 2026. Distribuera endast en exakt GA-version av en Microsoft Foundry-modell/version/erbjudande/region när officiella livscykeluppgifter visar att den inte kommer att fasas ut före den 12 augusti 2027. Kontrollera den aktuella [tidsplanen för avveckling av Microsoft Foundry-modeller](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) och [regionala tillgängligheten](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Ett avvecklingsdatum efter slutdatumet fastställer inte ett senare utfasningsdatum. Om källorna inte styrker den nödvändiga återstående drifttiden lämnar du distributionen som en platshållare och hävdar inte att kraven är uppfyllda.
 
-Prova våra exempel  
-[AI Toolkit-exemplen](https://github.com/Azure-Samples/AI_Toolkit_Samples) är utformade för att hjälpa utvecklare och forskare att utforska och implementera AI-lösningar effektivt.  
+```python
+import os
+from openai import OpenAI
 
-Våra exempel inkluderar:  
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
 
-Exempelkod: Förbyggda exempel som demonstrerar AI-funktioner, såsom träning, distribution eller integrering av modeller i applikationer.  
-Dokumentation: Guider och handledningar som hjälper användare att förstå AI Toolkit-funktioner och hur man använder dem.  
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
 
-Förutsättningar  
+Det här bevarar det välbekanta arbetsflödet med OpenAI SDK: resursens slutpunkt identifierar Foundry-resursen, miljövariabeln tillhandahåller nyckeln och `model` anger distributionen. Information om migrering finns i [Migrera från GitHub Models till Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Kom igång med Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), och [Migrera till OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
-- Visual Studio Code  
-- AI Toolkit för Visual Studio Code  
-- GitHub Fine-grained personal access token (PAT)  
-- Foundry Local  
+### Stegvis utveckling av Edge AI
 
-## Bästa praxis för Edge AI-utveckling  
+#### Steg 1: Utforska och välja modell
+1. Öppna vyn AI Toolkit i aktivitetsfältet i VS Code
+2. Bläddra i modellkatalogen efter modeller som lämpar sig för distribution på edge-enheter
+3. Filtrera efter leverantör (Microsoft Foundry Models, ONNX, Ollama) utifrån dina krav för edge-enheter
+4. Använd **Prova i Playground** för att omedelbart testa modellens funktioner
 
-### Modellval  
-- **Storleksbegränsningar**: Välj modeller som passar inom minnesbegränsningarna för målenheter  
-- **Inferenshastighet**: Prioritera modeller med snabb inferens för realtidsapplikationer  
-- **Noggrannhetsavvägningar**: Balansera modellens noggrannhet med resursbegränsningar  
-- **Formatkompatibilitet**: Föredra ONNX eller hårdvaruoptimerade format för edge-distribution  
+#### Steg 2: Utveckla agenter
+1. Använd **Prompt Agent Builder (Agent) Builder** för att skapa AI-agenter optimerade för edge-enheter
+2. Skapa startprompter med hjälp av beskrivningar på naturligt språk
+3. Iterera och finslipa prompter utifrån modellsvaren
+4. Integrera MCP-verktyg för att utöka agenternas funktioner
 
-### Optimeringstekniker  
-- **Kvantisering**: Använd INT8 eller INT4 kvantisering för att minska modellstorlek och förbättra hastighet  
-- **Beskärning**: Ta bort onödiga modellparametrar för att minska beräkningskrav  
-- **Kunskapsdestillation**: Skapa mindre modeller som bibehåller prestandan hos större  
-- **Hårdvaruacceleration**: Utnyttja NPUs, GPUs eller specialiserade acceleratorer när det är möjligt  
+#### Steg 3: Testa och utvärdera
+1. Använd **Bulk Run** för att testa flera prompter för utvalda modeller
+2. Kör agenter med testfall för att validera funktionaliteten
+3. Utvärdera precision och prestanda med inbyggda eller anpassade mätvärden
+4. Jämför olika modeller och konfigurationer
 
-### Utvecklingsarbetsflöde  
-- **Iterativ testning**: Testa ofta under utvecklingen i edge-liknande förhållanden  
-- **Prestandaövervakning**: Övervaka kontinuerligt resursanvändning och inferenshastighet  
-- **Versionskontroll**: Spåra modellversioner och optimeringsinställningar  
-- **Dokumentation**: Dokumentera alla optimeringsbeslut och avvägningar i prestanda  
+#### Steg 4: Finjustera och optimera
+1. Anpassa modeller för specifika användningsfall på edge-enheter
+2. Tillämpa domänspecifik finjustering
+3. Optimera för begränsningar vid distribution på edge-enheter
+4. Versionshantera och jämför olika agentkonfigurationer
 
-### Distributionsöverväganden  
-- **Resursövervakning**: Övervaka minne, CPU och strömförbrukning i produktion  
-- **Fallback-strategier**: Implementera reservmekanismer för modellfel  
-- **Uppdateringsmekanismer**: Planera för modelluppdateringar och versionshantering  
-- **Säkerhet**: Implementera lämpliga säkerhetsåtgärder för edge AI-applikationer  
+#### Steg 5: Förbered distribution
+1. Generera produktionsklar kod med Agent Builder
+2. Konfigurera MCP-serveranslutningar för produktionsanvändning
+3. Förbered distributionspaket för edge-enheter
+4. Konfigurera övervaknings- och utvärderingsmått
 
-## Integration med Edge AI-ramverk  
+## Exempel för AI Toolkit 
 
-### ONNX Runtime  
-- **Plattformsoberoende distribution**: Distribuera ONNX-modeller över olika edge-plattformar  
-- **Hårdvaruoptimering**: Utnyttja ONNX Runtimes hårdvaruspecifika optimeringar  
-- **Mobilt stöd**: Använd ONNX Runtime Mobile för smartphones och surfplattor  
-- **IoT-integration**: Distribuera på IoT-enheter med ONNX Runtimes lättviktsdistributioner  
+Prova våra exempel
+De [AI Toolkit-exemplen](https://github.com/Azure-Samples/AI_Toolkit_Samples) är utformade för att hjälpa utvecklare och forskare att utforska och implementera AI-lösningar på ett effektivt sätt. 
 
-### Windows ML  
-- **Windows-enheter**: Optimera för Windows-baserade edge-enheter och datorer  
-- **NPU-acceleration**: Utnyttja Neural Processing Units på Windows-enheter  
-- **DirectML**: Använd DirectML för GPU-acceleration på Windows-plattformar  
-- **UWP-integration**: Integrera med Universal Windows Platform-applikationer  
+Våra exempel omfattar:
 
-### TensorFlow Lite  
-- **Mobiloptimering**: Distribuera TensorFlow Lite-modeller på mobila och inbyggda enheter  
-- **Hårdvarudelegater**: Använd specialiserade hårdvarudelegater för acceleration  
-- **Mikrokontroller**: Distribuera på mikrokontroller med TensorFlow Lite Micro  
-- **Plattformsoberoende stöd**: Distribuera över Android, iOS och inbyggda Linux-system  
+Exempelkod: Förbyggda exempel som demonstrerar AI-funktioner, till exempel träning, distribution eller integrering av modeller i program.
+Dokumentation: Guider och självstudiekurser som hjälper användare att förstå AI Toolkits funktioner och hur de används.
+Förutsättningar
 
-### Azure IoT Edge  
-- **Moln-edge hybrid**: Kombinera molnträning med edge-inferens  
-- **Moduldistribution**: Distribuera AI-modeller som IoT Edge-moduler  
-- **Enhetshantering**: Hantera edge-enheter och modelluppdateringar på distans  
-- **Telemetri**: Samla in prestandadata och modellmätvärden från edge-distributioner  
+- Visual Studio Code
+- AI Toolkit för Visual Studio Code
+- Microsoft Foundry-projektets slutpunkt
+- Foundry API-nyckel eller Microsoft Entra-autentisering
+- Foundry Local
 
-## Avancerade Edge AI-scenarier  
+## Metodtips för utveckling av Edge AI
 
-### Multi-modell distribution  
-- **Modellensembler**: Distribuera flera modeller för förbättrad noggrannhet eller redundans  
-- **A/B-testning**: Testa olika modeller samtidigt på edge-enheter  
-- **Dynamiskt urval**: Välj modeller baserat på aktuella enhetsförhållanden  
-- **Resursdelning**: Optimera resursanvändning över flera distribuerade modeller  
+### Modellval
+- **Storleksbegränsningar**: Välj modeller som ryms inom minnesbegränsningarna för målenheterna
+- **Inferenshastighet**: Prioritera modeller med kort inferenstid för realtidsprogram
+- **Avvägningar kring precision**: Balansera modellens precision mot resursbegränsningar
+- **Formatkompatibilitet**: Föredra ONNX-format eller maskinvaruoptimerade format för distribution på edge-enheter
 
-### Federerad inlärning  
-- **Distribuerad träning**: Träna modeller över flera edge-enheter  
-- **Integritetsskydd**: Behåll träningsdata lokalt samtidigt som modellförbättringar delas  
-- **Samarbetsinlärning**: Möjliggör att enheter lär sig av kollektiva erfarenheter  
-- **Edge-moln samordning**: Samordna inlärning mellan edge-enheter och molninfrastruktur  
+### Optimeringstekniker
+- **Kvantisering**: Använd INT8- eller INT4-kvantisering för att minska modellstorleken och öka hastigheten
+- **Beskärning**: Ta bort onödiga modellparametrar för att minska beräkningskraven
+- **Kunskapsdestillering**: Skapa mindre modeller som bibehåller de större modellernas prestanda
+- **Maskinvaruacceleration**: Utnyttja NPU:er, GPU:er eller särskilda acceleratorer när de finns tillgängliga
 
-### Realtidsbearbetning  
-- **Strömbearbetning**: Bearbeta kontinuerliga dataströmmar på edge-enheter  
-- **Låg latens inferens**: Optimera för minimal inferenslatens  
-- **Batchbearbetning**: Effektivt bearbeta datapartier på edge-enheter  
-- **Adaptiv bearbetning**: Anpassa bearbetning baserat på aktuella enhetskapaciteter  
+### Utvecklingsarbetsflöde
+- **Iterativ testning**: Testa ofta under utvecklingen i förhållanden som liknar edge-miljöer
+- **Prestandaövervakning**: Övervaka kontinuerligt resursanvändning och inferenshastighet
+- **Versionshantering**: Spåra modellversioner och optimeringsinställningar
+- **Dokumentation**: Dokumentera alla optimeringsbeslut och avvägningar kring prestanda
 
-## Felsökning av Edge AI-utveckling  
+### Att tänka på vid distribution
+- **Resursövervakning**: Övervaka minnes-, CPU- och strömförbrukning i produktion
+- **Reservstrategier**: Implementera reservmekanismer för modellfel
+- **Uppdateringsmekanismer**: Planera för modelluppdateringar och versionshantering
+- **Säkerhet**: Implementera lämpliga säkerhetsåtgärder för Edge AI-program
 
-### Vanliga problem  
-- **Minnesbegränsningar**: Modellen är för stor för målenhetens minne  
-- **Inferenshastighet**: Modellens inferens är för långsam för realtidskrav  
-- **Noggrannhetsförsämring**: Optimering minskar modellens noggrannhet oacceptabelt  
-- **Hårdvarukompatibilitet**: Modellen är inte kompatibel med målhårdvaran  
+## Integrering med Edge AI-ramverk
 
-### Felsökningsstrategier  
-- **Prestandaprofilering**: Använd AI Toolkits spårningsfunktioner för att identifiera flaskhalsar  
-- **Resursövervakning**: Övervaka minne och CPU-användning under utveckling  
-- **Inkrementell testning**: Testa optimeringar stegvis för att isolera problem  
-- **Hårdvarusimulering**: Använd utvecklingsverktyg för att simulera målhårdvara  
+### ONNX Runtime
+- **Plattformsoberoende distribution**: Distribuera ONNX-modeller på olika edge-plattformar
+- **Maskinvaruoptimering**: Utnyttja maskinvaruspecifika optimeringar i ONNX Runtime
+- **Stöd för mobila enheter**: Använd ONNX Runtime Mobile för program på smarttelefoner och surfplattor
+- **IoT-integrering**: Distribuera på IoT-enheter med ONNX Runtimes resurslätta distributioner
 
-### Optimeringslösningar  
-- **Ytterligare kvantisering**: Använd mer aggressiva kvantiseringstekniker  
-- **Modellarkitektur**: Överväg olika modellarkitekturer optimerade för edge  
-- **Förbearbetningsoptimering**: Optimera databehandling för edge-begränsningar  
-- **Inferensoptimering**: Använd hårdvaruspecifika inferensoptimeringar  
+### Windows ML
+- **Windows-enheter**: Optimera för Windows-baserade edge-enheter och datorer
+- **NPU-acceleration**: Utnyttja neurala processorenheter på Windows-enheter
+- **DirectML**: Använd DirectML för GPU-acceleration på Windows-plattformar
+- **UWP-integrering**: Integrera med program för Universal Windows Platform
 
-## Resurser och nästa steg  
+### TensorFlow Lite
+- **Optimering för mobila enheter**: Distribuera TensorFlow Lite-modeller på mobila och inbyggda enheter
+- **Maskinvarudelegater**: Använd särskilda maskinvarudelegater för acceleration
+- **Mikrokontroller**: Distribuera på mikrokontroller med TensorFlow Lite Micro
+- **Plattformsoberoende stöd**: Distribuera på Android, iOS och inbyggda Linux-system
 
-### Officiell dokumentation  
-- [AI Toolkit Developer Documentation](https://aka.ms/AIToolkit/doc)  
-- [Installations- och inställningsguide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [VS Code Intelligent Apps Dokumentation](https://code.visualstudio.com/docs/intelligentapps)  
-- [Model Context Protocol (MCP) Dokumentation](https://modelcontextprotocol.io/)  
+### Azure IoT Edge
+- **Hybridlösning för moln och edge**: Kombinera träning i molnet med inferens på edge-enheter
+- **Distribution av moduler**: Distribuera AI-modeller som IoT Edge-moduler
+- **Enhetshantering**: Hantera edge-enheter och modelluppdateringar på distans
+- **Telemetri**: Samla in prestandadata och modellmått från edge-distributioner
 
-### Community och support  
-- [AI Toolkit GitHub Repository](https://github.com/microsoft/vscode-ai-toolkit)  
-- [GitHub Issues och funktionsförfrågningar](https://aka.ms/AIToolkit/feedback)  
-- [Azure AI Foundry Discord Community](https://aka.ms/azureaifoundry/discord)  
-- [VS Code Extension Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)  
+## Avancerade Edge AI-scenarier
 
-### Tekniska resurser  
-- [ONNX Runtime Dokumentation](https://onnxruntime.ai/)  
-- [Ollama Dokumentation](https://ollama.ai/)  
-- [Windows ML Dokumentation](https://docs.microsoft.com/en-us/windows/ai/)  
-- [Azure AI Foundry Dokumentation](https://learn.microsoft.com/en-us/azure/ai-foundry/)  
+### Distribution av flera modeller
+- **Modellensembler**: Distribuera flera modeller för förbättrad precision eller redundans
+- **A/B-testning**: Testa olika modeller samtidigt på edge-enheter
+- **Dynamiskt val**: Välj modeller utifrån aktuella enhetsförhållanden
+- **Resursdelning**: Optimera resursanvändningen mellan flera distribuerade modeller
 
-### Lärvägar  
-- [Edge AI Fundamentals Kurs](../Module01/README.md)  
-- [Guide för små språkmodeller](../Module02/README.md)  
-- [Strategier för edge-distribution](../Module03/README.md)  
-- [Windows Edge AI-utveckling](./windowdeveloper.md)  
+### Federerad inlärning
+- **Distribuerad träning**: Träna modeller på flera edge-enheter
+- **Skydd av integritet**: Behåll träningsdata lokalt medan modellförbättringar delas
+- **Samarbetsinlärning**: Gör det möjligt för enheter att lära av gemensamma erfarenheter
+- **Samordning mellan edge och moln**: Samordna inlärning mellan edge-enheter och molninfrastruktur
 
-### Ytterligare resurser  
-- **Repository-statistik**: 1.8k+ stjärnor, 150+ forks, 18+ bidragsgivare  
-- **Licens**: MIT License  
-- **Säkerhet**: Microsofts säkerhetspolicyer gäller  
-- **Telemetri**: Respekterar VS Codes telemetriinställningar  
+### Realtidsbearbetning
+- **Strömbearbetning**: Bearbeta kontinuerliga dataströmmar på edge-enheter
+- **Inferens med låg latens**: Optimera för minimal inferenslatens
+- **Batchbearbetning**: Bearbeta databatcher effektivt på edge-enheter
+- **Adaptiv bearbetning**: Anpassa bearbetningen efter enhetens aktuella kapacitet
 
-## Slutsats  
+## Felsökning vid utveckling av Edge AI
 
-AI Toolkit för Visual Studio Code representerar en omfattande plattform för modern AI-utveckling, med smidiga agentutvecklingsmöjligheter som är särskilt värdefulla för Edge AI-applikationer. Med sin omfattande modellkatalog som stöder leverantörer som Anthropic, OpenAI, GitHub och Google, kombinerat med lokal körning via ONNX och Ollama, erbjuder verktyget den flexibilitet som behövs för olika edge-distributionsscenarier.  
+### Vanliga problem
+- **Minnesbegränsningar**: Modellen är för stor för målenhetens minne
+- **Inferenshastighet**: Modellinferensen är för långsam för realtidskraven
+- **Försämrad precision**: Optimeringen försämrar modellens precision oacceptabelt mycket
+- **Maskinvarukompatibilitet**: Modellen är inte kompatibel med målenhetens maskinvara
 
-Styrkan i verktyget ligger i dess integrerade tillvägagångssätt – från modellupptäckt och experimentering i Playground till sofistikerad agentutveckling med Prompt Builder, omfattande utvärderingsmöjligheter och sömlös MCP-verktygsintegration. För Edge AI-utvecklare innebär detta snabb prototypframställning och testning av AI-agenter innan edge-distribution, med möjlighet att snabbt iterera och optimera för resursbegränsade miljöer.  
+### Felsökningsstrategier
+- **Prestandaprofilerering**: Använd AI Toolkits spårningsfunktioner för att identifiera flaskhalsar
+- **Resursövervakning**: Övervaka minnes- och CPU-användning under utvecklingen
+- **Inkrementell testning**: Testa optimeringar stegvis för att isolera problem
+- **Maskinvarusimulering**: Använd utvecklingsverktyg för att simulera målenhetens maskinvara
 
-Nyckelfördelar för Edge AI-utveckling inkluderar:  
-- **Snabb experimentering**: Testa modeller och agenter snabbt innan edge-distribution  
-- **Flexibilitet med flera leverantörer**: Få tillgång till modeller från olika källor för att hitta optimala edge-lösningar  
-- **Lokal utveckling**: Testa med ONNX och Ollama för offline- och integritetsskyddande utveckling  
-- **Produktionsberedskap**: Generera produktionsklar kod och integrera med externa verktyg via MCP  
-- **Omfattande utvärdering**: Använd inbyggda och anpassade mätvärden för att validera edge AI-prestanda  
+### Optimeringslösningar
+- **Ytterligare kvantisering**: Tillämpa mer aggressiva kvantiseringstekniker
+- **Modellarkitektur**: Överväg andra modellarkitekturer som är optimerade för edge-enheter
+- **Optimering av förbehandling**: Optimera databearbetningen före inferens för begränsningar på edge-enheter
+- **Inferensoptimering**: Använd maskinvaruspecifika inferensoptimeringar
 
-När AI fortsätter att röra sig mot edge-distributionsscenarier, erbjuder AI Toolkit för VS Code den utvecklingsmiljö och arbetsflöde som behövs för att bygga, testa och optimera intelligenta applikationer för resursbegränsade miljöer. Oavsett om du utvecklar IoT-lösningar, mobila AI-applikationer eller inbyggda intelligenssystem, stödjer verktygets omfattande funktioner och integrerade arbetsflöde hela livscykeln för Edge AI-utveckling.  
+## Resurser och nästa steg
 
-Med pågående utveckling och en aktiv community (1.8k+ GitHub-stjärnor) ligger AI Toolkit i framkant av AI-utvecklingsverktyg och utvecklas kontinuerligt för att möta behoven hos moderna AI-utvecklare som bygger för edge-distributionsscenarier.  
+### Officiell dokumentation
+- [Utvecklardokumentation för AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Installations- och konfigurationsguide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Dokumentation för intelligenta appar i VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Migrera från GitHub Models till Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Slutpunkter för Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Tidsplan för avveckling av Microsoft Foundry-modeller](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migrera från Azure AI Inference SDK till OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Kom igång med Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Model Context Protocol (MCP) dokumentation](https://modelcontextprotocol.io/)
 
-[Next Foundry Local](./foundrylocal.md)  
+### Community och support
+- [AI Toolkits GitHub-lagringsplats](https://github.com/microsoft/vscode-ai-toolkit)
+- [GitHub-problem och funktionsförfrågningar](https://aka.ms/AIToolkit/feedback)
+- [Azure AI Foundry-community på Discord](https://aka.ms/azureaifoundry/discord)
+- [Marknadsplatsen för VS Code-tillägg](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+
+### Tekniska resurser
+- [Dokumentation för ONNX Runtime](https://onnxruntime.ai/)
+- [Dokumentation för Ollama](https://ollama.ai/)
+- [Dokumentation för Windows ML](https://docs.microsoft.com/en-us/windows/ai/)
+- [Dokumentation för Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)
+
+### Utbildningsvägar
+- [Kurs i grunderna för Edge AI](../Module01/README.md)
+- [Guide till små språkmodeller](../Module02/README.md)
+- [Strategier för edge-distribution](../Module03/README.md)
+- [Utveckling av Edge AI för Windows](./windowdeveloper.md)
+
+### Ytterligare resurser
+- **Lagringsplatsens statistik**: Över 1,8 tn stjärnor, över 150 grenar, över 18 medarbetare
+- **Licens**: MIT-licens
+- **Säkerhet**: Microsofts säkerhetspolicyer gäller
+- **Telemetri**: Följer telemetriinställningarna i VS Code
+
+## Slutsats
+
+AI Toolkit för Visual Studio Code är en heltäckande plattform för modern AI-utveckling och erbjuder smidiga funktioner för agentutveckling som är särskilt värdefulla för Edge AI-program. Med en modellkatalog som stöder leverantörer som Microsoft Foundry Models, Anthropic, OpenAI och Google, i kombination med lokal körning via ONNX och Ollama, erbjuder verktygslådan den flexibilitet som krävs för olika distributionsscenarier på edge-enheter.
+
+Verktygslådans styrka ligger i dess integrerade arbetssätt – från modellupptäckt och experimentering i Playground till avancerad agentutveckling med Prompt Builder, omfattande utvärderingsfunktioner och smidig integrering av MCP-verktyg. För Edge AI-utvecklare innebär det här snabb prototyputveckling och testning av AI-agenter före distribution på edge-enheter, med möjlighet att snabbt iterera och optimera för resursbegränsade miljöer.
+
+Viktiga fördelar för utveckling av Edge AI är bland annat:
+- **Snabba experiment**: Testa modeller och agenter snabbt innan du bestämmer dig för distribution på edge-enheter
+- **Flexibilitet med flera leverantörer**: Få åtkomst till modeller från olika källor för att hitta de bästa edge-lösningarna
+- **Lokal utveckling**: Testa med ONNX och Ollama för utveckling utan nätverksanslutning och med integritetsskydd
+- **Produktionsberedskap**: Generera produktionsklar kod och integrera med externa verktyg via MCP
+- **Omfattande utvärdering**: Använd inbyggda och anpassade mått för att validera Edge AI-prestanda
+
+I takt med att AI i allt större utsträckning flyttar ut till edge-enheter tillhandahåller AI Toolkit för VS Code den utvecklingsmiljö och det arbetsflöde som behövs för att bygga, testa och optimera intelligenta program för resursbegränsade miljöer. Oavsett om du utvecklar IoT-lösningar, AI-program för mobila enheter eller inbyggda intelligenta system stöder verktygslådans omfattande funktionsuppsättning och integrerade arbetsflöde hela livscykeln för Edge AI-utveckling.
+
+Med pågående utveckling och en aktiv community (över 1,8 tn GitHub-stjärnor)är AI Toolkit fortfarande ett av de främsta verktygen för AI-utveckling och utvecklas kontinuerligt för att möta behoven hos moderna AI-utvecklare som skapar lösningar för distribution på edge-enheter.
+
+[Nästa: Foundry Local](./foundrylocal.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

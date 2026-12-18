@@ -1,140 +1,140 @@
-# వర్క్‌షాప్ నోట్‌బుక్స్ - సమస్య పరిష్కార మార్గదర్శకం
+# వర్క్‌షాప్ నోట్‌బుక్‌లు - సమస్యల పరిష్కార మార్గదర్శిని
 
 ## విషయ సూచిక
 
-- [సాధారణ సమస్యలు మరియు పరిష్కారాలు](../../../../Workshop/notebooks)
-- [సెషన్ 04 ప్రత్యేక సమస్యలు](../../../../Workshop/notebooks)
-- [సెషన్ 05 ప్రత్యేక సమస్యలు](../../../../Workshop/notebooks)
-- [సెషన్ 06 ప్రత్యేక సమస్యలు](../../../../Workshop/notebooks)
-- [హార్డ్‌వేర్-స్పెసిఫిక్ సమస్యలు](../../../../Workshop/notebooks)
-- [డయాగ్నోస్టిక్ కమాండ్లు](../../../../Workshop/notebooks)
-- [సహాయం పొందడం](../../../../Workshop/notebooks)
+- [సాధారణ సమస్యలు మరియు పరిష్కారాలు](#common-issues-and-solutions)
+- [సెషన్ 04కి సంబంధించిన నిర్దిష్ట సమస్యలు](#session-04-specific-issues)
+- [సెషన్ 05కి సంబంధించిన నిర్దిష్ట సమస్యలు](#session-05-specific-issues)
+- [సెషన్ 06కి సంబంధించిన నిర్దిష్ట సమస్యలు](#session-06-specific-issues)
+- [హార్డ్‌వేర్‌కు సంబంధించిన నిర్దిష్ట సమస్యలు](#hardware-specific-issues)
+- [నిర్ధారణ ఆదేశాలు](#diagnostic-commands)
+- [సహాయం పొందడం](#getting-help)
 
 ---
 
 ## సాధారణ సమస్యలు మరియు పరిష్కారాలు
 
-### 🔴 CUDA Out of Memory
+### 🔴 CUDA మెమరీ సరిపోవడం లేదు
 
-**లోపం సందేశం:**
+**దోష సందేశం:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**మూల కారణం:** GPUకి మోడల్‌ను లోడ్ చేయడానికి సరిపడా VRAM లేదు.
+**మూల కారణం:** మోడల్‌ను లోడ్ చేయడానికి GPUలో తగినంత VRAM లేదు.
 
 **పరిష్కారాలు:**
 
-#### ఎంపిక 1: CPU వేరియంట్లను ఉపయోగించండి (సిఫార్సు చేయబడింది)
+#### ఎంపిక 1: CPU వేరియంట్‌లను ఉపయోగించండి (సిఫార్సు చేయబడింది)
 ```python
-# మీ నోట్‌బుక్‌లో, CPU వేరియంట్లను ఉపయోగించడానికి CATALOG ను నవీకరించండి
+# In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### ఎంపిక 2: GPUపై చిన్న మోడల్స్ ఉపయోగించండి
+#### ఎంపిక 2: GPUలో చిన్న మోడళ్లను ఉపయోగించండి
 ```python
-# కేవలం చిన్న మోడల్‌ను మాత్రమే ఉపయోగించండి
+# Use only the smallest model
 CATALOG = {
     'qwen2.5-0.5b': {'capabilities':['general','code','summarize','classification'],'priority':1},
 }
 ```
 
-#### ఎంపిక 3: GPU మెమరీని క్లియర్ చేయండి
+#### ఎంపిక 3: GPU మెమరీని ఖాళీ చేయండి
 ```bash
-# ఇతర GPU-తీవ్రమైన అనువర్తనాలను మూసివేయండి
-# GPU మెమరీ వినియోగాన్ని తనిఖీ చేయండి
+# Close other GPU-intensive applications
+# Check GPU memory usage
 nvidia-smi
 
-# Foundry Local సేవను పునఃప్రారంభించండి
-foundry service stop
-foundry service start
+# Restart Foundry Local service
+foundry server stop
+foundry server start
 ```
 
-#### ఎంపిక 4: GPU మెమరీని పెంచండి (సాధ్యమైతే)
-- బ్రౌజర్ ట్యాబ్స్, వీడియో ఎడిటర్లు లేదా ఇతర GPU యాప్స్‌ను మూసివేయండి
-- విండోస్ విజువల్ ఎఫెక్ట్స్‌ను తగ్గించండి
-- మీరు ఇంటిగ్రేటెడ్ + డెడికేటెడ్ ఉంటే డెడికేటెడ్ GPU ఉపయోగించండి
+#### ఎంపిక 4: GPU మెమరీని పెంచండి (వీలైతే)
+- బ్రౌజర్ ట్యాబ్‌లు, వీడియో ఎడిటర్‌లు లేదా ఇతర GPU యాప్‌లను మూసివేయండి
+- Windows దృశ్య ప్రభావాలను తగ్గించండి
+- ఇంటిగ్రేటెడ్ మరియు డెడికేటెడ్ GPUలు రెండూ ఉంటే, డెడికేటెడ్ GPUని ఉపయోగించండి
 
 ---
 
 ### 🔴 APIConnectionError: కనెక్షన్ లోపం
 
-**లోపం సందేశం:**
+**దోష సందేశం:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**మూల కారణం:** Foundry Local సర్వీస్ నడుస్తుండకపోవడం లేదా యాక్సెస్ చేయలేకపోవడం.
+**మూల కారణం:** Foundry Local సేవ నడవడం లేదు లేదా అందుబాటులో లేదు.
 
 **పరిష్కారాలు:**
 
-#### దశ 1: సర్వీస్ స్థితిని తనిఖీ చేయండి
+#### దశ 1: సేవ స్థితిని తనిఖీ చేయండి
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### దశ 2: సర్వీస్ ఆపివుంటే ప్రారంభించండి
+#### దశ 2: ఆగి ఉంటే సేవను ప్రారంభించండి
 ```bash
-foundry service start
+foundry server start
 ```
 
 #### దశ 3: ఎండ్‌పాయింట్‌ను ధృవీకరించండి
 ```bash
-# సర్వీస్ ఏ పోర్ట్ ఉపయోగిస్తున్నదో తనిఖీ చేయండి
-foundry service status
+# Check what port the service is using
+foundry server status
 
-# కర్ల్‌తో పరీక్షించండి (పోర్ట్ వేరుగా ఉంటే సర్దుబాటు చేయండి)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+# Test with curl (adjust port if different)
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### దశ 4: అవసరమైన మోడల్స్‌ను లోడ్ చేయండి
+#### దశ 4: అవసరమైన మోడళ్లను లోడ్ చేయండి
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### దశ 5: నోట్‌బుక్ కర్నెల్‌ను రీస్టార్ట్ చేయండి
-సర్వీస్ ప్రారంభించి మోడల్స్ లోడ్ చేసిన తర్వాత, నోట్‌బుక్ కర్నెల్‌ను రీస్టార్ట్ చేసి అన్ని సెల్స్‌ను మళ్లీ నడపండి.
+#### దశ 5: నోట్‌బుక్ కెర్నల్‌ను పునఃప్రారంభించండి
+సేవను ప్రారంభించి మోడళ్లను లోడ్ చేసిన తర్వాత, నోట్‌బుక్ కెర్నల్‌ను పునఃప్రారంభించి అన్ని సెల్‌లను మళ్లీ అమలు చేయండి.
 
 ---
 
-### 🔴 క్యాటలాగ్‌లో మోడల్ కనబడలేదు
+### 🔴 కేటలాగ్‌లో మోడల్ కనుగొనబడలేదు
 
-**లోపం సందేశం:**
+**దోష సందేశం:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**మూల కారణం:** మోడల్ డౌన్‌లోడ్ చేయబడలేదు లేదా Foundry Localలో లోడ్ కాలేదు.
+**మూల కారణం:** Foundry Localలో మోడల్ డౌన్‌లోడ్ కాలేదు లేదా లోడ్ కాలేదు.
 
 **పరిష్కారాలు:**
 
-#### ఎంపిక 1: మోడల్స్‌ను డౌన్‌లోడ్ చేసి లోడ్ చేయండి
+#### ఎంపిక 1: మోడళ్లను డౌన్‌లోడ్ చేసి లోడ్ చేయండి
 ```bash
-# అందుబాటులో ఉన్న మోడల్స్ జాబితా
-foundry model ls
+# List available models
+foundry model list
 
-# మోడల్ లభ్యం కాకపోతే డౌన్లోడ్ చేయండి
+# Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-# మోడల్‌ను మెమరీలో లోడ్ చేయండి
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+# Load the model into memory
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### ఎంపిక 2: ఆటో-సెలెక్షన్ మోడ్ ఉపయోగించండి
-మీ క్యాటలాగ్‌ను బేస్ మోడల్ పేర్లతో ( `-cpu` సఫిక్స్ లేకుండా) అప్డేట్ చేయండి:
+#### ఎంపిక 2: స్వయంచాలక ఎంపిక విధానాన్ని ఉపయోగించండి
+బేస్ మోడల్ పేర్లను ఉపయోగించేలా మీ CATALOGని నవీకరించండి (లేకుండా `-cpu` సఫిక్స్):
 
 ```python
 CATALOG = {
@@ -144,252 +144,253 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK మీ హార్డ్‌వేర్‌కు ఉత్తమ వేరియంట్ (CPU, GPU, లేదా NPU) ను ఆటోమేటిక్‌గా ఎంచుకుంటుంది.
+Foundry Local SDK ఉత్తమ వేరియంట్‌ను స్వయంచాలకంగా ఎంచుకుంటుంది (CPU, GPU లేదా NPU) మీ హార్డ్‌వేర్‌కు.
 
 ---
 
-### 🔴 HttpResponseError: 500 - మోడల్ లోడ్ విఫలమైంది
+### 🔴 HttpResponseError: 500 - మోడల్ లోడ్ చేయడంలో విఫలమైంది
 
-**లోపం సందేశం:**
+**దోష సందేశం:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**మూల కారణం:** మోడల్ ఫైల్ కరప్ట్ అయి ఉండవచ్చు లేదా హార్డ్‌వేర్‌కు అనుకూలంగా ఉండకపోవచ్చు.
+**మూల కారణం:** మోడల్ ఫైల్ పాడై ఉండవచ్చు లేదా హార్డ్‌వేర్‌కు అనుకూలంగా లేకపోవచ్చు.
 
 **పరిష్కారాలు:**
 
 #### మోడల్‌ను మళ్లీ డౌన్‌లోడ్ చేయండి
 ```bash
-# దెబ్బతిన్న మోడల్‌ను తొలగించండి
-foundry model remove phi-3.5-mini
+# Remove corrupted model
+foundry cache remove phi-3.5-mini
 
-# తాజా కాపీని డౌన్లోడ్ చేయండి
+# Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### వేరియంట్ మార్చి ఉపయోగించండి
+#### వేరే వేరియంట్‌ను ఉపయోగించండి
 ```bash
-# బదులుగా CPU వేరియంట్ ప్రయత్నించండి
-foundry model download phi-3.5-mini-cpu
+# Try CPU variant instead
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: మాడ్యూల్ కనబడలేదు
+### 🔴 ImportError: మాడ్యూల్ కనుగొనబడలేదు
 
-**లోపం సందేశం:**
+**దోష సందేశం:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**మూల కారణం:** foundry-local-sdk ప్యాకేజ్ ఇన్‌స్టాల్ కాలేదు.
+**మూల కారణం:** foundry-local-sdk ప్యాకేజీ ఇన్‌స్టాల్ కాలేదు.
 
 **పరిష్కారాలు:**
 
 ```bash
-# SDK ను ఇన్‌స్టాల్ చేయండి
-pip install foundry-local-sdk
+# Install SDK
+pip install foundry-local-sdk==2.5.0
 
-# ఇన్‌స్టాలేషన్‌ను ధృవీకరించండి
+# Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � మొదటి అభ్యర్థన స్లో
+### 🔴 మొదటి అభ్యర్థన నెమ్మదిగా ఉంది
 
-**లక్షణం:** మొదటి కంప్లీషన్ 30+ సెకన్లు పడుతుంది, తర్వాతి అభ్యర్థనలు వేగంగా ఉంటాయి.
+**లక్షణం:** మొదటి కంప్లీషన్‌కు 30+ సెకన్లు పడుతుంది; తర్వాతి అభ్యర్థనలు వేగంగా ఉంటాయి.
 
-**మూల కారణం:** ఇది సాధారణ ప్రవర్తన - మొదటి అభ్యర్థనలో సర్వీస్ మోడల్‌ను మెమరీలో లోడ్ చేస్తోంది.
+**మూల కారణం:** ఇది సాధారణమే — మొదటి అభ్యర్థన వచ్చినప్పుడు సేవ మోడల్‌ను మెమరీలోకి లోడ్ చేస్తోంది.
 
 **పరిష్కారాలు:**
 
-#### మోడల్స్‌ను ముందుగా లోడ్ చేయండి
+#### మోడళ్లను ముందుగానే లోడ్ చేయండి
 ```bash
-# నోట్బుక్స్ నడిపే ముందు మీరు ఉపయోగించబోయే అన్ని మోడల్స్‌ను డౌన్లోడ్ చేసి లోడ్ చేయండి
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### సర్వీస్ నడుపుతూ ఉంచండి
+#### సేవను నడుస్తూనే ఉంచండి
 ```bash
-# సేవను మాన్యువల్‌గా ప్రారంభించి, అది నడుస్తూనే ఉండనివ్వండి
-foundry service start
+# Start service manually and leave it running
+foundry server start
 ```
 
 ---
 
-## సెషన్ 04 ప్రత్యేక సమస్యలు
+## సెషన్ 04కి సంబంధించిన నిర్దిష్ట సమస్యలు
 
 ### తప్పు పోర్ట్ కాన్ఫిగరేషన్
 
-**సమస్య:** నోట్‌బుక్ తప్పు పోర్ట్‌కు కనెక్ట్ అవుతోంది (55769 vs 59959 vs 57127)
+**సమస్య:** నోట్‌బుక్ పాత లేదా తప్పు ఎండ్‌పాయింట్‌ను ఉపయోగిస్తోంది.
 
 **పరిష్కారం:**
 
-1. Foundry Local ఏ పోర్ట్ ఉపయోగిస్తున్నదో తనిఖీ చేయండి:
+1. Foundry Local ఏ ఎండ్‌పాయింట్‌ను ఉపయోగిస్తోందో తనిఖీ చేయండి:
 ```bash
-foundry service status
-# ప్రదర్శించబడిన పోర్ట్ నంబర్‌ను గమనించండి
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. నోట్‌బుక్‌లో సెల్ 10ని అప్డేట్ చేయండి:
+2. నోట్‌బుక్‌లోని Cell 10ని నవీకరించండి:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# 59959 ను మీ వాస్తవ పోర్ట్ తో మార్చండి
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. కర్నెల్‌ను రీస్టార్ట్ చేసి సెల్స్ 6, 8, 10, 12, 16, 20, 22 మళ్లీ నడపండి
+3. కెర్నల్‌ను పునఃప్రారంభించి, 6, 8, 10, 12, 16, 20, 22 సెల్‌లను మళ్లీ అమలు చేయండి
 
 ---
 
 ### తప్పు మోడల్ ఎంపిక
 
-**సమస్య:** నోట్‌బుక్ gpt-oss-20b లేదా qwen2.5-7b చూపిస్తోంది, qwen2.5-3b కాకుండా
+**సమస్య:** నోట్‌బుక్‌లో qwen2.5-1.5bకు బదులుగా gpt-oss-20b లేదా qwen2.5-7b చూపిస్తోంది
 
 **పరిష్కారం:**
 
-1. నోట్‌బుక్ కర్నెల్‌ను రీస్టార్ట్ చేయండి (పాత వేరియబుల్ స్టేట్ క్లియర్ అవుతుంది)
-2. సెల్ 10 (మోడల్ అలియాసెస్ సెట్ చేయండి) మళ్లీ నడపండి
-3. సెల్ 12 (కాన్ఫిగరేషన్ ప్రదర్శన) మళ్లీ నడపండి
-4. **ధృవీకరించండి:** సెల్ 12లో `LLM Model: qwen2.5-3b` చూపించాలి
+1. నోట్‌బుక్ కెర్నల్‌ను పునఃప్రారంభించండి (ఇది పాత వేరియబుల్ స్థితిని తొలగిస్తుంది)
+2. Cell 10ని మళ్లీ అమలు చేయండి (మోడల్ అలియాస్‌లను సెట్ చేయండి)
+3. Cell 12ని మళ్లీ అమలు చేయండి (కాన్ఫిగరేషన్‌ను చూపించండి)
+4. **ధృవీకరించండి:** Cell 12లో ఇది కనిపించాలి `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### డయాగ్నోస్టిక్ సెల్ ఫెయిల్స్
+### నిర్ధారణ సెల్ విఫలమవుతోంది
 
-**సమస్య:** సెల్ 16లో "❌ Foundry Local service not found!" చూపిస్తోంది
+**సమస్య:** Cell 16లో "❌ Foundry Local service not found!"
 
 **పరిష్కారం:**
 
-1. సర్వీస్ నడుస్తుందో లేదో తనిఖీ చేయండి:
+1. సేవ నడుస్తోందో లేదో ధృవీకరించండి:
 ```bash
-foundry service status
+foundry server status
 ```
 
 2. ఎండ్‌పాయింట్‌ను మాన్యువల్‌గా పరీక్షించండి:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. curl పనిచేస్తే కానీ నోట్‌బుక్ పనిచేయకపోతే:
-   - నోట్‌బుక్ కర్నెల్‌ను రీస్టార్ట్ చేయండి
-   - సెల్స్‌ను ఈ క్రమంలో మళ్లీ నడపండి: 6, 8, 10, 12, 14, 16
+3. curl పనిచేసినా నోట్‌బుక్ పనిచేయకపోతే:
+   - నోట్‌బుక్ కెర్నల్‌ను పునఃప్రారంభించండి
+   - సెల్‌లను క్రమంలో మళ్లీ అమలు చేయండి: 6, 8, 10, 12, 14, 16
 
-4. curl ఫెయిల్ అయితే:
-   - సర్వీస్ ప్రారంభించండి: `foundry service start`
-   - మోడల్స్ లోడ్ చేయండి: `foundry model run phi-4-mini` మరియు `foundry model run qwen2.5-3b`
+4. curl విఫలమైతే:
+   - సేవను ప్రారంభించండి: `foundry server start`
+   - మోడళ్లను లోడ్ చేయండి: `foundry run phi-4-mini` మరియు `foundry run qwen2.5-1.5b`
 
 ---
 
-### ప్రీ-ఫ్లైట్ చెక్ ఫెయిల్స్
+### ముందస్తు తనిఖీ విఫలమవుతోంది
 
-**సమస్య:** సెల్ 20లో కనెక్షన్ లోపాలు చూపిస్తోంది, అయినప్పటికీ డయాగ్నోస్టిక్ పాస్ అయింది
+**సమస్య:** నిర్ధారణ విజయవంతమైనప్పటికీ Cell 20లో కనెక్షన్ లోపాలు కనిపిస్తున్నాయి
 
 **పరిష్కారం:**
 
-1. మోడల్స్ లోడ్ అయ్యాయా అని తనిఖీ చేయండి:
+1. మోడళ్లు లోడ్ అయ్యాయో లేదో తనిఖీ చేయండి:
 ```bash
-foundry model ls
-# phi-4-mini మరియు qwen2.5-3b చూపించాలి
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. మోడల్స్ లేవంటే:
+2. మోడళ్లు లేకపోతే:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. మోడల్స్ లోడ్ అయిన తర్వాత సెల్ 20 మళ్లీ నడపండి
+3. మోడళ్లు లోడ్ అయిన తర్వాత Cell 20ని మళ్లీ అమలు చేయండి
 
 ---
 
-### None విలువలతో పోలిక విఫలం
+### పోలిక None విలువలతో విఫలమవుతోంది
 
-**సమస్య:** సెల్ 22 పూర్తి అయినా లేటెన్సీ Noneగా చూపిస్తోంది
+**సమస్య:** Cell 22 పూర్తవుతోంది, కానీ latency విలువగా None చూపిస్తోంది
 
 **పరిష్కారం:**
 
-1. ప్రీ-ఫ్లైట్ పాస్ అయిందని తనిఖీ చేయండి (సెల్ 20)
-2. సెల్ 22 మళ్లీ నడపండి - మొదటి అభ్యర్థనలో మోడల్స్ వార్మ్ అప్ కావాల్సి ఉండవచ్చు
-3. రెండు మోడల్స్ లోడ్ అయ్యాయా అని ధృవీకరించండి: `foundry model ls`
+1. ముందుగా ముందస్తు తనిఖీ విజయవంతమైందో నిర్ధారించండి (Cell 20)
+2. Cell 22ని మళ్లీ అమలు చేయండి — మొదటి అభ్యర్థనలో మోడళ్లు సిద్ధం కావాల్సి ఉండవచ్చు
+3. రెండు మోడళ్లూ లోడ్ అయ్యాయో ధృవీకరించండి: `foundry model list`
 
 ---
 
-## సెషన్ 05 ప్రత్యేక సమస్యలు
+## సెషన్ 05కి సంబంధించిన నిర్దిష్ట సమస్యలు
 
-### ఏజెంట్ తప్పు మోడల్ ఉపయోగించడం
+### ఏజెంట్ తప్పు మోడల్‌ను ఉపయోగిస్తోంది
 
-**సమస్య:** ఏజెంట్ ఆశించిన మోడల్ ఉపయోగించడంలేదు
+**సమస్య:** ఏజెంట్ ఆశించిన మోడల్‌ను ఉపయోగించడం లేదు
 
 **పరిష్కారం:**
 
 కాన్ఫిగరేషన్‌ను ధృవీకరించండి:
 ```python
-# ఏ మోడల్స్ కేటాయించబడ్డాయో తనిఖీ చేయండి
+# Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-మోడల్స్ తప్పు అయితే కర్నెల్‌ను రీస్టార్ట్ చేయండి.
+మోడళ్లు తప్పుగా ఉంటే కెర్నల్‌ను పునఃప్రారంభించండి.
 
 ---
 
-### మెమరీ కాంటెక్స్ట్ ఓవర్‌ఫ్లో
+### మెమరీ సందర్భం నిండిపోవడం
 
-**సమస్య:** ఏజెంట్ సమాధానాలు కాలక్రమేణా తగ్గిపోతున్నాయి
+**సమస్య:** కాలక్రమేణా ఏజెంట్ ప్రతిస్పందనల నాణ్యత తగ్గుతోంది
 
-**పరిష్కారం:** ఇది ఆటోమేటిక్‌గా నిర్వహించబడుతుంది - ఏజెంట్లు మెమరీలో కేవలం చివరి 6 సందేశాలను మాత్రమే ఉంచుతారు.
+**పరిష్కారం:** ఇది ఇప్పటికే స్వయంచాలకంగా నిర్వహించబడుతుంది — ఏజెంట్లు మెమరీలో చివరి 6 సందేశాలను మాత్రమే ఉంచుకుంటారు.
 
 ---
 
-## సెషన్ 06 ప్రత్యేక సమస్యలు
+## సెషన్ 06కి సంబంధించిన నిర్దిష్ట సమస్యలు
 
-### CPU vs GPU మోడల్ గందరగోళం
+### CPU మరియు GPU మోడళ్లపై గందరగోళం
 
-**సమస్య:** డిఫాల్ట్ కాన్ఫిగరేషన్ ఉపయోగిస్తున్నప్పుడు CUDA లోపాలు వస్తున్నాయి
+**సమస్య:** డిఫాల్ట్ కాన్ఫిగరేషన్‌ను ఉపయోగిస్తున్నప్పుడు CUDA లోపాలు వస్తున్నాయి
 
-**పరిష్కారం:** డిఫాల్ట్ కాన్ఫిగరేషన్ ఇప్పుడు CPU మోడల్స్ ఉపయోగిస్తుంది. CUDA లోపాలు వస్తే:
+**పరిష్కారం:** డిఫాల్ట్ కాన్ఫిగరేషన్ ఇప్పుడు CPU మోడళ్లను ఉపయోగిస్తుంది. CUDA లోపాలు కనిపిస్తే:
 
-1. మీరు డిఫాల్ట్ CPU క్యాటలాగ్ ఉపయోగిస్తున్నారా అని ధృవీకరించండి:
+1. మీరు డిఫాల్ట్ CPU కేటలాగ్‌ను ఉపయోగిస్తున్నారో ధృవీకరించండి:
 ```python
-# సెల్ CPU వేరియంట్లను చూపించాలి
+# Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. కర్నెల్‌ను రీస్టార్ట్ చేసి అన్ని సెల్స్ మళ్లీ నడపండి
+2. కెర్నల్‌ను పునఃప్రారంభించి అన్ని సెల్‌లను మళ్లీ అమలు చేయండి
 
 ---
 
-### ఉద్దేశ్య గుర్తింపు పనిచేయడం లేదు
+### ఇంటెంట్ గుర్తింపు పనిచేయడం లేదు
 
-**సమస్య:** ప్రాంప్ట్స్ తప్పు మోడల్స్‌కు రూట్ అవుతున్నాయి
+**సమస్య:** ప్రాంప్ట్‌లు తప్పు మోడళ్లకు పంపబడుతున్నాయి
 
 **పరిష్కారం:**
 
-ఉద్దేశ్య గుర్తింపును పరీక్షించండి:
+ఇంటెంట్ గుర్తింపును పరీక్షించండి:
 ```python
-# ఉద్దేశ్య గుర్తింపు పరీక్ష సెల్‌ను నడపండి
+# Run the intent detection test cell
 for prompt in test_prompts:
     intent = detect_intent(prompt)
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-ప్యాటర్న్స్ సర్దుబాటు అవసరమైతే RULES అప్డేట్ చేయండి.
+ప్యాటర్న్‌లను సర్దుబాటు చేయాల్సి ఉంటే RULESని నవీకరించండి.
 
 ---
 
-## హార్డ్‌వేర్-స్పెసిఫిక్ సమస్యలు
+## హార్డ్‌వేర్‌కు సంబంధించిన నిర్దిష్ట సమస్యలు
 
 ### NVIDIA GPU
 
@@ -399,9 +400,9 @@ nvidia-smi
 ```
 
 **సాధారణ సమస్యలు:**
-- **డ్రైవర్ పాతది:** NVIDIA డ్రైవర్స్‌ను అప్డేట్ చేయండి
-- **CUDA వెర్షన్ సరిపోలడం లేదు:** Foundry Localను మళ్లీ ఇన్‌స్టాల్ చేయండి
-- **GPU మెమరీ ఫ్రాగ్మెంటెడ్:** సిస్టమ్‌ను రీస్టార్ట్ చేయండి
+- **డ్రైవర్ పాతది**: NVIDIA డ్రైవర్‌లను నవీకరించండి
+- **CUDA వెర్షన్ సరిపోలడం లేదు**: Foundry Localను మళ్లీ ఇన్‌స్టాల్ చేయండి
+- **GPU మెమరీ విభజితమైంది**: సిస్టమ్‌ను పునఃప్రారంభించండి
 
 ### Qualcomm NPU
 
@@ -411,61 +412,61 @@ foundry device info
 ```
 
 **సాధారణ సమస్యలు:**
-- **NPU డ్రైవర్స్ ఇన్‌స్టాల్ కాలేదు:** Qualcomm NPU డ్రైవర్స్ ఇన్‌స్టాల్ చేయండి
-- **NPU వేరియంట్ అందుబాటులో లేదు:** CPU వేరియంట్ ఉపయోగించండి
-- **విండోస్ వెర్షన్ చాలా పాతది:** తాజా Windows 11కి అప్డేట్ చేయండి
+- **NPU డ్రైవర్‌లు ఇన్‌స్టాల్ కాలేదు**: Qualcomm NPU డ్రైవర్‌లను ఇన్‌స్టాల్ చేయండి
+- **NPU వేరియంట్ అందుబాటులో లేదు**: CPU వేరియంట్‌ను ఉపయోగించండి
+- **Windows వెర్షన్ చాలా పాతది**: తాజా Windows 11కి నవీకరించండి
 
-### CPU-Only సిస్టమ్స్
+### CPU-మాత్రమే సిస్టమ్‌లు
 
-**సిఫార్సు చేసిన మోడల్స్:**
+**సిఫార్సు చేయబడిన మోడళ్లు:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**పర్ఫార్మెన్స్ సూచనలు:**
-- చిన్న మోడల్స్ ఉపయోగించండి
-- max_tokens తగ్గించండి
-- మొదటి అభ్యర్థనకు ఎక్కువ సహనం చూపండి
+**పనితీరు చిట్కాలు:**
+- అత్యంత చిన్న మోడళ్లను ఉపయోగించండి
+- తగ్గించండి max_tokens
+- మొదటి అభ్యర్థన కోసం మరింత వేచి ఉండండి
 
 ---
 
-## డయాగ్నోస్టిక్ కమాండ్లు
+## నిర్ధారణ ఆదేశాలు
 
-### అన్నీ తనిఖీ చేయండి
+### అన్నింటినీ తనిఖీ చేయండి
 ```bash
-# సేవ స్థితి
-foundry service status
+# Service status
+foundry server status
 
-# మోడల్స్ జాబితా
-foundry model ls
+# List models
+foundry model list
 
-# పరికరం సమాచారం
+# Device info
 foundry device info
 
-# సంస్కరణ సమాచారం
+# Version info
 foundry --version
 
-# ఆరోగ్య తనిఖీ
-curl http://localhost:55769/health
+# Health check
+curl http://localhost:<port>/health
 ```
 
 ### Pythonలో
 ```python
-# SDK దిగుమతి తనిఖీ చేయండి
+# Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
 
-# సేవ కనెక్టివిటీని తనిఖీ చేయండి
+# Check service connectivity
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -476,94 +477,94 @@ except Exception as e:
 
 ## సహాయం పొందడం
 
-### 1. లాగ్స్ తనిఖీ చేయండి
+### 1. లాగ్‌లను తనిఖీ చేయండి
 ```bash
-# విండోస్
-foundry service logs
+# Windows
+foundry server logs
 
-# లేదా విండోస్ ఈవెంట్ వీవర్ను తనిఖీ చేయండి
-# అప్లికేషన్ లాగ్స్ -> మైక్రోసాఫ్ట్-ఫౌండ్రీలోకల్
+# Or check Windows Event Viewer
+# Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. GitHub Issues
-- ఉన్న ఇష్యూలను శోధించండి: https://github.com/microsoft/Foundry-Local/issues
-- క్రింది వివరాలతో కొత్త ఇష్యూ సృష్టించండి:
-  - లోపం సందేశం (పూర్తి టెక్స్ట్)
-  - `foundry service status` అవుట్‌పుట్
-  - `foundry --version` అవుట్‌పుట్
-  - GPU/NPU సమాచారం (nvidia-smi, మొదలైనవి)
-  - సమస్య పునరుత్పత్తి చేయడానికి దశలు
+### 2. GitHub సమస్యలు
+- ఇప్పటికే ఉన్న సమస్యలను వెతకండి: https://github.com/microsoft/Foundry-Local/issues
+- క్రింది వివరాలతో కొత్త సమస్యను సృష్టించండి:
+  - దోష సందేశం (పూర్తి వచనం)
+  - దీని అవుట్‌పుట్ `foundry server status`
+  - దీని అవుట్‌పుట్ `foundry --version`
+  - GPU/NPU సమాచారం (nvidia-smi మొదలైనవి.)
+  - మళ్లీ సమస్యను కలిగించే దశలు
 
 ### 3. డాక్యుమెంటేషన్
 - **ప్రధాన రిపాజిటరీ**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI రిఫరెన్స్**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **సమస్య పరిష్కారం**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **CLI సూచిక**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **సమస్యల పరిష్కారం**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## త్వరిత పరిష్కారాల చెక్లిస్ట్
+## త్వరిత పరిష్కారాల తనిఖీ జాబితా
 
-సమస్యలు వచ్చినప్పుడు ఈ క్ర‌మంలో ప్రయత్నించండి:
+సమస్యలు ఎదురైతే, ఈ క్రమంలో ప్రయత్నించండి:
 
-- [ ] సర్వీస్ నడుస్తుందా తనిఖీ చేయండి: `foundry service status`
-- [ ] సర్వీస్ రీస్టార్ట్ చేయండి: `foundry service stop && foundry service start`
-- [ ] మోడల్ ఉందా తనిఖీ చేయండి: `foundry model ls | grep phi-4-mini`
-- [ ] అవసరమైన మోడల్స్ లోడ్ చేయండి: `foundry model run phi-4-mini`
-- [ ] GPU మెమరీ తనిఖీ చేయండి: `nvidia-smi` (NVIDIA అయితే)
-- [ ] CPU వేరియంట్ ప్రయత్నించండి: `phi-4-mini` బదులు `phi-4-mini-cpu` ఉపయోగించండి
-- [ ] నోట్‌బుక్ కర్నెల్ రీస్టార్ట్ చేయండి
-- [ ] నోట్‌బుక్ అవుట్‌పుట్స్ క్లియర్ చేసి అన్ని సెల్స్ మళ్లీ నడపండి
-- [ ] SDK మళ్లీ ఇన్‌స్టాల్ చేయండి: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] సిస్టమ్ రీబూట్ చేయండి (చివరి మార్గం)
+- [ ] సేవ నడుస్తోందో తనిఖీ చేయండి: `foundry server status`
+- [ ] సేవను పునఃప్రారంభించండి: `foundry server stop && foundry server start`
+- [ ] మోడల్ ఉందో ధృవీకరించండి: `foundry model list | grep phi-4-mini`
+- [ ] అవసరమైన మోడళ్లను లోడ్ చేయండి: `foundry run phi-4-mini`
+- [ ] GPU మెమరీని తనిఖీ చేయండి: `nvidia-smi` (NVIDIA అయితే)
+- [ ] వంటి CPU-సామర్థ్యం గల బేస్ అలియాస్‌ను ఉపయోగించండి `qwen3-0.6b`; వేరియంట్‌ను కేటలాగ్ ఎంచుకోనివ్వండి
+- [ ] నోట్‌బుక్ కెర్నల్‌ను పునఃప్రారంభించండి
+- [ ] నోట్‌బుక్ అవుట్‌పుట్‌లను తొలగించి అన్ని సెల్‌లను మళ్లీ అమలు చేయండి
+- [ ] SDKని మళ్లీ ఇన్‌స్టాల్ చేయండి: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] సిస్టమ్‌ను రీబూట్ చేయండి (చివరి ప్రయత్నంగా)
 
 ---
 
-## నివారణ సూచనలు
+## నివారణ చిట్కాలు
 
-### ఉత్తమ ఆచారాలు
+### ఉత్తమ పద్ధతులు
 
-1. **ఎప్పుడూ ముందుగా సర్వీస్ తనిఖీ చేయండి:**
+1. **ఎల్లప్పుడూ ముందుగా సేవను తనిఖీ చేయండి:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **డిఫాల్ట్‌గా CPU వేరియంట్లు ఉపయోగించండి:**
+2. **డిఫాల్ట్‌గా CPU వేరియంట్‌లను ఉపయోగించండి:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **నోట్‌బుక్స్ నడపడానికి ముందు మోడల్స్ ముందుగా లోడ్ చేయండి:**
+3. **నోట్‌బుక్‌లను అమలు చేయడానికి ముందు మోడళ్లను ముందుగానే లోడ్ చేయండి:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **సర్వీస్ నడుపుతూ ఉంచండి:**
-   - అవసరం లేకుండా సర్వీస్ ఆపవద్దు/ప్రారంభించవద్దు
-   - సెషన్ల మధ్య బ్యాక్‌గ్రౌండ్‌లో నడిపించండి
+4. **సేవను నడుస్తూనే ఉంచండి:**
+   - ఆపకండి/అనవసరంగా సేవను ప్రారంభించకండి
+   - సెషన్‌ల మధ్య దాన్ని బ్యాక్‌గ్రౌండ్‌లో నడవనివ్వండి
 
 5. **వనరులను పర్యవేక్షించండి:**
-   - నడపడానికి ముందు GPU మెమరీ తనిఖీ చేయండి
-   - అవసరం లేని GPU యాప్స్ మూసివేయండి
-   - టాస్క్ మేనేజర్ / nvidia-smi ఉపయోగించండి
+   - అమలు చేయడానికి ముందు GPU మెమరీని తనిఖీ చేయండి
+   - అవసరం లేని GPU అప్లికేషన్‌లను మూసివేయండి
+   - Task Managerని ఉపయోగించండి / nvidia-smi
 
-6. **నియమితంగా అప్డేట్ చేయండి:**
+6. **క్రమం తప్పకుండా నవీకరించండి:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**చివరిసారిగా నవీకరించబడింది:** అక్టోబర్ 8, 2025
+**చివరిగా నవీకరించిన తేదీ:** అక్టోబర్ 8, 2025
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారుల బాధ్యత మేము తీసుకోము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -14,45 +14,43 @@
 
 ## ضروریات
 
-- سیشنز 1–3 مکمل  
-- `chainlit` انسٹال کیا ہوا (پہلے سے `requirements.txt` میں Module08 کے لیے موجود ہے)  
-- WebGPU-قابل براؤزر (Edge / Chrome تازہ ترین ورژن Windows 11 پر)  
-- Foundry Local چل رہا ہو (`foundry service status`)  
+- سیشنز 1–3 مکمل ہو گئے
+- `chainlit` انسٹال (پہلے ہی میں `requirements.txt` Module08 کے لیے)
+- WebGPU کی صلاحیت رکھنے والا براؤزر (Edge / Windows 11 پر Chrome کا تازہ ترین ورژن)
+- Foundry Local چل رہا ہے (`foundry server status`)
 
 ### کراس پلیٹ فارم نوٹس
 
 Windows بنیادی ہدف کا ماحول ہے۔ macOS ڈیولپرز کے لیے جو نیٹیو بائنریز کا انتظار کر رہے ہیں:  
-1. Foundry Local کو Windows 11 VM (Parallels / UTM) یا ریموٹ Windows ورک اسٹیشن میں چلائیں۔  
-2. سروس کو ظاہر کریں (ڈیفالٹ پورٹ 5273) اور macOS پر سیٹ کریں:  
+1. Windows 11 VM میں Foundry Local چلائیں (Parallels / UTM) یا کسی ریموٹ Windows ورک اسٹیشن پر۔
+2. سروس کو صرف قابلِ اعتماد نیٹ ورک پر دستیاب رکھیں، اور اس کے دکھائے گئے URL کو استعمال کریں `foundry server status`، اور macOS پر endpoint سیٹ کریں:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
 3. وہی Python ورچوئل ماحول کے مراحل استعمال کریں جو پہلے سیشنز میں تھے۔  
 
 Chainlit انسٹال کریں (دونوں پلیٹ فارمز پر):  
 ```bash
 pip install chainlit
 ```
-  
 
 ## ڈیمو فلو (30 منٹ)
 
 ### 1. Phi (SLM) بمقابلہ GPT-OSS-20B (LLM) کا موازنہ کریں (6 منٹ)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
-  
+
 ٹریک کریں: جواب کی گہرائی، حقائق کی درستگی، اسلوب کی خوبصورتی، لیٹینسی۔  
 
 GPU کو فعال کرنے کے بعد تھروپٹ میں تبدیلیوں کا مشاہدہ کریں بمقابلہ صرف CPU۔  
@@ -81,10 +79,10 @@ GPU کو فعال کرنے کے بعد تھروپٹ میں تبدیلیوں کا
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -99,7 +97,7 @@ GPU کو فعال کرنے کے بعد تھروپٹ میں تبدیلیوں کا
 </body>
 </html>
 ```
-  
+
 فائل کو براؤزر میں کھولیں؛ کم لیٹینسی مقامی راؤنڈ ٹرپ کا مشاہدہ کریں۔  
 
 ### 4. Chainlit RAG چیٹ ایپ (7 منٹ)
@@ -110,6 +108,7 @@ GPU کو فعال کرنے کے بعد تھروپٹ میں تبدیلیوں کا
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -118,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -129,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -139,13 +154,12 @@ async def main(message: cl.Message):
     )
     await cl.Message(content=resp.choices[0].message.content).send()
 ```
-  
+
 چلائیں:  
 
 ```powershell
 chainlit run samples/04-cutting-edge/chainlit_app.py -w
 ```
-  
 
 ### 5. اسٹارٹر پروجیکٹ: `04-webgpu-inference` کو اپنائیں (6 منٹ)
 
@@ -176,7 +190,6 @@ foundry model list
 #   set BENCH_MODELS=phi-4-mini,gpt-oss-20b
 #   python -m session03.benchmark_oss_models
 ```
-  
 
 ## مسائل کا حل
 
@@ -206,11 +219,9 @@ foundry model list
 | `webgpu_demo.html` | مستقبل کی آن ڈیوائس براؤزر انفرنس پیش نظارہ | کم لیٹینسی مقامی راؤنڈ ٹرپ + UX بیانیہ دکھائیں | صرف لائیو یوزر پرامپٹ |
 
 ### منظرنامہ بیانیہ
-
 پروڈکٹ آرگنائزیشن ایک ایگزیکٹو بریفنگ جنریٹر چاہتی ہے۔ ایک ہلکا SLM (phi‑4‑mini) خلاصے تیار کرتا ہے؛ ایک بڑا LLM (gpt‑oss‑20b) صرف اعلیٰ ترجیحی رپورٹس کو بہتر بنا سکتا ہے۔ سیشن اسکرپٹس تجرباتی لیٹینسی اور ٹوکن میٹرکس کو کیپچر کرتے ہیں تاکہ ہائبرڈ ڈیزائن کو جواز فراہم کیا جا سکے، جبکہ Chainlit ڈیمو یہ ظاہر کرتا ہے کہ کس طرح گراؤنڈڈ بازیافت چھوٹے ماڈل کے جوابات کو حقائق پر مبنی رکھتی ہے۔ WebGPU کانسیپٹ پیج مکمل طور پر کلائنٹ سائیڈ پروسیسنگ کے لیے وژن کا راستہ فراہم کرتا ہے جب براؤزر ایکسیلریشن پختہ ہو جائے۔
 
 ### کم سے کم RAG کانٹیکسٹ (Chainlit)
-
 ```python
 DOCS = [
   "Foundry Local enables local model execution with OpenAI-compatible APIs.",
@@ -218,10 +229,8 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."
 ]
 ```
-  
 
 ### ہائبرڈ ڈرافٹ→ریفائن فلو (پسیوڈو)
-
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":prompt}], max_tokens=280)
 if len(draft) < 600:  # heuristic: escalate only for longer briefs or flagged topics
@@ -229,7 +238,7 @@ if len(draft) < 600:  # heuristic: escalate only for longer briefs or flagged to
 else:
     final, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Refine and polish:\n{draft}"}], max_tokens=220)
 ```
-  
+
 دونوں لیٹینسی اجزاء کو ٹریک کریں تاکہ مخلوط اوسط لاگت کی رپورٹ دی جا سکے۔  
 
 ### اختیاری بہتریاں
@@ -253,7 +262,6 @@ else:
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":task}], max_tokens=300, temperature=0.4)
 refine, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Improve clarity but keep facts:\n{draft}"}], max_tokens=220, temperature=0.3)
 ```
-  
 
 #### لیٹینسی بریک ڈاؤن خاکہ
 
@@ -265,12 +273,12 @@ t1 = time.time(); text,_ = chat_once(alias, messages=msgs, max_tokens=180)
 full_ms = (time.time()-t1)*1000
 print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ```
-  
+
 ماڈلز کے درمیان منصفانہ موازنہ کے لیے مستقل پیمائش کے فریم ورک کا استعمال کریں۔
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

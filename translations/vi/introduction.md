@@ -1,12 +1,12 @@
-# Giới thiệu về Edge AI cho Người Mới Bắt Đầu
+# Giới thiệu về Edge AI cho người mới bắt đầu
 
-![Giới thiệu Edge AI](../../translated_images/vi/cover.eb18d1b9605d754b.webp)
+![Giới thiệu về Edge AI](../../translated_images/vi/cover.eb18d1b9605d754b.webp)
 
-Chào mừng bạn đến với hành trình khám phá **Trí tuệ Nhân tạo tại Biên (Edge AI)** – một cách tiếp cận đột phá mang sức mạnh của AI trực tiếp đến nơi dữ liệu được tạo ra và quyết định cần được thực hiện. Phần giới thiệu này sẽ giúp bạn hiểu tại sao Edge AI là tương lai của tính toán thông minh và cách bạn có thể làm chủ việc triển khai nó.
+Chào mừng bạn bắt đầu hành trình khám phá **Trí tuệ nhân tạo biên** – một phương pháp mang tính cách mạng, đưa sức mạnh của AI trực tiếp đến nơi dữ liệu được tạo ra và các quyết định cần được đưa ra. Phần giới thiệu này sẽ đặt nền tảng giúp bạn hiểu vì sao Edge AI là tương lai của điện toán thông minh và cách làm chủ việc triển khai công nghệ này.
 
 ## Edge AI là gì?
 
-Edge AI là sự chuyển đổi cơ bản từ xử lý AI dựa trên đám mây truyền thống sang **trí tuệ tại chỗ, trên thiết bị**. Thay vì gửi dữ liệu đến các máy chủ ở xa, Edge AI xử lý thông tin trực tiếp trên các thiết bị biên – như điện thoại thông minh, cảm biến IoT, thiết bị công nghiệp, xe tự hành, và hệ thống nhúng.
+Edge AI đánh dấu sự chuyển đổi căn bản từ xử lý AI truyền thống dựa trên đám mây sang **trí tuệ cục bộ, ngay trên thiết bị**. Thay vì gửi dữ liệu đến các máy chủ ở xa, Edge AI xử lý thông tin trực tiếp trên các thiết bị biên – điện thoại thông minh, cảm biến IoT, thiết bị công nghiệp, xe tự hành và hệ thống nhúng.
 
 ### Mô hình Edge AI
 
@@ -15,196 +15,197 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Sự thay đổi này loại bỏ việc gửi dữ liệu qua lại với đám mây, mang lại:
-- **Phản hồi tức thì** (độ trễ dưới mili giây)
-- **Tăng cường quyền riêng tư** (dữ liệu không rời khỏi thiết bị)
-- **Hoạt động đáng tin cậy** (hoạt động không cần kết nối internet)
-- **Giảm chi phí** (sử dụng băng thông và tài nguyên đám mây tối thiểu)
+Khi một ứng dụng thực hiện suy luận cục bộ thay vì gọi dịch vụ đám mây, ứng dụng có thể tránh được độ trễ của một lượt truyền dữ liệu qua mạng:
+- **Độ trễ thấp hơn** khi mô hình và dữ liệu cần thiết có sẵn tại chỗ; thời gian phản hồi thực tế còn tùy thuộc vào thiết bị và khối lượng công việc
+- **Kiểm soát dữ liệu tốt hơn** vì ứng dụng có thể xử lý dữ liệu cục bộ thay vì gửi đến dịch vụ đám mây
+- **Hoạt động ngoại tuyến** khi ứng dụng, mô hình và các thành phần phụ thuộc không cần kết nối mạng
+- **Truyền ít dữ liệu hơn** và có thể giảm mức sử dụng tài nguyên điện toán đám mây, nhưng cần cân nhắc chi phí phần cứng cục bộ, năng lượng và bảo trì
 
-## Tại sao Edge AI quan trọng ngay lúc này
+## Vì sao Edge AI quan trọng vào thời điểm này
 
-### Sự hội tụ của đổi mới
+### Sự hội tụ hoàn hảo của đổi mới
 
-Ba xu hướng công nghệ đã kết hợp để làm cho Edge AI không chỉ khả thi mà còn thiết yếu:
+Ba xu hướng công nghệ đã hội tụ, khiến Edge AI không chỉ khả thi mà còn thiết yếu:
 
-1. **Cách mạng phần cứng**: Các chipset hiện đại (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) tích hợp khả năng tăng tốc AI vào các gói nhỏ gọn, tiết kiệm năng lượng.
-2. **Tối ưu hóa mô hình**: Các Mô hình Ngôn ngữ Nhỏ (SLMs) như Phi-4, Gemma, và Mistral cung cấp 80-90% hiệu suất của mô hình lớn trong kích thước chỉ 10-20%.
-3. **Nhu cầu thực tế**: Các ngành công nghiệp yêu cầu AI tức thì, riêng tư và đáng tin cậy mà các giải pháp đám mây không thể đáp ứng.
+1. **Cuộc cách mạng phần cứng**: Các chipset hiện đại (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) giờ đây tích hợp khả năng tăng tốc AI trong các gói sản phẩm nhỏ gọn, tiết kiệm điện
+2. **Tối ưu hóa mô hình**: Mô hình ngôn ngữ nhỏ (SLM) có thể giảm yêu cầu triển khai, nhưng chất lượng và mức sử dụng tài nguyên tùy thuộc vào mô hình, tác vụ, phần cứng và phương pháp tối ưu hóa
+3. **Nhu cầu thực tế**: Các ngành cần AI tức thời, riêng tư và đáng tin cậy mà các giải pháp đám mây không thể đáp ứng
 
-### Các yếu tố thúc đẩy kinh doanh quan trọng
+### Các động lực kinh doanh then chốt
 
-**Quyền riêng tư & Tuân thủ**
-- Y tế: Dữ liệu bệnh nhân phải được giữ tại chỗ (tuân thủ HIPAA)
-- Tài chính: Xử lý giao dịch yêu cầu chủ quyền dữ liệu
-- Sản xuất: Các quy trình độc quyền cần được bảo vệ khỏi sự lộ diện
+**Quyền riêng tư và tuân thủ**
+- Y tế: Bảo vệ thông tin bệnh nhân và tuân thủ các yêu cầu áp dụng cho tổ chức và hoạt động triển khai
+- Tài chính: Áp dụng các yêu cầu về quản trị và lưu trú dữ liệu cho quá trình xử lý giao dịch
+- Sản xuất: Bảo vệ dữ liệu vận hành và dữ liệu độc quyền khỏi truy cập trái phép
 
-**Yêu cầu về hiệu suất**
-- Xe tự hành: Quyết định quan trọng về tính mạng trong mili giây
+**Yêu cầu về hiệu năng**
+- Xe tự hành: Đưa ra quyết định quan trọng đối với tính mạng chỉ trong vài mili giây
 - Tự động hóa công nghiệp: Kiểm soát chất lượng và giám sát an toàn theo thời gian thực
-- Trò chơi & AR/VR: Trải nghiệm sống động yêu cầu độ trễ không đáng kể
+- Trò chơi điện tử và AR/VR: Trải nghiệm nhập vai đòi hỏi độ trễ không thể nhận biết
 
 **Hiệu quả kinh tế**
-- Viễn thông: Xử lý hàng triệu cảm biến IoT tại chỗ
-- Bán lẻ: Phân tích tại cửa hàng mà không tốn băng thông lớn
-- Thành phố thông minh: Trí tuệ phân tán trên hàng ngàn thiết bị
+- Viễn thông: Xử lý cục bộ hàng triệu kết quả đọc từ cảm biến IoT
+- Bán lẻ: Phân tích tại cửa hàng mà không tốn chi phí băng thông khổng lồ
+- Thành phố thông minh: Trí tuệ phân tán trên hàng nghìn thiết bị
 
-## Các ngành công nghiệp được chuyển đổi bởi Edge AI
+## Các ngành được Edge AI chuyển đổi
 
-### 🏭 **Sản xuất & Công nghiệp 4.0**
-- **Bảo trì dự đoán**: Các mô hình AI trên thiết bị công nghiệp dự đoán lỗi trước khi xảy ra
+### 🏭 **Sản xuất và Công nghiệp 4.0**
+- **Bảo trì dự đoán**: Các mô hình AI trên thiết bị công nghiệp dự đoán sự cố trước khi chúng xảy ra
 - **Kiểm soát chất lượng**: Phát hiện lỗi theo thời gian thực trên dây chuyền sản xuất
-- **Giám sát an toàn**: Phát hiện và phản ứng ngay lập tức với nguy hiểm
-- **Chuỗi cung ứng**: Quản lý hàng tồn kho thông minh tại mọi điểm nút
+- **Giám sát an toàn**: Phát hiện và ứng phó nguy cơ tức thời
+- **Chuỗi cung ứng**: Quản lý hàng tồn kho thông minh tại mọi mắt xích
 
-**Tác động thực tế**: Siemens sử dụng Edge AI để bảo trì dự đoán, giảm thời gian ngừng hoạt động từ 30-50% và chi phí bảo trì 25%.
+**Ví dụ ứng dụng**: Một mô hình cục bộ có thể phân tích dữ liệu cảm biến thiết bị và giúp phát hiện các dấu hiệu để nhóm bảo trì kiểm tra.
 
-### 🏥 **Y tế & Thiết bị y tế**
-- **Hình ảnh chẩn đoán**: Phân tích X-quang và MRI bằng AI tại điểm chăm sóc
-- **Giám sát bệnh nhân**: Đánh giá sức khỏe liên tục qua thiết bị đeo
-- **Hỗ trợ phẫu thuật**: Hướng dẫn theo thời gian thực trong các quy trình
-- **Phát hiện thuốc**: Xử lý cục bộ các mô phỏng phân tử
+### 🏥 **Y tế và thiết bị y tế**
+- **Chẩn đoán hình ảnh**: Phân tích X-quang và MRI bằng AI ngay tại điểm chăm sóc
+- **Theo dõi bệnh nhân**: Đánh giá sức khỏe liên tục thông qua thiết bị đeo
+- **Hỗ trợ phẫu thuật**: Hướng dẫn theo thời gian thực trong quá trình thực hiện thủ thuật
+- **Khám phá thuốc**: Xử lý cục bộ các mô phỏng phân tử
 
-**Tác động thực tế**: Các giải pháp Edge AI của Philips giúp các bác sĩ chẩn đoán nhanh hơn 40% trong khi vẫn duy trì độ chính xác 99%.
+**Ví dụ ứng dụng**: Quy trình chẩn đoán hình ảnh có thể chạy mô hình gần thiết bị để giúp ưu tiên hình ảnh cần được đánh giá lâm sàng. Mọi ứng dụng lâm sàng đều cần được thẩm định và giám sát phù hợp.
 
-### 🚗 **Hệ thống tự hành & Giao thông vận tải**
-- **Xe tự lái**: Quyết định trong tích tắc để điều hướng và đảm bảo an toàn
-- **Quản lý giao thông**: Kiểm soát giao lộ thông minh và tối ưu hóa luồng giao thông
-- **Hoạt động đội xe**: Tối ưu hóa tuyến đường theo thời gian thực và giám sát sức khỏe phương tiện
-- **Logistics**: Robot kho tự động và hệ thống giao hàng
+### 🚗 **Hệ thống tự hành và giao thông vận tải**
+- **Xe tự lái**: Đưa ra quyết định trong tích tắc để điều hướng và đảm bảo an toàn
+- **Quản lý giao thông**: Điều khiển giao lộ thông minh và tối ưu hóa lưu lượng
+- **Hoạt động đội xe**: Tối ưu hóa lộ trình và giám sát tình trạng phương tiện theo thời gian thực
+- **Hậu cần**: Robot kho hàng và hệ thống giao hàng tự hành
 
-**Tác động thực tế**: Hệ thống Full Self-Driving của Tesla xử lý dữ liệu cảm biến tại chỗ, thực hiện hơn 40 quyết định mỗi giây để điều hướng tự động an toàn.
+**Ví dụ ứng dụng**: Một phương tiện có thể xử lý dữ liệu cảm biến cục bộ để hỗ trợ tính năng điều hướng và hỗ trợ người lái. Các hệ thống trọng yếu về an toàn cần được thẩm định nghiêm ngặt.
 
-### 🏙️ **Thành phố thông minh & Cơ sở hạ tầng**
-- **An toàn công cộng**: Phát hiện mối đe dọa theo thời gian thực và phản ứng khẩn cấp
+### 🏙️ **Thành phố và cơ sở hạ tầng thông minh**
+- **An toàn công cộng**: Phát hiện mối đe dọa và ứng phó khẩn cấp theo thời gian thực
 - **Quản lý năng lượng**: Tối ưu hóa lưới điện thông minh và tích hợp năng lượng tái tạo
-- **Giám sát môi trường**: Theo dõi chất lượng không khí, tiếng ồn và khí hậu
-- **Quy hoạch đô thị**: Phân tích luồng giao thông và tối ưu hóa cơ sở hạ tầng
+- **Giám sát môi trường**: Theo dõi chất lượng không khí, ô nhiễm tiếng ồn và khí hậu
+- **Quy hoạch đô thị**: Phân tích lưu lượng giao thông và tối ưu hóa cơ sở hạ tầng
 
-**Tác động thực tế**: Sáng kiến thành phố thông minh của Singapore sử dụng hơn 100,000 cảm biến Edge AI để quản lý giao thông, giảm thời gian đi lại 25%.
+**Ví dụ ứng dụng**: Một hệ thống giao thông có thể xử lý dữ liệu camera hoặc cảm biến cục bộ và chỉ chia sẻ thông tin cần thiết cho việc quản lý giao thông.
 
-### 📱 **Công nghệ tiêu dùng & Di động**
-- **AI trên điện thoại thông minh**: Nâng cao chất lượng ảnh, trợ lý giọng nói, và cá nhân hóa
-- **Nhà thông minh**: Tự động hóa và hệ thống an ninh thông minh
-- **Thiết bị đeo**: Giám sát sức khỏe và tối ưu hóa thể chất
-- **Trò chơi**: Nâng cao đồ họa theo thời gian thực và tối ưu hóa trải nghiệm chơi game
+### 📱 **Công nghệ tiêu dùng và thiết bị di động**
+- **AI trên điện thoại thông minh**: Nâng cao chất lượng ảnh, trợ lý giọng nói và cá nhân hóa
+- **Nhà thông minh**: Hệ thống tự động hóa và bảo mật thông minh
+- **Thiết bị đeo**: Theo dõi sức khỏe và tối ưu hóa thể chất
+- **Trò chơi điện tử**: Nâng cao đồ họa và tối ưu hóa lối chơi theo thời gian thực
 
-**Tác động thực tế**: Neural Engine của Apple xử lý 15.8 nghìn tỷ phép tính mỗi giây tại chỗ, cho phép các tính năng như dịch ngôn ngữ theo thời gian thực và nhiếp ảnh tính toán.
+**Ví dụ ứng dụng**: Điện thoại và PC có thể chạy mô hình hình ảnh và ngôn ngữ cục bộ để cung cấp các tính năng như cải thiện hình ảnh hoặc dịch thuật.
 
-## Mô hình Ngôn ngữ Nhỏ: Động cơ của Edge AI
+## Mô hình ngôn ngữ nhỏ: Động lực của Edge AI
 
-### Mô hình Ngôn ngữ Nhỏ (SLMs) là gì?
+### Mô hình ngôn ngữ nhỏ là gì (SLM)?
 
-SLMs là **phiên bản nén, tối ưu hóa** của các mô hình ngôn ngữ lớn, được thiết kế đặc biệt cho triển khai tại biên:
+Mô hình ngôn ngữ nhỏ (SLM) là các mô hình ngôn ngữ được thiết kế hoặc điều chỉnh để sử dụng ít tài nguyên hơn nhiều mô hình ngôn ngữ lớn. Kích thước và năng lực khác nhau tùy theo mô hình:
 
-- **Phi-4**: 14 tỷ tham số, tối ưu hóa cho suy luận và tạo mã
-- **Gemma 2B/7B**: Các mô hình hiệu quả của Google cho các nhiệm vụ NLP đa dạng
-- **Mistral-7B**: Mô hình hiệu suất cao với giấy phép thân thiện với thương mại
-- **Qwen Series**: Các mô hình đa ngôn ngữ của Alibaba tối ưu hóa cho triển khai di động
+- **Phi-4**: Một thành viên trong dòng mô hình 14B tham số, được thiết kế cho các tác vụ suy luận và ngôn ngữ
+- **Gemma 3**: Dòng mô hình của Google, với kích thước và năng lực khác nhau tùy từng phiên bản
+- **Mistral**: Một dòng mô hình ngôn ngữ; hãy kiểm tra giấy phép và yêu cầu triển khai của mô hình được chọn
+- **Qwen**: Dòng mô hình đa ngôn ngữ với năng lực và giấy phép khác nhau tùy phiên bản
 
-### Lợi thế của SLM
+### Ưu thế của SLM
 
-| Khả năng | Mô hình Ngôn ngữ Lớn | Mô hình Ngôn ngữ Nhỏ |
-|----------|-----------------------|-----------------------|
-| **Kích thước** | 70B-405B tham số | 1B-14B tham số |
-| **Bộ nhớ** | 40-200GB RAM | 2-16GB RAM |
-| **Tốc độ suy luận** | 2-10 giây | 50-500ms |
-| **Triển khai** | Máy chủ cao cấp | Điện thoại thông minh, thiết bị nhúng |
-| **Chi phí** | Hàng ngàn USD/tháng | Chi phí phần cứng một lần |
-| **Quyền riêng tư** | Dữ liệu gửi lên đám mây | Xử lý tại chỗ |
+| Đặc tính | Mô hình ngôn ngữ lớn | Mô hình ngôn ngữ nhỏ |
+|------------|----------------------|----------------------|
+| **Kích thước** | Thường lớn, nhưng thay đổi tùy mô hình | Thường nhỏ hơn, nhưng thay đổi tùy mô hình |
+| **Bộ nhớ** | Tùy thuộc vào mô hình, ngữ cảnh và cấu hình phục vụ | Tùy thuộc vào mô hình, lượng tử hóa, ngữ cảnh và môi trường chạy |
+| **Tốc độ suy luận** | Đo lường theo mô hình và khối lượng công việc | Đo lường trên thiết bị đích và với khối lượng công việc thực tế |
+| **Triển khai** | Thường được lưu trữ trên máy chủ | Có thể chạy trên PC, điện thoại hoặc thiết bị nhúng đáp ứng các yêu cầu của mô hình |
+| **Chi phí** | Có thể bao gồm chi phí lưu trữ và sử dụng định kỳ | Tránh được một số chi phí suy luận trên đám mây nhưng vẫn sử dụng phần cứng và năng lượng tại chỗ |
+| **Quyền riêng tư** | Cách xử lý dữ liệu tùy thuộc vào dịch vụ và cấu hình | Xử lý cục bộ có thể giữ dữ liệu trên thiết bị nếu ứng dụng được cấu hình như vậy |
 
-### Kiểm tra thực tế về hiệu suất
+### Kiểm chứng hiệu năng thực tế
 
-Các SLM hiện đại đạt được khả năng đáng kinh ngạc:
-- **90% hiệu suất của GPT-3.5** trong nhiều nhiệm vụ
-- **Khả năng hội thoại theo thời gian thực**
-- **Tạo mã và gỡ lỗi**
-- **Dịch thuật đa ngôn ngữ**
-- **Phân tích và tóm tắt tài liệu**
+SLM có thể thực hiện các tác vụ hữu ích trên phần cứng hạn chế, nhưng không có một chỉ số hiệu năng duy nhất áp dụng cho mọi mô hình và tác vụ. Hãy so sánh các lựa chọn bằng những câu lệnh đại diện và đo độ trễ, chất lượng cũng như mức sử dụng tài nguyên trên phần cứng dự định triển khai.
+
+Tùy thuộc vào mô hình và môi trường chạy, ứng dụng SLM có thể hỗ trợ hội thoại, trợ giúp lập trình, dịch thuật và tóm tắt tài liệu.
 
 ## Mục tiêu học tập
 
-Khi hoàn thành khóa học EdgeAI cho Người Mới Bắt Đầu, bạn sẽ:
+Sau khi hoàn thành khóa học EdgeAI cho người mới bắt đầu này, bạn sẽ có thể:
 
 ### 🎯 **Kiến thức nền tảng**
-- Hiểu các yếu tố kỹ thuật và kinh doanh thúc đẩy việc áp dụng Edge AI
-- So sánh kiến trúc AI tại biên và đám mây cùng các trường hợp sử dụng phù hợp
-- Nhận biết đặc điểm và khả năng của các dòng SLM khác nhau
-- Phân tích yêu cầu phần cứng cho triển khai Edge AI
+- Hiểu các động lực kỹ thuật và kinh doanh thúc đẩy việc ứng dụng Edge AI
+- So sánh kiến trúc AI biên với AI đám mây và các trường hợp sử dụng phù hợp cho từng loại
+- Nhận diện đặc điểm và năng lực của các dòng SLM khác nhau
+- Phân tích yêu cầu phần cứng để triển khai AI biên
 
 ### 🛠️ **Kỹ năng kỹ thuật**
-- Triển khai SLM trên các nền tảng đa dạng (Windows, di động, nhúng, lai biên-đám mây)
-- Tối ưu hóa mô hình cho các ràng buộc tại biên bằng cách lượng hóa, cắt tỉa, và nén
-- Triển khai ứng dụng Edge AI sẵn sàng sản xuất với giám sát và mở rộng
-- Xây dựng hệ thống đa tác nhân và khung gọi hàm cho các quy trình phức tạp
+- Triển khai SLM trên nhiều nền tảng (Windows, thiết bị di động, hệ thống nhúng, môi trường kết hợp biên–đám mây)
+- Tối ưu hóa mô hình cho các giới hạn của thiết bị biên bằng lượng tử hóa, cắt tỉa và nén
+- Triển khai ứng dụng Edge AI sẵn sàng cho môi trường sản xuất, có giám sát và khả năng mở rộng
+- Xây dựng hệ thống đa tác tử và khung gọi hàm cho các quy trình phức tạp
 
-### 🏗️ **Triển khai thực tế**
-- Tạo ứng dụng trò chuyện với chuyển đổi mô hình cục bộ và quản lý hội thoại
-- Phát triển hệ thống RAG (Tạo nội dung tăng cường truy xuất) với xử lý tài liệu cục bộ
-- Xây dựng bộ định tuyến mô hình chọn lọc thông minh giữa các mô hình AI chuyên biệt
-- Thiết kế khung API với truyền dữ liệu, giám sát sức khỏe, và xử lý lỗi
+### 🏗️ **Triển khai thực tiễn**
+- Tạo ứng dụng trò chuyện có khả năng chuyển đổi mô hình cục bộ và quản lý hội thoại
+- Phát triển RAG (Sinh tăng cường truy xuất) với khả năng xử lý tài liệu cục bộ
+- Xây dựng bộ định tuyến mô hình có khả năng chọn thông minh giữa các mô hình AI chuyên biệt
+- Thiết kế khung API hỗ trợ truyền dữ liệu liên tục, giám sát tình trạng và xử lý lỗi
 
-### 🚀 **Triển khai sản xuất**
-- Thiết lập quy trình SLMOps cho phiên bản hóa, kiểm tra, và triển khai mô hình
-- Thực hiện các thực tiễn bảo mật tốt nhất cho ứng dụng Edge AI
-- Thiết kế kiến trúc mở rộng cân bằng giữa xử lý tại biên và đám mây
-- Tạo chiến lược giám sát và bảo trì cho hệ thống Edge AI sản xuất
+### 🚀 **Triển khai trong môi trường sản xuất**
+- Thiết lập quy trình SLMOps để quản lý phiên bản, kiểm thử và triển khai mô hình
+- Áp dụng các phương pháp bảo mật tốt nhất cho ứng dụng AI biên
+- Thiết kế kiến trúc có khả năng mở rộng, cân bằng giữa xử lý ở biên và trên đám mây
+- Xây dựng chiến lược giám sát và bảo trì cho các hệ thống AI biên trong môi trường sản xuất
 
 ## Kết quả học tập
 
-Sau khi hoàn thành khóa học, bạn sẽ có khả năng:
+Sau khi hoàn thành khóa học, bạn sẽ có đủ năng lực để:
 
-### **Làm chủ kỹ thuật**
-✅ **Triển khai giải pháp Edge AI sẵn sàng sản xuất** trên Windows, di động, và nền tảng nhúng  
-✅ **Tối ưu hóa mô hình AI cho các ràng buộc tại biên** đạt giảm kích thước 75% với giữ lại 85% hiệu suất  
-✅ **Xây dựng hệ thống tác nhân thông minh** với gọi hàm và điều phối đa mô hình  
-✅ **Tạo kiến trúc lai biên-đám mây mở rộng** cho các ứng dụng doanh nghiệp  
+### **Thành thạo kỹ thuật**
+✅ **Triển khai các giải pháp Edge AI sẵn sàng cho môi trường sản xuất** trên nền tảng Windows, thiết bị di động và hệ thống nhúng  
+✅ **Đánh giá việc tối ưu hóa mô hình cho các giới hạn của thiết bị biên**, bao gồm tác động đến kích thước, độ trễ và chất lượng tác vụ
+✅ **Xây dựng hệ thống tác tử thông minh** với chức năng gọi hàm và điều phối nhiều mô hình  
+✅ **Tạo kiến trúc kết hợp biên–đám mây có khả năng mở rộng** cho các ứng dụng doanh nghiệp
 
-### **Ứng dụng ngành**
+### **Ứng dụng trong ngành**
 ✅ **Thiết kế giải pháp sản xuất** cho bảo trì dự đoán và kiểm soát chất lượng  
-✅ **Phát triển ứng dụng y tế** với xử lý dữ liệu bệnh nhân tuân thủ quyền riêng tư  
-✅ **Xây dựng hệ thống ô tô** cho quyết định theo thời gian thực và an toàn  
-✅ **Tạo cơ sở hạ tầng thành phố thông minh** cho giao thông, an toàn, và giám sát môi trường  
+✅ **Phát triển ứng dụng y tế** với khả năng xử lý dữ liệu bệnh nhân tuân thủ các quy định về quyền riêng tư  
+✅ **Xây dựng hệ thống ô tô** để đưa ra quyết định theo thời gian thực và đảm bảo an toàn  
+✅ **Tạo cơ sở hạ tầng thành phố thông minh** phục vụ giám sát giao thông, an toàn và môi trường
 
-### **Thăng tiến sự nghiệp**
+### **Phát triển sự nghiệp**
 ✅ **Kiến trúc sư giải pháp EdgeAI**: Thiết kế chiến lược Edge AI toàn diện  
-✅ **Kỹ sư ML (Chuyên môn Edge)**: Tối ưu hóa và triển khai mô hình cho môi trường tại biên  
-✅ **Nhà phát triển IoT AI**: Tạo hệ thống IoT thông minh với xử lý cục bộ  
-✅ **Nhà phát triển AI di động**: Xây dựng ứng dụng di động tích hợp AI với suy luận tại chỗ  
+✅ **Kỹ sư ML (Chuyên môn về thiết bị biên)**: Tối ưu hóa và triển khai mô hình trong môi trường biên  
+✅ **Nhà phát triển AI IoT**: Tạo hệ thống IoT thông minh có khả năng xử lý cục bộ  
+✅ **Nhà phát triển AI di động**: Xây dựng ứng dụng di động tích hợp AI với suy luận cục bộ
 
-## Kiến trúc khóa học
+## Cấu trúc khóa học
 
-Khóa học này tuân theo cách tiếp cận **tiến bộ làm chủ**:
+Khóa học này áp dụng **phương pháp làm chủ kiến thức theo từng bước**:
 
-### **Giai đoạn 1: Nền tảng** (Module 01-02)
-Xây dựng hiểu biết khái niệm và khám phá các dòng mô hình
+### **Giai đoạn 1: Nền tảng** (Mô-đun 01-02)
+Xây dựng hiểu biết khái niệm và tìm hiểu các dòng mô hình
 
-### **Giai đoạn 2: Triển khai** (Module 03-04) 
-Làm chủ kỹ thuật triển khai và tối ưu hóa
+### **Giai đoạn 2: Triển khai** (Mô-đun 03-04) 
+Nắm vững kỹ thuật triển khai và tối ưu hóa
 
-### **Giai đoạn 3: Sản xuất** (Module 05-06)
-Học SLMOps và các khung tác nhân nâng cao
+### **Giai đoạn 3: Môi trường sản xuất** (Mô-đun 05-06)
+Tìm hiểu SLMOps và các khung tác tử nâng cao
 
-### **Giai đoạn 4: Chuyên môn hóa** (Module 07-08)
-Triển khai theo nền tảng và các mẫu toàn diện
+### **Giai đoạn 4: Chuyên môn hóa** (Mô-đun 07-08)
+Triển khai theo từng nền tảng và tìm hiểu các ví dụ toàn diện
 
-## Các chỉ số thành công
+## Tiêu chí đánh giá thành công
 
-Theo dõi tiến trình của bạn với các kết quả cụ thể:
+Theo dõi tiến độ bằng các kết quả cụ thể sau:
 
-- **Dự án danh mục đầu tư**: 10+ ứng dụng sẵn sàng sản xuất trải rộng nhiều ngành
-- **Tiêu chuẩn hiệu suất**: Mô hình chạy với thời gian suy luận <500ms trên thiết bị biên
-- **Mục tiêu triển khai**: Ứng dụng chạy trên Windows, di động, và nền tảng nhúng
-- **Sẵn sàng doanh nghiệp**: Giải pháp với khung giám sát, mở rộng, và bảo mật
+- **Dự án trong hồ sơ năng lực**: Hoàn thành và ghi chép một hoặc nhiều ứng dụng mẫu
+- **Đo chuẩn hiệu năng**: Đo độ trễ của mô hình và mức sử dụng tài nguyên trên thiết bị biên bạn chọn
+- **Nền tảng triển khai**: Ứng dụng chạy trên nền tảng Windows, thiết bị di động và hệ thống nhúng
+- **Mức độ sẵn sàng cho doanh nghiệp**: Giải pháp có khung giám sát, mở rộng quy mô và bảo mật
 
 ## Bắt đầu
 
-Sẵn sàng để biến đổi hiểu biết của bạn về triển khai AI? Hành trình của bạn bắt đầu với **[Module 01: Các nguyên lý cơ bản của EdgeAI](./Module01/README.md)**, nơi bạn sẽ khám phá các nền tảng kỹ thuật làm cho Edge AI trở nên khả thi và xem xét các nghiên cứu trường hợp thực tế từ các nhà lãnh đạo ngành.
+Bạn đã sẵn sàng thay đổi cách hiểu của mình về triển khai AI chưa? Hành trình của bạn bắt đầu với **[Mô-đun 01: Kiến thức cơ bản về EdgeAI](./Module01/README.md)**, nơi bạn sẽ tìm hiểu nền tảng kỹ thuật giúp Edge AI trở nên khả thi và khám phá các nghiên cứu tình huống thực tế từ những doanh nghiệp hàng đầu.
 
-**Bước tiếp theo**: [📚 Module 01 - Các nguyên lý cơ bản của EdgeAI →](./Module01/README.md)
-
----
-
-**Tương lai của AI là cục bộ, tức thì, và riêng tư. Làm chủ Edge AI để xây dựng thế hệ ứng dụng thông minh tiếp theo.**
+**Bước tiếp theo**: [📚 Mô-đun 01 - Kiến thức cơ bản về EdgeAI →](./Module01/README.md)
 
 ---
 
+**Tương lai của AI là cục bộ, tức thời và riêng tư. Hãy làm chủ Edge AI để xây dựng thế hệ ứng dụng thông minh tiếp theo.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

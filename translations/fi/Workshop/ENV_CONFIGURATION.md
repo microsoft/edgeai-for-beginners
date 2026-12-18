@@ -1,45 +1,45 @@
-# Ympäristön Konfigurointiohje
+# Ympäristömääritysten opas
 
 ## Yleiskatsaus
 
-Workshop-esimerkit käyttävät ympäristömuuttujia konfigurointiin, jotka on keskitetty `.env`-tiedostoon arkiston juurihakemistossa. Tämä mahdollistaa helpon mukauttamisen ilman koodin muokkaamista.
+Workshop-esimerkeissä käytetään määrityksiin ympäristömuuttujia, jotka on keskitetty `.env` tiedostoon repositorion juuressa. Näin asetuksia voi mukauttaa helposti koodia muuttamatta.
 
-## Pikakäynnistys
+## Pika-aloitus
 
-### 1. Varmista vaatimukset
+### 1. Tarkista edellytykset
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Konfiguroi ympäristö
+### 2. Määritä ympäristö
 
-`.env`-tiedosto on jo valmiiksi konfiguroitu järkevillä oletusasetuksilla. Useimpien käyttäjien ei tarvitse muuttaa mitään.
+Tiedosto `.env` on jo määritetty järkevillä oletusarvoilla. Useimpien käyttäjien ei tarvitse muuttaa mitään.
 
-**Valinnainen**: Tarkista ja mukauta asetuksia:
+**Valinnainen**: Tarkista asetukset ja mukauta niitä tarvittaessa:
 ```bash
 # Edit .env file
 notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. Käytä konfiguraatiota
+### 3. Ota määritykset käyttöön
 
-**Python-skripteille:**
+**Python-skripteissä:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**Notebooksille:**
+**Muistikirjoissa:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
@@ -47,165 +47,168 @@ python -m session01.chat_bootstrap "Your question here"
 
 ## Ympäristömuuttujien viite
 
-### Keskeinen konfiguraatio
+### Ydinmääritykset
 
-| Muuttuja | Oletus | Kuvaus |
+| Muuttuja | Oletusarvo | Kuvaus |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Oletusmalli esimerkeille |
-| `FOUNDRY_LOCAL_ENDPOINT` | (tyhjä) | Ylikirjoita palvelun päätepiste |
-| `PYTHONPATH` | Workshop-polut | Python-moduulien hakupolku |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Esimerkkien oletusmalli |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tyhjä) | Yhdistä olemassa olevaan OpenAI-yhteensopivaan palveluun |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valinnainen paikallisen SDK-verkkopalvelun sidontaosoite |
+| `PYTHONPATH` | Workshopin polut | Python-moduulien hakupolku |
 
-**Milloin asettaa FOUNDRY_LOCAL_ENDPOINT:**
+**Milloin määritettävä FOUNDRY_LOCAL_ENDPOINT:**
 - Etäkäytössä oleva Foundry Local -instanssi
-- Mukautettu porttikonfiguraatio
-- Kehitys-/tuotantoerottelu
+- Käytä HTTPS-yhteyttä muissa kuin loopback-isännissä; HTTP hyväksytään vain localhost- tai loopback-IP-osoitteille.
 
 **Esimerkki:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Istuntokohtaiset muuttujat
 
-#### Istunto 02: RAG-putkisto
-| Muuttuja | Oletus | Tarkoitus |
+#### Istunto 02: RAG-putki
+| Muuttuja | Oletusarvo | Tarkoitus |
 |----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Upotusmalli |
-| `RAG_QUESTION` | Esikonfiguroitu | Testikysymys |
+| `RAG_QUESTION` | Esimääritetty | Testikysymys |
 
-#### Istunto 03: Benchmarking
-| Muuttuja | Oletus | Tarkoitus |
+#### Istunto 03: Suorituskyvyn vertailu
+| Muuttuja | Oletusarvo | Tarkoitus |
 |----------|---------|---------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Mallit vertailuun |
-| `BENCH_ROUNDS` | `3` | Iteraatiot per malli |
-| `BENCH_PROMPT` | Esikonfiguroitu | Testikehotus |
-| `BENCH_STREAM` | `0` | Ensimmäisen tokenin viiveen mittaus |
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Vertailtavat mallit |
+| `BENCH_ROUNDS` | `3` | Iteraatiot mallia kohden |
+| `BENCH_PROMPT` | Esimääritetty | Testikehote |
+| `BENCH_STREAM` | `0` | Mittaa ensimmäisen tokenin viive |
 
-#### Istunto 04: Mallivertailu
-| Muuttuja | Oletus | Tarkoitus |
+#### Istunto 04: Mallien vertailu
+| Muuttuja | Oletusarvo | Tarkoitus |
 |----------|---------|---------|
-| `SLM_ALIAS` | `phi-4-mini` | Pieni kielimalli |
+| `SLM_ALIAS` | `qwen3-0.6b` | Pieni kielimalli |
 | `LLM_ALIAS` | `qwen2.5-7b` | Suuri kielimalli |
-| `COMPARE_PROMPT` | Esikonfiguroitu | Vertailukehotus |
-| `COMPARE_RETRIES` | `2` | Uusintayritykset |
+| `COMPARE_PROMPT` | Esimääritetty | Vertailukehote |
+| `COMPARE_RETRIES` | `2` | Uudelleenyritykset |
 
-#### Istunto 05: Moniagenttiorganisointi
-| Muuttuja | Oletus | Tarkoitus |
+#### Istunto 05: Moniagenttinen orkestrointi
+| Muuttuja | Oletusarvo | Tarkoitus |
 |----------|---------|---------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Tutkija-agenttimalli |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Editor-agenttimalli |
-| `AGENT_QUESTION` | Esikonfiguroitu | Testikysymys |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Tutkija-agentin malli |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Toimittaja-agentin malli |
+| `AGENT_QUESTION` | Esimääritetty | Testikysymys |
 
-### Luotettavuuskonfiguraatio
+### Luotettavuusmääritykset
 
-| Muuttuja | Oletus | Tarkoitus |
+| Muuttuja | Oletusarvo | Tarkoitus |
 |----------|---------|---------|
 | `SHOW_USAGE` | `1` | Tulosta tokenien käyttö |
-| `RETRY_ON_FAIL` | `1` | Ota käyttöön uusintalogiikka |
-| `RETRY_BACKOFF` | `1.0` | Uusintaviive (sekunteina) |
+| `RETRY_ON_FAIL` | `1` | Ota uudelleenyrityslogiikka käyttöön |
+| `RETRY_BACKOFF` | `1.0` | Uudelleenyrityksen viive (sekuntia) |
 
-## Yleiset konfiguraatiot
+## Yleiset määritykset
 
-### Kehitysympäristö (Nopea iterointi)
+### Kehitysympäristön määritys (Nopea iterointi)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Tuotantoympäristö (Laatupainotus)
+### Tuotantoympäristön määritys (Laatu etusijalla)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Benchmarking-asetukset
+### Suorituskyvyn vertailun määritys
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Moniagenttien erikoistuminen
+### Moniagenttinen erikoistuminen
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Etäkehitys
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Suositellut mallit
 
 ### Käyttötarkoituksen mukaan
 
-**Yleiskäyttö:**
+**Yleiskäyttöinen:**
 - `phi-4-mini` - Tasapainoinen laatu ja nopeus
 
 **Nopeat vastaukset:**
-- `qwen2.5-0.5b` - Erittäin nopea, hyvä luokitteluun
-- `phi-4-mini` - Nopea ja hyvä laatu
+- `qwen2.5-0.5b` - Erittäin nopea, sopii hyvin luokitteluun
+- `phi-4-mini` - Nopea ja laadukas
 
 **Korkea laatu:**
 - `qwen2.5-7b` - Paras laatu, suurempi resurssien käyttö
-- `phi-4-mini` - Hyvä laatu, pienemmät resurssit
+- `phi-4-mini` - Hyvä laatu, pienempi resurssien tarve
 
 **Koodin generointi:**
-- `deepseek-coder-1.3b` - Erikoistunut koodiin
-- `phi-4-mini` - Yleiskäyttöinen koodaus
+- `qwen2.5-coder-0.5b` - Erikoistunut koodin tuottamiseen
+- `phi-4-mini` - Yleiskäyttöinen koodaukseen
 
-### Resurssien saatavuuden mukaan
+### Käytettävissä olevien resurssien mukaan
 
-**Vähäiset resurssit (< 8GB RAM):**
+**Vähän resursseja (< 8 Gt RAM-muistia):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Keskimääräiset resurssit (8-16GB RAM):**
+**Kohtalaisesti resursseja (8–16 Gt RAM-muistia):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Suuret resurssit (16GB+ RAM):**
+**Paljon resursseja (Yli 16 Gt RAM-muistia):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## Edistynyt konfiguraatio
+## Lisäasetukset
 
 ### Mukautetut päätepisteet
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Lämpötila ja näytteenotto (Ylikirjoita koodissa)
+### Lämpötila ja näytteistys (Ohita koodissa)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Azure OpenAI Hybrid Setup
+### Azure OpenAI -hybridimääritys
 
 ```bash
 # Use local for development
@@ -222,8 +225,11 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Azuren pilviesimerkeissä käytetään yleisesti saatavilla olevaa Foundry Models v1 -rajapintaa osoitteessa
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; päivättyä `api-version` asetusta ei tarvita.
+Katso [v1-rajapinnan elinkaari](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Vianmääritys
 
@@ -250,24 +256,24 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Palveluyhteysongelmat
+### Palvelun yhteysongelmat
 
 **Oireet:**
-- "Yhteys kielletty" -virheet
-- "Palvelu ei saatavilla"
+- ”Yhteys evätty” -virheet
+- ”Palvelu ei ole käytettävissä”
 - Aikakatkaisuvirheet
 
 **Ratkaisut:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -276,8 +282,8 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ### Mallia ei löydy
 
 **Oireet:**
-- "Mallia ei löydy" -virheet
-- "Alias ei tunnistettu"
+- ”Mallia ei löydy” -virheet
+- ”Aliasta ei tunnisteta”
 
 **Ratkaisut:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Tuontivirheet
 
 **Oireet:**
-- "Moduulia ei löydy" -virheet
+- ”Moduulia ei löydy” -virheet
 
 **Ratkaisut:**
 
@@ -307,9 +313,9 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Konfiguraation testaus
+## Määritysten testaaminen
 
-### Varmista ympäristön lataus
+### Varmista ympäristön latautuminen
 
 ```python
 # test_env.py
@@ -336,27 +342,35 @@ print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
 ## Tietoturvan parhaat käytännöt
 
-### 1. Älä koskaan tallenna salaisuuksia
+### 1. Älä koskaan lisää salaisuuksia versionhallintaan
 
 ```bash
 # .gitignore should include:
@@ -373,18 +387,21 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Vaihda API-avaimet säännöllisesti
+### 3. Kierrätä API-avaimia
 
 ```bash
 # For Azure OpenAI or other cloud services
 # Regularly rotate keys and update .env
 ```
 
-### 4. Käytä ympäristökohtaisia asetuksia
+### 4. Käytä ympäristökohtaisia määrityksiä
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -392,9 +409,9 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 ## SDK-dokumentaatio
 
-- **Pääarkisto**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API-dokumentaatio**: Tarkista SDK-arkisto uusimpia varten
+- **Päärepositorio**: https://github.com/microsoft/Foundry-Local
+- **Python-SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API-dokumentaatio**: Tarkista SDK-repositoriosta uusimmat tiedot
 
 ## Lisäresurssit
 
@@ -403,13 +420,13 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 ---
 
-**Viimeksi päivitetty**: 2025-01-08  
+**Päivitetty viimeksi**: 2025-01-08  
 **Versio**: 2.0  
-**SDK**: Foundry Local Python SDK (uusin)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,97 +1,97 @@
-# Radionice Beležnice
+# Радне свеске за радионицу
 
-> **Interaktivne Jupyter beležnice za praktično učenje Edge AI**
+> **Интерактивне Jupyter свеске за практично учење Edge AI-ја**
 >
-> Progresivni, samostalni tutorijali koji se razvijaju od osnovnih chat funkcija do naprednih sistema sa više agenata koristeći Microsoft Foundry Local i male jezičke modele.
+> Постепени водичи за самостално учење који воде од основних допуна разговора до напредних вишеструких система агената, уз Microsoft Foundry Local и мале језичке моделе.
 
 ---
 
-## 📖 Uvod
+## 📖 Увод
 
-Dobrodošli u kolekciju **EdgeAI za početnike radionica beležnica**. Ove interaktivne Jupyter beležnice pružaju praktično iskustvo učenja gde ćete pisati, izvršavati i eksperimentisati sa Edge AI kodom u realnom vremenu.
+Добро дошли у колекцију **радионичких Jupyter свески EdgeAI for Beginners** . Ове интерактивне Jupyter свеске пружају практично искуство учења у ком ћете писати, извршавати и испробавати Edge AI код у реалном времену.
 
-### Zašto Jupyter beležnice?
+### Зашто Jupyter свеске?
 
-Za razliku od tradicionalnih tutorijala, ove beležnice nude:
+За разлику од традиционалних водича, ове свеске нуде:
 
-- **Interaktivno učenje**: Pokrenite kod i odmah vidite rezultate
-- **Eksperimentisanje**: Modifikujte parametre i posmatrajte promene u realnom vremenu
-- **Dokumentacija**: Objašnjenja i markdown ćelije koje vas vode kroz koncepte
-- **Reproducibilnost**: Kompletni radni primeri koje možete koristiti i prilagoditi
-- **Vizualizacija**: Pregledajte performanse, ugrađene podatke i rezultate direktno u beležnici
+- **Интерактивно учење**: Покрећите ћелије кода и одмах видите резултате
+- **Експериментисање**: Мењајте параметре и посматрајте промене у реалном времену
+- **Документација**: Објашњења у тексту и Markdown ћелије воде вас кроз концепте
+- **Поновљивост**: Потпуни функционални примери које можете користити као референцу и поново употребити
+- **Визуелизација**: Прегледајте метрике перформанси, угнежђивања и резултате у тексту
 
-### Šta čini ove beležnice posebnim?
+### По чему су ове свеске посебне?
 
-Svaka beležnica je dizajnirana prema **najboljim praksama za produkciju**:
+Свака свеска је осмишљена у складу са **најбољим праксама за продукциону употребу**:
 
-✅ **Sveobuhvatno rukovanje greškama** - Elegantno degradiranje i informativne poruke o greškama  
-✅ **Tipovi podataka i dokumentacija** - Jasni potpisi funkcija i docstrings  
-✅ **Praćenje performansi** - Praćenje korišćenja tokena i merenje kašnjenja  
-✅ **Modularni dizajn** - Obrasci koji se mogu ponovo koristiti i prilagoditi vašim projektima  
-✅ **Progresivna složenost** - Sistematski se nadovezuje na prethodne sesije  
-
----
-
-## 🎯 Ciljevi učenja
-
-### Osnovne veštine koje ćete razviti
-
-Radom kroz ove beležnice, savladaćete:
-
-1. **Upravljanje lokalnim AI servisima**
-   - Konfigurisanje i upravljanje Microsoft Foundry Local servisima
-   - Izbor i učitavanje odgovarajućih modela za vaš hardver
-   - Praćenje korišćenja resursa i optimizacija performansi
-   - Rukovanje otkrivanjem servisa i proverom zdravlja sistema
-
-2. **Razvoj AI aplikacija**
-   - Implementacija lokalnih chat funkcija kompatibilnih sa OpenAI
-   - Izrada streaming interfejsa za bolje korisničko iskustvo
-   - Dizajniranje efektivnih upita za male jezičke modele
-   - Integracija lokalnih modela u aplikacije
-
-3. **Generacija uz podršku pretrage (RAG)**
-   - Kreiranje semantičke pretrage sa vektorskim ugrađivanjem
-   - Povezivanje odgovora LLM-a sa dokumentima specifičnim za domen
-   - Evaluacija kvaliteta RAG-a pomoću RAGAS metrika
-   - Skaliranje od prototipa do produkcije
-
-4. **Optimizacija performansi**
-   - Sistematsko testiranje više modela
-   - Merenje kašnjenja, propusnosti i vremena za prvi token
-   - Poređenje malih jezičkih modela sa velikim jezičkim modelima
-   - Izbor optimalnih modela na osnovu kompromisa između performansi i kvaliteta
-
-5. **Orkestracija više agenata**
-   - Dizajniranje specijalizovanih agenata za različite zadatke
-   - Implementacija memorije agenata i upravljanje kontekstom
-   - Koordinacija više agenata u složenim radnim tokovima
-   - Izrada obrazaca za saradnju agenata
-
-6. **Pametno usmeravanje modela**
-   - Implementacija detekcije namere i prepoznavanja obrazaca
-   - Automatsko usmeravanje upita ka odgovarajućim modelima
-   - Izrada višestepenih radnih tokova (plan → izvrši → poboljšaj)
-   - Dizajniranje skalabilnih arhitektura modela kao alata
+✅ **Свеобухватно руковање грешкама** - Безбедно деградирање функционалности и информативне поруке о грешкама  
+✅ **Типски наговештаји и документација** - Јасни потписи функција и docstring описи  
+✅ **Надгледање перформанси** - Праћење употребе токена и мерење кашњења  
+✅ **Модуларни дизајн** - Поновно употребљиви обрасци које можете прилагодити својим пројектима  
+✅ **Постепена сложеност** - Систематски се надовезује на претходне сесије
 
 ---
 
-## 🎓 Ishodi učenja
+## 🎯 Циљеви учења
 
-### Šta ćete izgraditi
+### Основне вештине које ћете стећи
 
-| Beležnica | Rezultat | Demonstrirane veštine | Težina |
-|-----------|----------|-----------------------|--------|
-| **Sesija 01** | Chat aplikacija sa streamingom | Postavljanje servisa, osnovne funkcije, UX za streaming | ⭐ Početnik |
-| **Sesija 02 (RAG)** | RAG sistem sa evaluacijom | Ugrađivanje, semantička pretraga, metrički kvalitet | ⭐⭐ Srednji nivo |
-| **Sesija 02 (Eval)** | Evaluator kvaliteta RAG-a | RAGAS metrike, sistematska evaluacija | ⭐⭐ Srednji nivo |
-| **Sesija 03** | Benchmark više modela | Merenje performansi, poređenje modela | ⭐⭐ Srednji nivo |
-| **Sesija 04** | Poređenje SLM-a i LLM-a | Analiza kompromisa, strategije optimizacije | ⭐⭐⭐ Napredni nivo |
-| **Sesija 05** | Orkestrator više agenata | Dizajn agenata, memorija, koordinacija | ⭐⭐⭐ Napredni nivo |
-| **Sesija 06 (Router)** | Pametni sistem usmeravanja | Detekcija namere, izbor modela | ⭐⭐⭐ Napredni nivo |
-| **Sesija 06 (Pipeline)** | Višestepeni radni tok | Plan/izvrši/poboljšaj radni tokovi | ⭐⭐⭐ Napredni nivo |
+Радећи кроз ове свеске, овладаћете следећим:
 
-### Progres kompetencija
+1. **Управљање локалним AI услугама**
+   - Подесите и управљајте услугама Microsoft Foundry Local
+   - Изаберите и учитајте одговарајуће моделе за свој хардвер
+   - Надгледајте употребу ресурса и оптимизујте перформансе
+   - Рукујте откривањем услуга и проверама исправности
+
+2. **Развој AI апликација**
+   - Локално имплементирајте допуне разговора компатибилне са OpenAI-јем
+   - Направите интерфејсе за стримовање ради бољег корисничког искуства
+   - Осмислите ефикасне упите за мале језичке моделе
+   - Интегришите локалне моделе у апликације
+
+3. **Генерисање поткрепљено претраживањем (RAG)**
+   - Направите семантичку претрагу помоћу векторских угнежђивања
+   - Поткрепите одговоре LLM-а документима специфичним за област
+   - Процените квалитет RAG-а помоћу метрика RAGAS
+   - Проширите решење од прототипа до продукције
+
+4. **Оптимизација перформанси**
+   - Систематски упоредите више модела
+   - Измерите кашњење, пропусност и време до првог токена
+   - Упоредите мале и велике језичке моделе
+   - Изаберите оптималне моделе на основу перформанси/и компромиса у погледу квалитета
+
+5. **Оркестрација више агената**
+   - Осмислите специјализоване агенте за различите задатке
+   - Имплементирајте меморију агената и управљање контекстом
+   - Координирајте више агената у сложеним токовима рада
+   - Направите обрасце координатора за сарадњу агената
+
+6. **Интелигентно усмеравање модела**
+   - Имплементирајте откривање намере и подударање образаца
+   - Аутоматски усмеравајте упите ка одговарајућим моделима
+   - Направите вишекорачне токове (планирање → извршавање → дорада)
+   - Осмислите скалабилне архитектуре модела као алата
+
+---
+
+## 🎓 Исходи учења
+
+### Шта ћете направити
+
+| Свеска | Резултат | Приказане вештине | Тежина |
+|----------|-------------|---------------------|------------|
+| **Сесија 01** | Апликација за ћаскање са стримовањем | Подешавање услуге, основне допуне, корисничко искуство стримовања | ⭐ Почетни ниво |
+| **Сесија 02 (RAG)** | RAG ток рада са проценом | Угнежђивања, семантичка претрага, метрике квалитета | ⭐⭐ Средњи ниво |
+| **Сесија 02 (Процена)** | Процењивач квалитета RAG-а | Метрике RAGAS, систематска процена | ⭐⭐ Средњи ниво |
+| **Сесија 03** | Тестирање перформанси више модела | Мерење перформанси, поређење модела | ⭐⭐ Средњи ниво |
+| **Сесија 04** | Поређење SLM-а и LLM-а | Анализа компромиса, стратегије оптимизације | ⭐⭐⭐ Напредни ниво |
+| **Сесија 05** | Оркестратор више агената | Дизајн агената, меморија, координација | ⭐⭐⭐ Напредни ниво |
+| **Сесија 06 (Усмеравач)** | Систем за интелигентно усмеравање | Откривање намере, избор модела | ⭐⭐⭐ Напредни ниво |
+| **Сесија 06 (Ток)** | Вишекорачни ток | Планирање/извршавање/дорада токова рада | ⭐⭐⭐ Напредни ниво |
+
+### Напредовање у овладавању вештинама
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -104,244 +104,244 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Raspored radionice
+## 📅 Распоред радионице
 
-### 🚀 Poludnevna radionica (3,5 sata)
+### 🚀 Полудневна радионица (3,5 сата)
 
-**Idealno za: Timsku obuku, hakatone, konferencijske radionice**
+**Идеално за: обуку тимова, хакатоне, конференцијске радионице**
 
-| Vreme | Trajanje | Sesija | Teme | Aktivnosti |
-|-------|----------|--------|------|------------|
-| **0:00** | 30 min | Postavljanje i uvod | Postavljanje okruženja, instalacija Foundry Local | Instalacija zavisnosti, provera sistema |
-| **0:30** | 30 min | Sesija 01 | Osnovne chat funkcije, streaming | Pokretanje beležnice, modifikacija upita |
-| **1:00** | 45 min | Sesija 02 | RAG sistem, ugrađivanje, evaluacija | Izrada RAG sistema, testiranje upita |
-| **1:45** | 15 min | Pauza | ☕ Kafa i pitanja | — |
-| **2:00** | 30 min | Sesija 03 | Benchmark više modela | Poređenje 3+ modela |
-| **2:30** | 30 min | Sesija 04 | Kompromisi između SLM-a i LLM-a | Analiza performansi/kvaliteta |
-| **3:00** | 30 min | Sesija 05-06 | Sistemi sa više agenata i usmeravanje | Istraživanje naprednih obrazaca |
+| Време | Трајање | Сесија | Теме | Активности |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 мин | Подешавање и увод | Подешавање окружења, инсталација Foundry Local-а | Инсталирање зависности, провера подешавања |
+| **0:30** | 30 мин | Сесија 01 | Основне допуне разговора, стримовање | Покретање свеске, измена упита |
+| **1:00** | 45 мин | Сесија 02 | RAG ток, угнежђивања, процена | Израда RAG система, тестирање упита |
+| **1:45** | 15 мин | Пауза | ☕ Кафа и питања | — |
+| **2:00** | 30 мин | Сесија 03 | Тестирање перформанси више модела | Поређење најмање 3 модела |
+| **2:30** | 30 мин | Сесија 04 | Компромиси SLM-а и LLM-а | Анализа перформанси/квалитета |
+| **3:00** | 30 мин | Сесије 05–06 | Системи више агената и усмеравање | Истраживање напредних образаца |
 
-**Rezultat**: Učesnici odlaze sa 6 funkcionalnih Edge AI aplikacija i kodom spremnim za produkciju.
-
----
-
-### 🎓 Celodnevna radionica (6 sati)
-
-**Idealno za: Detaljnu obuku, bootcampove, univerzitetske kurseve**
-
-| Vreme | Trajanje | Sesija | Teme | Aktivnosti |
-|-------|----------|--------|------|------------|
-| **0:00** | 45 min | Postavljanje i teorija | Postavljanje okruženja, osnove Edge AI | Instalacija, provera, diskusija o slučajevima |
-| **0:45** | 45 min | Sesija 01 | Detaljno o chat funkcijama | Implementacija osnovnih i streaming chat funkcija |
-| **1:30** | 30 min | Pauza | ☕ Kafa i umrežavanje | — |
-| **2:00** | 60 min | Sesija 02 (obe) | RAG sistem + evaluacija RAGAS-a | Izrada kompletnog RAG sistema |
-| **3:00** | 30 min | Praktična laboratorija 1 | Prilagođeni RAG za vaš domen | Primena na sopstvene dokumente |
-| **3:30** | 30 min | Ručak | 🍽️ | — |
-| **4:00** | 45 min | Sesija 03 | Metodologija benchmarkinga | Sistematsko poređenje modela |
-| **4:45** | 45 min | Sesija 04 | Strategije optimizacije | Analiza SLM-a i LLM-a |
-| **5:30** | 60 min | Sesija 05-06 | Napredna orkestracija | Sistemi sa više agenata, usmeravanje |
-| **6:30** | 30 min | Praktična laboratorija 2 | Izrada prilagođenog sistema agenata | Dizajn sopstvenog orkestratora |
-
-**Rezultat**: Duboko razumevanje Edge AI obrazaca plus 2 prilagođena projekta.
+**Резултат**: Полазници одлазе са 6 функционалних Edge AI апликација и обрасцима кода спремним за продукциону употребу.
 
 ---
 
-### 📚 Samostalno učenje (2 nedelje)
+### 🎓 Целодневна радионица (6 сати)
 
-**Idealno za: Individualne učenike, online kurseve, samostalno učenje**
+**Идеално за: детаљну обуку, интензивне курсеве, универзитетске предмете**
 
-#### Nedelja 1: Osnove (6 sati)
+| Време | Трајање | Сесија | Теме | Активности |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 мин | Подешавање и теорија | Подешавање окружења, основе Edge AI-ја | Инсталација, провера, разговор о случајевима употребе |
+| **0:45** | 45 мин | Сесија 01 | Детаљан преглед допуна разговора | Имплементација основног ћаскања и стримовања |
+| **1:30** | 30 мин | Пауза | ☕ Кафа и упознавање | — |
+| **2:00** | 60 мин | Сесија 02 (Обе) | RAG ток и процена помоћу RAGAS-а | Израда потпуног RAG система |
+| **3:00** | 30 мин | Практична лабораторија 1 | Прилагођени RAG за вашу област | Примена на сопствене документе |
+| **3:30** | 30 мин | Ручак | 🍽️ | — |
+| **4:00** | 45 мин | Сесија 03 | Методологија тестирања перформанси | Систематско поређење модела |
+| **4:45** | 45 мин | Сесија 04 | Стратегије оптимизације | Анализа SLM-а и LLM-а |
+| **5:30** | 60 мин | Сесије 05–06 | Напредна оркестрација | Системи више агената, усмеравање |
+| **6:30** | 30 мин | Практична лабораторија 2 | Израда прилагођеног система агената | Дизајн сопственог оркестратора |
 
-| Dan | Fokus | Trajanje | Beležnice | Domaći zadatak |
-|-----|-------|----------|-----------|----------------|
-| **Pon** | Postavljanje i osnove | 1,5 sat | Sesija 01 | Modifikacija upita, testiranje streaminga |
-| **Sre** | Osnove RAG-a | 2 sata | Sesija 02 (obe) | Dodavanje sopstvenih dokumenata |
-| **Pet** | Benchmarking | 1,5 sat | Sesija 03 | Poređenje dodatnih modela |
-| **Sub** | Pregled i praksa | 1 sat | Sve iz nedelje 1 | Završavanje vežbi, otklanjanje grešaka |
-
-#### Nedelja 2: Napredni nivo (5 sati)
-
-| Dan | Fokus | Trajanje | Beležnice | Domaći zadatak |
-|-----|-------|----------|-----------|----------------|
-| **Pon** | Optimizacija | 1,5 sat | Sesija 04 | Dokumentovanje kompromisa |
-| **Sre** | Sistemi sa više agenata | 2 sata | Sesija 05 | Dizajn prilagođenih agenata |
-| **Pet** | Pametno usmeravanje | 1,5 sat | Sesija 06 (obe) | Izrada logike usmeravanja |
-| **Sub** | Završni projekat | 2 sata | Integracija | Kombinovanje više obrazaca |
-
-**Rezultat**: Savladavanje Edge AI obrazaca plus portfolio projekat.
+**Резултат**: Дубоко разумевање образаца Edge AI-ја и 2 прилагођена пројекта.
 
 ---
 
-## 📔 Opisi beležnica
+### 📚 Самостално учење (2 недеље)
 
-### 📘 Sesija 01: Osnovni chat
-**Fajl**: `session01_chat_bootstrap.ipynb`  
-**Trajanje**: 20-30 minuta  
-**Preduslovi**: Nema  
-**Težina**: ⭐ Početnik
+**Идеално за: појединце који уче, онлајн курсеве, самостално учење**
 
-**Šta ćete naučiti**:
-- Instalacija i konfiguracija Foundry Local Python SDK-a
-- Korišćenje `FoundryLocalManager` za automatsko otkrivanje servisa
-- Implementacija osnovnih chat funkcija kompatibilnih sa OpenAI API-jem
-- Izrada streaming odgovora za bolje korisničko iskustvo
-- Elegantno rukovanje greškama i nedostupnošću servisa
+#### 1. недеља: Основе (6 сати)
 
-**Ključni koncepti**: Upravljanje servisima, chat funkcije, streaming, rukovanje greškama
+| Дан | Област | Трајање | Свеске | Домаћи задатак |
+|-----|-------|----------|-----------|----------|
+| **Пон** | Подешавање и основе | 1,5 сати | Сесија 01 | Измена упита, тестирање стримовања |
+| **Сре** | Основе RAG-а | 2 сата | Сесија 02 (обе) | Додајте сопствене документе |
+| **Пет** | Тестирање перформанси | 1,5 сати | Сесија 03 | Упоредите додатне моделе |
+| **Суб** | Понављање и вежбање | 1 сат | Цела 1. недеља | Завршите вежбе, отклањајте грешке |
 
-**Šta ćete izgraditi**: Interaktivna chat aplikacija sa podrškom za streaming
+#### 2. недеља: Напредно (5 сати)
 
----
+| Дан | Област | Трајање | Свеске | Домаћи задатак |
+|-----|-------|----------|-----------|----------|
+| **Пон** | Оптимизација | 1,5 сати | Сесија 04 | Документујте компромисе |
+| **Сре** | Системи више агената | 2 сата | Сесија 05 | Осмислите прилагођене агенте |
+| **Пет** | Интелигентно усмеравање | 1,5 сати | Сесија 06 (обе) | Направите логику усмеравања |
+| **Суб** | Завршни пројекат | 2 сата | Интеграција | Комбинујте више образаца |
 
-### 📗 Sesija 02: RAG sistem
-**Fajl**: `session02_rag_pipeline.ipynb`  
-**Trajanje**: 30-45 minuta  
-**Preduslovi**: Sesija 01  
-**Težina**: ⭐⭐ Srednji nivo
-
-**Šta ćete naučiti**:
-- Implementacija obrasca Retrieval Augmented Generation (RAG)
-- Kreiranje vektorskih ugrađivanja pomoću sentence-transformers
-- Izrada semantičke pretrage pomoću kosinusne sličnosti
-- Povezivanje odgovora LLM-a sa dokumentima specifičnim za domen
-- Rukovanje opcionalnim zavisnostima pomoću zaštite pri uvozu
-
-**Ključni koncepti**: RAG arhitektura, ugrađivanje, semantička pretraga, vektorska sličnost
-
-**Šta ćete izgraditi**: Sistem za odgovaranje na pitanja zasnovan na dokumentima
+**Резултат**: Овладавање обрасцима Edge AI-ја и пројекат за портфолио.
 
 ---
 
-### 📗 Sesija 02: Evaluacija RAG-a pomoću RAGAS-a
-**Fajl**: `session02_rag_eval_ragas.ipynb`  
-**Trajanje**: 30-45 minuta  
-**Preduslovi**: Sesija 02 RAG sistem  
-**Težina**: ⭐⭐ Srednji nivo
+## 📔 Опис свески
 
-**Šta ćete naučiti**:
-- Evaluacija kvaliteta RAG-a pomoću industrijskih standardnih metrika
-- Merenje relevantnosti konteksta, relevantnosti odgovora, verodostojnosti
-- Korišćenje RAGAS okvira za sistematsku evaluaciju
-- Identifikacija i rešavanje problema kvaliteta RAG-a
-- Izrada datasetova za evaluaciju specifičnih za vaš domen
+### 📘 Сесија 01: Почетно подешавање ћаскања
+**Датотека**: `session01_chat_bootstrap.ipynb`  
+**Трајање**: 20–30 минута  
+**Предуслови**: Нема  
+**Тежина**: ⭐ Почетни ниво
 
-**Ključni koncepti**: Evaluacija RAG-a, RAGAS metrike, merenje kvaliteta, sistematsko testiranje
+**Шта ћете научити**:
+- Инсталирање и конфигурисање Python SDK-а за Foundry Local
+- Користите `FoundryLocalManager` за аутоматско откривање услуга
+- Имплементација основних допуна разговора помоћу API-ја компатибилног са OpenAI-јем
+- Израда стримованих одговора ради бољег корисничког искуства
+- Елегантно руковање грешкама и недоступношћу услуге
 
-**Šta ćete izgraditi**: Okvir za evaluaciju kvaliteta RAG-a
+**Кључни концепти**: Управљање услугама, допуне разговора, стримовање, руковање грешкама
 
----
-
-### 📙 Sesija 03: Benchmark OSS modela
-**Fajl**: `session03_benchmark_oss_models.ipynb`  
-**Trajanje**: 30-45 minuta  
-**Preduslovi**: Sesija 01  
-**Težina**: ⭐⭐ Srednji nivo
-
-**Šta ćete naučiti**:
-- Sistematsko testiranje više modela
-- Merenje kašnjenja, propusnosti, vremena za prvi token
-- Implementacija elegantnog degradiranja za neuspehe modela
-- Poređenje performansi između porodica modela
-- Vizualizacija i analiza rezultata testiranja
-
-**Ključni koncepti**: Benchmarking performansi, merenje kašnjenja, poređenje modela, statistička analiza
-
-**Šta ćete izgraditi**: Suite za testiranje više modela
+**Шта ћете направити**: Интерактивна апликација за ћаскање са подршком за стримовање
 
 ---
 
-### 📙 Sesija 04: Poređenje modela (SLM vs LLM)
-**Fajl**: `session04_model_compare.ipynb`  
-**Trajanje**: 30-45 minuta  
-**Preduslovi**: Sesije 01, 03  
-**Težina**: ⭐⭐⭐ Napredni nivo
+### 📗 Сесија 02: RAG ток
+**Датотека**: `session02_rag_pipeline.ipynb`  
+**Трајање**: 30–45 минута  
+**Предуслови**: Сесија 01  
+**Тежина**: ⭐⭐ Средњи ниво
 
-**Šta ćete naučiti**:
-- Poređenje malih jezičkih modela sa velikim jezičkim modelima
-- Analiza kompromisa između performansi i kvaliteta
-- Merenje metrika pogodnosti za edge sisteme
-- Izbor optimalnih modela za ograničenja u implementaciji
-- Dokumentovanje kriterijuma za izbor modela
+**Шта ћете научити**:
+- Имплементација генерисања поткрепљеног претраживањем (RAG) образац
+- Креирање векторских угнежђивања помоћу sentence-transformers
+- Израда семантичке претраге помоћу косинусне сличности
+- Поткрепљивање одговора LLM-а документима из области
+- Руковање опционалним зависностима помоћу заштите при увозу
 
-**Ključni koncepti**: Izbor modela, analiza kompromisa, strategije optimizacije, planiranje implementacije
+**Кључни концепти**: RAG архитектура, угнежђивања, семантичка претрага, векторска сличност
 
-**Šta ćete izgraditi**: Okvir za poređenje SLM-a i LLM-a
-
----
-
-### 📕 Sesija 05: Orkestrator više agenata
-**Fajl**: `session05_agents_orchestrator.ipynb`  
-**Trajanje**: 45-60 minuta  
-**Preduslovi**: Sesije 01-02  
-**Težina**: ⭐⭐⭐ Napredni nivo
-
-**Šta ćete naučiti**:
-- Dizajn specijalizovanih agenata za različite zadatke
-- Implementacija memorije agenata i upravljanje kontekstom
-- Izrada obrazaca za koordinaciju agenata
-- Rukovanje komunikacijom i predajom između agenata
-- Praćenje performansi sistema sa više agenata
-
-**Ključni koncepti**: Arhitektura agenata, obrasci koordinacije, upravljanje memorijom, orkestracija agenata
-
-**Šta ćete izgraditi**: Sistem sa više agenata sa koordinatorom i specijalistima
+**Шта ћете направити**: Систем за одговарање на питања на основу докумената
 
 ---
 
-### 📕 Sesija 06: Usmeravanje modela
-**Fajl**: `session06_models_router.ipynb`  
-**Trajanje**: 30-45 minuta  
-**Preduslovi**: Sesije 01, 03  
-**Težina**: ⭐⭐⭐ Napredni nivo
+### 📗 Сесија 02: Процена RAG-а помоћу RAGAS-а
+**Датотека**: `session02_rag_eval_ragas.ipynb`  
+**Трајање**: 30–45 минута  
+**Предуслови**: Сесија 02: RAG ток  
+**Тежина**: ⭐⭐ Средњи ниво
 
-**Šta ćete naučiti**:
-- Implementacija detekcije namere i prepoznavanja obrazaca
-- Izrada usmeravanja modela zasnovanog na ključnim rečima
-- Automatsko usmeravanje upita ka odgovarajućim modelima
-- Konfiguracija registara za više modela
-- Praćenje odluka o usmeravanju i performansi
+**Шта ћете научити**:
+- Процена квалитета RAG-а помоћу индустријских стандардних метрика
+- Мерење релевантности контекста, релевантности одговора и верности
+- Употреба оквира RAGAS за систематску процену
+- Препознавање и отклањање проблема са квалитетом RAG-а
+- Израда скупова података за процену за вашу област
 
-**Ključni koncepti**: Detekcija namere, usmeravanje modela, prepoznavanje obrazaca, pametan izbor
+**Кључни концепти**: Процена RAG-а, метрике RAGAS, мерење квалитета, систематско тестирање
 
-**Šta ćete izgraditi**: Pametni sistem za usmeravanje modela
-
----
-
-### 📕 Sesija 06: Višestepeni radni tok
-**Fajl**: `session06_models_pipeline.ipynb`  
-**Trajanje**: 30-45 minuta  
-**Preduslovi**: Sesije 01, 06 Usmeravanje  
-**Težina**: ⭐⭐⭐ Napredni nivo
-
-**Šta ćete naučiti**:
-- Izrada višestepenih AI radnih tokova (plan → izvrši → poboljšaj)
-- Integracija usmerivača za pametan izbor modela
-- Implementacija rukovanja greškama i oporavka u radnom toku
-- Praćenje performansi i faza radnog toka
-- Дизајнирајте архитектуре модела као алата које се могу скалирати
-
-**Кључни концепти**: Архитектура цевовода, обрада у више фаза, опоравак од грешака, обрасци скалабилности
-
-**Шта ћете направити**: Интелигентни цевовод са више корака и рутирањем
+**Шта ћете направити**: Оквир за процену квалитета RAG-а
 
 ---
 
-## 🚀 Почетак
+### 📙 Сесија 03: Тестирање перформанси OSS модела
+**Датотека**: `session03_benchmark_oss_models.ipynb`  
+**Трајање**: 30–45 минута  
+**Предуслови**: Сесија 01  
+**Тежина**: ⭐⭐ Средњи ниво
+
+**Шта ћете научити**:
+- Систематско тестирање перформанси више модела
+- Мерење кашњења, пропусности и времена до првог токена
+- Имплементација безбедног деградирања функционалности при отказу модела
+- Поређење перформанси различитих породица модела
+- Визуелизација и анализа резултата тестирања перформанси
+
+**Кључни концепти**: Тестирање перформанси, мерење кашњења, поређење модела, статистичка анализа
+
+**Шта ћете направити**: Пакет за тестирање перформанси више модела
+
+---
+
+### 📙 Сесија 04: Поређење модела (SLM у поређењу са LLM-ом)
+**Датотека**: `session04_model_compare.ipynb`  
+**Трајање**: 30–45 минута  
+**Предуслови**: Сесије 01, 03  
+**Тежина**: ⭐⭐⭐ Напредни ниво
+
+**Шта ћете научити**:
+- Поређење малих и великих језичких модела
+- Анализа компромиса између перформанси и квалитета
+- Мерење метрика погодности за уређаје на рубу мреже
+- Избор оптималних модела у складу са ограничењима примене
+- Документовање критеријума за одлуке о избору модела
+
+**Кључни концепти**: Избор модела, анализа компромиса, стратегије оптимизације, планирање примене
+
+**Шта ћете направити**: Оквир за поређење SLM-а и LLM-а
+
+---
+
+### 📕 Сесија 05: Оркестратор више агената
+**Датотека**: `session05_agents_orchestrator.ipynb`  
+**Трајање**: 45–60 минута  
+**Предуслови**: Сесије 01–02  
+**Тежина**: ⭐⭐⭐ Напредни ниво
+
+**Шта ћете научити**:
+- Дизајн специјализованих агената за различите задатке
+- Имплементација меморије агената и управљања контекстом
+- Израда образаца координатора за сарадњу агената
+- Руковање комуникацијом и предајом задатака између агената
+- Надгледање перформанси система више агената
+
+**Кључни концепти**: Архитектура агената, обрасци координатора, управљање меморијом, оркестрација агената
+
+**Шта ћете направити**: Систем више агената са координатором и специјалистима
+
+---
+
+### 📕 Сесија 06: Усмеравач модела
+**Датотека**: `session06_models_router.ipynb`  
+**Трајање**: 30–45 минута  
+**Предуслови**: Сесије 01, 03  
+**Тежина**: ⭐⭐⭐ Напредни ниво
+
+**Шта ћете научити**:
+- Имплементација откривања намере и подударања образаца
+- Израда усмеравања модела на основу кључних речи
+- Аутоматско усмеравање упита ка одговарајућим моделима
+- Конфигурисање регистара више модела
+- Надгледање одлука о усмеравању и перформанси
+
+**Кључни концепти**: Откривање намере, усмеравање модела, подударање образаца, интелигентни избор
+
+**Шта ћете направити**: Систем за интелигентно усмеравање модела
+
+---
+
+### 📕 Сесија 06: Вишекорачни ток
+**Датотека**: `session06_models_pipeline.ipynb`  
+**Трајање**: 30–45 минута  
+**Предуслови**: Сесије 01, 06: Усмеравач  
+**Тежина**: ⭐⭐⭐ Напредни ниво
+
+**Шта ћете научити**:
+- Израда вишекорачних AI токова (планирање → извршавање → дорада)
+- Интеграција усмеравача за интелигентан избор модела
+- Имплементација руковања грешкама и опоравка у току
+- Надгледање перформанси и фаза тока
+- Дизајн скалабилних архитектура модела као алата
+
+**Кључни концепти**: Архитектура токова, вишефазна обрада, опоравак од грешака, обрасци скалабилности
+
+**Шта ћете направити**: Вишекорачни интелигентни ток са усмеравањем
+
+---
+
+## 🚀 Први кораци
 
 ### Предуслови
 
 **Системски захтеви**:
 - **ОС**: Windows 10/11, macOS 11+ или Linux (Ubuntu 20.04+)
-- **РАМ**: Минимум 8GB, препоручено 16GB+
-- **Складиште**: 10GB+ слободног простора за моделе
-- **Хардвер**: CPU са AVX2; GPU (CUDA, Qualcomm NPU) опционо
+- **РАМ**: најмање 8 GB, препоручује се 16 GB+
+- **Складиште**: 10 GB+ слободног простора за моделе
+- **Хардвер**: Процесор са AVX2; графички процесор (CUDA, Qualcomm NPU) опционо
 
 **Софтверски захтеви**:
-- **Python 3.8+** са pip
-- **Jupyter Notebook** или **VS Code** са Jupyter екстензијом
+- **Python 3.11+** са pip-ом
+- **Jupyter Notebook** или **VS Code** са проширењем Jupyter
 - **Microsoft Foundry Local** инсталиран и конфигурисан
 - **Git** (за клонирање репозиторијума)
 
-### Кораци за инсталацију
+### Кораци инсталације
 
 #### 1. Инсталирајте Foundry Local
 
@@ -356,12 +356,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Потврдите инсталацију**:
+**Проверите инсталацију**:
 ```bash
 foundry --version
 ```
 
-#### 2. Поставите Python окружење
+#### 2. Подесите Python окружење
 
 ```bash
 # Navigate to Workshop directory
@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Покрените Jupyter
@@ -402,31 +402,44 @@ code notebooks/
 
 ### Брза провера
 
-Покрените ово у Python ћелији да проверите подешавање:
+Покрените ово у Python ћелији да бисте проверили подешавање:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Очекивани резултат**: Одговор добродошлице од локалног модела.
+**Очекивани резултат**: Поздравни одговор локалног модела.
 
 ---
 
@@ -438,44 +451,44 @@ print(response.choices[0].message.content)
 - ✅ Пошаљите упутства за инсталацију недељу дана унапред
 - ✅ Тестирајте све бележнице на циљном хардверу
 - ✅ Припремите водич за решавање уобичајених проблема
-- ✅ Имајте резервне моделе спремне (phi-3.5-mini ако phi-4-mini не ради)
-- ✅ Поставите заједнички канал за питања
+- ✅ Припремите резервне моделе (phi-3.5-mini ако phi-4-mini не ради)
+- ✅ Подесите заједнички канал за питања
 
 **Током радионице**:
-- ✅ Почните са брзом провером окружења (5 минута)
+- ✅ Почните брзом провером окружења (5 минута)
 - ✅ Одмах поделите ресурсе за решавање проблема
-- ✅ Подстакните експериментисање и модификације
-- ✅ Стратешки користите паузе (након сваке 2 сесије)
-- ✅ Имајте асистенте доступне за индивидуалну помоћ
+- ✅ Подстичите експериментисање и измене
+- ✅ Планирајте паузе стратешки (након сваке 2 сесије)
+- ✅ Обезбедите доступност асистената за помоћ један на један
 
 **После радионице**:
-- ✅ Поделите комплетне бележнице и решења
-- ✅ Обезбедите линкове ка додатним ресурсима
-- ✅ Направите анкету за повратне информације ради побољшања
+- ✅ Поделите потпуне радне бележнице и решења
+- ✅ Наведите везе ка додатним ресурсима
+- ✅ Направите анкету за повратне информације и побољшања
 - ✅ Понудите термине за додатна питања
 
-### За учеснике
+### За полазнике
 
-**Максимизирајте своје учење**:
+**Максимално искористите учење**:
 - ✅ Завршите подешавање пре почетка радионице
-- ✅ Покрените сваки код сами (не само читајте)
-- ✅ Експериментишите са параметрима и упутствима
-- ✅ Бележите увиде и важне напомене
-- ✅ Питајте када сте заглављени (вероватно и други имају исто питање)
+- ✅ Сами покрените сваку ћелију кода (немојте само да читате)
+- ✅ Експериментишите са параметрима и упитима
+- ✅ Бележите увиде и корисне напомене
+- ✅ Постављајте питања када запнете (вероватно и други имају исто питање)
 
 **Уобичајене грешке које треба избегавати**:
-- ❌ Прескакање редоследа извршавања ћелија (покрените их редом)
+- ❌ Прескакање редоследа извршавања ћелија (покрећите их редом)
 - ❌ Непажљиво читање порука о грешкама
-- ❌ Пролазак кроз материјал без разумевања
-- ❌ Игнорисање објашњења у markdown-у
-- ❌ Неснимање модификованих бележница
+- ❌ Журба без разумевања
+- ❌ Игнорисање објашњења у Markdown-у
+- ❌ Нечување измењених бележница
 
-**Савети за решавање проблема**:
-1. **Сервис не ради**: Проверите `foundry service status`
+**Савети за отклањање грешака**:
+1. **Услуга није покренута**: Проверите `foundry server status`
 2. **Грешке при увозу**: Проверите да ли је виртуелно окружење активирано
-3. **Модел није пронађен**: Покрените `foundry model ls` да листате учитане моделе
-4. **Спор рад**: Проверите употребу РАМ-а, затворите друге апликације
-5. **Неочекивани резултати**: Поново покрените kernel и покрените све ћелије од врха
+3. **Модел није пронађен**: Покрените `foundry model list` да бисте навели учитане моделе
+4. **Споре перформансе**: Проверите употребу РАМ-а и затворите друге апликације
+5. **Неочекивани резултати**: Поново покрените језгро и извршите све ћелије од почетка
 
 ---
 
@@ -483,35 +496,35 @@ print(response.choices[0].message.content)
 
 ### Материјали за радионицу
 
-- **[Главни водич за радионицу](../Readme.md)** - Преглед, циљеви учења, каријерни исходи
-- **[Python примери](../../../../Workshop/samples)** - Одговарајући Python скриптови за сваку сесију
-- **[Водичи за сесије](../../../../Workshop)** - Детаљни markdown водичи (Session01-06)
-- **[Скриптови](../../../../Workshop/scripts)** - Алатке за валидацију и тестирање
+- **[Главни водич за радионицу](../Readme.md)** - Преглед, циљеви учења, исходи за каријеру
+- **[Python примери](../../../../Workshop/samples)** - Одговарајуће Python скрипте за сваку сесију
+- **[Водичи за сесије](../../../../Workshop)** - Детаљни Markdown водичи (Session01-06)
+- **[Скрипте](../../../../Workshop/scripts)** - Услужни програми за валидацију и тестирање
 - **[Решавање проблема](./TROUBLESHOOTING.md)** - Уобичајени проблеми и решења
-- **[Брзи почетак](./quickstart.md)** - Водич за брзи почетак
+- **[Брзи почетак](./quickstart.md)** - Водич за брзи почетак рада
 
 ### Документација
 
 - **[Foundry Local документација](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Званична Microsoft документација
 - **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Референца за OpenAI SDK
-- **[Sentence Transformers](https://www.sbert.net/)** - Документација за моделе уграђивања
-- **[RAGAS Framework](https://docs.ragas.io/)** - Метрике за евалуацију RAG-а
+- **[Sentence Transformers](https://www.sbert.net/)** - Документација модела за уграђивање
+- **[RAGAS Framework](https://docs.ragas.io/)** - Метрике за процену RAG-а
 
 ### Заједница
 
-- **[GitHub дискусије](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Поставите питања, поделите пројекте
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Подршка у реалном времену
+- **[GitHub дискусије](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Постављајте питања, делите пројекте
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Подршка заједнице у реалном времену
 - **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Техничка питања и одговори
 
 ---
 
-## 🎯 Препоруке за пут учења
+## 🎯 Препоруке за путању учења
 
-### Почетни ниво (почните овде)
+### Почетничка путања (Почните овде)
 
-1. **Сесија 01** - Покретање чата
-2. **Сесија 02** - RAG цевовод
-3. **Сесија 03** - Бенчмарк модела
+1. **Сесија 01** - Покретање ћаскања
+2. **Сесија 02** - RAG процес
+3. **Сесија 03** - Упоређивање модела
 
 **Време**: ~2 сата | **Фокус**: Основни обрасци
 
@@ -519,33 +532,33 @@ print(response.choices[0].message.content)
 
 ### Средњи ниво
 
-1. Завршите почетни ниво
-2. **Сесија 02** - Евалуација RAG-а
+1. Завршите почетничку путању
+2. **Сесија 02** - Процена RAG-а
 3. **Сесија 04** - Поређење модела
 
 **Време**: ~4 сата | **Фокус**: Квалитет и оптимизација
 
 ---
 
-### Напредни ниво (целокупна радионица)
+### Напредна путања (Цела радионица)
 
-1. Завршите средњи ниво
+1. Завршите путању за средњи ниво
 2. **Сесија 05** - Оркестратор са више агената
-3. **Сесија 06** - Рутер модела
-4. **Сесија 06** - Цевовод са више корака
+3. **Сесија 06** - Усмеривач модела
+4. **Сесија 06** - Процес у више корака
 
-**Време**: ~6 сати | **Фокус**: Производни обрасци
+**Време**: ~6 сати | **Фокус**: Обрасци за продукционо окружење
 
 ---
 
-### Пут прилагођен пројекту
+### Путања прилагођеног пројекта
 
-1. Завршите почетни ниво (Сесије 01-03)
-2. Изаберите ЈЕДНУ напредну сесију на основу вашег циља:
-   - **Правите RAG апликацију?** → Сесија 02 Евалуација
-   - **Оптимизујете перформансе?** → Сесија 04 Поређење
-   - **Комплексни токови рада?** → Сесија 05 Оркестратор
-   - **Скалабилна архитектура?** → Сесија 06 Рутер + Цевовод
+1. Завршите почетничку путању (Сесије 01–03)
+2. Изаберите ЈЕДНУ напредну сесију на основу свог циља:
+   - **Израда RAG апликације?** → Сесија 02 Процена
+   - **Оптимизација перформанси?** → Сесија 04 Поређење
+   - **Сложени токови рада?** → Сесија 05 Оркестратор
+   - **Скалибилна архитектура?** → Сесија 06 Усмеривач + процес
 
 **Време**: ~3 сата | **Фокус**: Вештине специфичне за пројекат
 
@@ -553,43 +566,45 @@ print(response.choices[0].message.content)
 
 ## 📊 Мерила успеха
 
-Пратите свој напредак помоћу ових прекретница:
+Пратите напредак помоћу ових прекретница:
 
-- [ ] **Подешавање завршено** - Foundry Local ради, све зависности инсталиране
-- [ ] **Први чат** - Сесија 01 завршена, стриминг чата функционише
-- [ ] **RAG направљен** - Сесија 02 завршена, систем за QA докумената функционалан
-- [ ] **Модели бенчмаркирани** - Сесија 03 завршена, прикупљени подаци о перформансама
-- [ ] **Анализирани компромиси** - Сесија 04 завршена, критеријуми за избор модела документовани
-- [ ] **Оркестрирани агенти** - Сесија 05 завршена, систем са више агената функционише
-- [ ] **Рутирање имплементирано** - Сесија 06 завршена, интелигентан избор модела функционалан
-- [ ] **Прилагођен пројекат** - Примењени обрасци радионице на ваш случај употребе
+- [ ] **Подешавање је завршено** - Foundry Local је покренут, све зависности су инсталиране
+- [ ] **Прво ћаскање** - Сесија 01 је завршена, стриминг ћаскање ради
+- [ ] **RAG је направљен** - Сесија 02 је завршена, систем за питања и одговоре о документима ради
+- [ ] **Модели су тестирани** - Сесија 03 је завршена, прикупљени су подаци о перформансама
+- [ ] **Анализирани компромиси** - Сесија 04 је завршена, документовани су критеријуми за избор модела
+- [ ] **Агенти су оркестрирани** - Сесија 05 је завршена, систем са више агената ради
+- [ ] **Усмеравање је примењено** - Сесија 06 је завршена, интелигентни избор модела функционише
+- [ ] **Прилагођени пројекат** - Примењени су обрасци са радионице на сопствени случај употребе
 
 ---
 
-## 🤝 Доприноси
+## 🤝 Допринос пројекту
 
-Пронашли сте проблем или имате предлог? Добродошли су сви доприноси!
+Пронашли сте проблем или имате предлог? Добродошли су ваши доприноси!
 
 - **Пријавите проблеме**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Предложите побољшања**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Пошаљите PR-ове**: Пратите [Упутства за допринос](../../AGENTS.md)
+- **Предложите побољшања**: [GitHub дискусије](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Пошаљите PR-ове**: Пратите [Смернице за допринос пројекту](../../AGENTS.md)
 
 ---
 
 ## 📄 Лиценца
 
-Ова радионица је део репозиторијума [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) и лиценцирана је под [MIT лиценцом](../../../../LICENSE).
+Ова радионица је део репозиторијума [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) и лиценцирана је под лиценцом [MIT License](../../../../LICENSE).
 
 ---
 
-**Спремни да направите Edge AI апликације спремне за производњу?**  
-**Почните са [Сесијом 01: Покретање чата](./session01_chat_bootstrap.ipynb) →**
+**Спремни сте да правите Edge AI апликације за продукционо окружење?**  
+**Почните са [Сесија 01: Покретање ћаскања](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Последње ажурирање: 8. октобар 2025 | Верзија радионице: 2.0*
+*Последње ажурирање: 8. октобар 2025. | Верзија радионице: 2.0*
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални превод од стране људи. Не сносимо одговорност за било каква погрешна тумачења или неспоразуме који могу произаћи из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

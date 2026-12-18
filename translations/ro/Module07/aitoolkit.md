@@ -1,400 +1,458 @@
-# AI Toolkit pentru Visual Studio Code - Ghid de Dezvoltare Edge AI
+# Setul de instrumente AI pentru Visual Studio Code – Ghid de dezvoltare Edge AI
 
 ## Introducere
 
-Bine ați venit la ghidul complet pentru utilizarea AI Toolkit în Visual Studio Code pentru dezvoltarea Edge AI. Pe măsură ce inteligența artificială trece de la calculul centralizat în cloud la dispozitivele distribuite de tip edge, dezvoltatorii au nevoie de instrumente puternice și integrate care să gestioneze provocările unice ale implementării edge - de la constrângerile de resurse la cerințele de funcționare offline.
+Bun venit la ghidul cuprinzător pentru utilizarea setului de instrumente AI pentru Visual Studio Code în dezvoltarea Edge AI. Pe măsură ce inteligența artificială trece de la procesarea centralizată în cloud la dispozitivele edge distribuite, dezvoltatorii au nevoie de instrumente puternice și integrate, capabile să gestioneze provocările specifice implementării edge — de la constrângerile de resurse la cerințele de funcționare offline.
 
-AI Toolkit pentru Visual Studio Code acoperă acest gol, oferind un mediu complet de dezvoltare special conceput pentru construirea, testarea și optimizarea aplicațiilor AI care rulează eficient pe dispozitive edge. Indiferent dacă dezvoltați pentru senzori IoT, dispozitive mobile, sisteme încorporate sau servere edge, acest toolkit simplifică întregul flux de lucru de dezvoltare în cadrul mediului familiar VS Code.
+Setul de instrumente AI pentru Visual Studio Code face legătura dintre acestea, oferind un mediu complet de dezvoltare, conceput special pentru crearea, testarea și optimizarea aplicațiilor AI care rulează eficient pe dispozitive edge. Indiferent dacă dezvoltați pentru senzori IoT, dispozitive mobile, sisteme încorporate sau servere edge, acest set de instrumente simplifică întregul flux de lucru pentru dezvoltare în mediul familiar VS Code.
 
-Acest ghid vă va conduce prin conceptele esențiale, instrumentele și cele mai bune practici pentru utilizarea AI Toolkit în proiectele Edge AI, de la selecția inițială a modelului până la implementarea în producție.
+Acest ghid vă va prezenta conceptele esențiale, instrumentele și cele mai bune practici pentru folosirea setului de instrumente AI în proiectele Edge AI, de la selectarea inițială a modelului până la implementarea în producție.
 
 ## Prezentare generală
 
-AI Toolkit pentru Visual Studio Code este o extensie puternică ce simplifică dezvoltarea agenților și crearea aplicațiilor AI. Toolkit-ul oferă capabilități cuprinzătoare pentru explorarea, evaluarea și implementarea modelelor AI de la o gamă largă de furnizori—incluzând Anthropic, OpenAI, GitHub, Google—în timp ce susține execuția locală a modelelor folosind ONNX și Ollama.
+Setul de instrumente AI pentru Visual Studio Code este o extensie puternică ce simplifică dezvoltarea agenților și crearea aplicațiilor AI. Setul oferă funcționalități complete pentru explorarea, evaluarea și implementarea modelelor AI de la furnizori precum Microsoft Foundry Models, Anthropic, OpenAI și Google, acceptând totodată rularea locală a modelelor cu ONNX și Ollama.
 
-Ceea ce diferențiază AI Toolkit este abordarea sa completă asupra întregului ciclu de viață al dezvoltării AI. Spre deosebire de instrumentele tradiționale de dezvoltare AI care se concentrează pe aspecte individuale, AI Toolkit oferă un mediu integrat care acoperă descoperirea modelelor, experimentarea, dezvoltarea agenților, evaluarea și implementarea—totul în cadrul mediului familiar VS Code.
+Ceea ce diferențiază setul de instrumente AI este abordarea sa cuprinzătoare asupra întregului ciclu de dezvoltare AI. Spre deosebire de instrumentele tradiționale de dezvoltare AI, care se concentrează pe aspecte individuale, setul de instrumente AI oferă un mediu integrat care acoperă descoperirea modelelor, experimentarea, dezvoltarea agenților, evaluarea și implementarea — toate în mediul familiar VS Code.
 
-Platforma este special concepută pentru prototipare rapidă și implementare în producție, cu funcții precum generarea de prompturi, inițieri rapide, integrarea fără probleme a instrumentelor MCP (Model Context Protocol) și capabilități extinse de evaluare. Pentru dezvoltarea Edge AI, acest lucru înseamnă că puteți dezvolta, testa și optimiza eficient aplicații AI pentru scenarii de implementare edge, menținând în același timp întregul flux de lucru de dezvoltare în VS Code.
+Platforma este concepută special pentru prototipare rapidă și implementare în producție, cu funcții precum generarea de prompturi, elemente de pornire rapidă, integrări MCP fără probleme (Model Context Protocol) și funcționalități extinse de evaluare. Pentru dezvoltarea Edge AI, aceasta înseamnă că puteți dezvolta, testa și optimiza eficient aplicații AI pentru scenarii de implementare edge, păstrând întregul flux de lucru pentru dezvoltare în VS Code.
 
 ## Obiective de învățare
 
-Până la finalul acestui ghid, veți putea:
+La sfârșitul acestui ghid, veți putea să:
 
 ### Competențe de bază
-- **Instala și configura** AI Toolkit pentru Visual Studio Code pentru fluxurile de lucru de dezvoltare Edge AI
-- **Naviga și utiliza** interfața AI Toolkit, inclusiv Catalogul de modele, Playground și Agent Builder
-- **Selecta și evalua** modele AI potrivite pentru implementarea edge, bazate pe performanță și constrângerile de resurse
-- **Converti și optimiza** modele folosind formatul ONNX și tehnici de cuantizare pentru dispozitive edge
+- **Instalați și configurați** setul de instrumente AI pentru Visual Studio Code pentru fluxurile de lucru de dezvoltare Edge AI
+- **Navigați și utilizați** interfața setului de instrumente AI, inclusiv Catalogul de modele, Playground și Agent Builder
+- **Selectați și evaluați** modele AI potrivite pentru implementarea edge, în funcție de performanță și de constrângerile de resurse
+- **Convertiți și optimizați** modele folosind formatul ONNX și tehnici de cuantizare pentru dispozitive edge
 
-### Abilități de dezvoltare Edge AI
-- **Proiecta și implementa** aplicații Edge AI folosind mediul integrat de dezvoltare
-- **Testa modele** în condiții similare edge, utilizând inferența locală și monitorizarea resurselor
-- **Crea și personaliza** agenți AI optimizați pentru scenarii de implementare edge
-- **Evalua performanța modelelor** folosind metrici relevante pentru calculul edge (latență, utilizarea memoriei, acuratețe)
+### Competențe de dezvoltare Edge AI
+- **Proiectați și implementați** aplicații Edge AI folosind mediul de dezvoltare integrat
+- **Efectuați testarea modelelor** în condiții similare celor edge, folosind inferența locală și monitorizarea resurselor
+- **Creați și personalizați** agenți AI optimizați pentru scenarii de implementare edge
+- **Evaluați performanța modelelor** folosind indicatori relevanți pentru edge computing (latență, utilizare a memoriei, acuratețe)
 
 ### Optimizare și implementare
-- **Aplica tehnici de cuantizare și reducere** pentru a micșora dimensiunea modelului, menținând performanța acceptabilă
-- **Optimiza modele** pentru platforme hardware edge specifice, inclusiv accelerarea CPU, GPU și NPU
-- **Implementa cele mai bune practici** pentru dezvoltarea Edge AI, inclusiv gestionarea resurselor și strategii de rezervă
-- **Pregăti modele și aplicații** pentru implementarea în producție pe dispozitive edge
+- **Aplicați cuantizarea și reducerea parametrilor** pentru a reduce dimensiunea modelelor, menținând o performanță acceptabilă
+- **Optimizați modelele** pentru platforme hardware edge specifice, inclusiv accelerarea CPU, GPU și NPU
+- **Implementați cele mai bune practici** pentru dezvoltarea Edge AI, inclusiv gestionarea resurselor și strategiile de rezervă
+- **Pregătiți modelele și aplicațiile** pentru implementarea în producție pe dispozitive edge
 
 ### Concepte avansate Edge AI
-- **Integrare cu cadre Edge AI** incluzând ONNX Runtime, Windows ML și TensorFlow Lite
-- **Implementa arhitecturi multi-model** și scenarii de învățare federată pentru medii edge
-- **Depana probleme comune Edge AI** incluzând constrângerile de memorie, viteza inferenței și compatibilitatea hardware
-- **Proiecta strategii de monitorizare și logare** pentru aplicațiile Edge AI în producție
+- **Integrați-vă cu cadrele Edge AI** inclusiv ONNX Runtime, Windows ML și TensorFlow Lite
+- **Implementați arhitecturi cu mai multe modele** și scenarii de învățare federată pentru medii edge
+- **Depanați problemele Edge AI obișnuite** inclusiv constrângerile de memorie, viteza inferenței și compatibilitatea hardware
+- **Proiectați strategii de monitorizare și înregistrare în jurnal** pentru aplicații Edge AI în producție
 
 ### Aplicare practică
-- **Construi soluții Edge AI complete** de la selecția modelului până la implementare
-- **Demonstra competență** în fluxurile de lucru specifice dezvoltării edge și tehnicile de optimizare
-- **Aplica conceptele învățate** la cazuri reale de utilizare Edge AI, incluzând IoT, mobil și aplicații încorporate
-- **Evalua și compara** diferite strategii de implementare Edge AI și compromisurile acestora
+- **Creați soluții Edge AI complete** de la selectarea modelului până la implementare
+- **Demonstrați competențe** în fluxurile de lucru specifice dezvoltării edge și în tehnicile de optimizare
+- **Aplicați conceptele învățate** la cazuri de utilizare Edge AI din lumea reală, inclusiv aplicații IoT, mobile și încorporate
+- **Evaluați și comparați** diferite strategii de implementare Edge AI și compromisurile aferente
 
-## Caracteristici cheie pentru dezvoltarea Edge AI
+## Caracteristici esențiale pentru dezvoltarea Edge AI
 
-### 1. Catalog de modele și descoperire
-- **Suport multi-furnizor**: Navigați și accesați modele AI de la Anthropic, OpenAI, GitHub, Google și alți furnizori
-- **Integrare modele locale**: Descoperire simplificată a modelelor ONNX și Ollama pentru implementare edge
-- **Modele GitHub**: Integrare directă cu găzduirea de modele GitHub pentru acces simplificat
-- **Comparare modele**: Comparați modele unul lângă altul pentru a găsi echilibrul optim pentru constrângerile dispozitivelor edge
+### 1. Catalogul și descoperirea modelelor
+- **Asistență pentru mai mulți furnizori**: Răsfoiți și accesați modele AI de la Microsoft Foundry Models, Anthropic, OpenAI, Google și alți furnizori
+- **Integrarea modelelor locale**: Descoperirea simplificată a modelelor ONNX și Ollama pentru implementarea edge
+- **Microsoft Foundry Models**: Conectați-vă la modelele implementate folosind un punct final de proiect Foundry și o cheie API sau autentificarea Microsoft Entra
+- **Compararea modelelor**: Comparați modelele alăturat pentru a găsi echilibrul optim pentru constrângerile dispozitivelor edge
 
 ### 2. Playground interactiv
-- **Mediu de testare interactiv**: Experimentare rapidă cu capabilitățile modelelor într-un mediu controlat
-- **Suport multi-modal**: Testați cu imagini, text și alte intrări tipice în scenarii edge
-- **Experimentare în timp real**: Feedback imediat asupra răspunsurilor și performanței modelelor
-- **Optimizare parametri**: Ajustați parametrii modelului pentru cerințele de implementare edge
+- **Mediu de testare interactiv**: Experimentați rapid cu funcționalitățile modelelor într-un mediu controlat
+- **Asistență multimodală**: Testați cu imagini, text și alte intrări tipice scenariilor edge
+- **Experimentare în timp real**: Feedback imediat cu privire la răspunsurile și performanța modelelor
+- **Optimizarea parametrilor**: Reglați fin parametrii modelului în funcție de cerințele implementării edge
 
-### 3. Builder de prompturi (agenți)
-- **Generare limbaj natural**: Generați prompturi inițiale folosind descrieri în limbaj natural
-- **Rafinare iterativă**: Îmbunătățiți prompturile bazate pe răspunsurile și performanța modelului
-- **Decompoziție sarcini**: Descompuneți sarcini complexe cu lanțuri de prompturi și ieșiri structurate
-- **Suport variabile**: Utilizați variabile în prompturi pentru comportament dinamic al agenților
-- **Generare cod de producție**: Generați cod gata de producție pentru dezvoltare rapidă de aplicații
+### 3. Generator de (agenți) Prompturi
+- **Generare în limbaj natural**: Generați prompturi inițiale folosind descrieri în limbaj natural
+- **Rafinare iterativă**: Îmbunătățiți prompturile pe baza răspunsurilor și a performanței modelului
+- **Descompunerea sarcinilor**: Descompuneți sarcini complexe folosind concatenarea prompturilor și rezultate structurate
+- **Asistență pentru variabile**: Folosiți variabile în prompturi pentru comportamentul dinamic al agenților
+- **Generarea codului pentru producție**: Generați cod gata de producție pentru dezvoltarea rapidă a aplicațiilor
 
-### 4. Execuție în masă și evaluare
-- **Testare multi-model**: Executați mai multe prompturi pe modele selectate simultan
-- **Testare eficientă la scară**: Testați diverse intrări și configurații eficient
-- **Cazuri de test personalizate**: Rulați agenți cu cazuri de test pentru validarea funcționalității
-- **Comparare performanță**: Comparați rezultatele între diferite modele și configurații
+### 4. Rulare în lot și evaluare
+- **Testarea mai multor modele**: Executați simultan mai multe prompturi pe modelele selectate
+- **Testare eficientă la scară largă**: Testați eficient diverse intrări și configurații
+- **Cazuri de testare personalizate**: Rulați agenți cu cazuri de testare pentru a le valida funcționalitatea
+- **Compararea performanței**: Comparați rezultatele pentru diferite modele și configurații
 
 ### 5. Evaluarea modelelor cu seturi de date
-- **Metrici standard**: Testați modele AI folosind evaluatori încorporați (scor F1, relevanță, similaritate, coerență)
-- **Evaluatori personalizați**: Creați propriile metrici de evaluare pentru cazuri de utilizare specifice
-- **Integrare seturi de date**: Testați modele împotriva seturilor de date cuprinzătoare
-- **Măsurarea performanței**: Cuantificați performanța modelelor pentru decizii de implementare edge
+- **Indicatori standard**: Testați modelele AI folosind evaluatoare integrate (scor F1, relevanță, similitudine, coerență)
+- **Evaluatoare personalizate**: Creați propriii indicatori de evaluare pentru anumite cazuri de utilizare
+- **Integrarea seturilor de date**: Testați modelele folosind seturi de date cuprinzătoare
+- **Măsurarea performanței**: Cuantificați performanța modelelor pentru a lua decizii de implementare edge
 
-### 6. Capabilități de fine-tuning
-- **Personalizare modele**: Personalizați modele pentru cazuri de utilizare și domenii specifice
-- **Adaptare specializată**: Adaptați modele la cerințe și domenii specializate
-- **Optimizare edge**: Ajustați modele special pentru constrângerile de implementare edge
-- **Antrenament specific domeniului**: Creați modele adaptate la cazuri de utilizare edge specifice
+### 6. Funcționalități de ajustare fină
+- **Personalizarea modelelor**: Personalizați modelele pentru anumite cazuri de utilizare și domenii
+- **Adaptare specializată**: Adaptați modelele la domenii și cerințe specializate
+- **Optimizare edge**: Ajustați fin modelele special pentru constrângerile implementării edge
+- **Antrenare specifică domeniului**: Creați modele adaptate anumitor cazuri de utilizare edge
 
-### 7. Integrare instrumente MCP
-- **Conectivitate instrumente externe**: Conectați agenți la instrumente externe prin servere Model Context Protocol
-- **Acțiuni reale**: Permiteți agenților să interogheze baze de date, să acceseze API-uri sau să execute logică personalizată
-- **Servere MCP existente**: Utilizați instrumente din protocoale command (stdio) sau HTTP (server-sent event)
-- **Dezvoltare MCP personalizată**: Construiți și testați noi servere MCP în Agent Builder
+### 7. Integrarea instrumentelor MCP
+- **Conectivitate cu instrumente externe**: Conectați agenții la instrumente externe prin servere Model Context Protocol
+- **Acțiuni din lumea reală**: Permiteți agenților să interogheze baze de date, să acceseze API-uri sau să execute logică personalizată
+- **Servere MCP existente**: Folosiți instrumente prin protocoalele (stdio) sau HTTP (server-sent event) existente
+- **Dezvoltare MCP personalizată**: Creați și generați structura unor servere MCP noi, cu testare în Agent Builder
 
-### 8. Dezvoltare și testare agenți
-- **Suport apel funcții**: Permiteți agenților să invoce funcții externe dinamic
-- **Testare integrare în timp real**: Testați integrările cu rulări în timp real și utilizarea instrumentelor
-- **Versionare agenți**: Controlul versiunilor pentru agenți cu capabilități de comparare a rezultatelor evaluării
-- **Depanare și urmărire**: Capabilități locale de urmărire și depanare pentru dezvoltarea agenților
+### 8. Dezvoltarea și testarea agenților
+- **Asistență pentru apelarea funcțiilor**: Permiteți agenților să invoce dinamic funcții externe
+- **Testarea integrării în timp real**: Testați integrările prin rulări în timp real și utilizarea instrumentelor
+- **Gestionarea versiunilor agenților**: Controlul versiunilor pentru agenți, cu funcții de comparare a rezultatelor evaluării
+- **Depanare și urmărire**: Funcționalități de urmărire locală și depanare pentru dezvoltarea agenților
 
-## Flux de lucru pentru dezvoltarea Edge AI
+## Fluxul de lucru pentru dezvoltarea Edge AI
 
-### Faza 1: Descoperirea și selecția modelelor
-1. **Explorați Catalogul de modele**: Utilizați catalogul pentru a găsi modele potrivite pentru implementarea edge
-2. **Comparați performanța**: Evaluați modelele pe baza dimensiunii, acurateței și vitezei inferenței
-3. **Testați local**: Utilizați modele Ollama sau ONNX pentru testare locală înainte de implementarea edge
-4. **Evaluați cerințele de resurse**: Determinați nevoile de memorie și calcul pentru dispozitivele edge țintă
+### Etapa 1: Descoperirea și selectarea modelelor
+1. **Explorați catalogul de modele**: Folosiți catalogul de modele pentru a găsi modele potrivite implementării edge
+2. **Comparați performanța**: Evaluați modelele în funcție de dimensiune, acuratețe și viteza inferenței
+3. **Testați local**: Folosiți modele Ollama sau ONNX pentru a testa local înainte de implementarea edge
+4. **Evaluați cerințele de resurse**: Determinați necesarul de memorie și de putere de calcul pentru dispozitivele edge vizate
 
-### Faza 2: Optimizarea modelelor
+### Etapa 2: Optimizarea modelelor
 1. **Convertiți în ONNX**: Convertiți modelele selectate în format ONNX pentru compatibilitate edge
-2. **Aplicați cuantizare**: Reduceți dimensiunea modelului prin cuantizare INT8 sau INT4
-3. **Optimizare hardware**: Optimizare pentru hardware edge țintă (ARM, x86, acceleratoare specializate)
-4. **Validare performanță**: Validați că modelele optimizate mențin acuratețea acceptabilă
+2. **Aplicați cuantizarea**: Reduceți dimensiunea modelelor prin cuantizare INT8 sau INT4
+3. **Optimizare hardware**: Optimizați pentru hardware-ul edge vizat (ARM, x86, acceleratoare specializate)
+4. **Validarea performanței**: Validați dacă modelele optimizate mențin o acuratețe acceptabilă
 
-### Faza 3: Dezvoltarea aplicației
-1. **Proiectare agenți**: Utilizați Agent Builder pentru a crea agenți AI optimizați pentru edge
-2. **Inginerie prompturi**: Dezvoltați prompturi care funcționează eficient cu modele edge mai mici
-3. **Testare integrare**: Testați agenții în condiții simulate edge
-4. **Generare cod**: Generați cod de producție optimizat pentru implementare edge
+### Etapa 3: Dezvoltarea aplicațiilor
+1. **Proiectarea agenților**: Folosiți Agent Builder pentru a crea agenți AI optimizați pentru edge
+2. **Ingineria prompturilor**: Dezvoltați prompturi care funcționează eficient cu modele edge mai mici
+3. **Testarea integrării**: Testați agenții în condiții edge simulate
+4. **Generarea codului**: Generați cod de producție optimizat pentru implementarea edge
 
-### Faza 4: Evaluare și testare
-1. **Evaluare în masă**: Testați multiple configurații pentru a găsi setările optime edge
-2. **Profilare performanță**: Analizați viteza inferenței, utilizarea memoriei și acuratețea
-3. **Simulare edge**: Testați în condiții similare mediului de implementare edge țintă
-4. **Testare de stres**: Evaluați performanța în diverse condiții de încărcare
+### Etapa 4: Evaluare și testare
+1. **Evaluarea în lot**: Testați mai multe configurații pentru a găsi setările edge optime
+2. **Profilarea performanței**: Analizați viteza inferenței, utilizarea memoriei și acuratețea
+3. **Simulare edge**: Testați în condiții similare mediului vizat pentru implementarea edge
+4. **Testare la solicitare intensă**: Evaluați performanța în diverse condiții de încărcare
 
-### Faza 5: Pregătirea implementării
-1. **Optimizare finală**: Aplicați optimizări finale bazate pe rezultatele testării
-2. **Ambalare pentru implementare**: Pregătiți modelele și codul pentru implementare edge
-3. **Documentare**: Documentați cerințele și configurația implementării
-4. **Configurare monitorizare**: Pregătiți monitorizarea și logarea pentru implementarea edge
+### Etapa 5: Pregătirea implementării
+1. **Optimizare finală**: Aplicați optimizările finale pe baza rezultatelor testării
+2. **Pregătirea pachetului pentru implementare**: Împachetați modelele și codul pentru implementarea edge
+3. **Documentație**: Documentați cerințele și configurația implementării
+4. **Configurarea monitorizării**: Pregătiți monitorizarea și înregistrarea în jurnal pentru implementarea edge
 
-## Publicul țintă pentru dezvoltarea Edge AI
+## Publicul-țintă pentru dezvoltarea Edge AI
 
 ### Dezvoltatori Edge AI
-- Dezvoltatori de aplicații care construiesc dispozitive edge și soluții IoT bazate pe AI
-- Dezvoltatori de sisteme încorporate care integrează capabilități AI în dispozitive cu resurse limitate
-- Dezvoltatori de aplicații mobile care creează aplicații AI pe dispozitive
+- Dezvoltatori de aplicații care construiesc dispozitive edge cu funcții AI și soluții IoT
+- Dezvoltatori de sisteme încorporate care integrează funcționalități AI în dispozitive cu resurse limitate
+- Dezvoltatori de aplicații mobile care creează aplicații AI ce rulează pe smartphone-uri și tablete
 
 ### Ingineri Edge AI
-- Ingineri AI care optimizează modele pentru implementare edge și gestionează pipeline-uri de inferență
-- Ingineri DevOps care implementează și gestionează modele AI pe infrastructura edge distribuită
-- Ingineri de performanță care optimizează sarcinile AI pentru constrângerile hardware edge
+- Ingineri AI care optimizează modelele pentru implementarea edge și gestionează fluxurile de inferență
+- Ingineri DevOps care implementează și gestionează modele AI în infrastructuri edge distribuite
+- Ingineri de performanță care optimizează sarcinile de lucru AI pentru constrângerile hardware edge
 
-### Cercetători și educatori
-- Cercetători AI care dezvoltă modele și algoritmi eficienți pentru calculul edge
-- Educatori care predau concepte Edge AI și demonstrează tehnici de optimizare
-- Studenți care învață despre provocările și soluțiile în implementarea Edge AI
+### Cercetători și cadre didactice
+- Cercetători AI care dezvoltă modele și algoritmi eficienți pentru edge computing
+- Cadre didactice care predau concepte Edge AI și demonstrează tehnici de optimizare
+- Studenți care învață despre provocările și soluțiile implementării Edge AI
 
 ## Cazuri de utilizare Edge AI
 
 ### Dispozitive IoT inteligente
-- **Recunoaștere imagini în timp real**: Implementați modele de viziune computerizată pe camere și senzori IoT
-- **Procesare vocală**: Implementați recunoaștere vocală și procesare limbaj natural pe difuzoare inteligente
-- **Întreținere predictivă**: Rulați modele de detectare a anomaliilor pe dispozitive industriale edge
-- **Monitorizare ambientală**: Implementați modele de analiză a datelor de senzori pentru aplicații de mediu
+- **Recunoașterea imaginilor în timp real**: Implementați modele de viziune computerizată pe camere și senzori IoT
+- **Procesarea vocii**: Implementați recunoașterea vorbirii și procesarea limbajului natural pe difuzoare inteligente
+- **Mentenanță predictivă**: Rulați modele de detectare a anomaliilor pe dispozitive edge industriale
+- **Monitorizarea mediului**: Implementați modele de analiză a datelor senzorilor pentru aplicații de mediu
 
 ### Aplicații mobile și încorporate
-- **Traducere pe dispozitiv**: Implementați modele de traducere lingvistică care funcționează offline
-- **Realitate augmentată**: Implementați recunoaștere și urmărire obiecte în timp real pentru aplicații AR
-- **Monitorizare sănătate**: Rulați modele de analiză a sănătății pe dispozitive purtabile și echipamente medicale
+- **Traducere pe dispozitiv**: Implementați modele de traducere lingvistică ce funcționează offline
+- **Realitate augmentată**: Implementați recunoașterea și urmărirea obiectelor în timp real pentru aplicații AR
+- **Monitorizarea sănătății**: Rulați modele de analiză a sănătății pe dispozitive portabile și echipamente medicale
 - **Sisteme autonome**: Implementați modele de luare a deciziilor pentru drone, roboți și vehicule
 
-### Infrastructură de calcul edge
+### Infrastructură edge computing
 - **Centre de date edge**: Implementați modele AI în centre de date edge pentru aplicații cu latență redusă
-- **Integrare CDN**: Integrați capabilități de procesare AI în rețelele de livrare de conținut
-- **Edge 5G**: Utilizați calculul edge 5G pentru aplicații bazate pe AI
-- **Calcul în ceață**: Implementați procesarea AI în medii de calcul în ceață
+- **Integrare CDN**: Integrați capabilități de procesare AI în rețelele de distribuire a conținutului
+- **Edge 5G**: Valorificați edge computing 5G pentru aplicații bazate pe AI
+- **Fog computing**: Implementați procesarea AI în medii fog computing
 
 ## Instalare și configurare
 
 ### Instalarea extensiei
 Instalați extensia AI Toolkit direct din Visual Studio Code Marketplace:
 
-**ID Extensie**: `ms-windows-ai-studio.windows-ai-studio`
+**ID-ul extensiei**: `ms-windows-ai-studio.windows-ai-studio`
 
 **Metode de instalare**:
-1. **VS Code Marketplace**: Căutați "AI Toolkit" în vizualizarea Extensii
+1. **Visual Studio Code Marketplace**: Căutați „AI Toolkit” în vizualizarea Extensions
 2. **Linie de comandă**: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
-3. **Instalare directă**: Descărcați de pe [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+3. **Instalare directă**: Descărcați din [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ### Cerințe preliminare pentru dezvoltarea Edge AI
 - **Visual Studio Code**: Se recomandă cea mai recentă versiune
-- **Mediu Python**: Python 3.8+ cu biblioteci AI necesare
-- **ONNX Runtime** (Opțional): Pentru inferența modelelor ONNX
-- **Ollama** (Opțional): Pentru servirea locală a modelelor
+- **Mediu Python**: Python 3.8+ cu bibliotecile AI necesare
+- **ONNX Runtime** (Opțional): pentru inferența modelelor ONNX
+- **Ollama** (Opțional): pentru servirea locală a modelelor
 - **Instrumente de accelerare hardware**: CUDA, OpenVINO sau acceleratoare specifice platformei
 
-### Configurare inițială
+### Configurarea inițială
 1. **Activarea extensiei**: Deschideți VS Code și verificați dacă AI Toolkit apare în bara de activități
-2. **Configurare furnizori de modele**: Configurați accesul la GitHub, OpenAI, Anthropic sau alți furnizori de modele
+2. **Configurarea furnizorilor de modele**: Configurați accesul la Microsoft Foundry Models, OpenAI, Anthropic sau alți furnizori de modele
 3. **Mediu local**: Configurați mediul Python și instalați pachetele necesare
-4. **Accelerare hardware**: Configurați accelerarea GPU/NPU dacă este disponibilă
-5. **Integrare MCP**: Configurați serverele Model Context Protocol dacă este necesar
+4. **Accelerare hardware**: Configurați accelerarea GPU/și NPU, dacă este disponibilă
+5. **Integrarea MCP**: Configurați serverele Model Context Protocol, dacă este necesar
 
-### Lista de verificare pentru prima configurare
-- [ ] Extensia AI Toolkit instalată și activată
-- [ ] Catalogul de modele accesibil și modelele descoperite
-- [ ] Playground funcțional pentru testarea modelelor
-- [ ] Agent Builder accesibil pentru dezvoltarea prompturilor
-- [ ] Mediu de dezvoltare local configurat
-- [ ] Accelerare hardware (dacă este disponibilă) configurată corect
+### Listă de verificare pentru prima configurare
+- [ ] Extensia AI Toolkit este instalată și activată
+- [ ] Catalogul de modele este accesibil, iar modelele pot fi descoperite
+- [ ] Playground funcționează pentru testarea modelelor
+- [ ] Agent Builder este accesibil pentru dezvoltarea prompturilor
+- [ ] Mediul de dezvoltare locală este configurat
+- [ ] Accelerarea hardware (dacă este disponibilă) este configurată corespunzător
 
-## Începutul cu AI Toolkit
+## Primii pași cu AI Toolkit
 
 ### Ghid de pornire rapidă
 
-Recomandăm să începeți cu modelele găzduite de GitHub pentru cea mai simplificată experiență:
+Microsoft Foundry Models este calea recomandată pentru utilizarea modelelor cloud în acest ghid. GitHub Models a fost retras la 30 iulie 2026, prin urmare playground-ul, catalogul și API-ul său de inferență nu mai sunt disponibile. Folosiți în schimb punctul final al proiectului Foundry și o cheie API sau autentificarea Microsoft Entra.
 
 1. **Instalare**: Urmați [ghidul de instalare](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) pentru a configura AI Toolkit pe dispozitivul dvs.
-2. **Descoperire modele**: Din vizualizarea arborelui extensiei, selectați **CATALOG > Models** pentru a explora modelele disponibile
-3.
-2. Generați prompturi de început folosind descrieri în limbaj natural  
-3. Iterați și rafinați prompturile pe baza răspunsurilor modelului  
-4. Integrați instrumentele MCP pentru capabilități avansate ale agenților  
+2. **Descoperirea modelelor**: Din vizualizarea arborescentă a extensiei, selectați **CATALOG > Models** pentru a explora modelele disponibile
+3. **Conectarea la Foundry**: În vizualizarea Chat, selectați **Manage Language Models**, alegeți **Add Models** > **Azure**, și introduceți punctul final al proiectului Foundry și cheia API, conform descrierii din ghidul de migrare.
+4. **Testare în Playground**: Din orice card de model, selectați **Try in Playground** pentru a începe să experimentați cu funcționalitățile modelului
 
-#### Pasul 3: Testare și Evaluare  
-1. Utilizați **Bulk Run** pentru a testa mai multe prompturi pe modele selectate  
-2. Rulați agenți cu cazuri de test pentru a valida funcționalitatea  
-3. Evaluați acuratețea și performanța folosind metrici încorporate sau personalizate  
-4. Comparați diferite modele și configurații  
+Punctul final al proiectului Foundry și punctul final al resursei compatibile cu OpenAI sunt URL-uri diferite. Un punct final de proiect are forma `https://<resource>.services.ai.azure.com/api/projects/<project>` și este utilizat cu SDK-ul proiectului Foundry. În schimb, SDK-ul OpenAI se conectează la `https://<resource>.openai.azure.com/openai/v1/`.
 
-#### Pasul 4: Ajustare și Optimizare  
-1. Personalizați modelele pentru cazuri specifice de utilizare  
-2. Aplicați ajustări specifice domeniului  
-3. Optimizați pentru constrângerile de implementare la margine  
-4. Versiuni și comparații ale diferitelor configurații ale agenților  
+De exemplu, SDK-ul proiectului Foundry poate folosi autentificarea Microsoft Entra:
 
-#### Pasul 5: Pregătirea pentru Implementare  
-1. Generați cod gata de producție folosind Agent Builder  
-2. Configurați conexiunile serverului MCP pentru utilizare în producție  
-3. Pregătiți pachetele de implementare pentru dispozitivele de margine  
-4. Configurați metrici de monitorizare și evaluare  
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
 
-## Exemple pentru AI Toolkit  
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
 
-Încercați exemplele noastre  
-[Exemplele AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) sunt concepute pentru a ajuta dezvoltatorii și cercetătorii să exploreze și să implementeze soluții AI în mod eficient.  
+Pentru aplicațiile care utilizează direct SDK-ul OpenAI, setați `model` la numele implementării. Setați `AZURE_INFERENCE_CREDENTIAL` la cheia API Foundry sau utilizați în schimb un furnizor de tokenuri Microsoft Entra.
 
-Exemplele noastre includ:  
+**Politica de verificare a implementărilor:** Această verificare necesită o perioadă de funcționare de cel puțin opt luni începând cu 12 decembrie 2026. Implementați numai o versiune GA exactă a unui model Microsoft Foundry/versiune/ofertă/regiune atunci când dovezile oficiale privind ciclul de viață arată că acesta nu va fi retras înainte de 12 august 2027. Consultați în timp real [calendarul de retragere a modelelor Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) și [disponibilitatea în regiuni](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). O dată de retragere ulterioară termenului-limită nu dovedește că data de depreciere va fi mai târzie. Dacă sursele nu confirmă perioada de funcționare necesară, lăsați implementarea ca substituent și nu declarați că respectă cerințele.
 
-Cod exemplu: Exemple predefinite pentru a demonstra funcționalitățile AI, cum ar fi antrenarea, implementarea sau integrarea modelelor în aplicații.  
-Documentație: Ghiduri și tutoriale pentru a ajuta utilizatorii să înțeleagă caracteristicile AI Toolkit și cum să le utilizeze.  
-Cerințe preliminare  
+```python
+import os
+from openai import OpenAI
 
-- Visual Studio Code  
-- AI Toolkit pentru Visual Studio Code  
-- Token de acces personal detaliat GitHub (PAT)  
-- Foundry Local  
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
 
-## Cele mai bune practici pentru dezvoltarea AI la margine  
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
 
-### Selectarea modelului  
-- **Constrângeri de dimensiune**: Alegeți modele care se încadrează în limitele de memorie ale dispozitivelor țintă  
-- **Viteză de inferență**: Prioritizați modelele cu timpi de inferență rapizi pentru aplicații în timp real  
-- **Compromisuri de acuratețe**: Echilibrați acuratețea modelului cu constrângerile de resurse  
-- **Compatibilitate format**: Preferă formatele ONNX sau optimizate pentru hardware pentru implementarea la margine  
+Astfel, se păstrează fluxul de lucru familiar al SDK-ului OpenAI: punctul final al resursei identifică resursa Foundry, variabila de mediu furnizează cheia, iar `model` numește implementarea. Pentru detalii despre migrare, consultați [Migrarea de la GitHub Models la Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Primii pași cu SDK-ul Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)și [Migrarea la SDK-ul OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
-### Tehnici de optimizare  
-- **Cuantificare**: Utilizați cuantificarea INT8 sau INT4 pentru a reduce dimensiunea modelului și a îmbunătăți viteza  
-- **Pruning**: Eliminați parametrii inutili ai modelului pentru a reduce cerințele computaționale  
-- **Distilarea cunoștințelor**: Creați modele mai mici care mențin performanța celor mai mari  
-- **Accelerare hardware**: Utilizați NPUs, GPUs sau acceleratoare specializate, dacă sunt disponibile  
+### Dezvoltarea IA edge pas cu pas
 
-### Flux de lucru de dezvoltare  
-- **Testare iterativă**: Testați frecvent în condiții similare marginii în timpul dezvoltării  
-- **Monitorizarea performanței**: Monitorizați continuu utilizarea resurselor și viteza de inferență  
-- **Controlul versiunilor**: Urmăriți versiunile modelului și setările de optimizare  
-- **Documentație**: Documentați toate deciziile de optimizare și compromisurile de performanță  
+#### Pasul 1: Explorarea și selectarea modelelor
+1. Deschideți vizualizarea AI Toolkit din bara de activități VS Code
+2. Răsfoiți Catalogul de modele pentru a găsi modele potrivite implementării edge
+3. Filtrați după furnizor (Microsoft Foundry Models, ONNX, Ollama) în funcție de cerințele edge
+4. Utilizați **Testați în Playground** pentru a testa imediat capabilitățile modelelor
 
-### Considerații pentru implementare  
-- **Monitorizarea resurselor**: Monitorizați memoria, CPU și consumul de energie în producție  
-- **Strategii de rezervă**: Implementați mecanisme de rezervă pentru eșecurile modelului  
-- **Mecanisme de actualizare**: Planificați actualizările modelului și gestionarea versiunilor  
-- **Securitate**: Implementați măsuri de securitate adecvate pentru aplicațiile AI la margine  
+#### Pasul 2: Dezvoltarea agenților
+1. Utilizați **Prompt Agent Builder (Agent) Builder** pentru a crea agenți IA optimizați pentru edge
+2. Generați prompturi inițiale folosind descrieri în limbaj natural
+3. Iterați și rafinați prompturile pe baza răspunsurilor modelului
+4. Integrați instrumente MCP pentru a îmbunătăți capabilitățile agenților
 
-## Integrarea cu cadrele AI la margine  
+#### Pasul 3: Testare și evaluare
+1. Utilizați **Executare în bloc** pentru a testa mai multe prompturi pe modelele selectate
+2. Rulați agenți cu cazuri de testare pentru a le valida funcționalitatea
+3. Evaluați acuratețea și performanța folosind valori integrate sau personalizate
+4. Comparați diferite modele și configurații
 
-### ONNX Runtime  
-- **Implementare multiplatformă**: Implementați modele ONNX pe diferite platforme de margine  
-- **Optimizare hardware**: Utilizați optimizările specifice hardware ale ONNX Runtime  
-- **Suport mobil**: Utilizați ONNX Runtime Mobile pentru aplicații pe smartphone-uri și tablete  
-- **Integrare IoT**: Implementați pe dispozitive IoT folosind distribuțiile ușoare ale ONNX Runtime  
+#### Pasul 4: Ajustare fină și optimizare
+1. Personalizați modelele pentru cazuri de utilizare edge specifice
+2. Aplicați ajustarea fină specifică domeniului
+3. Optimizați pentru constrângerile implementării edge
+4. Creați versiuni și comparați diferite configurații ale agenților
 
-### Windows ML  
-- **Dispozitive Windows**: Optimizați pentru dispozitivele de margine și PC-urile bazate pe Windows  
-- **Accelerare NPU**: Utilizați Unități de Procesare Neurală pe dispozitive Windows  
-- **DirectML**: Utilizați DirectML pentru accelerarea GPU pe platformele Windows  
-- **Integrare UWP**: Integrați cu aplicațiile Universal Windows Platform  
+#### Pasul 5: Pregătirea implementării
+1. Generați cod pregătit pentru producție folosind Agent Builder
+2. Configurați conexiunile la serverele MCP pentru utilizarea în producție
+3. Pregătiți pachetele de implementare pentru dispozitive edge
+4. Configurați valorile de monitorizare și evaluare
 
-### TensorFlow Lite  
-- **Optimizare mobilă**: Implementați modele TensorFlow Lite pe dispozitive mobile și încorporate  
-- **Delegări hardware**: Utilizați delegări hardware specializate pentru accelerare  
-- **Microcontrolere**: Implementați pe microcontrolere folosind TensorFlow Lite Micro  
-- **Suport multiplatformă**: Implementați pe Android, iOS și sisteme Linux încorporate  
+## Exemple pentru AI Toolkit 
 
-### Azure IoT Edge  
-- **Hibrid cloud-margine**: Combinați antrenarea în cloud cu inferența la margine  
-- **Implementare module**: Implementați modele AI ca module IoT Edge  
-- **Gestionarea dispozitivelor**: Gestionați dispozitivele de margine și actualizările modelului de la distanță  
-- **Telemetrie**: Colectați date de performanță și metrici ale modelului din implementările la margine  
+Încercați exemplele noastre
+Exemplele din [AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) sunt concepute pentru a-i ajuta pe dezvoltatori și cercetători să exploreze și să implementeze eficient soluții IA. 
 
-## Scenarii avansate AI la margine  
+Exemplele noastre includ:
 
-### Implementare multi-model  
-- **Ensemble de modele**: Implementați mai multe modele pentru acuratețe îmbunătățită sau redundanță  
-- **Testare A/B**: Testați simultan modele diferite pe dispozitive de margine  
-- **Selecție dinamică**: Alegeți modele pe baza condițiilor actuale ale dispozitivului  
-- **Partajare resurse**: Optimizați utilizarea resurselor între modele implementate multiple  
+Cod exemplificativ: exemple predefinite care demonstrează funcționalitățile IA, cum ar fi antrenarea, implementarea sau integrarea modelelor în aplicații.
+Documentație: ghiduri și tutoriale care îi ajută pe utilizatori să înțeleagă caracteristicile AI Toolkit și modul de utilizare a acestora.
+Cerințe preliminare
 
-### Învățare federată  
-- **Antrenare distribuită**: Antrenați modele pe mai multe dispozitive de margine  
-- **Păstrarea confidențialității**: Păstrați datele de antrenare local, în timp ce împărtășiți îmbunătățirile modelului  
-- **Învățare colaborativă**: Permiteți dispozitivelor să învețe din experiențele colective  
-- **Coordonare margine-cloud**: Coordonați învățarea între dispozitivele de margine și infrastructura cloud  
+- Visual Studio Code
+- AI Toolkit pentru Visual Studio Code
+- Punctul final al proiectului Microsoft Foundry
+- Cheie API Foundry sau autentificare Microsoft Entra
+- Foundry Local
 
-### Procesare în timp real  
-- **Procesare fluxuri**: Procesați fluxuri continue de date pe dispozitive de margine  
-- **Inferență cu latență redusă**: Optimizați pentru latență minimă de inferență  
-- **Procesare loturi**: Procesați eficient loturi de date pe dispozitive de margine  
-- **Procesare adaptivă**: Ajustați procesarea pe baza capacităților actuale ale dispozitivului  
+## Cele mai bune practici pentru dezvoltarea IA edge
 
-## Depanarea dezvoltării AI la margine  
+### Selectarea modelului
+- **Constrângeri privind dimensiunea**: Alegeți modele care se încadrează în limitele de memorie ale dispozitivelor-țintă
+- **Viteza inferenței**: Prioritizați modelele cu timpi rapizi de inferență pentru aplicațiile în timp real
+- **Compromisuri privind acuratețea**: Echilibrați acuratețea modelului cu constrângerile de resurse
+- **Compatibilitatea formatelor**: Preferați formatele ONNX sau optimizate hardware pentru implementarea edge
 
-### Probleme comune  
-- **Constrângeri de memorie**: Modelul este prea mare pentru memoria dispozitivului țintă  
-- **Viteză de inferență**: Inferența modelului este prea lentă pentru cerințele în timp real  
-- **Degradarea acurateței**: Optimizarea reduce acuratețea modelului în mod inacceptabil  
-- **Compatibilitate hardware**: Modelul nu este compatibil cu hardware-ul țintă  
+### Tehnici de optimizare
+- **Cuantizare**: Utilizați cuantizarea INT8 sau INT4 pentru a reduce dimensiunea modelului și a-i îmbunătăți viteza
+- **Eliminarea parametrilor inutili**: Eliminați parametrii inutili ai modelului pentru a reduce cerințele de calcul
+- **Distilarea cunoștințelor**: Creați modele mai mici care păstrează performanța celor mai mari
+- **Accelerarea hardware**: Profitați de NPU-uri, GPU-uri sau acceleratoare specializate atunci când sunt disponibile
 
-### Strategii de depanare  
-- **Profilarea performanței**: Utilizați funcțiile de trasare ale AI Toolkit pentru a identifica blocajele  
-- **Monitorizarea resurselor**: Monitorizați memoria și utilizarea CPU în timpul dezvoltării  
-- **Testare incrementală**: Testați optimizările incremental pentru a izola problemele  
-- **Simularea hardware**: Utilizați instrumente de dezvoltare pentru a simula hardware-ul țintă  
+### Fluxul de lucru pentru dezvoltare
+- **Testare iterativă**: Testați frecvent în condiții similare celor edge pe parcursul dezvoltării
+- **Monitorizarea performanței**: Monitorizați continuu utilizarea resurselor și viteza inferenței
+- **Controlul versiunilor**: Urmăriți versiunile modelelor și setările de optimizare
+- **Documentație**: Documentați toate deciziile de optimizare și compromisurile privind performanța
 
-### Soluții de optimizare  
-- **Cuantificare suplimentară**: Aplicați tehnici de cuantificare mai agresive  
-- **Arhitectura modelului**: Luați în considerare arhitecturi de model diferite optimizate pentru margine  
-- **Optimizarea preprocesării**: Optimizați preprocesarea datelor pentru constrângerile de margine  
-- **Optimizarea inferenței**: Utilizați optimizări specifice hardware pentru inferență  
+### Considerații privind implementarea
+- **Monitorizarea resurselor**: Monitorizați memoria, utilizarea procesorului și consumul de energie în producție
+- **Strategii de rezervă**: Implementați mecanisme de rezervă pentru cazurile de eșec ale modelului
+- **Mecanisme de actualizare**: Planificați actualizările modelelor și gestionarea versiunilor
+- **Securitate**: Implementați măsuri de securitate adecvate pentru aplicațiile IA edge
 
-## Resurse și pași următori  
+## Integrarea cu cadrele de lucru IA edge
 
-### Documentație oficială  
-- [Documentația pentru dezvoltatori AI Toolkit](https://aka.ms/AIToolkit/doc)  
-- [Ghid de instalare și configurare](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [Documentația aplicațiilor inteligente VS Code](https://code.visualstudio.com/docs/intelligentapps)  
-- [Documentația Model Context Protocol (MCP)](https://modelcontextprotocol.io/)  
+### ONNX Runtime
+- **Implementare multiplatformă**: Implementați modele ONNX pe diverse platforme edge
+- **Optimizare hardware**: Profitați de optimizările ONNX Runtime specifice hardware-ului
+- **Suport pentru dispozitive mobile**: Utilizați ONNX Runtime Mobile pentru aplicații de smartphone și tabletă
+- **Integrare IoT**: Implementați pe dispozitive IoT folosind distribuțiile ONNX Runtime compacte
 
-### Comunitate și suport  
-- [Repository GitHub AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)  
-- [Probleme și cereri de funcționalități GitHub](https://aka.ms/AIToolkit/feedback)  
-- [Comunitatea Discord Azure AI Foundry](https://aka.ms/azureaifoundry/discord)  
-- [Piața extensiilor VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)  
+### Windows ML
+- **Dispozitive Windows**: Optimizați pentru dispozitive edge și PC-uri bazate pe Windows
+- **Accelerare NPU**: Profitați de unitățile de procesare neuronală de pe dispozitivele Windows
+- **DirectML**: Utilizați DirectML pentru accelerarea GPU pe platformele Windows
+- **Integrare UWP**: Integrați cu aplicațiile Universal Windows Platform
 
-### Resurse tehnice  
-- [Documentația ONNX Runtime](https://onnxruntime.ai/)  
-- [Documentația Ollama](https://ollama.ai/)  
-- [Documentația Windows ML](https://docs.microsoft.com/en-us/windows/ai/)  
-- [Documentația Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)  
+### TensorFlow Lite
+- **Optimizare pentru dispozitive mobile**: Implementați modele TensorFlow Lite pe dispozitive mobile și încorporate
+- **Delegați hardware**: Utilizați delegați hardware specializați pentru accelerare
+- **Microcontrolere**: Implementați pe microcontrolere folosind TensorFlow Lite Micro
+- **Suport multiplatformă**: Implementați pe Android, iOS și sisteme Linux încorporate
 
-### Cursuri de învățare  
-- [Cursul de bază AI la margine](../Module01/README.md)  
-- [Ghidul pentru modele lingvistice mici](../Module02/README.md)  
-- [Strategii de implementare la margine](../Module03/README.md)  
-- [Dezvoltarea AI la margine pentru Windows](./windowdeveloper.md)  
+### Azure IoT Edge
+- **Hibrid cloud-edge**: Combinați antrenarea în cloud cu inferența edge
+- **Implementarea modulelor**: Implementați modele IA ca module IoT Edge
+- **Gestionarea dispozitivelor**: Gestionați de la distanță dispozitivele edge și actualizările modelelor
+- **Telemetrie**: Colectați date despre performanță și valori ale modelelor din implementările edge
 
-### Resurse suplimentare  
-- **Statistici repository**: Peste 1.8k stele, 150+ forks, 18+ contribuitori  
-- **Licență**: Licență MIT  
-- **Securitate**: Se aplică politicile de securitate Microsoft  
-- **Telemetrie**: Respectă setările de telemetrie ale VS Code  
+## Scenarii IA edge avansate
 
-## Concluzie  
+### Implementarea mai multor modele
+- **Ansambluri de modele**: Implementați mai multe modele pentru o acuratețe mai bună sau redundanță
+- **Testare/A/B**: Testați simultan modele diferite pe dispozitive edge
+- **Selectare dinamică**: Alegeți modelele în funcție de condițiile actuale ale dispozitivului
+- **Partajarea resurselor**: Optimizați utilizarea resurselor între mai multe modele implementate
 
-AI Toolkit pentru Visual Studio Code reprezintă o platformă cuprinzătoare pentru dezvoltarea modernă AI, oferind capabilități de dezvoltare a agenților care sunt deosebit de valoroase pentru aplicațiile AI la margine. Cu un catalog extins de modele care sprijină furnizori precum Anthropic, OpenAI, GitHub și Google, combinat cu execuția locală prin ONNX și Ollama, toolkit-ul oferă flexibilitatea necesară pentru diverse scenarii de implementare la margine.  
+### Învățare federată
+- **Antrenare distribuită**: Antrenați modele pe mai multe dispozitive edge
+- **Protejarea confidențialității**: Păstrați datele de antrenare local, partajând în același timp îmbunătățirile modelului
+- **Învățare colaborativă**: Permiteți dispozitivelor să învețe din experiențele colective
+- **Coordonare edge-cloud**: Coordonați învățarea între dispozitivele edge și infrastructura cloud
 
-Punctul forte al toolkit-ului constă în abordarea sa integrată—de la descoperirea și experimentarea modelelor în Playground la dezvoltarea sofisticată a agenților cu Prompt Builder, capabilități de evaluare cuprinzătoare și integrarea fără probleme a instrumentelor MCP. Pentru dezvoltatorii AI la margine, acest lucru înseamnă prototipare rapidă și testare a agenților AI înainte de implementarea la margine, cu posibilitatea de a itera rapid și de a optimiza pentru medii cu resurse limitate.  
+### Procesare în timp real
+- **Procesarea fluxurilor**: Procesați fluxuri continue de date pe dispozitive edge
+- **Inferență cu latență redusă**: Optimizați pentru o latență minimă a inferenței
+- **Procesare în loturi**: Procesați eficient loturi de date pe dispozitive edge
+- **Procesare adaptivă**: Ajustați procesarea în funcție de capacitățile actuale ale dispozitivului
 
-Avantaje cheie pentru dezvoltarea AI la margine includ:  
-- **Experimentare rapidă**: Testați modele și agenți rapid înainte de a angaja implementarea la margine  
-- **Flexibilitate multi-furnizor**: Accesați modele din diverse surse pentru a găsi soluții optime la margine  
-- **Dezvoltare locală**: Testați cu ONNX și Ollama pentru dezvoltare offline și care respectă confidențialitatea  
-- **Pregătire pentru producție**: Generați cod gata de producție și integrați cu instrumente externe prin MCP  
-- **Evaluare cuprinzătoare**: Utilizați metrici încorporate și personalizate pentru a valida performanța AI la margine  
+## Depanarea dezvoltării IA edge
 
-Pe măsură ce AI continuă să se îndrepte spre scenarii de implementare la margine, AI Toolkit pentru VS Code oferă mediul de dezvoltare și fluxul de lucru necesare pentru a construi, testa și optimiza aplicații inteligente pentru medii cu resurse limitate. Fie că dezvoltați soluții IoT, aplicații AI mobile sau sisteme de inteligență încorporată, setul de caracteristici cuprinzător și fluxul de lucru integrat al toolkit-ului sprijină întregul ciclu de viață al dezvoltării AI la margine.  
+### Probleme frecvente
+- **Constrângeri de memorie**: Modelul este prea mare pentru memoria dispozitivului-țintă
+- **Viteza inferenței**: Inferența modelului este prea lentă pentru cerințele în timp real
+- **Degradarea acurateței**: Optimizarea reduce acuratețea modelului într-o măsură inacceptabilă
+- **Compatibilitate hardware**: Modelul nu este compatibil cu hardware-ul-țintă
 
-Cu dezvoltare continuă și o comunitate activă (peste 1.8k stele pe GitHub), AI Toolkit rămâne în fruntea instrumentelor de dezvoltare AI, evoluând constant pentru a răspunde nevoilor dezvoltatorilor AI moderni care construiesc pentru scenarii de implementare la margine.  
+### Strategii de depanare
+- **Analiza performanței**: Utilizați funcțiile de urmărire din AI Toolkit pentru a identifica blocajele
+- **Monitorizarea resurselor**: Monitorizați utilizarea memoriei și a procesorului în timpul dezvoltării
+- **Testare incrementală**: Testați optimizările incremental pentru a izola problemele
+- **Simulare hardware**: Utilizați instrumente de dezvoltare pentru a simula hardware-ul-țintă
 
-[Next Foundry Local](./foundrylocal.md)  
+### Soluții de optimizare
+- **Cuantizare suplimentară**: Aplicați tehnici de cuantizare mai agresive
+- **Arhitectura modelului**: Luați în considerare arhitecturi de modele diferite, optimizate pentru edge
+- **Optimizarea preprocesării**: Optimizați preprocesarea datelor pentru constrângerile edge
+- **Optimizarea inferenței**: Utilizați optimizări ale inferenței specifice hardware-ului
+
+## Resurse și pașii următori
+
+### Documentație oficială
+- [Documentația pentru dezvoltatori AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Ghid de instalare și configurare](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Documentația VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
+- [Migrarea de la GitHub Models la Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Puncte finale Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Calendarul de retragere a modelelor Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migrarea de la Azure AI Inference SDK la OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Primii pași cu SDK-ul Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Model Context Protocol (MCP) Documentație](https://modelcontextprotocol.io/)
+
+### Comunitate și asistență
+- [Depozitul GitHub AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)
+- [Probleme și solicitări de funcționalități pe GitHub](https://aka.ms/AIToolkit/feedback)
+- [Comunitatea Azure AI Foundry de pe Discord](https://aka.ms/azureaifoundry/discord)
+- [Marketplace-ul de extensii VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+
+### Resurse tehnice
+- [Documentația ONNX Runtime](https://onnxruntime.ai/)
+- [Documentația Ollama](https://ollama.ai/)
+- [Documentația Windows ML](https://docs.microsoft.com/en-us/windows/ai/)
+- [Documentația Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)
+
+### Parcursuri de învățare
+- [Curs introductiv despre IA edge](../Module01/README.md)
+- [Ghid pentru modele lingvistice mici](../Module02/README.md)
+- [Strategii de implementare edge](../Module03/README.md)
+- [Dezvoltarea IA edge pentru Windows](./windowdeveloper.md)
+
+### Resurse suplimentare
+- **Statistici ale depozitului**: peste 1,8 mii de stele, peste 150 de fork-uri, peste 18 colaboratori
+- **Licență**: Licență MIT
+- **Securitate**: Se aplică politicile de securitate Microsoft
+- **Telemetrie**: Respectă setările de telemetrie VS Code
+
+## Concluzie
+
+AI Toolkit pentru Visual Studio Code este o platformă cuprinzătoare pentru dezvoltarea modernă a IA, oferind capabilități simplificate de dezvoltare a agenților, deosebit de valoroase pentru aplicațiile IA edge. Cu un catalog de modele care acceptă furnizori precum Microsoft Foundry Models, Anthropic, OpenAI și Google, alături de execuția locală prin ONNX și Ollama, setul de instrumente oferă flexibilitatea necesară pentru diverse scenarii de implementare edge.
+
+Punctul forte al setului de instrumente constă în abordarea sa integrată: de la descoperirea și experimentarea cu modele în Playground până la dezvoltarea avansată a agenților cu Prompt Builder, capabilitățile complete de evaluare și integrarea fără probleme a instrumentelor MCP. Pentru dezvoltatorii de IA edge, aceasta înseamnă prototiparea și testarea rapidă a agenților IA înainte de implementarea edge, cu posibilitatea de a itera rapid și de a optimiza pentru medii cu resurse limitate.
+
+Printre avantajele cheie pentru dezvoltarea IA edge se numără:
+- **Experimentare rapidă**: Testați rapid modelele și agenții înainte de a decide implementarea edge
+- **Flexibilitate cu mai mulți furnizori**: Accesați modele din diverse surse pentru a găsi soluțiile edge optime
+- **Dezvoltare locală**: Testați cu ONNX și Ollama pentru dezvoltare offline, cu protejarea confidențialității
+- **Pregătire pentru producție**: Generați cod pregătit pentru producție și integrați-vă cu instrumente externe prin MCP
+- **Evaluare cuprinzătoare**: Utilizați valori integrate și personalizate pentru a valida performanța IA edge
+
+Pe măsură ce IA se orientează tot mai mult către scenarii de implementare edge, AI Toolkit pentru VS Code oferă mediul de dezvoltare și fluxul de lucru necesare pentru a crea, testa și optimiza aplicații inteligente destinate mediilor cu resurse limitate. Fie că dezvoltați soluții IoT, aplicații IA mobile sau sisteme de inteligență încorporate, setul cuprinzător de funcționalități și fluxul de lucru integrat al acestui set de instrumente susțin întregul ciclu de viață al dezvoltării IA edge.
+
+Datorită dezvoltării continue și comunității active (peste 1,8 mii de stele pe GitHub), AI Toolkit rămâne în avangarda instrumentelor de dezvoltare IA și evoluează continuu pentru a răspunde nevoilor dezvoltatorilor IA moderni care creează soluții pentru scenarii de implementare edge.
+
+[Următorul: Foundry Local](./foundrylocal.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

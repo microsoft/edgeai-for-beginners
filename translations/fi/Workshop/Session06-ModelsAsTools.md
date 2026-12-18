@@ -1,30 +1,30 @@
-# Istunto 6: Foundry Local – Mallit työkaluina
+# Istunto 6: Foundry Local – mallit työkaluina
 
-## Tiivistelmä
+## Yhteenveto
 
-Käsittele malleja yhdisteltävinä työkaluina paikallisessa AI-toimintakerroksessa. Tässä istunnossa näytetään, kuinka ketjutetaan useita erikoistuneita SLM/LLM-kutsuja, ohjataan tehtäviä valikoivasti ja tarjotaan yhtenäinen SDK-pinta sovelluksille. Rakennat kevyen malliohjaimen + tehtäväsuunnittelijan, integroit sen sovellusskriptiin ja hahmottelet skaalautumispolun Azure AI Foundryyn tuotantokuormituksia varten.
+Käsittele malleja yhdisteltävinä työkaluina paikallisessa tekoälyn käyttökerroksessa. Tässä istunnossa näytetään, miten ketjutetaan useita erikoistuneita SLM-/LLM-kutsuja, reititetään tehtäviä valikoivasti ja tarjotaan sovelluksille yhtenäinen SDK-rajapinta. Rakennat kevyen mallireitittimen ja tehtäväsuunnittelijan, liität ne sovelluksen komentosarjaan ja hahmottelet skaalautumispolun Azure AI Foundryyn tuotantokuormia varten.
 
 ## Oppimistavoitteet
 
-- **Hahmota** mallit atomisina työkaluina, joilla on määritellyt kyvykkyydet
-- **Ohjaa** pyyntöjä aikomuksen / heuristisen pisteytyksen perusteella
-- **Ketjuta** tuloksia monivaiheisissa tehtävissä (pilko → ratkaise → tarkenna)
-- **Integroi** yhtenäinen asiakas-API jatkosovelluksille
+- **Hahmota** mallit atomisina työkaluina, joilla on ilmoitetut ominaisuudet
+- **Reititä** pyynnöt tarkoituksen / heuristisen pisteytyksen
+- **Ketjuta** tuloksia monivaiheisissa tehtävissä (jaa osiin → ratkaise → viimeistele)
+- **Integroi** yhtenäinen asiakasrajapinta jatkosovelluksia varten
 - **Skaalaa** suunnittelu pilveen (sama OpenAI-yhteensopiva sopimus)
 
-## Esivaatimukset
+## Edellytykset
 
 - Istunnot 1–5 suoritettu
-- Useita paikallisia malleja välimuistissa (esim. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Useita paikallisia malleja välimuistissa (esim. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Monialustainen ympäristön koodinpätkä
+### Monialustainen ympäristökatkelma
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,18 +32,17 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Etä-/VM-palvelimen käyttö macOS:sta:
+Etäkäyttö/VM-palveluun macOS:stä:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Demokulku (30 min)
 
-## Demo Flow (30 min)
-
-### 1. Työkalujen kyvykkyyksien määrittely (5 min)
+### 1. Työkalujen ominaisuuksien määrittely (5 min)
 
 Luo `samples/06-tools/models_catalog.py`:
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Aikomuksen tunnistus ja ohjaus (8 min)
+### 2. Tarkoituksen tunnistus ja reititys (8 min)
 
 Luo `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Monivaiheinen tehtäväketjutus (7 min)
+### 3. Monivaiheisten tehtävien ketjutus (7 min)
 
 Luo `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Luo `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Aloitusprojekti: Mukauta `06-models-as-tools` (5 min)
+### 4. Aloitusprojektin mukautus `06-models-as-tools` (5 min)
 
 Parannukset:
-- Lisää suoratoistotokenien tuki (progressiivinen käyttöliittymän päivitys)
-- Lisää luottamuspisteytys: leksikaalinen päällekkäisyys tai kehotteen arviointikriteerit
-- Vie jäljityksen JSON (aikomus → malli → viive → tokenien käyttö)
+- Lisää suoratoistotuki tokeneille (käyttöliittymän asteittainen päivitys)
+- Lisää luottamuspisteytys: sanojen päällekkäisyys tai kehotteen arviointirubriikki
+- Vie jäljitys JSON-muodossa (tarkoitus → malli → viive → tokenien käyttö)
 - Toteuta välimuistin uudelleenkäyttö toistuville alavaiheille
 
-### 5. Skaalautumispolku Azureen (5 min)
+### 5. Skaalauspolku Azureen (5 min)
 
-| Kerros | Paikallinen (Foundry) | Pilvi (Azure AI Foundry) | Siirtymistrategia |
-|--------|------------------------|--------------------------|-------------------|
-| Ohjaus | Heuristinen Python | Kestävä mikropalvelu | Säilöi ja ota käyttöön API |
-| Mallit | SLM:t välimuistissa | Hallinnoidut käyttöönotot | Kartta paikalliset nimet käyttöönotto-ID:ihin |
-| Havainnointi | CLI-tilastot/manuaalinen | Keskitetty lokitus ja metrikat | Lisää rakenteelliset jäljitystapahtumat |
-| Turvallisuus | Vain paikallinen isäntä | Azure-todennus / verkostoituminen | Ota käyttöön avainholvi salaisuuksille |
-| Kustannukset | Laitteiston resurssi | Kulutuslaskutus | Lisää budjettivartijat |
+| Taso | Paikallinen (Foundry) | Pilvi (Azure AI Foundry) | Siirtymästrategia |
+|-------|-----------------|--------------------------|---------------------|
+| Reititys | Heuristinen Python | Vikasietoinen mikropalvelu | Pakkaa konttiin ja ota API käyttöön |
+| Mallit | SLM-mallit välimuistissa | Hallinnoidut käyttöönotot | Yhdistä paikalliset nimet käyttöönottojen tunnuksiin |
+| Havainnoitavuus | CLI-tilastot/manuaalinen | Keskitetty lokitus ja metriikat | Lisää rakenteiset jäljitystapahtumat |
+| Tietoturva | Vain paikallinen isäntä | Azure-todennus / verkotus | Ota salaisuuksia varten käyttöön avainsäilö |
+| Kustannukset | Laitteen resurssit | Kulutukseen perustuva laskutus | Lisää budjettirajoitukset |
 
-## Vahvistuslista
+## Validoinnin tarkistuslista
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Odotetaan aikomukseen perustuvaa mallin valintaa ja lopullista tarkennettua tulosta.
+Odotuksena on tarkoitukseen perustuva mallin valinta ja lopullinen viimeistelty tulos.
 
-## Vianetsintä
+## Vianmääritys
 
-| Ongelma | Syynä | Korjaus |
-|---------|-------|---------|
-| Kaikki tehtävät ohjataan samaan malliin | Heikot säännöt | Rikkaampien INTENT_RULES regex-sääntöjen lisääminen |
-| Putki epäonnistuu kesken vaiheen | Puuttuva malli ladattu | Suorita `foundry model run <model>` |
-| Matala tulosten yhtenäisyys | Ei tarkennusvaihetta | Lisää tiivistämis-/tarkistusvaihe |
+| Ongelma | Syy | Korjaus |
+|---------|-------|-----|
+| Kaikki tehtävät reititetään samaan malliin | Heikot säännöt | Laajenna INTENT_RULES regex-joukkoa |
+| Putki epäonnistuu kesken vaiheen | Mallia ei ole ladattu | Suorita `foundry run <model>` |
+| Tulosteiden heikko yhtenäisyys | Viimeistelyvaihe puuttuu | Lisää tiivistys/validointivaihe |
 
-## Viitteet
+## Lähteet
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry -dokumentaatio: https://learn.microsoft.com/azure/ai-foundry
-- Kehotelaadun mallit: Katso istunto 2
+- Azure AI Foundryn dokumentaatio: https://learn.microsoft.com/azure/ai-foundry
+- Kehotteiden laatumallit: katso istunto 2
 
 ---
 
 **Istunnon kesto**: 30 min  
-**Vaikeustaso**: Vaativa
+**Vaikeustaso**: Asiantuntija
 
-## Esimerkkiskenaario ja työpajan kartoitus
+## Esimerkkiskenaario ja työpajakartoitus
 
-| Työpajan skriptit / muistikirjat | Skenaario | Tavoite | Datasetti / katalogin lähde |
-|----------------------------------|-----------|---------|-----------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Kehittäjäassistentti, joka käsittelee sekalaisten aikomusten kehotteita (uudelleenjärjestely, tiivistäminen, luokittelu) | Heuristinen aikomus → mallin alias-ohjaus tokenien käytöllä | Sisäinen `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Monivaiheinen suunnittelu ja tarkennus monimutkaisessa koodausavustustehtävässä | Pilko → erikoistunut suoritus → tiivistämisen tarkennusvaihe | Sama `CATALOG`; vaiheet johdettu suunnitelman tuloksesta |
+| Työpajan komentosarjat / Muistikirjat | Skenaario | Tavoite | Tietojoukko / Luettelon lähde |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Kehittäjäavustaja, joka käsittelee monenlaisia pyyntöjä (uudelleenjärjestä, tiivistä, luokittele) | Heuristinen tarkoituksen mukainen reititys mallialiakseen, sisältäen tokenien käytön | Sisäinen `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Monivaiheinen suunnittelu ja viimeistely monimutkaista koodausavun tehtävää varten | Jaa osiin → suorita erikoistuneesti → tiivistä ja viimeistele | Sama `CATALOG`; vaiheet johdetaan suunnitelman tulosteesta |
 
 ### Skenaarion kuvaus
-Tuottavuustyökalu insinööreille vastaanottaa monenlaisia tehtäviä: koodin uudelleenjärjestely, arkkitehtuurimuistiinpanojen tiivistäminen, palautteen luokittelu. Viiveen ja resurssien käytön minimoimiseksi pieni yleismalli suunnittelee ja tiivistää, koodiin erikoistunut malli hoitaa uudelleenjärjestelyn, ja kevyt luokitteluun kykenevä malli merkitsee palautteen. Putkiskripti demonstroi ketjutusta + tarkennusta; ohjausskripti eristää mukautuvan yksittäisen kehotteen ohjauksen.
+Ohjelmistokehityksen tuottavuustyökalu vastaanottaa erilaisia tehtäviä: koodin uudelleenjärjestelyä, arkkitehtuurimuistiinpanojen tiivistämistä ja palautteen luokittelua. Viiveen ja resurssien käytön minimoimiseksi pieni yleismalli suunnittelee ja tiivistää, koodiin erikoistunut malli hoitaa uudelleenjärjestelyn ja kevyt luokitteluun kykenevä malli merkitsee palautteen luokilla. Putken komentosarja havainnollistaa ketjutusta ja viimeistelyä; reitittimen komentosarja eristää mukautuvan yksittäisen kehotteen reitityksen.
 
-### Katalogin tilannekuva
+### Luettelon tilannekuva
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Esimerkkikehotteet
+### Esimerkkitestikehotteet
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Jäljityksen laajennus (valinnainen)
-Lisää vaihekohtaiset jäljitys JSON-rivit `models_pipeline.py`-tiedostoon:
+### Jäljityksen laajennus (Valinnainen)
+Lisää vaihekohtaiset jäljitystiedot JSON-riveinä `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,24 +265,23 @@ trace.append({
 })
 ```
 
-
-### Eskalointiheuristiikka (idea)
-Jos suunnitelmassa on avainsanoja kuten "optimoi", "turvallisuus" tai vaiheiden pituus > 280 merkkiä → eskaloi suurempaan malliin (esim. `gpt-oss-20b`) vain kyseistä vaihetta varten.
+### Eskaloinnin heuristiikka (Idea)
+Jos suunnitelma sisältää avainsanoja, kuten ”optimoi” tai ”tietoturva”, tai vaiheen pituus > 280 merkkiä → siirry suurempaan malliin (esim. `gpt-oss-20b`) vain kyseisessä vaiheessa.
 
 ### Valinnaiset parannukset
 
-| Alue | Parannus | Arvo | Vinkki |
-|------|----------|------|--------|
-| Välimuisti | Uudelleenkäytä hallinta- ja asiakasobjekteja | Alhaisempi viive, vähemmän kuormitusta | Käytä `workshop_utils.get_client` |
-| Käyttömetriikat | Tallenna tokenit & vaihekohtainen viive | Profilointi & optimointi | Aika jokainen ohjattu kutsu; tallenna jäljityslistaan |
-| Mukautuva ohjaus | Luottamus-/kustannustietoisuus | Parempi laatu-kustannus-suhde | Lisää pisteytys: jos kehotteen pituus > N merkkiä tai regex vastaa alaa → eskaloi suurempaan malliin |
-| Dynaaminen kyvykkyysrekisteri | Katalogin kuuma lataus | Ei uudelleenkäynnistystä tai käyttöönottoa | Lataa `catalog.json` ajonaikaisesti; seuraa tiedoston aikaleimaa |
-| Varautumisstrategia | Vikasietoisuus | Parempi saatavuus | Kokeile ensisijaista → poikkeustilanteessa varalias |
-| Suoratoistoputki | Varhainen palaute | Käyttökokemuksen parannus | Suoratoista jokainen vaihe ja puskuroi lopullinen tarkennusinputti |
-| Vektoriaikomusten upotukset | Tarkempi ohjaus | Korkeampi aikomustarkkuus | Upota kehotus, klusteroi & kartoita keskipiste → kyvykkyys |
-| Jäljityksen vienti | Ketjun auditointi | Vaadittavuus/raportointi | Tuo JSON-rivit: vaihe, aikomus, malli, viive_ms, tokenit |
-| Kustannussimulaatio | Pilviarviointi | Budjetin suunnittelu | Määritä mallikohtainen kustannus/token ja yhteenlasku tehtävää kohden |
-| Deterministinen tila | Toistettavuus | Vakaa vertailu | Ympäristö: `temperature=0`, kiinteä vaiheiden määrä |
+| Alue | Parannus | Hyöty | Vihje |
+|------|-------------|-------|------|
+| Välimuisti | Käytä hallinta- ja asiakasolioita uudelleen | Pienempi viive, vähemmän yleiskustannuksia | Käytä `workshop_utils.get_client` |
+| Käyttömittarit | Kerää tokenimäärät ja vaihekohtainen viive | Profilointi ja optimointi | Mittaa kunkin reititetyn kutsun kesto; tallenna jäljityslistaan |
+| Mukautuva reititys | Luottamus / kustannustietoinen | Parempi laadun ja kustannusten välinen tasapaino | Lisää pisteytys: jos kehote > N merkkiä tai regex vastaa toimialaa → siirry suurempaan malliin |
+| Dynaaminen ominaisuusrekisteri | Lataa luettelo lennossa uudelleen | Ei uudelleenkäynnistystä tai uudelleenkäyttöönottoa | Lataa `catalog.json` ajon aikana; tarkkaile tiedoston aikaleimaa |
+| Varastrategia | Vikasietoisuus | Parempi käytettävyys | Kokeile ensisijaista → poikkeustilanteessa varaliasta |
+| Suoratoistoputki | Varhainen palaute | Käyttökokemuksen parannus | Suoratoista kukin vaihe ja puskuroi viimeistelyn syöte |
+| Vektoripohjaiset tarkoitusupotukset | Hienojakoisempi reititys | Tarkempi tarkoituksen tunnistus | Upota kehote, ryhmittele ja yhdistä keskipiste → ominaisuus |
+| Jäljityksen vienti | Tarkastettavissa oleva ketju | Vaatimustenmukaisuus/raportointi | Tulosta JSON-riveinä: vaihe, tarkoitus, malli, latency_ms, tokenit |
+| Kustannusten simulointi | Pilveä edeltävä arvio | Budjetin suunnittelu | Määritä laskennallinen kustannus/tokenia kohden mallissa ja laske tehtäväkohtainen summa |
+| Deterministinen tila | Toistettavuus | Vakaat vertailutestit | Ympäristömuuttuja: `temperature=0`, vaiheiden määrä kiinnitetty |
 
 #### Jäljitysrakenteen esimerkki
 
@@ -289,7 +295,6 @@ trace.append({
 })
 ```
 
-
 #### Mukautuvan eskaloinnin luonnos
 
 ```python
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Mallikatalogin kuuma lataus
+#### Malliluettelon lataaminen uudelleen lennossa
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

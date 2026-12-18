@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# Predstavitev WebGPU + ONNX Runtime
 
-Ta predstavitev prikazuje, kako zagnati AI modele neposredno v brskalniku z uporabo WebGPU za strojno pospeševanje in ONNX Runtime Web.
+Ta predstavitev prikazuje, kako zagnati modele umetne inteligence neposredno v brskalniku z uporabo WebGPU za strojno pospeševanje in ONNX Runtime Web.
 
-## Kaj prikazuje ta demo
+## Kaj prikazuje ta predstavitev
 
-- **AI v brskalniku**: Zagon modelov popolnoma v brskalniku
-- **Pospeševanje z WebGPU**: Strojno pospešeno sklepanje, kadar je na voljo
-- **Prvič zasebno**: Podatki ne zapustijo vaše naprave
-- **Brez namestitve**: Deluje v katerem koli združljivem brskalniku
-- **Prilagodljivo delovanje**: Preklopi na CPU, če WebGPU ni na voljo
+- **Umetna inteligenca v brskalniku**: Modele zaženite v celoti v brskalniku
+- **Pospeševanje WebGPU**: Strojno pospešeno sklepanje, kadar je na voljo
+- **Zasebnost na prvem mestu**: Nobeni podatki ne zapustijo vaše naprave
+- **Brez namestitve**: Deluje v vseh združljivih brskalnikih
+- **Prilagodljiv prehod**: Če WebGPU ni na voljo, se uporabi procesor
 
 ## Zahteve
 
-**Združljivost brskalnika:**
+**Združljivost brskalnikov:**
 - Chrome/Edge 113+ z omogočenim WebGPU
-- Preverite status WebGPU: `chrome://gpu`
-- Omogočite WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+- Preverite stanje WebGPU: `chrome://gpu`
+- Omogočite WebGPU v `chrome://flags/#enable-unsafe-webgpu`
 
 ## Zagon predstavitve
 
-### Možnost 1: Lokalni strežnik (priporočeno)
+### Možnost 1: Lokalni strežnik (Priporočeno)
 
 ```cmd
 # Navigate to the demo directory
@@ -33,81 +33,85 @@ python -m http.server 5173
 
 ### Možnost 2: VS Code Live Server
 
-1. Namestite razširitev "Live Server" v VS Code
-2. Desni klik na `index.html` → "Open with Live Server"
-3. Demo se samodejno odpre v brskalniku
+1. V VS Code namestite razširitev »Live Server«
+2. Z desno tipko miške kliknite `index.html` → »Odpri z Live Server«
+3. Predstavitev se samodejno odpre v brskalniku
 
 ## Kaj boste videli
 
-1. **Preverjanje WebGPU**: Preveri združljivost brskalnika
-2. **Nalaganje modela**: Prenese in inicializira MNIST klasifikator
+1. **Zaznavanje WebGPU**: Preveri združljivost brskalnika
+2. **Nalaganje modela**: Prenese in inicializira klasifikator MNIST
 3. **Izvajanje sklepanja**: Izvede napoved na vzorčnih podatkih
-4. **Merjenje zmogljivosti**: Prikaže čas nalaganja in hitrost sklepanja
-5. **Prikaz rezultatov**: Zaupanje napovedi in surovi izhodi
+4. **Meritve zmogljivosti**: Prikaže čas nalaganja in hitrost sklepanja
+5. **Prikaz rezultatov**: Zanesljivost napovedi in neobdelani izhodi
 
 ## Pričakovana zmogljivost
 
-| Izvajalec sklepanja | Nalaganje modela | Sklepanje | Opombe |
-|---------------------|------------------|-----------|--------|
-| **WebGPU**          | ~2-5s           | ~10-50ms  | Strojno pospešeno |
-| **CPU (WASM)**      | ~2-5s           | ~50-200ms | Programska rešitev |
+| Izvajalnik | Nalaganje modela | Sklepanje | Opombe |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Strojno pospešeno |
+| **Procesor (WASM)** | ~2–5 s | ~50–200 ms | Programska rezervna možnost |
 
 ## Odpravljanje težav
 
 **WebGPU ni na voljo:**
-- Posodobite na Chrome/Edge 113+
+- Posodobite brskalnik Chrome/Edge 113+
 - Omogočite WebGPU v `chrome://flags`
-- Preverite, ali so gonilniki GPU posodobljeni
-- Demo se bo samodejno preklopil na CPU
+- Preverite, ali so gonilniki grafične kartice posodobljeni
+- Predstavitev bo samodejno preklopila na procesor
 
 **Napake pri nalaganju:**
-- Prepričajte se, da strežnik deluje prek HTTP (ne file://)
+- Prepričajte se, da vsebino strežete prek HTTP (ne prek file://)
 - Preverite omrežno povezavo za prenos modela
-- Preverite, ali CORS ne blokira ONNX modela
+- Preverite, ali CORS blokira model ONNX
 
 **Težave z zmogljivostjo:**
-- WebGPU zagotavlja znatno pospešitev v primerjavi s CPU
+- WebGPU znatno pospeši izvajanje v primerjavi s procesorjem
 - Prvi zagon je lahko počasnejši zaradi prenosa modela
-- Naslednji zagoni uporabljajo predpomnilnik brskalnika
+- Pri naslednjih zagonih se uporabi predpomnilnik brskalnika
 
 ## Integracija s Foundry Local
 
-Ta WebGPU demo dopolnjuje Foundry Local z naslednjim:
+Ta predstavitev WebGPU dopolnjuje Foundry Local s prikazom:
 
-- **Sklepanje na strani odjemalca** za popolno zasebnost
-- **Zmožnost delovanja brez povezave**, kadar internet ni na voljo  
-- **Namestitev na robu** za okolja z omejenimi viri
-- **Hibridne arhitekture**, ki združujejo lokalno in strežniško sklepanje
+- **sklepanja na strani odjemalca** za najvišjo raven zasebnosti
+- **možnosti delovanja brez povezave** ko internet ni na voljo  
+- **uvajanja na robu omrežja** za okolja z omejenimi viri
+- **hibridnih arhitektur** ki združujejo lokalno in strežniško sklepanje
 
-Za produkcijske aplikacije razmislite o:
-- Uporabi Foundry Local za sklepanje na strežniku
-- Uporabi WebGPU za predhodno/zaključno obdelavo na strani odjemalca
-- Implementaciji inteligentnega usmerjanja med lokalnim/oddaljenim sklepanjem
+Za produkcijske aplikacije razmislite o naslednjem:
+- Uporabite Foundry Local za strežniško sklepanje
+- Uporabite WebGPU za predobdelavo na strani odjemalca/naknadno obdelavo
+- Izvedite inteligentno usmerjanje med lokalnim/in oddaljenim sklepanjem
 
 ## Tehnične podrobnosti
 
 **Uporabljeni model:**
-- MNIST klasifikator številk (ONNX format)
-- Vhod: 28x28 slike v sivinah
-- Izhod: 10-razredna porazdelitev verjetnosti
-- Velikost: ~500KB (hitro nalaganje)
+- Klasifikator števk MNIST (format ONNX)
+- Vhod: sivinske slike velikosti 28 × 28
+- Izhod: porazdelitev verjetnosti za 10 razredov
+- Velikost: ~500 KB (hiter prenos)
 
 **ONNX Runtime Web:**
-- Izvajalec WebGPU za pospeševanje z GPU
-- Izvajalec WASM za preklop na CPU
-- Samodejna optimizacija in optimizacija grafov
+- Izvajalnik WebGPU za pospeševanje z grafičnim procesorjem
+- Izvajalnik WASM kot rezervna možnost za procesor
+- Samodejna optimizacija in optimizacija grafa
 
 **API-ji brskalnika:**
 - WebGPU za dostop do strojne opreme
-- Web Workers za obdelavo v ozadju (prihodnja izboljšava)
+- Spletni delavci za obdelavo v ozadju (prihodnja izboljšava)
 - WebAssembly za učinkovito računanje
 
 ## Naslednji koraki
 
-- Preizkusite z lastnimi ONNX modeli
-- Implementirajte nalaganje in klasifikacijo pravih slik
+- Preizkusite lastne modele ONNX
+- Izvedite nalaganje in klasifikacijo resničnih slik
 - Dodajte pretočno sklepanje za večje modele
-- Integrirajte vhod iz kamere/mikrofona
+- Integrirajte vhod s kamere/in mikrofona
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

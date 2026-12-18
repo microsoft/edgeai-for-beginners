@@ -1,174 +1,180 @@
-# Luku 04: Mallimuodon muunnos ja kvantisointi - Luvun yleiskatsaus
+# Luku 04: Mallimuodon muuntaminen ja kvantisointi – luvun yleiskatsaus
 
-EdgeAI:n nousu on tehnyt mallimuodon muunnoksesta ja kvantisoinnista keskeisiä teknologioita kehittyneiden koneoppimiskykyjen käyttöönotossa resurssirajoitteisilla laitteilla. Tämä kattava luku tarjoaa täydellisen oppaan mallien ymmärtämiseen, toteuttamiseen ja optimointiin reunalaitteiden käyttöönottoskenaarioita varten.
+EdgeAI:n yleistyminen on tehnyt mallimuotojen muuntamisesta ja kvantisoinnista keskeisiä tekniikoita kehittyneiden koneoppimisominaisuuksien käyttöönotossa rajallisin resurssein varustetuissa laitteissa. Tässä kattavassa luvussa opit ymmärtämään, toteuttamaan ja optimoimaan malleja reunalaitteissa tapahtuvaa käyttöönottoa varten.
 
 ## 📚 Luvun rakenne ja oppimispolku
 
-Tämä luku on jaettu seitsemään edistykselliseen osioon, jotka rakentuvat toistensa päälle muodostaen kattavan ymmärryksen mallien optimoinnista reunalaskentaa varten:
+Luku jakautuu seitsemään etenevään osioon, joista kukin rakentuu edellisen pohjalle ja auttaa muodostamaan kattavan käsityksen reunalaskennan mallien optimoinnista:
 
 ---
 
-## [Osio 1: Mallimuodon muunnoksen ja kvantisoinnin perusteet](./01.Introduce.md)
+## [Osio 1: Mallimuotojen muuntamisen ja kvantisoinnin perusteet](./01.Introduce.md)
 
 ### 🎯 Yleiskatsaus
-Tämä perusosio luo teoreettisen viitekehyksen mallien optimoinnille reunalaskentaympäristöissä, kattaen kvantisointirajat 1-bittisestä 8-bittiseen tarkkuuteen sekä keskeiset muodonmuunnosstrategiat.
+Tässä perusosiossa luodaan teoreettinen viitekehys mallien optimoinnille reunalaskentaympäristöissä. Osiossa käsitellään kvantisoinnin tarkkuusrajoja 1 bitistä 8 bitin tarkkuuteen sekä keskeisiä muotomuunnosstrategioita.
 
 **Keskeiset aiheet:**
-- Tarkkuusluokittelun viitekehys (erittäin matala, matala, keskitarkkuus)
+- Tarkkuuden luokittelukehys (erittäin matala, matala ja keskitasoinen tarkkuus)
 - GGUF- ja ONNX-muotojen edut ja käyttötapaukset
-- Kvantisoinnin hyödyt operatiivisen tehokkuuden ja käyttöönoton joustavuuden kannalta
-- Suorituskykyvertailut ja muistijalanjäljen vertailut
+- Kvantisoinnin hyödyt toiminnan tehokkuudelle ja käyttöönoton joustavuudelle
+- Suorituskyvyn vertailuarvot ja muistinkulutuksen vertailut
 
 **Oppimistavoitteet:**
-- Ymmärrä kvantisointirajat ja luokittelut
-- Tunnista sopivat muodonmuunnostekniikat
-- Opi edistyneitä optimointistrategioita reunakäyttöön
+- Ymmärtää kvantisoinnin tarkkuusrajat ja luokitukset
+- Tunnistaa sopivat muotomuunnostekniikat
+- Oppia edistyneitä optimointistrategioita reunalaitteisiin käyttöönottoa varten
 
 ---
 
-## [Osio 2: Llama.cpp:n toteutusopas](./02.Llamacpp.md)
+## [Osio 2: Llama.cpp:n käyttöönotto-opas](./02.Llamacpp.md)
 
 ### 🎯 Yleiskatsaus
-Kattava opas Llama.cpp:n toteuttamiseen, tehokas C++-kehys, joka mahdollistaa suurten kielimallien tehokkaan päättelyn vähäisellä asennuksella eri laitteistokokoonpanoissa.
+Kattava opas Llama.cpp:n käyttöönottoon. Tämä tehokas C++-kehys mahdollistaa suurten kielimallien tehokkaan päättelyn vähäisellä valmistelulla erilaisissa laitteistokokoonpanoissa.
 
 **Keskeiset aiheet:**
 - Asennus Windows-, macOS- ja Linux-alustoille
-- GGUF-muodon muunnos ja eri kvantisointitasot (Q2_K - Q8_0)
-- Laitteistokiihdytys CUDA:n, Metalin, OpenCL:n ja Vulkanin avulla
-- Python-integraatio ja tuotantokäyttöstrategiat
+- GGUF-muodon muuntaminen ja erilaiset kvantisointitasot (Q2_K – Q8_0)
+- Laitteistokiihdytys CUDAlla, Metalilla, OpenCL:llä ja Vulkanilla
+- Python-integrointi ja tuotantokäyttöönoton strategiat
 
 **Oppimistavoitteet:**
-- Hallitse monialustainen asennus ja lähdekoodista rakentaminen
-- Toteuta mallien kvantisointi- ja optimointitekniikat
-- Ota mallit käyttöön palvelintilassa REST API -integraatiolla
+- Hallitsee alustojen välisen asennuksen ja lähdekoodista rakentamisen
+- Toteuttaa mallien kvantisointi- ja optimointitekniikoita
+- Ottaa malleja käyttöön palvelintilassa REST API -integraation avulla
 
 ---
 
 ## [Osio 3: Microsoft Olive -optimointipaketti](./03.MicrosoftOlive.md)
 
 ### 🎯 Yleiskatsaus
-Microsoft Olive -työkalun tutkiminen, laitteistotietoinen mallien optimointityökalu, jossa on yli 40 sisäänrakennettua optimointikomponenttia, suunniteltu yritystason mallien käyttöönottoon eri laitteistoalustoilla.
+Katsaus Microsoft Oliveen: laitteistotietoinen mallien optimointityökalupakki, jossa on yli 40 sisäänrakennettua optimointikomponenttia ja joka on suunniteltu yritystason mallien käyttöönottoon erilaisilla laitteistoalustoilla.
 
 **Keskeiset aiheet:**
 - Automaattiset optimointiominaisuudet dynaamisella ja staattisella kvantisoinnilla
-- Laitteistotietoinen älykkyys CPU-, GPU- ja NPU-käyttöönottoa varten
-- Suosittujen mallien tuki (Llama, Phi, Qwen, Gemma) valmiina
-- Yritysintegraatio Azure ML:n ja tuotantotyönkulkujen kanssa
+- Laitteistotietoinen älykkyys käyttöönottoon CPU:lla, GPU:lla ja NPU:lla
+- Suosittujen mallien tuki (Llama, Phi, Qwen ja Gemma) suoraan käyttövalmiina
+- Yritystason integraatio Azure ML:n ja tuotantotyönkulkujen kanssa
 
 **Oppimistavoitteet:**
-- Hyödynnä automaattista optimointia eri mallirakenteille
-- Toteuta monialustaisia käyttöönotto-strategioita
-- Luo yritysvalmiita optimointiputkia
+- Hyödyntää automaattista optimointia erilaisille mallirakenteille
+- Toteuttaa alustojen välisiä käyttöönottostrategioita
+- Rakentaa yrityskäyttöön valmiita optimointiputkia
 
 ---
 
-## [Osio 4: OpenVINO Toolkit -optimointipaketti](./04.openvino.md)
+## [Osio 4: OpenVINO-työkalupaketin optimointiominaisuudet](./04.openvino.md)
 
 ### 🎯 Yleiskatsaus
-Intel OpenVINO -työkalupaketin kattava tutkiminen, avoimen lähdekoodin alusta suorituskykyisten tekoälyratkaisujen käyttöönottoon pilvessä, paikallisessa ja reunaympäristöissä edistyneillä Neural Network Compression Framework (NNCF) -ominaisuuksilla.
+Kattava katsaus Intelin OpenVINO-työkalupakkiin, avoimen lähdekoodin alustaan suorituskykyisten tekoälyratkaisujen käyttöönottoon pilvi-, paikallis- ja reunaympäristöissä edistyneen Neural Network Compression Frameworkin (NNCF) ominaisuuksilla.
 
 **Keskeiset aiheet:**
-- Monialustainen käyttöönotto laitteistokiihdytyksellä (CPU, GPU, VPU, AI-kiihdyttimet)
+- Alustojen välinen käyttöönotto laitteistokiihdytyksellä (CPU, GPU, VPU ja tekoälykiihdyttimet)
 - Neural Network Compression Framework (NNCF) edistyneeseen kvantisointiin ja karsintaan
 - OpenVINO GenAI suurten kielimallien optimointiin ja käyttöönottoon
-- Yritystason mallipalvelimen ominaisuudet ja skaalautuvat käyttöönotto-strategiat
+- Yritystason mallipalvelinominaisuudet ja skaalautuvat käyttöönottostrategiat
 
 **Oppimistavoitteet:**
-- Hallitse OpenVINO-mallien muunnos- ja optimointityönkulut
-- Toteuta edistyneitä kvantisointitekniikoita NNCF:n avulla
-- Ota optimoidut mallit käyttöön eri laitteistoalustoilla Model Serverin avulla
+- Hallita OpenVINO-mallien muunnos- ja optimointityönkulut
+- Toteuttaa edistyneitä kvantisointitekniikoita NNCF:n avulla
+- Ottaa optimoituja malleja käyttöön erilaisilla laitteistoalustoilla Model Serverin avulla
 
 ---
 
-## [Osio 5: Apple MLX Framework -syväluotaus](./05.AppleMLX.md)
+## [Osio 5: Apple MLX -kehykseen syventyminen](./05.AppleMLX.md)
 
 ### 🎯 Yleiskatsaus
-Apple MLX:n kattava käsittely, vallankumouksellinen kehys, joka on erityisesti suunniteltu tehokkaaseen koneoppimiseen Apple Siliconilla, painottaen suurten kielimallien kyvykkyyksiä ja paikallista käyttöönottoa.
+Kattava katsaus Apple MLX:ään, uraauurtavaan kehykseen, joka on suunniteltu erityisesti tehokkaaseen koneoppimiseen Apple Siliconilla. Painopisteenä ovat suurten kielimallien ominaisuudet ja paikallinen käyttöönotto.
 
 **Keskeiset aiheet:**
-- Yhtenäisen muistirakenteen edut ja Metal Performance Shaders
+- Yhtenäisen muistiarkkitehtuurin edut ja Metal Performance Shaders
 - Tuki LLaMA-, Mistral-, Phi-3-, Qwen- ja Code Llama -malleille
-- LoRA-hienosäätö tehokkaaseen mallien räätälöintiin
-- Hugging Face -integraatio ja kvantisointituki (4-bittinen ja 8-bittinen)
+- LoRA-hienosäätö mallien tehokkaaseen mukauttamiseen
+- Hugging Face -integraatio ja kvantisointituki (4 ja 8 bittiä)
 
 **Oppimistavoitteet:**
-- Hallitse Apple Silicon -optimointi LLM-käyttöönottoa varten
-- Toteuta hienosäätö- ja mallien räätälöintitekniikat
-- Rakenna yritystason tekoälysovelluksia parannetuilla yksityisyysominaisuuksilla
+- Hallita Apple Siliconin optimointi suurten kielimallien käyttöönottoon
+- Toteuttaa hienosäätö- ja mallien mukautustekniikoita
+- Rakentaa yritystason tekoälysovelluksia, joissa on parannetut tietosuojaominaisuudet
 
 ---
 
-## [Osio 6: Edge AI -kehitystyönkulun synteesi](./06.workflow-synthesis.md)
+## [Osio 6: Reunatekoälyn kehitystyönkulun synteesi](./06.workflow-synthesis.md)
 
 ### 🎯 Yleiskatsaus
-Kaikkien optimointikehysten kattava synteesi yhtenäisiksi työnkuluiksi, päätösmatriiseiksi ja parhaiksi käytännöiksi tuotantovalmiin Edge AI:n käyttöönottoon eri alustoilla ja käyttötapauksissa, mukaan lukien mobiili, työpöytä ja pilviympäristöt.
+Kaikkien optimointikehysten kattava yhdistäminen yhtenäisiksi työnkuluiksi, päätösmatriiseiksi ja parhaiksi käytännöiksi. Tavoitteena on tuotantokäyttövalmis reunatekoälyn käyttöönotto erilaisilla alustoilla ja monissa käyttötapauksissa, kuten mobiili-, työpöytä- ja pilviympäristöissä.
 
 **Keskeiset aiheet:**
-- Yhtenäinen työnkulkuarkkitehtuuri, joka integroi useita optimointikehyksiä
-- Kehyksen valintapäätöspuut ja suorituskykyvaihtoehtojen analyysi
-- Tuotantovalmiuden validointi ja kattavat käyttöönotto-strategiat
-- Tulevaisuuden varmistusstrategiat kehittyville laitteistoille ja mallirakenteille
+- Yhtenäinen työnkulkuarkkitehtuuri, joka yhdistää useita optimointikehyksiä
+- Kehyksen valinnan päätöspuut ja suorituskyvyn kompromissien analyysi
+- Tuotantovalmiuden validointi ja kattavat käyttöönottostrategiat
+- Tulevaisuuden vaatimuksiin varautuminen uusia laitteistoja ja mallirakenteita varten
 
 **Oppimistavoitteet:**
-- Hallitse systemaattinen kehyksen valinta vaatimusten ja rajoitusten perusteella
-- Toteuta tuotantotason Edge AI -putket kattavalla seurannalla
-- Suunnittele mukautuvia työnkulkuja, jotka kehittyvät uusien teknologioiden ja vaatimusten mukana
+- Hallita järjestelmällinen kehyksen valinta vaatimusten ja rajoitteiden perusteella
+- Toteuttaa tuotantotason reunatekoälyputkia kattavalla valvonnalla
+- Suunnitella mukautuvia työnkulkuja, jotka kehittyvät uusien teknologioiden ja vaatimusten mukana
 
 ---
 
 ## [Osio 7: Qualcomm QNN -optimointipaketti](./07.QualcommQNN.md)
 
 ### 🎯 Yleiskatsaus
-Qualcomm QNN:n (Qualcomm Neural Network) kattava tutkiminen, yhtenäinen tekoälypäättelykehys, joka on suunniteltu hyödyntämään Qualcommin heterogeenistä laskenta-arkkitehtuuria, mukaan lukien Hexagon NPU, Adreno GPU ja Kryo CPU, maksimaalisen suorituskyvyn ja energiatehokkuuden saavuttamiseksi mobiili- ja reunalaitteilla.
+Kattava katsaus Qualcomm QNN:ään (Qualcomm Neural Network), yhtenäiseen tekoälyn päättelykehykseen, joka hyödyntää Qualcommin heterogeenistä laskenta-arkkitehtuuria, mukaan lukien Hexagon NPU, Adreno GPU ja Kryo CPU, parhaan suorituskyvyn ja energiatehokkuuden saavuttamiseksi mobiili- ja reunalaitteissa.
 
 **Keskeiset aiheet:**
-- Heterogeeninen laskenta yhtenäisellä pääsyllä NPU:hun, GPU:hun ja CPU:hun
-- Laitteistotietoinen optimointi Snapdragon-alustoille älykkäällä työkuormanjakelulla
-- Edistyneet kvantisointitekniikat (INT8, INT16, sekatarkkuus) mobiilikäyttöön
-- Energiatehokas päättely optimoitu akkukäyttöisille laitteille ja reaaliaikaisille sovelluksille
+- Heterogeeninen laskenta, jossa NPU:hun, GPU:hun ja CPU:hun pääsee yhtenäisesti
+- Snapdragon-alustojen laitteistotietoinen optimointi älykkäällä työkuormien jakelulla
+- Edistyneet kvantisointitekniikat (INT8, INT16 ja sekatarkkuus) mobiilikäyttöön
+- Virrankulutukseltaan tehokas päättely akkukäyttöisille laitteille ja reaaliaikaisiin sovelluksiin
 
 **Oppimistavoitteet:**
-- Hallitse Qualcomm-laitteistokiihdytys mobiili-AI:n käyttöönottoa varten
-- Toteuta energiatehokkaita optimointistrategioita reunalaskentaa varten
-- Ota tuotantovalmiit mallit käyttöön Qualcommin ekosysteemissä optimaalisella suorituskyvyllä
+- Hallita Qualcommin laitteistokiihdytys mobiilitekoälyn käyttöönotossa
+- Toteuttaa reunalaskentaan energiatehokkaita optimointistrategioita
+- Ottaa tuotantokäyttöön valmiita malleja koko Qualcommin ekosysteemissä optimaalisella suorituskyvyllä
 
 ---
 
 ## 🎯 Luvun oppimistavoitteet
 
-Kun tämä kattava luku on suoritettu, lukijat saavuttavat:
+Tämän kattavan luvun suoritettuaan lukija saavuttaa seuraavat valmiudet:
 
 ### **Tekninen osaaminen**
-- Syvällinen ymmärrys kvantisointirajoista ja käytännön sovelluksista
+- Syvällinen ymmärrys kvantisoinnin tarkkuusrajoista ja käytännön sovelluksista
 - Käytännön kokemus useista optimointikehyksistä
-- Tuotantokäyttötaidot reunalaskentaympäristöissä
+- Tuotantokäyttöönoton taidot reunalaskentaympäristöissä
 
 ### **Strateginen ymmärrys**
-- Laitteistotietoisten optimointivalintojen kyvykkyys
-- Tietoinen päätöksenteko suorituskykyvaihtoehtojen suhteen
-- Yritysvalmiit käyttöönotto- ja seurantastrategiat
+- Kyky valita laitteistotietoisia optimointimenetelmiä
+- Perusteltu päätöksenteko suorituskyvyn kompromisseista
+- Yrityskäyttöön sopivat käyttöönotto- ja valvontastrategiat
 
-### **Suorituskykyvertailut**
+### **Suorituskyvyn vertailuarvot**
 
-| Kehys | Kvantisointi | Muistin käyttö | Nopeuden parannus | Käyttötapaus |
-|-------|--------------|----------------|-------------------|--------------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Monialustainen käyttöönotto |
-| Olive | INT4 | 60-75% vähennys | 2-6x | Yritystyönkulut |
-| OpenVINO | INT8/INT4 | 50-75% vähennys | 2-5x | Intel-laitteistooptimointi |
-| QNN | INT8/INT4 | 50-80% vähennys | 5-15x | Qualcomm mobiili/reuna |
-| MLX | 4-bittinen | ~4GB | 2-4x | Apple Silicon -optimointi |
+| Kehys | Kvantisointi | Muistinkulutus | Nopeuden parannus | Käyttötapaus |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~~4 Gt | 2–3x | Alustojen välinen käyttöönotto |
+| Olive | INT4 | 60–75 %:n vähennys | 2–6x | Yritystyönkulut |
+| OpenVINO | INT8/INT4 | 50–75 %:n vähennys | 2–5x | Intel-laitteiston optimointi |
+| QNN | INT8/INT4 | 50–80 %:n vähennys | 5–15x | Qualcomm-mobiililaitteet/reunalaitteet |
+| MLX | 4-bittinen | ~~4 Gt | 2–4x | Apple Siliconin optimointi |
 
-## 🚀 Seuraavat askeleet ja edistyneet sovellukset
+## 🚀 Seuraavat vaiheet ja edistyneet sovellukset
 
-Tämä luku tarjoaa täydellisen perustan:
-- Räätälöityjen mallien kehittämiseen tiettyjä aloja varten
-- Tutkimukseen reunalaskennan optimoinnissa
-- Kaupallisten tekoälysovellusten kehittämiseen
-- Suurimittaisten yritystason Edge AI -käyttöönottojen toteuttamiseen
+- [Valinnainen harjoitus: Suorita kvantisoituja kielimalleja NXP FRDM-i.MX95 -laitteella](./examples/frdm-imx95/README.md)
+  Suorita kvantisoitu GGUF-malli ARM64-suorittimella llama.cpp:n avulla ja kokeile
+  erillistä ONNX-vertailutestiä CPU- ja Neutron-palveluntarjoajan asetuksilla.
 
-Näiden seitsemän osion tiedot tarjoavat kattavan työkalupaketin navigoimiseen nopeasti kehittyvässä reunalaskennan mallien optimoinnin ja käyttöönoton maailmassa.
+Tämä luku tarjoaa kattavan perustan seuraaville:
+- Mukautettujen mallien kehittäminen tiettyjä toimialoja varten
+- Reunatekoälyn optimoinnin tutkimus
+- Kaupallisten tekoälysovellusten kehittäminen
+- Laajamittaiset yritysten reunatekoälyn käyttöönotot
+
+Näiden seitsemän osion tarjoama tietämys muodostaa kattavan työkalupakin nopeasti kehittyvässä reunatekoälyn mallien optimoinnin ja käyttöönoton ympäristössä.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi katsoa ensisijaiseksi lähteeksi. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

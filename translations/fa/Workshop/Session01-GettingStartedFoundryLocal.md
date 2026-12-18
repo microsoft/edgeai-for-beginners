@@ -1,56 +1,62 @@
 # جلسه ۱: شروع کار با Foundry Local
 
-## خلاصه
+## چکیده
 
-یاد بگیرید چگونه مدل‌های هوش مصنوعی را با استفاده از Microsoft Foundry Local نصب، پیکربندی و اجرا کنید. این جلسه عملی، یک معرفی گام‌به‌گام از استنتاج محلی ارائه می‌دهد، از نصب تا ساخت اولین برنامه چت با استفاده از مدل‌هایی مانند Phi-4، Qwen و DeepSeek.
+یاد بگیرید چگونه نخستین مدل‌های هوش مصنوعی خود را با Microsoft Foundry Local نصب، پیکربندی و اجرا کنید. این جلسه عملی، از نصب تا ساخت نخستین برنامه گفت‌وگوی شما با استفاده از مدل‌هایی مانند Phi-4، Qwen و DeepSeek، مقدمه‌ای گام‌به‌گام برای استنتاج محلی ارائه می‌دهد.
+
+**وضعیت انتشار:** Foundry Local محصولی با انتشار عمومی (GA) است، اما بسته فعلی Python SDK
+در PyPI در دستهٔ آلفا قرار دارد و CLI نیز پیش‌نمایش است. این کارگاه
+برای نمونه‌های خود از بستهٔ فعلی SDK استفاده می‌کند؛ پیش از استفاده از این رابط‌ها در محیط عملیاتی، [وضعیت بسته](https://pypi.org/project/foundry-local-sdk/)
+و [چرخهٔ عمر CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+را بررسی کنید.
 
 ## اهداف یادگیری
 
-در پایان این جلسه، شما قادر خواهید بود:
+در پایان این جلسه، شما خواهید توانست:
 
-- **نصب و پیکربندی**: Foundry Local را با تأیید نصب صحیح راه‌اندازی کنید.
-- **تسلط بر عملیات CLI**: از CLI Foundry Local برای مدیریت و استقرار مدل‌ها استفاده کنید.
-- **اجرای اولین مدل**: یک مدل هوش مصنوعی محلی را با موفقیت اجرا و با آن تعامل کنید.
-- **ساخت برنامه چت**: یک برنامه چت ساده با استفاده از Foundry Local Python SDK ایجاد کنید.
-- **درک هوش مصنوعی محلی**: اصول استنتاج محلی و مدیریت مدل‌ها را بفهمید.
+- **نصب و پیکربندی**: راه‌اندازی Foundry Local همراه با تأیید درست نصب
+- **تسلط بر عملیات CLI**: استفاده از CLI ‏Foundry Local برای مدیریت و استقرار مدل‌ها
+- **اجرای نخستین مدل**: استقرار موفق و تعامل با یک مدل هوش مصنوعی محلی
+- **ساخت برنامهٔ گفت‌وگو**: ساخت یک برنامهٔ گفت‌وگوی ساده با استفاده از Python SDK ‏Foundry Local
+- **درک هوش مصنوعی محلی**: درک مبانی استنتاج محلی و مدیریت مدل
 
 ## پیش‌نیازها
 
-### الزامات سیستم
+### نیازمندی‌های سیستم
 
-- **ویندوز**: ویندوز ۱۱ (۲۲H۲ یا بالاتر) یا **macOS**: macOS 11+ (پشتیبانی محدود)
-- **رم**: حداقل ۸ گیگابایت، توصیه شده ۱۶ گیگابایت یا بیشتر
-- **فضای ذخیره‌سازی**: حداقل ۱۰ گیگابایت فضای آزاد برای مدل‌ها
-- **پایتون**: نسخه ۳.۱۰ یا بالاتر نصب شده باشد
-- **دسترسی ادمین**: دسترسی مدیر برای نصب
+- **Windows**: Windows 11 (نسخهٔ 22H2 یا جدیدتر) یا **macOS**: macOS 11 یا جدیدتر (پشتیبانی محدود)
+- **حافظهٔ RAM**: حداقل ۸ گیگابایت، ۱۶ گیگابایت یا بیشتر توصیه می‌شود
+- **فضای ذخیره‌سازی**: بیش از ۱۰ گیگابایت فضای خالی برای مدل‌ها
+- **Python**: نسخهٔ 3.11 یا جدیدتر نصب‌شده
+- **دسترسی مدیر**: برای نصب، دسترسی مدیر سیستم لازم است
 
 ### محیط توسعه
 
-- Visual Studio Code با افزونه پایتون (توصیه شده)
-- دسترسی به خط فرمان (PowerShell در ویندوز، Terminal در macOS)
-- Git برای کلون کردن مخازن (اختیاری)
+- Visual Studio Code همراه با افزونهٔ Python (توصیه می‌شود)
+- دسترسی به خط فرمان (PowerShell در Windows و Terminal در macOS)
+- Git برای کلون‌کردن مخزن‌ها (اختیاری)
 
-## جریان کارگاه (۳۰ دقیقه)
+## روند کارگاه (۳۰ دقیقه)
 
-### مرحله ۱: نصب Foundry Local (۵ دقیقه)
+### مرحلهٔ ۱: نصب Foundry Local (۵ دقیقه)
 
-#### نصب در ویندوز
+#### نصب در Windows
 
-Foundry Local را با استفاده از مدیر بسته ویندوز نصب کنید:
+با استفاده از مدیر بستهٔ Windows، ‏Foundry Local را نصب کنید:
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-روش جایگزین: دانلود مستقیم از [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+روش جایگزین: دریافت مستقیم از [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
 #### نصب در macOS (پشتیبانی محدود)
 
-> [!NOTE] 
-> پشتیبانی macOS در حال حاضر در حالت پیش‌نمایش است. برای آخرین اطلاعات به مستندات رسمی مراجعه کنید.
+> [!NOTE]
+> پشتیبانی macOS در حال حاضر در مرحلهٔ پیش‌نمایش است. برای اطلاع از آخرین وضعیت دسترس‌پذیری، مستندات رسمی را بررسی کنید.
 
-در صورت امکان، با استفاده از Homebrew نصب کنید:
+در صورت دسترس‌بودن، با Homebrew نصب کنید:
 
 ```bash
 # If Homebrew formula is available
@@ -64,12 +70,12 @@ sudo ./install.sh
 ```
 
 **روش جایگزین برای کاربران macOS:**
-- از یک ماشین مجازی ویندوز ۱۱ (Parallels/UTM) استفاده کنید و مراحل ویندوز را دنبال کنید.
-- از طریق کانتینر اجرا کنید (در صورت موجود بودن) و `FOUNDRY_LOCAL_ENDPOINT` را پیکربندی کنید.
+- از ماشین مجازی Windows 11 استفاده کنید (Parallels/UTM) و مراحل Windows را دنبال کنید
+- در صورت دسترس‌بودن، از طریق کانتینر اجرا و پیکربندی کنید `FOUNDRY_LOCAL_ENDPOINT`
 
-### مرحله ۲: تأیید نصب (۳ دقیقه)
+### مرحلهٔ ۲: تأیید نصب (۳ دقیقه)
 
-پس از نصب، ترمینال خود را مجدداً راه‌اندازی کنید و مطمئن شوید Foundry Local کار می‌کند:
+پس از نصب، ترمینال خود را دوباره راه‌اندازی کنید و از کارکرد Foundry Local مطمئن شوید:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,13 +85,13 @@ foundry --version
 foundry --help
 ```
 
-خروجی مورد انتظار باید اطلاعات نسخه و دستورات موجود را نشان دهد.
+خروجی مورد انتظار باید اطلاعات نسخه و فرمان‌های موجود را نشان دهد.
 
-### مرحله ۳: تنظیم محیط پایتون (۵ دقیقه)
+### مرحلهٔ ۳: راه‌اندازی محیط Python (۵ دقیقه)
 
-یک محیط پایتون اختصاصی برای این کارگاه ایجاد کنید:
+برای این کارگاه یک محیط اختصاصی Python ایجاد کنید:
 
-**ویندوز:**
+**Windows:**
 ```powershell
 # Create virtual environment
 py -m venv .venv
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,108 +114,117 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### مرحله ۴: اجرای اولین مدل (۷ دقیقه)
+### مرحلهٔ ۴: اجرای نخستین مدل (۷ دقیقه)
 
-حالا اولین مدل هوش مصنوعی خود را به صورت محلی اجرا کنید!
+حالا نخستین مدل هوش مصنوعی خود را به‌صورت محلی اجرا کنیم!
 
-#### شروع با Phi-4 Mini (مدل پیشنهادی اولیه)
+#### با Phi-4 Mini شروع کنید (نخستین مدل پیشنهادی)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> این دستور مدل را (برای اولین بار) دانلود کرده و سرویس Foundry Local را به طور خودکار شروع می‌کند.
+> این فرمان مدل را بارگیری می‌کند (در نخستین اجرا) و سرویس Foundry Local را به‌طور خودکار راه‌اندازی می‌کند.
 
-#### بررسی مدل‌های در حال اجرا
+#### بررسی موارد در حال اجرا
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
 ```
 
-#### امتحان مدل‌های مختلف
+#### مدل‌های دیگر را امتحان کنید
 
-پس از اجرای phi-4-mini، مدل‌های دیگر را آزمایش کنید:
+پس از آنکه phi-4-mini کار کرد، مدل‌های دیگری را نیز امتحان کنید:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### مرحله ۵: ساخت اولین برنامه چت (۱۰ دقیقه)
+### مرحلهٔ ۵: ساخت نخستین برنامهٔ گفت‌وگو (۱۰ دقیقه)
 
-حالا یک برنامه پایتون ایجاد کنید که از مدل‌هایی که اجرا کردیم استفاده کند.
+حالا یک برنامهٔ Python می‌سازیم که از مدل‌هایی استفاده کند که همین حالا اجرا کردیم.
 
-#### ایجاد اسکریپت چت
+#### ساخت اسکریپت گفت‌وگو
 
-یک فایل جدید به نام `my_first_chat.py` ایجاد کنید (یا از نمونه ارائه شده استفاده کنید):
+فایلی جدید با نام زیر ایجاد کنید `my_first_chat.py` (یا از نمونهٔ ارائه‌شده استفاده کنید):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **نمونه‌های مرتبط**: برای استفاده پیشرفته‌تر، ببینید:
+> **نمونه‌های مرتبط**: برای استفاده‌های پیشرفته‌تر، به این موارد مراجعه کنید:
 >
-> - **نمونه پایتون**: `Workshop/samples/session01/chat_bootstrap.py` - شامل پاسخ‌های استریم و مدیریت خطا
-> - **دفترچه Jupyter**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - نسخه تعاملی با توضیحات دقیق
+> - **نمونهٔ Python**: `Workshop/samples/session01/chat_bootstrap.py` - شامل پاسخ‌های جریانی و مدیریت خطا
+> - **دفترچهٔ Jupyter**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - نسخهٔ تعاملی همراه با توضیحات مفصل
 
-#### آزمایش برنامه چت
+#### آزمایش برنامهٔ گفت‌وگو
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-روش جایگزین: از نمونه‌های ارائه شده مستقیماً استفاده کنید
+روش جایگزین: مستقیماً از نمونه‌های ارائه‌شده استفاده کنید
 
 ```powershell
 # Try the complete sample with streaming support
@@ -256,51 +271,51 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-یا دفترچه تعاملی را بررسی کنید  
-Workshop/notebooks/session01_chat_bootstrap.ipynb را در VS Code باز کنید
+یا دفترچهٔ تعاملی را بررسی کنید
+دفترچه‌های کارگاه را باز کنید/notebooks/session01_chat_bootstrap.ipynb در VS Code
 
-این مکالمات نمونه را امتحان کنید:
+این گفت‌وگوهای نمونه را امتحان کنید:
 
-- "Microsoft Foundry Local چیست؟"
-- "۳ مزیت اجرای مدل‌های هوش مصنوعی به صورت محلی را لیست کنید."
-- "به من کمک کن تا هوش مصنوعی لبه را بفهمم."
+- «Microsoft Foundry Local چیست؟»
+- «سه مزیت اجرای محلی مدل‌های هوش مصنوعی را فهرست کن»
+- «کمکم کن هوش مصنوعی لبه‌ای را درک کنم»
 
-## دستاوردهای شما
+## آنچه انجام دادید
 
 تبریک! شما با موفقیت:
 
-1. ✅ **Foundry Local را نصب کردید** و مطمئن شدید که کار می‌کند.
-2. ✅ **اولین مدل هوش مصنوعی خود را اجرا کردید** (phi-4-mini) به صورت محلی.
-3. ✅ **مدل‌های مختلف را آزمایش کردید** از طریق خط فرمان.
-4. ✅ **یک برنامه چت ساختید** که به هوش مصنوعی محلی شما متصل می‌شود.
-5. ✅ **استنتاج هوش مصنوعی محلی را تجربه کردید** بدون وابستگی به ابر.
+1. ✅ **Foundry Local را نصب کردید** و از کارکرد آن مطمئن شدید
+2. ✅ **نخستین مدل هوش مصنوعی خود را اجرا کردید** (qwen3-0.6b) به‌صورت محلی
+3. ✅ **مدل‌های مختلف را آزمایش کردید** از طریق خط فرمان
+4. ✅ **یک برنامهٔ گفت‌وگو ساختید** که به هوش مصنوعی محلی شما متصل می‌شود
+5. ✅ **استنتاج هوش مصنوعی محلی را تجربه کردید** بدون وابستگی به فضای ابری
 
-## درک آنچه اتفاق افتاد
+## درک اتفاقات
 
 ### استنتاج هوش مصنوعی محلی
 
-- مدل‌های هوش مصنوعی شما کاملاً روی کامپیوتر شما اجرا می‌شوند.
-- هیچ داده‌ای به ابر ارسال نمی‌شود.
-- پاسخ‌ها به صورت محلی با استفاده از CPU/GPU شما تولید می‌شوند.
-- حریم خصوصی و امنیت حفظ می‌شود.
+- مدل‌های هوش مصنوعی شما کاملاً روی رایانهٔ خودتان اجرا می‌شوند
+- هیچ داده‌ای به فضای ابری فرستاده نمی‌شود
+- پاسخ‌ها به‌صورت محلی و با استفاده از CPU شما تولید می‌شوند/GPU
+- حریم خصوصی و امنیت حفظ می‌شوند
 
-### مدیریت مدل‌ها
+### مدیریت مدل
 
-- `foundry model run` مدل‌ها را دانلود و اجرا می‌کند.
-- **FoundryLocalManager SDK** به طور خودکار راه‌اندازی سرویس و بارگذاری مدل‌ها را مدیریت می‌کند.
-- مدل‌ها برای استفاده‌های آینده به صورت محلی ذخیره می‌شوند.
-- چندین مدل می‌توانند دانلود شوند اما معمولاً یک مدل در یک زمان اجرا می‌شود.
-- سرویس به طور خودکار چرخه عمر مدل را مدیریت می‌کند.
+- `foundry run` مدل‌ها را بارگیری و اجرا می‌کند
+- **Foundry Local SDK 2.5.0** مدیر، سرویس وب اختیاری و مدل فهرست را راه‌اندازی می‌کند
+- مدل‌ها برای استفاده‌های بعدی به‌صورت محلی ذخیره می‌شوند
+- می‌توان چندین مدل را بارگیری کرد، اما معمولاً در هر زمان فقط یکی اجرا می‌شود
+- سرویس به‌طور خودکار چرخهٔ عمر مدل را مدیریت می‌کند
 
-### رویکرد SDK در مقابل CLI
+### روش‌های SDK در برابر CLI
 
-- **رویکرد CLI**: مدیریت دستی مدل‌ها با `foundry model run <model>`
-- **رویکرد SDK**: مدیریت خودکار سرویس و مدل‌ها با `FoundryLocalManager(alias)`
-- **توصیه**: از SDK برای برنامه‌ها استفاده کنید، از CLI برای آزمایش و کاوش.
+- **روش CLI**: مدیریت دستی مدل با استفاده از `foundry run <model>`
+- **روش SDK**: راه‌اندازی `FoundryLocalManager` با `Configuration`، سپس بارگیری/و بارگذاری یک مدل از فهرست
+- **پیشنهاد**: برای برنامه‌ها از SDK و برای آزمایش و بررسی از CLI استفاده کنید
 
-## مرجع دستورات رایج
+## مرجع فرمان‌های رایج
 
-### دستورات CLI ضروری
+### فرمان‌های ضروری CLI
 
 ```powershell
 # Installation & Setup
@@ -309,26 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
-### توصیه‌های مدل
+### مدل‌های پیشنهادی
 
-- **phi-4-mini**: بهترین مدل برای شروع - سریع، سبک، کیفیت خوب
-- **qwen2.5-0.5b**: سریع‌ترین استنتاج، حداقل استفاده از حافظه
-- **gpt-oss-20b**: پاسخ‌های با کیفیت بالاتر، نیازمند منابع بیشتر
-- **deepseek-coder-1.3b**: بهینه شده برای برنامه‌نویسی و وظایف کدنویسی
+- **qwen3-0.6b**: مدل آغازین کوچک با قابلیت اجرا روی CPU
+- **phi-4-mini**: مدل بزرگ‌تر با کاربرد عمومی
+- **qwen2.5-0.5b**: سریع‌ترین استنتاج، با کمترین میزان استفاده از حافظه
+- **gpt-oss-20b**: پاسخ‌های باکیفیت‌تر؛ به منابع بیشتری نیاز دارد
+- **qwen2.5-coder-0.5b**: بهینه‌شده برای برنامه‌نویسی و وظایف کدنویسی
 
-## رفع مشکلات
+## عیب‌یابی
 
-### "دستور Foundry پیدا نشد"
+### «فرمان Foundry پیدا نشد»
 
 **راه‌حل:**
 
@@ -338,105 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "مدل بارگذاری نشد"
+### «بارگیری مدل ناموفق بود»
 
 **راه‌حل:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "اتصال به localhost رد شد"
+### «اتصال به localhost رد شد»
 
 **راه‌حل:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## مراحل بعدی
 
-### اقدامات فوری بعدی
+### اقدام‌های بعدی فوری
 
-1. **آزمایش** مدل‌ها و درخواست‌های مختلف
-2. **تغییر** برنامه چت خود برای امتحان مدل‌های مختلف
-3. **ایجاد** درخواست‌های خود و آزمایش پاسخ‌ها
-4. **کاوش** جلسه ۲: ساخت برنامه‌های RAG
+1. **آزمایش کنید** مدل‌ها و اعلان‌های مختلف را
+2. **تغییر دهید** برنامهٔ گفت‌وگوی خود را تا مدل‌های مختلف را امتحان کنید
+3. **ایجاد کنید** اعلان‌های خودتان را و پاسخ‌ها را آزمایش کنید
+4. **بررسی کنید** جلسهٔ ۲: ساخت برنامه‌های RAG
 
 ### مسیر یادگیری پیشرفته
 
-1. **جلسه ۲**: ساخت راه‌حل‌های هوش مصنوعی با RAG (تولید تقویت‌شده با بازیابی)
-2. **جلسه ۳**: مقایسه مدل‌های متن‌باز مختلف
-3. **جلسه ۴**: کار با مدل‌های پیشرفته
-4. **جلسه ۵**: ساخت سیستم‌های هوش مصنوعی چندعاملی
+1. **جلسهٔ ۲**: ساخت راهکارهای هوش مصنوعی با RAG (تولید افزوده‌شده با بازیابی (Retrieval-Augmented Generation))
+2. **جلسهٔ ۳**: مقایسهٔ مدل‌های متن‌باز گوناگون
+3. **جلسهٔ ۴**: کار با مدل‌های پیشرفته و روز
+4. **جلسهٔ ۵**: ساخت سامانه‌های هوش مصنوعی چندعاملی
 
 ## متغیرهای محیطی (اختیاری)
 
-برای استفاده پیشرفته‌تر، می‌توانید این متغیرهای محیطی را تنظیم کنید:
+برای استفاده‌های پیشرفته‌تر، می‌توانید متغیرهای محیطی زیر را تنظیم کنید:
 
-| متغیر | هدف | مثال |
-|-------|------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | مدل پیش‌فرض برای استفاده | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | تغییر آدرس URL نقطه پایانی | `http://localhost:5273/v1` |
+| متغیر | کاربرد | نمونه |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | مدل پیش‌فرض مورد استفاده | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | بازنویسی نشانی نقطهٔ پایانی | `http://localhost:<port>/v1` |
 
-یک فایل `.env` در دایرکتوری پروژه خود ایجاد کنید:
+یک فایل `.env` در پوشهٔ پروژهٔ خود ایجاد کنید:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
 
-## منابع اضافی
+جایگزین کنید `<port>` با درگاهی که توسط `foundry server status`.
+
+## منابع بیشتر
 
 ### مستندات
 
 - [مرجع Foundry Local Python SDK](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
 - [راهنمای نصب Foundry Local](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
-- [کاتالوگ مدل‌ها](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
+- [فهرست مدل‌ها](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### کد نمونه
 
-- **نمونه پایتون جلسه ۰۱**: `Workshop/samples/session01/chat_bootstrap.py` - برنامه چت کامل با استریم
-- **دفترچه جلسه ۰۱**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - آموزش تعاملی  
-- [نمونه ۰۱ ماژول ۰۸](../Module08/samples/01/README.md) - شروع سریع چت REST
-- [نمونه ۰۲ ماژول ۰۸](../Module08/samples/02/README.md) - یکپارچه‌سازی SDK OpenAI
-- [نمونه ۰۳ ماژول ۰۸](../Module08/samples/03/README.md) - کشف و ارزیابی مدل‌ها
+- **نمونهٔ Python جلسهٔ ۰۱**: `Workshop/samples/session01/chat_bootstrap.py` - برنامهٔ کامل گفت‌وگو همراه با پاسخ‌دهی جریانی
+- **دفترچهٔ جلسهٔ ۰۱**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - آموزش تعاملی
+- [نمونهٔ ۰۱ ماژول ۰۸](../Module08/samples/01/README.md) - راه‌اندازی سریع گفت‌وگوی REST
+- [نمونهٔ ۰۲ ماژول ۰۸](../Module08/samples/02/README.md) - یکپارچه‌سازی OpenAI SDK
+- [نمونهٔ ۰۳ ماژول ۰۸](../Module08/samples/03/README.md) - کشف و ارزیابی عملکرد مدل‌ها
 
-### جامعه
+### انجمن
 
-- [بحث‌های GitHub Foundry Local](https://github.com/microsoft/Foundry-Local/discussions)
-- [جامعه Azure AI](https://techcommunity.microsoft.com/category/artificialintelligence)
+- [گفت‌وگوهای GitHub دربارهٔ Foundry Local](https://github.com/microsoft/Foundry-Local/discussions)
+- [انجمن Azure AI](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**مدت زمان جلسه**: ۳۰ دقیقه عملی + ۱۵ دقیقه پرسش و پاسخ  
-**سطح دشواری**: مبتدی  
-**پیش‌نیازها**: ویندوز ۱۱/macOS 11+، پایتون ۳.۱۰+، دسترسی ادمین
+**مدت جلسه**: ۳۰ دقیقه کار عملی + ۱۵ دقیقه پرسش‌وپاسخ
+**سطح دشواری**: مبتدی
+**پیش‌نیازها**: Windows 11/macOS 11 یا جدیدتر، Python 3.11 یا جدیدتر، دسترسی مدیر
 
-## سناریوی مثال کارگاه
+## سناریوی نمونهٔ کارگاه
 
-### زمینه واقعی
+### زمینهٔ دنیای واقعی
 
-**سناریو**: یک تیم IT سازمانی نیاز دارد استنتاج هوش مصنوعی روی دستگاه را برای پردازش بازخورد حساس کارکنان بدون ارسال داده‌ها به سرویس‌های خارجی ارزیابی کند.
+**سناریو**: یک تیم فناوری اطلاعات سازمانی باید استنتاج هوش مصنوعی روی دستگاه را برای پردازش بازخوردهای حساس کارکنان ارزیابی کند، بدون آنکه داده‌ها به سرویس‌های بیرونی فرستاده شوند.
 
-**هدف شما**: نشان دهید که مدل‌های هوش مصنوعی محلی می‌توانند پاسخ‌های با کیفیتی با تأخیر زیر یک ثانیه ارائه دهند و در عین حال حریم خصوصی داده‌ها را کاملاً حفظ کنند.
+**هدف شما**: نشان دهید که مدل‌های هوش مصنوعی محلی می‌توانند پاسخ‌های باکیفیتی با تأخیر کمتر از یک ثانیه ارائه دهند و در عین حال حریم خصوصی کامل داده‌ها را حفظ کنند.
 
-### درخواست‌های آزمایشی
+### اعلان‌های آزمایشی
 
-از این درخواست‌ها برای اعتبارسنجی تنظیمات خود استفاده کنید:
+برای اعتبارسنجی راه‌اندازی خود از این اعلان‌ها استفاده کنید:
 
 ```json
 [
@@ -448,16 +465,16 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 
 ### معیارهای موفقیت
 
-- ✅ همه درخواست‌ها در کمتر از ۲ ثانیه پاسخ داده شوند.
-- ✅ هیچ داده‌ای از دستگاه شما خارج نشود.
-- ✅ پاسخ‌ها مرتبط و مفید باشند.
-- ✅ برنامه چت شما به روانی کار کند.
+- ✅ همهٔ اعلان‌ها در کمتر از ۲ ثانیه پاسخ می‌گیرند
+- ✅ هیچ داده‌ای از دستگاه محلی شما خارج نمی‌شود
+- ✅ پاسخ‌ها مرتبط و مفید هستند
+- ✅ برنامهٔ گفت‌وگوی شما روان کار می‌کند
 
-این اعتبارسنجی تضمین می‌کند که تنظیمات Foundry Local شما برای کارگاه‌های پیشرفته در جلسات ۲ تا ۶ آماده است.
+این اعتبارسنجی اطمینان می‌دهد که راه‌اندازی Foundry Local شما برای کارگاه‌های پیشرفتهٔ جلسات ۲ تا ۶ آماده است.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

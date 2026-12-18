@@ -1,62 +1,58 @@
-# نمونه ۰۲: یکپارچه‌سازی SDK OpenAI
+# نمونه ۰۲: یکپارچه‌سازی OpenAI SDK
 
-نمایش یکپارچه‌سازی پیشرفته با SDK پایتون OpenAI، پشتیبانی از Foundry Local مایکروسافت و Azure OpenAI با پاسخ‌های استریم و مدیریت صحیح خطا.
+یکپارچه‌سازی پیشرفته با OpenAI Python SDK را نشان می‌دهد و از Microsoft Foundry Local و Azure OpenAI، پاسخ‌های جریانی و مدیریت درست خطا پشتیبانی می‌کند.
 
-## مرور کلی
+## نمای کلی
 
 این نمونه موارد زیر را نشان می‌دهد:
-- تغییر بدون مشکل بین Foundry Local و Azure OpenAI
-- تکمیل چت استریم برای تجربه بهتر کاربر
-- استفاده صحیح از SDK FoundryLocalManager
-- مدیریت خطاهای قوی و مکانیزم‌های جایگزین
-- الگوهای کدنویسی آماده برای تولید
+- جابه‌جایی یکپارچه بین Foundry Local و Azure OpenAI
+- تکمیل‌های گفت‌وگوی جریانی برای تجربه کاربری بهتر
+- استفادهٔ صحیح از SDK ‏FoundryLocalManager
+- مدیریت خطای مقاوم و سازوکارهای بازگشت به حالت جایگزین
+- الگوهای کدنویسی آمادهٔ محیط عملیاتی
+
+مسیر ابری Azure از API ‏Microsoft Foundry Models v1، نسخهٔ GA، استفاده می‌کند. مقدار
+نقطهٔ پایانی منبع را بدون مسیر تنظیم کنید؛ نمونه آن را اضافه می‌کند `/openai/v1/` و به
+نیازی ندارد `api-version` برای تنظیم.
 
 ## پیش‌نیازها
 
-- **Foundry Local**: نصب شده و در حال اجرا (برای استنتاج محلی)
-- **پایتون**: نسخه ۳.۸ یا بالاتر با SDK OpenAI
-- **Azure OpenAI**: نقطه پایانی معتبر و کلید API (برای استنتاج ابری)
+- **Foundry Local**: نصب‌شده (SDK مدل انتخاب‌شده را بارگیری می‌کند و می‌تواند سرویس HTTP اختیاری را راه‌اندازی کند)
+- **Python**: نسخه‌های 3.11 تا 3.13 به‌همراه پیش‌نیازهای مشترک Module08 و OpenAI SDK
+- **Azure OpenAI**: نقطهٔ پایانی و کلید API معتبر (برای استنتاج ابری)
 
 ## نصب
 
-۱. **راه‌اندازی محیط پایتون:**
+1. **راه‌اندازی محیط Python:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-۲. **نصب وابستگی‌ها:**
+2. **نصب وابستگی‌ها:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-۳. **شروع Foundry Local (برای حالت محلی):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **انتخاب یک مدل محلی (اختیاری):** تنظیم کنید `MODEL` روی یک نام مستعار از کاتالوگ؛ مقدار پیش‌فرض `qwen3-0.6b`.
 
+نمونهٔ جریانی زمانی هشدار می‌دهد که مدل متن قابل‌مشاهده‌ای برنگرداند یا به حد
+خروجی خود برسد. پاسخ موفق HTTP همیشه به معنی کامل بودن پاسخ نیست.
+برای مدل پیش‌فرض Qwen3 در Foundry Local، راهنمای شروع سریع، گزینهٔ مستندشدهٔ
+`/no_think` را اضافه می‌کند و از دست‌کم ۵۱۲ توکن خروجی استفاده می‌کند تا نمونهٔ کوتاه فرصت کافی داشته باشد
+تا متن قابل‌مشاهده تولید کند. ارائه‌دهندگان دیگر و نام‌های مستعار مدل، تنظیمات فعلی خود را حفظ می‌کنند.
 
 ## سناریوهای استفاده
 
 ### Foundry Local (پیش‌فرض)
 
-**گزینه ۱: استفاده از FoundryLocalManager (توصیه‌شده)**
+**گزینهٔ ۱: استفاده از FoundryLocalManager (پیشنهادی)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
-
-**گزینه ۲: پیکربندی دستی**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
-python samples\02\sdk_quickstart.py
-```
-
 
 ### Azure OpenAI
 
@@ -64,42 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
-
 ## معماری کد
 
-### الگوی کارخانه کلاینت
+### الگوی کارخانهٔ کلاینت
 
-این نمونه از الگوی کارخانه برای ایجاد کلاینت‌های مناسب استفاده می‌کند:
+این نمونه برای ایجاد کلاینت‌های مناسب از الگوی کارخانه استفاده می‌کند:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
+### پاسخ‌های جریانی
 
-### پاسخ‌های استریم
-
-این نمونه استریم را برای تولید پاسخ‌های بلادرنگ نشان می‌دهد:
+این نمونه، جریان‌دهی را برای تولید پاسخ در لحظه نشان می‌دهد:
 
 ```python
 stream = client.chat.completions.create(
@@ -113,111 +110,103 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-
 ## متغیرهای محیطی
 
 ### پیکربندی Foundry Local
 
-| متغیر | توضیحات | پیش‌فرض | ضروری |
-|-------|----------|---------|--------|
-| `MODEL` | نام مستعار مدل برای استفاده | `phi-4-mini` | خیر |
-| `BASE_URL` | نقطه پایانی Foundry Local | `http://localhost:8000` | خیر |
-| `API_KEY` | کلید API (اختیاری برای حالت محلی) | `""` | خیر |
+| متغیر | توضیحات | پیش‌فرض | الزامی |
+|----------|-------------|---------|----------|
+| `MODEL` | نام مستعار Foundry Local یا نام استقرار Azure | `qwen3-0.6b` | خیر |
 
 ### پیکربندی Azure OpenAI
 
-| متغیر | توضیحات | پیش‌فرض | ضروری |
-|-------|----------|---------|--------|
-| `AZURE_OPENAI_ENDPOINT` | نقطه پایانی منبع Azure OpenAI | - | بله |
-| `AZURE_OPENAI_API_KEY` | کلید API Azure OpenAI | - | بله |
-| `AZURE_OPENAI_API_VERSION` | نسخه API | `2024-08-01-preview` | خیر |
+| متغیر | توضیحات | پیش‌فرض | الزامی |
+|----------|-------------|---------|----------|
+| `AZURE_OPENAI_ENDPOINT` | نقطهٔ پایانی منبع Azure OpenAI | - | بله |
+| `AZURE_OPENAI_API_KEY` | کلید API ‏Azure OpenAI | - | بله |
 | `MODEL` | نام استقرار Azure | `your-deployment-name` | بله |
 
-## ویژگی‌های پیشرفته
+## قابلیت‌های پیشرفته
 
 ### کشف خودکار سرویس
 
-این نمونه به‌طور خودکار سرویس مناسب را بر اساس متغیرهای محیطی تشخیص می‌دهد:
+نمونه بر اساس متغیرهای محیطی، سرویس مناسب را به‌طور خودکار تشخیص می‌دهد:
 
-۱. **حالت Azure**: اگر `AZURE_OPENAI_ENDPOINT` و `AZURE_OPENAI_API_KEY` تنظیم شده باشند
-۲. **حالت SDK Foundry**: اگر SDK Foundry Local در دسترس باشد
-۳. **حالت دستی**: بازگشت به پیکربندی دستی
+1. **حالت Azure**: اگر `AZURE_OPENAI_ENDPOINT` و `AZURE_OPENAI_API_KEY` تنظیم شده باشند
+2. **Foundry Local**: اگر اعتبارنامه‌های Azure پیکربندی نشده باشند، به‌طور پیش‌فرض استفاده می‌شود
 
 ### مدیریت خطا
 
-- بازگشت بدون مشکل از SDK به پیکربندی دستی
-- پیام‌های خطای واضح برای رفع اشکال
+- پیام‌های خطای روشن برای عیب‌یابی
+- پیام‌های خطای روشن برای عیب‌یابی
 - مدیریت صحیح استثناها برای مشکلات شبکه
-- اعتبارسنجی متغیرهای محیطی ضروری
+- اعتبارسنجی متغیرهای محیطی الزامی
 
 ## ملاحظات عملکرد
 
-### مزایا و معایب محلی در مقابل ابری
+### موازنه‌های محلی در برابر ابری
 
 **مزایای Foundry Local:**
-- ✅ بدون هزینه API
-- ✅ حفظ حریم خصوصی داده‌ها (هیچ داده‌ای دستگاه را ترک نمی‌کند)
+- ✅ بدون هزینهٔ API
+- ✅ حریم خصوصی داده‌ها (هیچ داده‌ای از دستگاه خارج نمی‌شود)
 - ✅ تأخیر کم برای مدل‌های پشتیبانی‌شده
 - ✅ کارکرد آفلاین
 
 **مزایای Azure OpenAI:**
-- ✅ دسترسی به مدل‌های بزرگ جدید
+- ✅ دسترسی به جدیدترین مدل‌های بزرگ
 - ✅ توان عملیاتی بالاتر
 - ✅ بدون نیاز به محاسبات محلی
-- ✅ SLA در سطح سازمانی
+- ✅ توافق‌نامهٔ سطح خدمات (SLA) در سطح سازمانی
 
-## رفع اشکال
+## عیب‌یابی
 
 ### مشکلات رایج
 
-۱. **هشدار "امکان استفاده از SDK Foundry وجود ندارد":**
+1. **خطای واردکردن SDK:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-۲. **خطاهای احراز هویت Azure:**
+2. **خطاهای احراز هویت Azure:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
    # Should be: https://your-resource.openai.azure.com
    ```
 
-۳. **مدل در دسترس نیست:**
+3. **مدل در دسترس نیست:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-
-### بررسی سلامت
+### بررسی‌های سلامت
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
+## گام‌های بعدی
 
-## مراحل بعدی
+- **نمونهٔ ۰۳**: کشف و ارزیابی عملکرد مدل
+- **نمونهٔ ۰۴**: ساخت برنامهٔ RAG با Chainlit
+- **نمونهٔ ۰۵**: هماهنگ‌سازی چندعاملی
+- **نمونهٔ ۰۶**: مسیریابی مدل‌ها به‌عنوان ابزار
 
-- **نمونه ۰۳**: کشف مدل و ارزیابی عملکرد
-- **نمونه ۰۴**: ساخت یک برنامه Chainlit RAG
-- **نمونه ۰۵**: هماهنگی چند عامل
-- **نمونه ۰۶**: مسیریابی مدل‌ها به‌عنوان ابزار
-
-## منابع
+## مراجع
 
 - [مستندات Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
-- [مرجع SDK Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [مستندات SDK پایتون OpenAI](https://github.com/openai/openai-python)
-- [راهنمای تکمیل‌های استریم](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [چرخهٔ عمر API ‏Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [مرجع SDK ‏Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [مستندات OpenAI Python SDK](https://github.com/openai/openai-python)
+- [راهنمای تکمیل‌های جریانی](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

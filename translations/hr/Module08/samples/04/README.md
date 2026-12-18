@@ -1,24 +1,24 @@
-# Primjer 04: Produkcijske aplikacije za chat s Chainlitom
+# Uzorak 04: Produkcijske aplikacije za razgovor s Chainlitom
 
-Sveobuhvatan primjer koji prikazuje različite pristupe izradi produkcijski spremnih aplikacija za chat koristeći Microsoft Foundry Local, s modernim web sučeljima, streaming odgovorima i najnovijim tehnologijama preglednika.
+Opsežan uzorak koji prikazuje više pristupa izradi produkcijski spremnih aplikacija za razgovor pomoću Microsoft Foundry Local, s modernim web-sučeljima, odgovorima u streamingu i najsuvremenijim tehnologijama preglednika.
 
 ## Što je uključeno
 
-- **🚀 Chainlit Chat App** (`app.py`): Produkcijski spremna aplikacija za chat sa streamingom
-- **🌐 WebGPU Demo** (`webgpu-demo/`): AI inferencija u pregledniku s hardverskom akceleracijom
-- **🎨 Integracija Open WebUI** (`open-webui-guide.md`): Profesionalno sučelje slično ChatGPT-u
-- **📚 Edukativni Notebook** (`chainlit_app.ipynb`): Interaktivni edukativni materijali
+- **🚀 Aplikacija za razgovor Chainlit** (`app.py`): Produkcijski spremna aplikacija za razgovor s odgovorima u streamingu
+- **🌐 Demo WebGPU-a** (`webgpu-demo/`): Izvođenje AI-ja u pregledniku uz hardversko ubrzanje
+- **🎨 Integracija s Open WebUIjem** (`open-webui-guide.md`): Profesionalno sučelje nalik ChatGPT-u
+- **📚 Obrazovna bilježnica** (`chainlit_app.ipynb`): Interaktivni materijali za učenje
 
 ## Brzi početak
 
-### 1. Chainlit aplikacija za chat
+### 1. Aplikacija za razgovor Chainlit
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -26,7 +26,7 @@ chainlit run samples\04\app.py -w --port 8080
 
 Otvara se na: `http://localhost:8080`
 
-### 2. WebGPU demo u pregledniku
+### 2. Demo WebGPU-a u pregledniku
 
 ```cmd
 # Navigate to WebGPU demo
@@ -38,46 +38,47 @@ python -m http.server 5173
 
 Otvara se na: `http://localhost:5173`
 
-### 3. Postavljanje Open WebUI
+### 3. Postavljanje Open WebUIja
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 Otvara se na: `http://localhost:3000`
 
-## Obrasci arhitekture
+## Arhitekturni obrasci
 
-### Lokalno vs. Cloud matrica odluka
+### Matrica za odlučivanje između lokalnog i oblaka
 
 | Scenarij | Preporuka | Razlog |
-|----------|-----------|--------|
-| **Osjetljivi podaci** | 🏠 Lokalno (Foundry) | Podaci nikada ne napuštaju uređaj |
-| **Kompleksno zaključivanje** | ☁️ Cloud (Azure OpenAI) | Pristup većim modelima |
-| **Chat u stvarnom vremenu** | 🏠 Lokalno (Foundry) | Niža latencija, brži odgovori |
-| **Analiza dokumenata** | 🔄 Hibrid | Lokalno za ekstrakciju, cloud za analizu |
+|----------|----------------|--------|
+| **Podaci osjetljivi na privatnost** | 🏠 Lokalno (Foundry) | Podaci nikad ne napuštaju uređaj |
+| **Složeno zaključivanje** | ☁️ Oblak (Azure OpenAI) | Pristup većim modelima |
+| **Razgovor u stvarnom vremenu** | 🏠 Lokalno (Foundry) | Manja latencija, brži odgovori |
+| **Analiza dokumenata** | 🔄 Hibridno | Lokalno za izdvajanje, oblak za analizu |
 | **Generiranje koda** | 🏠 Lokalno (Foundry) | Privatnost + specijalizirani modeli |
-| **Istraživački zadaci** | ☁️ Cloud (Azure OpenAI) | Potrebna široka baza znanja |
+| **Istraživački zadaci** | ☁️ Oblak (Azure OpenAI) | Potrebna je široka baza znanja |
 
 ### Usporedba tehnologija
 
-| Tehnologija | Upotreba | Prednosti | Nedostaci |
-|-------------|----------|-----------|-----------|
-| **Chainlit** | Python developeri, brzo prototipiranje | Jednostavno postavljanje, podrška za streaming | Samo za Python |
-| **WebGPU** | Maksimalna privatnost, offline scenariji | Nativno za preglednik, bez potrebe za serverom | Ograničena veličina modela |
-| **Open WebUI** | Produkcijsko postavljanje, timovi | Profesionalno sučelje, upravljanje korisnicima | Zahtijeva Docker |
+| Tehnologija | Slučaj upotrebe | Prednosti | Nedostaci |
+|------------|----------|------|------|
+| **Chainlit** | Razvojni inženjeri u Pythonu, brza izrada prototipova | Jednostavno postavljanje, podrška za streaming | Samo Python |
+| **WebGPU** | Maksimalna privatnost, scenariji bez mreže | Izvorno podržano u pregledniku, poslužitelj nije potreban | Ograničena veličina modela |
+| **Open WebUI** | Produkcijska implementacija, timovi | Profesionalno sučelje, upravljanje korisnicima | Potreban je Docker |
 
 ## Preduvjeti
 
 - **Foundry Local**: Instaliran i pokrenut ([Preuzmi](https://aka.ms/foundry-local-installer))
-- **Python**: Verzija 3.10+ s virtualnim okruženjem
-- **Model**: Najmanje jedan učitan (`foundry model run phi-4-mini`)
-- **Preglednik**: Chrome/Edge s podrškom za WebGPU za demo
-- **Docker**: Za Open WebUI (opcionalno)
+- **Python**: 3.11 do 3.13 s virtualnim okruženjem
+- **Chainlit**: 2.12.0, instaliran iz `Module08/requirements.txt`
+- **Model**: Kompatibilan lokalni model, kao što je `qwen3-0.6b`
+- **Preglednik**: Chrome/Edge s podrškom za WebGPU za demo-verzije
+- **Docker**: Za Open WebUI (neobavezno)
 
 ## Instalacija i postavljanje
 
@@ -102,25 +103,25 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Primjeri aplikacija
 
-### Chainlit aplikacija za chat
+### Aplikacija za razgovor Chainlit
 
 **Značajke:**
-- 🚀 **Streaming u stvarnom vremenu**: Tokeni se prikazuju kako se generiraju
-- 🛡️ **Robusno rukovanje greškama**: Postupno degradiranje i oporavak
-- 🎨 **Moderni UI**: Profesionalno sučelje za chat odmah dostupno
+- 🚀 **Streaming u stvarnom vremenu**: Tokeni se prikazuju dok se generiraju
+- 🛡️ **Robusno rukovanje pogreškama**: Uredno smanjenje funkcionalnosti i oporavak
+- 🎨 **Moderno sučelje**: Profesionalno sučelje za razgovor odmah po instalaciji
 - 🔧 **Fleksibilna konfiguracija**: Varijable okruženja i automatsko otkrivanje
-- 📱 **Responzivni dizajn**: Radi na stolnim i mobilnim uređajima
+- 📱 **Responzivni dizajn**: Radi na stolnim računalima i mobilnim uređajima
 
 **Brzi početak:**
 ```cmd
@@ -132,19 +133,19 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU demo u pregledniku
+### Demo WebGPU-a u pregledniku
 
 **Značajke:**
-- 🌐 **AI nativan za preglednik**: Bez potrebe za serverom, radi potpuno u pregledniku
-- ⚡ **WebGPU akceleracija**: Hardverska akceleracija kad je dostupna
-- 🔒 **Maksimalna privatnost**: Podaci nikada ne napuštaju vaš uređaj
-- 🎯 **Bez instalacije**: Radi u bilo kojem kompatibilnom pregledniku
-- 🔄 **Postupno fallback**: Prebacuje se na CPU ako WebGPU nije dostupan
+- 🌐 **AI izvorno podržan u pregledniku**: Poslužitelj nije potreban, sve se izvodi u pregledniku
+- ⚡ **Ubrzanje WebGPU-om**: Hardversko ubrzanje kada je dostupno
+- 🔒 **Maksimalna privatnost**: Podaci nikad ne napuštaju vaš uređaj
+- 🎯 **Bez instalacije**: Radi u svakom kompatibilnom pregledniku
+- 🔄 **Uredno prebacivanje na rezervnu opciju**: Prelazi na CPU ako WebGPU nije dostupan
 
 **Pokretanje:**
 ```cmd
@@ -153,19 +154,19 @@ python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Integracija Open WebUI
+### Integracija s Open WebUIjem
 
 **Značajke:**
-- 🎨 **Sučelje slično ChatGPT-u**: Profesionalno, poznato UI
+- 🎨 **Sučelje nalik ChatGPT-u**: Profesionalno, poznato sučelje
 - 👥 **Podrška za više korisnika**: Korisnički računi i povijest razgovora
-- 📁 **Obrada datoteka**: Učitavanje i analiza dokumenata
-- 🔄 **Prebacivanje modela**: Jednostavno prebacivanje između različitih modela
-- 🐳 **Docker postavljanje**: Produkcijski spremno postavljanje u kontejnerima
+- 📁 **Obrada datoteka**: Prenesite i analizirajte dokumente
+- 🔄 **Promjena modela**: Jednostavno prebacivanje između različitih modela
+- 🐳 **Implementacija putem Dockera**: Produkcijski spremno okruženje u kontejneru
 
 **Brzo postavljanje:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -175,28 +176,28 @@ docker run -d --name open-webui -p 3000:8080 \
 ### Varijable okruženja
 
 | Varijabla | Opis | Zadano | Primjer |
-|-----------|------|--------|---------|
-| `MODEL` | Alias modela za korištenje | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Endpoint za Foundry Local | Automatski otkriven | `http://localhost:51211` |
-| `API_KEY` | API ključ (opcionalno za lokalno) | `""` | `your-api-key` |
+|----------|-------------|---------|----------|
+| `MODEL` | Pseudonim modela koji će se upotrebljavati | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Krajnja točka Foundry Local | Automatski otkriveno | `http://localhost:<port>` |
+| `API_KEY` | API ključ (neobavezno za lokalnu upotrebu) | `""` | `your-api-key` |
 
 ## Rješavanje problema
 
-### Uobičajeni problemi
+### Česti problemi
 
-**Chainlit aplikacija:**
+**Aplikacija Chainlit:**
 
 1. **Usluga nije dostupna:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Sukobi portova:**
+2. **Sukobi priključaka:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -215,7 +216,7 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**WebGPU demo:**
+**Demo WebGPU-a:**
 
 1. **WebGPU nije podržan:**
    - Ažurirajte na Chrome/Edge 113+
@@ -223,14 +224,14 @@ docker run -d --name open-webui -p 3000:8080 \
    - Provjerite status GPU-a: `chrome://gpu`
    - Demo će se automatski prebaciti na CPU
 
-2. **Greške pri učitavanju modela:**
+2. **Pogreške pri učitavanju modela:**
    - Provjerite internetsku vezu za preuzimanje modela
-   - Provjerite konzolu preglednika za CORS greške
-   - Provjerite da li koristite HTTP (ne file://)
+   - Provjerite ima li u konzoli preglednika pogrešaka CORS
+   - Provjerite poslužujete li putem HTTP-a (ne putem file://)
 
 **Open WebUI:**
 
-1. **Veza odbijena:**
+1. **Veza je odbijena:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -245,20 +246,20 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Modeli se ne prikazuju:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Lista za validaciju
+### Kontrolni popis za provjeru
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,31 +272,31 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Napredno korištenje
+## Napredna upotreba
 
 ### Optimizacija performansi
 
 **Chainlit:**
-- Koristite streaming za bolju percepciju performansi
-- Implementirajte pooling veza za visoku konkurentnost
-- Keširajte odgovore modela za ponovljene upite
-- Pratite korištenje memorije s velikim povijestima razgovora
+- Upotrebljavajte streaming za bolji dojam odziva
+- Implementirajte udruživanje veza za visoku istodobnost
+- Predmemorirajte odgovore modela za ponovljene upite
+- Pratite upotrebu memorije uz duge povijesti razgovora
 
 **WebGPU:**
-- Koristite WebGPU za maksimalnu privatnost i brzinu
+- Upotrebljavajte WebGPU za maksimalnu privatnost i brzinu
 - Implementirajte kvantizaciju modela za manje modele
-- Koristite Web Workers za obradu u pozadini
-- Keširajte kompajlirane modele u pohrani preglednika
+- Upotrebljavajte Web Workere za pozadinsku obradu
+- Predmemorirajte kompajlirane modele u pohrani preglednika
 
 **Open WebUI:**
-- Koristite trajne volumene za povijest razgovora
-- Konfigurirajte ograničenja resursa za Docker kontejner
-- Implementirajte strategije za backup korisničkih podataka
-- Postavite reverse proxy za SSL terminaciju
+- Upotrebljavajte trajne sveske za povijest razgovora
+- Konfigurirajte ograničenja resursa za Dockerov kontejner
+- Implementirajte strategije sigurnosnog kopiranja korisničkih podataka
+- Postavite obrnuti proxy za završetak SSL-a
 
 ### Obrasci integracije
 
-**Hibrid lokalno/cloud:**
+**Hibridno lokalno/u oblaku:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Multimodalni pipeline:**
+**Višemodalni cjevovod:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -324,42 +325,44 @@ async def analyze_document(file_path: str):
     return summary
 ```
 
-## Produkcijsko postavljanje
+## Produkcijska implementacija
 
-### Sigurnosni aspekti
+### Sigurnosna razmatranja
 
-- **API ključevi**: Koristite varijable okruženja, nikada ih ne hardkodirajte
-- **Mreža**: Koristite HTTPS u produkciji, razmotrite VPN za timski pristup
+- **API ključevi**: Upotrebljavajte varijable okruženja, nikad ih nemojte izravno zapisivati u kod
+- **Mreža**: U produkciji upotrebljavajte HTTPS; za timski pristup razmotrite VPN
 - **Kontrola pristupa**: Implementirajte autentifikaciju za Open WebUI
-- **Privatnost podataka**: Provjerite koji podaci ostaju lokalni, a koji idu u cloud
+- **Privatnost podataka**: Provjerite koji podaci ostaju lokalno, a koji se šalju u oblak
 - **Ažuriranja**: Redovito ažurirajte Foundry Local i kontejnere
 
-### Praćenje i održavanje
+### Nadzor i održavanje
 
-- **Provjere zdravlja**: Implementirajte praćenje endpointa
-- **Logovi**: Centralizirajte logove svih komponenti
-- **Metrički podaci**: Pratite vrijeme odgovora, stopu grešaka, korištenje resursa
-- **Backup**: Redovito izrađujte backup podataka razgovora i konfiguracija
+- **Provjere ispravnosti**: Implementirajte nadzor krajnjih točaka
+- **Zapisivanje događaja**: Centralizirajte zapisnike iz svih komponenti
+- **Metrički podaci**: Pratite vrijeme odgovora, stopu pogrešaka i upotrebu resursa
+- **Sigurnosno kopiranje**: Redovito sigurnosno kopirajte podatke razgovora i konfiguracije
 
 ## Reference i resursi
 
 ### Dokumentacija
-- [Chainlit Dokumentacija](https://docs.chainlit.io/) - Kompletan vodič za framework
-- [Foundry Local Dokumentacija](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Službeni Microsoft dokumenti
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - Integracija WebGPU-a
-- [Open WebUI Dokumentacija](https://docs.openwebui.com/) - Napredna konfiguracija
+- [Dokumentacija za Chainlit](https://docs.chainlit.io/) - Potpuni vodič za okvir
+- [Dokumentacija za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Službena Microsoftova dokumentacija
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - Integracija s WebGPU-om
+- [Dokumentacija za Open WebUI](https://docs.openwebui.com/) - Napredna konfiguracija
 
-### Primjeri datoteka
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Produkcijska Chainlit aplikacija
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Edukativni notebook
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - AI inferencija u pregledniku
-- [`open-webui-guide.md`](./open-webui-guide.md) - Kompletno postavljanje Open WebUI-a
+### Datoteke uzorka
+- [`app.py`](../../../../../Module08/samples/04/app.py) - Produkcijska aplikacija Chainlit
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Obrazovna bilježnica
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Izvođenje AI-ja u pregledniku
+- [`open-webui-guide.md`](./open-webui-guide.md) - Potpuno postavljanje Open WebUIja
 
-### Povezani primjeri
-- [Dokumentacija za sesiju 4](../../04.CuttingEdgeModels.md) - Kompletan vodič za sesiju
-- [Primjeri Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - Službeni primjeri
+### Povezani uzorci
+- [Dokumentacija za sesiju 4](../../04.CuttingEdgeModels.md) - Potpuni vodič za sesiju
+- [Uzorci za Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - Službeni uzorci
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

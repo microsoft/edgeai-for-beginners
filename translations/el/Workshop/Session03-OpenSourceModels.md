@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Όταν κάνετε benchmarking από macOS σε υπηρεσία host Windows, ορίστε:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Ροή Επίδειξης (30 λεπτά)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Εκτέλεση & Γρήγορη Δοκιμή (5 λεπτά)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Σενάριο Benchmark (8 λεπτά)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Σύγκριση Απόδοσης (5 λεπτά)
 
 Συζητήστε τα trade-offs: χρόνος φόρτωσης, αποτύπωμα μνήμης (παρατηρήστε το Task Manager / `nvidia-smi` / παρακολούθηση πόρων OS), ποιότητα εξόδου έναντι ταχύτητας. Χρησιμοποιήστε το Python benchmark script (Συνεδρία 3) για καθυστέρηση & ρυθμό επεξεργασίας; επαναλάβετε μετά την ενεργοποίηση της επιτάχυνσης GPU.
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Όλα τα μοντέλα-στόχοι πρέπει να εμφανίζονται και να ανταποκρίνονται σε ένα αίτημα συνομιλίας δοκιμής.
@@ -179,11 +175,9 @@ curl http://localhost:5273/v1/models
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Ομάδα πλατφόρμας edge που επιλέγει το προεπιλεγμένο SLM για ενσωματωμένο εργαλείο περίληψης | Δημιουργία σύγκρισης καθυστέρησης + p95 + tokens/sec μεταξύ υποψήφιων μοντέλων | Ενσωματωμένη μεταβλητή `PROMPT` + λίστα περιβάλλοντος `BENCH_MODELS` |
 
 ### Αφήγηση Σεναρίου
-
 Η ομάδα μηχανικών προϊόντων πρέπει να επιλέξει ένα προεπιλεγμένο ελαφρύ μοντέλο περίληψης για μια offline λειτουργία σημειώσεων συναντήσεων. Εκτελούν ελεγχόμενα ντετερμινιστικά benchmarks (temperature=0) σε ένα σταθερό σετ ερωτήσεων (δείτε το παράδειγμα παρακάτω) και συλλέγουν μετρήσεις καθυστέρησης + ρυθμού επεξεργασίας με και χωρίς επιτάχυνση GPU.
 
 ### Παράδειγμα JSON Σετ Ερωτήσεων (επεκτάσιμο)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Αντιμετώπιση Προβλημάτων
 
 | Πρόβλημα | Αιτία | Λύση |
-|----------|-------|------|
-| OOM στο mistral-7b | Ανεπαρκής RAM/GPU | Σταματήστε άλλα μοντέλα; δοκιμάστε μικρότερη παραλλαγή |
-| Αργή πρώτη απόκριση | Ψυχρή φόρτωση | Διατηρήστε ζεστό με περιοδική ελαφριά ερώτηση |
-| Καθυστέρηση λήψης | Αστάθεια δικτύου | Επαναλάβετε; προφορτώστε εκτός αιχμής |
+|-------|-------|-----|
+| OOM στο mistral-7b-v0.2 | Ανεπαρκής μνήμη RAM/GPU | Διακόψτε άλλα μοντέλα· δοκιμάστε μικρότερη έκδοση |
+| Αργή πρώτη απόκριση | Ψυχρή φόρτωση | Διατηρήστε το ενεργό με ένα περιοδικό ελαφρύ prompt |
+| Η λήψη κολλάει | Αστάθεια δικτύου | Δοκιμάστε ξανά· προφορτώστε το εκτός ωρών αιχμής |
 
 ## Αναφορές
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Παράδειγμα Ντετερμινιστικού Σετ Ερωτήσεων
 
 ```json
@@ -280,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Αποποίηση ευθύνης**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

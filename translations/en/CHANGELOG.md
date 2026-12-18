@@ -1,33 +1,62 @@
 # Changelog
 
-All significant updates to EdgeAI for Beginners are documented here. This project uses date-based entries and follows the Keep a Changelog format (Added, Changed, Fixed, Removed, Docs, Moved).
+All notable changes to EdgeAI for Beginners are documented here. This project uses date-based entries and the Keep a Changelog style (Added, Changed, Fixed, Removed, Docs, Moved).
+
+## 2026-12-13
+
+### Changed
+- Migrated Azure cloud examples from the dated `2024-08-01-preview` endpoint to the generally available Microsoft Foundry Models v1 API at `/openai/v1/`.
+- Updated the Python OpenAI SDK minimum to 3.68.0 across course requirements and install examples.
+- Documented that Foundry Local is a GA product while its current Python SDK package remains Alpha on PyPI and its CLI remains Preview; the course keeps the latest Python package pin because no GA Python SDK release is verified.
+- Updated Workshop dependency pins to the newest releases that support the course's Python 3.11 minimum: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, and Rich 15.0.0. NumPy 2.5 and scikit-learn 1.10 require Python 3.12.
+- Updated the Module08 `requests` pin to 2.34.2.
+- Migrated the Workshop Session 2 RAGAS sample and notebook from the deprecated `ragas.metrics` instances and `evaluate()` call to `ragas.metrics.collections` with `llm_factory`.
+- Updated Module08 sample 10's LangChain and Semantic Kernel examples to LangChain 1.x `create_agent` and Semantic Kernel's `async_client` and keyword `kernel.invoke` arguments, and raised the matching requirement minimums.
+
+### Removed
+- Removed the deprecated `asyncio` PyPI backport from Module08 samples 09 and 10; `asyncio` ships with Python.
+- Removed the unused `langchain-community` dependency from Module08 sample 10.
+
+## 2026-12-12
+
+### Changed
+- Updated Foundry Local CLI examples to use current `foundry run`, `foundry server`, and model/cache commands.
+- Clarified that Foundry Local assigns a dynamic port and that samples should use the endpoint shown by `foundry server status`.
+- Removed unsupported aggregate course-duration and Phi Silica performance claims.
+- Updated Gemma and Qwen guidance to distinguish available model weights from license terms and to reference current model cards.
+
+### Fixed
+- Corrected Workshop validation-script import matching and a Python syntax error.
+- Updated the Workshop smoke runner to invoke samples as modules and use current Foundry Local status commands.
+- Corrected the Markdown CLI linter to allow supported `foundry model info`, `download`, and `unload` commands; restored their English examples and added regression tests.
+- Updated the Module08 chat sample's Chainlit dependency to a current patched release.
 
 ## 2025-10-30
 
 ### Added - Module06 AI Agents Comprehensive Enhancement
 - **Microsoft Agent Framework Integration** (`Module06/01.IntroduceAgent.md`):
-  - Complete section on Microsoft Agent Framework for developing production-ready agents
+  - Complete section on Microsoft Agent Framework for production-ready agent development
   - Detailed integration patterns with Foundry Local for edge deployment
-  - Multi-agent orchestration examples using specialized SLM models
-  - Enterprise deployment strategies with resource management and monitoring
+  - Multi-agent orchestration examples with specialized SLM models
+  - Enterprise deployment patterns with resource management and monitoring
   - Security and compliance features for edge agent systems
   - Real-world implementation examples (retail, healthcare, customer service)
 
 - **Production SLM Agent Deployment Strategies**:
-  - **Foundry Local**: Full enterprise-grade edge AI runtime documentation, including installation, configuration, and production patterns
-  - **Ollama**: Enhanced community-focused deployment with detailed monitoring and model management
+  - **Foundry Local**: Complete enterprise-grade edge AI runtime documentation with installation, configuration, and production patterns
+  - **Ollama**: Enhanced community-focused deployment with comprehensive monitoring and model management
   - **VLLM**: High-performance inference engine with advanced optimization techniques and enterprise features
   - Production deployment checklists and comparison tables for all three platforms
 
 - **Edge-Optimized SLM Frameworks Enhancement**:
-  - **ONNX Runtime**: New detailed section for cross-platform SLM agent deployment
+  - **ONNX Runtime**: New comprehensive section for cross-platform SLM agent deployment
   - Universal deployment patterns across Windows, Linux, macOS, iOS, and Android
   - Hardware acceleration options (CPU, GPU, NPU) with automatic detection
   - Production-ready features and agent-specific optimizations
-  - Complete implementation examples integrated with Microsoft Agent Framework
+  - Complete implementation examples with Microsoft Agent Framework integration
 
 - **References and Further Reading**:
-  - Extensive resource library with over 100 authoritative sources
+  - Comprehensive resource library with 100+ authoritative sources
   - Core research papers on AI agents and Small Language Models
   - Official documentation for all major frameworks and tools
   - Industry reports, market analysis, and technical benchmarks
@@ -35,21 +64,21 @@ All significant updates to EdgeAI for Beginners are documented here. This projec
   - Standards, specifications, and compliance frameworks
 
 ### Changed - Module06 Content Modernization
-- **Enhanced Learning Objectives**: Added mastery of Microsoft Agent Framework and edge deployment capabilities
-- **Production Focus**: Shifted from conceptual guidance to implementation-ready examples
-- **Code Examples**: Updated all examples to reflect modern SDK patterns and best practices
+- **Enhanced Learning Objectives**: Added Microsoft Agent Framework mastery and edge deployment capabilities
+- **Production Focus**: Shifted from conceptual to implementation-ready guidance with production examples
+- **Code Examples**: Updated all examples to use modern SDK patterns and best practices
 - **Architecture Patterns**: Added hierarchical agent architectures and edge-to-cloud coordination
-- **Performance Optimization**: Improved with resource management and auto-scaling recommendations
+- **Performance Optimization**: Enhanced with resource management and auto-scaling recommendations
 
 ### Docs - Module06 Structure Enhancement
-- **Comprehensive Agent Framework Coverage**: From foundational concepts to enterprise deployment
+- **Comprehensive Agent Framework Coverage**: From basic concepts to enterprise deployment
 - **Production Deployment Strategies**: Complete guides for Foundry Local, Ollama, and VLLM
 - **Cross-Platform Optimization**: Added ONNX Runtime for universal deployment
 - **Resource Library**: Extensive references for continued learning and implementation
 
 ### Added - Module06 Model Context Protocol (MCP) Documentation Update
 - **MCP Introduction Modernization** (`Module06/03.IntroduceMCP.md`):
-  - Updated with the latest MCP specifications from modelcontextprotocol.io (2025-06-18 version)
+  - Updated with latest MCP specifications from modelcontextprotocol.io (2025-06-18 version)
   - Added official USB-C analogy for standardized AI application connections
   - Updated architecture section with official two-layer design (Data Layer + Transport Layer)
   - Enhanced core primitives documentation with server primitives (Tools, Resources, Prompts) and client primitives (Sampling, Elicitation, Logging)
@@ -59,6 +88,7 @@ All significant updates to EdgeAI for Beginners are documented here. This projec
   - Official MCP documentation and specifications (modelcontextprotocol.io)
   - Development resources including MCP Inspector and reference implementations
   - Technical standards (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
+
 
 ### Added - Module04 Qualcomm QNN Integration
 - **New Section 7: Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
@@ -73,7 +103,7 @@ All significant updates to EdgeAI for Beginners are documented here. This projec
   - Comprehensive troubleshooting section and community resources
 
 - **Enhanced Module04 structure**:
-  - Updated README.md to include 7 progressive sections (previously 6)
+  - Updated README.md to include 7 progressive sections (was 6)
   - Added Qualcomm QNN to performance benchmarks table (5-15x speed improvement, 50-80% memory reduction)
   - Comprehensive learning outcomes for mobile AI deployment and power optimization
 
@@ -85,8 +115,8 @@ All significant updates to EdgeAI for Beginners are documented here. This projec
   - Enhanced with performance benchmarks and integration guidance
 
 - **Section reordering in Module04**:
-  - Apple MLX moved to Section 5 (previously Section 6)
-  - Workflow Synthesis moved to Section 6 (previously Section 7)  
+  - Apple MLX moved to Section 5 (was Section 6)
+  - Workflow Synthesis moved to Section 6 (was Section 7)  
   - Qualcomm QNN positioned as Section 7 (specialized mobile/edge focus)
   - Updated all file references and navigation links accordingly
 
@@ -100,7 +130,7 @@ All significant updates to EdgeAI for Beginners are documented here. This projec
 
 ### Docs - Comprehensive Guide Updates
 - **Module04 README.md complete restructure**:
-  - Added Qualcomm QNN as a major optimization framework alongside OpenVINO, Olive, MLX
+  - Added Qualcomm QNN as major optimization framework alongside OpenVINO, Olive, MLX
   - Updated chapter learning outcomes to include mobile AI deployment and power optimization
   - Enhanced performance comparison table with QNN metrics and mobile/edge use cases
   - Maintained logical progression from enterprise solutions to platform-specific optimizations
@@ -309,5 +339,7 @@ All significant updates to EdgeAI for Beginners are documented here. This projec
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

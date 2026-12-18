@@ -1,134 +1,134 @@
-# कार्यशाला नोटबुकहरू - छिटो सुरु गर्ने मार्गदर्शन
+# कार्यशाला नोटबुकहरू - द्रुत सुरुवात मार्गदर्शिका
 
-## सामग्री तालिका
+## विषयसूची
 
-- [पूर्वापेक्षाहरू](../../../../Workshop/notebooks)
-- [प्रारम्भिक सेटअप](../../../../Workshop/notebooks)
-- [सत्र ०४: मोडेल तुलना](../../../../Workshop/notebooks)
-- [सत्र ०५: बहु-एजेन्ट समन्वयकर्ता](../../../../Workshop/notebooks)
-- [सत्र ०६: उद्देश्य-आधारित मोडेल रुटिङ](../../../../Workshop/notebooks)
-- [पर्यावरण चरहरू](../../../../Workshop/notebooks)
-- [सामान्य आदेशहरू](../../../../Workshop/notebooks)
+- [पूर्वापेक्षाहरू](#prerequisites)
+- [प्रारम्भिक सेटअप](#initial-setup)
+- [सत्र 04: मोडेलहरूको तुलना](#session-04-model-comparison)
+- [सत्र 05: बहु-एजेन्ट संयोजक](#session-05-multi-agent-orchestrator)
+- [सत्र 06: अभिप्रायमा आधारित मोडेल राउटिङ](#session-06-intent-based-model-routing)
+- [वातावरणीय चरहरू](#environment-variables)
+- [सामान्य आदेशहरू](#common-commands)
 
 ---
 
 ## पूर्वापेक्षाहरू
 
-### १. फाउन्ड्री लोकल स्थापना गर्नुहोस्
+### 1. Foundry Local स्थापना गर्नुहोस्
 
-**विन्डोज:**
+**Windows:**
 ```bash
 winget install Microsoft.FoundryLocal
 ```
 
-**म्याकओएस:**
+**macOS:**
 ```bash
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**स्थापना प्रमाणित गर्नुहोस्:**
+**स्थापना प्रमाणीकरण गर्नुहोस्:**
 ```bash
 foundry --version
 ```
 
-### २. पाइथन निर्भरता स्थापना गर्नुहोस्
+### 2. Python निर्भरताहरू स्थापना गर्नुहोस्
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-वा व्यक्तिगत रूपमा स्थापना गर्नुहोस्:
+वा छुट्टाछुट्टै स्थापना गर्नुहोस्:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
 ## प्रारम्भिक सेटअप
 
-### फाउन्ड्री लोकल सेवा सुरु गर्नुहोस्
+### Foundry Local सेवा सुरु गर्नुहोस्
 
-**कुनै पनि नोटबुक चलाउनु अघि आवश्यक:**
+**कुनै पनि नोटबुक चलाउनुअघि आवश्यक:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 अपेक्षित आउटपुट:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### मोडेलहरू डाउनलोड र लोड गर्नुहोस्
+### मोडेलहरू डाउनलोड गरी लोड गर्नुहोस्
 
-नोटबुकहरूले यी मोडेलहरूलाई डिफल्ट रूपमा प्रयोग गर्छन्:
+नोटबुकहरूले पूर्वनिर्धारित रूपमा यी मोडेलहरू प्रयोग गर्छन्:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### सेटअप प्रमाणित गर्नुहोस्
+### सेटअप प्रमाणीकरण गर्नुहोस्
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## सत्र ०४: मोडेल तुलना
+## सत्र 04: मोडेलहरूको तुलना
 
 ### उद्देश्य
-साना भाषा मोडेल (SLM) र ठूला भाषा मोडेल (LLM) बीचको प्रदर्शन तुलना गर्नुहोस्।
+साना भाषा मोडेलहरू (SLM) र ठूला भाषा मोडेलहरू (LLM).
 
-### छिटो सेटअप
+### द्रुत सेटअप
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### नोटबुक चलाउने
+### नोटबुक चलाउने तरिका
 
 1. **खोल्नुहोस्** `session04_model_compare.ipynb` VS Code वा Jupyter मा
-2. **कर्नेल पुनः सुरु गर्नुहोस्** (कर्नेल → कर्नेल पुनः सुरु गर्नुहोस्)
-3. **सबै सेलहरू क्रम अनुसार चलाउनुहोस्**
+2. **कर्नेल पुनः सुरु गर्नुहोस्** (Kernel → Restart Kernel)
+3. **सबै सेलहरू चलाउनुहोस्** क्रमअनुसार
 
 ### मुख्य कन्फिगरेसन
 
-**डिफल्ट मोडेलहरू:**
+**पूर्वनिर्धारित मोडेलहरू:**
 - **SLM:** `phi-4-mini` (~4GB RAM, छिटो)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, मेमोरी-अप्टिमाइज्ड)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, मेमोरीका लागि अनुकूलित)
 
-**पर्यावरण चरहरू (वैकल्पिक):**
+**वातावरणीय चरहरू (वैकल्पिक):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### अपेक्षित आउटपुट
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,7 +148,7 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### अनुकूलन
 
-**विभिन्न मोडेलहरू प्रयोग गर्नुहोस्:**
+**फरक मोडेलहरू प्रयोग गर्नुहोस्:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
@@ -159,59 +159,59 @@ os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### मान्यकरण चेकलिस्ट
+### प्रमाणीकरण जाँचसूची
 
-- [ ] सेल १२ सही मोडेलहरू देखाउँछ (phi-4-mini, qwen2.5-3b)
-- [ ] सेल १२ सही अन्त बिन्दु देखाउँछ (पोर्ट 59959)
-- [ ] सेल १६ डायग्नोस्टिक पास हुन्छ (✅ सेवा चलिरहेको छ)
-- [ ] सेल २० प्रि-फ्लाइट चेक पास हुन्छ (दुबै मोडेल ठीक छन्)
-- [ ] सेल २२ तुलना पूरा हुन्छ विलम्ब मानहरूसँग
-- [ ] सेल २४ मान्यकरण देखाउँछ 🎉 सबै चेक पास भयो!
+- [ ] Cell 12 ले सही मोडेलहरू देखाउँछ (phi-4-mini, qwen2.5-1.5b)
+- [ ] Cell 12 ले सही endpoint देखाउँछ (port <port>)
+- [ ] Cell 16 को निदान सफल हुन्छ (✅ सेवा चलिरहेको छ)
+- [ ] Cell 20 को प्रारम्भिक जाँच सफल हुन्छ (दुवै मोडेल ठीक छन्)
+- [ ] Cell 22 को तुलना latency मानहरूसहित पूरा हुन्छ
+- [ ] Cell 24 को प्रमाणीकरणमा 🎉 सबै जाँचहरू सफल भएको देखिन्छ!
 
 ### समय अनुमान
-- **पहिलो रन:** ५-१० मिनेट (मोडेल डाउनलोड सहित)
-- **पछिल्ला रनहरू:** १-२ मिनेट
+- **पहिलो पटक चलाउँदा:** 5-10 मिनेट (मोडेल डाउनलोड गर्ने समयसहित)
+- **त्यसपछिका पटकहरू:** 1-2 मिनेट
 
 ---
 
-## सत्र ०५: बहु-एजेन्ट समन्वयकर्ता
+## सत्र 05: बहु-एजेन्ट संयोजक
 
 ### उद्देश्य
-फाउन्ड्री लोकल SDK प्रयोग गरेर बहु-एजेन्ट सहयोग प्रदर्शन गर्नुहोस् - एजेन्टहरूले परिष्कृत आउटपुट उत्पादन गर्न सँगै काम गर्छन्।
+Foundry Local SDK प्रयोग गरेर बहु-एजेन्ट सहकार्य प्रदर्शन गर्नुहोस्—एजेन्टहरूले मिलेर परिष्कृत आउटपुट तयार गर्छन्।
 
-### छिटो सेटअप
+### द्रुत सेटअप
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### नोटबुक चलाउने
+### नोटबुक चलाउने तरिका
 
 1. **खोल्नुहोस्** `session05_agents_orchestrator.ipynb`
 2. **कर्नेल पुनः सुरु गर्नुहोस्**
-3. **सबै सेलहरू क्रम अनुसार चलाउनुहोस्**
+3. **सबै सेलहरू चलाउनुहोस्** क्रमअनुसार
 
 ### मुख्य कन्फिगरेसन
 
-**डिफल्ट सेटअप (दुबै एजेन्टहरूको लागि समान मोडेल):**
+**पूर्वनिर्धारित सेटअप (दुवै एजेन्टका लागि एउटै मोडेल):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**उन्नत सेटअप (विभिन्न मोडेलहरू):**
+**उन्नत सेटअप (फरक मोडेलहरू):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
 os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # High quality for editing
 ```
 
-### वास्तुकला
+### आर्किटेक्चर
 
 ```
 User Question
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -271,44 +271,44 @@ for q in test_questions:
 ```
 
 ### समय अनुमान
-- **पहिलो रन:** ३-५ मिनेट
-- **पछिल्ला रनहरू:** प्रति प्रश्न १-२ मिनेट
+- **पहिलो पटक चलाउँदा:** 3-5 मिनेट
+- **त्यसपछिका पटकहरू:** प्रति प्रश्न 1-2 मिनेट
 
 ---
 
-## सत्र ०६: उद्देश्य-आधारित मोडेल रुटिङ
+## सत्र 06: अभिप्रायमा आधारित मोडेल राउटिङ
 
 ### उद्देश्य
-पत्ता लागेको उद्देश्यको आधारमा प्रम्प्टहरूलाई विशेष मोडेलहरूमा बुद्धिमानीपूर्वक रुट गर्नुहोस्।
+पहिचान गरिएको अभिप्रायका आधारमा प्रम्प्टहरूलाई विशेषीकृत मोडेलहरूतर्फ बुद्धिमानीपूर्वक राउट गर्नुहोस्।
 
-### छिटो सेटअप
+### द्रुत सेटअप
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**नोट:** सत्र ०६ CPU मोडेलहरूमा डिफल्ट हुन्छ अधिकतम अनुकूलताका लागि।
+**ध्यान दिनुहोस्:** अधिकतम अनुकूलताका लागि सत्र 06 मा पूर्वनिर्धारित रूपमा CPU मोडेलहरू प्रयोग हुन्छन्।
 
-### नोटबुक चलाउने
+### नोटबुक चलाउने तरिका
 
 1. **खोल्नुहोस्** `session06_models_router.ipynb`
 2. **कर्नेल पुनः सुरु गर्नुहोस्**
-3. **सबै सेलहरू क्रम अनुसार चलाउनुहोस्**
+3. **सबै सेलहरू चलाउनुहोस्** क्रमअनुसार
 
 ### मुख्य कन्फिगरेसन
 
-**डिफल्ट क्याटलग (CPU मोडेलहरू):**
+**पूर्वनिर्धारित क्याटलग (CPU मोडेलहरू):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### उद्देश्य पत्ता लगाउने
+### अभिप्राय पत्ता लगाउने
 
-राउटरले उद्देश्य पत्ता लगाउन regex ढाँचाहरू प्रयोग गर्दछ:
+राउटरले अभिप्राय पत्ता लगाउन regex ढाँचाहरू प्रयोग गर्छ:
 
-| उद्देश्य | ढाँचा उदाहरणहरू | रुट गरिएको मोडेल |
-|---------|------------------|------------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | अन्य सबै | phi-4-mini-cpu |
+| अभिप्राय | ढाँचाका उदाहरणहरू | राउट गरिने मोडेल |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | अन्य सबै | qwen3-0.6b |
 
 ### अपेक्षित आउटपुट
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### अनुकूलन
 
-**अनुकूलित उद्देश्य थप्नुहोस्:**
+**अनुकूलित अभिप्राय थप्नुहोस्:**
 ```python
 import re
 
@@ -365,7 +365,7 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
 **टोकन ट्र्याकिङ सक्षम गर्नुहोस्:**
@@ -374,54 +374,54 @@ import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### GPU मोडेलहरूमा स्विच गर्दै
+### GPU मोडेलहरूमा स्विच गर्ने
 
-यदि तपाईंसँग ८GB+ VRAM छ भने:
+यदि तपाईंसँग 8GB+ VRAM छ भने:
 
-1. **सेल #६** मा, CPU क्याटलगलाई टिप्पणी गर्नुहोस्
-2. GPU क्याटलग अनटिप्पणी गर्नुहोस्
+1. मा **Cell #6**, CPU क्याटलगलाई टिप्पणी बनाएर निष्क्रिय गर्नुहोस्
+2. GPU क्याटलगको टिप्पणी हटाउनुहोस्
 3. GPU मोडेलहरू लोड गर्नुहोस्:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. कर्नेल पुनः सुरु गर्नुहोस् र नोटबुक पुनः चलाउनुहोस्
+4. कर्नेल पुनः सुरु गरेर नोटबुक फेरि चलाउनुहोस्
 
 ### समय अनुमान
-- **पहिलो रन:** ५-१० मिनेट (मोडेल लोड गर्दै)
-- **पछिल्ला रनहरू:** प्रति परीक्षण ३०-६० सेकेन्ड
+- **पहिलो पटक चलाउँदा:** 5-10 मिनेट (मोडेल लोड गर्न)
+- **त्यसपछिका पटकहरू:** प्रति परीक्षण 30-60 सेकेन्ड
 
 ---
 
-## पर्यावरण चरहरू
+## वातावरणीय चरहरू
 
-### ग्लोबल कन्फिगरेसन
+### विश्वव्यापी कन्फिगरेसन
 
-Jupyter/VS Code सुरु गर्नु अघि सेट गर्नुहोस्:
+Jupyter सुरु गर्नुअघि सेट गर्नुहोस्/VS Code:
 
-**विन्डोज (कमाण्ड प्रम्प्ट):**
+**Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
-**विन्डोज (पावरशेल):**
+**Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
-**म्याकओएस/लिनक्स:**
+**macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### नोटबुकमा कन्फिगरेसन
+### नोटबुकभित्रको कन्फिगरेसन
 
 कुनै पनि नोटबुकको सुरुमा सेट गर्नुहोस्:
 
@@ -429,11 +429,11 @@ export RETRY_ON_FAIL=1
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -453,69 +453,70 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### मोडेल व्यवस्थापन
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### अन्त बिन्दु परीक्षण
+### Endpoint परीक्षण
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### डायग्नोस्टिक आदेशहरू
+### निदान आदेशहरू
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## उत्कृष्ट अभ्यासहरू
+## उत्तम अभ्यासहरू
 
-### कुनै पनि नोटबुक सुरु गर्नु अघि
+### कुनै पनि नोटबुक सुरु गर्नुअघि
 
-1. **सेवा चलिरहेको छ जाँच गर्नुहोस्:**
+1. **सेवा चलिरहेको छ कि जाँच गर्नुहोस्:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **मोडेलहरू लोड गरिएको छ प्रमाणित गर्नुहोस्:**
+2. **मोडेलहरू लोड भएका छन् भनी प्रमाणीकरण गर्नुहोस्:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **नोटबुक कर्नेल पुनः सुरु गर्नुहोस्** यदि पुनः चलाउँदै
+3. **नोटबुक कर्नेल पुनः सुरु गर्नुहोस्** फेरि चलाउँदा
 
-4. **सबै आउटपुटहरू खाली गर्नुहोस्** सफा रनको लागि
+4. **सबै आउटपुटहरू खाली गर्नुहोस्** सफा रूपमा चलाउन
 
 ### स्रोत व्यवस्थापन
 
-1. **CPU मोडेलहरू डिफल्ट रूपमा प्रयोग गर्नुहोस्** अनुकूलताका लागि
-2. **GPU मोडेलहरूमा स्विच गर्नुहोस्** यदि तपाईंसँग ८GB+ VRAM छ भने
-3. **GPU अनुप्रयोगहरू बन्द गर्नुहोस्** नोटबुक चलाउनु अघि
-4. **सेवा चलिरहेको राख्नुहोस्** नोटबुक सत्रहरू बीच
-5. **स्रोत उपयोग निगरानी गर्नुहोस्** टास्क म्यानेजर / nvidia-smi प्रयोग गरेर
+1. **पूर्वनिर्धारित रूपमा CPU मोडेलहरू प्रयोग गर्नुहोस्** अनुकूलताका लागि
+2. **GPU मोडेलहरूमा स्विच गर्नुहोस्** तपाईंसँग 8GB+ VRAM भएमा मात्र
+3. **अन्य GPU अनुप्रयोगहरू बन्द गर्नुहोस्** चलाउनुअघि
+4. **सेवा चलिरहने गरी राख्नुहोस्** नोटबुक सत्रहरूबीच
+5. **स्रोतको प्रयोग निगरानी गर्नुहोस्** Task Manager प्रयोग गरेर / nvidia-smi
 
-### समस्या समाधान
+### समस्या निवारण
 
-1. **कोड डिबगिङ गर्नु अघि सधैं सेवा जाँच गर्नुहोस्**
-2. **कर्नेल पुनः सुरु गर्नुहोस्** यदि पुरानो कन्फिगरेसन देखिन्छ
-3. **कुनै पनि परिवर्तनपछि डायग्नोस्टिक सेलहरू पुनः चलाउनुहोस्**
-4. **मोडेल नामहरू जाँच गर्नुहोस्** लोड गरिएकोसँग मेल खान्छ
-5. **अन्त बिन्दु पोर्ट प्रमाणित गर्नुहोस्** सेवा स्थितिसँग मेल खान्छ
+1. **सधैँ पहिले सेवा जाँच गर्नुहोस्** कोडमा समस्या खोज्नुअघि
+2. **कर्नेल पुनः सुरु गर्नुहोस्** पुरानो कन्फिगरेसन देखिएमा
+3. **निदान सेलहरू फेरि चलाउनुहोस्** कुनै पनि परिवर्तनपछि
+4. **मोडेलका नामहरू जाँच गर्नुहोस्** लोड गरिएका मोडेलसँग मेल खान्छन् कि
+5. **Endpoint पोर्ट प्रमाणीकरण गर्नुहोस्** सेवाको स्थितिसँग मेल खान्छ कि
 
 ---
 
-## छिटो सन्दर्भ: मोडेल उपनामहरू
+## द्रुत सन्दर्भ: मोडेल उपनामहरू
 
 ### सामान्य मोडेलहरू
 
-| उपनाम | आकार | उत्तम प्रयोग | RAM/VRAM | भेरियन्टहरू |
-|-------|------|--------------|----------|-------------|
-| `phi-4-mini` | ~4B | सामान्य च्याट, संक्षेपण | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | कोड उत्पादन, पुनः संरचना | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | सामान्य कार्यहरू, कुशल | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | छिटो, कम स्रोत | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | वर्गीकरण, न्यूनतम स्रोत | 1-2GB | `-cpu`, `-cuda-gpu` |
+| उपनाम | आकार | सबैभन्दा उपयुक्त | RAM/VRAM | भेरियन्टहरू |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | सामान्य च्याट, सारांश | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | कोड निर्माण, रिफ्याक्टरिङ | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | सामान्य कार्यहरू, दक्ष | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | छिटो, कम स्रोत खपत | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | वर्गीकरण, न्यूनतम स्रोत खपत | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### भेरियन्ट नामकरण
+### भेरियन्टको नामकरण
 
-- **आधार नाम** (जस्तै, `phi-4-mini`): तपाईंको हार्डवेयरको लागि उत्तम भेरियन्ट स्वतः चयन गर्दछ
-- **`-cpu`**: CPU-अप्टिमाइज्ड, सबै ठाउँमा काम गर्छ
-- **`-cuda-gpu`**: NVIDIA GPU-अप्टिमाइज्ड, ८GB+ VRAM आवश्यक
-- **`-npu`**: Qualcomm NPU-अप्टिमाइज्ड, NPU ड्राइभरहरू आवश्यक
+- **आधार नाम** (जस्तै, `phi-4-mini`): तपाईँको हार्डवेयरका लागि सबैभन्दा उपयुक्त भेरियन्ट स्वतः चयन गर्छ
+- **`-cpu`**: CPU का लागि अनुकूलित, सबै ठाउँमा काम गर्छ
+- **`-cuda-gpu`**: NVIDIA GPU का लागि अनुकूलित, 8GB+ VRAM आवश्यक
+- **`-npu`**: Qualcomm NPU का लागि अनुकूलित, NPU ड्राइभरहरू आवश्यक
 
-**सिफारिस:** आधार नामहरू प्रयोग गर्नुहोस् (सफिक्स बिना) र फाउन्ड्री लोकललाई उत्तम भेरियन्ट स्वतः चयन गर्न दिनुहोस्।
-
----
-
-## सफलता संकेतकहरू
-
-तपाईं तयार हुनुहुन्छ जब तपाईं देख्नुहुन्छ:
-
-✅ `foundry service status` "running" देखाउँछ  
-✅ `foundry model ls` तपाईंको आवश्यक मोडेलहरू देखाउँछ  
-✅ सेवा सही अन्त बिन्दुमा पहुँचयोग्य छ  
-✅ स्वास्थ्य जाँच २०० OK फर्काउँछ  
-✅ नोटबुक डायग्नोस्टिक सेलहरू पास हुन्छ  
-✅ आउटपुटमा कुनै जडान त्रुटिहरू छैनन्  
+**सिफारिस:** आधार नामहरू प्रयोग गर्नुहोस् (suffix बिना) र Foundry Local लाई सबैभन्दा उपयुक्त भेरियन्ट स्वतः चयन गर्न दिनुहोस्।
 
 ---
 
-## सहयोग प्राप्त गर्दै
+## सफलताका सङ्केतहरू
 
-### दस्तावेजीकरण
-- **मुख्य रिपोजिटरी**: https://github.com/microsoft/Foundry-Local  
-- **पाइथन SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
-- **CLI सन्दर्भ**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md  
-- **समस्या समाधान**: यस निर्देशिकामा `troubleshooting.md` हेर्नुहोस्  
+तपाईं तयार हुनुहुन्छ जब तपाईंले यी देख्नुहुन्छ:
 
-### GitHub मुद्दाहरू
-- https://github.com/microsoft/Foundry-Local/issues  
-- https://github.com/microsoft/edgeai-for-beginners/issues  
-
----
-
-**अन्तिम अद्यावधिक:** अक्टोबर ८, २०२५  
-**संस्करण:** कार्यशाला नोटबुकहरू २.०  
+✅ `foundry server status` ले "running" देखाउँछ
+✅ `foundry model list` ले आवश्यक मोडेलहरू देखाउँछ
+✅ सही endpoint मा सेवा पहुँचयोग्य छ
+✅ स्वास्थ्य जाँचले 200 OK फर्काउँछ
+✅ नोटबुकका निदान सेलहरू सफल हुन्छन्
+✅ आउटपुटमा जडानसम्बन्धी कुनै त्रुटि छैन
 
 ---
 
-**अस्वीकरण**:  
-यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरी अनुवाद गरिएको हो। हामी यथासम्भव सटीकता सुनिश्चित गर्न प्रयास गर्छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादहरूमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। यसको मूल भाषामा रहेको मूल दस्तावेज़लाई आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि, व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न हुने कुनै पनि गलतफहमी वा गलत व्याख्याका लागि हामी जिम्मेवार हुने छैनौं।
+## सहायता प्राप्त गर्नुहोस्
+
+### कागजात
+- **मुख्य रिपोजिटरी**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI सन्दर्भ**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **समस्या निवारण**: हेर्नुहोस् `troubleshooting.md` यस डाइरेक्टरीमा
+
+### GitHub समस्याहरू
+- https://github.com/microsoft/Foundry-Local/issues
+- https://github.com/microsoft/edgeai-for-beginners/issues
+
+---
+
+**अन्तिम अद्यावधिक:** अक्टोबर 8, 2025
+**संस्करण:** कार्यशाला नोटबुकहरू 2.0
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,264 +1,265 @@
-# Windows Edge AI Entwicklungsleitfaden
+# Leitfaden zur Entwicklung von Edge-KI für Windows
 
 ## Einführung
 
-Willkommen bei der Windows Edge AI Entwicklung – Ihrem umfassenden Leitfaden zum Erstellen intelligenter Anwendungen, die die Leistung von KI direkt auf dem Gerät nutzen, basierend auf der Windows AI Foundry Plattform von Microsoft. Dieser Leitfaden richtet sich speziell an Windows-Entwickler, die modernste Edge-KI-Funktionen in ihre Anwendungen integrieren möchten und dabei die gesamte Hardware-Beschleunigung von Windows nutzen.
+Willkommen bei der Entwicklung von Edge-KI für Windows – Ihrem umfassenden Leitfaden zum Erstellen intelligenter Anwendungen, die mithilfe der Windows AI Foundry-Plattform von Microsoft die Leistungsfähigkeit geräteinterner KI nutzen. Dieser Leitfaden richtet sich speziell an Windows-Entwickler, die modernste Edge-KI-Funktionen in ihre Anwendungen integrieren und dabei das gesamte Spektrum der Windows-Hardwarebeschleunigung nutzen möchten.
 
-### Der Vorteil von Windows AI
+### Die Vorteile von Windows AI
 
-Windows AI Foundry bietet eine einheitliche, zuverlässige und sichere Plattform, die den gesamten Lebenszyklus eines KI-Entwicklers unterstützt – von der Modellauswahl und Feinabstimmung bis hin zur Optimierung und Bereitstellung auf CPU-, GPU-, NPU- und hybriden Cloud-Architekturen. Diese Plattform demokratisiert die KI-Entwicklung durch:
+Windows AI Foundry ist eine einheitliche, zuverlässige und sichere Plattform, die den gesamten Lebenszyklus der KI-Entwicklung unterstützt – von der Modellauswahl und Feinabstimmung bis hin zu Optimierung und Bereitstellung auf CPU-, GPU-, NPU- und hybriden Cloud-Architekturen. Die Plattform macht KI-Entwicklung für alle zugänglich und bietet:
 
-- **Hardware-Abstraktion**: Nahtlose Bereitstellung auf AMD-, Intel-, NVIDIA- und Qualcomm-Chips
-- **Intelligenz auf dem Gerät**: Datenschutzfreundliche KI, die vollständig auf lokaler Hardware läuft
+- **Hardwareabstraktion**: Nahtlose Bereitstellung auf AMD-, Intel-, NVIDIA- und Qualcomm-Silizium
+- **Intelligenz direkt auf dem Gerät**: Datenschutzfreundliche KI, die vollständig auf lokaler Hardware ausgeführt wird
 - **Optimierte Leistung**: Modelle, die für Windows-Hardwarekonfigurationen voroptimiert sind
-- **Unternehmensreife**: Sicherheits- und Compliance-Funktionen auf Produktionsniveau
+- **Unternehmenstauglich**: Sicherheits- und Compliance-Funktionen in Produktionsqualität
 
 ### Windows ML 
-Windows Machine Learning (ML) ermöglicht Entwicklern in C#, C++ und Python, ONNX-KI-Modelle lokal auf Windows-PCs über die ONNX Runtime auszuführen, mit automatischer Verwaltung der Ausführungsanbieter für verschiedene Hardware (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) kann mit Modellen aus PyTorch, Tensorflow/Keras, TFLite, scikit-learn und anderen Frameworks verwendet werden.
+Windows Machine Learning (ML) ermöglicht es C#, C++- und Python-Entwicklern, ONNX-KI-Modelle lokal auf Windows-PCs mithilfe der ONNX Runtime auszuführen, wobei die Verwaltung der Ausführungsanbieter für unterschiedliche Hardware automatisch erfolgt (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) kann mit Modellen aus PyTorch, Tensorflow/Keras, TFLite, scikit-learn und anderen Frameworks verwendet werden.
 
-![WindowsML Ein Diagramm, das zeigt, wie ein ONNX-Modell über Windows ML zu NPUs, GPUs und CPUs gelangt.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML bietet eine gemeinsame Windows-weite Kopie der ONNX Runtime sowie die Möglichkeit, Ausführungsanbieter (EPs) dynamisch herunterzuladen.
+![WindowsML Ein Diagramm, das zeigt, wie ein ONNX-Modell Windows ML durchläuft und anschließend NPUs, GPUs und CPUs erreicht.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-### Warum Windows für Edge AI?
+Windows ML stellt eine gemeinsam genutzte, systemweite Kopie der ONNX Runtime für Windows bereit und ermöglicht außerdem das dynamische Herunterladen von Ausführungsanbietern (EPs).
 
-**Universelle Hardware-Unterstützung**  
-Windows ML bietet automatische Hardware-Optimierung im gesamten Windows-Ökosystem, sodass Ihre KI-Anwendungen unabhängig von der zugrunde liegenden Chip-Architektur optimal funktionieren.
+### Warum Windows für Edge-KI?
 
-**Integrierte KI-Laufzeit**  
-Die integrierte Windows ML Inferenz-Engine eliminiert komplexe Setup-Anforderungen, sodass Entwickler sich auf die Anwendungslogik statt auf Infrastrukturprobleme konzentrieren können.
+**Universelle Hardwareunterstützung**
+Windows ML optimiert Hardware automatisch im gesamten Windows-Ökosystem. So wird sichergestellt, dass Ihre KI-Anwendungen unabhängig von der zugrunde liegenden Siliziumarchitektur optimal funktionieren.
 
-**Copilot+ PC-Optimierung**  
-Speziell entwickelte APIs für die nächste Generation von Windows-Geräten mit dedizierten Neural Processing Units (NPUs), die außergewöhnliche Leistung pro Watt bieten.
+**Integrierte KI-Runtime**
+Die integrierte Windows ML-Inferenz-Engine macht komplexe Einrichtungsschritte überflüssig. Entwickler können sich dadurch auf die Anwendungslogik statt auf Infrastrukturfragen konzentrieren.
 
-**Entwickler-Ökosystem**  
-Umfangreiche Tools wie die Integration in Visual Studio, umfassende Dokumentation und Beispielanwendungen, die Entwicklungszyklen beschleunigen.
+**Optimierung für Copilot+ PCs**
+Speziell entwickelte APIs für Windows-Geräte der nächsten Generation mit dedizierten neuronalen Verarbeitungseinheiten (NPUs) und außergewöhnlicher Leistung pro Watt.
+
+**Entwicklerökosystem**
+Umfangreiche Tools wie die Visual Studio-Integration, umfassende Dokumentation und Beispielanwendungen beschleunigen die Entwicklungszyklen.
 
 ## Lernziele
 
-Durch das Abschließen dieses Leitfadens zur Windows Edge AI Entwicklung werden Sie die wesentlichen Fähigkeiten für die Erstellung produktionsreifer KI-Anwendungen auf der Windows-Plattform beherrschen.
+Nach Abschluss dieses Leitfadens zur Entwicklung von Edge-KI für Windows beherrschen Sie die grundlegenden Fähigkeiten zum Erstellen produktionsreifer KI-Anwendungen auf der Windows-Plattform.
 
-### Kerntechnische Kompetenzen
+### Zentrale technische Kompetenzen
 
-**Beherrschung der Windows AI Foundry**  
-- Verstehen der Architektur und Komponenten der Windows AI Foundry Plattform  
-- Navigation durch den gesamten KI-Entwicklungslebenszyklus im Windows-Ökosystem  
-- Implementierung von Sicherheitsbest-Practices für KI-Anwendungen auf dem Gerät  
-- Optimierung von Anwendungen für verschiedene Windows-Hardwarekonfigurationen  
+**Windows AI Foundry souverän nutzen**
+- Die Architektur und Komponenten der Windows AI Foundry-Plattform verstehen
+- Den gesamten Lebenszyklus der KI-Entwicklung im Windows-Ökosystem durchlaufen
+- Bewährte Sicherheitsverfahren für KI-Anwendungen auf dem Gerät umsetzen
+- Anwendungen für verschiedene Windows-Hardwarekonfigurationen optimieren
 
-**API-Integrationskompetenz**  
-- Beherrschung der Windows AI APIs für Text-, Bild- und multimodale Anwendungen  
-- Implementierung der Phi Silica Sprachmodell-Integration für Textgenerierung und logisches Denken  
-- Bereitstellung von Computer-Vision-Funktionen mit integrierten Bildverarbeitungs-APIs  
-- Anpassung vortrainierter Modelle mit LoRA (Low-Rank Adaptation) Techniken  
+**Kompetenz bei der API-Integration**
+- Windows-KI-APIs für Text-, Bildverarbeitungs- und multimodale Anwendungen beherrschen
+- Das Phi Silica-Sprachmodell für Textgenerierung und Schlussfolgerungen integrieren
+- Computer-Vision-Funktionen mithilfe integrierter Bildverarbeitungs-APIs bereitstellen
+- Vortrainierte Modelle mithilfe von LoRA (Low-Rank Adaptation) Techniken anpassen
 
-**Lokale Implementierung der Foundry**  
-- Durchsuchen, Bewerten und Bereitstellen von Open-Source-Sprachmodellen mit dem Foundry Local CLI  
-- Verstehen der Modelloptimierung und Quantisierung für lokale Bereitstellung  
-- Implementierung von Offline-KI-Funktionen, die ohne Internetverbindung funktionieren  
-- Verwaltung von Modelllebenszyklen und Updates in Produktionsumgebungen  
+**Foundry Local implementieren**
+- Open-Source-Sprachmodelle mithilfe der Foundry Local-CLI durchsuchen, bewerten und bereitstellen
+- Modelloptimierung und Quantisierung für die lokale Bereitstellung verstehen
+- Offline-KI-Funktionen implementieren, die ohne Internetverbindung funktionieren
+- Modelllebenszyklen und Updates in Produktionsumgebungen verwalten
 
-**Windows ML Bereitstellung**  
-- Integration benutzerdefinierter ONNX-Modelle in Windows-Anwendungen mit Windows ML  
-- Nutzung automatischer Hardware-Beschleunigung auf CPU-, GPU- und NPU-Architekturen  
-- Implementierung von Echtzeit-Inferenz mit optimaler Ressourcennutzung  
-- Gestaltung skalierbarer KI-Anwendungen für verschiedene Windows-Gerätekategorien  
+**Windows ML-Bereitstellung**
+- Benutzerdefinierte ONNX-Modelle mithilfe von Windows ML in Windows-Anwendungen integrieren
+- Automatische Hardwarebeschleunigung über CPU-, GPU- und NPU-Architekturen hinweg nutzen
+- Echtzeit-Inferenz mit optimaler Ressourcennutzung implementieren
+- Skalierbare KI-Anwendungen für verschiedene Kategorien von Windows-Geräten entwerfen
 
 ### Fähigkeiten zur Anwendungsentwicklung
 
-**Plattformübergreifende Windows-Entwicklung**  
-- Erstellung KI-gestützter Anwendungen mit .NET MAUI für universelle Windows-Bereitstellung  
-- Integration von KI-Funktionen in Win32-, UWP- und Progressive Web Applications  
-- Implementierung von responsiven UI-Designs, die sich an KI-Verarbeitungszustände anpassen  
-- Umgang mit asynchronen KI-Operationen unter Berücksichtigung der Benutzererfahrung  
+**Plattformübergreifende Windows-Entwicklung**
+- KI-gestützte Anwendungen mit .NET MAUI für die universelle Bereitstellung unter Windows erstellen
+- KI-Funktionen in Win32-, UWP- und Progressive-Web-Anwendungen integrieren
+- Responsive Benutzeroberflächen entwerfen, die sich an KI-Verarbeitungszustände anpassen
+- Asynchrone KI-Vorgänge mit geeigneten UX-Mustern handhaben
 
-**Leistungsoptimierung**  
-- Profilierung und Optimierung der KI-Inferenzleistung auf verschiedenen Hardwarekonfigurationen  
-- Implementierung effizienter Speicherverwaltung für große Sprachmodelle  
-- Gestaltung von Anwendungen, die sich basierend auf verfügbaren Hardware-Fähigkeiten anpassen  
-- Anwendung von Caching-Strategien für häufig genutzte KI-Operationen  
+**Leistungsoptimierung**
+- Die KI-Inferenzleistung auf verschiedenen Hardwarekonfigurationen profilieren und optimieren
+- Effiziente Speicherverwaltung für große Sprachmodelle implementieren
+- Anwendungen entwerfen, die sich an die verfügbaren Hardwarefunktionen anpassen und bei Bedarf eingeschränkt weiterarbeiten
+- Caching-Strategien für häufig verwendete KI-Vorgänge anwenden
 
-**Produktionsreife**  
-- Implementierung umfassender Fehlerbehandlungs- und Fallback-Mechanismen  
-- Gestaltung von Telemetrie und Monitoring für die Leistung von KI-Anwendungen  
-- Anwendung von Sicherheitsbest-Practices für lokale KI-Modellspeicherung und -ausführung  
-- Planung von Bereitstellungsstrategien für Unternehmens- und Verbraucheranwendungen  
+**Produktionsreife**
+- Umfassende Fehlerbehandlung und Fallback-Mechanismen implementieren
+- Telemetrie und Überwachung der Leistung von KI-Anwendungen entwerfen
+- Bewährte Sicherheitsverfahren für die lokale Speicherung und Ausführung von KI-Modellen anwenden
+- Bereitstellungsstrategien für Unternehmens- und Verbraucher-Apps planen
 
 ### Geschäftliches und strategisches Verständnis
 
-**Architektur von KI-Anwendungen**  
-- Gestaltung hybrider Architekturen, die lokale und Cloud-KI-Verarbeitung optimieren  
-- Bewertung von Kompromissen zwischen Modellgröße, Genauigkeit und Inferenzgeschwindigkeit  
-- Planung von Datenflussarchitekturen, die Datenschutz wahren und gleichzeitig Intelligenz ermöglichen  
-- Implementierung kosteneffizienter KI-Lösungen, die mit den Anforderungen der Nutzer skalieren  
+**Architektur von KI-Anwendungen**
+- Hybride Architekturen entwerfen, die lokale und cloudbasierte KI-Verarbeitung optimal kombinieren
+- Kompromisse zwischen Modellgröße, Genauigkeit und Inferenzgeschwindigkeit bewerten
+- Datenflussarchitekturen planen, die den Datenschutz wahren und zugleich intelligente Funktionen ermöglichen
+- Kosteneffiziente KI-Lösungen implementieren, die mit den Anforderungen der Benutzer skalieren
 
-**Marktpositionierung**  
-- Verständnis der Wettbewerbsvorteile von Windows-nativen KI-Anwendungen  
-- Identifizierung von Anwendungsfällen, in denen KI auf dem Gerät überlegene Benutzererfahrungen bietet  
-- Entwicklung von Go-to-Market-Strategien für KI-gestützte Windows-Anwendungen  
-- Positionierung von Anwendungen zur Nutzung der Vorteile des Windows-Ökosystems  
+**Marktpositionierung**
+- Wettbewerbsvorteile nativer Windows-KI-Anwendungen verstehen
+- Anwendungsfälle identifizieren, bei denen geräteinterne KI ein besseres Benutzererlebnis bietet
+- Markteinführungsstrategien für KI-gestützte Windows-Anwendungen entwickeln
+- Anwendungen so positionieren, dass sie die Vorteile des Windows-Ökosystems nutzen
 
-## Windows App SDK AI Beispiele
+## KI-Beispiele für das Windows App SDK
 
-Das Windows App SDK bietet umfassende Beispiele, die die Integration von KI in verschiedene Frameworks und Bereitstellungsszenarien demonstrieren. Diese Beispiele sind wesentliche Referenzen für das Verständnis von Windows AI Entwicklungsmustern.
+Das Windows App SDK bietet umfassende Beispiele für die KI-Integration in mehreren Frameworks und Bereitstellungsszenarien. Diese Beispiele sind wichtige Referenzen, um Entwicklungsmuster für Windows-KI zu verstehen.
 
-### Windows AI Foundry Beispiele
+### Windows AI Foundry-Beispiele
 
-| Beispiel | Framework | Fokusbereich | Hauptmerkmale |
-|----------|-----------|--------------|---------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integration von Windows AI APIs | Vollständige WinUI-App, die Windows AI APIs, ARM64-Optimierung und paketierte Bereitstellung demonstriert |
+| Beispiel | Framework | Schwerpunkt | Wichtige Funktionen |
+|--------|-----------|------------|-------------|
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integration der Windows-KI-APIs | Vollständige WinUI-App mit Windows-KI-APIs, ARM64-Optimierung und paketierter Bereitstellung |
 
-**Wichtige Technologien:**  
-- Windows AI APIs  
-- WinUI 3 Framework  
-- ARM64 Plattformoptimierung  
-- Copilot+ PC-Kompatibilität  
-- Paketierte App-Bereitstellung  
+**Wichtige Technologien:**
+- Windows-KI-APIs
+- WinUI 3-Framework
+- ARM64-Plattformoptimierung
+- Kompatibilität mit Copilot+ PCs
+- Bereitstellung paketierter Apps
 
-**Voraussetzungen:**  
-- Windows 11 mit empfohlenem Copilot+ PC  
-- Visual Studio 2022  
-- ARM64 Build-Konfiguration  
-- Windows App SDK 1.8.1+  
+**Voraussetzungen:**
+- Windows 11; Copilot+ PC empfohlen
+- Visual Studio 2022
+- ARM64-Buildkonfiguration
+- Windows App SDK 1.8.1+
 
-### Windows ML Beispiele
+### Windows ML-Beispiele
 
-#### C++ Beispiele
+#### C++-Beispiele
 
-| Beispiel | Typ | Fokusbereich | Hauptmerkmale |
-|----------|-----|--------------|---------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolen-App | Grundlagen von Windows ML | EP-Erkennung, Befehlszeilenoptionen, Modellkompilierung |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolen-App | Framework-Bereitstellung | Gemeinsame Laufzeit, kleinerer Bereitstellungs-Footprint |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolen-App | Eigenständige Bereitstellung | Eigenständige Bereitstellung, keine Laufzeitabhängigkeiten |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Bibliotheksnutzung | WindowsML in einer gemeinsamen Bibliothek, Speicherverwaltung |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | ResNet-Tutorial | Modellkonvertierung, EP-Kompilierung, Build 2025 Tutorial |
+| Beispiel | Typ | Schwerpunkt | Wichtige Funktionen |
+|--------|------|------------|-------------|
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolen-App | Windows ML-Grundlagen | Ermittlung von EPs, Befehlszeilenoptionen, Modellkompilierung |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolen-App | Frameworkbereitstellung | Gemeinsam genutzte Runtime, geringerer Bereitstellungsumfang |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolen-App | Eigenständige Bereitstellung | Eigenständige Bereitstellung ohne Runtime-Abhängigkeiten |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Bibliotheksverwendung | WindowsML in einer gemeinsam genutzten Bibliothek, Speicherverwaltung |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | ResNet-Tutorial | Modellkonvertierung, EP-Kompilierung, Build 2025-Tutorial |
 
 #### C# Beispiele
 
 **Konsolenanwendungen**
 
-| Beispiel | Typ | Fokusbereich | Hauptmerkmale |
-|----------|-----|--------------|---------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konsolen-App | Grundlagen der C#-Integration | Gemeinsame Helfer-Nutzung, Befehlszeilenschnittstelle |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | ResNet-Tutorial | Modellkonvertierung, EP-Kompilierung, Build 2025 Tutorial |
+| Beispiel | Typ | Schwerpunkt | Wichtige Funktionen |
+|--------|------|------------|-------------|
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konsolen-App | C-Grundlagen# Integration | Verwendung gemeinsam genutzter Hilfsfunktionen, Befehlszeilenschnittstelle |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | ResNet-Tutorial | Modellkonvertierung, EP-Kompilierung, Build 2025-Tutorial |
 
 **GUI-Anwendungen**
 
-| Beispiel | Framework | Fokusbereich | Hauptmerkmale |
-|----------|-----------|--------------|---------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Desktop-GUI | Bildklassifikation mit WPF-Oberfläche |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Traditionelle GUI | Bildklassifikation mit Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Moderne GUI | Bildklassifikation mit WinUI 3 Oberfläche |
+| Beispiel | Framework | Schwerpunkt | Wichtige Funktionen |
+|--------|-----------|------------|-------------|
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Desktop-GUI | Bildklassifizierung mit WPF-Oberfläche |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Klassische GUI | Bildklassifizierung mit Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Moderne GUI | Bildklassifizierung mit WinUI 3-Oberfläche |
 
-#### Python Beispiele
+#### Python-Beispiele
 
-| Beispiel | Sprache | Fokusbereich | Hauptmerkmale |
-|----------|---------|--------------|---------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Bildklassifikation | WinML Python-Bindings, Batch-Bildverarbeitung |
+| Beispiel | Sprache | Schwerpunkt | Wichtige Funktionen |
+|--------|----------|------------|-------------|
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Bildklassifizierung | WinML-Python-Bindings, stapelweise Bildverarbeitung |
 
 ### Voraussetzungen für Beispiele
 
-**Systemanforderungen:**  
-- Windows 11 PC mit Version 24H2 (Build 26100) oder höher  
-- Visual Studio 2022 mit C++- und .NET-Arbeitslasten  
-- Windows App SDK 1.8.1 oder später  
-- Python 3.10-3.13 für Python-Beispiele auf x64- und ARM64-Geräten  
+**Systemanforderungen:**
+- Windows 11-PC mit Version 24H2 (Build 26100) oder höher
+- Visual Studio 2022 mit C++- und .NET-Workloads
+- Windows App SDK 1.8.1 oder höher
+- Python 3.10–3.13 für Python-Beispiele auf x64- und ARM64-Geräten
 
-**Windows AI Foundry spezifisch:**  
-- Empfohlener Copilot+ PC für optimale Leistung  
-- ARM64 Build-Konfiguration für Windows AI Beispiele  
-- Paketidentität erforderlich (nicht paketierte Apps werden nicht mehr unterstützt)  
+**Spezifisch für Windows AI Foundry:**
+- Copilot+ PC für optimale Leistung empfohlen
+- ARM64-Buildkonfiguration für Windows AI-Beispiele
+- Paketidentität erforderlich (Nicht paketierte Apps werden nicht mehr unterstützt)
 
-### Gemeinsamer Arbeitsablauf für Beispiele
+### Allgemeiner Beispielablauf
 
-Die meisten Windows ML Beispiele folgen diesem Standardmuster:
+Die meisten Windows ML-Beispiele folgen diesem Standardmuster:
 
-1. **Umgebung initialisieren** – Erstellen der ONNX Runtime Umgebung  
-2. **Ausführungsanbieter registrieren** – Erkennung und Registrierung verfügbarer Hardware-Beschleuniger (CPU, GPU, NPU)  
-3. **Modell laden** – ONNX-Modell laden, optional für Zielhardware kompilieren  
-4. **Eingabe vorverarbeiten** – Bilder/Daten in Modell-Eingabeformat konvertieren  
-5. **Inferenz ausführen** – Modell ausführen und Vorhersagen erhalten  
-6. **Ergebnisse verarbeiten** – Softmax anwenden und Top-Vorhersagen anzeigen  
+1. **Umgebung initialisieren** - ONNX Runtime-Umgebung erstellen
+2. **Ausführungsanbieter registrieren** - Verfügbare Hardwarebeschleuniger ermitteln und registrieren (CPU, GPU, NPU)
+3. **Modell laden** - ONNX-Modell laden und optional für die Zielhardware kompilieren
+4. **Eingabe vorverarbeiten** - Bilder/Daten in das Eingabeformat des Modells konvertieren
+5. **Inferenz ausführen** - Modell ausführen und Vorhersagen abrufen
+6. **Ergebnisse verarbeiten** - Softmax anwenden und die besten Vorhersagen anzeigen
 
 ### Verwendete Modelldateien
 
 | Modell | Zweck | Enthalten | Hinweise |
-|-------|-------|-----------|----------|
-| SqueezeNet | Leichte Bildklassifikation | ✅ Enthalten | Vortrainiert, einsatzbereit |
-| ResNet-50 | Hochgenaue Bildklassifikation | ❌ Erfordert Konvertierung | Verwenden Sie [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) für die Konvertierung |
+|-------|---------|----------|-------|
+| SqueezeNet | Leichtgewichtige Bildklassifizierung | ✅ Enthalten | Vortrainiert und sofort einsatzbereit |
+| ResNet-50 | Hochpräzise Bildklassifizierung | ❌ Konvertierung erforderlich | Verwenden Sie [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) zur Konvertierung |
 
-### Hardware-Unterstützung
+### Hardwareunterstützung
 
-Alle Beispiele erkennen und nutzen automatisch verfügbare Hardware:  
-- **CPU** – Universelle Unterstützung auf allen Windows-Geräten  
-- **GPU** – Automatische Erkennung und Optimierung für verfügbare Grafik-Hardware  
-- **NPU** – Nutzung von Neural Processing Units auf unterstützten Geräten (Copilot+ PCs)  
+Alle Beispiele erkennen und nutzen automatisch die verfügbare Hardware:
+- **CPU** - Universelle Unterstützung auf allen Windows-Geräten
+- **GPU** - Automatische Erkennung und Optimierung für verfügbare Grafikhardware
+- **NPU** - Nutzt neuronale Verarbeitungseinheiten auf unterstützten Geräten (Copilot+ PCs)
 
-## Komponenten der Windows AI Foundry Plattform
+## Komponenten der Windows AI Foundry-Plattform
 
-### 1. Windows AI APIs
+### 1. Windows-KI-APIs
 
-Windows AI APIs bieten einsatzbereite KI-Funktionen, die von Modellen auf dem Gerät unterstützt werden und für Effizienz und Leistung auf Copilot+ PC-Geräten optimiert sind, mit minimalem Setup-Aufwand.
+Windows-KI-APIs bieten sofort einsatzbereite KI-Funktionen, die von geräteinternen Modellen unterstützt werden und für Effizienz und Leistung auf Copilot+ PC-Geräten optimiert sind. Die Einrichtung ist minimal.
 
-#### Kern-API-Kategorien
+#### Zentrale API-Kategorien
 
-**Phi Silica Sprachmodell**  
-- Kleines, aber leistungsstarkes Sprachmodell für Textgenerierung und logisches Denken  
-- Optimiert für Echtzeit-Inferenz mit minimalem Stromverbrauch  
-- Unterstützung für benutzerdefinierte Feinabstimmung mit LoRA-Techniken  
-- Integration mit Windows semantischer Suche und Wissensabruf  
+**Phi Silica-Sprachmodell**
+- Kleines, aber leistungsstarkes Sprachmodell für Textgenerierung und Schlussfolgerungen
+- Für Echtzeit-Inferenz bei minimalem Stromverbrauch optimiert
+- Unterstützung benutzerdefinierter Feinabstimmung mithilfe von LoRA-Techniken
+- Integration mit der semantischen Suche und dem Wissensabruf von Windows
 
-**Computer Vision APIs**  
-- **Texterkennung (OCR)**: Extrahieren von Text aus Bildern mit hoher Genauigkeit  
-- **Bild-Superauflösung**: Hochskalieren von Bildern mit lokalen KI-Modellen  
-- **Bildsegmentierung**: Identifizieren und Isolieren spezifischer Objekte in Bildern  
-- **Bildbeschreibung**: Erstellen detaillierter Textbeschreibungen für visuelle Inhalte  
-- **Objektentfernung**: Entfernen unerwünschter Objekte aus Bildern mit KI-gestütztem Inpainting  
+**Computer-Vision-APIs**
+- **Texterkennung (OCR)**: Text mit hoher Genauigkeit aus Bildern extrahieren
+- **Bild-Superauflösung**: Bilder mithilfe lokaler KI-Modelle hochskalieren
+- **Bildsegmentierung**: Bestimmte Objekte in Bildern erkennen und isolieren
+- **Bildbeschreibung**: Detaillierte Textbeschreibungen für visuelle Inhalte erstellen
+- **Objekte entfernen**: Unerwünschte Objekte mithilfe KI-gestützter Inpainting-Techniken aus Bildern entfernen
 
-**Multimodale Fähigkeiten**  
-- **Integration von Vision und Sprache**: Kombination von Text- und Bildverständnis  
-- **Semantische Suche**: Ermöglichen natürlicher Sprachabfragen über Multimedia-Inhalte  
-- **Wissensabruf**: Aufbau intelligenter Sucherlebnisse mit lokalen Daten  
+**Multimodale Funktionen**
+- **Integration von Bild- und Sprachverarbeitung**: Text- und Bildverständnis kombinieren
+- **Semantische Suche**: Abfragen von Multimedia-Inhalten in natürlicher Sprache ermöglichen
+- **Wissensabruf**: Intelligente Sucherlebnisse mit lokalen Daten erstellen
 
 ### 2. Foundry Local
 
-Foundry Local bietet Entwicklern schnellen Zugriff auf einsatzbereite Open-Source-Sprachmodelle auf Windows-Silicon und ermöglicht das Durchsuchen, Testen, Interagieren und Bereitstellen von Modellen in lokalen Anwendungen.
+Foundry Local ermöglicht Entwicklern den schnellen Zugriff auf sofort einsatzbereite Open-Source-Sprachmodelle auf Windows-Silizium. Modelle können durchsucht, getestet, verwendet und in lokalen Anwendungen bereitgestellt werden.
 
-#### Foundry Local Beispielanwendungen
+#### Foundry Local-Beispielanwendungen
 
-Das [Foundry Local Repository](https://github.com/microsoft/Foundry-Local/tree/main/samples) bietet umfassende Beispiele in verschiedenen Programmiersprachen und Frameworks, die verschiedene Integrationsmuster und Anwendungsfälle demonstrieren.
+Das [Foundry Local-Repository](https://github.com/microsoft/Foundry-Local/tree/main/samples) bietet umfassende Beispiele für mehrere Programmiersprachen und Frameworks und veranschaulicht verschiedene Integrationsmuster und Anwendungsfälle.
 
-| Beispiel | Sprache/Framework | Fokusbereich | Hauptmerkmale |
-|----------|-------------------|--------------|---------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG-Implementierung | Semantic Kernel Integration, Qdrant Vektorspeicher, JINA Einbettungen, Dokumentenaufnahme, Streaming-Chat |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Desktop-Chat-App | Plattformübergreifender Chat, lokales/cloudbasiertes Modellwechseln, OpenAI SDK-Integration, Echtzeit-Streaming |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Grundlegende Integration | Einfache SDK-Nutzung, Modellinitialisierung, grundlegende Chat-Funktionalität |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Grundlegende Integration | Python SDK-Nutzung, Streaming-Antworten, OpenAI-kompatible API |
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Systemintegration | Nutzung des Low-Level-SDK, asynchrone Operationen, reqwest HTTP-Client |
+| Beispiel | Sprache/Framework | Schwerpunkt | Wichtige Funktionen |
+|--------|-------------------|------------|-------------|
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG-Implementierung | Semantic Kernel-Integration, Qdrant-Vektorspeicher, JINA-Embeddings, Dokumentaufnahme, Streaming-Chat |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Desktop-Chat-App | Plattformübergreifender Chat, lokale und/cloudbasierte Modellumschaltung, OpenAI SDK-Integration, Echtzeit-Streaming |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Grundlegende Integration | Einfache SDK-Verwendung, Modellinitialisierung, grundlegende Chatfunktionalität |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Grundlegende Integration | Verwendung des Python SDK, gestreamte Antworten, OpenAI-kompatible API |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Systemintegration | SDK-Nutzung auf niedriger Ebene, asynchrone Vorgänge, reqwest-HTTP-Client |
 
 #### Beispielkategorien nach Anwendungsfall
 
 **RAG (Retrieval-Augmented Generation)**
-- **dotNET/rag**: Vollständige RAG-Implementierung mit Semantic Kernel, Qdrant-Vektordatenbank und JINA-Embeddings
-- **Architektur**: Dokumentenaufnahme → Textzerlegung → Vektoreinbettungen → Ähnlichkeitssuche → Kontextbewusste Antworten
-- **Technologien**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX-Embeddings, Streaming-Chat-Komplettierung
+- **dotNET/rag**: Vollständige RAG-Implementierung mit Semantic Kernel, der Qdrant-Vektordatenbank und JINA-Embeddings
+- **Architektur**: Dokumentaufnahme → Textsegmentierung → Vektor-Embeddings → Ähnlichkeitssuche → kontextbezogene Antworten
+- **Technologien**: Microsoft.SemanticKernel, Qdrant.Client, BERT-ONNX-Embeddings, Streaming-Chatvervollständigung
 
-**Desktop-Anwendungen**
-- **electron/foundry-chat**: Produktionsreife Chat-Anwendung mit lokalem/cloudbasiertem Modellwechsel
-- **Funktionen**: Modellauswahl, Streaming-Antworten, Fehlerbehandlung, plattformübergreifende Bereitstellung
+**Desktopanwendungen**
+- **electron/foundry-chat**: Produktionsreife Chat-Anwendung mit lokaler und/cloudbasierter Modellumschaltung
+- **Funktionen**: Modellauswahl, gestreamte Antworten, Fehlerbehandlung, plattformübergreifende Bereitstellung
 - **Architektur**: Electron-Hauptprozess, IPC-Kommunikation, sichere Preload-Skripte
 
-**SDK-Integrationsbeispiele**
-- **JavaScript (Node.js)**: Grundlegende Modellinteraktion und Streaming-Antworten
-- **Python**: OpenAI-kompatible API-Nutzung mit asynchronem Streaming
-- **Rust**: Low-Level-Integration mit reqwest und tokio für asynchrone Operationen
+**Beispiele zur SDK-Integration**
+- **JavaScript (Node.js)**: Grundlegende Modellinteraktion und gestreamte Antworten
+- **Python**: Verwendung einer OpenAI-kompatiblen API mit asynchronem Streaming
+- **Rust**: Integration auf niedriger Ebene mit reqwest und tokio für asynchrone Vorgänge
 
 #### Voraussetzungen für Foundry Local-Beispiele
 
 **Systemanforderungen:**
 - Windows 11 mit installiertem Foundry Local
-- Node.js v16+ für JavaScript/Electron-Beispiele
-- .NET 8.0+ für C#-Beispiele
+- Node.js v16+ für JavaScript/Beispiele
+- .NET 8.0+ für C# Beispiele
 - Python 3.10+ für Python-Beispiele
 - Rust 1.70+ für Rust-Beispiele
 
@@ -272,9 +273,9 @@ foundry --version
 foundry model list
 ```
 
-#### Beispiel-spezifische Einrichtung
+#### Einrichtung der einzelnen Beispiele
 
-**dotNET RAG-Beispiel:**
+**dotNET-RAG-Beispiel:**
 ```powershell
 # Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
@@ -288,7 +289,7 @@ docker run -p 6333:6333 qdrant/qdrant
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Electron Chat-Beispiel:**
+**Electron-Chat-Beispiel:**
 ```powershell
 # Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
@@ -302,8 +303,8 @@ npm start
 
 **JavaScript/Python/Rust-Beispiele:**
 ```powershell
-# Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
 # Run respective sample
 node src/app.js          # JavaScript
@@ -311,355 +312,357 @@ python src/app.py        # Python
 cargo run               # Rust
 ```
 
-#### Hauptmerkmale
+#### Hauptfunktionen
 
 **Modellkatalog**
 - Umfassende Sammlung voroptimierter Open-Source-Modelle
-- Modelle optimiert für CPUs, GPUs und NPUs für sofortige Bereitstellung
-- Unterstützung für beliebte Modellfamilien wie Llama, Mistral, Phi und spezialisierte Domänenmodelle
+- Für CPUs, GPUs und NPUs optimierte Modelle zur sofortigen Bereitstellung
+- Unterstützung beliebter Modellfamilien, darunter Llama, Mistral, Phi und spezialisierte Domänenmodelle
 
 **CLI-Integration**
-- Befehlszeilenschnittstelle für Modellverwaltung und Bereitstellung
-- Automatisierte Optimierungs- und Quantisierungs-Workflows
+- Befehlszeilenschnittstelle für die Modellverwaltung und -bereitstellung
+- Automatisierte Optimierungs- und Quantisierungsabläufe
 - Integration in beliebte Entwicklungsumgebungen und CI/CD-Pipelines
 
 **Lokale Bereitstellung**
-- Vollständiger Offline-Betrieb ohne Cloud-Abhängigkeiten
-- Unterstützung für benutzerdefinierte Modellformate und Konfigurationen
-- Effiziente Modellbereitstellung mit automatischer Hardwareoptimierung
+- Vollständiger Offlinebetrieb ohne Cloud-Abhängigkeiten
+- Unterstützung benutzerdefinierter Modellformate und Konfigurationen
+- Effizientes Bereitstellen von Modellen mit automatischer Hardwareoptimierung
 
 ### 3. Windows ML
 
-Windows ML dient als zentrale KI-Plattform und integrierte Inferenzlaufzeit unter Windows, die Entwicklern ermöglicht, benutzerdefinierte Modelle effizient über das breite Windows-Hardware-Ökosystem bereitzustellen.
+Windows ML dient als zentrale KI-Plattform und integrierte Inferenzlaufzeitumgebung unter Windows. Entwickler können damit benutzerdefinierte Modelle effizient im vielfältigen Windows-Hardwareökosystem bereitstellen.
 
-#### Architekturvorteile
+#### Vorteile der Architektur
 
 **Universelle Hardwareunterstützung**
-- Automatische Optimierung für AMD-, Intel-, NVIDIA- und Qualcomm-Chipsätze
-- Unterstützung für CPU-, GPU- und NPU-Ausführung mit transparentem Wechsel
-- Hardwareabstraktion, die plattformspezifische Optimierungsarbeit eliminiert
+- Automatische Optimierung für Chips von AMD, Intel, NVIDIA und Qualcomm
+- Unterstützung der Ausführung auf CPU, GPU und NPU mit nahtlosem Wechsel
+- Hardwareabstraktion, die plattformspezifischen Optimierungsaufwand überflüssig macht
 
-**Modellflexibilität**
+**Flexibilität bei Modellen**
 - Unterstützung des ONNX-Modellformats mit automatischer Konvertierung aus beliebten Frameworks
-- Bereitstellung benutzerdefinierter Modelle mit Produktionsleistung
+- Bereitstellung benutzerdefinierter Modelle mit Leistung auf Produktionsniveau
 - Integration in bestehende Windows-Anwendungsarchitekturen
 
-**Unternehmensintegration**
-- Kompatibel mit Windows-Sicherheits- und Compliance-Frameworks
-- Unterstützung für Unternehmensbereitstellungs- und Verwaltungstools
-- Integration in Windows-Geräteverwaltung und Überwachungssysteme
+**Integration in Unternehmen**
+- Kompatibilität mit Windows-Sicherheits- und Compliance-Frameworks
+- Unterstützung von Tools für die Bereitstellung und Verwaltung in Unternehmen
+- Integration in Systeme zur Verwaltung und Überwachung von Windows-Geräten
 
-## Entwicklungsworkflow
+## Entwicklungsablauf
 
-### Phase 1: Einrichtung der Umgebung und Werkzeugkonfiguration
+### Phase 1: Umgebung einrichten und Tools konfigurieren
 
 **Vorbereitung der Entwicklungsumgebung**
-1. Installieren Sie Visual Studio 2022 mit C++- und .NET-Arbeitslasten
-2. Installieren Sie Windows App SDK 1.8.1 oder höher
-3. Konfigurieren Sie Windows AI Foundry CLI-Tools
-4. Richten Sie die AI Toolkit-Erweiterung für Visual Studio Code ein
-5. Stellen Sie Tools für Leistungsprofilierung und Überwachung bereit
-6. Stellen Sie die ARM64-Build-Konfiguration für Copilot+-PC-Optimierung sicher
+1. Visual Studio 2022 mit den Workloads für C++ und .NET installieren
+2. Windows App SDK 1.8.1 oder höher installieren
+3. Windows AI Foundry-CLI-Tools konfigurieren
+4. Die AI Toolkit-Erweiterung für Visual Studio Code einrichten
+5. Tools für Leistungsprofiling und -überwachung bereitstellen
+6. Eine ARM64-Buildkonfiguration für die Copilot+ PC-Optimierung sicherstellen
 
-**Einrichtung des Beispiel-Repositorys**
-1. Klonen Sie das [Windows App SDK Samples Repository](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Navigieren Sie zu `Samples/WindowsAIFoundry/cs-winui` für Windows AI API-Beispiele
-3. Navigieren Sie zu `Samples/WindowsML` für umfassende Windows ML-Beispiele
-4. Überprüfen Sie die [Build-Anforderungen](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) für Ihre Zielplattformen
+**Beispielrepository einrichten**
+1. Das Repository klonen: [Repository mit Windows App SDK-Beispielen](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Zu `Samples/WindowsAIFoundry/cs-winui` navigieren, um Beispiele für Windows AI APIs anzuzeigen
+3. Zu `Samples/WindowsML` navigieren, um umfassende Beispiele für Windows ML anzuzeigen
+4. Die [Buildanforderungen](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) für die Zielplattformen überprüfen
 
-**Erkundung der AI Dev Gallery**
-- Erkunden Sie Beispielanwendungen und Referenzimplementierungen
-- Testen Sie Windows AI APIs mit interaktiven Demonstrationen
-- Überprüfen Sie den Quellcode für Best Practices und Muster
-- Identifizieren Sie relevante Beispiele für Ihren spezifischen Anwendungsfall
+**AI Dev Gallery erkunden**
+- Beispielanwendungen und Referenzimplementierungen erkunden
+- Windows AI APIs anhand interaktiver Demonstrationen testen
+- Quellcode auf bewährte Verfahren und Muster überprüfen
+- Relevante Beispiele für den konkreten Anwendungsfall ermitteln
 
 ### Phase 2: Modellauswahl und Integration
 
 **Anforderungsanalyse**
-- Definieren Sie funktionale Anforderungen für KI-Funktionen
-- Legen Sie Leistungsgrenzen und Optimierungsziele fest
-- Bewerten Sie Datenschutz- und Sicherheitsanforderungen
-- Planen Sie Bereitstellungsarchitektur und Skalierungsstrategien
+- Funktionale Anforderungen an KI-Funktionen definieren
+- Leistungsvorgaben und Optimierungsziele festlegen
+- Datenschutz- und Sicherheitsanforderungen bewerten
+- Bereitstellungsarchitektur und Skalierungsstrategien planen
 
 **Modellbewertung**
-- Verwenden Sie Foundry Local, um Open-Source-Modelle für Ihren Anwendungsfall zu testen
-- Benchmarken Sie Windows AI APIs gegen benutzerdefinierte Modellanforderungen
-- Bewerten Sie Kompromisse zwischen Modellgröße, Genauigkeit und Inferenzgeschwindigkeit
-- Prototypisieren Sie Integrationsansätze mit ausgewählten Modellen
+- Mit Foundry Local Open-Source-Modelle für den jeweiligen Anwendungsfall testen
+- Windows AI APIs anhand der Anforderungen an benutzerdefinierte Modelle vergleichen
+- Kompromisse zwischen Modellgröße, Genauigkeit und Inferenzgeschwindigkeit bewerten
+- Integrationsansätze mit ausgewählten Modellen prototypisch umsetzen
 
 ### Phase 3: Anwendungsentwicklung
 
 **Kernintegration**
-- Implementieren Sie die Integration der Windows AI API mit ordnungsgemäßer Fehlerbehandlung
-- Entwerfen Sie Benutzeroberflächen, die KI-Verarbeitungsworkflows berücksichtigen
-- Implementieren Sie Caching- und Optimierungsstrategien für Modellinferenz
-- Fügen Sie Telemetrie und Überwachung für die Leistung der KI-Operationen hinzu
+- Windows AI APIs mit geeigneter Fehlerbehandlung integrieren
+- Benutzeroberflächen entwerfen, die KI-Verarbeitungsabläufe berücksichtigen
+- Caching- und Optimierungsstrategien für die Modellinferenz implementieren
+- Telemetrie und Überwachung der Leistung von KI-Vorgängen hinzufügen
 
 **Testen und Validieren**
-- Testen Sie Anwendungen auf verschiedenen Windows-Hardwarekonfigurationen
-- Validieren Sie Leistungskennzahlen unter verschiedenen Lastbedingungen
-- Implementieren Sie automatisierte Tests für die Zuverlässigkeit der KI-Funktionalität
-- Führen Sie Benutzererfahrungstests mit KI-gestützten Funktionen durch
+- Anwendungen auf unterschiedlichen Windows-Hardwarekonfigurationen testen
+- Leistungskennzahlen unter verschiedenen Lastbedingungen überprüfen
+- Automatisierte Tests zur Sicherstellung zuverlässiger KI-Funktionen implementieren
+- Benutzerfreundlichkeit der KI-gestützten Funktionen testen
 
 ### Phase 4: Optimierung und Bereitstellung
 
 **Leistungsoptimierung**
-- Profilieren Sie die Anwendungsleistung auf Zielhardwarekonfigurationen
-- Optimieren Sie Speicherverbrauch und Modellladestrategien
-- Implementieren Sie adaptives Verhalten basierend auf verfügbaren Hardwarefähigkeiten
-- Feinabstimmung der Benutzererfahrung für verschiedene Leistungsszenarien
+- Anwendungsleistung auf den verschiedenen Zielhardwarekonfigurationen profilieren
+- Speichernutzung und Strategien zum Laden von Modellen optimieren
+- Adaptives Verhalten basierend auf den verfügbaren Hardwarefunktionen implementieren
+- Benutzererlebnis für unterschiedliche Leistungsszenarien optimieren
 
 **Produktionsbereitstellung**
-- Paketieren Sie Anwendungen mit den richtigen KI-Modellabhängigkeiten
-- Implementieren Sie Aktualisierungsmechanismen für Modelle und Anwendungslogik
-- Konfigurieren Sie Überwachung und Analysen für Produktionsumgebungen
-- Planen Sie Rollout-Strategien für Unternehmens- und Verbraucheranwendungen
+- Anwendungen mit den erforderlichen KI-Modellabhängigkeiten paketieren
+- Aktualisierungsmechanismen für Modelle und Anwendungslogik implementieren
+- Überwachung und Analyse für Produktionsumgebungen konfigurieren
+- Einführungsstrategien für Unternehmens- und Verbraucherbereitstellungen planen
 
 ## Praktische Implementierungsbeispiele
 
-### Beispiel 1: Intelligente Dokumentenverarbeitungsanwendung
+### Beispiel 1: Anwendung zur intelligenten Dokumentverarbeitung
 
-Erstellen Sie eine Windows-Anwendung, die Dokumente mit mehreren KI-Funktionen verarbeitet:
+Eine Windows-Anwendung erstellen, die Dokumente mithilfe verschiedener KI-Funktionen verarbeitet:
 
 **Verwendete Technologien:**
-- Phi Silica für Dokumentenzusammenfassung und Fragenbeantwortung
-- OCR-APIs für Textextraktion aus gescannten Dokumenten
-- Bildbeschreibungs-APIs für Analyse von Diagrammen und Grafiken
-- Benutzerdefinierte ONNX-Modelle für Dokumentklassifikation
+- Phi Silica zum Zusammenfassen von Dokumenten und Beantworten von Fragen
+- OCR-APIs zum Extrahieren von Text aus gescannten Dokumenten
+- Bildbeschreibungs-APIs zur Analyse von Diagrammen und Schaubildern
+- Benutzerdefinierte ONNX-Modelle zur Dokumentklassifizierung
 
 **Implementierungsansatz:**
-- Entwerfen Sie eine modulare Architektur mit austauschbaren KI-Komponenten
-- Implementieren Sie asynchrone Verarbeitung für große Dokumentenstapel
-- Fügen Sie Fortschrittsanzeigen und Abbruchunterstützung für langlaufende Operationen hinzu
-- Integrieren Sie Offline-Funktionen für die Verarbeitung sensibler Dokumente
+- Eine modulare Architektur mit austauschbaren KI-Komponenten entwerfen
+- Asynchrone Verarbeitung großer Dokumentstapel implementieren
+- Fortschrittsanzeigen und Abbruchmöglichkeiten für lang laufende Vorgänge hinzufügen
+- Offlinefunktionen für die Verarbeitung vertraulicher Dokumente einbeziehen
 
-### Beispiel 2: Einzelhandels-Inventarverwaltungssystem
+### Beispiel 2: System zur Verwaltung von Einzelhandelsinventar
 
-Erstellen Sie ein KI-gestütztes Inventarsystem für Einzelhandelsanwendungen:
+Ein KI-gestütztes Inventarsystem für Einzelhandelsanwendungen erstellen:
 
 **Verwendete Technologien:**
-- Bildsegmentierung für Produktidentifikation
-- Benutzerdefinierte Vision-Modelle für Marken- und Kategorienklassifikation
-- Foundry Local-Bereitstellung spezialisierter Einzelhandels-Sprachmodelle
+- Bildsegmentierung zur Produkterkennung
+- Benutzerdefinierte Bildverarbeitungsmodelle zur Klassifizierung von Marken und Kategorien
+- Bereitstellung spezialisierter Sprachmodelle für den Einzelhandel mit Foundry Local
 - Integration in bestehende POS- und Inventarsysteme
 
 **Implementierungsansatz:**
-- Integrieren Sie Kameras für Echtzeit-Produktscanning
-- Implementieren Sie Barcode- und visuelle Produktidentifikation
-- Fügen Sie natürliche Sprachabfragen für Inventar mit lokalen Sprachmodellen hinzu
-- Entwerfen Sie eine skalierbare Architektur für den Einsatz in mehreren Filialen
+- Kameraintegration zum Scannen von Produkten in Echtzeit entwickeln
+- Barcode- und visuelle Produkterkennung implementieren
+- Abfragen zum Inventar in natürlicher Sprache mithilfe lokaler Sprachmodelle hinzufügen
+- Eine skalierbare Architektur für die Bereitstellung in mehreren Filialen entwerfen
 
-### Beispiel 3: Assistent für medizinische Dokumentation
+### Beispiel 3: Assistent für die Dokumentation im Gesundheitswesen
 
-Entwickeln Sie ein datenschutzfreundliches Tool für medizinische Dokumentation:
+Ein datenschutzfreundliches Tool zur Dokumentation im Gesundheitswesen entwickeln:
 
 **Verwendete Technologien:**
-- Phi Silica für medizinische Notizenerstellung und klinische Entscheidungsunterstützung
-- OCR für Digitalisierung handschriftlicher medizinischer Aufzeichnungen
+- Phi Silica zum Erstellen medizinischer Notizen und zur Unterstützung klinischer Entscheidungen
+- OCR zum Digitalisieren handschriftlicher Patientenakten
 - Benutzerdefinierte medizinische Sprachmodelle, bereitgestellt über Windows ML
-- Lokale Vektorspeicherung für medizinisches Wissensretrieval
+- Lokaler Vektorspeicher zum Abrufen medizinischen Wissens
 
 **Implementierungsansatz:**
-- Stellen Sie vollständigen Offline-Betrieb für Patientendatenschutz sicher
-- Implementieren Sie Validierung und Vorschläge für medizinische Terminologie
-- Fügen Sie Audit-Logging für regulatorische Compliance hinzu
-- Integrieren Sie in bestehende elektronische Patientenakten-Systeme
+- Vollständigen Offlinebetrieb zum Schutz der Patientendaten sicherstellen
+- Validierung und Vorschläge für medizinische Terminologie implementieren
+- Auditprotokollierung zur Einhaltung gesetzlicher Vorschriften hinzufügen
+- Integration in bestehende Systeme für elektronische Gesundheitsakten entwerfen
 
 ## Strategien zur Leistungsoptimierung
 
 ### Hardwarebewusste Entwicklung
 
 **NPU-Optimierung**
-- Entwerfen Sie Anwendungen, die NPU-Fähigkeiten auf Copilot+-PCs nutzen
-- Implementieren Sie einen reibungslosen Rückfall auf GPU/CPU bei Geräten ohne NPU
-- Optimieren Sie Modellformate für NPU-spezifische Beschleunigung
-- Überwachen Sie NPU-Auslastung und thermische Eigenschaften
+- Anwendungen so entwerfen, dass sie die NPU-Funktionen von Copilot+ PCs nutzen
+- Reibungsloses Ausweichen auf die GPU/oder die CPU auf Geräten ohne NPU implementieren
+- Modellformate für die NPU-spezifische Beschleunigung optimieren
+- NPU-Auslastung und thermische Eigenschaften überwachen
 
 **Speicherverwaltung**
-- Implementieren Sie effiziente Modelllade- und Caching-Strategien
-- Verwenden Sie Speicherabbildung für große Modelle, um die Startzeit zu reduzieren
-- Entwerfen Sie speicherbewusste Anwendungen für ressourcenbeschränkte Geräte
-- Implementieren Sie Modellquantisierung zur Speicheroptimierung
+- Effiziente Strategien zum Laden und Zwischenspeichern von Modellen implementieren
+- Speicherabbildung für große Modelle verwenden, um die Startzeit zu verkürzen
+- Speichersparende Anwendungen für Geräte mit begrenzten Ressourcen entwerfen
+- Modellquantisierung zur Speicheroptimierung implementieren
 
-**Batterieeffizienz**
-- Optimieren Sie KI-Operationen für minimalen Stromverbrauch
-- Implementieren Sie adaptive Verarbeitung basierend auf Batteriestatus
-- Entwerfen Sie effiziente Hintergrundverarbeitung für kontinuierliche KI-Operationen
-- Verwenden Sie Stromprofilierungs-Tools zur Optimierung des Energieverbrauchs
+**Energieeffizienz**
+- KI-Vorgänge für möglichst geringen Stromverbrauch optimieren
+- Adaptive Verarbeitung basierend auf dem Akkustatus implementieren
+- Effiziente Hintergrundverarbeitung für kontinuierliche KI-Vorgänge entwerfen
+- Tools zur Leistungsmessung verwenden, um den Energieverbrauch zu optimieren
 
-### Skalierbarkeitsüberlegungen
+### Überlegungen zur Skalierbarkeit
 
 **Multithreading**
-- Entwerfen Sie threadsichere KI-Operationen für parallele Verarbeitung
-- Implementieren Sie effiziente Arbeitsverteilung über verfügbare Kerne
-- Verwenden Sie async/await-Muster für nicht blockierende KI-Operationen
-- Planen Sie Thread-Pool-Optimierung für verschiedene Hardwarekonfigurationen
+- Threadsichere KI-Vorgänge für die gleichzeitige Verarbeitung entwerfen
+- Die Arbeitsverteilung auf verfügbare Kerne effizient implementieren
+- Async-/await-Muster für nicht blockierende KI-Vorgänge verwenden
+- Optimierung des Threadpools für unterschiedliche Hardwarekonfigurationen planen
 
 **Caching-Strategien**
-- Implementieren Sie intelligentes Caching für häufig genutzte KI-Operationen
-- Entwerfen Sie Cache-Invalidierungsstrategien für Modellaktualisierungen
-- Verwenden Sie persistentes Caching für teure Vorverarbeitungsoperationen
-- Implementieren Sie verteiltes Caching für Mehrbenutzerszenarien
+- Intelligentes Caching für häufig verwendete KI-Vorgänge implementieren
+- Strategien zur Cache-Invalidierung bei Modellaktualisierungen entwerfen
+- Persistentes Caching für aufwendige Vorverarbeitungsvorgänge verwenden
+- Verteiltes Caching für Szenarien mit mehreren Benutzern implementieren
 
-## Sicherheits- und Datenschutzbest Practices
+## Bewährte Sicherheits- und Datenschutzverfahren
 
 ### Datenschutz
 
 **Lokale Verarbeitung**
-- Stellen Sie sicher, dass sensible Daten niemals das lokale Gerät verlassen
-- Implementieren Sie sichere Speicherung für KI-Modelle und temporäre Daten
-- Verwenden Sie Windows-Sicherheitsfunktionen für Anwendungssandboxing
-- Wenden Sie Verschlüsselung für gespeicherte Modelle und Zwischenergebnisse an
+- Sicherstellen, dass vertrauliche Daten das lokale Gerät niemals verlassen
+- Sichere Speicherung für KI-Modelle und temporäre Daten implementieren
+- Windows-Sicherheitsfunktionen zur Anwendungsisolierung verwenden
+- Gespeicherte Modelle und Zwischenergebnisse der Verarbeitung verschlüsseln
 
 **Modellsicherheit**
-- Validieren Sie die Modellintegrität vor dem Laden und der Ausführung
-- Implementieren Sie sichere Mechanismen zur Modellaktualisierung
-- Verwenden Sie signierte Modelle, um Manipulationen zu verhindern
-- Wenden Sie Zugriffskontrollen für Modelfiles und Konfigurationen an
+- Modellintegrität vor dem Laden und Ausführen überprüfen
+- Sichere Mechanismen zur Modellaktualisierung implementieren
+- Signierte Modelle verwenden, um Manipulationen zu verhindern
+- Zugriffskontrollen für Modelldateien und Konfigurationen anwenden
 
-### Compliance-Überlegungen
+### Compliance-Aspekte
 
-**Regulatorische Ausrichtung**
-- Entwerfen Sie Anwendungen, die GDPR-, HIPAA- und andere regulatorische Anforderungen erfüllen
-- Implementieren Sie Audit-Logging für KI-Entscheidungsprozesse
-- Bieten Sie Transparenzfunktionen für KI-generierte Ergebnisse
-- Ermöglichen Sie Benutzern die Kontrolle über KI-Datenverarbeitung
+**Einhaltung gesetzlicher Vorschriften**
+- Anwendungen so entwerfen, dass sie die Anforderungen der DSGVO, HIPAA und weiterer Vorschriften erfüllen
+- Auditprotokollierung für KI-Entscheidungsprozesse implementieren
+- Transparenzfunktionen für KI-generierte Ergebnisse bereitstellen
+- Benutzern Kontrolle über die KI-Datenverarbeitung ermöglichen
 
 **Unternehmenssicherheit**
-- Integrieren Sie in Windows-Unternehmenssicherheitsrichtlinien
-- Unterstützen Sie verwaltete Bereitstellung durch Unternehmensverwaltungstools
-- Implementieren Sie rollenbasierte Zugriffskontrollen für KI-Funktionen
-- Bieten Sie administrative Steuerung für KI-Funktionalität
+- Integration in die Windows-Sicherheitsrichtlinien für Unternehmen
+- Verwaltete Bereitstellung über Unternehmensverwaltungstools unterstützen
+- Rollenbasierte Zugriffskontrollen für KI-Funktionen implementieren
+- Administratoren Steuerelemente für KI-Funktionen bereitstellen
 
 ## Fehlerbehebung und Debugging
 
-### Häufige Entwicklungsprobleme
+### Häufige Herausforderungen bei der Entwicklung
 
-**Build-Konfigurationsprobleme**
-- Stellen Sie die ARM64-Plattformkonfiguration für Windows AI API-Beispiele sicher
-- Überprüfen Sie die Kompatibilität der Windows App SDK-Version (1.8.1+ erforderlich)
-- Überprüfen Sie, ob die Paketidentität ordnungsgemäß konfiguriert ist (erforderlich für Windows AI APIs)
-- Validieren Sie, dass Build-Tools die Ziel-Framework-Version unterstützen
+**Probleme mit der Buildkonfiguration**
+- ARM64-Plattformkonfiguration für Windows AI API-Beispiele sicherstellen
+- Kompatibilität der Windows App SDK-Version überprüfen (1.8.1 oder höher erforderlich)
+- Überprüfen, ob die Paketidentität korrekt konfiguriert ist (für Windows AI APIs erforderlich)
+- Sicherstellen, dass die Buildtools die Zielversion des Frameworks unterstützen
 
-**Modellladeprobleme**
-- Validieren Sie die ONNX-Modellkompatibilität mit Windows ML
-- Überprüfen Sie die Modelldateiintegrität und Formatanforderungen
-- Verifizieren Sie Hardwareanforderungen für spezifische Modelle
-- Debuggen Sie Speicherzuweisungsprobleme beim Modellladen
-- Stellen Sie die Registrierung des Ausführungsanbieters für Hardwarebeschleunigung sicher
+**Probleme beim Laden von Modellen**
+- Kompatibilität des ONNX-Modells mit Windows ML überprüfen
+- Integrität der Modelldatei und Formatvoraussetzungen überprüfen
+- Hardwareanforderungen bestimmter Modelle überprüfen
+- Probleme bei der Speicherzuweisung während des Modellladens beheben
+- Registrierung des Ausführungsanbieters für die Hardwarebeschleunigung sicherstellen
 
-**Bereitstellungsmodus-Überlegungen**
-- **Self-Contained Mode**: Vollständig unterstützt mit größerer Bereitstellungsgröße
-- **Framework-Dependent Mode**: Kleinerer Fußabdruck, erfordert jedoch gemeinsame Laufzeit
-- **Unpackaged Applications**: Nicht mehr unterstützt für Windows AI APIs
-- Verwenden Sie `dotnet run -p:Platform=ARM64 -p:SelfContained=true` für selbstständige ARM64-Bereitstellung
+**Aspekte des Bereitstellungsmodus**
+- **Eigenständiger Modus**: Vollständig unterstützt, jedoch mit größerem Bereitstellungsumfang
+- **Frameworkabhängiger Modus**: Kompakter, erfordert jedoch eine gemeinsam genutzte Laufzeitumgebung
+- **Nicht paketierte Anwendungen**: Für Windows AI APIs nicht mehr unterstützt
+- Verwenden Sie `dotnet run -p:Platform=ARM64 -p:SelfContained=true` für eine eigenständige ARM64-Bereitstellung
 
 **Leistungsprobleme**
-- Profilieren Sie die Anwendungsleistung auf verschiedenen Hardwarekonfigurationen
-- Identifizieren Sie Engpässe in KI-Verarbeitungspipelines
-- Optimieren Sie Datenvorverarbeitungs- und Nachverarbeitungsoperationen
-- Implementieren Sie Leistungsüberwachung und Warnungen
+- Anwendungsleistung auf verschiedenen Hardwarekonfigurationen profilieren
+- Engpässe in KI-Verarbeitungspipelines ermitteln
+- Vor- und Nachverarbeitung von Daten optimieren
+- Leistungsüberwachung und Warnmeldungen implementieren
 
-**Integrationsschwierigkeiten**
-- Debuggen Sie API-Integrationsprobleme mit ordnungsgemäßer Fehlerbehandlung
-- Validieren Sie Eingabedatenformate und Vorverarbeitungsanforderungen
-- Testen Sie Randfälle und Fehlerbedingungen gründlich
-- Implementieren Sie umfassendes Logging zur Fehlerbehebung in der Produktion
+**Integrationsprobleme**
+- Probleme bei der API-Integration mithilfe geeigneter Fehlerbehandlung beheben
+- Eingabedatenformate und Anforderungen an die Vorverarbeitung überprüfen
+- Randfälle und Fehlerbedingungen gründlich testen
+- Umfassende Protokollierung zur Behebung von Problemen in der Produktionsumgebung implementieren
 
-### Debugging-Tools und Techniken
+### Tools und Techniken zur Fehlerbehebung
 
 **Visual Studio-Integration**
-- Verwenden Sie den AI Toolkit-Debugger zur Analyse der Modellausführung
-- Implementieren Sie Leistungsprofilierung für KI-Operationen
-- Debuggen Sie asynchrone KI-Operationen mit ordnungsgemäßer Ausnahmebehandlung
-- Verwenden Sie Speicherprofilierungs-Tools zur Optimierung
+- Den AI Toolkit-Debugger zur Analyse der Modellausführung verwenden
+- Leistungsprofiling für KI-Vorgänge implementieren
+- Asynchrone KI-Vorgänge mit geeigneter Ausnahmebehandlung debuggen
+- Tools zur Speicherprofilierung zur Optimierung verwenden
 
 **Windows AI Foundry-Tools**
-- Nutzen Sie Foundry Local CLI für Modelltests und Validierung
-- Verwenden Sie Windows AI API-Testtools zur Integrationsüberprüfung
-- Implementieren Sie benutzerdefiniertes Logging zur Überwachung von KI-Operationen
-- Erstellen Sie automatisierte Tests für die Zuverlässigkeit der KI-Funktionalität
+- Foundry Local CLI zum Testen und Validieren von Modellen nutzen
+- Tools zum Testen von Windows AI APIs zur Überprüfung der Integration verwenden
+- Benutzerdefinierte Protokollierung zur Überwachung von KI-Vorgängen implementieren
+- Automatisierte Tests zur Sicherstellung zuverlässiger KI-Funktionen erstellen
 
-## Zukunftssicherung Ihrer Anwendungen
+## Anwendungen zukunftssicher gestalten
 
-### Aufkommende Technologien
+### Neue Technologien
 
 **Hardware der nächsten Generation**
-- Entwerfen Sie Anwendungen, die zukünftige NPU-Fähigkeiten nutzen
-- Planen Sie für größere Modellgrößen und Komplexität
-- Implementieren Sie adaptive Architekturen für sich entwickelnde Hardware
-- Berücksichtigen Sie quantenbereite Algorithmen für zukünftige Kompatibilität
+- Anwendungen so entwerfen, dass sie künftige NPU-Funktionen nutzen
+- Größere und komplexere Modelle einplanen
+- Adaptive Architekturen für sich weiterentwickelnde Hardware implementieren
+- Quantenfähige Algorithmen zur Sicherstellung künftiger Kompatibilität berücksichtigen
 
 **Erweiterte KI-Funktionen**
-- Bereiten Sie sich auf multimodale KI-Integration über mehr Datentypen vor
-- Planen Sie für Echtzeit-Kollaborative KI zwischen mehreren Geräten
-- Entwerfen Sie für Fähigkeiten des föderierten Lernens
-- Berücksichtigen Sie Edge-Cloud-Hybrid-Intelligenz-Architekturen
+- Auf die Integration multimodaler KI für weitere Datentypen vorbereiten
+- Echtzeit-Zusammenarbeit von KI-Systemen auf mehreren Geräten einplanen
+- Architektur für föderiertes Lernen entwerfen
+- Hybride Architekturen für Edge- und Cloud-Intelligenz berücksichtigen
 
-### Kontinuierliches Lernen und Anpassung
+### Kontinuierliches Lernen und Anpassen
 
 **Modellaktualisierungen**
-- Implementieren Sie nahtlose Mechanismen zur Modellaktualisierung
-- Entwerfen Sie Anwendungen, die sich an verbesserte Modellfähigkeiten anpassen
-- Planen Sie für Rückwärtskompatibilität mit bestehenden Modellen
-- Implementieren Sie A/B-Tests zur Bewertung der Modellleistung
+- Nahtlose Mechanismen zur Modellaktualisierung implementieren
+- Anwendungen so entwerfen, dass sie sich an verbesserte Modellfunktionen anpassen
+- Abwärtskompatibilität mit vorhandenen Modellen einplanen
+- A-/B-Tests zur Bewertung der Modellleistung implementieren
 
-**Feature-Entwicklung**
-- Entwerfen Sie modulare Architekturen, die neue KI-Funktionen aufnehmen können
-- Planen Sie die Integration aufkommender Windows AI APIs
-- Implementieren Sie Feature-Flags für schrittweise Funktionseinführung
-- Entwerfen Sie Benutzeroberflächen, die sich an erweiterte KI-Funktionen anpassen
+**Weiterentwicklung von Funktionen**
+- Modulare Architekturen entwerfen, die neue KI-Funktionen aufnehmen können
+- Integration neuer Windows AI APIs einplanen
+- Funktionsflags für die schrittweise Einführung neuer Funktionen implementieren
+- Benutzeroberflächen entwerfen, die sich an erweiterte KI-Funktionen anpassen
 
 ## Fazit
 
-Die Entwicklung von Windows Edge AI repräsentiert die Konvergenz leistungsstarker KI-Funktionen mit der robusten, sicheren und skalierbaren Windows-Plattform. Durch die Beherrschung des Windows AI Foundry-Ökosystems können Entwickler intelligente Anwendungen erstellen, die außergewöhnliche Benutzererlebnisse bieten und gleichzeitig die höchsten Standards für Datenschutz, Sicherheit und Leistung einhalten.
+Die Entwicklung von Edge-KI für Windows vereint leistungsstarke KI-Funktionen mit der robusten, sicheren und skalierbaren Windows-Plattform. Wer das Windows AI Foundry-Ökosystem beherrscht, kann intelligente Anwendungen entwickeln, die ein hervorragendes Benutzererlebnis bieten und gleichzeitig höchste Datenschutz-, Sicherheits- und Leistungsstandards erfüllen.
 
-Die Kombination aus Windows AI APIs, Foundry Local und Windows ML bietet eine unvergleichliche Grundlage für die Entwicklung der nächsten Generation intelligenter Windows-Anwendungen. Während sich die KI weiterentwickelt, stellt die Windows-Plattform sicher, dass Ihre Anwendungen mit aufkommenden Technologien skalieren und gleichzeitig Kompatibilität und Leistung über das vielfältige Windows-Hardware-Ökosystem hinweg beibehalten.
+Die Kombination aus Windows AI APIs, Foundry Local und Windows ML bietet eine unvergleichliche Grundlage für die Entwicklung der nächsten Generation intelligenter Windows-Anwendungen. Während sich die KI weiterentwickelt, stellt die Windows-Plattform sicher, dass Ihre Anwendungen mit neuen Technologien Schritt halten und zugleich im vielfältigen Windows-Hardwareökosystem kompatibel und leistungsfähig bleiben.
 
-Egal, ob Sie Verbraucheranwendungen, Unternehmenslösungen oder spezialisierte Branchentools entwickeln, die Entwicklung von Windows Edge AI ermöglicht es Ihnen, intelligente, reaktionsschnelle und tief integrierte Erlebnisse zu schaffen, die das volle Potenzial moderner Windows-Geräte nutzen.
+Ganz gleich, ob Sie Verbraucher- oder Unternehmensanwendungen oder spezialisierte Branchenlösungen entwickeln: Die Entwicklung von Edge-KI für Windows ermöglicht intelligente, reaktionsschnelle und tief integrierte Erlebnisse, die das volle Potenzial moderner Windows-Geräte ausschöpfen.
 
 ## Zusätzliche Ressourcen
 
-### Dokumentation und Lernen
-- [Windows AI Foundry Dokumentation](https://learn.microsoft.com/windows/ai/)
-- [Windows AI APIs Referenz](https://learn.microsoft.com/windows/ai/apis/)
-- [Erste Schritte beim Erstellen einer App mit Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local Erste Schritte](https://learn.microsoft.com/windows/ai/found
-- [Windows ML Übersicht](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
+### Dokumentation und Lernmaterialien
+- [Dokumentation zu Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
+- [Referenz zu Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/)
+- [Erste Schritte bei der Entwicklung einer App mit Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Erste Schritte mit Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Übersicht über Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
 - [Systemanforderungen für das Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-- [Einrichtung der Entwicklungsumgebung für das Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Entwicklungsumgebung für das Windows App SDK einrichten](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Beispiel-Repositories und Code
-- [Windows App SDK Beispiele - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Windows App SDK Beispiele - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
-- [ONNX Runtime Inferenz-Beispiele](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Windows App SDK Beispiele Repository](https://github.com/microsoft/WindowsAppSDK-Samples)
+### Beispielrepositorys und Code
+- [Windows App SDK-Beispiele – Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK-Beispiele – Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+- [Beispiele für ONNX Runtime-Inferenz](https://github.com/microsoft/onnxruntime-inference-examples)
+- [Repository mit Windows App SDK-Beispielen](https://github.com/microsoft/WindowsAppSDK-Samples)
 
-### Entwicklungswerkzeuge
+### Entwicklungstools
 - [AI Toolkit für Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [AI Dev Galerie](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
-- [Windows AI Beispiele](https://learn.microsoft.com/windows/ai/samples/)
-- [Werkzeuge zur Modellkonvertierung](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Windows AI-Beispiele](https://learn.microsoft.com/windows/ai/samples/)
+- [Tools zur Modellkonvertierung](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
 ### Technischer Support
-- [Windows ML Dokumentation](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
-- [ONNX Runtime Dokumentation](https://onnxruntime.ai/docs/)
-- [Windows App SDK Dokumentation](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Probleme melden - Windows App SDK Beispiele](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Dokumentation zu Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
+- [Dokumentation zu ONNX Runtime](https://onnxruntime.ai/docs/)
+- [Dokumentation zum Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
+- [Probleme melden – Windows App SDK-Beispiele](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Community und Support
-- [Windows Entwickler-Community](https://developer.microsoft.com/en-us/windows/)
-- [Windows AI Foundry Blog](https://blogs.windows.com/windowsdeveloper/)
-- [Microsoft Learn AI Training](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Windows Developer Community](https://developer.microsoft.com/en-us/windows/)
+- [Windows AI Foundry-Blog](https://blogs.windows.com/windowsdeveloper/)
+- [KI-Schulungen auf Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Dieser Leitfaden wurde entwickelt, um sich mit dem schnell fortschreitenden Windows AI-Ökosystem weiterzuentwickeln. Regelmäßige Updates gewährleisten die Anpassung an die neuesten Plattformfunktionen und bewährte Entwicklungspraktiken.*
+*Dieser Leitfaden wird mit dem sich rasch weiterentwickelnden Windows-KI-Ökosystem kontinuierlich aktualisiert. Regelmäßige Aktualisierungen gewährleisten, dass er mit den neuesten Plattformfunktionen und bewährten Entwicklungsverfahren Schritt hält.*
 
-[08. Praktische Übungen mit Microsoft Foundry Local - Komplettes Entwickler-Toolkit](../Module08/README.md)
+[08. Praxisleitfaden zu Microsoft Foundry Local – vollständiges Entwickler-Toolkit](../Module08/README.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

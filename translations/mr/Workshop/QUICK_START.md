@@ -1,26 +1,26 @@
-# कार्यशाळा जलद प्रारंभ मार्गदर्शक
+# वर्कशॉपसाठी झटपट प्रारंभ मार्गदर्शक
 
 ## पूर्वतयारी
 
-### 1. फाउंड्री लोकल स्थापित करा
+### 1. Foundry Local स्थापित करा
 
 अधिकृत स्थापना मार्गदर्शकाचे अनुसरण करा:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Python Dependencies स्थापित करा
+### 2. Python अवलंबने स्थापित करा
 
-कार्यशाळा डिरेक्टरीमधून:
+Workshop निर्देशिकेतून:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,7 +36,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## कार्यशाळा नमुने चालवणे
+## वर्कशॉपचे नमुने चालवणे
 
 ### सत्र 01: मूलभूत चॅट
 
@@ -45,9 +45,9 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**पर्यावरण व्हेरिएबल्स:**
+**पर्यावरण चल:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -58,21 +58,21 @@ cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**पर्यावरण व्हेरिएबल्स:**
+**पर्यावरण चल:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### सत्र 02: RAG मूल्यांकन (Ragas)
+### सत्र 02: RAG मूल्यमापन (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**टीप**: `requirements.txt` द्वारे अतिरिक्त dependencies स्थापित करणे आवश्यक आहे
+**टीप**: याद्वारे स्थापित कराव्या लागणाऱ्या अतिरिक्त अवलंबनांची आवश्यकता आहे `requirements.txt`
 
 ### सत्र 03: बेंचमार्किंग
 
@@ -81,26 +81,26 @@ cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**पर्यावरण व्हेरिएबल्स:**
+**पर्यावरण चल:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**आउटपुट**: विलंब, थ्रूपुट, आणि पहिल्या टोकन मेट्रिक्ससह JSON
+**आउटपुट**: विलंब, थ्रूपुट आणि पहिल्या टोकनच्या मेट्रिक्ससह JSON
 
-### सत्र 04: मॉडेल तुलना
+### सत्र 04: मॉडेलची तुलना
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**पर्यावरण व्हेरिएबल्स:**
+**पर्यावरण चल:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
@@ -112,10 +112,10 @@ cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**पर्यावरण व्हेरिएबल्स:**
+**पर्यावरण चल:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -126,7 +126,7 @@ cd Workshop/samples
 python -m session06.models_router
 ```
 
-**राउटिंग लॉजिकची चाचणी** अनेक हेतूंसाठी (कोड, सारांश, वर्गीकरण)
+**राउटिंग लॉजिकची चाचणी करते** अनेक उद्दिष्टांसह (कोड, सारांश, वर्गीकरण)
 
 ### सत्र 06: पाइपलाइन
 
@@ -134,34 +134,34 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**जटिल मल्टी-स्टेप पाइपलाइन** नियोजन, अंमलबजावणी, आणि सुधारणा यासह
+**गुंतागुंतीची बहु-चरणीय पाइपलाइन** नियोजन, अंमलबजावणी आणि परिष्करणासह
 
 ## स्क्रिप्ट्स
 
-### बेंचमार्क रिपोर्ट निर्यात करा
+### बेंचमार्क अहवाल निर्यात करा
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**आउटपुट**: Markdown टेबल + JSON मेट्रिक्स
+**आउटपुट**: Markdown तक्ता + JSON मेट्रिक्स
 
-### Markdown CLI पॅटर्न्स लिंट करा
+### Markdown CLI पॅटर्नची लिंट तपासणी
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**उद्देश**: दस्तऐवजामध्ये कालबाह्य CLI पॅटर्न्स शोधा
+**उद्देश**: दस्तऐवजीकरणातील कालबाह्य CLI पॅटर्न शोधणे
 
 ## चाचणी
 
-### स्मोक चाचण्या
+### धावती चाचणी
 
 ```bash
 cd Workshop
@@ -170,19 +170,19 @@ python -m tests.smoke
 
 **चाचण्या**: मुख्य नमुन्यांची मूलभूत कार्यक्षमता
 
-## समस्या निवारण
+## समस्यानिवारण
 
 ### सेवा चालू नाही
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### मॉड्यूल आयात त्रुटी
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### मॉडेल सापडले नाही
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## पर्यावरण व्हेरिएबल संदर्भ
+## पर्यावरण चलांचा संदर्भ
 
-### कोर कॉन्फिगरेशन
-| व्हेरिएबल | डीफॉल्ट | वर्णन |
+### मुख्य कॉन्फिगरेशन
+| चल | मूलभूत मूल्य | वर्णन |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | बदलते | वापरण्यासाठी मॉडेल उपनाम |
-| `FOUNDRY_LOCAL_ENDPOINT` | ऑटो | सेवा endpoint ओव्हरराइड करा |
-| `SHOW_USAGE` | `0` | टोकन वापर आकडेवारी दर्शवा |
-| `RETRY_ON_FAIL` | `1` | पुनर्प्रयत्न लॉजिक सक्षम करा |
-| `RETRY_BACKOFF` | `1.0` | प्रारंभिक पुनर्प्रयत्न विलंब (सेकंद) |
+| `FOUNDRY_LOCAL_ALIAS` | बदलते | वापरायचा मॉडेल उपनाम |
+| `FOUNDRY_LOCAL_ENDPOINT` | (रिक्त) | आधीपासून सुरू असलेल्या OpenAI-सुसंगत सेवेशी कनेक्ट करा |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | पर्यायी स्थानिक SDK सेवा बाइंड URL |
+| `SHOW_USAGE` | `0` | टोकन वापराची आकडेवारी दाखवा |
+| `RETRY_ON_FAIL` | `1` | पुन्हा प्रयत्न करण्याचे लॉजिक सक्षम करा |
+| `RETRY_BACKOFF` | `1.0` | पुन्हा प्रयत्न करण्यासाठी सुरुवातीचा विलंब (सेकंद) |
 
 ### सत्र-विशिष्ट
-| व्हेरिएबल | डीफॉल्ट | वर्णन |
+| चल | मूलभूत मूल्य | वर्णन |
 |----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | एम्बेडिंग मॉडेल |
 | `RAG_QUESTION` | नमुना पहा | RAG चाचणी प्रश्न |
-| `BENCH_MODELS` | बदलते | अल्पविरामाने वेगळे केलेले मॉडेल्स |
+| `BENCH_MODELS` | बदलते | स्वल्पविरामाने विभक्त केलेली मॉडेल्स |
 | `BENCH_ROUNDS` | `3` | बेंचमार्क पुनरावृत्ती |
 | `BENCH_PROMPT` | नमुना पहा | बेंचमार्क प्रॉम्प्ट |
-| `BENCH_STREAM` | `0` | पहिल्या टोकन विलंब मोजा |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | प्राथमिक एजंट मॉडेल |
+| `BENCH_STREAM` | `0` | पहिल्या टोकनचा विलंब मोजा |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | प्राथमिक एजंट मॉडेल |
 | `AGENT_MODEL_EDITOR` | प्राथमिक | संपादक एजंट मॉडेल |
-| `SLM_ALIAS` | `phi-4-mini` | लहान भाषा मॉडेल |
+| `SLM_ALIAS` | `qwen3-0.6b` | लहान भाषा मॉडेल |
 | `LLM_ALIAS` | `qwen2.5-7b` | मोठे भाषा मॉडेल |
 | `COMPARE_PROMPT` | नमुना पहा | तुलना प्रॉम्प्ट |
 
 ## शिफारस केलेली मॉडेल्स
 
 ### विकास आणि चाचणी
-- **phi-4-mini** - गुणवत्ता आणि गती यामध्ये संतुलित
+- **qwen3-0.6b** - CPU वर चालण्यास सक्षम असा सुरुवातीचा छोटा पर्याय
+- **phi-4-mini** - गुणवत्ता आणि वेग यांचा संतुलित मेळ
 - **qwen2.5-0.5b** - वर्गीकरणासाठी अतिशय जलद
-- **gemma-2-2b** - चांगली गुणवत्ता, मध्यम गती
+- **qwen3-1.7b** - Qwen 3 चा मोठा पर्याय
 
 ### उत्पादन परिस्थिती
-- **phi-4-mini** - सामान्य उद्देश
-- **deepseek-coder-1.3b** - कोड जनरेशन
-- **qwen2.5-7b** - उच्च गुणवत्ता प्रतिसाद
+- **phi-4-mini** - सर्वसाधारण वापरासाठी
+- **qwen2.5-coder-0.5b** - कोड निर्मिती
+- **qwen2.5-7b** - उच्च दर्जाची उत्तरे
 
-## SDK दस्तऐवज
+## SDK दस्तऐवजीकरण
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## मदत मिळवणे
+## मदत मिळवा
 
-1. सेवा स्थिती तपासा: `foundry service status`
+1. सेवेची स्थिती तपासा: `foundry server status`
 2. लॉग पहा: Foundry Local सेवा लॉग तपासा
 3. SDK दस्तऐवज तपासा: https://github.com/microsoft/Foundry-Local
-4. नमुना कोड पुनरावलोकन करा: सर्व नमुन्यांमध्ये तपशीलवार docstrings आहेत
+4. नमुना कोडचे पुनरावलोकन करा: सर्व नमुन्यांमध्ये तपशीलवार docstrings आहेत
 
 ## पुढील पायऱ्या
 
-1. सर्व कार्यशाळा सत्रे क्रमाने पूर्ण करा
+1. वर्कशॉपची सर्व सत्रे क्रमाने पूर्ण करा
 2. वेगवेगळ्या मॉडेल्ससह प्रयोग करा
-3. तुमच्या उपयोग प्रकरणांसाठी नमुने सुधारित करा
+3. तुमच्या वापराच्या परिस्थितीनुसार नमुने बदला
 
 ---
 
 **शेवटचे अद्यतन**: 2025-01-08  
-**कार्यशाळा आवृत्ती**: नवीनतम  
-**SDK**: Foundry Local Python SDK
+**वर्कशॉप आवृत्ती**: नवीनतम  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी, कृपया लक्षात ठेवा की स्वयंचलित भाषांतरे त्रुटी किंवा अचूकतेच्या अभावाने युक्त असू शकतात. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून उद्भवलेल्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

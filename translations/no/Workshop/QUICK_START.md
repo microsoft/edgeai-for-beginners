@@ -1,4 +1,4 @@
-# Workshop Hurtigstartguide
+# Hurtigstartveiledning for verkstedet
 
 ## Forutsetninger
 
@@ -9,13 +9,13 @@ https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Installer Python-avhengigheter
@@ -36,9 +36,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Kjøre Workshop-eksempler
+## Kjøring av Workshop-eksempler
 
-### Økt 01: Grunnleggende Chat
+### Økt 01: Grunnleggende chat
 
 ```bash
 cd Workshop/samples
@@ -47,11 +47,11 @@ python -m session01.chat_bootstrap "What are the benefits of local AI?"
 
 **Miljøvariabler:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Økt 02: RAG Pipeline
+### Økt 02: RAG-pipeline
 
 ```bash
 cd Workshop/samples
@@ -60,19 +60,19 @@ python -m session02.rag_pipeline
 
 **Miljøvariabler:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Økt 02: RAG Evaluering (Ragas)
+### Økt 02: RAG-evaluering (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Merk**: Krever ekstra avhengigheter installert via `requirements.txt`
+**Merk**: Krever at ekstra avhengigheter installeres via `requirements.txt`
 
 ### Økt 03: Benchmarking
 
@@ -83,15 +83,15 @@ python -m session03.benchmark_oss_models
 
 **Miljøvariabler:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Utdata**: JSON med latenstid, gjennomstrømning og første-token-metrikker
+**Utdata**: JSON med målinger av latenstid, gjennomstrømming og tid til første token
 
-### Økt 04: Modell-sammenligning
+### Økt 04: Sammenligning av modeller
 
 ```bash
 cd Workshop/samples
@@ -100,12 +100,12 @@ python -m session04.model_compare
 
 **Miljøvariabler:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Økt 05: Multi-agent Orkestrering
+### Økt 05: Orkestrering av flere agenter
 
 ```bash
 cd Workshop/samples
@@ -114,8 +114,8 @@ python -m session05.agents_orchestrator
 
 **Miljøvariabler:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -126,7 +126,7 @@ cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Tester rutelogikk** med flere intensjoner (kode, oppsummering, klassifisering)
+**Tester rutelogikken** med flere intensjoner (kode, oppsummering, klassifisering)
 
 ### Økt 06: Pipeline
 
@@ -134,30 +134,30 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**Kompleks flertrinns pipeline** med planlegging, utførelse og forbedring
+**Kompleks pipeline med flere trinn** med planlegging, utføring og forbedring
 
 ## Skript
 
-### Eksporter Benchmark-rapport
+### Eksporter benchmark-rapport
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Utdata**: Markdown-tabell + JSON-metrikker
+**Utdata**: Markdown-tabell + JSON-målinger
 
-### Lint Markdown CLI-mønstre
+### CLI-mønstre for Markdown-linting
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Formål**: Oppdage utdaterte CLI-mønstre i dokumentasjon
+**Formål**: Oppdag utdaterte CLI-mønstre i dokumentasjonen
 
 ## Testing
 
@@ -168,7 +168,7 @@ cd Workshop
 python -m tests.smoke
 ```
 
-**Tester**: Grunnleggende funksjonalitet for nøkkel-eksempler
+**Tester**: Grunnleggende funksjonalitet i viktige eksempler
 
 ## Feilsøking
 
@@ -176,16 +176,16 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Modulimportfeil
+### Feil ved modulimport
 
 ```bash
 # Ensure virtual environment is activated
@@ -200,87 +200,89 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Modell ikke funnet
+### Finner ikke modellen
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Referanse for miljøvariabler
 
-### Kjernekonfigurasjon
-| Variabel | Standard | Beskrivelse |
+### Kjerneinnstillinger
+| Variabel | Standardverdi | Beskrivelse |
 |----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | Varierer | Modellalias som skal brukes |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Overstyr tjenesteendepunkt |
-| `SHOW_USAGE` | `0` | Vis token-bruksstatistikk |
-| `RETRY_ON_FAIL` | `1` | Aktiver retry-logikk |
-| `RETRY_BACKOFF` | `1.0` | Startforsinkelse for retry (sekunder) |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tom) | Koble til en eksisterende OpenAI-kompatibel tjeneste |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valgfri bindings-URL for lokal SDK-tjeneste |
+| `SHOW_USAGE` | `0` | Vis statistikk over tokenbruk |
+| `RETRY_ON_FAIL` | `1` | Aktiver logikk for nye forsøk |
+| `RETRY_BACKOFF` | `1.0` | Innledende forsinkelse før nytt forsøk (sekunder) |
 
-### Økt-spesifikk
-| Variabel | Standard | Beskrivelse |
+### Øktspesifikk
+| Variabel | Standardverdi | Beskrivelse |
 |----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding-modell |
-| `RAG_QUESTION` | Se eksempel | RAG testspørsmål |
-| `BENCH_MODELS` | Varierer | Komma-separerte modeller |
+| `RAG_QUESTION` | Se eksempelet | Spørsmål for RAG-test |
+| `BENCH_MODELS` | Varierer | Modeller atskilt med komma |
 | `BENCH_ROUNDS` | `3` | Benchmark-iterasjoner |
-| `BENCH_PROMPT` | Se eksempel | Benchmark-prompt |
-| `BENCH_STREAM` | `0` | Måle første-token-latenstid |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primær agentmodell |
-| `AGENT_MODEL_EDITOR` | Primær | Editor-agentmodell |
-| `SLM_ALIAS` | `phi-4-mini` | Liten språkmodell |
+| `BENCH_PROMPT` | Se eksempelet | Benchmark-ledetekst |
+| `BENCH_STREAM` | `0` | Mål latenstid til første token |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Modell for primæragenten |
+| `AGENT_MODEL_EDITOR` | Primær | Modell for redigeringsagenten |
+| `SLM_ALIAS` | `qwen3-0.6b` | Liten språkmodell |
 | `LLM_ALIAS` | `qwen2.5-7b` | Stor språkmodell |
-| `COMPARE_PROMPT` | Se eksempel | Sammenligningsprompt |
+| `COMPARE_PROMPT` | Se eksempelet | Sammenligningsledetekst |
 
 ## Anbefalte modeller
 
 ### Utvikling og testing
+- **qwen3-0.6b** - Lite utgangspunkt som kan kjøres på CPU
 - **phi-4-mini** - Balansert kvalitet og hastighet
-- **qwen2.5-0.5b** - Veldig rask for klassifisering
-- **gemma-2-2b** - God kvalitet, moderat hastighet
+- **qwen2.5-0.5b** - Svært rask for klassifisering
+- **qwen3-1.7b** - Større Qwen 3-alternativ
 
-### Produksjonsscenarier
-- **phi-4-mini** - Generelt formål
-- **deepseek-coder-1.3b** - Kodegenerering
-- **qwen2.5-7b** - Høykvalitets svar
+### Produksjonsscenarioer
+- **phi-4-mini** - Til generelle formål
+- **qwen2.5-coder-0.5b** - Kodegenerering
+- **qwen2.5-7b** - Svar av høy kvalitet
 
 ## SDK-dokumentasjon
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Få hjelp
 
-1. Sjekk tjenestestatus: `foundry service status`
-2. Se logger: Sjekk Foundry Local tjenestelogger
-3. Sjekk SDK-dokumentasjon: https://github.com/microsoft/Foundry-Local
-4. Gå gjennom eksempelkode: Alle eksempler har detaljerte docstrings
+1. Kontroller tjenestestatus: `foundry server status`
+2. Vis logger: Kontroller loggene for Foundry Local-tjenesten
+3. Se SDK-dokumentasjonen: https://github.com/microsoft/Foundry-Local
+4. Se gjennom eksempelkoden: Alle eksemplene har detaljerte docstrings
 
 ## Neste steg
 
-1. Fullfør alle workshop-økter i rekkefølge
-2. Eksperimenter med forskjellige modeller
-3. Modifiser eksempler for dine bruksområder
+1. Fullfør alle øktene i verkstedet i rekkefølge
+2. Eksperimenter med ulike modeller
+3. Tilpass eksemplene til dine bruksområder
 
 ---
 
 **Sist oppdatert**: 2025-01-08  
-**Workshop-versjon**: Siste  
-**SDK**: Foundry Local Python SDK
+**Verkstedversjon**: Siste  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på dets opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

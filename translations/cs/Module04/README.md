@@ -1,174 +1,180 @@
-# Kapitola 04: Konverze formátů modelů a kvantizace - Přehled kapitoly
+# Kapitola 04: Převod formátů modelů a kvantizace – přehled kapitoly
 
-Vzestup EdgeAI učinil konverzi formátů modelů a kvantizaci klíčovými technologiemi pro nasazení pokročilých schopností strojového učení na zařízeních s omezenými zdroji. Tato komplexní kapitola poskytuje kompletní průvodce porozuměním, implementací a optimalizací modelů pro scénáře nasazení na okraji.
+Nástup EdgeAI učinil z převodu formátů modelů a kvantizace nezbytné technologie pro nasazování pokročilých funkcí strojového učení na zařízeních s omezenými prostředky. Tato obsáhlá kapitola nabízí kompletního průvodce porozuměním modelům pro nasazení na okrajových zařízeních, jejich implementací a optimalizací.
 
-## 📚 Struktura kapitoly a učební cesta
+## 📚 Struktura kapitoly a studijní plán
 
-Tato kapitola je rozdělena do sedmi postupných sekcí, které na sebe navazují a vytvářejí komplexní porozumění optimalizaci modelů pro edge computing:
+Kapitola je rozdělena do sedmi navazujících částí, z nichž každá staví na předchozí a společně poskytují komplexní přehled optimalizace modelů pro edge computing:
 
 ---
 
-## [Sekce 1: Základy konverze formátů modelů a kvantizace](./01.Introduce.md)
+## [Část 1: Základy převodu formátů modelů a kvantizace](./01.Introduce.md)
 
 ### 🎯 Přehled
-Tato úvodní sekce stanovuje teoretický rámec pro optimalizaci modelů v prostředí edge computingu, pokrývá hranice kvantizace od 1-bitové po 8-bitovou přesnost a klíčové strategie konverze formátů.
+Tato úvodní část představuje teoretický rámec optimalizace modelů v prostředích edge computingu. Zabývá se rozsahem kvantizace od přesnosti 1 bit až po 8 bitů a klíčovými strategiemi převodu formátů.
 
 **Klíčová témata:**
-- Rámec klasifikace přesnosti (ultra-nízká, nízká, střední přesnost)
+- Rámec klasifikace přesnosti (ultranízká, nízká a střední přesnost)
 - Výhody a případy použití formátů GGUF a ONNX
-- Výhody kvantizace pro provozní efektivitu a flexibilitu nasazení
-- Výkonnostní benchmarky a porovnání paměťových nároků
+- Přínosy kvantizace pro provozní efektivitu a flexibilitu nasazení
+- Výkonnostní benchmarky a srovnání paměťových nároků
 
-**Výsledky učení:**
-- Porozumění hranicím kvantizace a klasifikacím
-- Identifikace vhodných technik konverze formátů
-- Naučení pokročilých strategií optimalizace pro nasazení na okraji
-
----
-
-## [Sekce 2: Průvodce implementací Llama.cpp](./02.Llamacpp.md)
-
-### 🎯 Přehled
-Komplexní tutoriál pro implementaci Llama.cpp, výkonného C++ frameworku umožňujícího efektivní inferenci velkých jazykových modelů s minimálním nastavením na různých hardwarových konfiguracích.
-
-**Klíčová témata:**
-- Instalace na platformách Windows, macOS a Linux
-- Konverze formátu GGUF a různé úrovně kvantizace (Q2_K až Q8_0)
-- Hardwarová akcelerace s CUDA, Metal, OpenCL a Vulkan
-- Integrace s Pythonem a strategie nasazení do produkce
-
-**Výsledky učení:**
-- Zvládnutí instalace napříč platformami a sestavení ze zdroje
-- Implementace technik kvantizace a optimalizace modelů
-- Nasazení modelů v serverovém režimu s integrací REST API
+**Výsledky vzdělávání:**
+- Porozumět rozsahům a klasifikacím kvantizace
+- Rozpoznat vhodné techniky převodu formátů
+- Osvojit si pokročilé strategie optimalizace pro nasazení na okrajových zařízeních
 
 ---
 
-## [Sekce 3: Optimalizační sada Microsoft Olive](./03.MicrosoftOlive.md)
+## [Část 2: Průvodce implementací Llama.cpp](./02.Llamacpp.md)
 
 ### 🎯 Přehled
-Průzkum Microsoft Olive, nástroje pro optimalizaci modelů s ohledem na hardware, který obsahuje více než 40 vestavěných optimalizačních komponent, navržených pro nasazení modelů na podnikové úrovni na různých hardwarových platformách.
+Komplexní návod k implementaci Llama.cpp, výkonného frameworku v jazyce C++, který umožňuje efektivní inferenci velkých jazykových modelů s minimálními nároky na nastavení napříč různými hardwarovými konfiguracemi.
 
 **Klíčová témata:**
-- Funkce automatické optimalizace s dynamickou a statickou kvantizací
-- Inteligence zaměřená na hardware pro nasazení na CPU, GPU a NPU
-- Podpora populárních modelů (Llama, Phi, Qwen, Gemma) připravených k použití
+- Instalace v prostředích Windows, macOS a Linux
+- Převod do formátu GGUF a různé úrovně kvantizace (Q2_K až Q8_0)
+- Hardwarová akcelerace pomocí CUDA, Metal, OpenCL a Vulkan
+- Integrace s Pythonem a strategie nasazení v produkčním prostředí
+
+**Výsledky vzdělávání:**
+- Zvládnout instalaci napříč platformami a sestavení ze zdrojového kódu
+- Implementovat techniky kvantizace a optimalizace modelů
+- Nasazovat modely v režimu serveru s integrací REST API
+
+---
+
+## [Část 3: Sada nástrojů Microsoft Olive pro optimalizaci](./03.MicrosoftOlive.md)
+
+### 🎯 Přehled
+Představení Microsoft Olive, sady nástrojů pro optimalizaci modelů zohledňující hardware, která obsahuje více než 40 vestavěných optimalizačních komponent a je určena pro nasazení modelů na podnikové úrovni na různých hardwarových platformách.
+
+**Klíčová témata:**
+- Funkce automatické optimalizace s dynamickou i statickou kvantizací
+- Optimalizace zohledňující hardware pro nasazení na CPU, GPU a NPU
+- Podpora oblíbených modelů (Llama, Phi, Qwen, Gemma) ihned po instalaci
 - Podniková integrace s Azure ML a produkčními pracovními postupy
 
-**Výsledky učení:**
-- Využití automatizované optimalizace pro různé architektury modelů
-- Implementace strategií nasazení napříč platformami
-- Vytvoření optimalizačních pipeline připravených pro podnikové prostředí
+**Výsledky vzdělávání:**
+- Využívat automatizovanou optimalizaci pro různé architektury modelů
+- Implementovat strategie nasazení napříč platformami
+- Vytvářet optimalizační procesy připravené pro podnikové nasazení
 
 ---
 
-## [Sekce 4: Optimalizační sada OpenVINO Toolkit](./04.openvino.md)
+## [Část 4: Sada nástrojů OpenVINO pro optimalizaci](./04.openvino.md)
 
 ### 🎯 Přehled
-Komplexní průzkum OpenVINO toolkit od Intelu, open-source platformy pro nasazení výkonných AI řešení napříč cloudem, on-premises a edge prostředími s pokročilými schopnostmi Neural Network Compression Framework (NNCF).
+Komplexní představení sady nástrojů Intel OpenVINO, platformy s otevřeným zdrojovým kódem pro nasazování výkonných řešení AI v cloudu, místním prostředí i na okrajových zařízeních, s pokročilými možnostmi rámce Neural Network Compression Framework (NNCF) pro pokročilou kompresi neuronových sítí.
 
 **Klíčová témata:**
-- Nasazení napříč platformami s hardwarovou akcelerací (CPU, GPU, VPU, AI akcelerátory)
-- Neural Network Compression Framework (NNCF) pro pokročilou kvantizaci a prořezávání
+- Nasazení napříč platformami s hardwarovou akcelerací (CPU, GPU, VPU, akcelerátory AI)
+- Rámec Neural Network Compression Framework (NNCF) pro pokročilou kvantizaci a prořezávání
 - OpenVINO GenAI pro optimalizaci a nasazení velkých jazykových modelů
-- Schopnosti modelového serveru na podnikové úrovni a škálovatelné strategie nasazení
+- Možnosti modelového serveru na podnikové úrovni a škálovatelné strategie nasazení
 
-**Výsledky učení:**
-- Zvládnutí workflow konverze a optimalizace modelů OpenVINO
-- Implementace pokročilých technik kvantizace s NNCF
-- Nasazení optimalizovaných modelů na různých hardwarových platformách s Model Serverem
+**Výsledky vzdělávání:**
+- Zvládnout pracovní postupy převodu a optimalizace modelů v OpenVINO
+- Implementovat pokročilé techniky kvantizace pomocí NNCF
+- Nasazovat optimalizované modely na různém hardwaru pomocí Model Server
 
 ---
 
-## [Sekce 5: Detailní průzkum Apple MLX Framework](./05.AppleMLX.md)
+## [Část 5: Podrobný průvodce frameworkem Apple MLX](./05.AppleMLX.md)
 
 ### 🎯 Přehled
-Komplexní pokrytí Apple MLX, revolučního frameworku speciálně navrženého pro efektivní strojové učení na Apple Silicon, s důrazem na schopnosti velkých jazykových modelů a lokální nasazení.
+Komplexní přehled frameworku Apple MLX, přelomového frameworku navrženého speciálně pro efektivní strojové učení na čipech Apple Silicon, se zaměřením na možnosti práce s velkými jazykovými modely a jejich lokální nasazení.
 
 **Klíčová témata:**
-- Výhody jednotné paměťové architektury a Metal Performance Shaders
+- Výhody architektury jednotné paměti a Metal Performance Shaders
 - Podpora modelů LLaMA, Mistral, Phi-3, Qwen a Code Llama
-- LoRA jemné ladění pro efektivní přizpůsobení modelů
-- Integrace s Hugging Face a podpora kvantizace (4-bit a 8-bit)
+- Doladění LoRA pro efektivní přizpůsobení modelů
+- Integrace s Hugging Face a podpora kvantizace (4bitová a 8bitová)
 
-**Výsledky učení:**
-- Zvládnutí optimalizace Apple Silicon pro nasazení LLM
-- Implementace technik jemného ladění a přizpůsobení modelů
-- Vytvoření podnikových AI aplikací s vylepšenými funkcemi ochrany soukromí
+**Výsledky vzdělávání:**
+- Zvládnout optimalizaci pro Apple Silicon při nasazování LLM
+- Implementovat techniky dolaďování a přizpůsobení modelů
+- Vytvářet podnikové aplikace AI s rozšířenými funkcemi ochrany soukromí
 
 ---
 
-## [Sekce 6: Syntéza workflow vývoje Edge AI](./06.workflow-synthesis.md)
+## [Část 6: Syntéza pracovních postupů vývoje Edge AI](./06.workflow-synthesis.md)
 
 ### 🎯 Přehled
-Komplexní syntéza všech optimalizačních frameworků do jednotných workflow, rozhodovacích matic a osvědčených postupů pro nasazení Edge AI připraveného pro produkci napříč různými platformami a případy použití, včetně mobilních, desktopových a cloudových prostředí.
+Komplexní syntéza všech optimalizačních frameworků do jednotných pracovních postupů, rozhodovacích matic a osvědčených postupů pro produkční nasazení Edge AI na různých platformách a pro různé případy použití, včetně mobilních, desktopových a cloudových prostředí.
 
 **Klíčová témata:**
-- Jednotná architektura workflow integrující více optimalizačních frameworků
-- Rozhodovací stromy pro výběr frameworku a analýza kompromisů výkonu
-- Validace připravenosti pro produkci a komplexní strategie nasazení
-- Strategie pro budoucí zajištění pro vznikající hardware a architektury modelů
+- Architektura jednotného pracovního postupu propojující více optimalizačních frameworků
+- Rozhodovací stromy pro výběr frameworku a analýza kompromisů ve výkonu
+- Ověření připravenosti pro produkční prostředí a komplexní strategie nasazení
+- Strategie přípravy na budoucnost pro nově vznikající hardware a architektury modelů
 
-**Výsledky učení:**
-- Zvládnutí systematického výběru frameworku na základě požadavků a omezení
-- Implementace pipeline Edge AI připravených pro produkci s komplexním monitorováním
-- Návrh adaptabilních workflow, které se vyvíjejí s novými technologiemi a požadavky
+**Výsledky vzdělávání:**
+- Zvládnout systematický výběr frameworku na základě požadavků a omezení
+- Implementovat produkční procesy Edge AI s komplexním monitorováním
+- Navrhovat přizpůsobivé pracovní postupy, které se vyvíjejí spolu s novými technologiemi a požadavky
 
 ---
 
-## [Sekce 7: Optimalizační sada Qualcomm QNN](./07.QualcommQNN.md)
+## [Část 7: Sada nástrojů Qualcomm QNN pro optimalizaci](./07.QualcommQNN.md)
 
 ### 🎯 Přehled
-Komplexní průzkum Qualcomm QNN (Qualcomm Neural Network), jednotného AI inference frameworku navrženého pro využití heterogenní výpočetní architektury Qualcommu, včetně Hexagon NPU, Adreno GPU a Kryo CPU, pro maximální výkon a energetickou efektivitu na mobilních a edge zařízeních.
+Komplexní představení Qualcomm QNN (Qualcomm Neural Network), jednotného frameworku pro inferenci AI, který využívá heterogenní výpočetní architekturu Qualcommu včetně NPU Hexagon, GPU Adreno a CPU Kryo a zajišťuje maximální výkon i energetickou účinnost na mobilních zařízeních a zařízeních edge.
 
 **Klíčová témata:**
-- Heterogenní výpočetní možnosti s jednotným přístupem k NPU, GPU a CPU
-- Optimalizace zaměřená na hardware pro platformy Snapdragon s inteligentním rozdělením zátěže
-- Pokročilé techniky kvantizace (INT8, INT16, smíšená přesnost) pro mobilní nasazení
-- Energeticky efektivní inference optimalizovaná pro zařízení na baterii a aplikace v reálném čase
+- Heterogenní výpočty s jednotným přístupem k NPU, GPU a CPU
+- Optimalizace zohledňující hardware pro platformy Snapdragon s inteligentním rozdělováním úloh
+- Pokročilé techniky kvantizace (INT8, INT16, smíšená přesnost) pro nasazení na mobilních zařízeních
+- Energeticky úsporná inference optimalizovaná pro zařízení napájená z baterie a aplikace v reálném čase
 
-**Výsledky učení:**
-- Zvládnutí hardwarové akcelerace Qualcommu pro mobilní AI nasazení
-- Implementace energeticky efektivních optimalizačních strategií pro edge computing
-- Nasazení modelů připravených pro produkci napříč ekosystémem Qualcommu s optimálním výkonem
+**Výsledky vzdělávání:**
+- Zvládnout hardwarovou akceleraci Qualcommu pro nasazení AI v mobilních zařízeních
+- Implementovat strategie energeticky úsporné optimalizace pro edge computing
+- Nasazovat modely připravené pro produkční prostředí v celém ekosystému Qualcommu s optimálním výkonem
 
 ---
 
-## 🎯 Výsledky učení kapitoly
+## 🎯 Výsledky vzdělávání v této kapitole
 
-Po dokončení této komplexní kapitoly čtenáři dosáhnou:
+Po dokončení této obsáhlé kapitoly čtenáři dosáhnou těchto výsledků:
 
-### **Technické znalosti**
-- Hluboké porozumění hranicím kvantizace a praktickým aplikacím
-- Praktické zkušenosti s více optimalizačními frameworky
-- Dovednosti pro nasazení v prostředí edge computingu
+### **Technická odbornost**
+- Hluboké porozumění rozsahům kvantizace a jejich praktickému využití
+- Praktické zkušenosti s několika optimalizačními frameworky
+- Dovednosti potřebné k produkčnímu nasazení v prostředích edge computingu
 
 ### **Strategické porozumění**
-- Schopnosti výběru optimalizace zaměřené na hardware
-- Informované rozhodování o kompromisech výkonu
+- Schopnost vybírat optimalizace s ohledem na hardware
+- Informované rozhodování o kompromisech ve výkonu
 - Strategie nasazení a monitorování připravené pro podnikové prostředí
 
 ### **Výkonnostní benchmarky**
 
-| Framework | Kvantizace | Využití paměti | Zlepšení rychlosti | Případ použití |
+| Framework | Kvantizace | Využití paměti | Zvýšení rychlosti | Případ použití |
 |-----------|-------------|--------------|-------------------|----------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Nasazení napříč platformami |
-| Olive | INT4 | 60-75% snížení | 2-6x | Podnikové workflow |
-| OpenVINO | INT8/INT4 | 50-75% snížení | 2-5x | Optimalizace Intel hardware |
-| QNN | INT8/INT4 | 50-80% snížení | 5-15x | Mobilní/edge Qualcomm |
-| MLX | 4-bit | ~4GB | 2-4x | Optimalizace Apple Silicon |
+| Llama.cpp | Q4_K_M | ~4 GB | 2–3× | Nasazení napříč platformami |
+| Olive | INT4 | snížení o 60–75 % | 2–6× | Podnikové pracovní postupy |
+| OpenVINO | INT8/INT4 | snížení o 50–75 % | 2–5× | Optimalizace hardwaru Intel |
+| QNN | INT8/INT4 | snížení o 50–80 % | 5–15× | Mobilní zařízení Qualcomm/edge |
+| MLX | 4bitová | ~4 GB | 2–4× | Optimalizace pro Apple Silicon |
 
 ## 🚀 Další kroky a pokročilé aplikace
 
-Tato kapitola poskytuje kompletní základ pro:
-- Vývoj vlastních modelů pro specifické domény
-- Výzkum v oblasti optimalizace Edge AI
-- Vývoj komerčních AI aplikací
-- Nasazení Edge AI na podnikové úrovni ve velkém měřítku
+- [Volitelné cvičení: Spuštění kvantizovaných jazykových modelů na NXP FRDM-i.MX95](./examples/frdm-imx95/README.md)
+  Spusťte kvantizovaný model GGUF na CPU ARM64 pomocí llama.cpp a vyzkoušejte také
+  samostatný benchmark ONNX s nastavením CPU a poskytovatele Neutron.
 
-Znalosti z těchto sedmi sekcí nabízejí komplexní sadu nástrojů pro orientaci v rychle se vyvíjejícím prostředí optimalizace a nasazení modelů Edge AI.
+Tato kapitola poskytuje úplné základy pro:
+- Vývoj vlastních modelů pro konkrétní oblasti
+- Výzkum optimalizace edge AI
+- Vývoj komerčních aplikací AI
+- Rozsáhlá podniková nasazení edge AI
+
+Poznatky z těchto sedmi částí představují komplexní sadu nástrojů pro orientaci v rychle se vyvíjející oblasti optimalizace a nasazování modelů edge AI.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Пример 01: Быстрый чат через OpenAI SDK
+# Пример 01: быстрый чат с помощью OpenAI SDK
 
-Простой пример чата, демонстрирующий использование OpenAI SDK с Microsoft Foundry Local для локального AI-анализа.
+Простой пример чата, демонстрирующий использование OpenAI SDK с Microsoft Foundry Local для локального выполнения ИИ-модели.
 
 ## Обзор
 
-Этот пример показывает, как:
-- Использовать OpenAI Python SDK с Foundry Local
-- Работать с конфигурациями Azure OpenAI и локального Foundry
-- Реализовать корректную обработку ошибок и стратегии резервирования
-- Использовать FoundryLocalManager для управления сервисами
+В этом примере показано, как:
+- использовать OpenAI Python SDK с Foundry Local
+- работать как с Azure OpenAI, так и с локальными конфигурациями Foundry
+- реализовать корректную обработку ошибок и стратегии резервного переключения
+- использовать FoundryLocalManager для управления сервисом
 
 ## Предварительные требования
 
-- **Foundry Local**: Установлен и доступен в PATH
-- **Python**: версии 3.8 или выше
-- **Модель**: Загруженная модель в Foundry Local (например, `phi-4-mini`)
+- **Foundry Local**: Установлен и доступен через PATH
+- **Python**: 3.11–3.13 (общие требования Module08)
+- **Модель**: Псевдоним модели, доступный в Foundry Local (по умолчанию: `qwen3-0.6b`)
 
 ## Установка
 
-1. **Настройте окружение Python:**
+1. **Настройте среду Python:**
    ```cmd
    cd Module08
    py -m venv .venv
@@ -30,107 +30,84 @@
    pip install -r requirements.txt
    ```
 
-3. **Запустите сервис Foundry Local и загрузите модель:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
-
+3. **Выберите модель (необязательно):** установить `MODEL` на псевдоним из каталога Foundry Local. SDK загружает и запускает модель.
 
 ## Использование
 
-### Foundry Local (по умолчанию)
+### Foundry Local (По умолчанию)
 
 ```cmd
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+Для облачной работы используется общедоступный API Microsoft Foundry Models v1 по адресу
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; указывать версию API с датой не требуется.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
 
-
 ## Особенности кода
 
-### Интеграция FoundryLocalManager
+### Интеграция с FoundryLocalManager
 
-Пример использует официальный SDK Foundry Local для корректного управления сервисами:
+В примере используется официальный SDK Foundry Local для корректного управления сервисом:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
-
 
 ### Обработка ошибок
 
-Надежная обработка ошибок с резервированием на ручную конфигурацию:
-- Автоматическое обнаружение сервисов
-- Плавная деградация, если SDK недоступен
-- Понятные сообщения об ошибках для устранения неполадок
+В примере сообщается об ошибках загрузки модели и выполнения запросов. Azure OpenAI по-прежнему доступен, если настроены его конечная точка и ключ.
 
-## Переменные окружения
+## Переменные среды
 
-| Переменная | Описание | Значение по умолчанию | Обязательно |
-|------------|----------|-----------------------|-------------|
-| `MODEL` | Псевдоним или название модели | `phi-4-mini` | Нет |
-| `BASE_URL` | Базовый URL Foundry Local | `http://localhost:8000` | Нет |
-| `API_KEY` | API-ключ (обычно не требуется для локального использования) | `""` | Нет |
-| `AZURE_OPENAI_ENDPOINT` | Endpoint Azure OpenAI | - | Для Azure |
-| `AZURE_OPENAI_API_KEY` | API-ключ Azure OpenAI | - | Для Azure |
-| `AZURE_OPENAI_API_VERSION` | Версия API Azure | `2024-08-01-preview` | Нет |
+| Переменная | Описание | Значение по умолчанию | Обязательный |
+|----------|-------------|---------|----------|
+| `MODEL` | Псевдоним Foundry Local или имя развертывания Azure | `qwen3-0.6b` | Нет |
+| `AZURE_OPENAI_ENDPOINT` | Конечная точка ресурса Azure OpenAI, без `/openai/v1/` | - | Для Azure |
+| `AZURE_OPENAI_API_KEY` | Ключ API Azure OpenAI | - | Для Azure |
 
 ## Устранение неполадок
 
 ### Распространенные проблемы
 
-1. **Предупреждение "Не удалось использовать Foundry SDK":**
-   - Установите foundry-local-sdk: `pip install foundry-local-sdk`
-   - Или задайте переменные окружения для ручной конфигурации
+1. **Ошибка импорта SDK:** установите зафиксированные версии зависимостей Module08.
 
-2. **Отказ в подключении:**
-   - Убедитесь, что Foundry Local запущен: `foundry service status`
-   - Проверьте, загружена ли модель: `foundry service ps`
+2. **Отказано в подключении:**
+   - Убедитесь, что выбранный псевдоним каталога доступен, а локальная среда выполнения установлена.
 
 3. **Модель не найдена:**
-   - Список доступных моделей: `foundry model list`
-   - Загрузите модель: `foundry model run phi-4-mini`
+   - Выведите список доступных моделей: `foundry model ls`
+   - Проверьте псевдоним с помощью `manager.catalog.list_models()` и повторите загрузку.
 
 ### Проверка
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
-
 
 ## Ссылки
 
@@ -141,3 +118,7 @@ curl http://localhost:8000/v1/models
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

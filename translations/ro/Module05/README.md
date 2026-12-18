@@ -1,91 +1,93 @@
-# Capitolul 05: SLMOps - Un Ghid Cuprinzător pentru Operarea Modelelor de Limbaj Mici
+# Capitolul 05: SLMOps – Ghid cuprinzător pentru operațiunile cu modele lingvistice mici
 
-## Prezentare Generală
+## Prezentare generală
 
-SLMOps (Operarea Modelelor de Limbaj Mici) reprezintă o abordare revoluționară în implementarea AI, care prioritizează eficiența, costurile reduse și capacitățile de calcul la margine. Acest ghid cuprinzător acoperă întregul ciclu de viață al operațiunilor SLM, de la înțelegerea conceptelor fundamentale până la implementarea în producție.
+SLMOps (Operațiuni cu modele lingvistice mici) reprezintă o abordare revoluționară a implementării IA, care prioritizează eficiența, rentabilitatea și capabilitățile de edge computing. Acest ghid cuprinzător acoperă întregul ciclu de viață al operațiunilor SLM, de la înțelegerea conceptelor fundamentale până la implementarea unor soluții gata de producție.
 
 ---
 
 ## [Secțiunea 1: Introducere în SLMOps](./01.IntroduceSLMOps.md)
 
-**Revoluționarea Operării AI la Margine**
+**Transformarea radicală a operațiunilor IA la marginea rețelei**
 
-Acest capitol fundamental introduce schimbarea de paradigmă de la operațiunile tradiționale de AI la scară largă către Operarea Modelelor de Limbaj Mici (SLMOps). Vei descoperi cum SLMOps abordează provocările critice ale implementării AI la scară, menținând în același timp eficiența costurilor și conformitatea cu cerințele de confidențialitate.
+Acest capitol introductiv prezintă schimbarea de paradigmă, de la operațiunile tradiționale cu IA la scară largă la operațiunile cu modele lingvistice mici (SLMOps). Vei descoperi cum răspunde SLMOps provocărilor esențiale ale implementării IA la scară largă, menținând în același timp eficiența costurilor și respectarea cerințelor de confidențialitate.
 
 **Ce vei învăța:**
-- Apariția și importanța SLMOps în strategia modernă de AI
-- Cum SLM-urile fac legătura între performanță și eficiența resurselor
-- Principii operaționale de bază, inclusiv gestionarea inteligentă a resurselor și arhitectura orientată spre confidențialitate
-- Provocări reale de implementare și soluțiile acestora
-- Impactul strategic asupra afacerilor și avantajele competitive
+- Apariția și importanța SLMOps în strategiile IA moderne
+- Cum reduc SLM-urile decalajul dintre performanță și eficiența utilizării resurselor
+- Principii operaționale de bază, inclusiv gestionarea inteligentă a resurselor și o arhitectură care prioritizează confidențialitatea
+- Provocări reale de implementare și soluțiile aferente
+- Impactul strategic asupra afacerii și avantajele competitive
 
-**Concluzie principală:** SLMOps democratizează implementarea AI, făcând capabilitățile avansate de procesare a limbajului accesibile organizațiilor cu infrastructură tehnică limitată, permițând cicluri de dezvoltare mai rapide și costuri operaționale mai previzibile.
+**Ideea principală:** SLMOps democratizează implementarea IA, făcând capabilitățile avansate de procesare a limbajului accesibile organizațiilor cu infrastructură tehnică limitată, permițând cicluri de dezvoltare mai rapide și costuri operaționale mai previzibile.
 
 ---
 
-## [Secțiunea 2: Distilarea Modelului - De la Teorie la Practică](./02.SLMOps-Distillation.md)
+## [Secțiunea 2: Distilarea modelelor – de la teorie la practică](./02.SLMOps-Distillation.md)
 
-**Crearea de Modele Eficiente prin Transfer de Cunoștințe**
+**Crearea unor modele eficiente prin transferul de cunoștințe**
 
-Distilarea modelului este tehnica de bază pentru crearea de modele mai mici și mai eficiente, care păstrează performanța omologilor lor mai mari. Acest capitol oferă un ghid cuprinzător pentru implementarea fluxurilor de lucru de distilare care transferă cunoștințele de la modele mari de tip profesor la modele compacte de tip elev.
+Distilarea modelelor este tehnica fundamentală pentru crearea unor modele mai mici și mai eficiente, care păstrează performanța modelelor lor mai mari. Acest capitol oferă un ghid cuprinzător pentru implementarea fluxurilor de lucru de distilare care transferă cunoștințe de la modele profesor mari la modele student compacte.
 
 **Ce vei învăța:**
-- Conceptele fundamentale și beneficiile distilării modelului
-- Procesul de distilare în două etape: generarea de date sintetice și antrenarea modelului elev
-- Strategii practice de implementare folosind modele de ultimă generație precum DeepSeek V3 și Phi-4-mini
-- Fluxuri de lucru de distilare Azure ML cu exemple practice
-- Cele mai bune practici pentru ajustarea hiperparametrilor și strategii de evaluare
-- Studii de caz reale care demonstrează îmbunătățiri semnificative ale costurilor și performanței
+- Conceptele fundamentale și beneficiile distilării modelelor
+- Procesul de distilare în două etape: generarea de date sintetice și antrenarea modelului student
+- Strategii practice de implementare, folosind modele de ultimă generație precum DeepSeek V3 și Phi-4-mini
+- Fluxuri de lucru pentru distilare în Azure ML, cu exemple practice
+- Cele mai bune practici pentru reglarea hiperparametrilor și strategiile de evaluare
+- Studii de caz din lumea reală, care demonstrează îmbunătățiri semnificative ale costurilor și performanței
 
-**Concluzie principală:** Distilarea modelului permite organizațiilor să obțină o reducere de 85% a timpului de inferență și o scădere de 95% a cerințelor de memorie, păstrând 92% din acuratețea modelului original, făcând capabilitățile avansate de AI practic implementabile.
+**Ideea principală:** Distilarea modelelor le permite organizațiilor să reducă timpul de inferență cu 85% și necesarul de memorie cu 95%, păstrând totodată 92% din acuratețea modelului original, ceea ce face posibilă implementarea practică a capabilităților IA avansate.
 
 ---
 
-## [Secțiunea 3: Ajustarea Fină - Personalizarea Modelelor pentru Sarcini Specifice](./03.SLMOps-Finetuing.md)
+## [Secțiunea 3: Reglarea fină – personalizarea modelelor pentru sarcini specifice](./03.SLMOps-Finetuing.md)
 
-**Adaptarea Modelelor Pre-antrenate la Cerințele Tale Unice**
+**Adaptarea modelelor preantrenate la cerințele tale specifice**
 
-Ajustarea fină transformă modelele de uz general în soluții specializate adaptate la cazurile tale specifice de utilizare și domenii. Acest capitol acoperă totul, de la ajustarea de bază a parametrilor până la tehnici avansate precum LoRA și QLoRA pentru personalizarea eficientă a modelelor.
+Reglarea fină transformă modelele de uz general în soluții specializate, adaptate cazurilor tale de utilizare și domeniilor tale specifice. Acest capitol acoperă totul, de la ajustarea de bază a parametrilor până la tehnici avansate precum LoRA și QLoRA pentru personalizarea eficientă a modelelor.
 
 **Ce vei învăța:**
-- Prezentare generală cuprinzătoare a metodologiilor de ajustare fină și aplicațiile acestora
-- Diferite tipuri de ajustare fină: ajustare completă, ajustare fină eficientă din punct de vedere al parametrilor (PEFT) și abordări specifice sarcinilor
-- Implementare practică folosind Microsoft Olive cu exemple concrete
-- Tehnici avansate, inclusiv antrenarea multi-adaptor și optimizarea hiperparametrilor
+- Prezentare cuprinzătoare a metodologiilor de reglare fină și a aplicațiilor acestora
+- Diferite tipuri de reglare fină: reglare fină completă, reglare fină eficientă din punctul de vedere al numărului de parametri (PEFT), și abordări specifice sarcinilor
+- Implementare practică folosind Microsoft Olive, cu exemple concrete
+- Tehnici avansate, inclusiv antrenarea cu mai mulți adaptoare și optimizarea hiperparametrilor
 - Cele mai bune practici pentru pregătirea datelor, configurarea antrenării și gestionarea resurselor
-- Provocări comune și soluții dovedite pentru proiecte de ajustare fină de succes
+- Provocări frecvente și soluții verificate pentru proiecte de reglare fină reușite
 
-**Concluzie principală:** Ajustarea fină cu instrumente precum Microsoft Olive permite organizațiilor să adapteze eficient modelele pre-antrenate la nevoile specifice, optimizând performanța și constrângerile de resurse, făcând AI de ultimă generație accesibilă în diverse aplicații.
+**Ideea principală:** Reglarea fină cu instrumente precum Microsoft Olive le permite organizațiilor să adapteze eficient modelele preantrenate la nevoi specifice, optimizându-le în același timp pentru performanță și constrângeri legate de resurse, ceea ce face IA de ultimă generație accesibilă într-o gamă largă de aplicații.
 
 ---
 
-## [Secțiunea 4: Implementare - Punerea în Producție a Modelelor Ajustate Fin](./04.SLMOps.Deployment.md)
+## [Secțiunea 4: Implementare – punerea în funcțiune a modelelor în mediul de producție](./04.SLMOps.Deployment.md)
 
-**Adoptarea Modelelor Ajustate Fin în Producție cu Foundry Local**
+**Trecerea modelelor reglate fin în producție cu Foundry Local**
 
-Ultimul capitol se concentrează pe faza critică de implementare, acoperind conversia modelului, cuantizarea și configurarea pentru producție. Vei învăța cum să implementezi modele ajustate fin și cuantizate folosind Foundry Local pentru performanță optimă și utilizarea eficientă a resurselor.
+Capitolul final se concentrează asupra etapei esențiale de implementare și acoperă conversia modelelor, cuantizarea și configurarea pentru producție. Vei învăța să implementezi modele cuantizate și reglate fin folosind Foundry Local, pentru performanță și utilizare a resurselor optime.
 
 **Ce vei învăța:**
-- Configurarea completă a mediului și procedurile de instalare a instrumentelor
+- Proceduri complete de configurare a mediului și de instalare a instrumentelor
 - Tehnici de conversie și cuantizare a modelelor pentru diferite scenarii de implementare
-- Configurarea implementării Foundry Local cu optimizări specifice modelului
-- Metodologii de benchmarking al performanței și validarea calității
-- Rezolvarea problemelor comune de implementare și strategii de optimizare
-- Cele mai bune practici pentru monitorizarea și întreținerea producției
+- Configurarea implementării în Foundry Local, cu optimizări specifice modelului
+- Metodologii de evaluare comparativă a performanței și de validare a calității
+- Depanarea problemelor frecvente de implementare și strategii de optimizare
+- Cele mai bune practici pentru monitorizarea și întreținerea mediului de producție
 
-**Concluzie principală:** Configurarea corectă a implementării cu tehnici de cuantizare poate reduce dimensiunea modelului cu până la 75%, menținând în același timp o calitate acceptabilă, permițând implementări eficiente în producție pe diverse configurații hardware.
-
----
-
-## Începe
-
-Acest ghid este conceput pentru a te conduce prin întreaga călătorie SLMOps, de la înțelegerea conceptelor fundamentale până la implementarea în producție. Fiecare capitol se bazează pe cel anterior, oferind atât înțelegere teoretică, cât și abilități practice de implementare.
-
-Indiferent dacă ești un data scientist care dorește să optimizeze implementarea modelelor, un inginer DevOps care implementează operațiuni AI sau un lider tehnic care evaluează SLMOps pentru organizația ta, acest ghid cuprinzător oferă cunoștințele și instrumentele necesare pentru a implementa cu succes Operarea Modelelor de Limbaj Mici.
-
-**Ești gata să începi?** Începe cu Capitolul 1 pentru a înțelege principiile fundamentale ale SLMOps și construiește-ți baza pentru tehnicile avansate de implementare acoperite în capitolele următoare.
+**Ideea principală:** Configurarea corectă a implementării, împreună cu tehnicile de cuantizare, poate reduce dimensiunea cu până la 75%, menținând o calitate acceptabilă a modelului și permițând implementări eficiente în producție pe diverse configurații hardware.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+## Cum să începi
+
+Acest ghid te va însoți pe parcursul întregului proces SLMOps, de la înțelegerea conceptelor fundamentale până la implementarea unor soluții gata de producție. Fiecare capitol se bazează pe cel anterior și oferă atât cunoștințe teoretice, cât și competențe practice de implementare.
+
+Fie că ești cercetător de date și vrei să optimizezi implementarea modelelor, inginer DevOps care pune în aplicare operațiuni IA sau lider tehnic care evaluează SLMOps pentru organizația ta, acest ghid cuprinzător îți oferă cunoștințele și instrumentele necesare pentru implementarea cu succes a operațiunilor cu modele lingvistice mici.
+
+**Ești gata să începi?** Începe cu Capitolul 1 pentru a înțelege principiile fundamentale ale SLMOps și pentru a-ți construi baza necesară tehnicilor avansate de implementare prezentate în capitolele următoare.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

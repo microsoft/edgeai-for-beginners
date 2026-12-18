@@ -1,11 +1,11 @@
 # Foundry Local for Windows & Mac
 
-Dis guide go show you how you fit install, run, and connect Microsoft Foundry Local for Windows and Mac. All di steps and commands don dey confirm with Microsoft Learn docs.
+Dis guide go help you install, run, and integrate Microsoft Foundry Local for Windows and Mac. Dem don check all steps and commands against Microsoft Learn docs.
 
 - Start Here: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architecture: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI Reference: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Connect SDKs: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Integrate SDKs: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 - Compile HF Models (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 - Windows AI: Local vs Cloud: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
@@ -19,7 +19,7 @@ winget install Microsoft.FoundryLocal
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
-- Check Version:
+- Check version:
 ```cmd
 foundry --version
 ```
@@ -27,7 +27,7 @@ foundry --version
 **Install / Mac**
 
 **MacOS**: 
-Open terminal, run dis command:
+Open terminal and run dis command:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
@@ -39,13 +39,13 @@ Open terminal, run dis command:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - Service:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
 - Cache:
 ```cmd
@@ -54,16 +54,18 @@ foundry cache list
 ```
 
 Notes:
-- Di service dey expose OpenAI-compatible REST API. Di endpoint port dey change every time; use `foundry service status` to find am.
-- Use di SDKs for easy work; dem go find di endpoint automatically if e dey supported.
+- The service dey provide OpenAI-compatible REST API. E dey assign endpoint port dynamically; use `foundry server status` to find am.
+- Use the SDKs for convenience; dem dey handle endpoint discovery automatically where dem support am.
+- For Windows Foundry Local v2.5.0, the small-chat alias `qwen3-0.6b` dey resolve to `qwen3-0.6b-generic-cpu:4`. Use the alias with the CLI and the resolved variant ID for OpenAI-compatible requests. Catalog entries and variants wey you fit use depend on the device, hardware, and wetin dey available for catalog; check `foundry model list` for the target machine.
+- See [Foundry Local v2.5.0 release notes](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [v2.5.0 SDK quickstarts](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), and [current SDK reference](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) Find di Local Endpoint (Dynamic Port)
+## 3) Find the Local Endpoint (Dynamic Port)
 
-Foundry Local go give dynamic port anytime di service start:
+Foundry Local dey assign dynamic port every time the service start:
 ```cmd
-foundry service status
+foundry server status
 ```
-Use di `http://localhost:<PORT>` wey dem show as your `base_url` with OpenAI-compatible paths (like `/v1/chat/completions`).
+Use the reported `http://localhost:<PORT>` as your `base_url` with OpenAI-compatible paths (for example, `/v1/chat/completions`).
 
 ## 4) Quick Test with OpenAI Python SDK
 
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -85,13 +87,13 @@ References:
 
 ## 5) Bring Your Own Model (Compile with Olive)
 
-If you need model wey no dey di catalog, compile am to ONNX for Foundry Local with Olive.
+If you need model wey no dey the catalog, compile am to ONNX for Foundry Local using Olive.
 
 High-level flow (check docs for steps):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 Docs:
 - BYOM compile: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
@@ -100,16 +102,16 @@ Docs:
 
 - Check service status and logs:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- Clear or move cache:
+- Clear cache or move am:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- Update to latest preview:
+- Update to the latest preview:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
@@ -118,7 +120,7 @@ winget upgrade --id Microsoft.FoundryLocal
 
 - Windows local vs cloud AI choices, including Foundry Local and Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- VS Code AI Toolkit with Foundry Local (use `foundry service status` to get di chat endpoint URL):
+- VS Code AI Toolkit with Foundry Local (use `foundry server status` to get the chat endpoint URL):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
 [Next Windows Developer](./windowdeveloper.md)
@@ -126,6 +128,6 @@ winget upgrade --id Microsoft.FoundryLocal
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shun service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shun. Even as we dey try make am correct, abeg make you sabi say machine transle-shun fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shun. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shun.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,6 +1,6 @@
 # Foundry Local as API Sample
 
-Dis sample dey show how pesin fit use Microsoft Foundry Local as REST API service without OpenAI SDK. E dey show direct HTTP integration pattern wey go give better control and customization.
+Dis sample dey use Foundry Local v2 Python SDK to load catalog models and start im optional HTTP service, then e show direct HTTP integration patterns.
 
 ## Overview
 
@@ -13,16 +13,17 @@ Based on Microsoft official Foundry Local pattern, dis sample dey provide:
 
 ## Prerequisites
 
-1. **Foundry Local Installation**
+1. **How to install Foundry Local**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **Python Dependencies**
+2. **Python packages wey e need**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Use Python 3.11–3.13 wit the shared Module08 requirements.
 
 ## Architecture
 
@@ -62,28 +63,27 @@ Based on Microsoft official Foundry Local pattern, dis sample dey provide:
 
 ### Basic API Integration
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### Streaming Integration
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Health Monitoring
@@ -115,13 +115,13 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Microsoft Foundry Local Integration
 
-Dis sample dey follow Microsoft official pattern:
+Dis sample dey follow Foundry Local v2.5.0 Python SDK pattern:
 
-1. **SDK Integration**: E dey use `FoundryLocalManager` for service management
-2. **REST Endpoints**: Direct calls to `/v1/chat/completions` and other endpoints
-3. **Authentication**: Correct API key handling for local services
-4. **Model Management**: Catalog listing, downloading, and loading pattern
-5. **Error Handling**: Microsoft-recommended error codes and responses
+1. **SDK setup**: E dey initialize `Configuration` and e dey use di `FoundryLocalManager` singleton
+2. **REST endpoints**: Direct calls go `/v1/chat/completions` and oda endpoints
+3. **Authentication**: E dey use local service API key value `none`
+4. **Model management**: Catalog lookup, download, load, and unload through model handles
+5. **Error handling**: Microsoft-recommended error codes and responses
 
 ## Getting Started
 
@@ -148,9 +148,9 @@ Dis sample dey follow Microsoft official pattern:
 ## Configuration
 
 Environment variables for customization:
-- `FOUNDRY_MODEL`: Default model wey go dey use (default: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Request timeout in seconds (default: 30)
-- `FOUNDRY_RETRIES`: Number of retry attempts (default: 3)
+- `FOUNDRY_MODEL`: Model wey dem go use by default (default: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Time wey request fit take before e timeout, for seconds (default: 30)
+- `FOUNDRY_RETRIES`: Number of times to try again (default: 3)
 - `FOUNDRY_LOG_LEVEL`: Logging level (default: "INFO")
 
 ## Best Practices
@@ -165,28 +165,20 @@ Environment variables for customization:
 
 ### Common Issues
 
-**Service No Dey Run**
+**Service no dey respond**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Model Loading Wahala**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Connection Errors**
-- Check say Foundry Local dey run for correct port
-- Confirm firewall settings
-- Make sure say authentication headers dey correct
+- Check say the selected model alias dey for SDK catalog
+- Check firewall settings
+- Make sure say authentication headers correct
 
 ## Performance Optimization
 
@@ -213,6 +205,6 @@ After you don complete dis sample, you go sabi:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e dey accurate, abeg make you sabi say translation wey machine do fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

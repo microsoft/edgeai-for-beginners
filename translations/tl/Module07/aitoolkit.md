@@ -1,413 +1,458 @@
-# AI Toolkit para sa Visual Studio Code - Gabay sa Pag-develop ng Edge AI
+# AI Toolkit para sa Visual Studio Code - Gabay sa Pagbuo ng Edge AI
 
 ## Panimula
 
-Maligayang pagdating sa komprehensibong gabay para sa paggamit ng AI Toolkit para sa Visual Studio Code sa pag-develop ng Edge AI. Habang ang artificial intelligence ay lumilipat mula sa centralized cloud computing patungo sa distributed edge devices, kailangan ng mga developer ng makapangyarihan at integrated na mga tool na kayang harapin ang mga natatanging hamon ng edge deployment - mula sa limitadong resources hanggang sa mga pangangailangan ng offline operation.
+Maligayang pagdating sa komprehensibong gabay sa paggamit ng AI Toolkit para sa Visual Studio Code sa pagbuo ng Edge AI. Habang lumilipat ang artificial intelligence mula sa sentralisadong cloud computing patungo sa mga distributed edge device, kailangan ng mga developer ng makapangyarihan at pinagsama-samang tool na kayang tumugon sa mga natatanging hamon ng edge deployment—mula sa limitadong resource hanggang sa pangangailangang gumana offline.
 
-Ang AI Toolkit para sa Visual Studio Code ay nagtataguyod ng tulay sa pagitan ng mga hamong ito sa pamamagitan ng pagbibigay ng kumpletong development environment na partikular na dinisenyo para sa pagbuo, pagsubok, at pag-optimize ng mga AI application na epektibong tumatakbo sa edge devices. Kung ikaw ay nagde-develop para sa IoT sensors, mobile devices, embedded systems, o edge servers, pinadadali ng toolkit na ito ang buong workflow ng pag-develop sa loob ng pamilyar na VS Code environment.
+Pinupunan ng AI Toolkit para sa Visual Studio Code ang kakulangang ito sa pamamagitan ng pagbibigay ng kumpletong development environment na partikular na idinisenyo para sa pagbuo, pagsubok, at pag-optimize ng mga AI application na mahusay na tumatakbo sa mga edge device. Gumagawa ka man para sa mga IoT sensor, mobile device, naka-embed na system, o edge server, pinapadali ng toolkit na ito ang buong workflow mo sa pagbuo sa pamilyar na kapaligiran ng VS Code.
 
-Ang gabay na ito ay magdadala sa iyo sa mahahalagang konsepto, tools, at pinakamahusay na mga praktis para sa paggamit ng AI Toolkit sa iyong mga Edge AI proyekto, mula sa pagpili ng modelo hanggang sa deployment sa produksyon.
+Gagabayan ka ng gabay na ito sa mahahalagang konsepto, tool, at pinakamahuhusay na kagawian para magamit ang AI Toolkit sa iyong mga proyekto ng Edge AI, mula sa paunang pagpili ng modelo hanggang sa deployment sa production.
 
 ## Pangkalahatang-ideya
 
-Ang AI Toolkit para sa Visual Studio Code ay isang makapangyarihang extension na nagpapadali sa pag-develop ng mga agent at paglikha ng mga AI application. Ang toolkit ay nagbibigay ng komprehensibong kakayahan para sa pag-explore, pag-evaluate, at pag-deploy ng mga AI model mula sa iba't ibang provider—kasama ang Anthropic, OpenAI, GitHub, Google—habang sinusuportahan ang lokal na pag-execute ng modelo gamit ang ONNX at Ollama.
+Isang makapangyarihang extension ang AI Toolkit para sa Visual Studio Code na nagpapadali sa pagbuo ng agent at paggawa ng mga AI application. Nagbibigay ang toolkit ng komprehensibong kakayahan para tumuklas, magsuri, at mag-deploy ng mga AI model mula sa mga provider gaya ng Microsoft Foundry Models, Anthropic, OpenAI, at Google, habang sinusuportahan din ang lokal na pagpapatakbo ng mga modelo gamit ang ONNX at Ollama.
 
-Ang nagpapalakas sa AI Toolkit ay ang komprehensibong approach nito sa buong lifecycle ng AI development. Hindi tulad ng tradisyunal na mga tool sa AI development na nakatuon lamang sa iisang aspeto, ang AI Toolkit ay nagbibigay ng integrated na environment na sumasaklaw sa model discovery, experimentation, agent development, evaluation, at deployment—lahat sa loob ng pamilyar na VS Code environment.
+Ang nagpapatingkad sa AI Toolkit ay ang komprehensibong pagharap nito sa buong siklo ng pagbuo ng AI. Di-gaya ng mga tradisyonal na tool sa pagbuo ng AI na nakatuon sa iisang aspeto, nagbibigay ang AI Toolkit ng pinagsamang kapaligirang sumasaklaw sa pagtuklas ng modelo, pag-eeksperimento, pagbuo ng agent, pagsusuri, at deployment—lahat sa pamilyar na kapaligiran ng VS Code.
 
-Ang platform ay partikular na dinisenyo para sa mabilisang prototyping at production deployment, na may mga tampok tulad ng prompt generation, quick starters, seamless MCP (Model Context Protocol) tool integrations, at malawak na evaluation capabilities. Para sa Edge AI development, nangangahulugan ito na maaari kang epektibong mag-develop, mag-test, at mag-optimize ng mga AI application para sa edge deployment scenarios habang pinapanatili ang buong workflow ng pag-develop sa loob ng VS Code.
+Partikular na idinisenyo ang platform para sa mabilis na prototyping at deployment sa production, gamit ang mga feature gaya ng pagbuo ng prompt, mga quick starter, tuluy-tuloy na MCP (Model Context Protocol) na integrasyon ng tool, at malawak na kakayahan sa pagsusuri. Para sa pagbuo ng Edge AI, nangangahulugan ito na mahusay kang makakabuo, makakasubok, at makakapag-optimize ng mga AI application para sa mga sitwasyon ng edge deployment habang pinananatili ang buong workflow ng pagbuo sa loob ng VS Code.
 
-## Mga Layunin sa Pag-aaral
+## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng gabay na ito, magagawa mo ang:
+Sa pagtatapos ng gabay na ito, magagawa mong:
 
-### Pangunahing Kakayahan
-- **I-install at i-configure** ang AI Toolkit para sa Visual Studio Code para sa Edge AI development workflows
-- **Mag-navigate at gumamit** ng AI Toolkit interface, kabilang ang Model Catalog, Playground, at Agent Builder
-- **Pumili at mag-evaluate** ng mga AI model na angkop para sa edge deployment batay sa performance at resource constraints
-- **I-convert at i-optimize** ang mga modelo gamit ang ONNX format at mga teknik sa quantization para sa edge devices
+### Mga Pangunahing Kakayahan
+- **I-install at i-configure** ang AI Toolkit para sa Visual Studio Code para sa mga workflow sa pagbuo ng Edge AI
+- **Gamitin at mag-navigate** sa interface ng AI Toolkit, kabilang ang Model Catalog, Playground, at Agent Builder
+- **Pumili at magsuri** ng mga AI model na angkop sa edge deployment batay sa performance at limitasyon ng resource
+- **Mag-convert at mag-optimize** ng mga modelo gamit ang ONNX format at mga teknik ng quantization para sa mga edge device
 
-### Mga Kasanayan sa Edge AI Development
-- **Magdisenyo at magpatupad** ng Edge AI applications gamit ang integrated development environment
-- **Magsagawa ng model testing** sa edge-like conditions gamit ang lokal na inference at resource monitoring
-- **Lumikha at mag-customize** ng mga AI agent na optimized para sa edge deployment scenarios
-- **Mag-evaluate ng performance ng modelo** gamit ang mga metrics na nauugnay sa edge computing (latency, memory usage, accuracy)
+### Mga Kasanayan sa Pagbuo ng Edge AI
+- **Magdisenyo at magpatupad** ng mga Edge AI application gamit ang pinagsamang development environment
+- **Magsagawa ng pagsubok sa modelo** sa mga kondisyong kahawig ng edge gamit ang lokal na inference at pagsubaybay sa resource
+- **Gumawa at mag-customize** ng mga AI agent na na-optimize para sa mga sitwasyon ng edge deployment
+- **Suriin ang performance ng modelo** gamit ang mga sukatan na mahalaga sa edge computing (latency, paggamit ng memory, katumpakan)
 
-### Optimization at Deployment
-- **Mag-apply ng quantization at pruning** techniques para mabawasan ang laki ng modelo habang pinapanatili ang katanggap-tanggap na performance
-- **Mag-optimize ng mga modelo** para sa partikular na edge hardware platforms kabilang ang CPU, GPU, at NPU acceleration
-- **Magpatupad ng pinakamahusay na mga praktis** para sa Edge AI development kabilang ang resource management at fallback strategies
-- **Ihanda ang mga modelo at application** para sa production deployment sa edge devices
+### Pag-optimize at Deployment
+- **Ilapat ang quantization at pruning** upang paliitin ang modelo habang pinananatili ang katanggap-tanggap na performance
+- **Mag-optimize ng mga modelo** para sa partikular na edge hardware platform, kabilang ang pagpapabilis gamit ang CPU, GPU, at NPU
+- **Ipatupad ang pinakamahuhusay na kagawian** sa pagbuo ng edge AI, kabilang ang pamamahala ng resource at mga estratehiya sa fallback
+- **Ihanda ang mga modelo at application** para sa deployment sa production sa mga edge device
 
-### Advanced na Konsepto sa Edge AI
-- **Mag-integrate sa edge AI frameworks** kabilang ang ONNX Runtime, Windows ML, at TensorFlow Lite
-- **Magpatupad ng multi-model architectures** at federated learning scenarios para sa edge environments
-- **Mag-troubleshoot ng karaniwang mga isyu sa edge AI** kabilang ang memory constraints, inference speed, at hardware compatibility
-- **Magdisenyo ng monitoring at logging** strategies para sa edge AI applications sa produksyon
+### Mga Advanced na Konsepto ng Edge AI
+- **Isama sa mga framework ng edge AI** kabilang ang ONNX Runtime, Windows ML, at TensorFlow Lite
+- **Magpatupad ng mga arkitekturang gumagamit ng maraming modelo** at mga sitwasyon ng federated learning sa mga edge environment
+- **Lutasin ang mga karaniwang isyu sa edge AI** kabilang ang limitasyon sa memory, bilis ng inference, at pagiging tugma sa hardware
+- **Magdisenyo ng mga estratehiya sa pagsubaybay at pag-log** para sa mga edge AI application sa production
 
-### Praktikal na Aplikasyon
-- **Magbuo ng end-to-end Edge AI solutions** mula sa pagpili ng modelo hanggang sa deployment
-- **Magpakita ng kasanayan** sa edge-specific development workflows at optimization techniques
-- **I-apply ang mga natutunang konsepto** sa mga real-world edge AI use cases kabilang ang IoT, mobile, at embedded applications
-- **Mag-evaluate at magkumpara** ng iba't ibang edge AI deployment strategies at ang kanilang mga trade-offs
+### Praktikal na Paggamit
+- **Bumuo ng mga Edge AI solution mula simula hanggang dulo** mula sa pagpili ng modelo hanggang sa deployment
+- **Ipakita ang kahusayan** sa mga workflow ng pagbuo at teknik ng pag-optimize na partikular sa edge
+- **Ilapat ang mga natutuhang konsepto** sa mga totoong gamit ng edge AI, kabilang ang IoT, mobile, at mga naka-embed na application
+- **Suriin at paghambingin** ang iba’t ibang estratehiya sa deployment ng edge AI at ang mga kapalit na pakinabang at limitasyon ng mga ito
 
-## Mga Pangunahing Tampok para sa Edge AI Development
+## Mahahalagang Feature para sa Pagbuo ng Edge AI
 
-### 1. Model Catalog at Discovery
-- **Suporta sa Multi-Provider**: Mag-browse at mag-access ng mga AI model mula sa Anthropic, OpenAI, GitHub, Google, at iba pang provider
-- **Integrasyon ng Lokal na Modelo**: Pinadaling discovery ng ONNX at Ollama models para sa edge deployment
-- **GitHub Models**: Direktang integrasyon sa GitHub's model hosting para sa streamlined na access
-- **Paghahambing ng Modelo**: Magkumpara ng mga modelo side-by-side para mahanap ang optimal na balanse para sa edge device constraints
+### 1. Model Catalog at Pagtuklas
+- **Suporta sa Maraming Provider**: Mag-browse at gumamit ng mga AI model mula sa Microsoft Foundry Models, Anthropic, OpenAI, Google, at iba pang provider
+- **Integrasyon ng Lokal na Modelo**: Pinadaling pagtuklas ng mga ONNX at Ollama model para sa edge deployment
+- **Microsoft Foundry Models**: Kumonekta sa mga naka-deploy na modelo gamit ang endpoint ng Foundry project at API key o pagpapatotoo sa Microsoft Entra
+- **Paghahambing ng Modelo**: Paghambingin nang magkatabi ang mga modelo para mahanap ang pinakamainam na balanse para sa mga limitasyon ng edge device
 
-### 2. Interactive Playground
-- **Interactive Testing Environment**: Mabilisang experimentation sa kakayahan ng modelo sa isang kontroladong environment
-- **Suporta sa Multi-modal**: Mag-test gamit ang mga imahe, teksto, at iba pang input na karaniwan sa edge scenarios
-- **Real-time Experimentation**: Agarang feedback sa mga tugon at performance ng modelo
-- **Parameter Optimization**: Fine-tune ng mga parameter ng modelo para sa mga pangangailangan ng edge deployment
+### 2. Interactive na Playground
+- **Interactive na Kapaligiran sa Pagsubok**: Mabilis na pag-eeksperimento sa mga kakayahan ng modelo sa kontroladong kapaligiran
+- **Suporta sa Maraming Uri ng Input**: Sumubok gamit ang mga larawan, teksto, at iba pang karaniwang input sa mga edge na sitwasyon
+- **Pag-eeksperimento nang Real Time**: Agarang feedback sa mga tugon at performance ng modelo
+- **Pag-optimize ng Parameter**: Pinuhin ang mga parameter ng modelo para matugunan ang mga kinakailangan sa edge deployment
 
-### 3. Prompt (Agent) Builder
-- **Natural Language Generation**: Bumuo ng starter prompts gamit ang natural language descriptions
-- **Iterative Refinement**: Pagbutihin ang prompts batay sa mga tugon at performance ng modelo
-- **Task Decomposition**: Hatiin ang mga kumplikadong gawain gamit ang prompt chaining at structured outputs
-- **Suporta sa Variable**: Gumamit ng mga variable sa prompts para sa dynamic na behavior ng agent
-- **Production Code Generation**: Bumuo ng production-ready code para sa mabilisang app development
+### 3. Tagabuo ng (Prompt para sa) Agent
+- **Pagbuo gamit ang Natural na Wika**: Gumawa ng mga panimulang prompt gamit ang mga paglalarawan sa natural na wika
+- **Paulit-ulit na Pagpino**: Pagbutihin ang mga prompt batay sa mga tugon at performance ng modelo
+- **Paghahati-hati ng Gawain**: Hatiin ang mga kumplikadong gawain gamit ang pag-uugnay ng prompt at mga nakabalangkas na output
+- **Suporta sa Variable**: Gumamit ng mga variable sa mga prompt para sa dynamic na gawi ng agent
+- **Pagbuo ng Code para sa Production**: Bumuo ng code na handa para sa production upang mapabilis ang pagbuo ng app
 
-### 4. Bulk Run at Evaluation
-- **Multi-Model Testing**: Magpatakbo ng maraming prompts sa iba't ibang napiling modelo nang sabay-sabay
-- **Epektibong Pagsubok sa Malaking Sukat**: Mag-test ng iba't ibang input at configuration nang epektibo
-- **Custom Test Cases**: Patakbuhin ang mga agent gamit ang test cases para ma-validate ang functionality
-- **Paghahambing ng Performance**: Magkumpara ng mga resulta sa iba't ibang modelo at configuration
+### 4. Maramihang Pagpapatakbo at Pagsusuri
+- **Pagsubok sa Maraming Modelo**: Magpatakbo nang sabay-sabay ng maraming prompt sa mga napiling modelo
+- **Mahusay na Pagsubok sa Malakihang Dami**: Mahusay na subukan ang iba’t ibang input at configuration
+- **Mga Custom na Kaso ng Pagsubok**: Magpatakbo ng mga agent gamit ang mga kaso ng pagsubok para mapatunayan ang paggana
+- **Paghahambing ng Performance**: Paghambingin ang mga resulta sa iba’t ibang modelo at configuration
 
-### 5. Model Evaluation gamit ang Datasets
-- **Standard Metrics**: Subukan ang mga AI model gamit ang built-in evaluators (F1 score, relevance, similarity, coherence)
-- **Custom Evaluators**: Gumawa ng sarili mong evaluation metrics para sa partikular na use cases
-- **Dataset Integration**: Subukan ang mga modelo laban sa komprehensibong datasets
-- **Performance Measurement**: Sukatin ang performance ng modelo para sa mga desisyon sa edge deployment
+### 5. Pagsusuri ng Modelo Gamit ang mga Dataset
+- **Mga Karaniwang Sukatan**: Subukan ang mga AI model gamit ang mga built-in na evaluator (F1 score, kaugnayan, pagkakatulad, pagkakaugnay-ugnay)
+- **Mga Custom na Evaluator**: Gumawa ng sarili mong mga sukatan sa pagsusuri para sa mga partikular na gamit
+- **Integrasyon ng Dataset**: Subukan ang mga modelo gamit ang komprehensibong mga dataset
+- **Pagsukat ng Performance**: Sukatin ang performance ng modelo para sa mga pagpapasya sa edge deployment
 
-### 6. Fine-tuning Capabilities
-- **Customization ng Modelo**: I-customize ang mga modelo para sa partikular na use cases at domains
-- **Specialized Adaptation**: I-adapt ang mga modelo sa specialized domains at requirements
-- **Edge Optimization**: Fine-tune ang mga modelo partikular para sa mga constraint ng edge deployment
-- **Domain-Specific Training**: Gumawa ng mga modelong angkop sa partikular na edge use cases
+### 6. Mga Kakayahan sa Fine-tuning
+- **Pag-customize ng Modelo**: I-customize ang mga modelo para sa mga partikular na gamit at domain
+- **Espesyalisadong Pag-aangkop**: Iangkop ang mga modelo sa mga espesyalisadong domain at kinakailangan
+- **Pag-optimize para sa Edge**: I-fine-tune ang mga modelo para sa mga limitasyon ng edge deployment
+- **Pagsasanay na Partikular sa Domain**: Gumawa ng mga modelong iniangkop sa mga partikular na gamit ng edge
 
-### 7. MCP Tool Integration
-- **Connectivity sa External Tools**: Ikonekta ang mga agent sa external tools sa pamamagitan ng Model Context Protocol servers
-- **Real-world Actions**: Pahintulutan ang mga agent na mag-query sa databases, mag-access ng APIs, o magpatupad ng custom logic
-- **Existing MCP Servers**: Gumamit ng mga tool mula sa command (stdio) o HTTP (server-sent event) protocols
-- **Custom MCP Development**: Bumuo at mag-scaffold ng bagong MCP servers na may testing sa Agent Builder
+### 7. Integrasyon ng MCP Tool
+- **Pagkonekta sa Panlabas na Tool**: Ikonekta ang mga agent sa mga panlabas na tool sa pamamagitan ng mga server ng Model Context Protocol
+- **Mga Aksyon sa Totoong Mundo**: Bigyang-kakayahan ang mga agent na mag-query ng mga database, gumamit ng mga API, o magsagawa ng custom na lohika
+- **Mga Umiiral na MCP Server**: Gumamit ng mga tool mula sa mga protocol na (stdio) o (server-sent event) ng server
+- **Pagbuo ng Custom na MCP**: Bumuo at maglatag ng balangkas para sa mga bagong MCP server, at subukan ang mga ito sa Agent Builder
 
-### 8. Agent Development at Testing
-- **Suporta sa Function Calling**: Pahintulutan ang mga agent na mag-invoke ng external functions nang dynamic
-- **Real-time Integration Testing**: Subukan ang mga integration gamit ang real-time runs at tool use
-- **Versioning ng Agent**: Version control para sa mga agent na may kakayahan sa paghahambing ng evaluation results
-- **Debugging at Tracing**: Lokal na tracing at debugging capabilities para sa agent development
+### 8. Pagbuo at Pagsubok ng Agent
+- **Suporta sa Pagtawag ng Function**: Bigyang-kakayahan ang mga agent na dynamic na tumawag ng mga panlabas na function
+- **Pagsubok ng Integrasyon nang Real Time**: Subukan ang mga integrasyon gamit ang mga real-time na pagpapatakbo at paggamit ng tool
+- **Pagbe-bersyon ng Agent**: Kontrol sa bersyon ng mga agent, kasama ang kakayahang paghambingin ang mga resulta ng pagsusuri
+- **Pag-debug at Pagsubaybay**: Mga kakayahan sa lokal na pagsubaybay at pag-debug para sa pagbuo ng agent
 
-## Workflow ng Edge AI Development
+## Workflow sa Pagbuo ng Edge AI
 
-### Phase 1: Model Discovery at Selection
-1. **Mag-explore ng Model Catalog**: Gamitin ang model catalog para mahanap ang mga modelong angkop para sa edge deployment
-2. **Magkumpara ng Performance**: I-evaluate ang mga modelo batay sa laki, accuracy, at inference speed
-3. **Mag-test Locally**: Gumamit ng Ollama o ONNX models para mag-test locally bago ang edge deployment
-4. **I-assess ang Resource Requirements**: Tukuyin ang memory at computational needs para sa target edge devices
+### Yugto 1: Pagtuklas at Pagpili ng Modelo
+1. **Tuklasin ang Model Catalog**: Gamitin ang catalog ng modelo para maghanap ng mga modelong angkop sa edge deployment
+2. **Paghambingin ang Performance**: Suriin ang mga modelo batay sa laki, katumpakan, at bilis ng inference
+3. **Subukan nang Lokal**: Gumamit ng mga Ollama o ONNX model para subukan nang lokal bago ang edge deployment
+4. **Suriin ang mga Kinakailangan sa Resource**: Tukuyin ang pangangailangan sa memory at pag-compute ng mga target na edge device
 
-### Phase 2: Model Optimization
-1. **I-convert sa ONNX**: I-convert ang napiling mga modelo sa ONNX format para sa edge compatibility
-2. **Mag-apply ng Quantization**: Bawasan ang laki ng modelo sa pamamagitan ng INT8 o INT4 quantization
-3. **Hardware Optimization**: I-optimize para sa target edge hardware (ARM, x86, specialized accelerators)
-4. **Performance Validation**: I-validate na ang optimized models ay may katanggap-tanggap na accuracy
+### Yugto 2: Pag-optimize ng Modelo
+1. **I-convert sa ONNX**: I-convert sa ONNX format ang mga napiling modelo para maging tugma sa edge
+2. **Ilapat ang Quantization**: Bawasan ang laki ng modelo sa pamamagitan ng INT8 o INT4 quantization
+3. **Pag-optimize para sa Hardware**: Mag-optimize para sa target na edge hardware (ARM, x86, mga espesyalisadong accelerator)
+4. **Pagpapatunay ng Performance**: Tiyaking napapanatili ng mga na-optimize na modelo ang katanggap-tanggap na katumpakan
 
-### Phase 3: Application Development
-1. **Disenyo ng Agent**: Gamitin ang Agent Builder para gumawa ng edge-optimized AI agents
-2. **Prompt Engineering**: Bumuo ng prompts na epektibong gumagana sa mas maliit na edge models
-3. **Integration Testing**: Subukan ang mga agent sa simulated edge conditions
-4. **Code Generation**: Bumuo ng production code na optimized para sa edge deployment
+### Yugto 3: Pagbuo ng Application
+1. **Pagdidisenyo ng Agent**: Gamitin ang Agent Builder para gumawa ng mga AI agent na na-optimize para sa edge
+2. **Pag-engineer ng Prompt**: Bumuo ng mga prompt na epektibong gumagana sa mas maliliit na edge model
+3. **Pagsubok ng Integrasyon**: Subukan ang mga agent sa mga kondisyong ginagaya ang edge
+4. **Pagbuo ng Code**: Bumuo ng production code na na-optimize para sa edge deployment
 
-### Phase 4: Evaluation at Testing
-1. **Batch Evaluation**: Subukan ang maraming configuration para mahanap ang optimal na edge settings
-2. **Performance Profiling**: I-analyze ang inference speed, memory usage, at accuracy
-3. **Edge Simulation**: Subukan sa mga kondisyon na katulad ng target edge deployment environment
-4. **Stress Testing**: I-evaluate ang performance sa ilalim ng iba't ibang load conditions
+### Yugto 4: Pagsusuri at Pagsubok
+1. **Pagsusuri nang Batch**: Subukan ang maraming configuration para mahanap ang pinakamainam na setting para sa edge
+2. **Pag-profile ng Performance**: Suriin ang bilis ng inference, paggamit ng memory, at katumpakan
+3. **Panggagaya sa Edge**: Subukan sa mga kondisyong katulad ng target na kapaligiran ng edge deployment
+4. **Pagsubok sa Matinding Kundisyon**: Suriin ang performance sa iba’t ibang kondisyon ng load
 
-### Phase 5: Deployment Preparation
-1. **Final Optimization**: Mag-apply ng huling mga optimization batay sa mga resulta ng testing
-2. **Deployment Packaging**: I-package ang mga modelo at code para sa edge deployment
-3. **Documentation**: I-dokumento ang mga pangangailangan sa deployment at configuration
-4. **Monitoring Setup**: Ihanda ang monitoring at logging para sa edge deployment
+### Yugto 5: Paghahanda sa Deployment
+1. **Panghuling Pag-optimize**: Ilapat ang mga panghuling pag-optimize batay sa mga resulta ng pagsubok
+2. **Pagbuo ng Package para sa Deployment**: I-package ang mga modelo at code para sa edge deployment
+3. **Dokumentasyon**: Idokumento ang mga kinakailangan at configuration para sa deployment
+4. **Pag-set up ng Pagsubaybay**: Ihanda ang pagsubaybay at pag-log para sa edge deployment
 
-## Target Audience para sa Edge AI Development
+## Mga Target na Mambabasa sa Pagbuo ng Edge AI
 
-### Edge AI Developers
-- Mga application developers na gumagawa ng AI-powered edge devices at IoT solutions
-- Mga embedded systems developers na nag-iintegrate ng AI capabilities sa resource-constrained devices
-- Mga mobile developers na gumagawa ng on-device AI applications para sa smartphones at tablets
+### Mga Developer ng Edge AI
+- Mga developer ng application na bumubuo ng mga edge device na pinapagana ng AI at mga IoT solution
+- Mga developer ng naka-embed na system na nagdaragdag ng mga kakayahan ng AI sa mga device na limitado ang resource
+- Mga mobile developer na gumagawa ng mga AI application na tumatakbo mismo sa mga smartphone at tablet
 
-### Edge AI Engineers
-- Mga AI engineers na nag-o-optimize ng mga modelo para sa edge deployment at nagma-manage ng inference pipelines
-- Mga DevOps engineers na nagde-deploy at nagma-manage ng AI models sa distributed edge infrastructure
-- Mga performance engineers na nag-o-optimize ng AI workloads para sa edge hardware constraints
+### Mga Engineer ng Edge AI
+- Mga AI engineer na nag-o-optimize ng mga modelo para sa edge deployment at namamahala ng mga inference pipeline
+- Mga DevOps engineer na nagde-deploy at namamahala ng mga AI model sa distributed na imprastraktura ng edge
+- Mga performance engineer na nag-o-optimize ng mga AI workload para sa mga limitasyon ng edge hardware
 
-### Researchers at Educators
-- Mga AI researchers na gumagawa ng efficient models at algorithms para sa edge computing
-- Mga educators na nagtuturo ng edge AI concepts at nagpapakita ng optimization techniques
-- Mga estudyante na nag-aaral tungkol sa mga hamon at solusyon sa edge AI deployment
+### Mga Mananaliksik at Guro
+- Mga AI researcher na bumubuo ng mahuhusay na modelo at algorithm para sa edge computing
+- Mga gurong nagtuturo ng mga konsepto ng edge AI at nagpapakita ng mga teknik sa pag-optimize
+- Mga estudyanteng nag-aaral tungkol sa mga hamon at solusyon sa deployment ng edge AI
 
-## Mga Use Cases ng Edge AI
+## Mga Gamit ng Edge AI
 
-### Smart IoT Devices
-- **Real-time Image Recognition**: Mag-deploy ng computer vision models sa IoT cameras at sensors
-- **Voice Processing**: Magpatupad ng speech recognition at natural language processing sa smart speakers
-- **Predictive Maintenance**: Magpatakbo ng anomaly detection models sa industrial edge devices
-- **Environmental Monitoring**: Mag-deploy ng sensor data analysis models para sa environmental applications
+### Mga Smart IoT Device
+- **Pagkilala sa Larawan nang Real Time**: Mag-deploy ng mga computer vision model sa mga IoT camera at sensor
+- **Pagproseso ng Boses**: Magpatupad ng pagkilala sa pagsasalita at pagproseso ng natural na wika sa mga smart speaker
+- **Predictive Maintenance**: Magpatakbo ng mga modelo sa pagtukoy ng anomalya sa mga pang-industriyang edge device
+- **Pagsubaybay sa Kapaligiran**: Mag-deploy ng mga modelo sa pagsusuri ng datos mula sa sensor para sa mga aplikasyon sa kapaligiran
 
-### Mobile at Embedded Applications
-- **On-device Translation**: Magpatupad ng language translation models na gumagana offline
-- **Augmented Reality**: Mag-deploy ng real-time object recognition at tracking para sa AR applications
-- **Health Monitoring**: Magpatakbo ng health analysis models sa wearable devices at medical equipment
-- **Autonomous Systems**: Magpatupad ng decision-making models para sa drones, robots, at vehicles
+### Mga Mobile at Naka-embed na Application
+- **Pagsasalin sa Device**: Magpatupad ng mga modelo sa pagsasalin ng wika na gumagana offline
+- **Augmented Reality**: Mag-deploy ng pagkilala at pagsubaybay sa bagay nang real time para sa mga AR application
+- **Pagsubaybay sa Kalusugan**: Magpatakbo ng mga modelo sa pagsusuri ng kalusugan sa mga naisusuot na device at kagamitang medikal
+- **Mga Sistemang Awtonomo**: Magpatupad ng mga modelo sa pagpapasya para sa mga drone, robot, at sasakyan
 
-### Edge Computing Infrastructure
-- **Edge Data Centers**: Mag-deploy ng AI models sa edge data centers para sa low-latency applications
-- **CDN Integration**: Mag-integrate ng AI processing capabilities sa content delivery networks
-- **5G Edge**: Gamitin ang 5G edge computing para sa AI-powered applications
-- **Fog Computing**: Magpatupad ng AI processing sa fog computing environments
+### Imprastraktura ng Edge Computing
+- **Mga Edge Data Center**: Mag-deploy ng mga AI model sa mga edge data center para sa mga application na nangangailangan ng mababang latency
+- **Integrasyon ng CDN**: Isama ang mga kakayahan sa pagproseso ng AI sa mga network ng paghahatid ng nilalaman
+- **5G Edge**: Gamitin ang edge computing ng 5G para sa mga application na pinapagana ng AI
+- **Fog Computing**: Magpatupad ng pagproseso ng AI sa mga kapaligiran ng fog computing
 
-## Pag-install at Setup
+## Pag-install at Pag-setup
 
 ### Pag-install ng Extension
-I-install ang AI Toolkit extension direkta mula sa Visual Studio Code Marketplace:
+Direktang i-install ang AI Toolkit extension mula sa Visual Studio Code Marketplace:
 
 **Extension ID**: `ms-windows-ai-studio.windows-ai-studio`
 
 **Mga Paraan ng Pag-install**:
-1. **VS Code Marketplace**: Hanapin ang "AI Toolkit" sa Extensions view
+1. **VS Code Marketplace**: Hanapin ang "AI Toolkit" sa view na Extensions
 2. **Command Line**: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
-3. **Direct Install**: I-download mula sa [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+3. **Direktang Pag-install**: I-download mula sa [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
-### Mga Kinakailangan para sa Edge AI Development
-- **Visual Studio Code**: Pinakabagong bersyon ang inirerekomenda
-- **Python Environment**: Python 3.8+ na may kinakailangang AI libraries
-- **ONNX Runtime** (Opsyonal): Para sa ONNX model inference
-- **Ollama** (Opsyonal): Para sa lokal na model serving
-- **Hardware Acceleration Tools**: CUDA, OpenVINO, o platform-specific accelerators
+### Mga Kinakailangan para sa Pagbuo ng Edge AI
+- **Visual Studio Code**: Inirerekomenda ang pinakabagong bersyon
+- **Kapaligiran ng Python**: Python 3.8+ kasama ang mga kinakailangang AI library
+- **ONNX Runtime** (Opsyonal): Para sa inference ng ONNX model
+- **Ollama** (Opsyonal): Para sa lokal na paghahatid ng modelo
+- **Mga Tool para sa Pagpapabilis ng Hardware**: CUDA, OpenVINO, o mga accelerator na partikular sa platform
 
 ### Paunang Configuration
-1. **Extension Activation**: Buksan ang VS Code at tiyaking lumalabas ang AI Toolkit sa Activity Bar
-2. **Model Provider Setup**: I-configure ang access sa GitHub, OpenAI, Anthropic, o iba pang model providers
-3. **Lokal na Environment**: I-set up ang Python environment at i-install ang kinakailangang mga package
-4. **Hardware Acceleration**: I-configure ang GPU/NPU acceleration kung available
-5. **MCP Integration**: I-set up ang Model Context Protocol servers kung kinakailangan
+1. **Pag-activate ng Extension**: Buksan ang VS Code at tiyaking lumalabas ang AI Toolkit sa Activity Bar
+2. **Pag-setup ng Model Provider**: I-configure ang access sa Microsoft Foundry Models, OpenAI, Anthropic, o iba pang provider ng modelo
+3. **Lokal na Kapaligiran**: I-setup ang kapaligiran ng Python at i-install ang mga kinakailangang package
+4. **Pagpapabilis ng Hardware**: I-configure ang pagpapabilis ng GPU/Pagpapabilis ng NPU kung mayroon
+5. **Integrasyon ng MCP**: I-setup ang mga server ng Model Context Protocol kung kinakailangan
 
-### Checklist para sa Unang Setup
-- [ ] AI Toolkit extension na-install at na-activate
-- [ ] Model catalog accessible at models discoverable
-- [ ] Playground functional para sa model testing
-- [ ] Agent Builder accessible para sa prompt development
-- [ ] Lokal na development environment na-configure
-- [ ] Hardware acceleration (kung available) na-configure nang maayos
+### Checklist ng Paunang Pag-setup
+- [ ] Naka-install at aktibo ang AI Toolkit extension
+- [ ] May access sa model catalog at natutuklasan ang mga modelo
+- [ ] Gumagana ang Playground para sa pagsubok ng modelo
+- [ ] May access sa Agent Builder para sa pagbuo ng prompt
+- [ ] Naka-configure ang lokal na kapaligiran ng pagbuo
+- [ ] Pagpapabilis ng hardware (kung mayroon) na-configure nang tama
 
 ## Pagsisimula sa AI Toolkit
 
-### Quick Start Guide
+### Gabay sa Mabilis na Pagsisimula
 
-Inirerekomenda naming magsimula sa mga modelong naka-host sa GitHub para sa pinaka-streamlined na karanasan:
+Inirerekomendang landas ng cloud model para sa gabay na ito ang Microsoft Foundry Models. Itinigil ang GitHub Models noong Hulyo 30, 2026, kaya hindi na magagamit ang playground, catalog, at inference API nito. Sa halip, gamitin ang endpoint ng Foundry project at API key o pagpapatotoo sa Microsoft Entra.
 
-1. **Pag-install**: Sundin ang [installation guide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) para i-set up ang AI Toolkit sa iyong device
-2. **Model Discovery**: Mula sa extension tree view, piliin ang **CATALOG > Models** para i-explore ang mga available na modelo
-3. **GitHub Models**: Magsimula sa mga modelong naka-host sa GitHub para sa optimal na integrasyon
-4. **Playground Testing**: Mula sa anumang model card, piliin ang **Try in Playground** para simulan ang pag-experiment sa kakayahan ng modelo
+1. **Pag-install**: Sundin ang [gabay sa pag-install](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) para i-setup ang AI Toolkit para sa iyong device
+2. **Pagtuklas ng Modelo**: Mula sa tree view ng extension, piliin ang **CATALOG > Mga Modelo** para tuklasin ang mga available na modelo
+3. **Kumonekta sa Foundry**: Sa view na Chat, piliin ang **Pamahalaan ang mga Language Model**, piliin ang **Magdagdag ng mga Modelo** > **Azure**, at ilagay ang endpoint ng Foundry project at API key gaya ng inilalarawan sa gabay sa paglilipat.
+4. **Pagsubok sa Playground**: Mula sa anumang card ng modelo, piliin ang **Subukan sa Playground** para simulang mag-eksperimento sa mga kakayahan ng modelo
 
-### Step-by-Step Edge AI Development
+Magkaibang URL ang endpoint ng Foundry project at ang endpoint ng resource na tugma sa OpenAI. Ganito ang anyo ng endpoint ng project `https://<resource>.services.ai.azure.com/api/projects/<project>` at ginagamit ito kasama ng Foundry project SDK. Sa halip, kumokonekta ang OpenAI SDK sa `https://<resource>.openai.azure.com/openai/v1/`.
 
-#### Step 1: Model Exploration at Selection
-1. Buksan ang AI Toolkit view sa VS Code Activity Bar
-2. Mag-browse sa Model Catalog para sa mga modelong angkop para sa edge deployment
-3. Mag-filter batay sa provider (GitHub, ONNX, Ollama) ayon sa iyong edge requirements
-4. Gamitin ang **Try in Playground** para agad na subukan ang kakayahan ng modelo
+Halimbawa, maaaring gumamit ng pagpapatotoo sa Microsoft Entra ang Foundry project SDK:
 
-#### Step 2: Agent Development
-1. Gamitin ang **Prompt (Agent) Builder** para gumawa ng edge-optimized AI agents
-2. Gumawa ng mga panimulang prompt gamit ang natural na deskripsyon ng wika  
-3. Ulitin at pagandahin ang mga prompt batay sa mga tugon ng modelo  
-4. Isama ang mga MCP tool para sa mas pinahusay na kakayahan ng ahente  
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
 
-#### Hakbang 3: Pagsubok at Pagsusuri  
-1. Gamitin ang **Bulk Run** para subukan ang maraming prompt sa iba't ibang napiling modelo  
-2. Patakbuhin ang mga ahente gamit ang mga test case upang masuri ang functionality  
-3. Suriin ang katumpakan at performance gamit ang built-in o custom na metrics  
-4. Ihambing ang iba't ibang modelo at configuration  
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
 
-#### Hakbang 4: Fine-tuning at Optimization  
-1. I-customize ang mga modelo para sa partikular na edge use cases  
-2. Mag-apply ng domain-specific fine-tuning  
-3. I-optimize para sa mga limitasyon ng edge deployment  
-4. I-version at ihambing ang iba't ibang configuration ng ahente  
+Para sa mga application na direktang gumagamit ng OpenAI SDK, itakda ang `model` sa pangalan ng deployment. Itakda ang `AZURE_INFERENCE_CREDENTIAL` sa Foundry API key, o gumamit na lang ng Microsoft Entra token provider.
 
-#### Hakbang 5: Paghahanda para sa Deployment  
-1. Gumawa ng production-ready code gamit ang Agent Builder  
-2. I-set up ang mga koneksyon ng MCP server para sa production use  
-3. Ihanda ang mga deployment package para sa edge devices  
-4. I-configure ang monitoring at evaluation metrics  
+**Patakaran sa pagsusuri ng deployment:** Nangangailangan ang pagsusuring ito ng hindi bababa sa walong buwang runway mula Disyembre 12, 2026. Mag-deploy lamang ng eksaktong GA Microsoft Foundry model/bersyon/offer/at rehiyon kapag ipinapakita ng opisyal na ebidensya ng lifecycle na hindi ito ide-deprecate bago ang Agosto 12, 2027. Tingnan ang kasalukuyang [iskedyul ng pagreretiro ng Microsoft Foundry model](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) at [availability ayon sa rehiyon](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Hindi nagpapatunay ng mas huling petsa ng deprecation ang petsa ng pagreretiro na lampas sa cutoff. Kung hindi pinatutunayan ng mga source ang kinakailangang runway, panatilihing placeholder ang deployment at huwag sabihing sumusunod ito sa mga kinakailangan.
 
-## Mga Sample para sa AI Toolkit  
+```python
+import os
+from openai import OpenAI
 
-Subukan ang Aming Mga Sample  
-Ang [AI Toolkit samples](https://github.com/Azure-Samples/AI_Toolkit_Samples) ay idinisenyo upang tulungan ang mga developer at mananaliksik na tuklasin at ipatupad ang mga solusyon sa AI nang epektibo.  
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
 
-Kasama sa aming mga sample ang:  
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
 
-Sample Code: Mga pre-built na halimbawa upang ipakita ang mga functionality ng AI, tulad ng training, deployment, o integration ng mga modelo sa mga application.  
-Documentation: Mga gabay at tutorial upang tulungan ang mga user na maunawaan ang mga feature ng AI Toolkit at kung paano ito gamitin.  
+Pinananatili nito ang pamilyar na workflow ng OpenAI SDK: tinutukoy ng resource endpoint ang Foundry resource, ibinibigay ng environment variable ang key, at `model` ang pangalan ng deployment. Para sa mga detalye ng migration, tingnan ang [Lumipat mula GitHub Models patungo sa Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Magsimula sa Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), at [Lumipat sa OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
-Mga Kinakailangan  
+### Sunod-sunod na Pagbuo ng Edge AI
 
-- Visual Studio Code  
-- AI Toolkit para sa Visual Studio Code  
-- GitHub Fine-grained personal access token (PAT)  
-- Foundry Local  
+#### Hakbang 1: Paggalugad at Pagpili ng Modelo
+1. Buksan ang view ng AI Toolkit sa Activity Bar ng VS Code
+2. Mag-browse sa Model Catalog para sa mga modelong angkop sa pag-deploy sa edge
+3. Mag-filter ayon sa provider (Microsoft Foundry Models, ONNX, Ollama) batay sa mga kinakailangan mo sa edge
+4. Gamitin ang **Subukan sa Playground** para agad masubukan ang mga kakayahan ng modelo
 
-## Mga Best Practices para sa Edge AI Development  
+#### Hakbang 2: Pagbuo ng Agent
+1. Gamitin ang **Prompt (Agent) Builder** para gumawa ng mga AI agent na na-optimize para sa edge
+2. Bumuo ng mga panimulang prompt gamit ang mga paglalarawan sa natural na wika
+3. Ulitin at pinuhin ang mga prompt batay sa mga tugon ng modelo
+4. Isama ang mga MCP tool para mapahusay ang mga kakayahan ng agent
 
-### Pagpili ng Modelo  
-- **Mga Limitasyon sa Laki**: Pumili ng mga modelo na kasya sa memory limitations ng target na device  
-- **Bilis ng Inference**: Bigyang-priyoridad ang mga modelo na may mabilis na inference para sa real-time na application  
-- **Trade-offs sa Katumpakan**: Balansehin ang katumpakan ng modelo sa mga limitasyon ng resources  
-- **Format Compatibility**: Pumili ng ONNX o hardware-optimized na format para sa edge deployment  
+#### Hakbang 3: Pagsubok at Pagsusuri
+1. Gamitin ang **Bulk Run** para sumubok ng maraming prompt sa mga napiling modelo
+2. Patakbuhin ang mga agent gamit ang mga test case para mapatunayan ang paggana ng mga ito
+3. Suriin ang katumpakan at performance gamit ang mga built-in o custom na sukatan
+4. Paghambingin ang iba't ibang modelo at configuration
 
-### Mga Teknik sa Optimization  
-- **Quantization**: Gumamit ng INT8 o INT4 quantization upang mabawasan ang laki ng modelo at mapabilis ang performance  
-- **Pruning**: Alisin ang mga hindi kinakailangang parameter ng modelo upang mabawasan ang computational requirements  
-- **Knowledge Distillation**: Gumawa ng mas maliliit na modelo na nagpapanatili ng performance ng mas malalaking modelo  
-- **Hardware Acceleration**: Gamitin ang NPUs, GPUs, o mga specialized na accelerator kung available  
+#### Hakbang 4: Fine-tuning at Pag-optimize
+1. I-customize ang mga modelo para sa mga partikular na gamit sa edge
+2. Maglapat ng fine-tuning na partikular sa domain
+3. Mag-optimize para sa mga limitasyon ng pag-deploy sa edge
+4. Lagyan ng bersyon at paghambingin ang iba't ibang configuration ng agent
 
-### Workflow ng Development  
-- **Iterative Testing**: Madalas na subukan sa mga kondisyon na katulad ng edge habang nasa development  
-- **Performance Monitoring**: Patuloy na i-monitor ang resource usage at inference speed  
-- **Version Control**: Subaybayan ang mga bersyon ng modelo at mga setting ng optimization  
-- **Documentation**: I-dokumento ang lahat ng desisyon sa optimization at mga trade-off sa performance  
+#### Hakbang 5: Paghahanda sa Deployment
+1. Bumuo ng code na handa na para sa produksyon gamit ang Agent Builder
+2. Mag-set up ng mga koneksyon sa MCP server para sa paggamit sa produksyon
+3. Ihanda ang mga package ng deployment para sa mga edge device
+4. I-configure ang mga sukatan para sa pagsubaybay at pagsusuri
 
-### Mga Pagsasaalang-alang sa Deployment  
-- **Resource Monitoring**: I-monitor ang memory, CPU, at power usage sa production  
-- **Fallback Strategies**: Magpatupad ng fallback mechanisms para sa mga pagkabigo ng modelo  
-- **Update Mechanisms**: Magplano para sa mga update ng modelo at pamamahala ng bersyon  
-- **Seguridad**: Magpatupad ng tamang mga hakbang sa seguridad para sa mga edge AI application  
+## Mga Sample para sa AI Toolkit 
 
-## Integrasyon sa Edge AI Frameworks  
+Subukan ang Aming mga Sample
+Dinisenyo ang [mga sample ng AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) upang tulungan ang mga developer at mananaliksik na mabisang galugarin at magpatupad ng mga solusyon sa AI. 
 
-### ONNX Runtime  
-- **Cross-platform Deployment**: I-deploy ang mga ONNX model sa iba't ibang edge platform  
-- **Hardware Optimization**: Gamitin ang hardware-specific optimizations ng ONNX Runtime  
-- **Mobile Support**: Gamitin ang ONNX Runtime Mobile para sa mga smartphone at tablet application  
-- **IoT Integration**: I-deploy sa mga IoT device gamit ang lightweight distributions ng ONNX Runtime  
+Kabilang sa aming mga sample ang:
 
-### Windows ML  
-- **Windows Devices**: I-optimize para sa mga Windows-based edge device at PC  
-- **NPU Acceleration**: Gamitin ang Neural Processing Units sa mga Windows device  
-- **DirectML**: Gamitin ang DirectML para sa GPU acceleration sa Windows platforms  
-- **UWP Integration**: I-integrate sa Universal Windows Platform applications  
+Sample Code: Mga halimbawang handa nang gamitin na nagpapakita ng mga kakayahan ng AI, gaya ng pagsasanay, pag-deploy, o pagsasama ng mga modelo sa mga application.
+Dokumentasyon: Mga gabay at tutorial na tumutulong sa mga user na maunawaan ang mga feature ng AI Toolkit at kung paano gamitin ang mga ito.
+Mga Kinakailangan
 
-### TensorFlow Lite  
-- **Mobile Optimization**: I-deploy ang TensorFlow Lite models sa mobile at embedded devices  
-- **Hardware Delegates**: Gamitin ang mga specialized hardware delegates para sa acceleration  
-- **Micro Controllers**: I-deploy sa microcontrollers gamit ang TensorFlow Lite Micro  
-- **Cross-platform Support**: I-deploy sa Android, iOS, at embedded Linux systems  
+- Visual Studio Code
+- AI Toolkit para sa Visual Studio Code
+- Endpoint ng proyekto sa Microsoft Foundry
+- Foundry API key o pagpapatotoo sa Microsoft Entra
+- Foundry Local
 
-### Azure IoT Edge  
-- **Cloud-Edge Hybrid**: Pagsamahin ang cloud training sa edge inference  
-- **Module Deployment**: I-deploy ang mga AI model bilang IoT Edge modules  
-- **Device Management**: Pamahalaan ang mga edge device at mga update ng modelo nang remote  
-- **Telemetry**: Kolektahin ang performance data at mga metrics ng modelo mula sa edge deployments  
+## Mga Pinakamahusay na Kasanayan sa Pagbuo ng Edge AI
 
-## Mga Advanced na Edge AI Scenario  
+### Pagpili ng Modelo
+- **Mga Limitasyon sa Laki**: Pumili ng mga modelong kasya sa mga limitasyon sa memorya ng mga target na device
+- **Bilis ng Inference**: Unahin ang mga modelong mabilis mag-inference para sa mga application na real-time
+- **Mga Kompromiso sa Katumpakan**: Balansehin ang katumpakan ng modelo at mga limitasyon sa resource
+- **Pagkakatugma ng Format**: Mas piliin ang ONNX o mga format na na-optimize para sa hardware sa pag-deploy sa edge
 
-### Multi-Model Deployment  
-- **Model Ensembles**: I-deploy ang maraming modelo para sa mas pinahusay na katumpakan o redundancy  
-- **A/B Testing**: Subukan ang iba't ibang modelo nang sabay-sabay sa edge devices  
-- **Dynamic Selection**: Pumili ng mga modelo batay sa kasalukuyang kondisyon ng device  
-- **Resource Sharing**: I-optimize ang paggamit ng resources sa maraming deployed na modelo  
+### Mga Teknik sa Pag-optimize
+- **Quantization**: Gumamit ng INT8 o INT4 quantization para paliitin ang modelo at pahusayin ang bilis
+- **Pruning**: Alisin ang mga hindi kailangang parameter ng modelo para mabawasan ang mga kinakailangan sa pag-compute
+- **Knowledge Distillation**: Gumawa ng mas maliliit na modelong napapanatili ang performance ng mas malalaki
+- **Pagpapabilis ng Hardware**: Gamitin ang mga NPU, GPU, o espesyal na accelerator kapag available
 
-### Federated Learning  
-- **Distributed Training**: Mag-train ng mga modelo sa maraming edge device  
-- **Privacy Preservation**: Panatilihin ang training data sa lokal habang ibinabahagi ang mga improvement ng modelo  
-- **Collaborative Learning**: Pahintulutan ang mga device na matuto mula sa kolektibong karanasan  
-- **Edge-Cloud Coordination**: I-coordinate ang learning sa pagitan ng edge devices at cloud infrastructure  
+### Workflow ng Pagbuo
+- **Paulit-ulit na Pagsubok**: Madalas na magsubok sa mga kondisyong kahawig ng edge habang nagde-develop
+- **Pagsubaybay sa Performance**: Patuloy na subaybayan ang paggamit ng resource at bilis ng inference
+- **Kontrol sa Bersyon**: Subaybayan ang mga bersyon ng modelo at setting ng pag-optimize
+- **Dokumentasyon**: Idokumento ang lahat ng desisyon sa pag-optimize at kompromiso sa performance
 
-### Real-time Processing  
-- **Stream Processing**: I-proseso ang tuloy-tuloy na data streams sa edge devices  
-- **Low-latency Inference**: I-optimize para sa minimal na inference latency  
-- **Batch Processing**: Epektibong i-proseso ang mga batch ng data sa edge devices  
-- **Adaptive Processing**: I-adjust ang processing batay sa kasalukuyang kakayahan ng device  
+### Mga Pagsasaalang-alang sa Deployment
+- **Pagsubaybay sa Resource**: Subaybayan ang paggamit ng memorya, CPU, at power sa produksyon
+- **Mga Estratehiya sa Fallback**: Magpatupad ng mga mekanismo ng fallback kapag pumalya ang mga modelo
+- **Mga Mekanismo ng Pag-update**: Magplano para sa mga update ng modelo at pamamahala ng bersyon
+- **Seguridad**: Magpatupad ng naaangkop na mga hakbang sa seguridad para sa mga application ng edge AI
 
-## Troubleshooting sa Edge AI Development  
+## Pagsasama sa mga Edge AI Framework
 
-### Karaniwang Problema  
-- **Memory Constraints**: Ang modelo ay masyadong malaki para sa memory ng target na device  
-- **Inference Speed**: Ang inference ng modelo ay masyadong mabagal para sa real-time na requirements  
-- **Accuracy Degradation**: Ang optimization ay nagbabawas ng katumpakan ng modelo nang hindi katanggap-tanggap  
-- **Hardware Compatibility**: Ang modelo ay hindi compatible sa target na hardware  
+### ONNX Runtime
+- **Pag-deploy sa Iba't Ibang Platform**: Mag-deploy ng mga ONNX model sa iba't ibang edge platform
+- **Pag-optimize para sa Hardware**: Gamitin ang mga pag-optimize ng ONNX Runtime na partikular sa hardware
+- **Suporta sa Mobile**: Gamitin ang ONNX Runtime Mobile para sa mga application sa smartphone at tablet
+- **Pagsasama sa IoT**: Mag-deploy sa mga IoT device gamit ang mga lightweight na distribution ng ONNX Runtime
 
-### Mga Estratehiya sa Debugging  
-- **Performance Profiling**: Gamitin ang tracing features ng AI Toolkit upang matukoy ang mga bottleneck  
-- **Resource Monitoring**: I-monitor ang memory at CPU usage habang nasa development  
-- **Incremental Testing**: Subukan ang mga optimization nang paunti-unti upang mahanap ang mga isyu  
-- **Hardware Simulation**: Gamitin ang mga development tool upang i-simulate ang target na hardware  
+### Windows ML
+- **Mga Windows Device**: Mag-optimize para sa mga edge device at PC na nakabatay sa Windows
+- **Pagpapabilis ng NPU**: Gamitin ang Neural Processing Units sa mga Windows device
+- **DirectML**: Gamitin ang DirectML para sa pagpapabilis ng GPU sa mga Windows platform
+- **Pagsasama sa UWP**: Isama sa mga application ng Universal Windows Platform
 
-### Mga Solusyon sa Optimization  
-- **Further Quantization**: Mag-apply ng mas agresibong quantization techniques  
-- **Model Architecture**: Isaalang-alang ang iba't ibang model architecture na optimized para sa edge  
-- **Preprocessing Optimization**: I-optimize ang data preprocessing para sa mga limitasyon ng edge  
-- **Inference Optimization**: Gamitin ang hardware-specific inference optimizations  
+### TensorFlow Lite
+- **Pag-optimize para sa Mobile**: Mag-deploy ng mga TensorFlow Lite model sa mga mobile at naka-embed na device
+- **Mga Hardware Delegate**: Gumamit ng mga espesyal na hardware delegate para sa pagpapabilis
+- **Mga Microcontroller**: Mag-deploy sa mga microcontroller gamit ang TensorFlow Lite Micro
+- **Suporta sa Iba't Ibang Platform**: Mag-deploy sa Android, iOS, at mga naka-embed na Linux system
 
-## Mga Resources at Susunod na Hakbang  
+### Azure IoT Edge
+- **Hybrid na Cloud at Edge**: Pagsamahin ang pagsasanay sa cloud at inference sa edge
+- **Pag-deploy ng Module**: Mag-deploy ng mga AI model bilang mga IoT Edge module
+- **Pamamahala ng Device**: Pamahalaan nang malayuan ang mga edge device at update ng modelo
+- **Telemetry**: Mangolekta ng datos ng performance at mga sukatan ng modelo mula sa mga deployment sa edge
 
-### Opisyal na Dokumentasyon  
-- [AI Toolkit Developer Documentation](https://aka.ms/AIToolkit/doc)  
-- [Installation and Setup Guide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [VS Code Intelligent Apps Documentation](https://code.visualstudio.com/docs/intelligentapps)  
-- [Model Context Protocol (MCP) Documentation](https://modelcontextprotocol.io/)  
+## Mga Advanced na Sitwasyon ng Edge AI
 
-### Komunidad at Suporta  
-- [AI Toolkit GitHub Repository](https://github.com/microsoft/vscode-ai-toolkit)  
-- [GitHub Issues and Feature Requests](https://aka.ms/AIToolkit/feedback)  
-- [Azure AI Foundry Discord Community](https://aka.ms/azureaifoundry/discord)  
-- [VS Code Extension Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)  
+### Pag-deploy ng Maramihang Modelo
+- **Mga Ensemble ng Modelo**: Mag-deploy ng maraming modelo para mapahusay ang katumpakan o magkaroon ng redundancy
+- **A/B Testing**: Sabay na subukan ang iba't ibang modelo sa mga edge device
+- **Dynamic na Pagpili**: Pumili ng mga modelo batay sa kasalukuyang kondisyon ng device
+- **Pagbabahagi ng Resource**: I-optimize ang paggamit ng resource sa maraming naka-deploy na modelo
 
-### Mga Teknikal na Resources  
-- [ONNX Runtime Documentation](https://onnxruntime.ai/)  
-- [Ollama Documentation](https://ollama.ai/)  
-- [Windows ML Documentation](https://docs.microsoft.com/en-us/windows/ai/)  
-- [Azure AI Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/)  
+### Federated Learning
+- **Ibinahaging Pagsasanay**: Sanayin ang mga modelo sa maraming edge device
+- **Pagpapanatili ng Privacy**: Panatilihing lokal ang datos ng pagsasanay habang ibinabahagi ang mga pagpapahusay sa modelo
+- **Kolaboratibong Pagkatuto**: Bigyang-daan ang mga device na matuto mula sa sama-samang karanasan
+- **Koordinasyon ng Edge at Cloud**: Ikoordina ang pagkatuto sa pagitan ng mga edge device at imprastraktura ng cloud
 
-### Mga Learning Pathways  
-- [Edge AI Fundamentals Course](../Module01/README.md)  
-- [Small Language Models Guide](../Module02/README.md)  
-- [Edge Deployment Strategies](../Module03/README.md)  
-- [Windows Edge AI Development](./windowdeveloper.md)  
+### Pagproseso sa Real Time
+- **Pagproseso ng Stream**: Magproseso ng tuloy-tuloy na stream ng datos sa mga edge device
+- **Inference na Mababang Latency**: Mag-optimize para sa pinakamababang latency ng inference
+- **Pagproseso ng Batch**: Mahusay na magproseso ng mga batch ng datos sa mga edge device
+- **Adaptive na Pagproseso**: Iangkop ang pagproseso batay sa kasalukuyang kakayahan ng device
 
-### Karagdagang Resources  
-- **Repository Stats**: 1.8k+ stars, 150+ forks, 18+ contributors  
-- **License**: MIT License  
-- **Seguridad**: Ang mga patakaran sa seguridad ng Microsoft ay nalalapat  
-- **Telemetry**: Iginagalang ang VS Code telemetry settings  
+## Pag-troubleshoot sa Pagbuo ng Edge AI
 
-## Konklusyon  
+### Mga Karaniwang Isyu
+- **Mga Limitasyon sa Memorya**: Masyadong malaki ang modelo para sa memorya ng target na device
+- **Bilis ng Inference**: Masyadong mabagal ang inference ng modelo para sa mga kinakailangan sa real time
+- **Pagbaba ng Katumpakan**: Hindi katanggap-tanggap na nababawasan ng pag-optimize ang katumpakan ng modelo
+- **Pagkakatugma sa Hardware**: Hindi tugma ang modelo sa target na hardware
 
-Ang AI Toolkit para sa Visual Studio Code ay kumakatawan sa isang komprehensibong platform para sa modernong AI development, na nagbibigay ng streamlined na kakayahan sa pag-develop ng ahente na partikular na mahalaga para sa Edge AI applications. Sa malawak nitong catalog ng modelo na sumusuporta sa mga provider tulad ng Anthropic, OpenAI, GitHub, at Google, na sinamahan ng lokal na execution gamit ang ONNX at Ollama, ang toolkit ay nag-aalok ng flexibility na kinakailangan para sa iba't ibang edge deployment scenarios.  
+### Mga Estratehiya sa Pag-debug
+- **Pag-profile ng Performance**: Gamitin ang mga feature ng tracing ng AI Toolkit para matukoy ang mga bottleneck
+- **Pagsubaybay sa Resource**: Subaybayan ang paggamit ng memorya at CPU habang nagde-develop
+- **Unti-unting Pagsubok**: Unti-unting subukan ang mga pag-optimize para matukoy ang pinagmumulan ng mga isyu
+- **Pagsasさma ng Hardware**: Gumamit ng mga tool sa pagbuo para gayahin ang target na hardware
 
-Ang lakas ng toolkit ay nasa integrated approach nito—mula sa model discovery at experimentation sa Playground hanggang sa sophisticated na pag-develop ng ahente gamit ang Prompt Builder, komprehensibong evaluation capabilities, at seamless na integrasyon ng MCP tools. Para sa mga Edge AI developer, nangangahulugan ito ng mabilis na prototyping at testing ng AI agents bago ang edge deployment, na may kakayahang mag-iterate nang mabilis at mag-optimize para sa mga environment na may limitadong resources.  
+### Mga Solusyon sa Pag-optimize
+- **Karagdagang Quantization**: Maglapat ng mas agresibong mga teknik ng quantization
+- **Arkitektura ng Modelo**: Pag-isipan ang iba't ibang arkitektura ng modelo na na-optimize para sa edge
+- **Pag-optimize ng Preprocessing**: I-optimize ang preprocessing ng datos para sa mga limitasyon sa edge
+- **Pag-optimize ng Inference**: Gumamit ng mga pag-optimize ng inference na partikular sa hardware
 
-Mga pangunahing benepisyo para sa Edge AI development:  
-- **Mabilis na Eksperimento**: Subukan ang mga modelo at ahente nang mabilis bago mag-commit sa edge deployment  
-- **Multi-Provider Flexibility**: Mag-access ng mga modelo mula sa iba't ibang source upang mahanap ang optimal na edge solutions  
-- **Lokal na Development**: Subukan gamit ang ONNX at Ollama para sa offline at privacy-preserving development  
-- **Handa para sa Production**: Gumawa ng production-ready code at mag-integrate sa mga external na tool gamit ang MCP  
-- **Komprehensibong Pagsusuri**: Gamitin ang built-in at custom na metrics upang masuri ang performance ng edge AI  
+## Mga Resource at Susunod na Hakbang
 
-Habang patuloy na lumilipat ang AI patungo sa edge deployment scenarios, ang AI Toolkit para sa VS Code ay nagbibigay ng development environment at workflow na kinakailangan upang bumuo, mag-test, at mag-optimize ng mga intelligent application para sa mga environment na may limitadong resources. Kung ikaw ay nagde-develop ng IoT solutions, mobile AI applications, o embedded intelligence systems, ang komprehensibong feature set at integrated workflow ng toolkit ay sumusuporta sa buong lifecycle ng edge AI development.  
+### Opisyal na Dokumentasyon
+- [Dokumentasyon para sa Developer ng AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Gabay sa Pag-install at Pag-setup](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Dokumentasyon ng VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
+- [Lumipat mula GitHub Models patungo sa Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Mga endpoint ng Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Iskedyul ng pagreretiro ng Microsoft Foundry model](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Lumipat mula Azure AI Inference SDK patungo sa OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Magsimula sa Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Model Context Protocol (MCP) Dokumentasyon](https://modelcontextprotocol.io/)
 
-Sa patuloy na pag-develop at aktibong komunidad (1.8k+ GitHub stars), nananatiling nangunguna ang AI Toolkit sa mga AI development tools, patuloy na umuunlad upang matugunan ang pangangailangan ng mga modernong AI developer na bumubuo para sa edge deployment scenarios.  
+### Komunidad at Suporta
+- [Repository ng AI Toolkit sa GitHub](https://github.com/microsoft/vscode-ai-toolkit)
+- [Mga Isyu at Kahilingan sa Feature sa GitHub](https://aka.ms/AIToolkit/feedback)
+- [Komunidad ng Azure AI Foundry sa Discord](https://aka.ms/azureaifoundry/discord)
+- [Marketplace ng mga Extension ng VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
-[Next Foundry Local](./foundrylocal.md)  
+### Mga Teknikal na Resource
+- [Dokumentasyon ng ONNX Runtime](https://onnxruntime.ai/)
+- [Dokumentasyon ng Ollama](https://ollama.ai/)
+- [Dokumentasyon ng Windows ML](https://docs.microsoft.com/en-us/windows/ai/)
+- [Dokumentasyon ng Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)
+
+### Mga Landas sa Pagkatuto
+- [Kurso sa Mga Pangunahing Kaalaman sa Edge AI](../Module01/README.md)
+- [Gabay sa Maliliit na Language Model](../Module02/README.md)
+- [Mga Estratehiya sa Pag-deploy sa Edge](../Module03/README.md)
+- [Pagbuo ng Windows Edge AI](./windowdeveloper.md)
+
+### Mga Karagdagang Resource
+- **Mga Istatistika ng Repository**: mahigit 1.8k star, mahigit 150 fork, mahigit 18 contributor
+- **Lisensya**: Lisensyang MIT
+- **Seguridad**: Nalalapat ang mga patakaran sa seguridad ng Microsoft
+- **Telemetry**: Sumusunod sa mga setting ng telemetry ng VS Code
+
+## Konklusyon
+
+Nagbibigay ang AI Toolkit para sa Visual Studio Code ng komprehensibong platform para sa makabagong pagbuo ng AI, kabilang ang mga pinasimpleng kakayahan sa pagbuo ng agent na lalong kapaki-pakinabang para sa mga application ng Edge AI. Dahil sinusuportahan ng catalog ng modelo nito ang mga provider gaya ng Microsoft Foundry Models, Anthropic, OpenAI, at Google, at pinagsasama ito sa lokal na pagpapatakbo sa pamamagitan ng ONNX at Ollama, nag-aalok ang toolkit ng kakayahang umangkop na kailangan sa iba't ibang sitwasyon ng pag-deploy sa edge.
+
+Nagmumula ang lakas ng toolkit sa pinagsamang pamamaraan nito—mula sa pagtuklas ng modelo at pag-eeksperimento sa Playground hanggang sa sopistikadong pagbuo ng agent gamit ang Prompt Builder, komprehensibong kakayahan sa pagsusuri, at maayos na pagsasama ng mga MCP tool. Para sa mga developer ng Edge AI, nangangahulugan ito ng mabilis na pagbuo ng prototype at pagsubok ng mga AI agent bago i-deploy sa edge, at ng kakayahang mabilis na umulit at mag-optimize para sa mga kapaligirang limitado ang resource.
+
+Kabilang sa mahahalagang bentahe para sa pagbuo ng Edge AI ang:
+- **Mabilis na Pag-eeksperimento**: Mabilis na subukan ang mga modelo at agent bago magpasya sa pag-deploy sa edge
+- **Kakayahang Gumamit ng Maramihang Provider**: Mag-access ng mga modelo mula sa iba't ibang pinagmulan para mahanap ang pinakamainam na solusyon sa edge
+- **Lokal na Pagbuo**: Subukan ang ONNX at Ollama para sa pagbuo nang offline at nang napapanatili ang privacy
+- **Handa para sa Produksyon**: Bumuo ng code na handa na para sa produksyon at isama sa mga panlabas na tool sa pamamagitan ng MCP
+- **Komprehensibong Pagsusuri**: Gumamit ng mga built-in at custom na sukatan para mapatunayan ang performance ng Edge AI
+
+Habang patuloy na lumilipat ang AI tungo sa mga sitwasyon ng pag-deploy sa edge, ibinibigay ng AI Toolkit para sa VS Code ang kapaligiran at workflow sa pagbuo na kailangan para gumawa, sumubok, at mag-optimize ng mga matatalinong application para sa mga kapaligirang limitado ang resource. Bumubuo ka man ng mga solusyon sa IoT, mobile AI application, o naka-embed na sistemang may katalinuhan, sinusuportahan ng komprehensibong hanay ng feature at pinagsamang workflow ng toolkit ang buong lifecycle ng pagbuo ng edge AI.
+
+Sa patuloy na pag-unlad at aktibong komunidad (mahigit 1.8k GitHub star), nananatiling nangunguna ang AI Toolkit sa mga tool sa pagbuo ng AI at patuloy itong umuunlad upang matugunan ang mga pangangailangan ng mga makabagong developer ng AI na gumagawa para sa mga sitwasyon ng pag-deploy sa edge.
+
+[Susunod: Foundry Local](./foundrylocal.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na awtoritatibong pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

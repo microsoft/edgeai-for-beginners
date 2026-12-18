@@ -1,10 +1,13 @@
-# Foundry Local SDK - Hızlı Referans
+# Foundry Local SDK - Hızlı Başvuru
+
+Örnekler Foundry Local Python SDK 2.5.0 sürümünü hedefler. Ürün GA durumundadır, ancak PyPI
+bu Python paketini Alpha olarak sınıflandırır; Foundry Local CLI ise Preview aşamasındadır.
 
 ## Kurulum
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Servis Yönetimi
+## Hizmet Yönetimi
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Temel Kullanım Şablonu
+## Temel Kullanım Deseni
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Araçları (Basitleştirilmiş)
+## Atölye Araçları (Basitleştirilmiş)
 
 ```python
 from workshop_utils import chat_once
@@ -110,33 +120,37 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## Yaygın Model Takma Adları
 
-| Takma Ad | Boyut | En İyi Kullanım Alanı |
-|----------|-------|------------------------|
-| `phi-4-mini` | ~4B | Genel, özetleme |
+| Takma Ad | Boyut | En Uygun Kullanım |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | CPU'da çalışabilen küçük sohbet modeli |
+| `phi-4-mini` | ~4B | Genel kullanım, özetleme |
 | `phi-3.5-mini` | ~3.5B | Kod, yeniden düzenleme |
 | `qwen2.5-0.5b` | ~0.5B | Hızlı sınıflandırma |
 | `qwen2.5-coder-0.5b` | ~0.5B | Kod üretimi |
-| `gemma-2b` | ~2B | Yaratıcı yazım |
+| `qwen3-1.7b` | 1.7B | Yaratıcı yazım |
 
-## Hata Yönetimi
+## Hata İşleme
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,33 +160,33 @@ except Exception as e:
 ### Bağlantı Hatası
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Model Bulunamadı
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### İçe Aktarma Hatası
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## İleri Düzey: Birden Fazla Model
+## İleri Düzey: Birden Çok Model
 
 ```python
 from workshop_utils import get_client
@@ -197,11 +211,11 @@ for alias, (client, model_id) in clients.items():
 
 ## Performans İpuçları
 
-1. **İstemcileri Önbelleğe Alın**: `FoundryLocalManager` örneklerini yeniden kullanın
-2. **Toplu İstekler**: Birden fazla istemi ardışık olarak işleyin
-3. **max_tokens Ayarlayın**: Daha düşük değer = daha hızlı yanıtlar
-4. **Modelleri Önceden Yükleyin**: Üretim kullanımı öncesinde indirin
-5. **Kullanımı İzleyin**: `SHOW_USAGE=1` ile tokenları takip edin
+1. **İstemcileri Önbelleğe Alın**: Yeniden kullanın `FoundryLocalManager` örneklerini
+2. **Toplu İstekler**: Birden çok istemi sırayla işleyin
+3. **Ayarlayın max_tokens**: Daha düşük değer = daha hızlı yanıtlar
+4. **Modelleri Önceden Yükleyin**: Üretim kullanımından önce indirin
+5. **Kullanımı İzleyin**: Belirteçleri şu araçla izleyin `SHOW_USAGE=1`
 
 ## Kaynaklar
 
@@ -216,16 +230,15 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

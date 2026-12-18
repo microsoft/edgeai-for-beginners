@@ -1,461 +1,445 @@
-# Modul 08: Praktická práca s Microsoft Foundry Local – Kompletná sada nástrojov pre vývojárov
+# Modul 08: Praktická práca s Microsoft Foundry Local – kompletná súprava nástrojov pre vývojárov
 
 ## Prehľad
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) predstavuje ďalšiu generáciu vývoja edge AI, ktorá poskytuje vývojárom silné nástroje na lokálnu tvorbu, nasadzovanie a škálovanie AI aplikácií so zachovaním bezproblémovej integrácie s Azure AI Foundry. Tento modul poskytuje komplexné pokrytie Foundry Local od inštalácie po pokročilý vývoj agentov.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) predstavuje ďalšiu generáciu vývoja umelej inteligencie na okrajových zariadeniach a poskytuje vývojárom výkonné nástroje na lokálne vytváranie, nasadzovanie a škálovanie aplikácií umelej inteligencie pri zachovaní bezproblémovej integrácie s Azure AI Foundry. Tento modul poskytuje komplexný prehľad Foundry Local od inštalácie až po pokročilý vývoj agentov.
 
 **Kľúčové technológie:**
-- Microsoft Foundry Local CLI a SDK
-- Integrácia Azure AI Foundry
-- Inferencia modelov na zariadení
-- Lokálne ukladanie vyrovnávacej pamäte a optimalizácia modelov
+- CLI a SDK Microsoft Foundry Local
+- Integrácia s Azure AI Foundry
+- Lokálne spúšťanie modelov na zariadení
+- Lokálne ukladanie modelov do vyrovnávacej pamäte a optimalizácia
 - Architektúry založené na agentoch
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tohto modulu budete:
+Po absolvovaní tohto modulu budete vedieť:
 
-- **Ovládať Foundry Local**: Inštalovať, konfigurovať a optimalizovať pre vývoj vo Windows 11
-- **Nasadiť rôznorodé modely**: Spúšťať modely phi, qwen, deepseek a GPT lokálne pomocou príkazov CLI
-- **Vytvárať produkčné riešenia**: Tvorba AI aplikácií s pokročilým prompt inžinierstvom a integráciou dát
-- **Využívať open-source ekosystém**: Integrácia modelov Hugging Face a príspevkov komunity
-- **Vyvíjať AI agentov**: Budovať inteligentných agentov s možnosťami uzemnenia a orchestrácie
-- **Implementovať podnikové vzory**: Vytvárať modulárne, škálovateľné AI riešenia pre produkčné nasadenie
+- **Ovládať Foundry Local**: Inštalovať, konfigurovať a optimalizovať prostredie pre vývoj v systéme Windows 11
+- **Nasadzovať rôzne modely**: Spúšťať modely phi, qwen, deepseek a GPT lokálne pomocou príkazov CLI
+- **Vytvárať produkčné riešenia**: Vytvárať aplikácie umelej inteligencie s pokročilým navrhovaním promptov a integráciou údajov
+- **Využívať ekosystém open source**: Integrovať modely Hugging Face a príspevky komunity
+- **Vyvíjať agentov umelej inteligencie**: Vytvárať inteligentných agentov s možnosťami ukotvenia a orchestrácie
+- **Implementovať podnikové vzory**: Vytvárať modulárne a škálovateľné riešenia umelej inteligencie na produkčné nasadenie
 
-## Štruktúra kurzu
+## Štruktúra lekcií
 
 ### [1: Začíname s Foundry Local](./01.FoundryLocalSetup.md)
-**Zameranie**: Inštalácia, nastavenie CLI, nasadenie modelov a hardvérová optimalizácia
+**Zameranie**: Inštalácia, nastavenie CLI, nasadzovanie modelov a optimalizácia hardvéru
 
-**Kľúčové témy**: Kompletná inštalácia • CLI príkazy • Ukladanie modelov do vyrovnávacej pamäte • Hardvérové zrýchlenie • Nasadenie viacerých modelov
+**Kľúčové témy**: Kompletná inštalácia • Príkazy CLI • Ukladanie modelov do vyrovnávacej pamäte • Hardvérová akcelerácia • Nasadzovanie viacerých modelov
 
-**Ukážka**: [REST Chat Quickstart](./samples/01/README.md) • [Integrácia OpenAI SDK](./samples/02/README.md) • [Objavovanie a Benchmarking modelov](./samples/03/README.md)
+**Ukážka**: [Rýchly úvod do chatu cez REST](./samples/01/README.md) • [Integrácia so súpravou OpenAI SDK](./samples/02/README.md) • [Vyhľadávanie a porovnávanie modelov](./samples/03/README.md)
 
-**Trvanie**: 2-3 hodiny | **Úroveň**: Začiatočník
-
----
-
-### [2: Vytváranie AI riešení s Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Zameranie**: Pokročilé prompt inžinierstvo, integrácia dát a cloudové prepojenie
-
-**Kľúčové témy**: Prompt inžinierstvo • Integrácia dát • Azure workflow • Optimalizácia výkonu • Monitorovanie
-
-**Ukážka**: [Chainlit RAG aplikácia](./samples/04/README.md)
-
-**Trvanie**: 2-3 hodiny | **Úroveň**: Stredne pokročilý
+**Trvanie**: 2 – 3 hodiny | **Úroveň**: Začiatočník
 
 ---
 
-### [3: Open-Source modely v Foundry Local](./03.OpenSourceModels.md)
-**Zameranie**: Integrácia Hugging Face, stratégie BYOM a community modely
+### [2: Vytváranie riešení umelej inteligencie pomocou Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
+**Zameranie**: Pokročilé navrhovanie promptov, integrácia údajov a cloudové pripojenie
 
-**Kľúčové témy**: Integrácia Hugging Face • Prineste si vlastný model • Model Mondays postrehy • Príspevky komunity • Výber modelov
+**Kľúčové témy**: Navrhovanie promptov • Integrácia údajov • Pracovné postupy Azure • Optimalizácia výkonu • Monitorovanie
+
+**Ukážka**: [Aplikácia RAG v Chainlit](./samples/04/README.md)
+
+**Trvanie**: 2 – 3 hodiny | **Úroveň**: Mierne pokročilý
+
+---
+
+### [3: Modely open source vo Foundry Local](./03.OpenSourceModels.md)
+**Zameranie**: Integrácia s Hugging Face, stratégie BYOM a komunitné modely
+
+**Kľúčové témy**: Integrácia s Hugging Face • Použitie vlastného modelu • Postrehy zo série Model Mondays • Príspevky komunity • Výber modelov
 
 **Ukážka**: [Orchestrácia viacerých agentov](./samples/05/README.md)
 
-**Trvanie**: 2-3 hodiny | **Úroveň**: Stredne pokročilý
+**Trvanie**: 2 – 3 hodiny | **Úroveň**: Mierne pokročilý
 
 ---
 
-### [4: Preskúmanie špičkových modelov](./04.CuttingEdgeModels.md)
-**Zameranie**: LLM vs SLM, implementácia EdgeAI a pokročilé ukážky
+### [4: Preskúmanie najmodernejších modelov](./04.CuttingEdgeModels.md)
+**Zameranie**: LLM verzus SLM, implementácia EdgeAI a pokročilé ukážky
 
-**Kľúčové témy**: Porovnanie modelov • Inferencia na edge vs v cloude • Phi + ONNX Runtime • Chainlit RAG app • WebGPU optimalizácia
+**Kľúčové témy**: Porovnávanie modelov • Odvodzovanie na okraji siete verzus v cloude • Phi + ONNX Runtime • Aplikácia RAG v Chainlit • Optimalizácia WebGPU
 
-**Ukážka**: [Router Modelov ako nástrojov](./samples/06/README.md)
+**Ukážka**: [Smerovač modelov ako nástrojov](./samples/06/README.md)
 
-**Trvanie**: 3-4 hodiny | **Úroveň**: Pokročilý
-
----
-
-### [5: Rýchla tvorba AI-poháňaných agentov](./05.AIPoweredAgents.md)
-**Zameranie**: Architektúry agentov, systémové prompty, uzemnenie a orchestrácia
-
-**Kľúčové témy**: Dizajnové vzory agentov • Systémové prompt inžinierstvo • Uzemňovacie techniky • Multi-agentné systémy • Produkčné nasadenie
-
-**Ukážka**: [Orchestrácia viacerých agentov](./samples/05/README.md) • [Pokročilý multi-agentný systém](./samples/09/README.md)
-
-**Trvanie**: 3-4 hodiny | **Úroveň**: Pokročilý
+**Trvanie**: 3 – 4 hodiny | **Úroveň**: Pokročilý
 
 ---
 
-### [6: Foundry Local – Modely ako nástroje](./06.ModelsAsTools.md)
-**Zameranie**: Modulárne AI riešenia, podnikové škálovanie a produkčné vzory
+### [5: Rýchle vytváranie agentov umelej inteligencie](./05.AIPoweredAgents.md)
+**Zameranie**: Architektúry agentov, systémové prompty, ukotvenie a orchestrácia
 
-**Kľúčové témy**: Modely ako nástroje • Nasadenie na zariadení • Integrácia SDK/API • Podnikové architektúry • Škálovacie stratégie
+**Kľúčové témy**: Vzory návrhu agentov • Navrhovanie systémových promptov • Techniky ukotvenia • Systémy viacerých agentov • Produkčné nasadenie
 
-**Ukážka**: [Router modelov ako nástrojov](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
+**Ukážka**: [Orchestrácia viacerých agentov](./samples/05/README.md) • [Pokročilý systém viacerých agentov](./samples/09/README.md)
 
-**Trvanie**: 3-4 hodiny | **Úroveň**: Expert
-
----
-
-### [7: Priame vzory integrácie API](./samples/07/README.md)
-**Zameranie**: Čisto REST API integrácia bez závislostí SDK pre maximálnu kontrolu
-
-**Kľúčové témy**: Implementácia HTTP klienta • Vlastná autentifikácia • Monitorovanie zdravia modelu • Streaming odpovede • Riešenie chýb v produkcii
-
-**Ukážka**: [Priamy API klient](./samples/07/README.md)
-
-**Trvanie**: 2-3 hodiny | **Úroveň**: Stredne pokročilý
+**Trvanie**: 3 – 4 hodiny | **Úroveň**: Pokročilý
 
 ---
 
-### [8: Nativná chatová aplikácia pre Windows 11](./samples/08/README.md)
-**Zameranie**: Tvorba moderných natívnych chatových aplikácií s integráciou Foundry Local
+### [6: Foundry Local – modely ako nástroje](./06.ModelsAsTools.md)
+**Zameranie**: Modulárne riešenia umelej inteligencie, podnikové škálovanie a produkčné vzory
 
-**Kľúčové témy**: Vývoj v Electron • Fluent Design System • Nativná integrácia Windows • Streaming v reálnom čase • Návrh chatového rozhrania
+**Kľúčové témy**: Modely ako nástroje • Nasadenie na zariadení • SDK/Integrácia rozhrania API • Podnikové architektúry • Stratégie škálovania
 
-**Ukážka**: [Windows 11 Chat Application](./samples/08/README.md)
+**Ukážka**: [Smerovač modelov ako nástrojov](./samples/06/README.md) • [Rámec Foundry Tools](./samples/10/README.md)
 
-**Trvanie**: 3-4 hodiny | **Úroveň**: Pokročilý
-
----
-
-### [9: Pokročilá orchestrácia multi-agentov](./samples/09/README.md)
-**Zameranie**: Sofistikovaná koordinácia agentov, špecializované prideľovanie úloh a kolaboratívne AI workflowy
-
-**Kľúčové témy**: Inteligentná koordinácia agentov • Vzory volania funkcií • Komunikácia medzi agentmi • Orchestrácia workflow • Mechanizmy zabezpečenia kvality
-
-**Ukážka**: [Pokročilý multi-agentný systém](./samples/09/README.md)
-
-**Trvanie**: 4-5 hodín | **Úroveň**: Expert
+**Trvanie**: 3 – 4 hodiny | **Úroveň**: Expert
 
 ---
 
-### [10: Foundry Local ako nástrojový framework](./samples/10/README.md)
-**Zameranie**: Architektúra orientovaná na nástroje pre integráciu Foundry Local do existujúcich aplikácií a frameworkov
+### [7: Vzory priamej integrácie API](./samples/07/README.md)
+**Zameranie**: Čistá integrácia REST API bez závislostí od SDK, ktorá poskytuje maximálnu mieru kontroly
 
-**Kľúčové témy**: Integrácia LangChain • Funkcie Semantic Kernel • REST API frameworky • CLI nástroje • Jupyter integrácia • Produkčné vzory nasadenia
+**Kľúčové témy**: Implementácia klienta HTTP • Vlastné overovanie • Monitorovanie stavu modelu • Streamované odpovede • Spracovanie chýb v produkčnom prostredí
 
-**Ukážka**: [Foundry Tools Framework](./samples/10/README.md)
+**Ukážka**: [Priamy klient API](./samples/07/README.md)
 
-**Trvanie**: 4-5 hodín | **Úroveň**: Expert
+**Trvanie**: 2 – 3 hodiny | **Úroveň**: Mierne pokročilý
+
+---
+
+### [8: Natívna četovacia aplikácia pre Windows 11](./samples/08/README.md)
+**Zameranie**: Vytváranie moderných natívnych četovacích aplikácií s integráciou Foundry Local
+
+**Kľúčové témy**: Vývoj v Electron • Fluent Design System • Natívna integrácia so systémom Windows • Streamovanie v reálnom čase • Návrh četovacieho rozhrania
+
+**Ukážka**: [Četovacia aplikácia pre Windows 11](./samples/08/README.md)
+
+**Trvanie**: 3 – 4 hodiny | **Úroveň**: Pokročilý
+
+---
+
+### [9: Pokročilá orchestrácia viacerých agentov](./samples/09/README.md)
+**Zameranie**: Pokročilá koordinácia agentov, delegovanie špecializovaných úloh a spolupracujúce pracovné postupy umelej inteligencie
+
+**Kľúčové témy**: Inteligentná koordinácia agentov • Vzory volania funkcií • Komunikácia medzi agentmi • Orchestrácia pracovných postupov • Mechanizmy zabezpečenia kvality
+
+**Ukážka**: [Pokročilý systém viacerých agentov](./samples/09/README.md)
+
+**Trvanie**: 4 – 5 hodín | **Úroveň**: Expert
+
+---
+
+### [10: Foundry Local ako rámec nástrojov](./samples/10/README.md)
+**Zameranie**: Architektúra založená na nástrojoch na integráciu Foundry Local do existujúcich aplikácií a rámcov
+
+**Kľúčové témy**: Integrácia s LangChain • Funkcie Semantic Kernel • Rámce REST API • Nástroje CLI • Integrácia s Jupyter • Vzory produkčného nasadenia
+
+**Ukážka**: [Rámec Foundry Tools](./samples/10/README.md)
+
+**Trvanie**: 4 – 5 hodín | **Úroveň**: Expert
 
 ## Predpoklady
 
+Foundry Local predvolene priraďuje dynamický port. Ukážky v Pythone, ktoré používajú v2
+SDK, spúšťajú voliteľnú službu HTTP a načítavajú jej URL z `manager.urls`; externí
+klienti môžu potrebovať port zobrazený na `foundry server status`.
+
 ### Systémové požiadavky
-- **Operačný systém**: Windows 11 (22H2 alebo novší)
-- **Pamäť**: 16 GB RAM (32 GB odporúčané pre väčšie modely)
-- **Úložisko**: 50 GB voľného miesta pre vyrovnávaciu pamäť modelov
-- **Hardvér**: Odporúčané zariadenie s NPU (Copilot+ PC), GPU voliteľné
-- **Sieť**: Vysokorýchlostný internet pre počiatočné stiahnutie modelov
+- **Operačný systém**: Windows 11 (verzia 22H2 alebo novšia)
+- **Pamäť**: 16 GB RAM (Pre väčšie modely sa odporúča 32 GB)
+- **Úložisko**: 50 GB voľného miesta na ukladanie modelov do vyrovnávacej pamäte
+- **Hardvér**: Odporúča sa zariadenie s podporou NPU (Copilot+ PC), GPU je voliteľné
+- **Sieť**: Vysokorýchlostné internetové pripojenie na počiatočné sťahovanie modelov
 
 ### Vývojové prostredie
-
 - Visual Studio Code s rozšírením AI Toolkit
-- Python 3.10+ a pip
+- Python 3.11–3.13 a pip (kompatibilné so zdieľanými požiadavkami Module08)
 - Git na správu verzií
-- PowerShell alebo Príkazový riadok
+- PowerShell alebo príkazový riadok
 - Azure CLI (voliteľné pre cloudovú integráciu)
 
-### Predchádzajúce znalosti
-- Základné pochopenie konceptov AI/ML
-- Znalosť práce s príkazovým riadkom
+### Požadované znalosti
+- Základné pochopenie umelej inteligencie/a konceptov strojového učenia
+- Znalosť príkazového riadka
 - Základy programovania v Pythone
 - Koncepty REST API
-- Základné poznatky o promptovaní a inferencii modelov
+- Základné znalosti tvorby promptov a odvodzovania modelov
 
-## Časový harmonogram modulu
+## Časový plán modulu
 
-**Celkový odhadovaný čas**: 30-38 hodín
+**Celkový odhad času na sekcie**: 28 – 38 hodín pri sčítaní odhadov všetkých desiatich sekcií. V niekoľkých sekciách sa používajú rovnaké ukážky, preto tento súčet nevyjadruje čas potrebný na dokončenie každej jedinečnej ukážky iba raz.
 
-| Sedenie | Zameranie | Ukážky | Čas | Náročnosť |
+| Lekcia | Oblasť zamerania | Ukážky | Čas | Zložitosť |
 |---------|------------|---------|------|------------|
-|  1 | Nastavenie & základy | 01, 02, 03 | 2-3 hodiny | Začiatočník |
-|  2 | Riešenia AI | 04 | 2-3 hodiny | Stredne pokročilý |
-|  3 | Open Source | 05 | 2-3 hodiny | Stredne pokročilý |
-|  4 | Pokročilé modely | 06 | 3-4 hodiny | Pokročilý |
-|  5 | AI agenti | 05, 09 | 3-4 hodiny | Pokročilý |
-|  6 | Podnikové nástroje | 06, 10 | 3-4 hodiny | Expert |
-|  7 | Priama integrácia API | 07 | 2-3 hodiny | Stredne pokročilý |
-|  8 | Windows 11 chat aplikácia | 08 | 3-4 hodiny | Pokročilý |
-|  9 | Pokročilý multi-agent | 09 | 4-5 hodín | Expert |
-| 10 | Rámec nástrojov | 10 | 4-5 hodín | Expert |
+|  1 | Nastavenie a základy | 01, 02, 03 | 2 – 3 hodiny | Začiatočník |
+|  2 | Riešenia umelej inteligencie | 04 | 2 – 3 hodiny | Mierne pokročilý |
+|  3 | Open source | 05 | 2 – 3 hodiny | Mierne pokročilý |
+|  4 | Pokročilé modely | 06 | 3 – 4 hodiny | Pokročilý |
+|  5 | Agenti umelej inteligencie | 05, 09 | 3 – 4 hodiny | Pokročilý |
+|  6 | Podnikové nástroje | 06, 10 | 3 – 4 hodiny | Expert |
+|  7 | Priama integrácia API | 07 | 2 – 3 hodiny | Mierne pokročilý |
+|  8 | Četovacia aplikácia pre Windows 11 | 08 | 3 – 4 hodiny | Pokročilý |
+|  9 | Pokročilí agenti s viacerými agentmi | 09 | 4 – 5 hodín | Expert |
+| 10 | Rámec nástrojov | 10 | 4 – 5 hodín | Expert |
 
 ## Kľúčové zdroje
 
 **Oficiálna dokumentácia:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Zdrojový kód a oficiálne ukážky
-- [Azure AI Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Kompletný sprievodca inštaláciou a používaním
-- [Model Mondays Series](https://aka.ms/model-mondays) - Týždenné zdôraznenie modelov a návody
+- [Microsoft Foundry Local na GitHube](https://github.com/microsoft/Foundry-Local) – Zdrojový kód a oficiálne ukážky
+- [Dokumentácia Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) – Kompletná príručka nastavenia a používania
+- [Séria Model Mondays](https://aka.ms/model-mondays) – Týždenné predstavenia modelov a návody
 
-**Komunita & Podpora:**
-- [Foundry Local Discussions](https://github.com/microsoft/Foundry-Local/discussions) - Otázky, odpovede a požiadavky na funkcie komunity
-- [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) - Najnovšie správy a najlepšie postupy
+**Komunita a podpora:**
+- [Diskusie o Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) – Otázky a odpovede komunity a požiadavky na funkcie
+- [Komunita vývojárov Microsoft AI](https://techcommunity.microsoft.com/category/artificialintelligence) – Najnovšie správy a osvedčené postupy
 
-## Výsledky učenia
+## Výsledky vzdelávania
 
-Po dokončení tohto modulu budete schopní:
+Po absolvovaní tohto modulu budete pripravení:
 
-### Technická zručnosť
-- **Nasadzovať a spravovať**: Inštalácie Foundry Local v prostredí vývoja a produkcie
-- **Integrovať modely**: Bezproblémovo pracovať s rôznymi modelovými rodinami od Microsoft, Hugging Face a komunitných zdrojov
-- **Vytvárať aplikácie**: Vytvárať produkčne pripravené AI aplikácie s pokročilými funkciami a optimalizáciami
-- **Vyvíjať agentov**: Implementovať sofistikovaných AI agentov s podkladom, usudzovaním a integráciou nástrojov
+### Technické znalosti
+- **Nasadzovať a spravovať**: inštalácie Foundry Local vo vývojových aj produkčných prostrediach
+- **Integrovať modely**: Bezproblémovo pracovať s rôznymi skupinami modelov od Microsoftu, Hugging Face a komunitných zdrojov
+- **Vytvárať aplikácie**: Vytvárať aplikácie umelej inteligencie pripravené na produkčné nasadenie s pokročilými funkciami a optimalizáciami
+- **Vyvíjať agentov**: Implementovať pokročilých agentov umelej inteligencie s ukotvením, uvažovaním a integráciou nástrojov
 
-### Strategické pochopenie
-- **Rozhodnutia o architektúre**: Robiť informované rozhodnutia medzi lokálnym a cloudovým nasadením
-- **Optimalizácia výkonu**: Optimalizovať výkon inferencie na rôznych hardvérových konfiguráciách
-- **Škálovanie pre podniky**: Navrhovať aplikácie, ktoré škálujú od lokálnych prototypov po podnikové nasadenia
-- **Súkromie a bezpečnosť**: Implementovať riešenia AI zachovávajúce súkromie s lokálnou inferenciou
+### Strategické porozumenie
+- **Architektonické rozhodnutia**: Informovane sa rozhodovať medzi lokálnym a cloudovým nasadením
+- **Optimalizácia výkonu**: Optimalizovať výkon odvodzovania v rôznych hardvérových konfiguráciách
+- **Podnikové škálovanie**: Navrhovať aplikácie škálovateľné od lokálnych prototypov až po podnikové nasadenia
+- **Ochrana súkromia a zabezpečenie**: Implementovať riešenia umelej inteligencie chrániace súkromie pomocou lokálneho odvodzovania
 
 ### Inovačné schopnosti
-- **Rýchle prototypovanie**: Rýchlo vytvárať a testovať koncepty AI aplikácií vo všetkých 10 ukážkových vzoroch
-- **Integrácia komunity**: Využívať open-source modely a prispievať do ekosystému
-- **Pokročilé vzory**: Implementovať špičkové AI vzory vrátane RAG, agentov a integrácie nástrojov
-- **Znalosť rámcov**: Expertna integrácia s LangChain, Semantic Kernel, Chainlit a Electron
-- **Produkčné nasadenie**: Nasadzovať škálovateľné AI riešenia od lokálnych prototypov po podnikové systémy
-- **Vývoj pripravený na budúcnosť**: Vytvárať aplikácie pripravené na vznikajúce AI technológie a vzory
+- **Rýchle prototypovanie**: Rýchlo vytvárať a testovať koncepty aplikácií umelej inteligencie podľa všetkých 10 vzorov ukážok
+- **Zapojenie do komunity**: Využívať modely open source a prispievať do ekosystému
+- **Pokročilé vzory**: Implementovať najmodernejšie vzory umelej inteligencie vrátane RAG, agentov a integrácie nástrojov
+- **Ovládanie rámcov**: Expertná úroveň integrácie s LangChain, Semantic Kernel, Chainlit a Electron
+- **Produkčné nasadenie**: Nasadzovať škálovateľné riešenia umelej inteligencie od lokálnych prototypov až po podnikové systémy
+- **Vývoj pripravený na budúcnosť**: Vytvárať aplikácie pripravené na vznikajúce technológie a vzory umelej inteligencie
 
-## Začnite
+## Začíname
 
-1. **Nastavenie prostredia**: Zaistite Windows 11 s odporúčaným hardvérom (pozri Predchádzajúce požiadavky)
-2. **Inštalujte Foundry Local**: Postupujte podľa relácie 1 pre kompletnú inštaláciu a konfiguráciu
-3. **Spustite ukážku 01**: Začnite s jednoduchou integráciou REST API na overenie nastavenia
-4. **Prejdite ukážky**: Dokončite ukážky 01-10 pre komplexné osvojenie
+1. **Nastavenie prostredia**: Zaistite, že máte systém Windows 11 a odporúčaný hardvér (pozrite si časť Predpoklady)
+2. **Inštalácia Foundry Local**: Úplný postup inštalácie a konfigurácie nájdete v lekcii 1
+3. **Spustenie ukážky 01**: Začnite základnou integráciou REST API a overte nastavenie
+4. **Postupujte cez ukážky**: Pre komplexné zvládnutie prejdite ukážky 01 – 10
 
-## Metriky úspechu
+## Ukazovatele úspechu
 
-Sledujte svoj pokrok cez všetkých 10 komplexných ukážok:
+Sledujte svoj pokrok pri práci so všetkými 10 komplexnými ukážkami:
 
-### Základná úroveň (Ukážky 01-03)
+### Základná úroveň (Ukážky 01 – 03)
 - [ ] Úspešne nainštalovať a nakonfigurovať Foundry Local
 - [ ] Dokončiť integráciu REST API (Ukážka 01)
-- [ ] Implementovať kompatibilitu OpenAI SDK (Ukážka 02)
-- [ ] Vykonať objavovanie modelov a benchmarkovanie (Ukážka 03)
+- [ ] Implementovať kompatibilitu so súpravou OpenAI SDK (Ukážka 02)
+- [ ] Vyhľadávať modely a porovnávať ich výkon (Ukážka 03)
 
-### Aplikačná úroveň (Ukážky 04-06)
-- [ ] Nasadiť a spustiť minimálne 4 rôzne modelové rodiny
-- [ ] Vytvoriť funkčnú RAG chat aplikáciu (Ukážka 04)
-- [ ] Vytvoriť multi-agentný orchestráciový systém (Ukážka 05)
+### Úroveň aplikácií (Ukážky 04 – 06)
+- [ ] Nasadiť a spustiť aspoň 4 rôzne skupiny modelov
+- [ ] Vytvoriť funkčnú četovaciu aplikáciu RAG (Ukážka 04)
+- [ ] Vytvoriť systém orchestrácie viacerých agentov (Ukážka 05)
 - [ ] Implementovať inteligentné smerovanie modelov (Ukážka 06)
 
-### Pokročilá úroveň integrácie (Ukážky 07-10)
-- [ ] Vytvoriť produkčne pripraveného API klienta (Ukážka 07)
-- [ ] Vyvinúť natívnu chat aplikáciu pre Windows 11 (Ukážka 08)
-- [ ] Implementovať pokročilý multi-agentný systém (Ukážka 09)
+### Úroveň pokročilej integrácie (Ukážky 07 – 10)
+- [ ] Vytvoriť klienta API pripraveného na produkčné nasadenie (Ukážka 07)
+- [ ] Vyvinúť natívnu četovaciu aplikáciu pre Windows 11 (Ukážka 08)
+- [ ] Implementovať pokročilý systém viacerých agentov (Ukážka 09)
 - [ ] Vytvoriť komplexný rámec nástrojov (Ukážka 10)
 
-### Ukazovatele majstrovskej úrovne
+### Ukazovatele zvládnutia
 - [ ] Úspešne spustiť všetkých 10 ukážok bez chýb
-- [ ] Prispôsobiť aspoň 3 ukážky pre konkrétne použitia
-- [ ] Nasadiť 2 a viac ukážok v prostredí podobnom produkcii
-- [ ] Prispieť zlepšenia alebo rozšírenia kódov ukážok
-- [ ] Integrovať vzory Foundry Local do osobných/profesionálnych projektov
+- [ ] Prispôsobiť aspoň 3 ukážky konkrétnym prípadom použitia
+- [ ] Nasadiť aspoň 2 ukážky v prostrediach podobných produkčným
+- [ ] Prispieť vylepšeniami alebo rozšíreniami ukážkového kódu
+- [ ] Integrovať vzory Foundry Local do vlastných/profesionálnych projektov
 
-## Rýchly úvod - Všetkých 10 ukážok
+## Stručná príručka – všetkých 10 ukážok
 
-### Nastavenie prostredia (požadované pre všetky ukážky)
+### Nastavenie prostredia (Požadované pre všetky ukážky)
 
 ```powershell
-# 1. Klonujte a prejdite do Module08
+# 1. Clone and navigate to Module08
 cd Module08
 
-# 2. Vytvorte virtuálne prostredie Python
+# 2. Create Python virtual environment
 py -m venv .venv
 .\.venv\Scripts\activate
 
-# 3. Nainštalujte základné závislosti
+# 3. Install base dependencies
 pip install -r requirements.txt
 
-# 4. Nainštalujte Foundry Local (ak ešte nie je nainštalovaný)
+# 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Overte inštaláciu Foundry Local
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Základné vzorové ukážky (01-06)
+### Základné ukážky (01-06)
 
-**Ukážka 01: Rýchly štart REST chatu**
+**Ukážka 01: Rýchly úvod do chatu cez REST**
 ```powershell
-# Spustite lokálnu službu Foundry
-foundry model run phi-4-mini
-
-# Spustiť ukážku chatovania REST
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Ukážka 02: Integrácia OpenAI SDK**
+**Ukážka 02: Integrácia so súpravou OpenAI SDK**
 ```powershell
-# Uistite sa, že model beží
-foundry status
-
-# Spustite demo SDK
+# Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Ukážka 03: Objavovanie a benchmarkovanie modelov**
+**Ukážka 03: Vyhľadávanie a porovnávanie modelov**
 ```powershell
-# Spustiť komplexné testovanie modelu
+# Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
-# Alebo spustiť jednotlivé komponenty
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+# Or run individual components
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Ukážka 04: Chainlit RAG aplikácia**
+**Ukážka 04: Aplikácia RAG v Chainlit**
 ```powershell
-# Nainštalujte závislosti Chainlit
-pip install chainlit langchain chromadb
-
-# Spustite aplikáciu RAG chat
+# Start RAG chat application
 chainlit run samples/04/app.py -w
-# Otvára prehliadač na http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
-**Ukážka 05: Multi-agentná orchestrácia**
+**Ukážka 05: Orchestrácia viacerých agentov**
 ```powershell
-# Spustiť demo koordinátora agenta
+# Run agent coordinator demo
 python -m samples.05.agents.coordinator
 
-# Spustiť príklady konkrétnych agentov
+# Run specific agent examples
 python samples/05/examples/specialists_demo.py
 ```
 
-**Ukážka 06: Router modelov ako nástrojov**
+**Ukážka 06: Smerovač modelov ako nástrojov**
 ```powershell
-# Konfigurovať prostredie
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
-# Spustiť inteligentný smerovač
+# Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Pokročilé integračné ukážky (07-10)
+### Pokročilé ukážky integrácie (07-10)
 
-**Ukážka 07: Priamy API klient**
+**Ukážka 07: Priamy klient API**
 ```powershell
-# Prejdite do ukážkového adresára
+# Navigate to sample directory
 cd samples/07
 
-# Nainštalujte ďalšie závislosti
+# Install additional dependencies
 pip install -r requirements.txt
 
-# Spustite základné API príklady
+# Run basic API examples
 python examples/basic_usage.py
 
-# Vyskúšajte streamovanie odpovedí
+# Try streaming responses
 python examples/streaming.py
 
-# Otestujte produkčné vzory
+# Test production patterns
 python examples/production.py
 ```
 
-**Ukážka 08: Chat aplikácia Windows 11**
+**Ukážka 08: Četovacia aplikácia pre Windows 11**
 ```powershell
-# Prejdite do ukážkového adresára
+# Navigate to sample directory
 cd samples/08
 
-# Nainštalujte závislosti Node.js
+# Install Node.js dependencies
 npm install
 
-# Spustite aplikáciu Electron
+# Start Electron application
 npm start
 
-# Alebo zostavte pre produkciu
+# Or build for production
 npm run build
 ```
 
-**Ukážka 09: Pokročilý multi-agentný systém**
+**Ukážka 09: Pokročilý systém viacerých agentov**
 ```powershell
-# Prejdite do ukážkového priečinka
+# Navigate to sample directory
 cd samples/09
 
-# Nainštalujte systémové závislosti agenta
+# Install agent system dependencies
 pip install -r requirements.txt
 
-# Spustite základnú ukážku koordinácie
+# Run basic coordination example
 python examples/basic_coordination.py
 
-# Vyskúšajte zložitý pracovný tok
+# Try complex workflow
 python examples/complex_workflow.py
 
-# Interaktívna ukážka agenta
+# Interactive agent demo
 python examples/interactive_demo.py
 ```
 
-**Ukážka 10: Rámec nástrojov Foundry**
+**Ukážka 10: Rámec Foundry Tools**
 ```powershell
-# Prejdite do adresára vzoriek
+# Navigate to sample directory
 cd samples/10
 
-# Nainštalujte závislosti rámca
+# Install framework dependencies
 pip install -r requirements.txt
 
-# Spustite ukážku základných nástrojov
+# Run basic tools demo
 python examples/basic_tools.py
 
-# Spustite REST API server
+# Start REST API server
 python examples/rest_api_server.py
-# API dostupné na http://localhost:8080
+# API available at http://localhost:8080
 
-# Vyskúšajte CLI aplikáciu
+# Try CLI application
 python examples/cli_application.py --help
 
-# Spustite Jupyter notebook
+# Launch Jupyter notebook
 jupyter notebook examples/jupyter_notebook.ipynb
 
-# Otestujte integráciu LangChainu
+# Test LangChain integration
 python examples/langchain_demo.py
 ```
 
 ### Riešenie bežných problémov
 
-**Chyby pripojenia Foundry Local**
+**Chyby pripojenia k Foundry Local**
 ```powershell
-# Skontrolujte stav služby
-foundry status
+# Check service status
+foundry model ls
 
-# Reštartujte, ak je to potrebné
+# Restart if needed
 foundry restart
 
-# Overte prístupnosť koncového bodu
-curl http://localhost:5273/v1/models
+# Verify endpoint accessibility
+curl http://localhost:<port>/v1/models
 ```
 
-**Problémy s načítavaním modelov**
+**Problémy s načítaním modelu**
 ```powershell
-# Skontrolujte dostupné modely
-foundry model list --cached
-
-# Stiahnite chýbajúce modely
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Vynútiť opätovné načítanie, ak je to potrebné
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Problémy so závislosťami**
 ```powershell
-# Aktualizujte pip a znova nainštalujte
+# Upgrade pip and reinstall
 python -m pip install --upgrade pip
 pip install -r requirements.txt --force-reinstall
 
-# Pre ukážky Node.js
+# For Node.js samples
 npm cache clean --force
 npm install
 ```
 
 ## Zhrnutie
 
+Tento modul predstavuje špičku vývoja umelej inteligencie na okraji siete a spája podnikové nástroje spoločnosti Microsoft s flexibilitou a inováciami ekosystému s otvoreným zdrojovým kódom. Po zvládnutí Foundry Local prostredníctvom všetkých 10 komplexných ukážok budete stáť na čele vývoja aplikácií umelej inteligencie.
 
-Tento modul predstavuje špičku vývoja edge AI, kombinujúc nástroje Microsoftu na úrovni podnikov s flexibilitou a inováciami open-source ekosystému. Ovládnutím Foundry Local cez všetkých 10 komplexných príkladov budete na čele vývoja AI aplikácií.
+**Kompletná vzdelávacia cesta:**
+- **Základy** (Ukážky 01 – 03): integrácia API a správa modelov
+- **Aplikácie** (Ukážky 04 – 06): RAG, agenti a inteligentné smerovanie 
+- **Pokročilé témy** (Ukážky 07 – 10): produkčné rámce a podniková integrácia
 
-**Kompletná výučbová cesta:**
-- **Základy** (Príklady 01-03): Integrácia API a správa modelov
-- **Aplikácie** (Príklady 04-06): RAG, agenti a inteligentné smerovanie
-- **Pokročilé** (Príklady 07-10): Produkčné frameworky a podniková integrácia
-
-Pre integráciu Azure OpenAI (časť 2) si pozrite README súbory jednotlivých príkladov pre požadované environmentálne premenné a nastavenia verzie API.
+Pri integrácii so službou Azure OpenAI (Relácia 2), pozrite si v súboroch README jednotlivých ukážok požadované premenné prostredia a nastavenia verzie API.
 
 ---
 

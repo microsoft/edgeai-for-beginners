@@ -14,8 +14,8 @@
 
 ## पूर्व आवश्यकताहरू
 
-- सत्रहरू 1–5 सम्पन्न
-- धेरै स्थानीय मोडेलहरू क्यास गरिएको (जस्तै, `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- सत्र १–५ पूरा भए
+- धेरै स्थानीय मोडेलहरू क्यास गरिएका छन् (जस्तै `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### क्रस-प्लेटफर्म वातावरण स्निपेट
 
@@ -24,7 +24,7 @@
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 म्याकओएस / लिनक्स:
@@ -32,12 +32,12 @@ pip install foundry-local-sdk openai
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 म्याकओएसबाट रिमोट/VM सेवा पहुँच:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## डेमो फ्लो (३० मिनेट)
@@ -52,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -74,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -89,26 +89,39 @@ def detect_intent(prompt: str) -> str:
     return "general"
 
 def select_model(intent: str) -> str:
-    # स्कोर क्याटलग: क्षमता मिलान पहिले, त्यसपछि प्राथमिकता
+    # Score catalog: capability match first, then priority
     scored = []
     for name, meta in CATALOG.items():
         caps = meta["capabilities"]
         match = intent in caps
         scored.append((name, match, meta["priority"]))
-    # क्रमबद्ध गर्नुहोस्: पहिले मिलान साँचो, त्यसपछि सबैभन्दा कम प्राथमिकता मान
+    # Sort: match True first, then lowest priority value
     scored.sort(key=lambda t: (not t[1], t[2]))
     return scored[0][0]
 
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -131,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -184,8 +197,8 @@ if __name__ == '__main__':
 ## प्रमाणीकरण जाँच सूची
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
@@ -196,9 +209,9 @@ python samples/06-tools/pipeline.py
 
 | समस्या | कारण | समाधान |
 |---------|-------|-----|
-| सबै कार्यहरू एउटै मोडेलमा मार्गदर्शित | कमजोर नियमहरू | INTENT_RULES regex सेट समृद्ध पार्नुहोस् |
-| पाइपलाइन मध्य चरणमा असफल | आवश्यक मोडेल लोड नभएको | `foundry model run <model>` चलाउनुहोस् |
-| कम आउटपुट साङ्गठन | सुधार चरण छैन | सारांश/प्रमाणीकरण पास थप्नुहोस् |
+| सबै कार्यहरू एउटै मोडेलमा पठाइन्छन् | कमजोर नियमहरू | थप समृद्ध बनाउनुहोस् INTENT_RULES regex सेट |
+| पाइपलाइन बीचको चरणमा असफल हुन्छ | मोडेल लोड गरिएको छैन | चलाउनुहोस् `foundry run <model>` |
+| आउटपुटको एकरूपता कमजोर | परिष्करण चरण छैन | सारांश थप्नुहोस्/प्रमाणीकरण चरण |
 
 ## सन्दर्भहरू
 
@@ -225,7 +238,7 @@ python samples/06-tools/pipeline.py
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```

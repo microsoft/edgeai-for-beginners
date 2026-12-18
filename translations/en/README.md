@@ -5,12 +5,10 @@
 
 [![GitHub contributors](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
 [![GitHub issues](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
 [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
 
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
@@ -24,14 +22,14 @@ Follow these steps to get started using these resources:
 
 ### 🌐 Multi-Language Support
 
-#### Supported via GitHub Action (Automated & Always Up-to-Date)
+#### Translations maintained with [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
 
 > **Prefer to Clone Locally?**
 >
-> This repository includes 50+ language translations which significantly increases the download size. To clone without translations, use sparse checkout:
+> This repository includes 50+ language translations, which significantly increases the download size. To clone without translations, use sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -50,7 +48,7 @@ Follow these steps to get started using these resources:
 > This gives you everything you need to complete the course with a much faster download.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**If you wish to have additional translations languages supported are listed [here](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**If you wish to have additional translations, the supported languages are listed [here](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 ## Introduction
 
 Welcome to **EdgeAI for Beginners** – your comprehensive journey into the transformative world of Edge Artificial Intelligence. This course bridges the gap between powerful AI capabilities and practical, real-world deployment on edge devices, empowering you to harness AI's potential directly where data is generated and decisions need to be made.
@@ -74,7 +72,7 @@ Edge AI represents a paradigm shift that addresses critical modern challenges:
 
 ### Edge AI
 
-Edge AI refers to running AI algorithms and language models locally on hardware, close to where data is generated without relying on cloud resources for inference. It reduces latency, enhances privacy, and enables real-time decision-making.
+Edge AI refers to running AI algorithms and language models locally on hardware, close to where data is generated, without relying on cloud resources for inference. It reduces latency, enhances privacy, and enables real-time decision-making.
 
 ### Core Principles:
 - **On-device inference**: AI models run on edge devices (phones, routers, microcontrollers, industrial PCs)
@@ -108,7 +106,7 @@ They unlock powerful NLP capabilities while meeting the constraints of:
 | [🔧 05](../../Module05) | [SLMOps Production](./Module05/README.md) | Production operations | SLMOps Introduction • Model Distillation • Fine-tuning • Production Deployment | Advanced | 5-6 hrs |
 | [🤖 06](../../Module06) | [AI Agents & Function Calling](./Module06/README.md) | Agent frameworks & MCP | Agent Introduction • Function Calling • Model Context Protocol | Advanced | 4-5 hrs |
 | [💻 07](../../Module07) | [Platform Implementation](./Module07/README.md) | Cross-platform samples | AI Toolkit • Foundry Local • Windows Development | Advanced | 3-4 hrs |
-| [🏭 08](../../Module08) | [Foundry Local Toolkit](./Module08/README.md) | Production-ready samples | Sample applications (see details below) | Expert | 8-10 hrs |
+| [🏭 08](../../Module08) | [Foundry Local Toolkit](./Module08/README.md) | Production-ready samples | Sample applications (see details below) | Expert | Varies; see section estimates |
 
 ### 🏭 **Module 08: Sample Applications**
 
@@ -141,6 +139,7 @@ Comprehensive hands-on workshop materials with production-ready implementations:
 - Intelligent model routing with task-based selection
 
 ### 🎙️ **Workshop For Agentic: Hands-On - The AI Podcast Studio**
+
 Build an AI-powered podcast production pipeline from scratch! This immersive workshop teaches you to create a complete multi-agent system that transforms ideas into professional podcast episodes.
 
 **[🎬 Start The AI Podcast Studio Workshop](./WorkshopForAgentic/README.md)**
@@ -182,17 +181,16 @@ Build an AI-powered podcast production pipeline from scratch! This immersive wor
 **Start Building**: [🎙️ The AI Podcast Studio Workshop →](./WorkshopForAgentic/README.md)
 
 ### 📊 **Learning Path Summary**
-- **Total Duration**: 36-45 hours
-- **Beginner Path**: Modules 01-02 (7-9 hours)  
-- **Intermediate Path**: Modules 03-04 (9-11 hours)
-- **Advanced Path**: Modules 05-07 (12-15 hours)
-- **Expert Path**: Module 08 (8-10 hours)
+- **Beginner Path**: Modules 01-02, covering Edge AI fundamentals and SLM model families
+- **Intermediate Path**: Modules 03-04, covering local and cloud deployment and model optimization
+- **Advanced Path**: Modules 05-07, covering SLMOps, AI agents, and platform implementation
+- **Expert Path**: Module 08, with ten Foundry Local samples
 
 ## What You'll Build
 
 ### 🎯 Core Competencies
 - **Edge AI Architecture**: Design local-first AI systems with cloud integration
-- **Model Optimization**: Quantize and compress models for edge deployment (85% speed boost, 75% size reduction)
+- **Model Optimisation**: Quantise and compress models for edge deployment, then measure quality and performance on the target device
 - **Multi-Platform Deployment**: Windows, mobile, embedded, and cloud-edge hybrid systems
 - **Production Operations**: Monitoring, scaling, and maintaining edge AI in production
 
@@ -209,7 +207,7 @@ Build an AI-powered podcast production pipeline from scratch! This immersive wor
 
 ## Quick Start
 
-**Recommended Learning Path** (20-30 hours total):
+**Recommended Learning Path** (time depends on the modules, samples, and exercises you choose):
 
 0. **📖 Introduction** ([Introduction.md](./introduction.md)): EdgeAI foundation + industry context + learning framework
 1. **📚 Foundation** (Modules 01-02): EdgeAI concepts + SLM model families
@@ -238,7 +236,7 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
@@ -246,12 +244,12 @@ edgeai-for-beginners/
 
 ✅ **Progressive Learning**: Theory → Practice → Production deployment  
 ✅ **Real Case Studies**: Microsoft, Japan Airlines, enterprise implementations  
-✅ **Hands-on Samples**: 50+ examples, 10 comprehensive Foundry Local demos  
-✅ **Performance Focus**: 85% speed improvements, 75% size reductions  
+✅ **Hands-on Samples**: 10 Foundry Local samples, 6 Workshop Python sessions, and 8 notebooks
+✅ **Performance Focus**: Measure model quality, latency, and resource use on your target device
 ✅ **Multi-Platform**: Windows, mobile, embedded, cloud-edge hybrid  
 ✅ **Production Ready**: Monitoring, scaling, security, compliance frameworks
 
-📖 **[Study Guide Available](STUDY_GUIDE.md)**: Structured 20-hour learning path with time allocation guidance and self-assessment tools.
+📖 **[Study Guide Available](STUDY_GUIDE.md)**: Structured learning paths and self-assessment tools; choose activities to fit your available time.
 
 ---
 
@@ -296,7 +294,6 @@ Our team produces other courses! Check out:
 ---
  
 ### Copilot Series
-
 [![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)

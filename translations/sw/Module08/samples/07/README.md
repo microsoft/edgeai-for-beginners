@@ -1,6 +1,6 @@
 # Foundry Local kama Mfano wa API
 
-Mfano huu unaonyesha jinsi ya kutumia Microsoft Foundry Local kama huduma ya REST API bila kutegemea SDK ya OpenAI. Unaonyesha mifano ya ushirikiano wa moja kwa moja wa HTTP kwa udhibiti na ubinafsishaji wa juu.
+Sampuli hii inatumia SDK ya Python ya Foundry Local v2 kupakia modeli za katalogi na kuanzisha huduma yake ya hiari ya HTTP, kisha inaonyesha mifumo ya ujumuishaji wa moja kwa moja wa HTTP.
 
 ## Muhtasari
 
@@ -13,16 +13,17 @@ Kulingana na mifano rasmi ya Microsoft Foundry Local, mfano huu unatoa:
 
 ## Mahitaji ya awali
 
-1. **Usanidi wa Foundry Local**
+1. **Usakinishaji wa Foundry Local**
    ```powershell
-   # Sakinisha kutoka kwa matoleo ya GitHub
+   # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
 2. **Vitegemezi vya Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Tumia Python 3.11–3.13 pamoja na orodha ya mahitaji ya Module08 inayoshirikiwa.
 
 ## Miundo
 
@@ -62,28 +63,27 @@ Kulingana na mifano rasmi ya Microsoft Foundry Local, mfano huu unatoa:
 
 ### Ushirikiano wa API wa Msingi
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Anzisha mteja wa API
-client = FoundryAPIClient()
-
-# Ukomo rahisi
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### Ushirikiano wa Mtiririko
 ```python
-# Tumia majibu ya mtiririko kwa programu za wakati halisi
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+# Stream responses for real-time applications
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Ufuatiliaji wa Afya
@@ -115,13 +115,13 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Ushirikiano wa Microsoft Foundry Local
 
-Mfano huu unafuata mifano rasmi ya Microsoft:
+Sampuli hii inafuata muundo wa Foundry Local v2.5.0 Python SDK:
 
-1. **Ushirikiano wa SDK**: Inatumia `FoundryLocalManager` kwa usimamizi wa huduma
-2. **Mifumo ya REST**: Maita ya moja kwa moja kwa `/v1/chat/completions` na mifumo mingine
-3. **Uthibitishaji**: Ushughulikiaji sahihi wa funguo za API kwa huduma za ndani
-4. **Usimamizi wa Mfano**: Orodha ya saraka, download, na mifano ya upakiaji
-5. **Ushughulikiaji wa Makosa**: Nambari za makosa na majibu zilizo pendekezwa na Microsoft
+1. **Uunganishaji wa SDK**: Huanzisha `Configuration` na kutumia `FoundryLocalManager` singleton
+2. **Miisho ya REST**: Miito ya moja kwa moja kwa `/v1/chat/completions` na endpoint nyingine
+3. **Uthibitishaji**: Hutumia thamani ya ufunguo wa API wa huduma ya ndani `none`
+4. **Usimamizi wa modeli**: Utafutaji kwenye katalogi, upakuaji, upakiaji na uondoaji kwenye kumbukumbu kupitia vidhibiti vya modeli
+5. **Ushughulikiaji wa hitilafu**: Misimbo ya hitilafu na majibu yanayopendekezwa na Microsoft
 
 ## Kuanzisha
 
@@ -148,10 +148,10 @@ Mfano huu unafuata mifano rasmi ya Microsoft:
 ## Usanidi
 
 Mabadiliko ya mazingira kwa ubinafsishaji:
-- `FOUNDRY_MODEL`: Mfano chaguo-msingi wa kutumia (chaguo-msingi: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Muda wa kusubiri ombi kwa sekunde (chaguo-msingi: 30)
-- `FOUNDRY_RETRIES`: Idadi ya jaribio la upya (chaguo-msingi: 3)
-- `FOUNDRY_LOG_LEVEL`: Kiwango cha kumbukumbu ya matukio (chaguo-msingi: "INFO")
+- `FOUNDRY_MODEL`: Muundo chaguomsingi wa kutumia (chaguomsingi: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Muda wa kuisha kwa ombi kwa sekunde (chaguomsingi: 30)
+- `FOUNDRY_RETRIES`: Idadi ya majaribio ya kurudia (chaguomsingi: 3)
+- `FOUNDRY_LOG_LEVEL`: Kiwango cha ukataji kumbukumbu (chaguomsingi: "INFO")
 
 ## Mbinu Bora
 
@@ -165,28 +165,20 @@ Mabadiliko ya mazingira kwa ubinafsishaji:
 
 ### Masuala ya Kawaida
 
-**Huduma Haifanyi Kazi**
+**Huduma Haijibu**
 ```bash
-# Kagua hali ya Foundry Local
-foundry status
-
-# Anza ikiwa inahitajika
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Matatizo ya Upakiaji Mfano**
 ```bash
-# Orodha ya mifano inayopatikana
-foundry model list
-
-# Pakua mfano maalum
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Makosa ya Muunganisho**
-- Hakikisha Foundry Local inaendesha kwenye bandari sahihi
-- Angalia mipangilio ya ukuta wa moto
-- Hakikisha vichwa vya uthibitishaji ni sahihi
+- Hakikisha kuwa jina mbadala la modeli lililochaguliwa lipo kwenye katalogi ya SDK
+- Kagua mipangilio ya ngome
+- Hakikisha vichwa vya uthibitishaji vimewekwa ipasavyo
 
 ## Uboreshaji wa Utendaji
 

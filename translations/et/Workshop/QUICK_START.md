@@ -1,26 +1,26 @@
-# Töötuba Kiire Alustamise Juhend
+# Töötoa kiirjuhend
 
 ## Eeltingimused
 
-### 1. Paigalda Foundry Local
+### 1. Installige Foundry Local
 
-Järgi ametlikku paigaldusjuhendit:  
+Järgige ametlikku paigaldusjuhendit:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Paigalda Python sõltuvused
+### 2. Installige Pythoni sõltuvused
 
-Töötuba kataloogist:  
+Töötoa kataloogis:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,139 +36,139 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Töötuba näidete käivitamine
+## Töötoa näidiste käivitamine
 
-### Sessioon 01: Põhiline vestlus
+### Seanss 01: lihtne vestlus
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Keskkonnamuutujad:**  
+**Keskkonnamuutujad:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Sessioon 02: RAG torujuhe
+### Seanss 02: RAG-konveier
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Keskkonnamuutujad:**  
+**Keskkonnamuutujad:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Sessioon 02: RAG hindamine (Ragas)
+### Seanss 02: RAG-i hindamine (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Märkus**: Vajab täiendavaid sõltuvusi, mis on paigaldatud `requirements.txt` kaudu
+**Märkus**: Nõuab täiendavate sõltuvuste installimist käsuga `requirements.txt`
 
-### Sessioon 03: Võrdlusuuringud
+### Seanss 03: võrdlustestimine
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Keskkonnamuutujad:**  
+**Keskkonnamuutujad:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Väljund**: JSON latentsuse, läbilaskevõime ja esimese märgi mõõdikutega
+**Väljund**: JSON, mis sisaldab latentsuse, läbilaskevõime ja esimese märgi mõõdikuid
 
-### Sessioon 04: Mudelite võrdlus
+### Seanss 04: mudelite võrdlus
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Keskkonnamuutujad:**  
+**Keskkonnamuutujad:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sessioon 05: Multi-agent orkestreerimine
+### Seanss 05: mitme agendi orkestreerimine
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Keskkonnamuutujad:**  
+**Keskkonnamuutujad:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sessioon 06: Mudeli suunaja
+### Seanss 06: mudelisuunaja
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testib suunamisloogikat** mitme kavatsusega (kood, kokkuvõte, klassifikatsioon)
+**Testib suunamisloogikat** mitme kavatsusega (kood, kokkuvõte, klassifitseerimine)
 
-### Sessioon 06: Torujuhe
+### Seanss 06: konveier
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Kompleksne mitmeastmeline torujuhe** koos planeerimise, täitmise ja täiendamisega
+**Keerukas mitmeetapiline konveier** planeerimise, täitmise ja täiustamisega
 
 ## Skriptid
 
-### Ekspordi võrdlusuuringu aruanne
+### Võrdlustesti aruande eksportimine
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Väljund**: Markdown tabel + JSON mõõdikud
+**Väljund**: Markdowni tabel + JSON-mõõdikud
 
-### Kontrolli Markdown CLI mustreid
+### Markdowni CLI-mustrite kontrollimine
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Eesmärk**: Tuvastada vananenud CLI mustrid dokumentatsioonis
+**Eesmärk**: Aegunud CLI-mustrite tuvastamine dokumentatsioonis
 
 ## Testimine
 
-### Kiirtestid
+### Suitsutestid
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Testid**: Põhifunktsionaalsus peamiste näidete jaoks
+**Testid**: Võtmenäidiste põhifunktsionaalsus
 
 ## Tõrkeotsing
 
@@ -176,13 +176,13 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Mooduli importimise vead
@@ -200,87 +200,89 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Mudelit ei leitud
+### Mudel pole leitud
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Keskkonnamuutujate viide
 
 ### Põhikonfiguratsioon
-| Muutuja | Vaikimisi | Kirjeldus |
-|---------|-----------|-----------|
-| `FOUNDRY_LOCAL_ALIAS` | Muutuv | Kasutatav mudeli alias |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Teenuse lõpp-punkti ülekirjutamine |
-| `SHOW_USAGE` | `0` | Näita märgi kasutamise statistikat |
-| `RETRY_ON_FAIL` | `1` | Luba uuesti proovimise loogika |
-| `RETRY_BACKOFF` | `1.0` | Esialgne uuesti proovimise viivitus (sekundites) |
+| Muutuja | Vaikeväärtus | Kirjeldus |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Erineb | Kasutatav mudeli alias |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tühi) | Ühenduse loomine olemasoleva OpenAI-ga ühilduva teenusega |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valikuline kohaliku SDK-teenuse sidumise URL |
+| `SHOW_USAGE` | `0` | Näita tokenite kasutuse statistikat |
+| `RETRY_ON_FAIL` | `1` | Luba korduskatsete loogika |
+| `RETRY_BACKOFF` | `1.0` | Esialgne korduskatse viivitus (sekundit) |
 
-### Sessioonipõhine
-| Muutuja | Vaikimisi | Kirjeldus |
-|---------|-----------|-----------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding mudel |
-| `RAG_QUESTION` | Vaata näidet | RAG testküsimus |
-| `BENCH_MODELS` | Muutuv | Komaga eraldatud mudelid |
-| `BENCH_ROUNDS` | `3` | Võrdlusuuringu iteratsioonid |
-| `BENCH_PROMPT` | Vaata näidet | Võrdlusuuringu küsimus |
-| `BENCH_STREAM` | `0` | Mõõda esimese märgi latentsust |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Peamine agent mudel |
-| `AGENT_MODEL_EDITOR` | Peamine | Toimetaja agent mudel |
-| `SLM_ALIAS` | `phi-4-mini` | Väike keelemudel |
+### Seansipõhine
+| Muutuja | Vaikeväärtus | Kirjeldus |
+|----------|---------|-------------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Manustamismudel |
+| `RAG_QUESTION` | Vaata näidist | RAG-testi küsimus |
+| `BENCH_MODELS` | Erineb | Komadega eraldatud mudelid |
+| `BENCH_ROUNDS` | `3` | Võrdlustesti iteratsioonid |
+| `BENCH_PROMPT` | Vaata näidist | Võrdlustesti viip |
+| `BENCH_STREAM` | `0` | Mõõda latentsust esimese märgini |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Peamise agendi mudel |
+| `AGENT_MODEL_EDITOR` | Peamine | Redaktoriagendi mudel |
+| `SLM_ALIAS` | `qwen3-0.6b` | Väike keelemudel |
 | `LLM_ALIAS` | `qwen2.5-7b` | Suur keelemudel |
-| `COMPARE_PROMPT` | Vaata näidet | Võrdluse küsimus |
+| `COMPARE_PROMPT` | Vaata näidist | Võrdlusviip |
 
-## Soovitatud mudelid
+## Soovitatavad mudelid
 
 ### Arendus ja testimine
+- **qwen3-0.6b** - Väike protsessoriga ühilduv lähtepunkt
 - **phi-4-mini** - Tasakaalustatud kvaliteet ja kiirus
-- **qwen2.5-0.5b** - Väga kiire klassifikatsiooniks
-- **gemma-2-2b** - Hea kvaliteet, mõõdukas kiirus
+- **qwen2.5-0.5b** - Väga kiire klassifitseerimiseks
+- **qwen3-1.7b** - Suurem Qwen 3 valik
 
-### Tootmistsenaariumid
+### Tootmisstsenaariumid
 - **phi-4-mini** - Üldotstarbeline
-- **deepseek-coder-1.3b** - Koodi genereerimine
-- **qwen2.5-7b** - Kõrge kvaliteediga vastused
+- **qwen2.5-coder-0.5b** - Koodi genereerimine
+- **qwen2.5-7b** - Kvaliteetsed vastused
 
 ## SDK dokumentatsioon
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **Pythoni SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Abi saamine
 
-1. Kontrolli teenuse olekut: `foundry service status`  
-2. Vaata logisid: Kontrolli Foundry Local teenuse logisid  
-3. Vaata SDK dokumentatsiooni: https://github.com/microsoft/Foundry-Local  
-4. Vaata näidiskoodi: Kõigil näidetel on üksikasjalikud docstringid  
+1. Kontrollige teenuse olekut: `foundry server status`
+2. Vaadake logisid: kontrollige Foundry Locali teenuse logisid
+3. Kontrollige SDK dokumentatsiooni: https://github.com/microsoft/Foundry-Local
+4. Vaadake näidiskoodi: kõigil näidetel on üksikasjalikud docstringid
 
 ## Järgmised sammud
 
-1. Täida kõik töötoa sessioonid järjekorras  
-2. Katseta erinevaid mudeleid  
-3. Kohanda näiteid oma kasutusjuhtude jaoks  
+1. Läbige kõik töötoa seansid järjest
+2. Katsetage erinevaid mudeleid
+3. Kohandage näidiseid oma kasutusjuhtudele
 
 ---
 
 **Viimati uuendatud**: 2025-01-08  
 **Töötoa versioon**: Viimane  
-**SDK**: Foundry Local Python SDK
+**SDK**: Foundry Locali Pythoni SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palun olge teadlik, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

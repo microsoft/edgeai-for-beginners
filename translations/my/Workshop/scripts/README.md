@@ -1,40 +1,40 @@
-# Workshop Scripts
+# အလုပ်ရုံဆွေးနွေးပွဲ Script များ
 
-ဒီ directory မှာ Workshop materials တွေမှာ အရည်အသွေးနဲ့ တိကျမှုကို ထိန်းသိမ်းဖို့ အသုံးပြုတဲ့ automation နဲ့ support scripts တွေ ပါဝင်ပါတယ်။
+ဤလမ်းညွှန်တွင် အလုပ်ရုံဆွေးနွေးပွဲဆိုင်ရာ အကြောင်းအရာများ၏ အရည်အသွေးနှင့် တစ်သမတ်တည်းဖြစ်မှုကို ထိန်းသိမ်းရန် အသုံးပြုသည့် အလိုအလျောက်လုပ်ဆောင်မှုနှင့် အထောက်အကူပြု Script များ ပါဝင်သည်။
 
-## အကြောင်းအရာများ
+## မာတိကာ
 
 | ဖိုင် | ရည်ရွယ်ချက် |
-|------|-------------|
-| `lint_markdown_cli.py` | Markdown code fences တွေကို lint လုပ်ပြီး Foundry Local CLI command patterns ရဲ့ အဟောင်းတွေကို ပိတ်ပင်ပေးပါတယ်။ |
-| `export_benchmark_markdown.py` | Multi-model latency benchmark ကို run လုပ်ပြီး Markdown + JSON reports ထုတ်ပေးပါတယ်။ |
+|------|---------|
+| `lint_markdown_cli.py` | ကန့်သတ်ထားသော Foundry Local CLI command ပုံစံများကို တားဆီးရန် Markdown code fence များကို စစ်ဆေးသည်။ |
+| `export_benchmark_markdown.py` | မော်ဒယ်များစွာဖြင့် latency စံနှုန်းတိုင်းတာမှုကို လုပ်ဆောင်ပြီး Markdown နှင့် JSON အစီရင်ခံစာများ ထုတ်ပေးသည်။ |
 
-## 1. Markdown CLI Pattern Linter
+## ၁။ Markdown CLI ပုံစံစစ်ဆေးသည့်ကိရိယာ
 
-`lint_markdown_cli.py` က non-translation `.md` ဖိုင်တွေကို **fenced code blocks** (``` ... ```) အတွင်းမှာ Foundry Local CLI patterns အဟောင်းတွေကို scan လုပ်ပါတယ်။ သမိုင်းကြောင်းအနေနဲ့ deprecated commands တွေကို informational prose မှာ mention လုပ်နိုင်ပါတယ်။
+`lint_markdown_cli.py` အားလုံးကို စစ်ဆေးသည်၊ ဘာသာပြန်ထားသော `.md` ဖိုင်များမှလွဲ၍ Foundry Local CLI ၏ ခွင့်မပြုထားသော ပုံစံများကို **fenced code block များအတွင်း** (``` ... ```)တွင် စစ်ဆေးသည်။ သမိုင်းကြောင်းဆိုင်ရာ အကြောင်းအရာအတွက် ရှင်းလင်းချက်စာသားတွင် ကန့်သတ်ထားသော command များကို ဖော်ပြနိုင်သေးသည်။
 
-### Deprecated Patterns (Blocked Inside Code Fences)
+### ကန့်သတ်ထားသော ပုံစံများ (Code Fence များအတွင်း ပိတ်ပင်ထားသည်)
 
-Linter က CLI patterns အဟောင်းတွေကို ပိတ်ပေးပါတယ်။ အခေတ်သစ် alternative တွေကို အသုံးပြုပါ။
+စစ်ဆေးသည့်ကိရိယာသည် ကန့်သတ်ထားသော CLI ပုံစံများကို ပိတ်ပင်သည်။ ယင်းအစား ခေတ်မီသော အစားထိုးနည်းလမ်းများကို အသုံးပြုပါ။
 
-### လိုအပ်တဲ့ အစားထိုးမှုများ
-| အဟောင်း | အစားထိုးရန် |
-|---------|--------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Benchmark script + system tools (`Task Manager`, `nvidia-smi`) |
+### မဖြစ်မနေ အစားထိုးရမည့်အရာများ
+| ကန့်သတ်ထားသော | အစားထိုးအသုံးပြုရန် |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | စံနှုန်းတိုင်းတာမှု Script နှင့် စနစ်ကိရိယာများ (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Exit Codes
-| Code | အဓိပ္ပါယ် |
-|------|-----------|
-| 0 | အမှားတွေမတွေ့ရှိပါ |
-| 1 | Deprecated patterns တစ်ခုခုတွေ့ရှိ |
+### ထွက်ကုဒ်များ
+| ကုဒ် | အဓိပ္ပာယ် |
+|------|---------|
+| 0 | ချိုးဖောက်မှု မတွေ့ရှိပါ |
+| 1 | ကန့်သတ်ထားသော ပုံစံတစ်ခု သို့မဟုတ် တစ်ခုထက်ပို၍ တွေ့ရှိသည် |
 
-### Local မှာ Run လုပ်ခြင်း
-Repository root မှ (အကြံပြုထားသည့်နည်းလမ်း):
+### စက်တွင်းတွင် လုပ်ဆောင်ခြင်း
+repository ၏ root မှ (အကြံပြုထားသည်):
 
 Windows (PowerShell):
 ```powershell
@@ -46,51 +46,51 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Pre-Commit Hook (Optional)
+### Pre-Commit Hook (ရွေးချယ်နိုင်သည်)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-ဒီဟာက deprecated patterns တွေကို commit ထဲထည့်တာကို ပိတ်ပေးပါတယ်။
+ဤနည်းဖြင့် ကန့်သတ်ထားသော ပုံစံများပါဝင်သည့် commit များကို တားဆီးနိုင်သည်။
 
-### CI Integration
-GitHub Action workflow (`.github/workflows/markdown-cli-lint.yml`) က `main` နဲ့ `Reactor` branches မှာ push နဲ့ pull request တိုင်းမှာ linter ကို run လုပ်ပါတယ်။ Job fail ဖြစ်ရင် merge လုပ်ခွင့်မရှိပါ။
+### CI တွင် ပေါင်းစည်းခြင်း
+GitHub Action workflow တစ်ခုသည် (`.github/workflows/markdown-cli-lint.yml`) push နှင့် pull request တိုင်းတွင် စစ်ဆေးသည့်ကိရိယာကို လုပ်ဆောင်ပြီး `main` နှင့် `Reactor` branch များကို စစ်ဆေးသည်။ ပေါင်းစည်းမီ မအောင်မြင်သော အလုပ်များကို ပြင်ဆင်ရမည်။
 
-### Deprecated Patterns အသစ်တွေ ထည့်သွင်းခြင်း
-1. `lint_markdown_cli.py` ကိုဖွင့်ပါ။
-2. Tuple `(regex, suggestion)` ကို `DEPRECATED` list ထဲမှာ ထည့်ပါ။ Raw string ကိုအသုံးပြုပြီး `\b` word boundaries ပါဝင်စေပါ။
-3. Local မှာ linter ကို run လုပ်ပြီး detection ကို verify လုပ်ပါ။
-4. Commit နဲ့ push လုပ်ပါ။ CI က rule အသစ်ကို enforce လုပ်ပါလိမ့်မယ်။
+### ကန့်သတ်ထားသော ပုံစံအသစ်များ ထည့်ခြင်း
+1. ဖွင့်ပါ `lint_markdown_cli.py`.
+2. tuple တစ်ခု ထပ်ဖြည့်ပါ `(regex, suggestion)` စာရင်းထဲသို့။ `DEPRECATED` raw string ကိုသုံးပြီး သင့်လျော်သည့်နေရာတွင် `\b` စကားလုံးနယ်နိမိတ်များ ထည့်ပါ။
+3. ရှာဖွေတွေ့ရှိမှုကို အတည်ပြုရန် စစ်ဆေးသည့်ကိရိယာကို စက်တွင်းတွင် လုပ်ဆောင်ပါ။
+4. commit လုပ်ပြီး push လုပ်ပါ။ CI က စည်းမျဉ်းအသစ်ကို အတည်ပြုဆောင်ရွက်မည်။
 
-ဥပမာထည့်သွင်းမှု:
+ထည့်သွင်းပုံ ဥပမာ:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Explanatory Mentions ကို ခွင့်ပြုခြင်း
-Fenced code blocks တွေမှာပဲ enforce လုပ်တာဖြစ်လို့ narrative text မှာ deprecated commands တွေကို describe လုပ်နိုင်ပါတယ်။ Fence အတွင်းမှာ contrast ပြဖို့လိုအပ်ရင် triple backticks မပါတဲ့ fenced block (ဥပမာ indent သို့မဟုတ် quote) သို့မဟုတ် pseudo form ပြန်ရေးပါ။
+### ရှင်းလင်းချက်အဖြစ် ဖော်ပြခြင်းကို ခွင့်ပြုခြင်း
+စည်းမျဉ်းကို fenced code block များတွင်သာ အတည်ပြုသောကြောင့် ဇာတ်ကြောင်းစာသားတွင် ကန့်သတ်ထားသော command များကို လုံခြုံစွာ ဖော်ပြနိုင်သည်။ အကယ်၍ *မဖြစ်မနေ* နှိုင်းယှဉ်ပြရန် fence အတွင်း ပြသရပါက၊ fenced block ကို **မပါဘဲ** backtick သုံးခုဖြင့် (ဥပမာ၊ စာကြောင်းကို အင်တဒ်လုပ်ခြင်း သို့မဟုတ် ကိုးကားခြင်း) သို့မဟုတ် pseudo ပုံစံအဖြစ် ပြန်ရေးပါ။
 
-### Specific Files ကို Skip လုပ်ခြင်း (Advanced)
-လိုအပ်ပါက legacy examples တွေကို repo အပြင်မှာ သီးသန့်ဖိုင်ထဲမှာ ထည့်ပါ။ သို့မဟုတ် draft လုပ်နေစဉ်မှာ extension ကိုပြောင်းပါ။ Translated copies တွေအတွက် intentional skips တွေကို automatic လုပ်ထားပါတယ် (paths တွေမှာ `translations` ပါဝင်ပါက).
+### သတ်မှတ်ထားသော ဖိုင်များကို ကျော်ခြင်း (အဆင့်မြင့်)
+လိုအပ်ပါက legacy ဥပမာများကို repository ပြင်ပရှိ သီးခြားဖိုင်တစ်ခုတွင် ထည့်ပါ၊ သို့မဟုတ် ရေးသားနေစဉ် extension မတူသည့်အမည်ဖြင့် ပြောင်းပါ။ ဘာသာပြန်ထားသော မိတ္တူများအတွက် ရည်ရွယ်ချက်ရှိရှိ ကျော်ထားမှုများကို အလိုအလျောက် လုပ်ဆောင်သည် (ပါဝင်သော လမ်းကြောင်းများ `translations`).
 
-### Troubleshooting
-| ပြဿနာ | အကြောင်းအရင်း | ဖြေရှင်းနည်း |
-|-------|----------------|-------------|
-| Linter က သင်ပြင်ထားတဲ့ line ကို flag လုပ်တယ် | Regex အကျယ်အဝန်းများလွန်း | Word boundary (`\b`) သို့မဟုတ် anchors တွေထည့်ပြီး pattern ကို ကျဉ်းစေပါ |
-| CI fail ဖြစ်ပြီး local pass ဖြစ်တယ် | Python version ကွာခြားမှု သို့မဟုတ် uncommitted changes | Local မှာ ပြန် run လုပ်ပါ၊ clean working tree ရှိကြောင်းသေချာပါ၊ workflow Python version (3.11) ကိုစစ်ပါ |
-| အချိန်ပေါ် bypass လုပ်ဖို့လိုအပ် | Emergency hotfix | Fix ကို ချက်ချင်းလုပ်ပါ၊ temporary branch နဲ့ follow-up PR ကိုအသုံးပြုပါ (bypass switches ထည့်တာကိုရှောင်ပါ) |
+### ပြဿနာဖြေရှင်းခြင်း
+| ပြဿနာ | အကြောင်းရင်း | ဖြေရှင်းနည်း |
+|-------|-------|-----------|
+| သင်ပြင်ဆင်ထားသော စာကြောင်းကို စစ်ဆေးသည့်ကိရိယာက အမှားပြသည် | Regex ပုံစံ ကျယ်လွန်းသည် | စကားလုံးနယ်နိမိတ် ထပ်ထည့်၍ ပုံစံကို ကျဉ်းမြောင်းပါ (`\b`) သို့မဟုတ် anchor များကို သုံးပါ |
+| CI မအောင်မြင်သော်လည်း စက်တွင်းတွင် အောင်မြင်သည် | Python ဗားရှင်း မတူခြင်း သို့မဟုတ် commit မလုပ်ရသေးသော ပြောင်းလဲမှုများ | စက်တွင်းတွင် ပြန်လည်လုပ်ဆောင်ပါ၊ working tree သန့်ရှင်းကြောင်း သေချာပါစေ၊ workflow ၏ Python ဗားရှင်းကို စစ်ဆေးပါ (3.11) |
+| ယာယီကျော်ဖြတ်ရန် လိုအပ်သည် | အရေးပေါ် hotfix | ပြီးသည်နှင့် ချက်ချင်းပြင်ဆင်ပါ။ ယာယီ branch တစ်ခုနှင့် နောက်ဆက်တွဲ PR ကို အသုံးပြုရန် စဉ်းစားပါ (ကျော်ဖြတ်သည့် switch များ ထည့်ခြင်းကို ရှောင်ပါ) |
 
-### Rationale
-Documentation ကို *လက်ရှိ* stable CLI surface နဲ့ align လုပ်ထားခြင်းက workshop friction ကိုလျော့ကျစေပြီး၊ သင်ကြားသူတွေကို အရှုပ်အထွေးမဖြစ်စေဘဲ၊ maintained Python scripts တွေကို အသုံးပြုပြီး performance measurement ကို centralize လုပ်နိုင်စေပါတယ်။
+### အကြောင်းပြချက်
+စာရွက်စာတမ်းများကို *လက်ရှိ* တည်ငြိမ်သော CLI လုပ်ဆောင်ချက်များနှင့် ကိုက်ညီအောင်ထားခြင်းသည် အလုပ်ရုံဆွေးနွေးပွဲတွင် အခက်အခဲများကို လျှော့ချပေးပြီး သင်ယူသူများ၏ ရှုပ်ထွေးမှုကို ရှောင်ရှားစေကာ၊ ပြောင်းလဲတတ်သော CLI subcommand များအစား ထိန်းသိမ်းထားသော Python Script များမှတစ်ဆင့် စွမ်းဆောင်ရည်တိုင်းတာမှုကို ဗဟိုပြုစေသည်။
 
 ---
-Workshop quality toolchain ရဲ့ အစိတ်အပိုင်းအနေနဲ့ ထိန်းသိမ်းထားပါတယ်။ Enhancements (ဥပမာ auto-fixing suggestions သို့မဟုတ် HTML report generation) အတွက် issue တစ်ခုဖွင့်ပါ သို့မဟုတ် PR တင်ပါ။
+အလုပ်ရုံဆွေးနွေးပွဲ အရည်အသွေးထိန်းသိမ်းရေး toolchain ၏ အစိတ်အပိုင်းအဖြစ် ထိန်းသိမ်းထားသည်။ တိုးတက်အောင်လုပ်ရန် (ဥပမာ၊ အလိုအလျောက်ပြင်ဆင်ရန် အကြံပြုချက်များ သို့မဟုတ် HTML အစီရင်ခံစာ ထုတ်လုပ်ခြင်း)အတွက် issue တစ်ခု ဖွင့်ပါ သို့မဟုတ် PR တစ်ခု တင်သွင်းပါ။
 
-## 2. Sample Validation Script
+## ၂။ နမူနာ အတည်ပြုစစ်ဆေးရေး Script
 
-`validate_samples.py` က Python sample ဖိုင်တွေကို syntax, imports, နဲ့ best practices compliance အတွက် validate လုပ်ပါတယ်။
+`validate_samples.py` Python နမူနာဖိုင်အားလုံး၏ syntax၊ import များနှင့် အကောင်းဆုံးအလေ့အကျင့်များနှင့် ကိုက်ညီမှုကို အတည်ပြုစစ်ဆေးသည်။
 
-### အသုံးပြုနည်း
+### အသုံးပြုပုံ
 ```bash
 # Validate all samples
 python scripts/validate_samples.py
@@ -105,27 +105,27 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### စစ်ဆေးတာတွေ
+### စစ်ဆေးသည့်အရာများ
 - ✅ Python syntax မှန်ကန်မှု
-- ✅ လိုအပ်တဲ့ imports ရှိမှု
-- ✅ Error handling implementation (verbose mode)
-- ✅ Type hints အသုံးပြုမှု (verbose mode)
-- ✅ Function docstrings (verbose mode)
-- ✅ SDK reference links (verbose mode)
+- ✅ လိုအပ်သော import များ ပါဝင်မှု
+- ✅ အမှားကိုင်တွယ်မှု အကောင်အထည်ဖော်ထားမှု (verbose mode)
+- ✅ Type hint များ အသုံးပြုမှု (verbose mode)
+- ✅ Function docstring များ (verbose mode)
+- ✅ SDK ကို ကိုးကားထားသော လင့်ခ်များ (verbose mode)
 
-### Environment Variables
-- `SKIP_IMPORT_CHECK=1` - Import validation ကို skip လုပ်ပါ
-- `SKIP_SYNTAX_CHECK=1` - Syntax validation ကို skip လုပ်ပါ
+### ပတ်ဝန်းကျင် ကိန်းရှင်များ
+- `SKIP_IMPORT_CHECK=1` - import အတည်ပြုစစ်ဆေးမှုကို ကျော်ရန်
+- `SKIP_SYNTAX_CHECK=1` - syntax အတည်ပြုစစ်ဆေးမှုကို ကျော်ရန်
 
-### Exit Codes
-- `0` - Sample အားလုံး pass ဖြစ်
-- `1` - Sample တစ်ခုခု fail ဖြစ်
+### ထွက်ကုဒ်များ
+- `0` - နမူနာအားလုံး အတည်ပြုစစ်ဆေးမှု အောင်မြင်သည်
+- `1` - နမူနာတစ်ခု သို့မဟုတ် တစ်ခုထက်ပို၍ မအောင်မြင်ပါ
 
-## 3. Sample Test Runner
+## ၃။ နမူနာ စမ်းသပ်မှု လုပ်ဆောင်သည့်ကိရိယာ
 
-`test_samples.py` က sample တွေကို smoke tests run လုပ်ပြီး error မရှိဘဲ execute လုပ်နိုင်မှုကို verify လုပ်ပါတယ်။
+`test_samples.py` အမှားမရှိဘဲ လုပ်ဆောင်နိုင်ကြောင်း အတည်ပြုရန် နမူနာအားလုံးတွင် smoke test များ လုပ်ဆောင်သည်။
 
-### အသုံးပြုနည်း
+### အသုံးပြုပုံ
 ```bash
 # Test all samples
 python scripts/test_samples.py
@@ -141,65 +141,67 @@ python scripts/test_samples.py --verbose
 ```
 
 ### လိုအပ်ချက်များ
-- Foundry Local service run နေ: `foundry service start`
-- Models load လုပ်ထား: `foundry model run phi-4-mini`
-- Dependencies install လုပ်ထား: `pip install -r requirements.txt`
+- Foundry Local service လုပ်ဆောင်နေခြင်း: `foundry server start`
+- မော်ဒယ်များ load လုပ်ထားခြင်း: `foundry run phi-4-mini`
+- Dependencies များ ထည့်သွင်းထားခြင်း: `pip install -r requirements.txt`
 
-### စစ်ဆေးတာတွေ
-- ✅ Sample က runtime errors မရှိဘဲ execute လုပ်နိုင်မှု
-- ✅ လိုအပ်တဲ့ output ထုတ်ပေးမှု
-- ✅ Fail ဖြစ်ရင် error handling မှန်ကန်မှု
-- ✅ Performance (execution time)
+### စမ်းသပ်သည့်အရာများ
+- ✅ နမူနာကို runtime အမှားမရှိဘဲ လုပ်ဆောင်နိုင်ခြင်း
+- ✅ လိုအပ်သော output ကို ထုတ်ပေးခြင်း
+- ✅ မအောင်မြင်သည့်အခါ သင့်လျော်စွာ အမှားကိုင်တွယ်ခြင်း
+- ✅ စွမ်းဆောင်ရည် (လုပ်ဆောင်ချိန်)
 
-### Environment Variables
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Test အတွက် အသုံးပြုမယ့် model
-- `TEST_TIMEOUT=30` - Sample တစ်ခုစီအတွက် timeout (seconds)
+### ပတ်ဝန်းကျင် ကိန်းရှင်များ
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - စမ်းသပ်ရာတွင် အသုံးပြုမည့် မော်ဒယ်
+- `TEST_TIMEOUT=30` - နမူနာတစ်ခုချင်းစီအတွက် အချိန်ကန့်သတ်ချက်၊ စက္ကန့်ဖြင့်
 
-### မျှော်လင့်ရတဲ့ Failures
-Optional dependencies မရှိရင် test တစ်ချို့ fail ဖြစ်နိုင်ပါတယ် (ဥပမာ `ragas`, `sentence-transformers`)။ Install လုပ်ရန်:
+### မျှော်မှန်းထားသော မအောင်မြင်မှုများ
+ရွေးချယ်နိုင်သော dependencies များ ထည့်သွင်းမထားပါက အချို့စမ်းသပ်မှုများ မအောင်မြင်နိုင်သည် (ဥပမာ၊ `ragas`, `sentence-transformers`)။ ဤ command ဖြင့် ထည့်သွင်းပါ:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Exit Codes
-- `0` - Test အားလုံး pass ဖြစ်
-- `1` - Test တစ်ခုခု fail ဖြစ်
+### ထွက်ကုဒ်များ
+- `0` - စမ်းသပ်မှုအားလုံး အောင်မြင်သည်
+- `1` - စမ်းသပ်မှုတစ်ခု သို့မဟုတ် တစ်ခုထက်ပို၍ မအောင်မြင်ပါ
 
-## 4. Benchmark Markdown Exporter
+## ၄။ Benchmark Markdown ထုတ်ပေးသည့်ကိရိယာ
 
 Script: `export_benchmark_markdown.py`
 
-Models set တစ်ခုအတွက် reproducible performance table ကို generate လုပ်ပေးပါတယ်။
+မော်ဒယ်အစုတစ်ခုအတွက် ပြန်လည်ထုတ်လုပ်နိုင်သော စွမ်းဆောင်ရည်ဇယားတစ်ခုကို ဖန်တီးသည်။
 
-### အသုံးပြုနည်း
+### အသုံးပြုပုံ
 ```powershell
 python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-### Outputs
+### ထုတ်ပေးသည့်အရာများ
 | ဖိုင် | ဖော်ပြချက် |
-|------|------------|
-| `benchmark_report.md` | Markdown table (avg, p95, tokens/sec, optional first token) |
-| `benchmark_report.json` | Raw metrics array (diffing & history အတွက်) |
+|------|-------------|
+| `benchmark_report.md` | Markdown ဇယား (ပျမ်းမျှ၊ p95၊ tokens/စက္ကန့်၊ ပထမ token အချိန်ကို ရွေးချယ်နိုင်သည်) |
+| `benchmark_report.json` | နှိုင်းယှဉ်ခြင်းနှင့် မှတ်တမ်းအတွက် raw metrics array |
 
-### Options
-| Flag | ဖော်ပြချက် | Default |
-|------|------------|---------|
-| `--models` | Comma-separated model aliases | (required) |
-| `--prompt` | Prompt used each round | (required) |
-| `--rounds` | Rounds per model | 3 |
-| `--output` | Markdown output file | `benchmark_report.md` |
-| `--json` | JSON output file | `benchmark_report.json` |
-| `--fail-on-empty` | Benchmarks အားလုံး fail ဖြစ်ရင် Non-zero exit | off |
+### ရွေးချယ်စရာများ
+| Flag | ဖော်ပြချက် | မူလတန်ဖိုး |
+|------|-------------|---------|
+| `--models` | ကော်မာဖြင့် ခွဲထားသော မော်ဒယ်အမည်ပြောင်များ | (မဖြစ်မနေ) |
+| `--prompt` | တစ်ကြိမ်စီတွင် အသုံးပြုသော prompt | (မဖြစ်မနေ) |
+| `--rounds` | မော်ဒယ်တစ်ခုလျှင် အကြိမ်ရေ | 3 |
+| `--output` | Markdown output ဖိုင် | `benchmark_report.md` |
+| `--json` | JSON output ဖိုင် | `benchmark_report.json` |
+| `--fail-on-empty` | benchmark အားလုံး မအောင်မြင်ပါက သုညမဟုတ်သော exit code ထုတ်ပေးခြင်း | ပိတ်ထားသည် |
 
-Environment variable `BENCH_STREAM=1` က first token latency measurement ကိုထည့်ပေးပါတယ်။
+ပတ်ဝန်းကျင် ကိန်းရှင် `BENCH_STREAM=1` ပထမ token latency တိုင်းတာမှုကို ထည့်သွင်းပေးသည်။
 
-### မှတ်ချက်များ
-- `workshop_utils` ကို အသုံးပြုပြီး model bootstrap & caching ကို consistency ရှိအောင်လုပ်ပါတယ်။
-- အခြား working directory မှ run လုပ်ရင် `workshop_utils` ကို ရှာဖွေဖို့ path fallbacks တွေကို script က လုပ်ပါလိမ့်မယ်။
-- GPU comparison အတွက်: တစ်ခါ run လုပ်ပြီး CLI config မှာ acceleration ကို enable လုပ်ပါ၊ ပြန် run လုပ်ပြီး JSON ကို diff လုပ်ပါ။
+### မှတ်စုများ
+- ပြန်လည်အသုံးပြုသည် `workshop_utils` မော်ဒယ်များကို တစ်သမတ်တည်း bootstrap လုပ်ရန်နှင့် caching အတွက်။
+- အခြား working directory မှ လုပ်ဆောင်ပါက၊ ရှာဖွေရန် script သည် path fallback များကို အသုံးပြုရန် ကြိုးစားသည် `workshop_utils`.
+- GPU နှိုင်းယှဉ်မှုအတွက် တစ်ကြိမ်လုပ်ဆောင်ပါ၊ CLI config မှတစ်ဆင့် acceleration ကို ဖွင့်ပါ၊ ထပ်မံလုပ်ဆောင်ပြီး JSON ကို diff လုပ်ပါ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

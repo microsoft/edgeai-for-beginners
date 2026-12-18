@@ -1,778 +1,713 @@
-# EdgeAI algajatele: õpiteed ja õppeplaan
+# EdgeAI algajatele: õpiteed ja õppekava
 
-### Koondatud õpitee (1 nädal)
+Kursus sisaldab sissejuhatust ja mooduleid 01–08. Kasuta allpool toodud õpiteid, et
+valida eesmärkidega sobiv järjestus, seejärel vali seotud harjutused ja
+näidised.
 
-| Päev | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Päev 0 | Moodul 0: Sissejuhatus EdgeAI-sse | 1-2 tundi |
-| Päev 1 | Moodul 1: EdgeAI põhialused | 3 tundi |
-| Päev 2 | Moodul 2: SLM alused | 3 tundi |
-| Päev 3 | Moodul 3: SLM kasutuselevõtt | 2 tundi |
-| Päev 4-5 | Moodul 4: Mudeli optimeerimine (6 raamistikku) | 4 tundi |
-| Päev 6 | Moodul 5: SLMOps | 3 tundi |
-| Päev 7 | Moodul 6-7: AI agentid ja arendustööriistad | 4 tundi |
-| Päev 8 | Moodul 8: Foundry Local tööriistakomplekt (kaasaegne rakendus) | 1 tund |
-
-### Koondatud õpitee (2 nädalat)
-
-| Päev | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Päev 1-2 | Moodul 1: EdgeAI põhialused | 3 tundi |
-| Päev 3-4 | Moodul 2: SLM alused | 3 tundi |
-| Päev 5-6 | Moodul 3: SLM kasutuselevõtt | 2 tundi |
-| Päev 7-8 | Moodul 4: Mudeli optimeerimine | 4 tundi |
-| Päev 9-10 | Moodul 5: SLMOps | 3 tundi |
-| Päev 11-12 | Moodul 6: AI agentid | 2 tundi |
-| Päev 13-14 | Moodul 7: Arendustööriistad | 3 tundi |
-
-### Osaline õpe (4 nädalat)
-
-| Nädal | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Nädal 1 | Moodul 1-2: Põhitõed ja SLM alused | 6 tundi |
-| Nädal 2 | Moodul 3-4: Kasutuselevõtt ja optimeerimine | 6 tundi |
-| Nädal 3 | Moodul 5-6: SLMOps ja AI agentid | 5 tundi |
-| Nädal 4 | Moodul 7: Arendustööriistad ja integratsioon | 3 tundi |
-
-| Päev | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Päev 0 | Moodul 0: Sissejuhatus EdgeAI-sse | 1-2 tundi |
-| Päev 1-2 | Moodul 1: EdgeAI põhialused | 3 tundi |
-| Päev 3-4 | Moodul 2: SLM alused | 3 tundi |
-| Päev 5-6 | Moodul 3: SLM kasutuselevõtt | 2 tundi |
-| Päev 7-8 | Moodul 4: Mudeli optimeerimine | 4 tundi |
-| Päev 9-10 | Moodul 5: SLMOps | 3 tundi |
-| Päev 11-12 | Moodul 6: SLM agentuursed süsteemid | 2 tundi |
-| Päev 13-14 | Moodul 7: EdgeAI rakenduse näited | 2 tundi |
-
-| Moodul | Valmistõuskuupäev | Kulutatud tunnid | Peamised õppetükid |
-|--------|----------------|-------------|--------------|
-| Moodul 0: Sissejuhatus EdgeAI-sse | | | |
-| Moodul 1: EdgeAI põhialused | | | |
-| Moodul 2: SLM alused | | | |
-| Moodul 3: SLM kasutuselevõtt | | | |
-| Moodul 4: Mudeli optimeerimine (6 raamistikku) | | | |
-| Moodul 5: SLMOps | | | |
-| Moodul 6: SLM agentuursed süsteemid | | | |
-| Moodul 7: EdgeAI rakenduse näited | | | |
-| Praktilised ülesanded | | | |
-| Mini-projekt | | | |
-
-### Osaline õpe (4 nädalat)
-
-| Nädal | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Nädal 1 | Moodul 1-2: Põhitõed ja SLM alused | 6 tundi |
-| Nädal 2 | Moodul 3-4: Kasutuselevõtt ja optimeerimine | 6 tundi |
-| Nädal 3 | Moodul 5-6: SLMOps ja AI agentid | 5 tundi |
-| Nädal 4 | Moodul 7: Arendustööriistad ja integratsioon | 3 tundi |
+Repositoorium ei määra üht kontrollitud kogukestust. Moodulis 08 on loetletud
+jaotiste hinnangulised ajad, kuid mõnes jaotises kasutatakse samu näidiseid uuesti. Käsitle neid
+hinnanguid juhisena iga jaotise kohta, mitte ainulaadse, algusest lõpuni läbitava
+kursuse läbimiseks vajaliku ajana.
 
 ## Sissejuhatus
 
-Tere tulemast EdgeAI algajate õpi juhendisse! See dokument on loodud selleks, et aidata sul kursuse materjale tõhusalt läbi töötada ja maksimeerida oma õpikogemust. See pakub struktureeritud õpiteid, soovitatud õppegraafikuid, võtmekontseptsioonide kokkuvõtteid ning täiendavaid ressursse Edge AI tehnoloogiate parema mõistmise jaoks.
+Tere tulemast EdgeAI algajate õppejuhendisse! See dokument aitab sul kursuse materjalides tõhusalt orienteeruda ja õppimiskogemusest maksimumi võtta. See sisaldab struktureeritud õpiteid, soovituslikke õppekavasid, peamiste mõistete kokkuvõtteid ja täiendavaid materjale, mis aitavad sul Edge AI tehnoloogiatest paremini aru saada.
 
-See on kompaktne 20-tunnine kursus, mis annab olulisi teadmisi EdgeAI-st ajasäästlikus formaadis, sobides ideaalselt hõivatud spetsialistidele ja tudengitele, kes soovivad kiiresti omandada praktilisi oskusi selles kasvavas valdkonnas.
+Kasuta seda juhendit õpingute kavandamiseks, mitte kindla kestusega kursusena. Vajalik
+aeg sõltub sellest, millised moodulid, valikulised näidised ja harjutused sa
+läbid.
 
 ## Kursuse ülevaade
 
-Kursus on organiseeritud kaheksasse põhjalikku moodulisse:
+Kursus algab sissejuhatusega, millele järgneb kaheksa moodulit:
 
-0. **Sissejuhatus EdgeAI-sse** - Alus ja konteksti määratlemine tööstuslike rakenduste ja õpieesmärkidega
-1. **EdgeAI põhialused ja transformatsioon** - Põhikonceptide ja tehnoloogilise muutuse mõistmine
-2. **Väikeste keelemudelite alused** - Erinevate SLM perede ja nende arhitektuuride uurimine
-3. **Väikeste keelemudelite kasutuselevõtt** - Praktiliste rakendusstrateegiate elluviimine
-4. **Mudeli formaadi teisendus ja kvantimine** - Täiustatud optimeerimine 6 raamistikuga, sh OpenVINO
-5. **SLMOps - Väikeste keelemudelite operatsioonid** - Tootmistsükli haldamine ja kasutuselevõtt
-6. **SLM agentuursed süsteemid** - AI agentide, funktsioonikõnede ja mudelikonteksti protokolli käsitlemine
-7. **EdgeAI rakendusnäited** - AI tööriistakomplekt, Windowsi arendus ja platvormipõhised lahendused
-8. **Microsoft Foundry Local – Täielik arendustööriistakomplekt** - Kohalik areng hübriidpilve Azure integratsiooniga (Moodul 08)
+0. **EdgeAI sissejuhatus** - Alused ja konteksti loomine, valdkonna rakendused ning õpieesmärgid
+1. **EdgeAI alused ja ümberkujundamine** - Põhimõistete ja tehnoloogilise ülemineku mõistmine
+2. **Väikeste keelemudelite alused** - Tutvumine eri SLM-perekondade ja nende arhitektuuridega
+3. **Väikeste keelemudelite juurutamine** - Praktiliste juurutusstrateegiate rakendamine
+4. **Mudelivormingu teisendamine ja kvantimine** - Täiustatud optimeerimine kuue raamistikuga, sealhulgas OpenVINO
+5. **SLMOps – väikeste keelemudelite haldus** - Tootmistsükli haldamine ja juurutamine
+6. **SLM-agentpõhised süsteemid** - Tehisintellekti agendid, funktsioonikutse ja Model Context Protocol
+7. **EdgeAI rakendusnäited** - AI Toolkit, Windowsi arendus ja platvormipõhised teostused
+8. **Microsoft Foundry Local – terviklik arendaja tööriistakomplekt** - Kohalik arendus hübriidse Azure’i integratsiooniga (Moodul 08)
 
-## Kuidas seda õpijuhti kasutada
+## Kuidas seda õppejuhendit kasutada
 
-- **Järkjärguline õppimine**: Järgi mooduleid saatekooskõlastatud õpikogemuse jaoks
-- **Teadmuspunktide kontroll**: Kasuta enesehindamise küsimusi pärast iga sektsiooni
-- **Praktiline harjutamine**: Täida soovitatud ülesanded teoreetiliste kontseptsioonide kinnistamiseks
-- **Täiendavad ressursid**: Uuri täiendavaid materjale teemadel, mis sind enim huvitavad
+- **Järkjärguline õppimine**: Kõige sidusama õpikogemuse saamiseks läbi moodulid järjest
+- **Teadmiste kontrollpunktid**: Kasuta pärast iga jaotist enesehindamise küsimusi
+- **Praktiline harjutamine**: Teoreetiliste mõistete kinnistamiseks tee soovitatud harjutused
+- **Täiendavad materjalid**: Tutvu lisamaterjalidega teemadel, mis sind kõige rohkem huvitavad
 
-## Õppeplaani soovitused
+## Soovitused õppekava koostamiseks
 
-### Koondatud õpitee (1 nädal)
+### Intensiivne õpitee
 
-| Päev | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Päev 0 | Moodul 0: Sissejuhatus EdgeAI-sse | 1-2 tundi |
-| Päev 1-2 | Moodul 1: EdgeAI põhialused | 6 tundi |
-| Päev 3-4 | Moodul 2: SLM alused | 8 tundi |
-| Päev 5 | Moodul 3: SLM kasutuselevõtt | 3 tundi |
-| Päev 6 | Moodul 8: Foundry Local tööriistakomplekt | 3 tundi |
+Läbi sissejuhatus ja moodulid 01–08 järjest. Keskendu iga mooduli
+õpieesmärkidele, seejärel vali oma
+kogemuse ja olemasoleva keskkonnaga sobivad harjutused.
 
-### Osaline õpe (3 nädalat)
+### Osakoormusega õpitee
 
-| Nädal | Fookus | Eeldatav aeg |
-|------|-------|------------------|
-| Nädal 1 | Moodul 0: Sissejuhatus + Moodul 1: EdgeAI põhialused | 7-9 tundi |
-| Nädal 2 | Moodul 2: SLM alused | 7-8 tundi |
-| Nädal 3 | Moodul 3: SLM kasutuselevõtt (3 tundi) + Moodul 8: Foundry Local tööriistakomplekt (2-3 tundi) | 5-6 tundi |
+| Õppeplokk | Fookus |
+|-------------|-------|
+| 1 | Moodulid 01–02: Edge AI alused ja SLM-mudeliperekonnad |
+| 2 | Moodulid 03–04: kohalik ja pilvepõhine juurutamine ning mudelite optimeerimine |
+| 3 | Moodulid 05–07: SLMOps, tehisintellekti agendid ja platvormide rakendamine |
+| 4 | Moodul 08: Foundry Locali näidised ja valikulised edasijõudnute teemad |
 
-## Moodul 0: Sissejuhatus EdgeAI-sse
+## Moodul 0: EdgeAI sissejuhatus
 
-### Olulised õpieesmärgid
+### Peamised õpieesmärgid
 
-- Mõista, mis on Edge AI ja miks see tänapäeva tehnoloogiamaastikul oluline on
-- Tuvastada peamised tööstusharud, mida Edge AI on muutnud, ja nende spetsiifilised kasutusjuhtumid
-- Mõista väikeste keelemudelite (SLM) eeliseid servarakkendustes
-- Määratleda selged õppeootused ja tulemused kogu kursuse peale
-- Tunda ära karjäärivõimalused ja oskustenõuded Edge AI valdkonnas
+- Mõista, mis on Edge AI ja miks see on tänapäeva tehnoloogiamaastikul oluline
+- Tuvasta peamised valdkonnad, mida Edge AI muudab, ja nende konkreetsed kasutusjuhtumid
+- Mõista väikeste keelemudelite eeliseid (SLM-id) servas juurutamisel
+- Sea kogu kursuse jaoks selged õpieesmärgid ja oodatavad tulemused
+- Tunne Edge AI valdkonna karjäärivõimalusi ja oskuste nõudeid
 
-### Õppe peamised fookusvaldkonnad
+### Õppe fookusvaldkonnad
 
-#### Sektsioon 1: Edge AI paradigma ja määratlus
-- **Esmased kontseptsioonid**: 
-  - Edge AI vs traditsiooniline pilvandmetöötlus AI
-  - Riistvara, mudeli optimeerimise ja ärivajaduste kokkupuutepunkt
-  - Reaalajas, privaatsust kaitsev ja kulutõhus AI kasutuselevõtt
+#### Jaotis 1: Edge AI paradigma ja määratlus
+- **Olulised mõisted**: 
+  - Edge AI ja traditsiooniline pilvepõhine tehisintellekti töötlemine
+  - Riistvara, mudelite optimeerimise ja ärivajaduste koondumine
+  - Tehisintellekti reaalajas, privaatsust tagav ja kulutõhus juurutamine
 
-#### Sektsioon 2: Tööstuslikud rakendused
-- **Esmased kontseptsioonid**: 
-  - Tootmine ja tööstus 4.0: Ennetav hooldus ja kvaliteedikontroll
-  - Tervishoid: Diagnostiline pildistamine ja patsiendi jälgimine
-  - Autonoomsed süsteemid: Isetuvi sõidukid ja transport
-  - Nutikad linnad: Liiklussageduse juhtimine ja avalik turvalisus
-  - Tarbija tehnoloogiad: Nutitelefonid, kantavad seadmed ja nutikodud
+#### Jaotis 2: Valdkondlikud rakendused
+- **Olulised mõisted**: 
+  - Tootmine ja tööstus 4.0: ennustav hooldus ja kvaliteedikontroll
+  - Tervishoid: diagnostiline kuvamine ja patsientide jälgimine
+  - Autonoomsed süsteemid: isejuhtivad sõidukid ja transport
+  - Nutikad linnad: liikluskorraldus ja avalik turvalisus
+  - Tarbijatehnoloogia: nutitelefonid, kantavad seadmed ja nutikodud
 
-#### Sektsioon 3: Väikeste keelemudelite alus
-- **Esmased kontseptsioonid**: 
-  - SLM omadused ja jõudluse võrdlus
-  - Parameetrite tõhusus vs võimekuse kompromissid
-  - Serva disainipiirangud ja optimeerimisstrateegiad
+#### Jaotis 3: Väikeste keelemudelite alused
+- **Olulised mõisted**: 
+  - SLM-ide omadused ja jõudluse võrdlus
+  - Parameetritõhususe ja võimekuse kompromissid
+  - Servas juurutamise piirangud ja optimeerimisstrateegiad
 
-#### Sektsioon 4: Õppe raamistik ja karjääritee
-- **Esmased kontseptsioonid**: 
-  - Kursuse struktuur ja järkjärgulise valdamise lähenemine
-  - Tehnilised oskused ja praktilised rakenduseesmärgid
-  - Karjäärivõimalused ja tööstuslikud rakendused
+#### Jaotis 4: Õppimise raamistik ja karjääritee
+- **Olulised mõisted**: 
+  - Kursuse ülesehitus ja järkjärgulise meisterlikkuse saavutamise lähenemine
+  - Tehnilised oskused ja praktilise rakendamise eesmärgid
+  - Karjääri edendamise võimalused ja valdkondlikud rakendused
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Millised on kolm peamist tehnoloogilist suundumust, mis on võimaldanud Edge AI arenemise?
-2. Võrdle Edge AI ja pilvepõhise AI eeliseid ja väljakutseid.
-3. Nimeta kolm tööstusharu, kus Edge AI pakub olulist ärilist väärtust, ja selgita miks.
-4. Kuidas teevad väiksed keelemudelid Edge AI praktiliseks reaalses kasutuses?
-5. Milliseid olulisi tehnilisi oskusi sa selle kursuse jooksul arendad?
-6. Kirjelda nelja etappi, mille kaudu see kursus su õppimist juhendab.
+1. Millised kolm peamist tehnoloogiasuundumust on Edge AI võimalikuks teinud?
+2. Võrdle Edge AI eeliseid ja probleeme pilvepõhise tehisintellektiga.
+3. Nimeta kolm valdkonda, kus Edge AI loob olulist ärilist väärtust, ja selgita, miks.
+4. Kuidas muudavad väikesed keelemudelid Edge AI praktiliseks lahenduseks päriselus juurutamisel?
+5. Milliseid olulisi tehnilisi oskusi selle kursuse jooksul omandad?
+6. Kirjelda kursusel kasutatavat neljaetapilist õppimisviisi.
 
 ### Praktilised harjutused
 
-1. **Tööstuse uurimine**: Vali üks tööstuslik rakendus ja otsi reaalseid Edge AI näiteid (30 minutit)
-2. **Mudeli uurimine**: Sirvi Hugging Face'is saadaolevaid väikeseid keelemudeleid ja võrdle nende parameetrite arvu ja võimeid (30 minutit)
-3. **Õppimise planeerimine**: Vaata üle kogu kursuse struktuur ja loo oma isiklik õppeplaan (15 minutit)
+1. **Valdkonna uurimine**: Vali üks valdkondlik rakendus ja uuri Edge AI tegelikku rakendust (30 minutit)
+2. **Mudelitega tutvumine**: Sirvi Hugging Face’is saadaolevaid väikeseid keelemudeleid ning võrdle nende parameetrite arvu ja võimekust (30 minutit)
+3. **Õppimise kavandamine**: Vaata üle kursuse täielik ülesehitus ja koosta endale õppekava (15 minutit)
 
-### Täiendavad materjalid
+### Lisamaterjalid
 
-- [Edge AI turu ülevaade - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
-- [Väikesed keelemudelid - Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Edge AI turu ülevaade – McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [Väikeste keelemudelite ülevaade – Hugging Face](https://huggingface.co/blog/small-language-models)
 - [Edge Computing Foundation](https://www.edgecomputing.org/)
 
-## Moodul 1: EdgeAI põhialused ja transformatsioon
+## Moodul 1: EdgeAI alused ja ümberkujundamine
 
-### Olulised õpieesmärgid
+### Peamised õpieesmärgid
 
-- Mõista pilvepõhise ja servapõhise AI erinevusi
-- Õpi võimsaid optimeerimistehnikaid piiratud ressurssidega keskkondades
-- Analüüsi reaalse maailma EdgeAI tehnoloogiate rakendusi
-- Loo EdgeAI projektide arenduskeskkond
+- Mõista pilvepõhise ja servapõhise tehisintellekti erinevusi
+- Omanda piiratud ressurssidega keskkondade peamised optimeerimistehnikad
+- Analüüsi EdgeAI tehnoloogiate tegelikke rakendusi
+- Seadista EdgeAI projektide arenduskeskkond
 
-### Õppe fookusalad
+### Õppe fookusvaldkonnad
 
-#### Sektsioon 1: EdgeAI põhialused
-- **Esmased kontseptsioonid**: 
-  - Serva vs pilvandmetöötluse paradigma
-  - Mudeli kvantimise tehnikaid
-  - Riistvara kiirendamise valikud (NPU-d, GPU-d, CPU-d)
+#### Jaotis 1: EdgeAI alused
+- **Olulised mõisted**: 
+  - Serv- ja pilvandmetöötluse paradigmad
+  - Mudelite kvantimistehnikad
+  - Riistvaralise kiirenduse võimalused (NPU-d, GPU-d, CPU-d)
   - Privaatsuse ja turvalisuse eelised
 
-- **Täiendavad materjalid**:
-  - [TensorFlow Lite dokumentatsioon](https://www.tensorflow.org/lite)
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
-  - [Edge Impulse dokumentatsioon](https://docs.edgeimpulse.com)
+- **Lisamaterjalid**:
+  - [TensorFlow Lite’i dokumentatsioon](https://www.tensorflow.org/lite)
+  - [ONNX Runtime’i GitHub](https://github.com/microsoft/onnxruntime)
+  - [Edge Impulse’i dokumentatsioon](https://docs.edgeimpulse.com)
 
-#### Sektsioon 2: Reaalse maailma juhtumiuuringud
-- **Esmased kontseptsioonid**: 
-  - Microsoft Phi ja Mu mudeliekosüsteemid
-  - Praktilised rakendused erinevates tööstusharudes
-  - Kasutuselevõtu kaalutlused
+#### Jaotis 2: Tegeliku elu juhtumiuuringud
+- **Olulised mõisted**: 
+  - Microsoft Phi ja Mu mudelite ökosüsteem
+  - Praktilised rakendused eri valdkondades
+  - Juurutamisega seotud kaalutlused
 
-#### Sektsioon 3: Praktiline rakendamisjuhend
-- **Esmased kontseptsioonid**: 
+#### Jaotis 3: Praktilise rakendamise juhend
+- **Olulised mõisted**: 
   - Arenduskeskkonna seadistamine
-  - Kvantimise ja optimeerimise tööriistad
+  - Kvantimis- ja optimeerimistööriistad
   - EdgeAI rakenduste hindamismeetodid
 
-#### Sektsioon 4: Edge kasutuselevõtu riistvara
-- **Esmased kontseptsioonid**: 
-  - Riistplatvormide võrdlus
-  - Optimeerimisstrateegiad konkreetsete riistvarade jaoks
-  - Kasutuselevõtu kaalutlused
+#### Jaotis 4: Servajuurutuse riistvara
+- **Olulised mõisted**: 
+  - Riistvaraplatvormide võrdlus
+  - Konkreetse riistvara optimeerimisstrateegiad
+  - Juurutamisega seotud kaalutlused
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Võrdle pilvepõhiseid ja servapõhiseid AI lahendusi.
-2. Selgita kolme peamist tehnikat mudelite optimeerimiseks servakasutuseks.
-3. Millised on peamised eelised AI mudelite kohapealseks jooksutamiseks?
+1. Võrdle pilvepõhist ja servapõhist tehisintellekti ning too välja nende erinevused.
+2. Selgita kolme peamist tehnikat mudelite servas juurutamiseks optimeerimisel.
+3. Millised on tehisintellekti mudelite servas käitamise peamised eelised?
 4. Kirjelda mudeli kvantimise protsessi ja selle mõju jõudlusele.
-5. Selgita, kuidas erinevad riistvarakiirendid (NPU-d, GPU-d, CPU-d) mõjutavad EdgeAI kasutuselevõttu.
+5. Selgita, kuidas erinevad riistvarakiirendid (NPU-d, GPU-d, CPU-d) mõjutavad EdgeAI juurutamist.
 
 ### Praktilised harjutused
 
-1. **Kiire keskkonna seadistus**: Konfigureeri minimaalne arenduskeskkond vajalike pakettidega (30 minutit)
-2. **Mudeli uurimine**: Laadi alla ja analüüsi eelkoolitatud väikest keelemudelit (1 tund)
-3. **Põhiline kvantimine**: Proovi lihtsat kvantimist väikese mudeli peal (1 tund)
+1. **Kiire keskkonna seadistamine**: Seadista minimaalne arenduskeskkond vajalike pakettidega (30 minutit)
+2. **Mudelitega tutvumine**: Laadi alla eeltreenitud väike keelemudel ja tutvu sellega (1 tund)
+3. **Põhiline kvantimine**: Proovi väikese mudeli lihtsat kvantimist (1 tund)
 
 ## Moodul 2: Väikeste keelemudelite alused
 
-### Olulised õpieesmärgid
+### Peamised õpieesmärgid
 
-- Mõista erinevate SLM perede arhitektuurilisi põhimõtteid
-- Võrdle mudelite võimeid erinevatel parameetrite skaala tasemetel
-- Hinda mudeleid efektiivsuse, võimekuse ja kasutuselevõtu nõuete põhjal
-- Tuvasta sobivad kasutusjuhtumid erinevate mudelite perekondade jaoks
+- Mõista eri SLM-perekondade arhitektuuripõhimõtteid
+- Võrdle mudelite võimekust eri parameetriskaaladel
+- Hinda mudeleid tõhususe, võimekuse ja juurutusnõuete alusel
+- Tunne eri mudeliperekondade sobivaid kasutusjuhtumeid
 
-### Õppe fookusalad
+### Õppe fookusvaldkonnad
 
-#### Sektsioon 1: Microsoft Phi mudeliperekond
-- **Esmased kontseptsioonid**: 
+#### Jaotis 1: Microsoft Phi mudeliperekond
+- **Olulised mõisted**: 
   - Disainifilosoofia areng
-  - Efektiivsusele keskenduv arhitektuur
-  - Spetsialiseeritud võimed
+  - Tõhususele keskenduv arhitektuur
+  - Spetsialiseeritud võimekused
 
-#### Sektsioon 2: Qwen perekond
-- **Esmased kontseptsioonid**: 
-  - Avatud lähtekoodi panused
-  - Skaalautuvad kasutuselevõtu võimalused
-  - Täiustatud põhjendusarhitektuur
+#### Jaotis 2: Qweni mudeliperekond
+- **Olulised mõisted**: 
+  - Avatud lähtekoodiga panused
+  - Skaleeritavad juurutusvõimalused
+  - Täiustatud arutlusarhitektuur
 
-#### Sektsioon 3: Gemma perekond
-- **Esmased kontseptsioonid**: 
-  - Uurimustöö juhitud innovatsioon
-  - Multimodaalsed võimed
-  - Mobiilne optimeerimine
+#### Jaotis 3: Gemma mudeliperekond
+- **Olulised mõisted**: 
+  - Teaduspõhine innovatsioon
+  - Multimodaalsed võimekused
+  - Optimeerimine mobiilseadmetele
 
-#### Sektsioon 4: BitNET perekond
-- **Esmased kontseptsioonid**: 
-  - 1-bit kvantimistehnoloogia
-  - Järelduste optimeerimise raamistik
-  - Jätkusuutlikkuse kaalutlused
+#### Jaotis 4: BitNETi mudeliperekond
+- **Olulised mõisted**: 
+  - 1-bitine kvantimistehnoloogia
+  - Järeldamise optimeerimise raamistik
+  - Jätkusuutlikkusega seotud kaalutlused
 
-#### Sektsioon 5: Microsoft Mu mudel
-- **Esmased kontseptsioonid**: 
+#### Jaotis 5: Microsoft Mu mudel
+- **Olulised mõisted**: 
   - Seadmekeskne arhitektuur
-  - Süsteemi integratsioon Windowsiga
-  - Privaatsust kaitsev toimimine
+  - Süsteemi integreerimine Windowsiga
+  - Privaatsust säilitav töö
 
-#### Sektsioon 6: Phi-Silica
-- **Esmased kontseptsioonid**: 
-  - NPU optimeeritud arhitektuur
-  - Jõudlusmõõdikud
-  - Arendaja integratsioon
+#### Jaotis 6: Phi-Silica
+- **Olulised mõisted**: 
+  - NPU jaoks optimeeritud arhitektuur
+  - Jõudlusnäitajad
+  - Arendajate integratsioon
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Võrdle Phi ja Qwen mudeliperekondade arhitektuurilisi lähenemisi.
-2. Selgita, kuidas BitNET kvantimistehnoloogia erineb tavapärasest kvantimisest.
-3. Millised on Mu mudeli unikaalsed eelised Windowsi integratsiooni jaoks?
-4. Kirjelda, kuidas Phi-Silica kasutab NPU riistvara jõudluse optimeerimiseks.
+1. Võrdle Phi ja Qweni mudeliperekondade arhitektuurseid lähenemisi.
+2. Selgita, mille poolest erineb BitNETi kvantimistehnoloogia traditsioonilisest kvantimisest.
+3. Millised on Mu mudeli ainulaadsed eelised Windowsiga integreerimisel?
+4. Kirjelda, kuidas Phi-Silica kasutab jõudluse optimeerimiseks NPU-riistvara.
+5. Milline mudeliperekond sobiks kõige paremini piiratud ühenduvusega mobiilirakendusele ja miks?
 
-5. Milline mudelifamiljone on piiratud ühenduvusega mobiilirakenduse jaoks kõige sobivam ja miks?
+### Praktilised harjutused
 
-### Praktikumid
+1. **Mudelite võrdlus**: Kahe erineva SLM-mudeli kiire võrdlustest (1 tund)
+2. **Lihtne teksti genereerimine**: Teksti genereerimise lihtne rakendamine väikese mudeliga (1 tund)
+3. **Kiire optimeerimine**: Rakenda üht optimeerimistehnikat järeldamise kiiruse parandamiseks (1 tund)
 
-1. **Mudelite võrdlus**: Kiire võrdlus kahe erineva SLM mudeli vahel (1 tund)
-2. **Lihtne teksti genereerimine**: Teksti genereerimise lihtne rakendus väikese mudeliga (1 tund)
-3. **Kiire optimeerimine**: Rakenda üks optimeerimistehnika inferentsikiiruse parandamiseks (1 tund)
-
-## Moodul 3: Väikeste keelemudelite juurutamine
+## Moodul 3: Väikese keelemudeli juurutamine
 
 ### Peamised õpieesmärgid
 
-- Vali sobivad mudelid juurutamise piirangute põhjal
-- Õpi valitsema optimeerimistehnikaid erinevates juurutamisskenaarumites
-- Rakenda SLM-e nii kohalikus kui pilvekeskkonnas
-- Kujunda tootmiseks valmis konfiguratsioonid EdgeAI rakendustele
+- Vali sobivad mudelid juurutuspiirangute alusel
+- Omanda eri juurutusstsenaariumide optimeerimistehnikad
+- Rakenda SLM-e nii kohalikus kui ka pilvekeskkonnas
+- Kujunda EdgeAI rakenduste jaoks tootmiskõlblikud konfiguratsioonid
 
-### Õppe keskused
+### Õppe fookusvaldkonnad
 
-#### Sektsioon 1: SLM edasijõudnud õppimine
-- **Prioriteetsete kontseptsioonid**: 
+#### Jaotis 1: SLM-ide süvaõpe
+- **Olulised mõisted**: 
   - Parameetrite klassifitseerimise raamistik
   - Täiustatud optimeerimistehnikad
-  - Mudeli hankimise strateegiad
+  - Mudelite hankimise strateegiad
 
-#### Sektsioon 2: Kohalik keskkonna juurutamine
-- **Prioriteetsete kontseptsioonid**: 
-  - Ollama platvormi juurutamine
+#### Jaotis 2: Juurutamine kohalikus keskkonnas
+- **Olulised mõisted**: 
+  - Juurutamine Ollama platvormil
   - Microsoft Foundry kohalikud lahendused
-  - Raamistiku võrdlev analüüs
+  - Raamistike võrdlev analüüs
 
-#### Sektsioon 3: Konteineripõhine pilvejuurutus
-- **Prioriteetsete kontseptsioonid**: 
-  - vLLM kõrge jõudlusega inferents
+#### Jaotis 3: Juurutamine konteineriseeritud pilves
+- **Olulised mõisted**: 
+  - Suure jõudlusega vLLM-i järeldamine
   - Konteinerite orkestreerimine
-  - ONNX Runtime rakendamine
+  - ONNX Runtime’i rakendamine
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Milliseid tegureid tuleks arvestada kohaliku ja pilve juurutamise vahel valides?
-2. Võrdle Ollamat ja Microsoft Foundry Local-i juurutamisvõimalustena.
-3. Kirjelda konteineriseerimise eeliseid SLM juurutamisel.
-4. Millised on olulised jõudlusmõõdikud serval juurutatud SLM-i jälgimiseks?
-5. Kirjelda täielik juurutustöövoog mudeli valimisest tootmiseni.
+1. Milliseid tegureid tuleb arvestada kohaliku ja pilvepõhise juurutamise vahel valides?
+2. Võrdle Ollamat ja Microsoft Foundry Localit juurutusvõimalustena.
+3. Selgita konteineriseerimise eeliseid SLM-i juurutamisel.
+4. Milliseid peamisi jõudlusnäitajaid tuleks servas juurutatud SLM-i puhul jälgida?
+5. Kirjelda kogu juurutuse töövoogu mudeli valikust tootmiskeskkonnas rakendamiseni.
 
-### Praktikumid
+### Praktilised harjutused
 
-1. **Põhiline kohalik juurutamine**: Juuruta lihtne SLM Ollama abil (1 tund)
-2. **Jõudluse kontroll**: Tee kiirtest oma juurutatud mudelile (30 minutit)
-3. **Lihtne integratsioon**: Loo minimaalne rakendus, mis kasutab SLM-i (1 tund)
+1. **Lihtne kohalik juurutamine**: Juuruta lihtne SLM Ollama abil (1 tund)
+2. **Jõudluse kontroll**: Tee juurutatud mudeliga kiire võrdlustest (30 minutit)
+3. **Lihtne integratsioon**: Loo minimaalne rakendus, mis kasutab juurutatud mudelit (1 tund)
 
-## Moodul 4: Mudeli formaadi konverteerimine ja kvantimine
+## Moodul 4: Mudelivormingu teisendamine ja kvantimine
 
 ### Peamised õpieesmärgid
 
-- Oman täpseid kvantimistehnikaid vahemikus 1-bitist kuni 8-bitini
-- Mõista formaadi konverteerimise strateegiaid (GGUF, ONNX)
+- Omanda täiustatud kvantimistehnikad 1-bitisest kuni 8-bitise täpsuseni
+- Mõista vormingute teisendamise strateegiaid (GGUF, ONNX)
 - Rakenda optimeerimist kuues raamistikus (Llama.cpp, Olive, OpenVINO, MLX, töövoogude süntees)
-- Juuruta optimeeritud mudeleid tootmiskeskkondades Intel, Apple ja platvormideüleste riistvarade jaoks
+- Juuruta optimeeritud mudelid tootmiskeskkonna servaseadmetes Intelil, Apple’il ja platvormideülesel riistvaral
 
-### Õppe keskused
+### Õppe fookusvaldkonnad
 
-#### Sektsioon 1: Kvantimise alused
-- **Prioriteetsete kontseptsioonid**: 
-  - Täpsuse klassifikatsiooni raamistik
+#### Jaotis 1: Kvantimise alused
+- **Olulised mõisted**: 
+  - Täpsuse klassifitseerimise raamistik
   - Jõudluse ja täpsuse kompromissid
-  - Mälu jalajälje optimeerimine
+  - Mälumahu optimeerimine
 
-#### Sektsioon 2: Llama.cpp rakendus
-- **Prioriteetsete kontseptsioonid**: 
-  - Platvormideülene juurutus
-  - GGUF formaadi optimeerimine
-  - Riistvara kiirendustehnikad
+#### Jaotis 2: Llama.cpp rakendamine
+- **Olulised mõisted**: 
+  - Platvormideülene juurutamine
+  - GGUF-vormingu optimeerimine
+  - Riistvaralise kiirenduse tehnikad
 
-#### Sektsioon 3: Microsoft Olive Suite
-- **Prioriteetsete kontseptsioonid**: 
+#### Jaotis 3: Microsoft Olive’i komplekt
+- **Olulised mõisted**: 
   - Riistvarateadlik optimeerimine
-  - Ettevõtte taseme juurutamine
-  - Automaatsete optimeerimistöövoogude kasutamine
+  - Ettevõtteklassile sobiv juurutamine
+  - Automatiseeritud optimeerimistöövood
 
-#### Sektsioon 4: OpenVINO tööriistakomplekt
-- **Prioriteetsete kontseptsioonid**: 
-  - Intel riistvara optimeerimine
-  - Närvivõrgu kompressiooniraamistik (NNCF)
-  - Platvormideülene inferentsi juurutus
-  - OpenVINO GenAI LLM juurutamiseks
+#### Jaotis 4: OpenVINO tööriistakomplekt
+- **Olulised mõisted**: 
+  - Inteli riistvara optimeerimine
+  - Närvivõrkude tihendamise raamistik (NNCF)
+  - Platvormideülene järeldamise juurutamine
+  - OpenVINO GenAI LLM-ide juurutamiseks
 
-#### Sektsioon 5: Apple MLX raamistik
-- **Prioriteetsete kontseptsioonid**: 
-  - Apple Silicoon optimeerimine
-  - Ühtne mäluarhitektuur
-  - LoRA peentöötlusvõimalused
+#### Jaotis 5: Apple MLX-i raamistik
+- **Olulised mõisted**: 
+  - Apple Siliconi optimeerimine
+  - Ühtse mälu arhitektuur
+  - LoRA peenhäälestuse võimalused
 
-#### Sektsioon 6: Edge AI arenduse töövoogude süntees
-- **Prioriteetsete kontseptsioonid**: 
-  - Ühtne töövoogude arhitektuur
-  - Raamistiku valiku otsustamispuud
-  - Tootmisvalmiduse valideerimine
-  - Tulevikukindlad strateegiad
+#### Jaotis 6: Edge AI arendustöövoogude süntees
+- **Olulised mõisted**: 
+  - Ühtne töövooarhitektuur
+  - Raamistiku valiku otsustuspuud
+  - Tootmiskõlblikkuse valideerimine
+  - Tulevikukindluse strateegiad
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Võrdle kvantimistehnikaid erinevatel täpsusetasemetel (1-bitist kuni 8-bitini).
-2. Selgita GGUF formaadi eeliseid serval juurutamisel.
-3. Kuidas parandab Microsoft Olive riistvarateadlik optimeerimine juurutuse efektiivsust?
-4. Millised on OpenVINO NNCF mudelikompressiooni peamised eelised?
-5. Kirjelda, kuidas Apple MLX kasutab ühtset mäluarhitektuuri optimeerimiseks.
-6. Kuidas aitab töövoogude süntees optimaalsete optimeerimisraamistike valikul?
+1. Võrdle eri täpsustasemete kvantimisstrateegiaid (1-bitine kuni 8-bitine).
+2. Selgita GGUF-vormingu eeliseid servas juurutamisel.
+3. Kuidas parandab Microsoft Olive’i riistvarateadlik optimeerimine juurutamise tõhusust?
+4. Millised on OpenVINO NNCF-i peamised eelised mudelite tihendamisel?
+5. Kirjelda, kuidas Apple MLX kasutab optimeerimiseks ühtse mälu arhitektuuri.
+6. Kuidas aitab töövoogude süntees valida optimaalseid optimeerimisraamistikke?
 
-### Praktikumid
+### Praktilised harjutused
 
-1. **Mudeli kvantimine**: Rakenda erinevaid kvantimistasemeid mudelile ja võrdle tulemusi (1 tund)
-2. **OpenVINO optimeerimine**: Kasuta NNCF mudeli kokkusurumiseks Intel riistvarale (1 tund)
-3. **Raamistiku võrdlus**: Testi sama mudelit kolmes erinevas optimeerimisraamistikus (1 tund)
-4. **Jõudlusmõõtmised**: Mõõda optimeerimise mõju inferentsikiirusele ja mälukasutusele (1 tund)
+1. **Mudeli kvantimine**: Rakenda mudelile eri kvantimistasemeid ja võrdle tulemusi (1 tund)
+2. **OpenVINO optimeerimine**: Kasuta NNCF-i mudeli tihendamiseks Inteli riistvara jaoks (1 tund)
+3. **Raamistike võrdlus**: Testige sama mudelit kolme erineva optimeerimisraamistikuga (1 tund)
+4. **Jõudluse võrdlus**: Mõõtke optimeerimise mõju järeldamise kiirusele ja mälukasutusele (1 tund)
 
-## Moodul 5: SLMOps - Väikeste keelemudelite operatsioonid
-
-### Peamised õpieesmärgid
-
-- Mõista SLMOps elutsükli juhtimise põhimõtteid
-- Valda distilleerimise ja peentöötluse tehnikaid serval juurutamiseks
-- Rakenda tootmise juurutamise strateegiaid koos monitooringuga
-- Ehita ettevõttetasemel SLM operatsioonide ja hooldamise töövooge
-
-### Õppe keskused
-
-#### Sektsioon 1: Sissejuhatus SLMOps-i
-- **Prioriteetsete kontseptsioonid**: 
-  - SLMOps paradigmade muutus tehisintellekti operatsioonides
-  - Kulu-efektiivsus ja privaatsust esiplaanile seadnud arhitektuur
-  - Strateegiline äri mõju ja konkurentsieelised
-
-#### Sektsioon 2: Mudeli distilleerimine
-- **Prioriteetsete kontseptsioonid**: 
-  - Teadmiste ülekande tehnikaid
-  - Kaheastmeline distilleerimisprotsess
-  - Azure ML distilleerimistöövood
-
-#### Sektsioon 3: Peentöötluse strateegiad
-- **Prioriteetsete kontseptsioonid**: 
-  - Parameetrite tõhus kasutamine peentöötluses (PEFT)
-  - Täiustatud meetodid LoRA ja QLoRA
-  - Mitme adapteri treening ja hüperparameetrite optimeerimine
-
-#### Sektsioon 4: Tootmise juurutamine
-- **Prioriteetsete kontseptsioonid**: 
-  - Mudeli konverteerimine ja kvantimine tootmiseks
-  - Foundry Local juurutuskonfiguratsioon
-  - Jõudluse võrdlus ja kvaliteedi valideerimine
-
-### Enesehindamisküsimused
-
-1. Kuidas erineb SLMOps traditsioonilisest MLOps-ist?
-2. Selgita mudeli distilleerimise eeliseid serval juurutamisel.
-3. Millised on olulised kaalutlused SLM-ide peentöötlusel piiratud ressurssidega keskkondades?
-4. Kirjelda terviklikku tootmise juurutamise töövoogu serva AI rakendustele.
-
-### Praktikumid
-
-1. **Põhiline distilleerimine**: Loo väiksem mudel suuremast õpetajamudelist (1 tund)
-2. **Peentöötluse eksperiment**: Peentöötlus mudelile konkreetseks valdkonnaks (1 tund)
-3. **Juurutuse torujuhe**: Loo põhiline CI/CD torujuhe mudeli juurutamiseks (1 tund)
-
-## Moodul 6: SLM agente süsteemid - AI agendid ja funktsioonikutsed
+## Moodul 5&#58; SLMOps – väikeste keelemudelite operatsioonid
 
 ### Peamised õpieesmärgid
 
-- Ehita intelligentseid AI agente servakeskkondades väikeste keelemudelite abil
-- Rakenda funktsioonikutsed süsteemsete töövoogudega
-- Valda Model Context Protocol (MCP) integratsiooni standardiseeritud tööriistadega suhtlemiseks
-- Loo keerukad agente süsteemid minimaalse inimsekkumisega
+- Mõistke SLMOps&#45;i elutsükli haldamise põhimõtteid
+- Omandage servajuurutuseks teadmiste destilleerimise ja peenhäälestuse tehnikad
+- Rakendage seirega tootmiskeskkonda juurutamise strateegiaid
+- Looge ettevõtte tasemel SLM&#45;i toimingute ja hoolduse töövood
 
-### Õppe keskused
+### Õppimise põhiteemad
 
-#### Sektsioon 1: AI agendid ja SLM alused
-- **Prioriteetsete kontseptsioonid**: 
-  - Agentide klassifikatsiooni raamistik (refleks, mudelipõhised, eesmärgipõhised, õppivad agentid)
-  - SLM ja LLM kompromisside analüüs
-  - Serva spetsiifilised agente disainimustrid
-  - Ressursside optimeerimine agentidele
+#### 1&#46; jaotis&#58; SLMOps&#45;i sissejuhatus
+- **Olulised mõisted**: 
+  - SLMOpsi paradigma muutus tehisintellekti operatsioonides
+  - Kulutõhusus ja privaatsust esikohale seadev arhitektuur
+  - Strateegiline mõju ettevõttele ja konkurentsieelised
 
-#### Sektsioon 2: Funktsioonikutsete rakendamine väikestes keelemudelites
-- **Prioriteetsete kontseptsioonid**: 
-  - Süsteemse töövoo rakendamine (intentsiooni tuvastus, JSON-väljund, väline täitmine)
-  - Platvormispetsiifilised rakendused (Phi-4-mini, valitud Qwen mudelid, Microsoft Foundry Local)
-  - Täiustatud näited (multi-agentide koostöö, dünaamiline tööriistade valik)
-  - Tootmise kaalutlused (kiirusepiirangud, audiitlogimine, turvameetmed)
+#### 2&#46; jaotis&#58; Mudeli destilleerimine
+- **Olulised mõisted**: 
+  - Teadmussiirde tehnikad
+  - Kaheetapilise destilleerimisprotsessi rakendamine
+  - Azure ML&#45;i destilleerimise töövood
 
-#### Sektsioon 3: Model Context Protocol (MCP) integratsioon
-- **Prioriteetsete kontseptsioonid**: 
-  - Protokolli arhitektuur ja kihiline süsteemidisain
-  - Mitme tagasisüsteemi tugi (Ollama arenduseks, vLLM tootmiseks)
-  - Ühendusprotokollid (STDIO ja SSE režiimid)
-  - Reaalmaailma rakendused (veebi automatiseerimine, andmetöötlus, API integratsioon)
+#### 3&#46; jaotis&#58; Peenhäälestuse strateegiad
+- **Olulised mõisted**: 
+  - Parameetritõhus peenhäälestus (PEFT)
+  - LoRA ja QLoRA täiustatud meetodid
+  - Mitme adapteriga treenimine ja hüperparameetrite optimeerimine
 
-### Enesehindamisküsimused
+#### 4&#46; jaotis&#58; Tootmiskeskkonda juurutamine
+- **Olulised mõisted**: 
+  - Mudeli teisendamine ja kvantimine tootmiskeskkonna jaoks
+  - Foundry Locali juurutuse konfigureerimine
+  - Jõudluse võrdlemine ja kvaliteedi valideerimine
 
-1. Millised on peamised arhitektuursed kaalutlused serval AI agentide puhul?
-2. Kuidas parandab funktsioonikutsete kasutamine agente võimekust?
-3. Selgita Model Context Protocol rolli agentide omavahelises suhtluses.
+### Enesehindamise küsimused
 
-### Praktikumid
+1. Mille poolest erineb SLMOps traditsioonilisest MLOps&#45;ist?
+2. Selgitage mudeli destilleerimise eeliseid servajuurutuse jaoks&#46;
+3. Milliseid olulisi asjaolusid tuleb arvestada SLM&#45;ide peenhäälestamisel piiratud ressurssidega keskkonnas?
+4. Kirjeldage serva tehisintellektirakenduse täielikku tootmiskeskkonda juurutamise töövoogu&#46;
 
-1. **Lihtne agent**: Loo põhiline AI agent funktsioonikutsetega (1 tund)
-2. **MCP integratsioon**: Rakenda MCP agentide rakenduses (30 minutit)
+### Praktilised harjutused
 
-## Töötoa: Praktikal põhinev õppekursus
+1. **Algeline destilleerimine**: Looge suuremast õpetajamudelist väiksem mudel (1 tund)
+2. **Peenhäälestuse katse**: Häälestage mudel konkreetse valdkonna jaoks (1 tund)
+3. **Juurutuse töövoog**: Seadistage lihtne CI/CD&#45;töövoog mudeli juurutamiseks (1 tund)
 
-### Peamised õpieesmärgid
-
-- Loo tootmisvalmis AI rakendused Foundry Local SDK ja parimate tavade abil
-- Rakenda põhjalikku veahaldust ja kasutajate tagasiside mustreid
-- Loo RAG töövood kvaliteedi hindamise ja jõudluse jälgimisega
-- Arenda multi-agente süsteeme koordinaatori mustritega
-- Valda intelligentset mudelite marsruutimist ülesandepõhise valiku jaoks
-- Juuruta esmalt kohalikud AI lahendused privaatsust säästvate arhitektuuridega
-
-### Õppe keskused
-
-#### Seanss 01: Alustamine Foundry Localiga
-- **Prioriteetsete kontseptsioonid**:
-  - FoundryLocalManager SDK integratsioon ja automaatne teenuste leidmine
-  - Põhilised ja voogedastuse jututoe rakendused
-  - Veahalduse mustrid ja kasutajate tagasiside
-  - Keskkonnapõhine konfiguratsioon
-
-#### Seanss 02: AI lahenduste loomine RAG-ga
-- **Prioriteetsete kontseptsioonid**:
-  - Mäluvektorite manused sentence-transformersi abil
-  - RAG töövoo rakendamine (otsi → loo)
-  - Kvaliteedi hindamine RAGAS mõõdikute abil
-  - Valikuliste sõltuvuste turvaline importimine
-
-#### Seanss 03: Avatud lähtekoodiga mudelid
-- **Prioriteetsete kontseptsioonid**:
-  - Mitme mudeli võrdlev testimine
-  - Latentsuse ja läbilaskevõime mõõtmised
-  - Ladus degradatsioon ja vea taastumine
-  - Jõudluse võrdlus mudelifamiljade vahel
-
-#### Seanss 04: Tippmudelid
-- **Prioriteetsete kontseptsioonid**:
-  - SLM ja LLM võrdlusmeetodid
-  - Tüübiviited ja põhjalik väljundi vormindus
-  - Mudelipõhine veahaldus
-  - Struktureeritud tulemused analüüsiks
-
-#### Seanss 05: AI-toega agendid
-- **Prioriteetsete kontseptsioonid**:
-  - Multi-agentide orkestreerimine koordinaatori mustriga
-  - Agendi mälu haldamine ja oleku jälgimine
-  - Töövoo vigade haldus ja etappide logimine
-  - Jõudluse jälgimine ja statistika
-
-#### Seanss 06: Mudelid tööriistadena
-- **Prioriteetsete kontseptsioonid**:
-  - Intentsiooni tuvastamine ja mustrite sobitamine
-  - Märksõnapõhised mudelite marsruutimise algoritmid
-  - Mitmeastmelised torujuhtmed (planeeri → käivita → täienda)
-  - Põhjalik funktsioonide dokumentatsioon
-
-### Enesehindamisküsimused
-
-1. Kuidas lihtsustab FoundryLocalManager teenuste haldamist võrreldes käsitsi REST-põhiste võimalustega?
-2. Selgita import-kaitsete tähtsust valikuliste sõltuvuste, nagu sentence-transformers, puhul.
-3. Milliseid strateegiaid kasutatakse mitme mudeli võrdleval testimisel ladusaks degradatsiooniks?
-4. Kuidas koordineerija muster orkestreerib mitut spetsialistagentu?
-5. Kirjelda intelligentse mudelimarsruuti komponente.
-6. Millised on tootmisvalmis veahalduse põhielemendid?
-
-### Praktikumid
-
-1. **Jutuvestleja rakendus**: Rakenda voogedastuse jututugi koos veahaldusega (45 minutit)
-2. **RAG töövoog**: Ehita minimaalne RAG koos kvaliteedi hindamisega (1 tund)
-3. **Mudelite võrdlus**: Võrdle üle 3 mudeli jõudlust (1 tund)
-4. **Mitme agendi süsteem**: Loo koordinaator kahe spetsialistagendiga (1,5 tundi)
-5. **Intelligentne marsruutija**: Ehita ülesandepõhine mudelivalik (1 tund)
-6. **Tootmise juurutus**: Lisa monitooring ja põhjalik veahaldus (45 minutit)
-
-### Ajaplaneerimine
-
-**Kontsentreeritud õppimine (1 nädal)**:
-- 1. päev: Seansid 01-02 (Jutt + RAG) - 3 tundi
-- 2. päev: Seansid 03-04 (Võrdlus + hinnang) - 3 tundi
-- 3. päev: Seansid 05-06 (Agendid + marsruutimine) - 3 tundi
-- 4. päev: Praktikumid ja valideerimine - 2 tundi
-
-**Osaline õpe (2 nädalat)**:
-- 1. nädal: Seansid 01-03 (kokku 6 tundi)
-- 2. nädal: Seansid 04-06 + praktikumid (kokku 5 tundi)
-
-## Moodul 7: EdgeAI rakendamise näited
+## Moodul 6&#58; SLM&#45;agentpõhised süsteemid – tehisintellektiagendid ja funktsioonide kutsumine
 
 ### Peamised õpieesmärgid
 
-- Valda AI tööriistakomplekti Visual Studio Code jaoks kõikehõlmavate EdgeAI arendusprotsesside jaoks
-- Saavuta oskused Windows AI Foundry platvormi ja NPU optimeerimisstrateegiates
-- Rakenda EdgeAI lahendusi mitmel riistvaraplatvormil ja juurutussituatsioonis
-- Ehita tootmisvalmis EdgeAI rakendusi platvormispetsiifiliste optimeerimistega
+- Looge servakeskkondade jaoks väikeste keelemudelite abil intelligentseid tehisintellektiagente
+- Rakendage funktsioonide kutsumise võimalusi struktureeritud töövoogudega
+- Omandage Model Context Protocoli (MCP) integratsioon standardiseeritud tööriistade kasutamiseks
+- Looge keerukaid agentpõhiseid süsteeme minimaalse inimsekkumisega
 
-### Õppe keskused
+### Õppimise põhiteemad
 
-#### Sektsioon 1: AI tööriistakomplekt Visual Studio Code jaoks
-- **Prioriteetsete kontseptsioonid**: 
-  - Kõikehõlmav Edge AI arenduskeskkond VS Code sees
-  - Mudeliallkirjade kataloog ja leidmine servi juurutamiseks
-  - Kohalik testimine, optimeerimine ja agendi arenduse töövood
-  - Jõudluse jälgimine ja hindamine servakeskkondades
+#### 1&#46; jaotis&#58; tehisintellektiagendid ja SLM&#45;i alused
+- **Olulised mõisted**: 
+  - Agentide klassifitseerimise raamistik (refleks&#45;, mudelipõhised, eesmärgipõhised ja õppivad agendid)
+  - SLM&#45;i ja LLM&#45;i kompromisside analüüs
+  - Servakeskkondadele mõeldud agentide kujundusmustrid
+  - Agentide ressursikasutuse optimeerimine
 
-#### Sektsioon 2: Windows EdgeAI arenduse juhend
-- **Prioriteetsete kontseptsioonid**: 
+#### 2&#46; jaotis&#58; funktsioonide kutsumine väikestes keelemudelites
+- **Olulised mõisted**: 
+  - Struktureeritud töövoo rakendamine (kavatsuse tuvastamine, JSON&#45;väljund, väline täitmine)
+  - Platvormipõhised teostused (Phi&#45;4&#45;mini, valitud Qweni mudelid, Microsoft Foundry Local)
+  - Täiustatud näited (mitme agendi koostöö, dünaamiline tööriistade valimine)
+  - Tootmiskeskkonnaga seotud kaalutlused (päringute piiramine, auditilogimine, turvameetmed)
+
+#### 3&#46; jaotis&#58; Model Context Protocol (MCP) integratsioon
+- **Olulised mõisted**: 
+  - Protokolli arhitektuur ja kihiline süsteemikujundus
+  - Mitme taustsüsteemi tugi (Ollama arenduseks, vLLM tootmiseks)
+  - Ühendusprotokollid (STDIO&#45; ja SSE&#45;režiimid)
+  - Praktilised rakendused (veebiautomaatika, andmetöötlus, API&#45;integratsioon)
+
+### Enesehindamise küsimused
+
+1. Milliseid olulisi arhitektuurilisi asjaolusid tuleb serva tehisintellektiagentide puhul arvestada?
+2. Kuidas parandab funktsioonide kutsumine agentide võimekust?
+3. Selgitage Model Context Protocoli rolli agentidevahelises suhtluses&#46;
+
+### Praktilised harjutused
+
+1. **Lihtne agent**: Looge funktsioonide kutsumise võimalusega lihtne tehisintellektiagent (1 tund)
+2. **MCP&#45;integratsioon**: Rakendage MCP agendirakenduses (30 minutit)
+
+## Töötuba&#58; praktiline õppimise teekond
+
+### Peamised õpieesmärgid
+
+- Looge tootmiseks valmis tehisintellektirakendusi, kasutades Foundry Local SDK&#45;d ja parimaid tavasid
+- Rakendage põhjalikku veakäsitlust ja kasutaja tagasiside mustreid
+- Looge kvaliteedi hindamise ja jõudluse seirega RAG&#45;töövooge
+- Arendage koordinaatorimustriga mitme agendiga süsteeme
+- Omandage intelligentne mudelite suunamine ülesandepõhiseks mudelivalikuks
+- Juurutage privaatsust säilitava arhitektuuriga kohalikke tehisintellektilahendusi
+
+### Õppimise põhiteemad
+
+#### 1&#46; sessioon&#58; Foundry Localiga alustamine
+- **Olulised mõisted**:
+  - FoundryLocalManager SDK integreerimine ja automaatne teenuste tuvastamine
+  - Lihtsad ja voogedastusega vestluslahendused
+  - Veakäsitluse mustrid ja kasutaja tagasiside
+  - Keskkonnapõhine konfigureerimine
+
+#### 2&#46; sessioon&#58; tehisintellektilahenduste loomine RAG&#45;iga
+- **Olulised mõisted**:
+  - Mälus hoitavad vektormanused sentence&#45;transformersiga
+  - RAG&#45;töövoo rakendamine (otsing → genereerimine)
+  - Kvaliteedi hindamine RAGAS&#45;i mõõdikutega
+  - Valikuliste sõltuvuste impordiohutus
+
+#### 3&#46; sessioon&#58; avatud lähtekoodiga mudelid
+- **Olulised mõisted**:
+  - Mitme mudeli võrdlusstrateegiad
+  - Latentsuse ja läbilaskevõime mõõtmine
+  - Sujuv töö jätkumine piiratud võimalustega ja tõrgetest taastumine
+  - Jõudluse võrdlus mudeliperede lõikes
+
+#### 4&#46; sessioon&#58; tipptasemel mudelid
+- **Olulised mõisted**:
+  - SLM&#45;i ja LLM&#45;i võrdlemise metoodika
+  - Tüübivihjed ja põhjalik väljundi vormindamine
+  - Iga mudeli veakäsitlus
+  - Analüüsiks struktureeritud tulemused
+
+#### 5&#46; sessioon&#58; tehisintellektil põhinevad agendid
+- **Olulised mõisted**:
+  - Mitme agendi orkestreerimine koordinaatorimustriga
+  - Agentide mälu haldamine ja oleku jälgimine
+  - Töövoo veakäsitlus ja etappide logimine
+  - Jõudluse seire ja statistika
+
+#### 6&#46; sessioon&#58; mudelid tööriistadena
+- **Olulised mõisted**:
+  - Kavatsuse tuvastamine ja mustrite sobitamine
+  - Märksõnapõhised mudelite suunamise algoritmid
+  - Mitmeastmelised töövood (plaani koostamine → täitmine → täiustamine)
+  - Funktsioonide põhjalik dokumentatsioon
+
+### Enesehindamise küsimused
+
+1. Kuidas lihtsustab FoundryLocalManager teenuste haldamist võrreldes käsitsi REST&#45;kutsetega?
+2. Selgitage impordikontrollide olulisust valikuliste sõltuvuste, näiteks sentence&#45;transformersi puhul&#46;
+3. Millised strateegiad tagavad mitme mudeli võrdlemisel sujuva töö jätkumise piiratud võimalustega?
+4. Kuidas orkestreerib koordinaatorimuster mitme spetsialist&#45;agendi tööd?
+5. Kirjeldage intelligentse mudelisuunaja komponente&#46;
+6. Millised on tootmiskeskkonna veakäsitluse põhielemendid?
+
+### Praktilised harjutused
+
+1. **Vestlusrakendus**: Rakendage voogedastusega vestlus ja veakäsitlus (45 minutit)
+2. **RAG&#45;töövoog**: Looge minimaalne RAG&#45;lahendus koos kvaliteedi hindamisega (1 tund)
+3. **Mudelite võrdlus**: Võrrelge jõudluse põhjal vähemalt kolme mudelit (1 tund)
+4. **Mitme agendiga süsteem**: Looge koordinaator kahe spetsialist&#45;agendiga (1,5 tundi)
+5. **Intelligentne suunaja**: Looge ülesandepõhine mudelivalik (1 tund)
+6. **Tootmiskeskkonda juurutamine**: Lisage seire ning põhjalik veakäsitlus (45 minutit)
+
+### Aja jaotus
+
+**Kontsentreeritud õpe (1 nädal)**:
+- 1&#46; päev&#58; sessioonid 01–02 (Vestlus &#43; RAG) &#45; 3 tundi
+- 2&#46; päev&#58; sessioonid 03–04 (Võrdlus &#43; analüüs) &#45; 3 tundi
+- 3&#46; päev&#58; sessioonid 05–06 (Agendid &#43; suunamine) &#45; 3 tundi
+- 4&#46; päev&#58; praktilised harjutused ja valideerimine – 2 tundi
+
+**Osakoormusega õpe (2 nädalat)**:
+- 1&#46; nädal&#58; sessioonid 01–03
+- 2&#46; nädal&#58; sessioonid 04–06 ja valitud harjutused
+
+## Moodul 7&#58; EdgeAI rakenduse näited
+
+### Peamised õpieesmärgid
+
+- Omandage Visual Studio Code’i AI Toolkiti kasutamine EdgeAI arenduse töövoogudes
+- Omandage Windows AI Foundry platvormi ja NPU optimeerimise strateegiad
+- Rakendage EdgeAI&#45;d mitmel riistvaraplatvormil ja eri juurutusolukordades
+- Looge tootmiseks valmis EdgeAI&#45;rakendusi platvormipõhiste optimeeringutega
+
+### Õppimise põhiteemad
+
+#### 1&#46; jaotis&#58; Visual Studio Code’i AI Toolkit
+- **Olulised mõisted**: 
+  - Põhjalik Edge AI arenduskeskkond VS Code’is
+  - Servajuurutuseks mõeldud mudelikataloog ja mudelite leidmine
+  - Kohaliku testimise, optimeerimise ja agentide arendamise töövood
+  - Servakeskkondade jõudluse seire ja hindamine
+
+#### 2&#46; jaotis&#58; Windowsi EdgeAI arendusjuhend
+- **Olulised mõisted**: 
   - Windows AI Foundry platvormi põhjalik ülevaade
-  - Phi Silica API efektiivseks NPU inferentsiks
-  - Arvutinägemise API-d pilditöötluseks ja OCR-iks
-  - Foundry Local CLI kohalikuks arenduseks ja testimiseks
+  - Phi Silica API tõhusaks NPU&#45;järeldamiseks
+  - Arvutinägemise API&#45;d pilditöötluseks ja OCR&#45;iks
+  - Foundry Locali CLI kohalikuks arenduseks ja testimiseks
 
-#### Sektsioon 3: Platvormispetsiifilised rakendused
-- **Prioriteetsete kontseptsioonid**: 
-  - NVIDIA Jetson Orin Nano juurutus (67 TOPS AI jõudlus)
-  - Mobiilirakendused .NET MAUI ja ONNX Runtime GenAI abil
-  - Azure EdgeAI lahendused pilve- ja servahübriidiga
-  - Windows ML optimeerimine universaalse riistvara toega
-  - Foundry Local rakendused privaatsusele keskenduva RAG rakendusega
+#### 3&#46; jaotis&#58; platvormipõhised teostused
+- **Olulised mõisted**: 
+  - Juurutamine platvormile NVIDIA Jetson Orin Nano (67 TOPS&#45;i tehisintellekti jõudlus)
+  - Mobiilirakendused &#46;NET MAUI ja ONNX Runtime GenAI abil
+  - Azure’i EdgeAI&#45;lahendused pilve ja serva hübriidarhitektuuriga
+  - Windows ML&#45;i optimeerimine universaalse riistvaratoega
+  - Foundry Locali rakendused privaatsusele keskenduva RAG&#45;lahendusega
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Kuidas lihtsustab AI tööriistakomplekt EdgeAI arendusprotsessi?
-2. Võrdle juurutamisstrateegiaid erinevatel riistvaraplatvormidel.
+1. Kuidas muudab AI Toolkit EdgeAI arenduse töövoo tõhusamaks?
+2. Võrrelge juurutusstrateegiaid eri riistvaraplatvormidel&#46;
 3. Millised on Windows AI Foundry eelised servaarenduses?
-4. Selgita NPU optimeerimise rolli tänapäeva serva AI rakendustes.
-5. Kuidas kasutab Phi Silica API NPU riistvara jõudluse optimeerimiseks?
-6. Võrdle kohaliku ja pilve juurutuse eeliseid privaatsust tundlike rakenduste jaoks.
+4. Selgitage NPU optimeerimise rolli tänapäevastes serva tehisintellektirakendustes&#46;
+5. Kuidas kasutab Phi Silica API jõudluse optimeerimiseks NPU riistvara?
+6. Võrrelge kohaliku ja pilvepõhise juurutuse eeliseid privaatsustundlike rakenduste puhul&#46;
 
-### Praktikumid
+### Praktilised harjutused
 
-1. **AI tööriistakomplekti seadistamine**: Konfigureeri AI tööriistakomplekt ja optimeeri mudelit (1 tund)
+1. **AI Toolkiti seadistamine**: Konfigureerige AI Toolkit ja optimeerige mudel (1 tund)
+2. **Windows AI Foundry**: Looge Phi Silica API abil lihtne Windowsi tehisintellektirakendus (1 tund)
+3. **Platvormideülene juurutus**: Juurutage sama mudel kahele eri platvormile (1 tund)
+4. **NPU optimeerimine**: Testige NPU jõudlust Windows AI Foundry tööriistadega (30 minutit)
 
-2. **Windows AI Foundry**: Ehita lihtne Windowsi AI rakendus, kasutades Phi Silica API-d (1 tund)
-3. **Platvormideülene juurutamine**: Juuruta sama mudel kahel erineval platvormil (1 tund)
-4. **NPU optimeerimine**: Testi NPU jõudlust Windows AI Foundry tööriistadega (30 minutit)
-
-## Moodul 8: Microsoft Foundry Local – Täielik arendajate tööriistakomplekt (moderniseeritud)
+## Moodul 8&#58; Microsoft Foundry Local – täielik arendustööriistakomplekt (Uuendatud)
 
 ### Peamised õpieesmärgid
 
-- Paigalda ja konfigureeri Foundry Local kaasaegse SDK integreerimisega
-- Rakenda täiustatud mitme agendi süsteemid koordinaatori mustritega
-- Ehita intelligentseid mudeliredelid automaatse ülesandevalikuga
-- Juuruta tootmiseks valmis AI lahendusi tervikliku jälgimisega
-- Integreeru Azure AI Foundryga hübriidjuurutuse stsenaariumide jaoks
-- Masterda kaasaegseid SDK mustreid FoundryLocalManageri ja OpenAI kliendiga
+- Installige ja konfigureerige Foundry Local koos tänapäevase SDK&#45;integratsiooniga
+- Rakendage koordinaatorimustriga täiustatud mitme agendiga süsteeme
+- Looge intelligentseid mudelisuunajaid, mis valivad mudeleid automaatselt ülesande põhjal
+- Juurutage tootmiseks valmis tehisintellektilahendusi põhjaliku seirega
+- Integreerige Azure AI Foundryga hübriidjuurutuse olukordade jaoks
+- Omandage tänapäevased SDK mustrid, kasutades FoundryLocalManagerit ja OpenAI klienti
 
-### Õpiperioodi fookusalad
+### Õppimise põhiteemad
 
-#### Jaotis 1: Kaasaegne paigaldus ja konfiguratsioon
-- **Prioriteetsed mõisted**: 
-  - FoundryLocalManager SDK integratsioon
-  - Automaatne teenuse avastamine ja tervise jälgimine
-  - Keskkonnapõhised konfiguratsioonimustrid
-  - Tootmisjuurutuse kaalutlused
+#### 1&#46; jaotis&#58; tänapäevane installimine ja konfigureerimine
+- **Olulised mõisted**: 
+  - FoundryLocalManager SDK integreerimine
+  - Automaatne teenuste tuvastamine ja seisundi seire
+  - Keskkonnapõhise konfigureerimise mustrid
+  - Tootmiskeskkonda juurutamise kaalutlused
 
-#### Jaotis 2: Täiustatud mitmeagendi süsteemid
-- **Prioriteetsed mõisted**: 
-  - Koordinaatori muster spetsialistagentidega
-  - Päringute, põhjendamise ja täitmise agendi spetsialiseerumine
-  - Tagasisidesilmuste mehhanismid täiustamiseks
-  - Tulemuslikkuse jälgimine ja statistika kogumine
+#### 2&#46; jaotis&#58; täiustatud mitme agendiga süsteemid
+- **Olulised mõisted**: 
+  - Koordinaatorimuster spetsialist&#45;agentidega
+  - Otsingu&#45;, arutlus&#45; ja täitmisagentide spetsialiseerumine
+  - Täiustamise tagasisideahela mehhanismid
+  - Jõudluse seire ja statistika jälgimine
 
-#### Jaotis 3: Intelligentne mudeliredel
-- **Prioriteetsed mõisted**: 
+#### 3&#46; jaotis&#58; intelligentne mudelite suunamine
+- **Olulised mõisted**: 
   - Märksõnapõhised mudelivaliku algoritmid
-  - Mitme mudeli tugi (üldine, põhjendav, kodeeriv, loominguline)
-  - Paindlikkuse tagamiseks keskkonnamuutujate konfiguratsioon
-  - Teenuste seisundi kontroll ja vigade käsitlemine
+  - Mitme mudeli tugi (üldotstarbeline, arutlemine, kood, loominguline)
+  - Paindlikkust võimaldav keskkonnamuutuja seadistus
+  - Teenuste seisundi kontrollimine ja veakäsitlus
 
-#### Jaotis 4: Tootmiseks valmis rakendamine
-- **Prioriteetsed mõisted**: 
-  - Terviklik veakäsitlus ja varumehhanismid
-  - Päringute jälgimine ja jõudluse mõõtmine
-  - Interaktiivsed Jupyteri märkmikud koos võrdlusnäitajatega
-  - Olemasolevate rakendustega integreerimise mustrid
+#### 4&#46; jaotis&#58; tootmiseks valmis teostus
+- **Olulised mõisted**: 
+  - Põhjalik veakäsitlus ja varumehhanismid
+  - Päringute seire ja jõudluse jälgimine
+  - Interaktiivsed Jupyteri märkmike näited koos võrdlustestidega
+  - Integratsioonimustrid olemasolevate rakendustega
 
-### Enesehindamisküsimused
+### Enesehindamise küsimused
 
-1. Kuidas erineb kaasaegne FoundryLocalManageri lähenemine käsitsi REST-kõnedest?
-2. Selgita koordinaatori mustrit ja kuidas see korraldab spetsialistagente.
-3. Kuidas valib intelligentne redel päringu sisu põhjal sobivad mudelid?
-4. Millised on tootmiseks valmis AI agendi süsteemi põhikomponendid?
-5. Kuidas rakendada terviklikku tervise jälgimist Foundry Local teenuste jaoks?
-6. Võrdle moderniseeritud lähenemise ja traditsiooniliste rakendusmustrite eeliseid.
+1. Mille poolest erineb tänapäevane FoundryLocalManageri lähenemine käsitsi REST&#45;kutsetest?
+2. Selgitage koordinaatorimustrit ja seda, kuidas see spetsialist&#45;agentide tööd orkestreerib&#46;
+3. Kuidas valib intelligentne suunaja päringu sisu põhjal sobivad mudelid?
+4. Millised on tootmiseks valmis tehisintellektiagendi süsteemi põhikomponendid?
+5. Kuidas rakendada Foundry Locali teenuste põhjalikku seisundiseiret?
+6. Võrrelge uuendatud lähenemise eeliseid traditsiooniliste teostusmustritega&#46;
 
-### Praktikumid
+### Praktilised harjutused
 
-1. **Kaasaegse SDK seadistamine**: Konfigureeri FoundryLocalManager automaatse teenuse avastamisega (30 minutit)
-2. **Mitmeagendi süsteem**: Käivita täiustatud koordinaator spetsialistagentidega (30 minutit)
-3. **Intelligentne marsruutimine**: Testi mudeliredelit erinevate päringutüüpidega (30 minutit)
-4. **Interaktiivne uurimine**: Kasuta Jupyteri märkmikke täiustatud funktsioonide uurimiseks (45 minutit)
-5. **Tootmisjuurutus**: Rakenda jälgimise ja veakäsitluse mustreid (30 minutit)
-6. **Hübriidintegreerimine**: Konfigureeri Azure AI Foundry varumehhanisme (30 minutit)
+1. **Tänapäevase SDK seadistamine**: Konfigureerige FoundryLocalManager automaatse teenuste tuvastamisega (30 minutit)
+2. **Mitme agendiga süsteem**: Käivitage spetsialist&#45;agentidega täiustatud koordinaator (30 minutit)
+3. **Nutikas suunamine**: Testige mudelisuunajat eri tüüpi päringutega (30 minutit)
+4. **Interaktiivne uurimine**: Tutvuge Jupyteri märkmike abil täiustatud funktsioonidega (45 minutit)
+5. **Tootmiskeskkonda juurutamine**: Rakendage seire ja veakäsitluse mustreid (30 minutit)
+6. **Hübriidintegratsioon**: Konfigureerige Azure AI Foundry varuvariandid (30 minutit)
 
 
-## Aja jaotusjuhend
+## Aja planeerimise juhend
 
-Selleks, et aidata sul maksimaalselt ära kasutada 30-tunnise pikendatud kursuse ajakava (sh töötuba), on siin soovitus, kuidas oma aega jaotada:
+Planeerige aega valitud teemade ja praktiliste ülesannete järgi&#46; Hoidlas ei ole
+kursuse ja töötoa kogukestust kinnitatud&#46;
 
-| Tegevus | Aja jaotus | Kirjeldus |
-|----------|----------------|-------------|
-| Tuummaterjalide lugemine | 12 tundi | Keskendumine iga mooduli olulisematele kontseptsioonidele |
-| Praktikumid | 10 tundi | Oluliste tehnikate praktiline rakendamine (sh töötuba) |
-| Enesehindamine | 3 tundi | Oma arusaamise testimine küsimuste ja refleksiooni kaudu |
-| Mini-projekt | 5 tundi | Teadmiste rakendamine väikese praktilise ülesandena |
+| Tegevus | Soovitatav fookus |
+|----------|-----------------|
+| Põhimaterjalid | Lugege mooduleid, mis vastavad teie õpieesmärkidele&#46; |
+| Praktilised harjutused | Valige harjutused teile kättesaadava käituskeskkonna ja riistvara põhjal&#46; |
+| Enesehindamine | Kontrollige pärast iga jaotist küsimuste abil oma arusaamist&#46; |
+| Miniprojekt | Rakendage üht või mitut kursuse mõistet väikeses praktilises projektis&#46; |
 
-### Peamised fookusalad vastavalt ajapiirangule
+### Valige õppimise maht
 
-**Kui sul on ainult 10 tundi:**
-- Lõpeta moodul 0 (Sissejuhatus) ning moodulid 1, 2 ja 3 (EdgeAI põhikontseptsioonid)
-- Tee vähemalt üks praktikum igas moodulis
-- Keskendu põhikontseptsioonide mõistmisele, mitte rakenduse detailidele
+**Lühikeseks sissejuhatuseks:**
+- Lugege sissejuhatust ja valige moodulite 01–03 põhiteemad&#46;
+- Tehke üks harjutus, mis töötab teile kättesaadavas keskkonnas&#46;
 
-**Kui saad pühendada kogu 20 tundi:**
-- Lõpeta kõik kaheksa moodulit (sh sissejuhatus)
-- Tee iga mooduli olulisemad praktikumid
-- Lõpeta üks mini-projekt moodulist 7
-- Uuri vähemalt 2-3 täiendavat ressurssi
+**Kursuse ülevaate saamiseks:**
+- Tutvuge moodulite 01–08 õpieesmärkidega&#46;
+- Valige oma huvide põhjal praktilised harjutused ja miniprojekt&#46;
 
-**Kui sul on rohkem kui 20 tundi:**
-- Lõpeta kõik moodulid (sh sissejuhatus) koos põhjalike praktikumidega
-- Ehita mitu mini-projekti
-- Uuri täiustatud optimeerimistehnikaid moodulis 4
-- Rakenda tootmisjuurutus moodulist 5
+**Põhjalikumaks harjutamiseks:**
+- Tehke lisaks moodulite õppetundidele valikulised näidisülesanded ja märkmikud&#46;
+- Lisage vajaduse korral töötuba või WorkshopForAgentic materjalid&#46;
 
 ## Olulised ressursid
 
-Need hoolikalt valitud ressursid annavad sulle kõige rohkem väärtust piiratud õppimise aja jooksul:
+Need hoolikalt valitud ressursid annavad piiratud õppeaja jooksul kõige rohkem väärtust&#58;
 
-### Kohustuslik lugemine
-- [ONNX Runtime alustamine](https://onnxruntime.ai/docs/get-started/with-python.html) - Kõige tõhusam mudeli optimeerimise tööriist
-- [Ollama kiire käivitus](https://github.com/ollama/ollama#get-started) - Kiireim viis SLM-ide kohapealseks juurutamiseks
-- [Microsoft Phi mudelikaart](https://huggingface.co/microsoft/phi-2) - Viide tipptasemel Edge-optimiseeritud mudelile
-- [OpenVINO dokumentatsioon](https://docs.openvino.ai/2025/index.html) - Inteli terviklik optimeerimiskomplekt
-- [AI tööriist VS Code jaoks](https://code.visualstudio.com/docs/intelligentapps/overview) - Integreeritud EdgeAI arenduskeskkond
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windowsi spetsiifiline EdgeAI arendusplatvorm
+### Läbi tuleb lugeda dokumentatsioon
+- [ONNX Runtime’i alustamisjuhend](https://onnxruntime.ai/docs/get-started/with-python.html) &#45; Kõige tõhusam mudeli optimeerimise tööriist
+- [Ollama kiirkäivituse juhend](https://github.com/ollama/ollama#get-started) &#45; Kiireim viis SLM&#45;ide kohalikuks juurutamiseks
+- [Microsofti Phi mudelid](https://ai.azure.com/explore/models?q=phi) - Sirvi praegust Phi mudelite kataloogi
+- [OpenVINO dokumentatsioon](https://docs.openvino.ai/2025/index.html) - Inteli põhjalik optimeerimistööriistade komplekt
+- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integreeritud EdgeAI arenduskeskkond
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windowsi-spetsiifiline EdgeAI arendusplatvorm
 
-### Ajakokkuhoidvad tööriistad
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Kiire mudelitele ligipääs ja juurutamine
-- [Gradio](https://www.gradio.app/docs/interface) - Kiire kasutajaliidese arendus AI demo jaoks
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Lihtsustatud mudeli optimeerimine
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Tõhus CPU järeldamine
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Närvivõrgu kokkusurumise raamistik
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Suure keelemudeli juurutustööriistakomplekt
+### Aega säästvad tööriistad
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Kiire juurdepääs mudelitele ja nende juurutamine
+- [Gradio](https://www.gradio.app/docs/interface) - AI demode kasutajaliideste kiire arendamine
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Mudelite lihtsustatud optimeerimine
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Tõhus järeldamine protsessoriga
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Närvivõrkude tihendamise raamistik
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Suurte keelemudelite juurutamise tööriistakomplekt
 
 ## Edusammude jälgimise mall
 
-Kasuta seda lihtsustatud malli, et jälgida oma õppimise edenemist 20-tunnise kursuse jooksul:
+Kasuta seda malli oma õpiedusammude jälgimiseks:
 
 | Moodul | Lõpetamise kuupäev | Kulutatud tunnid | Peamised õppetunnid |
 |--------|----------------|-------------|---------------|
-| Moodul 0: Sissejuhatus EdgeAI-sse | | | |
+| Moodul 0: EdgeAI sissejuhatus | | | |
 | Moodul 1: EdgeAI alused | | | |
-| Moodul 2: SLM alused | | | |
-| Moodul 3: SLM juurutus | | | |
-| Moodul 4: Mudeli optimeerimine | | | |
+| Moodul 2: SLM-ide alused | | | |
+| Moodul 3: SLM-ide juurutamine | | | |
+| Moodul 4: Mudelite optimeerimine | | | |
 | Moodul 5: SLMOps | | | |
-| Moodul 6: AI agendid | | | |
+| Moodul 6: AI-agendid | | | |
 | Moodul 7: Arendustööriistad | | | |
-| Töötuba: Praktiline õppimine | | | |
-| Moodul 8: Foundry Local tööriistakomplekt | | | |
-| Praktikumid | | | |
-| Mini-projekt | | | |
+| Töötuba: praktiline õpe | | | |
+| Moodul 8: Foundry Locali tööriistakomplekt | | | |
+| Praktilised harjutused | | | |
+| Miniprojekt | | | |
 
-## Mini-projektide ideed
+## Miniprojekti ideed
 
-Mõtle nende projektide lõpetamisele, et harjutada EdgeAI kontseptsioone (igaühe ettevalmistusaeg 2–4 tundi):
+EdgeAI põhimõtete harjutamiseks kaalu ühe neist projektidest läbimist (iga projekti kestus on 2–4 tundi):
 
 ### Algajate projektid (igaüks 2–3 tundi)
-1. **Edge tekstiline assistent**: Loo lihtne võrguühenduseta teksti täitmise tööriist väikese keelemudeli abil
-2. **Mudelivõrdlusjuhtpaneel**: Ehita põhjalik visualiseerimine erinevate SLM-ide jõudlusnäitajatest
-3. **Optimeerimise eksperiment**: Mõõda erinevate kvantiseerimistasemete mõju samale baas-mudelile
+1. **Tekstiabiline Edge'is**: Loo väikese keelemudeli abil lihtne võrguühenduseta teksti jätkamise tööriist
+2. **Mudelite võrdluse juhtpaneel**: Koosta eri SLM-ide jõudlusmõõdikute lihtne visualiseering
+3. **Optimeerimiskatse**: Mõõda eri kvantimistasemete mõju samale baasmudelile
 
 ### Kesktaseme projektid (igaüks 3–4 tundi)
-4. **AI tööriistakomplekti töövoog**: Kasuta VS Code AI tööriista mudeli optimeerimiseks ja juurutamiseks algusest lõpuni
-5. **Windows AI Foundry rakendus**: Loo Windowsi rakendus, kasutades Phi Silica API-d ja NPU optimeerimist
-6. **Platvormideülene juurutus**: Juuruta sama optimeeritud mudel Windowsis (OpenVINO) ja mobiilis (.NET MAUI)
-7. **Funktsioonikõne agendi loomine**: Ehita AI agent funktsioonide kutsumise võimekusega edge-stsenaariumide jaoks
+4. **AI Toolkiti töövoog**: Kasuta VS Code AI Toolkiti mudeli optimeerimiseks ja juurutamiseks algusest lõpuni
+5. **Windows AI Foundry rakendus**: Loo Windowsi rakendus Phi Silica API ja NPU optimeerimise abil
+6. **Platvormideülene juurutamine**: Juuruta sama optimeeritud mudel Windowsis (OpenVINO) ja mobiilis (.NET MAUI)
+7. **Funktsioonikutseid kasutav agent**: Loo Edge'i kasutusjuhtude jaoks funktsioonikutsete võimalustega AI-agent
 
-### Täiustatud integreerimise projektid (igaüks 4–5 tundi)
-8. **OpenVINO optimeerimisliin**: Rakenda täielik mudeloptimeerimine, kasutades NNCF ja GenAI tööriistakomplekti
-9. **SLMOps liin**: Rakenda mudeli elutsükli haldus alates treeningust kuni edge-juyerutamiseni
-10. **Mitmemudeli edge süsteem**: Juuruta mitu spetsialiseerunud mudelit, mis töötavad koos edge riistvaral
-11. **MCP integreerimissüsteem**: Ehita agentne süsteem, kasutades Model Context Protocoli tööriistade suhtluseks
+### Täiustatud integratsiooniprojektid (igaüks 4–5 tundi)
+8. **OpenVINO optimeerimistorustik**: Rakenda täielik mudeli optimeerimine NNCF-i ja GenAI tööriistakomplekti abil
+9. **SLMOpsi torustik**: Rakenda täielik mudeli elutsükkel alates treenimisest kuni Edge'is juurutamiseni
+10. **Mitme mudeliga Edge'i süsteem**: Juuruta Edge'i riistvaral koos töötavad mitu eriotstarbelist mudelit
+11. **MCP-integratsioonisüsteem**: Loo tööriistadega suhtlemiseks Model Context Protocoli kasutav agentne süsteem
 
 ## Viited
 
@@ -780,40 +715,40 @@ Mõtle nende projektide lõpetamisele, et harjutada EdgeAI kontseptsioone (igaü
   - Ülevaade: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
   - Alustamine: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
   - CLI viide: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
-  - Integreerimine inference SDK-dega: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Integreerimine järeldamise SDK-dega: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
   - Open WebUI juhend: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
-  - Hugging Face mudelite kompileerimine: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+  - Hugging Face'i mudelite kompileerimine: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 - Azure AI Foundry
   - Ülevaade: https://learn.microsoft.com/en-us/azure/ai-foundry/
   - Agendid (ülevaade): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
-- Optimeerimise ja inference tööriistad
+- Optimeerimis- ja järeldamistööriistad
   - Microsoft Olive (dokumentatsioon): https://microsoft.github.io/Olive/
   - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
   - ONNX Runtime (alustamine): https://onnxruntime.ai/docs/get-started/with-python.html
-  - ONNX Runtime Olive integratsioon: https://onnxruntime.ai/docs/performance/olive.html
+  - ONNX Runtime Olive'i integratsioon: https://onnxruntime.ai/docs/performance/olive.html
   - OpenVINO (dokumentatsioon): https://docs.openvino.ai/2025/index.html
   - Apple MLX (dokumentatsioon): https://ml-explore.github.io/mlx/build/html/index.html
 - Juurutusraamistikud ja mudelid
   - Llama.cpp: https://github.com/ggml-ai/llama.cpp
   - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
   - vLLM (dokumentatsioon): https://docs.vllm.ai/
-  - Ollama (kiire käivitus): https://github.com/ollama/ollama#get-started
+  - Ollama (kiirstart): https://github.com/ollama/ollama#get-started
 - Arendustööriistad (Windows ja VS Code)
-  - AI tööriist VS Code jaoks: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - AI Toolkit for VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
   - Windows ML (ülevaade): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
-## Õppimiskogukond
+## Õpikogukond
 
-Liitu aruteluga ja loo kontakte teiste õppijatega:
-- GitHubi arutelud [EdgeAI for Beginners repos](https://github.com/microsoft/edgeai-for-beginners/discussions)
+Liitu aruteluga ja suhtle teiste õppijatega:
+- GitHubi arutelud hoidlas [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - [Microsoft Tech Community](https://techcommunity.microsoft.com/)
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
 ## Kokkuvõte
 
-EdgeAI tähistab tehisintellekti rakendamise piiri, tuues võimsad võimalused otse seadmetele, samal ajal lahendades olulisi privaatsuse, latentsuse ja ühenduvuse küsimusi. See 20-tunnine kursus annab sulle olulised teadmised ja praktilised oskused EdgeAI tehnoloogiatega kohe alustamiseks.
+EdgeAI toob tehisintellekti võimalused lähemale seadmetele ja teenustele, mis neid kasutavad. See juhend aitab sul luua tugeva aluse, harjutada valitud näidete abil ja uurida täpsemaid teemasid omas tempos.
 
-Kursus on teadlikult lühike ja keskendunud kõige olulisematele kontseptsioonidele, võimaldades sul kiiresti omandada väärtuslikku ekspertteadmisi ilma ülekoormava ajakohustuseta. Pea meeles, et praktiline harjutamine, isegi lihtsate näidetega, on võtmetähtsusega õpitu kinnistamiseks.
+Kursus on teadlikult lühike ja keskendub kõige olulisematele mõistetele, võimaldades sul kiiresti omandada väärtuslikke teadmisi ilma liigse ajakuluta. Pea meeles, et praktiline harjutamine, isegi lihtsate näidete abil, aitab õpitut kinnistada.
 
 Head õppimist!
 

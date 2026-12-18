@@ -1,251 +1,255 @@
-# Modulo 08: Pratica con Microsoft Foundry Local - Toolkit Completo per Sviluppatori
+# Modulo 08: Sperimenta Microsoft Foundry Local - Toolkit completo per sviluppatori
 
 ## Panoramica
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) rappresenta la nuova generazione dello sviluppo AI edge, fornendo agli sviluppatori strumenti potenti per creare, distribuire e scalare applicazioni AI localmente, mantenendo un'integrazione fluida con Azure AI Foundry. Questo modulo offre una copertura completa di Foundry Local, dall'installazione allo sviluppo avanzato di agenti.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) rappresenta la nuova generazione dello sviluppo di IA edge e offre agli sviluppatori strumenti potenti per creare, distribuire e scalare applicazioni di IA localmente, mantenendo al contempo un'integrazione perfetta con Azure AI Foundry. Questo modulo offre una panoramica completa di Foundry Local, dall'installazione allo sviluppo avanzato di agenti.
 
-**Tecnologie Chiave:**
-- Microsoft Foundry Local CLI e SDK
+**Tecnologie chiave:**
+- CLI e SDK di Microsoft Foundry Local
 - Integrazione con Azure AI Foundry
-- Inferenza di modelli su dispositivo
-- Caching e ottimizzazione locale dei modelli
+- Inferenza dei modelli sul dispositivo
+- Memorizzazione nella cache e ottimizzazione dei modelli locali
 - Architetture basate su agenti
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Completando questo modulo, sarai in grado di:
+Al termine di questo modulo, sarai in grado di:
 
-- **Dominare Foundry Local**: Installare, configurare e ottimizzare per lo sviluppo su Windows 11
-- **Distribuire Modelli Diversi**: Eseguire modelli phi, qwen, deepseek e GPT localmente con comandi CLI
-- **Creare Soluzioni di Produzione**: Sviluppare applicazioni AI con tecniche avanzate di prompt engineering e integrazione dei dati
-- **Sfruttare l'Ecosistema Open-Source**: Integrare modelli Hugging Face e contributi della comunità
-- **Sviluppare Agenti AI**: Costruire agenti intelligenti con capacità di grounding e orchestrazione
-- **Implementare Pattern Aziendali**: Creare soluzioni AI modulari e scalabili per la distribuzione in produzione
+- **Padroneggiare Foundry Local**: Installare, configurare e ottimizzare per lo sviluppo su Windows 11
+- **Distribuire modelli diversi**: Eseguire localmente modelli phi, qwen, deepseek e GPT con i comandi CLI
+- **Creare soluzioni pronte per la produzione**: Creare applicazioni di IA con tecniche avanzate di prompt engineering e integrazione dei dati
+- **Sfruttare l'ecosistema open source**: Integrare modelli Hugging Face e contributi della community
+- **Sviluppare agenti di IA**: Creare agenti intelligenti con funzionalità di grounding e orchestrazione
+- **Implementare modelli aziendali**: Creare soluzioni di IA modulari e scalabili, pronte per la distribuzione in produzione
 
-## Struttura della Sessione
+## Struttura delle sessioni
 
-### [1: Introduzione a Foundry Local](./01.FoundryLocalSetup.md)
-**Focus**: Installazione, configurazione CLI, distribuzione di modelli e ottimizzazione hardware
+### [1: Primi passi con Foundry Local](./01.FoundryLocalSetup.md)
+**Argomento**: Installazione, configurazione della CLI, distribuzione dei modelli e ottimizzazione hardware
 
-**Argomenti Chiave**: Installazione completa • Comandi CLI • Caching dei modelli • Accelerazione hardware • Distribuzione multi-modello
+**Argomenti principali**: Installazione completa • Comandi CLI • Memorizzazione nella cache dei modelli • Accelerazione hardware • Distribuzione di più modelli
 
-**Esempi**: [REST Chat Quickstart](./samples/01/README.md) • [Integrazione SDK OpenAI](./samples/02/README.md) • [Scoperta e Benchmarking dei Modelli](./samples/03/README.md)
+**Esempio**: [Avvio rapido di REST Chat](./samples/01/README.md) • [Integrazione con OpenAI SDK](./samples/02/README.md) • [Individuazione e benchmark dei modelli](./samples/03/README.md)
 
 **Durata**: 2-3 ore | **Livello**: Principiante
 
 ---
 
-### [2: Creare Soluzioni AI con Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Focus**: Prompt engineering avanzato, integrazione dei dati e connettività cloud
+### [2: Creare soluzioni di IA con Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
+**Argomento**: Prompt engineering avanzato, integrazione dei dati e connettività cloud
 
-**Argomenti Chiave**: Prompt engineering • Integrazione dei dati • Workflow Azure • Ottimizzazione delle prestazioni • Monitoraggio
+**Argomenti principali**: Prompt engineering • Integrazione dei dati • Flussi di lavoro Azure • Ottimizzazione delle prestazioni • Monitoraggio
 
-**Esempio**: [Applicazione Chainlit RAG](./samples/04/README.md)
-
-**Durata**: 2-3 ore | **Livello**: Intermedio
-
----
-
-### [3: Modelli Open-Source con Foundry Local](./03.OpenSourceModels.md)
-**Focus**: Integrazione Hugging Face, strategie BYOM e modelli della comunità
-
-**Argomenti Chiave**: Integrazione Hugging Face • Bring-your-own-model • Approfondimenti Model Mondays • Contributi della comunità • Selezione dei modelli
-
-**Esempio**: [Orchestrazione Multi-Agente](./samples/05/README.md)
+**Esempio**: [Applicazione RAG con Chainlit](./samples/04/README.md)
 
 **Durata**: 2-3 ore | **Livello**: Intermedio
 
 ---
 
-### [4: Esplorare Modelli All'Avanguardia](./04.CuttingEdgeModels.md)
-**Focus**: Confronto tra LLM e SLM, implementazione EdgeAI e demo avanzate
+### [3: Modelli open source con Foundry Local](./03.OpenSourceModels.md)
+**Argomento**: Integrazione con Hugging Face, strategie BYOM e modelli della community
 
-**Argomenti Chiave**: Confronto tra modelli • Inferenza edge vs cloud • Phi + ONNX Runtime • Applicazione Chainlit RAG • Ottimizzazione WebGPU
+**Argomenti principali**: Integrazione con HuggingFace • Usa il tuo modello • Approfondimenti di Model Mondays • Contributi della community • Selezione dei modelli
 
-**Esempio**: [Router Modelli-come-Strumenti](./samples/06/README.md)
+**Esempio**: [Orchestrazione multi-agente](./samples/05/README.md)
+
+**Durata**: 2-3 ore | **Livello**: Intermedio
+
+---
+
+### [4: Esplorare i modelli all'avanguardia](./04.CuttingEdgeModels.md)
+**Argomento**: LLM e SLM, implementazione di EdgeAI e demo avanzate
+
+**Argomenti principali**: Confronto tra modelli • Inferenza edge e cloud • Phi + ONNX Runtime • App RAG con Chainlit • Ottimizzazione WebGPU
+
+**Esempio**: [Router Models-as-Tools](./samples/06/README.md)
 
 **Durata**: 3-4 ore | **Livello**: Avanzato
 
 ---
 
-### [5: Creare Agenti AI Rapidamente](./05.AIPoweredAgents.md)
-**Focus**: Architetture di agenti, prompt di sistema, grounding e orchestrazione
+### [5: Creare rapidamente agenti basati sull'IA](./05.AIPoweredAgents.md)
+**Argomento**: Architetture degli agenti, prompt di sistema, grounding e orchestrazione
 
-**Argomenti Chiave**: Pattern di progettazione degli agenti • Prompt di sistema • Tecniche di grounding • Sistemi multi-agente • Distribuzione in produzione
+**Argomenti principali**: Modelli di progettazione degli agenti • Prompt engineering di sistema • Tecniche di grounding • Sistemi multi-agente • Distribuzione in produzione
 
-**Esempi**: [Orchestrazione Multi-Agente](./samples/05/README.md) • [Sistema Multi-Agente Avanzato](./samples/09/README.md)
+**Esempio**: [Orchestrazione multi-agente](./samples/05/README.md) • [Sistema multi-agente avanzato](./samples/09/README.md)
 
 **Durata**: 3-4 ore | **Livello**: Avanzato
 
 ---
 
-### [6: Foundry Local - Modelli come Strumenti](./06.ModelsAsTools.md)
-**Focus**: Soluzioni AI modulari, scalabilità aziendale e pattern di produzione
+### [6: Foundry Local - Modelli come strumenti](./06.ModelsAsTools.md)
+**Argomento**: Soluzioni di IA modulari, scalabilità aziendale e modelli per la produzione
 
-**Argomenti Chiave**: Modelli come strumenti • Distribuzione su dispositivo • Integrazione SDK/API • Architetture aziendali • Strategie di scalabilità
+**Argomenti principali**: Modelli come strumenti • Distribuzione sul dispositivo • SDK/Integrazione delle API • Architetture aziendali • Strategie di scalabilità
 
-**Esempi**: [Router Modelli-come-Strumenti](./samples/06/README.md) • [Framework Strumenti Foundry](./samples/10/README.md)
+**Esempio**: [Router Models-as-Tools](./samples/06/README.md) • [Framework Foundry Tools](./samples/10/README.md)
 
 **Durata**: 3-4 ore | **Livello**: Esperto
 
 ---
 
-### [7: Pattern di Integrazione API Diretta](./samples/07/README.md)
-**Focus**: Integrazione API REST pura senza dipendenze SDK per il massimo controllo
+### [7: Modelli di integrazione diretta delle API](./samples/07/README.md)
+**Argomento**: Integrazione tramite REST API pura, senza dipendenze da SDK, per il massimo controllo
 
-**Argomenti Chiave**: Implementazione client HTTP • Autenticazione personalizzata • Monitoraggio della salute dei modelli • Risposte in streaming • Gestione degli errori in produzione
+**Argomenti principali**: Implementazione del client HTTP • Autenticazione personalizzata • Monitoraggio dello stato dei modelli • Risposte in streaming • Gestione degli errori in produzione
 
-**Esempio**: [Client API Diretta](./samples/07/README.md)
+**Esempio**: [Client API diretto](./samples/07/README.md)
 
 **Durata**: 2-3 ore | **Livello**: Intermedio
 
 ---
 
-### [8: Applicazione Chat Nativa per Windows 11](./samples/08/README.md)
-**Focus**: Creare applicazioni chat moderne native con integrazione Foundry Local
+### [8: Applicazione di chat nativa per Windows 11](./samples/08/README.md)
+**Argomento**: Creazione di moderne applicazioni di chat native con integrazione di Foundry Local
 
-**Argomenti Chiave**: Sviluppo Electron • Fluent Design System • Integrazione nativa Windows • Streaming in tempo reale • Progettazione interfaccia chat
+**Argomenti principali**: Sviluppo con Electron • Fluent Design System • Integrazione nativa con Windows • Streaming in tempo reale • Progettazione dell'interfaccia di chat
 
-**Esempio**: [Applicazione Chat per Windows 11](./samples/08/README.md)
+**Esempio**: [Applicazione di chat per Windows 11](./samples/08/README.md)
 
 **Durata**: 3-4 ore | **Livello**: Avanzato
 
 ---
 
-### [9: Orchestrazione Multi-Agente Avanzata](./samples/09/README.md)
-**Focus**: Coordinamento sofisticato degli agenti, delega di compiti specializzati e workflow collaborativi AI
+### [9: Orchestrazione multi-agente avanzata](./samples/09/README.md)
+**Argomento**: Coordinamento sofisticato degli agenti, delega di attività specializzate e flussi di lavoro collaborativi di IA
 
-**Argomenti Chiave**: Coordinamento intelligente degli agenti • Pattern di chiamata delle funzioni • Comunicazione tra agenti • Orchestrazione dei workflow • Meccanismi di garanzia della qualità
+**Argomenti principali**: Coordinamento intelligente degli agenti • Modelli di chiamata delle funzioni • Comunicazione tra agenti • Orchestrazione dei flussi di lavoro • Meccanismi di garanzia della qualità
 
-**Esempio**: [Sistema Multi-Agente Avanzato](./samples/09/README.md)
+**Esempio**: [Sistema multi-agente avanzato](./samples/09/README.md)
 
 **Durata**: 4-5 ore | **Livello**: Esperto
 
 ---
 
-### [10: Foundry Local come Framework di Strumenti](./samples/10/README.md)
-**Focus**: Architettura orientata agli strumenti per integrare Foundry Local in applicazioni e framework esistenti
+### [10: Foundry Local come framework di strumenti](./samples/10/README.md)
+**Argomento**: Architettura incentrata sugli strumenti per integrare Foundry Local in applicazioni e framework esistenti
 
-**Argomenti Chiave**: Integrazione LangChain • Funzioni Semantic Kernel • Framework API REST • Strumenti CLI • Integrazione Jupyter • Pattern di distribuzione in produzione
+**Argomenti principali**: Integrazione con LangChain • Funzioni di Semantic Kernel • Framework REST API • Strumenti CLI • Integrazione con Jupyter • Modelli di distribuzione in produzione
 
-**Esempio**: [Framework Strumenti Foundry](./samples/10/README.md)
+**Esempio**: [Framework Foundry Tools](./samples/10/README.md)
 
 **Durata**: 4-5 ore | **Livello**: Esperto
 
 ## Prerequisiti
 
-### Requisiti di Sistema
-- **Sistema Operativo**: Windows 11 (22H2 o successivo)
-- **Memoria**: 16GB RAM (32GB consigliati per modelli più grandi)
-- **Spazio di Archiviazione**: 50GB di spazio libero per il caching dei modelli
-- **Hardware**: Dispositivo con NPU consigliato (PC Copilot+), GPU opzionale
-- **Rete**: Connessione internet ad alta velocità per il download iniziale dei modelli
+Per impostazione predefinita, Foundry Local assegna una porta dinamica. Gli esempi Python che usano la
+SDK avviano il servizio HTTP facoltativo e leggono il relativo URL da `manager.urls`; i client esterni
+potrebbero aver bisogno della porta indicata da `foundry server status`.
 
-### Ambiente di Sviluppo
-- Visual Studio Code con estensione AI Toolkit
-- Python 3.10+ e pip
-- Git per il controllo di versione
-- PowerShell o Prompt dei Comandi
-- Azure CLI (opzionale per integrazione cloud)
+### Requisiti di sistema
+- **Sistema operativo**: Windows 11 (22H2 o versione successiva)
+- **Memoria**: 16 GB di RAM (32 GB consigliati per i modelli più grandi)
+- **Spazio di archiviazione**: 50 GB di spazio libero per la cache dei modelli
+- **Hardware**: Dispositivo con NPU consigliato (PC Copilot+), GPU facoltativa
+- **Rete**: Connessione Internet ad alta velocità per il download iniziale dei modelli
 
-### Conoscenze Prerequisite
-- Comprensione di base dei concetti AI/ML
-- Familiarità con la linea di comando
+### Ambiente di sviluppo
+- Visual Studio Code con l'estensione AI Toolkit
+- Python 3.11–3.13 e pip (compatibile con il file requirements condiviso di Module08)
+- Git per il controllo del codice sorgente
+- PowerShell o Prompt dei comandi
+- Azure CLI (facoltativa per l'integrazione cloud)
+
+### Prerequisiti di conoscenza
+- Conoscenza di base dell'IA/Concetti di ML
+- Familiarità con la riga di comando
 - Nozioni di base di programmazione Python
-- Concetti di API REST
+- Concetti di REST API
 - Conoscenza di base del prompting e dell'inferenza dei modelli
 
-## Cronologia del Modulo
+## Cronologia del modulo
 
-**Tempo Totale Stimato**: 30-38 ore
+**Stima complessiva delle sezioni**: 28-38 ore sommando le stime di tutte e dieci le sezioni. Diverse sezioni riutilizzano gli stessi esempi, quindi questa somma non rappresenta il tempo necessario per completare una sola volta ciascun esempio distinto.
 
-| Sessione | Area di Focus | Esempi | Tempo | Complessità |
-|----------|---------------|--------|-------|-------------|
-|  1 | Setup & Basi | 01, 02, 03 | 2-3 ore | Principiante |
-|  2 | Soluzioni AI | 04 | 2-3 ore | Intermedio |
-|  3 | Open Source | 05 | 2-3 ore | Intermedio |
-|  4 | Modelli Avanzati | 06 | 3-4 ore | Avanzato |
-|  5 | Agenti AI | 05, 09 | 3-4 ore | Avanzato |
-|  6 | Strumenti Aziendali | 06, 10 | 3-4 ore | Esperto |
-|  7 | Integrazione API Diretta | 07 | 2-3 ore | Intermedio |
-|  8 | App Chat Windows 11 | 08 | 3-4 ore | Avanzato |
-|  9 | Multi-Agente Avanzato | 09 | 4-5 ore | Esperto |
-| 10 | Framework Strumenti | 10 | 4-5 ore | Esperto |
+| Sessione | Area tematica | Esempi | Tempo | Complessità |
+|---------|------------|---------|------|------------|
+|  1 | Configurazione e nozioni di base | 01, 02, 03 | 2-3 ore | Principiante |
+|  2 | Soluzioni di IA | 04 | 2-3 ore | Intermedio |
+|  3 | Open source | 05 | 2-3 ore | Intermedio |
+|  4 | Modelli avanzati | 06 | 3-4 ore | Avanzato |
+|  5 | Agenti di IA | 05, 09 | 3-4 ore | Avanzato |
+|  6 | Strumenti aziendali | 06, 10 | 3-4 ore | Esperto |
+|  7 | Integrazione diretta delle API | 07 | 2-3 ore | Intermedio |
+|  8 | App di chat per Windows 11 | 08 | 3-4 ore | Avanzato |
+|  9 | Multi-agente avanzato | 09 | 4-5 ore | Esperto |
+| 10 | Framework di strumenti | 10 | 4-5 ore | Esperto |
 
-## Risorse Chiave
+## Risorse chiave
 
-**Documentazione Ufficiale:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Codice sorgente e esempi ufficiali
-- [Documentazione Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Guida completa all'installazione e utilizzo
+**Documentazione ufficiale:**
+- [GitHub di Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Codice sorgente ed esempi ufficiali
+- [Documentazione di Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Guida completa alla configurazione e all'utilizzo
 - [Serie Model Mondays](https://aka.ms/model-mondays) - Approfondimenti settimanali sui modelli e tutorial
 
-**Comunità & Supporto:**
-- [Discussioni su Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Q&A della comunità e richieste di funzionalità
-- [Comunità Sviluppatori AI Microsoft](https://techcommunity.microsoft.com/category/artificialintelligence) - Ultime novità e best practice
+**Community e supporto:**
+- [Discussioni su Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Domande e risposte della community e richieste di funzionalità
+- [Community di sviluppatori Microsoft AI](https://techcommunity.microsoft.com/category/artificialintelligence) - Ultime notizie e best practice
 
-## Risultati di Apprendimento
+## Risultati di apprendimento
 
-Completando questo modulo, sarai in grado di:
+Al termine di questo modulo, avrai le competenze necessarie per:
 
-### Padronanza Tecnica
-- **Distribuire e Gestire**: Installazioni di Foundry Local in ambienti di sviluppo e produzione
-- **Integrare Modelli**: Lavorare senza problemi con famiglie di modelli diverse da Microsoft, Hugging Face e fonti della comunità
-- **Creare Applicazioni**: Sviluppare applicazioni AI pronte per la produzione con funzionalità avanzate e ottimizzazioni
-- **Sviluppare Agenti**: Implementare agenti AI sofisticati con grounding, ragionamento e integrazione di strumenti
+### Competenze tecniche
+- **Distribuire e gestire**: installazioni di Foundry Local in ambienti di sviluppo e produzione
+- **Integrare i modelli**: Lavorare senza problemi con famiglie di modelli diverse, provenienti da Microsoft, Hugging Face e dalla community
+- **Creare applicazioni**: Creare applicazioni di IA pronte per la produzione, con funzionalità avanzate e ottimizzazioni
+- **Sviluppare agenti**: Implementare agenti di IA sofisticati con grounding, ragionamento e integrazione degli strumenti
 
-### Comprensione Strategica
-- **Decisioni Architetturali**: Fare scelte informate tra distribuzione locale e cloud
-- **Ottimizzazione delle Prestazioni**: Ottimizzare le prestazioni di inferenza su diverse configurazioni hardware
-- **Scalabilità Aziendale**: Progettare applicazioni che scalano dai prototipi locali alle distribuzioni aziendali
-- **Privacy e Sicurezza**: Implementare soluzioni AI che preservano la privacy con inferenza locale
+### Comprensione strategica
+- **Decisioni architetturali**: Scegliere con cognizione di causa tra distribuzione locale e cloud
+- **Ottimizzazione delle prestazioni**: Ottimizzare le prestazioni di inferenza con diverse configurazioni hardware
+- **Scalabilità aziendale**: Progettare applicazioni scalabili dai prototipi locali alle distribuzioni aziendali
+- **Privacy e sicurezza**: Implementare soluzioni di IA che tutelano la privacy con inferenza locale
 
-### Capacità di Innovazione
-- **Prototipazione Rapida**: Creare e testare rapidamente concetti di applicazioni AI utilizzando tutti i 10 pattern di esempio
-- **Integrazione Comunitaria**: Sfruttare modelli open-source e contribuire all'ecosistema
-- **Pattern Avanzati**: Implementare pattern AI all'avanguardia, inclusi RAG, agenti e integrazione di strumenti
-- **Padronanza dei Framework**: Integrazione esperta con LangChain, Semantic Kernel, Chainlit ed Electron
-- **Distribuzione in Produzione**: Distribuire soluzioni AI scalabili dai prototipi locali ai sistemi aziendali
-- **Sviluppo Pronto per il Futuro**: Creare applicazioni pronte per tecnologie e pattern AI emergenti
+### Capacità di innovazione
+- **Prototipazione rapida**: Creare e testare rapidamente concetti di applicazioni di IA con tutti e 10 i modelli di esempio
+- **Integrazione nella community**: Sfruttare modelli open source e contribuire all'ecosistema
+- **Modelli avanzati**: Implementare modelli di IA all'avanguardia, tra cui RAG, agenti e integrazione degli strumenti
+- **Padronanza dei framework**: Integrazione di livello esperto con LangChain, Semantic Kernel, Chainlit ed Electron
+- **Distribuzione in produzione**: Distribuire soluzioni di IA scalabili, dai prototipi locali ai sistemi aziendali
+- **Sviluppo a prova di futuro**: Creare applicazioni pronte per le tecnologie e i modelli emergenti di IA
 
-## Come Iniziare
+## Per iniziare
 
-1. **Setup dell'Ambiente**: Assicurati di avere Windows 11 con hardware consigliato (vedi Prerequisiti)
-2. **Installa Foundry Local**: Segui la Sessione 1 per l'installazione e configurazione completa
-3. **Esegui l'Esempio 01**: Inizia con l'integrazione API REST di base per verificare il setup
-4. **Progredisci Attraverso gli Esempi**: Completa gli esempi 01-10 per una padronanza completa
+1. **Configurazione dell'ambiente**: Verifica che il sistema sia Windows 11 e disponga dell'hardware consigliato (vedi Prerequisiti)
+2. **Installare Foundry Local**: Segui la sessione 1 per completare l'installazione e la configurazione
+3. **Esegui l'esempio 01**: Inizia con l'integrazione di base della REST API per verificare la configurazione
+4. **Avanzare con gli esempi**: Completa gli esempi 01-10 per acquisire una competenza completa
 
-## Metriche di Successo
+## Indicatori di successo
 
-Monitora i tuoi progressi attraverso tutti i 10 esempi completi:
+Monitora i tuoi progressi nei 10 esempi completi:
 
-### Livello Fondamentale (Esempi 01-03)
-- [ ] Installare e configurare con successo Foundry Local
-- [ ] Completare l'integrazione API REST (Esempio 01)
-- [ ] Implementare la compatibilità con SDK OpenAI (Esempio 02)
-- [ ] Eseguire scoperta e benchmarking dei modelli (Esempio 03)
+### Livello di base (Esempi 01-03)
+- [ ] Installare e configurare correttamente Foundry Local
+- [ ] Completare l'integrazione della REST API (Esempio 01)
+- [ ] Implementare la compatibilità con OpenAI SDK (Esempio 02)
+- [ ] Eseguire l'individuazione e il benchmark dei modelli (Esempio 03)
 
-### Livello Applicativo (Esempi 04-06)
+### Livello applicativo (Esempi 04-06)
 - [ ] Distribuire ed eseguire almeno 4 famiglie di modelli diverse
-- [ ] Creare un'applicazione chat RAG funzionale (Esempio 04)
+- [ ] Creare un'applicazione di chat RAG funzionante (Esempio 04)
 - [ ] Creare un sistema di orchestrazione multi-agente (Esempio 05)
-- [ ] Implementare un router intelligente per i modelli (Esempio 06)
+- [ ] Implementare l'instradamento intelligente dei modelli (Esempio 06)
 
-### Livello di Integrazione Avanzata (Esempi 07-10)
+### Livello di integrazione avanzata (Esempi 07-10)
 - [ ] Creare un client API pronto per la produzione (Esempio 07)
-- [ ] Sviluppare un'applicazione chat nativa per Windows 11 (Esempio 08)
+- [ ] Sviluppare un'applicazione di chat nativa per Windows 11 (Esempio 08)
 - [ ] Implementare un sistema multi-agente avanzato (Esempio 09)
 - [ ] Creare un framework di strumenti completo (Esempio 10)
 
-### Indicatori di Padronanza
-- [ ] Eseguire con successo tutti i 10 esempi senza errori
+### Indicatori di padronanza
+- [ ] Eseguire correttamente tutti e 10 gli esempi senza errori
 - [ ] Personalizzare almeno 3 esempi per casi d'uso specifici
-- [ ] Distribuire 2+ esempi in ambienti simili alla produzione
-- [ ] Contribuire con miglioramenti o estensioni al codice degli esempi
-- [ ] Integrare i pattern di Foundry Local in progetti personali/professionali
+- [ ] Distribuire più di 2 esempi in ambienti simili alla produzione
+- [ ] Contribuire a migliorare o estendere il codice degli esempi
+- [ ] Integrare i modelli di Foundry Local nei progetti/personali e professionali
 
-## Guida Rapida - Tutti i 10 Esempi
+## Guida rapida - Tutti e 10 gli esempi
 
-### Setup dell'Ambiente (Richiesto per Tutti gli Esempi)
+### Configurazione dell'ambiente (Necessaria per tutti gli esempi)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,53 +265,44 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Esempi Fondamentali (01-06)
+### Esempi fondamentali (01-06)
 
-**Esempio 01: REST Chat Quickstart**
+**Esempio 01: Avvio rapido di REST Chat**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Esempio 02: Integrazione SDK OpenAI**
+**Esempio 02: Integrazione con OpenAI SDK**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Esempio 03: Scoperta e Benchmarking dei Modelli**
+**Esempio 03: Individuazione e benchmark dei modelli**
 ```powershell
 # Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Esempio 04: Applicazione Chainlit RAG**
+**Esempio 04: Applicazione RAG con Chainlit**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
-**Esempio 05: Orchestrazione Multi-Agente**
+**Esempio 05: Orchestrazione multi-agente**
 ```powershell
 # Run agent coordinator demo
 python -m samples.05.agents.coordinator
@@ -316,20 +311,19 @@ python -m samples.05.agents.coordinator
 python samples/05/examples/specialists_demo.py
 ```
 
-**Esempio 06: Router Modelli-come-Strumenti**
+**Esempio 06: Router Models-as-Tools**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Esempi di Integrazione Avanzata (07-10)
+### Esempi di integrazione avanzata (07-10)
 
-**Esempio 07: Client API Diretta**
+**Esempio 07: Client API diretto**
 ```powershell
 # Navigate to sample directory
 cd samples/07
@@ -347,7 +341,7 @@ python examples/streaming.py
 python examples/production.py
 ```
 
-**Esempio 08: Applicazione Chat per Windows 11**
+**Esempio 08: Applicazione di chat per Windows 11**
 ```powershell
 # Navigate to sample directory
 cd samples/08
@@ -362,7 +356,7 @@ npm start
 npm run build
 ```
 
-**Esempio 09: Sistema Multi-Agente Avanzato**
+**Esempio 09: Sistema multi-agente avanzato**
 ```powershell
 # Navigate to sample directory
 cd samples/09
@@ -380,7 +374,7 @@ python examples/complex_workflow.py
 python examples/interactive_demo.py
 ```
 
-**Esempio 10: Framework Strumenti Foundry**
+**Esempio 10: Framework Foundry Tools**
 ```powershell
 # Navigate to sample directory
 cd samples/10
@@ -405,35 +399,27 @@ jupyter notebook examples/jupyter_notebook.ipynb
 python examples/langchain_demo.py
 ```
 
-### Risoluzione dei Problemi Comuni
+### Risoluzione dei problemi più comuni
 
-**Errori di Connessione Foundry Local**
+**Errori di connessione a Foundry Local**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-**Problemi di Caricamento dei Modelli**
+**Problemi di caricamento dei modelli**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
-**Problemi di Dipendenze**
+**Problemi di dipendenze**
 ```powershell
 # Upgrade pip and reinstall
 python -m pip install --upgrade pip
@@ -444,17 +430,20 @@ npm cache clean --force
 npm install
 ```
 
-## Sommario
-Questo modulo rappresenta l'avanguardia dello sviluppo AI edge, combinando gli strumenti di livello enterprise di Microsoft con la flessibilità e l'innovazione dell'ecosistema open-source. Padroneggiando Foundry Local attraverso tutti i 10 esempi completi, sarai posizionato all'avanguardia nello sviluppo di applicazioni AI.
+## Riepilogo
+
+Questo modulo rappresenta l'avanguardia dello sviluppo dell'IA edge e combina gli strumenti di livello enterprise di Microsoft con la flessibilità e l'innovazione dell'ecosistema open source. Padroneggiando Foundry Local attraverso tutti e 10 gli esempi completi, ti troverai in prima linea nello sviluppo di applicazioni di IA.
 
 **Percorso di apprendimento completo:**
-- **Fondamenti** (Esempi 01-03): Integrazione API e gestione dei modelli
-- **Applicazioni** (Esempi 04-06): RAG, agenti e instradamento intelligente
-- **Avanzato** (Esempi 07-10): Framework di produzione e integrazione aziendale
+- **Fondamenti** (Esempi 01-03): integrazione API e gestione dei modelli
+- **Applicazioni** (Esempi 04-06): RAG, agenti e instradamento intelligente 
+- **Avanzato** (Esempi 07-10): framework di produzione e integrazione enterprise
 
-Per l'integrazione con Azure OpenAI (Sessione 2), consulta i file README dei singoli esempi per le variabili d'ambiente richieste e le impostazioni della versione API.
+Per l'integrazione con Azure OpenAI (Sessione 2), consulta i file README dei singoli esempi per conoscere le variabili di ambiente richieste e le impostazioni della versione API.
 
 ---
 
-**Clausola di esclusione della responsabilità**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

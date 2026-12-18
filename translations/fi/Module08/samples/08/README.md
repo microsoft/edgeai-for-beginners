@@ -1,454 +1,222 @@
-# Windows 11 Chat Sample - Foundry Local
+# Windows 11 -keskusteluesimerkki – Foundry Local
 
-Moderni chat-sovellus Windows 11:lle, joka yhdistää Microsoft Foundry Localin kauniiseen natiivikäyttöliittymään. Rakennettu Electronilla ja noudattaen Microsoftin virallisia Foundry Local -malleja.
+Tämä Electron-esimerkki tarjoaa pienen työpöytäkeskusteluliittymän mallille, joka toimii
+tietokoneellasi. Electron yhdistää verkkokäyttöliittymän työpöytäsovellukseen.
+Aloita tästä ja tutustu mallin lataamiseen, keskustelupyyntöihin sekä rajattuun siltaan
+käyttöliittymän ja pääsovellusprosessin välillä.
 
-## Yleiskatsaus
+Esimerkissä käytetään Foundry Localin JavaScript SDK:ta **2.5.0**. Se käynnistää SDK:n valinnaisen
+paikallisen HTTP-palvelun ja lähettää OpenAI-yhteensopivia pyyntöjä käyttäen **selvitetyn mallin
+tunnusta**, luettelon aliaksen sijaan. Esimerkki ei käytä pilvimallia eikä vaadi pilviavainta.
 
-Tämä esimerkki näyttää, kuinka luoda tuotantovalmiin chat-sovelluksen, joka hyödyntää paikallisia AI-malleja Foundry Localin kautta. Sovellus tarjoaa käyttäjille yksityisyyttä korostavia AI-keskusteluja ilman pilvipalveluriippuvuuksia.
+## Edellytykset
 
-## Ominaisuudet
+Käytä Windows 11:tä x64- tai ARM64-laitteistolla, jossa on vähintään 8 Gt RAM-muistia ja 10 Gt vapaata
+tallennustilaa. Suuremmat mallit tarvitsevat enemmän muistia. Riippuvuuksien asentamiseen ja mallin
+lataamiseen tarvitaan internetyhteys; vastaukset luodaan paikallisesti.
 
-### 🎨 **Windows 11 Natiivimuotoilu**
-- Fluent Design System -integraatio
-- Mica-materiaaliefektit ja läpinäkyvyys
-- Windows 11:n natiiviteemojen tuki
-- Responsiivinen asettelu kaikille näytön kokoille
-- Automaattinen tumma/vaalea tila
+Asenna [Node.js 26 LTS](https://nodejs.org/en/download) ja npm **11.21.3 tai uudempi**,
+sekä Git. Alla olevissa tarkistuksissa käytettiin Node.js-versiota 26.15.0 ja npm-versiota 11.21.3. Paketti
+tukee Node.js-versiota 22.12 tai uudempaa, mutta käytä tuettua LTS-versiota elinkaarensa päättäneen
+version sijaan. Electron on projektin riippuvuus, joten sinun ei tarvitse asentaa Electronia
+globaalisti.
 
-### 🤖 **AI-mallien integrointi**
-- Foundry Local -palvelun integrointi
-- Useiden mallien tuki ja niiden vaihtaminen lennossa
-- Reaaliaikaiset suoratoistovastaukset
-- Paikallisten ja pilvimallien vaihtaminen
-- Mallien terveyden seuranta ja tilan tarkistus
+Asenna valinnaisia komentorivin luettelotarkistuksia varten Foundry Local **2.5.0**
+seuraamalla ohjeita osoitteessa [Foundry Local](https://foundrylocal.ai).
+Sovellus käyttää omaa SDK-hallintaansa; erillisen CLI-palvelimen käynnistäminen ei
+määritä sovelluksen päätepistettä.
 
-### 💬 **Chat-kokemus**
-- Reaaliaikaiset kirjoitusilmaisimet
-- Viestihistorian säilytys
-- Chat-keskustelujen vienti
-- Mukautetut järjestelmäkehotteet
-- Keskustelujen haarautuminen ja hallinta
+## Määritä ja käynnistä
 
-### ⚡ **Suorituskykyominaisuudet**
-- Viivästetty lataus ja virtualisointi
-- Optimoitu renderöinti pitkiä keskusteluja varten
-- Mallien esilataus taustalla
-- Tehokas muistinhallinta
-- Sulavat animaatiot ja siirtymät
+Avaa PowerShell kloonatussa repositoriossa ja siirry sitten esimerkkihakemistoon.
+Suorita seuraavat komennot tässä hakemistossa, jotta ne käyttävät esimerkin manifestia.
 
-## Arkkitehtuuri
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Esivaatimukset
-
-### Järjestelmävaatimukset
-- **OS**: Windows 11 (suositeltu versio 22H2 tai uudempi)
-- **RAM**: Vähintään 8GB, suositus 16GB+ suuremmille malleille
-- **Tallennustila**: Vähintään 10GB vapaata tilaa malleille
-- **GPU**: Valinnainen, mutta suositeltu nopeampaan mallin käsittelyyn
-
-### Ohjelmistovaatimukset
-- **Node.js**: v18.0.0 tai uudempi
-- **Foundry Local**: Microsoftin uusin versio
-- **Git**: Kloonausta ja kehitystä varten
-
-## Asennus
-
-### 1. Asenna Foundry Local
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Kloonaa ja asenna
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Määritä ympäristö
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Käynnistä sovellus
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Projektin rakenne
+`npm ci` asentaa tiedostossa määritetyt tarkat riippuvuusversiot `package-lock.json`.
+Manifestiin on merkitty myös tarkistetun Foundry Localin natiiviasennuskomentosarjan hyväksyntä
+npm:n uusille versioille. Tämä esimerkki luo NSIS-asennusohjelmia ja kannettavia
+suoritettavia tiedostoja, joten se ei tarvitse electron-builderin Squirrel-asennuspaketteja.
+Esimerkin `.npmrc` asettaa arvoksi `legacy-peer-deps=true`, mikä estää npm:ää asentamasta
+näitä käyttämättömiä vertaisriippuvuuksia automaattisesti. Suorita npm-komennot tästä hakemistosta,
+jotta npm käyttää tätä asetusta.
 
-```
+Ensimmäisellä käynnistyskerralla ladataan ja ladataan muistiin `qwen3-0.6b` ennen ikkunan avaamista.
+Tämä voi kestää useita minuutteja. Luettelon saatavuus riippuu laitteistostasi
+ja voi muuttua; paikallisen mallin näkyminen luettelossa ei takaa mitään pilvipalvelun elinkaareen
+tai käytöstäpoistokäytäntöön liittyvää.
+
+Valitse **Paikallinen malli** ja **Lataa malli** vaihtaaksesi mallia. Kirjoita kysymys ja
+valitse **Lähetä viesti**. Vastaukset näkyvät, kun generointi on valmis (Tämä käyttöliittymä
+ei näytä tokeneita virran mukana). **Uusi keskustelu** tyhjentää nykyisen keskustelun kontekstin.
+Mallin vaihtaminen aloittaa myös uuden keskustelun.
+
+### Riippuvuuksien versiot
+
+Lukitustiedostoon on merkitty alla testatut versiot (tarkistettu 13. joulukuuta 2026).
+Electron ja OpenAI käyttävät manifestissa caret-versiovälejä, joiden ansiosta päivitykset ovat mahdollisia
+saman pääversion sisällä, kun päivität lukitustiedoston tarkoituksella. `npm ci`
+käyttää edelleen testattuja versioita.
+
+| Paketti | Testattu versio | Tarkistettu uusin vakaa GA-versio |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+Uusimpia vakaita Electron 45.7.0- ja OpenAI 7.74.0 -versioita ei ole vielä
+vahvistettu tässä esimerkissä. Esikatselupaketteja ei tarvita. Sovellus käyttää
+Node.js:n sisäänrakennettua `crypto.randomUUID()` erillisen UUID-riippuvuuden sijaan.
+
+## Esimerkin toimintaperiaate
+
+Renderer on Electronin sisällä näytettävä verkkosivu. Se ei pääse suoraan käsiksi Node.js:ään eikä
+malliin. Preload-skripti tarjoaa rajatun joukon prosessien välisen
+viestinnän (IPC) menetelmiä, joiden avulla sivu voi pyytää mallin lataamista ja keskustelua.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Keskeisten ominaisuuksien tarkastelu
+SDK selvittää luettelon aliaksen, lataa ja ottaa valitun mallin käyttöön sekä
+käynnistää siihen sisältyvän verkkopalvelun. Pääprosessi välittää `model.id` OpenAI-asiakasohjelmalle.
+Mallitunnisteet pysyvät pääprosessissa; IPC-sillan kautta siirretään vain sarjoitettavia mallitietoja.
+vain sarjoitettavat mallitiedot kulkevat IPC-sillan kautta.
 
-### Windows 11 -integraatio
+OpenAI SDK tukee edelleen `chat.completions.create()`, joka sopii yhteen Foundry
+Localin `/v1/chat/completions` päätepisteen kanssa. Asiakasohjelman päivittäminen ei edellytä
+tämän esimerkin siirtämistä pilvi-API:n käyttöön. `electron-store` tarjoaa nyt ES-moduulin
+oletusviennin, jota CommonJS-pääprosessi käyttää muodossa `.default` .
 
-**Fluent Design System**
-- Mica-taustamateriaalit
-- Akryyliläpinäkyvyys
-- Pyöristetyt kulmat ja moderni tilankäyttö
-- Windows 11:n natiiviväripaletti
-- Semanttiset värikoodit saavutettavuuden parantamiseksi
+## Kehitys ja paketoiminen
 
-**Windowsin natiivitoiminnot**
-- Jump list -integraatio viimeisille keskusteluille
-- Windows-ilmoitukset uusista viesteistä
-- Tehtäväpalkin eteneminen mallitoiminnoille
-- Järjestelmäpalkin integraatio pikatoiminnoilla
-- Windows Hello -tunnistautumisen tuki
+Käytä kehitystilaa avataksesi Electronin kehittäjätyökalut. Yksikkötestit käyttävät Node.js:n
+sisäänrakennettua testiajuria eivätkä tarvitse erillistä testauskehystä.
 
-### AI-mallien hallinta
-
-**Paikalliset mallit**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Hybridipilvi/paikallinen tuki**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Chat-käyttöliittymän ominaisuudet
-
-**Reaaliaikainen suoratoisto**
-- Token-tokenilta vastausten näyttö
-- Sulavat kirjoitusanimaatiot
-- Peruutettavat pyynnöt
-- Kirjoitusilmaisimet ja tilatiedot
-
-**Keskustelujen hallinta**
-- Keskusteluhistorian säilytys
-- Keskustelujen vienti/tuonti
-- Viestien haku ja suodatus
-- Keskustelujen haarautuminen
-- Mukautetut järjestelmäkehotteet keskustelukohtaisesti
-
-**Saavutettavuus**
-- Täysi näppäimistönavigointi
-- Näytönlukijan yhteensopivuus
-- Korkean kontrastin tilan tuki
-- Mukautettavat fonttikoot
-- Puheentunnistuksen integrointi
-
-## Käyttöesimerkit
-
-### Peruschat-integraatio
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Mallien hallinta
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Asetukset ja mukauttaminen
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Konfigurointivaihtoehdot
-
-### Sovelluksen asetukset
-- **Teema**: Automaattinen, vaalea, tumma tila
-- **Malli**: Oletusmallin valinta
-- **Suorituskyky**: Mallin käsittelyasetukset
-- **Yksityisyys**: Tietojen säilytyskäytännöt
-- **Ilmoitukset**: Viesti-ilmoitukset
-- **Pikanäppäimet**: Näppäimistön pikanäppäimet
-
-### Chat-asetukset
-- **Suoratoisto**: Reaaliaikaisten vastausten käyttö/pysäytys
-- **Kontekstin pituus**: Keskustelumuisti
-- **Lämpötila**: Vastausten luovuus
-- **Maksimitokenit**: Vastausten pituusrajat
-- **Järjestelmäkehotteet**: Oletusavustajan käyttäytyminen
-
-### Malliasetukset
-- **Automaattinen lataus**: Mallien automaattiset päivitykset
-- **Välimuistin koko**: Paikallisten mallien tallennusrajat
-- **Suorituskykytila**: CPU vs GPU -asetukset
-- **Terveystarkistukset**: Seurantavälit
-
-## Kehitys
-
-### Lähdekoodista rakentaminen
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Savukoe avaa varsinaisen sovelluksen väliaikaisella asetusten profiililla,
+lataa natiivin SDK:n, tarkistaa luettelon ja preload-sillan ja sulkee sovelluksen. Se
+ei lataa mallia eikä luo vastausta, eikä se muuta tallennettuja keskustelujasi.
+Yksikkötestit lähettävät myös oikean OpenAI SDK -pyynnön paikalliselle testipalvelimelle;
+tämä tarkistus ei testaa mallin päättelyä. JavaScriptin lint-komentoa ei ole
+määritetty.
 
-# Create installer
+Luo Windows-koontiversio Windowsissa Windows-kohteita varten ja käytä samaa arkkitehtuuria kuin
+riippuvuuksien asennuksessa käytetyssä koneessa (x64 x64-koneessa, ARM64 ARM64-koneessa). SDK:n
+asennusvaihe valmistelee kyseisen koneen natiivikirjastot; älä käytä sen
+`node_modules` hakemistoa toisella arkkitehtuurilla. Käytössä on Electronin oletuskuvake;
+mukautettua kuvaketta tai asennusohjelman aineistoja ei tarvita. Tässä esimerkissä Electronin sovellusarkisto
+(ASAR) ei ole käytössä, jotta SDK:n natiivikirjastopolut osoittavat
+levyllä oleviin oikeisiin tiedostoihin.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Vianetsintä
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Asennusohjelman tulostiedostoa ei ole allekirjoitettu, eikä tässä opetus-esimerkissä ole päivitysten
+julkaisupalvelua tai automaattisen päivityksen riippuvuutta. Tämä ei ole
+tuotantokäyttöön valmis sovellus.
 
-# View developer tools
-# Press F12 in the application
-```
+Windows 11 x64:ssä puhdas asennus, kaikki 10 yksikkö-/API-testiä, Electronin savukoe,
+natiivi HTTP- `/v1/models` päätepiste, purkamaton koontiversio sekä NSIS-
+ja kannettava paketointi onnistuivat. Alla kuvatun koontityökalun riippuvuuspäivityksen
+jälkeen puhdas asennus, yksikkö-/API-testit, savukoe, purettu
+koontiversio sekä NSIS- ja kannettava paketointi onnistuivat uudelleen. Purettu koontiversio
+sisälsi samat tiedostot kuin ennen päivitystä. Mallin lataamista ja keskustelun
+päättelyä, luodun suoritettavan tiedoston asentamista ja ARM64-toimintaa ei ole
+vahvistettu.
 
-### Testaus
-```bash
-# Run unit tests
-npm test
+### Koontityökalun riippuvuuksien ohitukset
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, uusin vakaa versio, käyttää riippuvuuksinaan versioita
+`tar`, `glob` ja `minimatch` joihin liittyy tunnettuja tietoturvaohjeita. Näitä paketteja
+käyttävät vain koontityökalut, eivät käynnissä oleva sovellus. Kenttä `overrides` kenttä
+tiedostossa `package.json` päivittää builderin uudempiin versioihin, joita electron-builderin
+seuraava pääversio jo käyttää:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Ohitus | Vaikutus |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Korvaa `glob` version 7 versiolla `glob` 14.0.6 tai uudemmalla |
+| `@electron/universal` `^3.0.6` | Käyttää ASAR 4:ää; tarvitaan vain macOS:n universaalikoontiversioihin |
+| `minimatch` `^11.0.8` versiolle `app-builder-lib` | Korvaa builderin käyttämän `minimatch` 10 |
+| `tar` `^8.0.2` versiolle `app-builder-lib` | Builder purkaa ladatut koontityökalut käyttämällä `tar` |
 
-## Suorituskyvyn optimointi
+Kohteen `node-gyp` merkintä pitää `node-gyp` versiossa `tar` 7. node-gyp 12.4.0, jota
+`@electron/rebuild` 4.2.1 käyttää, ei pysty lataamaan Node.js-otsaketiedostoja, kun käytössä on `tar` 8.
+node-gyp 13.2.0 lisää `tar` 8-tuen. Kun kyseinen versio on saatavilla, lisää
+`node-gyp` `^13.2.0` ohitus, poista `tar` 7-merkintä ja nosta
+`engines.node` versioalue vastaamaan node-gyp 13:a (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Tässä esimerkissä käytetään valmiiksi koottuja natiivikirjastoja, joten paketointi ei suorita node-gypiä.
 
-### Muistinhallinta
-- Tehokas viestien virtualisointi
-- Automaattinen roskien keräys
-- Mallin muistin seuranta
-- Resurssien siivous sovelluksen sulkemisen yhteydessä
+Suorita `npm audit` tarkistaaksesi riippuvuuksien tietoturvaohjeet. 13. joulukuuta 2026 koko
+auditointi ilmoitti **yhden vakavan** havainnon: `tar` 7.5.24, jota käyttää vain `node-gyp`
+versioon `@electron/rebuild`. `npm audit --omit=dev` ilmoitti **nolla**. Älä
+suorita `npm audit fix --force` sokeasti: se voi muuttaa testattua työkaluketjua.
 
-### Renderöinnin optimointi
-- Virtuaalinen vieritys pitkiä keskusteluja varten
-- Viestihistorian viivästetty lataus
-- Optimoidut React/DOM-päivitykset
-- GPU-kiihdytetyt animaatiot
+## Vianmääritys ja tietojen tallennus
 
-### Verkon optimointi
-- Yhteyksien yhdistäminen
-- Pyyntöjen eräajo
-- Automaattinen uudelleenyritto
-- Offline-tilan tuki
+Jos käynnistys epäonnistuu, sovellus näyttää virheilmoituksen. Tarkista viesti,
+vapaa levytila, alkuperäisen latauksen edellyttämä verkkoyhteys sekä mallin
+luettelo. Voit tarkastella käytettävissä olevia aliaksia komennolla `foundry model list` jos
+valinnainen CLI on asennettu. Jos oletusalias ei ole saatavilla, päivitä oletusarvo
+`model` tiedostossa `electron.js` ennen ensimmäistä käynnistystä.
 
-## Tietoturva
+Asetukset ja keskusteluhistoria tallentaa `electron-store` Electronin
+käyttäjäkohtaisen sovellusdatakansioon. Tallennustila **ei ole salattu**. Sovelluksen sulkeminen
+poistaa nykyisen mallin muistista ja hävittää sen SDK-hallinnan.
+Älä syötä arkaluonteisia tietoja tähän opetus-esimerkkiin.
 
-### Tietosuoja
-- Paikallinen ensisijainen arkkitehtuuri
-- Ei pilvitiedonsiirtoa (paikallinen tila)
-- Keskustelujen salattu tallennus
-- Turvallinen tunnistetietojen hallinta
+Jos olet jo käynnistänyt vanhemman version, lähdekoodin oletusarvon muuttaminen ei
+korvaa tallennettua mallivalintaa. Sulje sovellus, varmuuskopioi sen tiedosto ja poista
+tiedosto `config.json` kansiosta `Foundry Local Chat` tai
+`foundry-local-chat-windows11` kansion alta `%APPDATA%` palauttaaksesi asetukset
+ja historian. Kansion tarkka nimi riippuu siitä, miten Electron käynnistettiin.
 
-### Sovelluksen tietoturva
-- Hiekkalaatikkoon eristetyt renderöintiprosessit
-- Sisällön suojauskäytäntö (CSP)
-- Ei etäkoodin suorittamista
-- Turvallinen IPC-viestintä
+Pilvipalveluun vaihtamista, keskustelujen vientiä, Mica-tehosteita, automaattisia päivityksiä ja
+päästä päähän -testejä ei ole toteutettu tai määritetty tässä esimerkissä. Sen
+sisällön suojauskäytäntö estää verkkoyhteydet rendereriltä; mallipyynnöt
+lähetetään vain pääprosessista.
 
-## Vianetsintä
+## Jatka tutustumista
 
-### Yleiset ongelmat
-
-**Foundry Local ei käynnisty**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Mallien latausvirheet**
-- Varmista riittävä levytila
-- Tarkista internetyhteys latauksia varten
-- Päivitä GPU-ajurit
-- Kokeile eri mallivaihtoehtoja
-
-**Suorituskykyongelmat**
-- Seuraa järjestelmän resursseja
-- Säädä malliasetuksia
-- Ota laitteistokiihdytys käyttöön
-- Sulje muut resurssiintensiiviset sovellukset
-
-### Vikasietotila
-Ota vikasietoloki käyttöön asettamalla ympäristömuuttujat:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Osallistuminen
-
-### Kehitysympäristön asennus
-1. Haarauta arkisto
-2. Luo ominaisuushaara
-3. Asenna riippuvuudet: `npm install`
-4. Tee muutokset ja testaa
-5. Lähetä pull request
-
-### Koodityyli
-- ESLint-konfiguraatio mukana
-- Prettier koodin muotoiluun
-- TypeScript tyyppiturvallisuuteen
-- JSDoc-kommentit dokumentointiin
-
-## Oppimistavoitteet
-
-Kun olet suorittanut tämän esimerkin, ymmärrät:
-
-1. **Windows 11:n natiivikehitys**
-   - Fluent Design System -toteutus
-   - Windowsin natiivitoiminnot
-   - Electronin tietoturvakäytännöt
-
-2. **AI-mallien integrointi**
-   - Foundry Local -palvelun arkkitehtuuri
-   - Mallien elinkaaren hallinta
-   - Suorituskyvyn seuranta ja optimointi
-
-3. **Reaaliaikaiset chat-järjestelmät**
-   - Suoratoistovastausten käsittely
-   - Keskustelutilan hallinta
-   - Käyttäjäkokemuksen mallit
-
-4. **Tuotantosovelluksen kehitys**
-   - Virheiden käsittely ja palautuminen
-   - Suorituskyvyn optimointi
-   - Tietoturvan huomioiminen
-   - Testausstrategiat
-
-## Seuraavat askeleet
-
-- **Esimerkki 09**: Moniagenttinen orkestrointijärjestelmä
-- **Esimerkki 10**: Foundry Local työkalujen integrointina
-- **Edistyneet aiheet**: Mukautettujen mallien hienosäätö
-- **Käyttöönotto**: Yrityskäyttöönoton mallit
-
-## Lisenssi
-
-Tämä esimerkki noudattaa samaa lisenssiä kuin Microsoft Foundry Local -projekti.
+Tutustu [esimerkkiin 09](../09/README.md) moniagenttiorkestroinnista tai
+[esimerkkiin 10](../10/README.md) työkalujen integroinnista. SDK:n API-rajapintoja käsitellään
+[Foundry Local JavaScript SDK v2 -dokumentaatiossa.](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,38 @@
-# Kapitel 01: Transformation der KI-Bereitstellung für Edge-Geräte
+# Kapitel 01: KI-Bereitstellung für Edge-Geräte transformieren
 
-EdgeAI stellt einen Paradigmenwechsel in der Bereitstellung von künstlicher Intelligenz dar, bei dem KI-Funktionen von cloudbasiertem Processing auf lokale Edge-Geräte verlagert werden. Dieses Kapitel untersucht die grundlegenden Konzepte, Schlüsseltechnologien und praktischen Anwendungen, die diesen transformativen Ansatz der KI-Implementierung definieren.
+EdgeAI steht für einen Paradigmenwechsel bei der Bereitstellung künstlicher Intelligenz: KI-Funktionen werden von der cloudbasierten Verarbeitung auf lokale Edge-Geräte verlagert. Dieses Kapitel behandelt die grundlegenden Konzepte, Schlüsseltechnologien und praktischen Anwendungen, die diesen transformativen Ansatz zur Implementierung von KI prägen.
 
 ## Modulstruktur
 
 ### [Abschnitt 1: Grundlagen von EdgeAI](./01.EdgeAIFundamentals.md)
-Dieser Abschnitt legt die Basis, indem traditionelle cloudbasierte KI mit EdgeAI-Bereitstellungsmodellen verglichen wird. Wir analysieren entscheidende Technologien wie Modellquantisierung, Kompressionsoptimierung und Small Language Models (SLMs), die die rechnerischen Einschränkungen von Edge-Geräten überwinden. Die Diskussion hebt hervor, wie diese Innovationen verbesserte Datenschutzmaßnahmen, extrem niedrige Latenzzeiten und robuste Offline-Verarbeitungsfähigkeiten ermöglichen.
+Dieser Abschnitt legt die Grundlagen, indem er traditionelle cloudbasierte KI den Bereitstellungsmodellen für Edge-KI gegenüberstellt. Wir untersuchen entscheidende Schlüsseltechnologien, darunter Modellquantisierung, Komprimierungsoptimierung und Small Language Models (SLMs) die die Rechenbeschränkungen von Edge-Geräten überwinden. Die Diskussion hebt hervor, wie diese Innovationen verbesserten Datenschutz, extrem niedrige Latenz und robuste Offline-Verarbeitungsfunktionen ermöglichen.
 
 ### [Abschnitt 2: Fallstudien aus der Praxis](./02.RealWorldCaseStudies.md)
-Anhand konkreter Beispiele wie den Phi- und Mu-Modellökosystemen von Microsoft und dem KI-Berichtssystem von Japan Airlines zeigt dieser Abschnitt erfolgreiche EdgeAI-Implementierungen in verschiedenen Branchen. Diese Fallstudien bestätigen die außergewöhnliche Leistung von SLMs bei spezialisierten Aufgaben und veranschaulichen die praktischen Vorteile von Edge-Bereitstellungsstrategien.
+Anhand konkreter Beispiele wie Microsofts Phi- und Mu-Modellökosystemen sowie des KI-Berichtssystems von Japan Airlines zeigt dieser Abschnitt erfolgreiche EdgeAI-Implementierungen in verschiedenen Branchen. Diese Fallstudien bestätigen die außergewöhnliche Leistungsfähigkeit von SLMs bei spezialisierten Aufgaben und veranschaulichen die praktischen Vorteile von Edge-Bereitstellungsstrategien.
 
-### [Abschnitt 3: Leitfaden zur praktischen Umsetzung](./03.PracticalImplementationGuide.md)
-Dieser Abschnitt bietet umfassende Richtlinien zur Vorbereitung der Umgebung für praxisorientiertes Lernen, einschließlich der wesentlichen Entwicklungstools, Hardwareanforderungen, Kernmodellressourcen und Optimierungsframeworks. Er schafft die technische Grundlage, die Lernende benötigen, um eigene EdgeAI-Lösungen zu entwickeln und bereitzustellen.
+### [Abschnitt 3: Praktischer Implementierungsleitfaden](./03.PracticalImplementationGuide.md)
+Dieser Abschnitt bietet umfassende Richtlinien zur Vorbereitung der Umgebung für praktische Übungen und behandelt wichtige Entwicklungstools, Hardwareanforderungen, zentrale Modellressourcen und Optimierungs-Frameworks. Er schafft die technische Grundlage, die Lernende benötigen, um eigene EdgeAI-Lösungen zu entwickeln und bereitzustellen.
 
-### [Abschnitt 4: Hardwareplattformen für die Bereitstellung von EdgeAI](./04.EdgeDeployment.md)
-Dieser Abschnitt untersucht das Hardware-Ökosystem, das die Bereitstellung von EdgeAI ermöglicht, und behandelt Plattformen von Intel, Qualcomm, NVIDIA und Windows AI PCs. Es werden detaillierte Vergleiche der Hardwarefähigkeiten, plattformspezifische Optimierungstechniken und praktische Überlegungen zur Bereitstellung in verschiedenen Edge-Computing-Szenarien vorgestellt.
+### [Abschnitt 4: Hardwareplattformen für die Bereitstellung von Edge-KI](./04.EdgeDeployment.md)
+Dieser Abschnitt behandelt das Hardware-Ökosystem, das die Bereitstellung von Edge-KI ermöglicht, mit Plattformen von Intel, Qualcomm und NVIDIA sowie Windows-AI-PCs. Er bietet detaillierte Vergleiche der Hardwarefunktionen, plattformspezifischer Optimierungstechniken und praktischer Bereitstellungsaspekte für verschiedene Edge-Computing-Szenarien.
 
 ## Wichtige Lernergebnisse
 
-Am Ende dieses Kapitels werden die Leser verstehen:
+Am Ende dieses Kapitels werden die Leser Folgendes verstehen:
 - Die grundlegenden Unterschiede zwischen Cloud- und Edge-KI-Architekturen
-- Kernoptimierungstechniken für die Edge-Bereitstellung
-- Anwendungen und Erfolgsgeschichten aus der Praxis
+- Zentrale Optimierungstechniken für die Edge-Bereitstellung
+- Anwendungen aus der Praxis und Erfolgsgeschichten
 - Praktische Fähigkeiten zur Implementierung von EdgeAI-Lösungen
 - Auswahl von Hardwareplattformen und plattformspezifische Optimierungsansätze
-- Leistungsbewertung und Best Practices für die Bereitstellung
+- Leistungsvergleiche und bewährte Verfahren für die Bereitstellung
 
 ## Zukünftige Auswirkungen
 
-EdgeAI entwickelt sich zu einem entscheidenden Trend, der die Zukunft der KI-Bereitstellung prägt. Es ebnet den Weg für verteilte, effiziente und datenschutzfreundliche KI-Systeme, die unabhängig von der Cloud-Konnektivität arbeiten können und gleichzeitig hohe Leistungsstandards aufrechterhalten.
+EdgeAI entwickelt sich zu einem entscheidenden Trend, der die Zukunft der KI-Bereitstellung prägt. Damit ebnet EdgeAI den Weg für verteilte, effiziente und datenschutzfreundliche KI-Systeme, die unabhängig von einer Cloud-Verbindung arbeiten und zugleich hohe Leistungsstandards erfüllen können.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

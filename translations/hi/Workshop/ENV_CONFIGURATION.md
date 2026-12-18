@@ -1,29 +1,29 @@
-# पर्यावरण कॉन्फ़िगरेशन गाइड
+# पर्यावरण कॉन्फ़िगरेशन मार्गदर्शिका
 
 ## अवलोकन
 
-वर्कशॉप नमूने पर्यावरण वेरिएबल्स का उपयोग कॉन्फ़िगरेशन के लिए करते हैं, जो रिपॉजिटरी रूट में `.env` फ़ाइल में केंद्रीकृत हैं। यह कोड को संशोधित किए बिना आसान अनुकूलन की अनुमति देता है।
+Workshop के नमूने कॉन्फ़िगरेशन के लिए पर्यावरण चरों का उपयोग करते हैं, जिन्हें `.env` रिपॉज़िटरी के रूट में मौजूद फ़ाइल में केंद्रीकृत किया गया है। इससे कोड में बदलाव किए बिना आसानी से अनुकूलन किया जा सकता है।
 
 ## त्वरित शुरुआत
 
-### 1. आवश्यकताओं की पुष्टि करें
+### 1. पूर्वापेक्षाएँ जाँचें
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### 2. पर्यावरण कॉन्फ़िगर करें
 
-`.env` फ़ाइल पहले से ही समझदारी से डिफ़ॉल्ट सेटिंग्स के साथ कॉन्फ़िगर की गई है। अधिकांश उपयोगकर्ताओं को कुछ भी बदलने की आवश्यकता नहीं होगी।
+यह `.env` फ़ाइल पहले से ही उचित डिफ़ॉल्ट मानों के साथ कॉन्फ़िगर है। अधिकांश उपयोगकर्ताओं को कुछ भी बदलने की ज़रूरत नहीं होगी।
 
-**वैकल्पिक**: सेटिंग्स की समीक्षा करें और अनुकूलित करें:
+**वैकल्पिक**: सेटिंग की समीक्षा करें और उन्हें अनुकूलित करें:
 ```bash
 # Edit .env file
 notepad .env  # Windows
@@ -32,97 +32,97 @@ nano .env     # macOS/Linux
 
 ### 3. कॉन्फ़िगरेशन लागू करें
 
-**पायथन स्क्रिप्ट्स के लिए:**
+**Python स्क्रिप्ट के लिए:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**नोटबुक्स के लिए:**
+**नोटबुक के लिए:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
 ```
 
-## पर्यावरण वेरिएबल्स संदर्भ
+## पर्यावरण चरों का संदर्भ
 
 ### मुख्य कॉन्फ़िगरेशन
 
-| वेरिएबल | डिफ़ॉल्ट | विवरण |
+| चर | डिफ़ॉल्ट | विवरण |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | नमूनों के लिए डिफ़ॉल्ट मॉडल |
-| `FOUNDRY_LOCAL_ENDPOINT` | (खाली) | सेवा एंडपॉइंट ओवरराइड करें |
-| `PYTHONPATH` | वर्कशॉप पथ | पायथन मॉड्यूल खोज पथ |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | नमूनों के लिए डिफ़ॉल्ट मॉडल |
+| `FOUNDRY_LOCAL_ENDPOINT` | (खाली) | किसी मौजूदा OpenAI-संगत सेवा से कनेक्ट करें |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | स्थानीय SDK वेब-सेवा का बाइंड URL वैकल्पिक है |
+| `PYTHONPATH` | Workshop पथ | Python मॉड्यूल खोज पथ |
 
-**जब FOUNDRY_LOCAL_ENDPOINT सेट करें:**
-- रिमोट Foundry Local इंस्टेंस
-- कस्टम पोर्ट कॉन्फ़िगरेशन
-- विकास/उत्पादन अलगाव
+**इसे कब सेट करें FOUNDRY_LOCAL_ENDPOINT:**
+- दूरस्थ Foundry Local इंस्टेंस
+- लूपबैक नहीं करने वाले होस्ट के लिए HTTPS का उपयोग करें; HTTP केवल localhost या लूपबैक IP के लिए स्वीकार्य है।
 
 **उदाहरण:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### सत्र-विशिष्ट वेरिएबल्स
+### सत्र-विशिष्ट चर
 
 #### सत्र 02: RAG पाइपलाइन
-| वेरिएबल | डिफ़ॉल्ट | उद्देश्य |
+| चर | डिफ़ॉल्ट | उद्देश्य |
 |----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | एम्बेडिंग मॉडल |
-| `RAG_QUESTION` | पूर्व-कॉन्फ़िगर | परीक्षण प्रश्न |
+| `RAG_QUESTION` | पहले से कॉन्फ़िगर किया गया | परीक्षण प्रश्न |
 
 #### सत्र 03: बेंचमार्किंग
-| वेरिएबल | डिफ़ॉल्ट | उद्देश्य |
+| चर | डिफ़ॉल्ट | उद्देश्य |
 |----------|---------|---------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | बेंचमार्क करने के लिए मॉडल |
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | बेंचमार्क किए जाने वाले मॉडल |
 | `BENCH_ROUNDS` | `3` | प्रति मॉडल पुनरावृत्तियाँ |
-| `BENCH_PROMPT` | पूर्व-कॉन्फ़िगर | परीक्षण प्रॉम्प्ट |
-| `BENCH_STREAM` | `0` | पहले-टोकन विलंबता मापें |
+| `BENCH_PROMPT` | पहले से कॉन्फ़िगर किया गया | परीक्षण प्रॉम्प्ट |
+| `BENCH_STREAM` | `0` | पहले टोकन की विलंबता मापें |
 
 #### सत्र 04: मॉडल तुलना
-| वेरिएबल | डिफ़ॉल्ट | उद्देश्य |
+| चर | डिफ़ॉल्ट | उद्देश्य |
 |----------|---------|---------|
-| `SLM_ALIAS` | `phi-4-mini` | छोटा भाषा मॉडल |
+| `SLM_ALIAS` | `qwen3-0.6b` | छोटा भाषा मॉडल |
 | `LLM_ALIAS` | `qwen2.5-7b` | बड़ा भाषा मॉडल |
-| `COMPARE_PROMPT` | पूर्व-कॉन्फ़िगर | तुलना प्रॉम्प्ट |
-| `COMPARE_RETRIES` | `2` | पुनः प्रयास |
+| `COMPARE_PROMPT` | पहले से कॉन्फ़िगर किया गया | तुलना प्रॉम्प्ट |
+| `COMPARE_RETRIES` | `2` | पुनः प्रयासों की संख्या |
 
-#### सत्र 05: मल्टी-एजेंट ऑर्केस्ट्रेशन
-| वेरिएबल | डिफ़ॉल्ट | उद्देश्य |
+#### सत्र 05: बहु-एजेंट ऑर्केस्ट्रेशन
+| चर | डिफ़ॉल्ट | उद्देश्य |
 |----------|---------|---------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | शोधकर्ता एजेंट मॉडल |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | संपादक एजेंट मॉडल |
-| `AGENT_QUESTION` | पूर्व-कॉन्फ़िगर | परीक्षण प्रश्न |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | शोधकर्ता एजेंट मॉडल |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | संपादक एजेंट मॉडल |
+| `AGENT_QUESTION` | पहले से कॉन्फ़िगर किया गया | परीक्षण प्रश्न |
 
 ### विश्वसनीयता कॉन्फ़िगरेशन
 
-| वेरिएबल | डिफ़ॉल्ट | उद्देश्य |
+| चर | डिफ़ॉल्ट | उद्देश्य |
 |----------|---------|---------|
 | `SHOW_USAGE` | `1` | टोकन उपयोग प्रिंट करें |
-| `RETRY_ON_FAIL` | `1` | पुनः प्रयास लॉजिक सक्षम करें |
-| `RETRY_BACKOFF` | `1.0` | पुनः प्रयास विलंब (सेकंड) |
+| `RETRY_ON_FAIL` | `1` | पुनः प्रयास तर्क सक्षम करें |
+| `RETRY_BACKOFF` | `1.0` | पुनः प्रयास के बीच विलंब (सेकंड) |
 
 ## सामान्य कॉन्फ़िगरेशन
 
 ### विकास सेटअप (तेज़ पुनरावृत्ति)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### उत्पादन सेटअप (गुणवत्ता पर ध्यान केंद्रित)
+### प्रोडक्शन सेटअप (गुणवत्ता पर केंद्रित)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
@@ -131,43 +131,43 @@ SHOW_USAGE=0
 
 ### बेंचमार्किंग सेटअप
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### मल्टी-एजेंट विशेषज्ञता
+### बहु-एजेंट विशेषज्ञता
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
-### रिमोट विकास
+### दूरस्थ विकास
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## अनुशंसित मॉडल
 
-### उपयोग के मामले के अनुसार
+### उपयोग के अनुसार
 
-**सामान्य उद्देश्य:**
-- `phi-4-mini` - गुणवत्ता और गति का संतुलन
+**सामान्य प्रयोजन:**
+- `phi-4-mini` - गुणवत्ता और गति का संतुलित मेल
 
 **तेज़ प्रतिक्रियाएँ:**
 - `qwen2.5-0.5b` - बहुत तेज़, वर्गीकरण के लिए अच्छा
-- `phi-4-mini` - तेज़ और अच्छी गुणवत्ता
+- `phi-4-mini` - अच्छी गुणवत्ता के साथ तेज़
 
 **उच्च गुणवत्ता:**
-- `qwen2.5-7b` - सर्वोत्तम गुणवत्ता, उच्च संसाधन उपयोग
+- `qwen2.5-7b` - सर्वोत्तम गुणवत्ता, लेकिन अधिक संसाधनों का उपयोग
 - `phi-4-mini` - अच्छी गुणवत्ता, कम संसाधन
 
 **कोड जनरेशन:**
-- `deepseek-coder-1.3b` - कोड के लिए विशेष
-- `phi-4-mini` - सामान्य उद्देश्य कोडिंग
+- `qwen2.5-coder-0.5b` - कोड के लिए विशेषीकृत
+- `phi-4-mini` - सामान्य प्रयोजन के कोडिंग कार्यों के लिए
 
-### संसाधन उपलब्धता के अनुसार
+### उपलब्ध संसाधनों के अनुसार
 
 **कम संसाधन (< 8GB RAM):**
 ```bash
@@ -183,7 +183,7 @@ SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**उच्च संसाधन (16GB+ RAM):**
+**अधिक संसाधन (16GB+ RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
@@ -192,17 +192,20 @@ LLM_ALIAS=qwen2.5-14b
 
 ## उन्नत कॉन्फ़िगरेशन
 
-### कस्टम एंडपॉइंट्स
+### कस्टम एंडपॉइंट
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
 ### तापमान और सैंपलिंग (कोड में ओवरराइड करें)
@@ -222,17 +225,20 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Azure क्लाउड के नमूने आम तौर पर उपलब्ध Foundry Models v1 API का उपयोग करते हैं, जो यहाँ
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`पर उपलब्ध है; किसी दिनांकित `api-version` सेटिंग की आवश्यकता नहीं है।
+देखें [v1 API जीवनचक्र](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## समस्या निवारण
 
-### पर्यावरण वेरिएबल्स लोड नहीं हुए
+### पर्यावरण चर लोड नहीं हुए
 
 **लक्षण:**
-- स्क्रिप्ट्स गलत मॉडल का उपयोग करती हैं
+- स्क्रिप्ट गलत मॉडल का उपयोग करती हैं
 - कनेक्शन त्रुटियाँ
-- वेरिएबल्स मान्यता प्राप्त नहीं
+- चरों की पहचान नहीं हुई
 
 **समाधान:**
 ```bash
@@ -250,24 +256,24 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### सेवा कनेक्शन समस्याएँ
+### सेवा कनेक्शन संबंधी समस्याएँ
 
 **लक्षण:**
 - "कनेक्शन अस्वीकृत" त्रुटियाँ
-- "सेवा उपलब्ध नहीं"
+- "सेवा उपलब्ध नहीं है"
 - टाइमआउट त्रुटियाँ
 
 **समाधान:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -277,7 +283,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
 **लक्षण:**
 - "मॉडल नहीं मिला" त्रुटियाँ
-- "उपनाम मान्यता प्राप्त नहीं"
+- "उपनाम की पहचान नहीं हुई"
 
 **समाधान:**
 ```bash
@@ -285,13 +291,13 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
 ```
 
-### आयात त्रुटियाँ
+### इंपोर्ट त्रुटियाँ
 
 **लक्षण:**
 - "मॉड्यूल नहीं मिला" त्रुटियाँ
@@ -307,9 +313,9 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## कॉन्फ़िगरेशन परीक्षण
+## कॉन्फ़िगरेशन का परीक्षण
 
-### पर्यावरण लोडिंग सत्यापित करें
+### पर्यावरण लोडिंग की पुष्टि करें
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Foundry Local कनेक्शन परीक्षण करें
+### Foundry Local कनेक्शन का परीक्षण करें
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## सुरक्षा सर्वोत्तम प्रथाएँ
+## सुरक्षा के सर्वोत्तम तरीके
 
-### 1. कभी भी गुप्त जानकारी कमिट न करें
+### 1. सीक्रेट कभी कमिट न करें
 
 ```bash
 # .gitignore should include:
@@ -373,7 +387,7 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. API कुंजियों को घुमाएँ
+### 3. API कुंजियों को बदलते रहें
 
 ```bash
 # For Azure OpenAI or other cloud services
@@ -383,33 +397,36 @@ except Exception as e:
 ### 4. पर्यावरण-विशिष्ट कॉन्फ़िगरेशन का उपयोग करें
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ```
 
-## SDK दस्तावेज़ीकरण
+## SDK दस्तावेज़
 
-- **मुख्य रिपॉजिटरी**: https://github.com/microsoft/Foundry-Local
-- **पायथन SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API दस्तावेज़ीकरण**: नवीनतम के लिए SDK रिपॉजिटरी देखें
+- **मुख्य रिपॉज़िटरी**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API दस्तावेज़**: नवीनतम जानकारी के लिए SDK रिपॉज़िटरी देखें
 
 ## अतिरिक्त संसाधन
 
-- `QUICK_START.md` - शुरुआत गाइड
-- `Workshop/samples/*/README.md` - नमूना-विशिष्ट गाइड
+- `QUICK_START.md` - शुरुआत करने की मार्गदर्शिका
+- `Workshop/samples/*/README.md` - नमूना-विशिष्ट मार्गदर्शिकाएँ
 
 ---
 
 **अंतिम अपडेट**: 2025-01-08  
 **संस्करण**: 2.0  
-**SDK**: Foundry Local Python SDK (नवीनतम)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में दस्तावेज़ को आधिकारिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

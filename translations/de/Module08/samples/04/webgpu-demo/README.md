@@ -1,23 +1,23 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime-Demo
 
-Dieses Demo zeigt, wie KI-Modelle direkt im Browser mit WebGPU für Hardware-Beschleunigung und ONNX Runtime Web ausgeführt werden können.
+Diese Demo zeigt, wie KI-Modelle mithilfe von WebGPU zur Hardwarebeschleunigung direkt im Browser ausgeführt werden können.
 
-## Was Dieses Demonstriert
+## Was diese Demo zeigt
 
-- **Browser-basierte KI**: Modelle vollständig im Browser ausführen
-- **WebGPU-Beschleunigung**: Hardware-beschleunigte Inferenz, wenn verfügbar
-- **Datenschutzfreundlich**: Keine Daten verlassen Ihr Gerät
-- **Keine Installation**: Funktioniert in jedem kompatiblen Browser
-- **Sanfter Rückfall**: Fällt auf die CPU zurück, wenn WebGPU nicht verfügbar ist
+- **Browserbasierte KI**: Modelle vollständig im Browser ausführen
+- **WebGPU-Beschleunigung**: Hardwarebeschleunigte Inferenz, sofern verfügbar
+- **Datenschutz an erster Stelle**: Keine Daten verlassen dein Gerät
+- **Keine Installation erforderlich**: Funktioniert in jedem kompatiblen Browser
+- **Reibungsloser Fallback**: Wechselt auf die CPU, wenn WebGPU nicht verfügbar ist
 
-## Anforderungen
+## Voraussetzungen
 
-**Browser-Kompatibilität:**
+**Browserkompatibilität:**
 - Chrome/Edge 113+ mit aktiviertem WebGPU
 - WebGPU-Status prüfen: `chrome://gpu`
 - WebGPU aktivieren: `chrome://flags/#enable-unsafe-webgpu`
 
-## Demo Ausführen
+## Demo ausführen
 
 ### Option 1: Lokaler Server (Empfohlen)
 
@@ -33,81 +33,85 @@ python -m http.server 5173
 
 ### Option 2: VS Code Live Server
 
-1. Installieren Sie die "Live Server"-Erweiterung in VS Code
-2. Rechtsklick auf `index.html` → "Open with Live Server"
-3. Das Demo öffnet sich automatisch im Browser
+1. Die Erweiterung „Live Server“ in VS Code installieren
+2. Rechtsklick `index.html` → „Mit Live Server öffnen“
+3. Die Demo wird automatisch im Browser geöffnet
 
-## Was Sie Sehen Werden
+## Was dich erwartet
 
-1. **WebGPU-Erkennung**: Überprüft die Browser-Kompatibilität
-2. **Modell-Laden**: Lädt und initialisiert den MNIST-Klassifikator
-3. **Inferenz-Ausführung**: Führt Vorhersagen auf Beispieldaten aus
-4. **Leistungsmetriken**: Zeigt Ladezeit und Inferenzgeschwindigkeit
-5. **Ergebnisanzeige**: Vorhersagewahrscheinlichkeit und Rohdaten
+1. **WebGPU-Erkennung**: Prüft die Browserkompatibilität
+2. **Modell wird geladen**: Lädt den MNIST-Klassifikator herunter und initialisiert ihn
+3. **Inferenz ausführen**: Führt eine Vorhersage anhand von Beispieldaten aus
+4. **Leistungskennzahlen**: Zeigt Ladezeit und Inferenzgeschwindigkeit an
+5. **Ergebnisanzeige**: Vorhersagekonfidenz und Rohdaten
 
 ## Erwartete Leistung
 
-| Ausführungsanbieter | Modell-Laden | Inferenz | Hinweise |
-|---------------------|--------------|----------|----------|
-| **WebGPU**          | ~2-5s        | ~10-50ms | Hardware-beschleunigt |
-| **CPU (WASM)**      | ~2-5s        | ~50-200ms | Software-Rückfall |
+| Ausführungsanbieter | Modell-Ladezeit | Inferenz | Hinweise |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Hardwarebeschleunigt |
+| **CPU (WASM)** | ~2–5 s | ~50–200 ms | Software-Fallback |
 
 ## Fehlerbehebung
 
-**WebGPU Nicht Verfügbar:**
-- Aktualisieren Sie auf Chrome/Edge 113+
-- Aktivieren Sie WebGPU in `chrome://flags`
-- Überprüfen Sie, ob Ihre GPU-Treiber aktuell sind
-- Das Demo fällt automatisch auf die CPU zurück
+**WebGPU nicht verfügbar:**
+- Chrome aktualisieren auf/Edge 113+
+- WebGPU aktivieren in `chrome://flags`
+- Prüfe, ob die GPU-Treiber aktuell sind
+- Die Demo wechselt automatisch zur CPU
 
 **Ladefehler:**
-- Stellen Sie sicher, dass Sie über HTTP (nicht file://) bereitstellen
-- Überprüfen Sie die Netzwerkverbindung für den Modell-Download
-- Vergewissern Sie sich, dass CORS das ONNX-Modell nicht blockiert
+- Stelle sicher, dass du die Demo über HTTP bereitstellst (nicht über file://)
+- Prüfe die Netzwerkverbindung für den Modelldownload
+- Vergewissere dich, dass CORS das ONNX-Modell nicht blockiert
 
 **Leistungsprobleme:**
-- WebGPU bietet eine erhebliche Geschwindigkeitssteigerung gegenüber der CPU
-- Der erste Durchlauf kann langsamer sein, da das Modell heruntergeladen wird
-- Nachfolgende Durchläufe nutzen den Browser-Cache
+- WebGPU bietet eine erhebliche Beschleunigung gegenüber der CPU
+- Beim ersten Lauf kann es aufgrund des Modelldownloads langsamer sein
+- Bei späteren Durchläufen wird der Browser-Cache verwendet
 
 ## Integration mit Foundry Local
 
-Dieses WebGPU-Demo ergänzt Foundry Local und zeigt:
+Diese WebGPU-Demo ergänzt Foundry Local und zeigt:
 
-- **Client-seitige Inferenz** für maximalen Datenschutz
-- **Offline-Fähigkeiten**, wenn keine Internetverbindung verfügbar ist  
-- **Edge-Bereitstellung** für ressourcenbeschränkte Umgebungen
-- **Hybride Architekturen**, die lokale und serverseitige Inferenz kombinieren
+- **Clientseitige Inferenz** für maximalen Datenschutz
+- **Offline-Funktionen** wenn keine Internetverbindung verfügbar ist  
+- **Edge-Bereitstellung** für Umgebungen mit begrenzten Ressourcen
+- **Hybride Architekturen** mit lokaler und serverseitiger Inferenz
 
-Für Produktionsanwendungen sollten Sie Folgendes in Betracht ziehen:
-- Verwenden Sie Foundry Local für serverseitige Inferenz
-- Nutzen Sie WebGPU für clientseitige Vor- und Nachverarbeitung
-- Implementieren Sie intelligentes Routing zwischen lokaler und remote Inferenz
+Für Produktionsanwendungen solltest du Folgendes in Betracht ziehen:
+- Foundry Local für serverseitige Inferenz verwenden
+- WebGPU für die clientseitige Vorverarbeitung verwenden/Nachverarbeitung verwenden
+- Intelligentes Routing für lokale/entfernte Inferenz implementieren
 
 ## Technische Details
 
 **Verwendetes Modell:**
 - MNIST-Ziffernklassifikator (ONNX-Format)
-- Eingabe: 28x28 Graustufenbilder
-- Ausgabe: 10-Klassen-Wahrscheinlichkeitsverteilung
-- Größe: ~500KB (schneller Download)
+- Eingabe: Graustufenbilder mit 28 × 28 Pixeln
+- Ausgabe: Wahrscheinlichkeitsverteilung über 10 Klassen
+- Größe: ~500 KB (schneller Download)
 
 **ONNX Runtime Web:**
-- WebGPU-Ausführungsanbieter für GPU-Beschleunigung
-- WASM-Ausführungsanbieter für CPU-Rückfall
-- Automatische Optimierung und Graph-Optimierung
+- WebGPU-Ausführungsanbieter zur GPU-Beschleunigung
+- WASM-Ausführungsanbieter als CPU-Fallback
+- Automatische Optimierung und Graphoptimierung
 
 **Browser-APIs:**
-- WebGPU für Hardware-Zugriff
-- Web Workers für Hintergrundverarbeitung (zukünftige Erweiterung)
+- WebGPU für den Hardwarezugriff
+- Web Workers für die Hintergrundverarbeitung (zukünftige Erweiterung)
 - WebAssembly für effiziente Berechnungen
 
 ## Nächste Schritte
 
-- Testen Sie mit benutzerdefinierten ONNX-Modellen
-- Implementieren Sie echten Bild-Upload und Klassifikation
-- Fügen Sie Streaming-Inferenz für größere Modelle hinzu
-- Integrieren Sie Kamera-/Mikrofoneingaben
+- Mit benutzerdefinierten ONNX-Modellen ausprobieren
+- Echten Bild-Upload und echte Klassifizierung implementieren
+- Streaming-Inferenz für größere Modelle hinzufügen
+- Mit Kamera integrieren/Mikrofoneingabe
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

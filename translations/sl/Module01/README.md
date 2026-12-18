@@ -1,36 +1,38 @@
-# Poglavje 01: Preoblikovanje uvajanja umetne inteligence za robne naprave
+# Poglavje 01: Preoblikovanje uvajanja umetne inteligence na robu
 
-EdgeAI predstavlja paradigmatski premik v uvajanju umetne inteligence, saj prenaša zmogljivosti AI iz obdelave v oblaku na lokalne robne naprave. To poglavje raziskuje temeljne koncepte, ključne tehnologije in praktične aplikacije, ki opredeljujejo ta preoblikovalni pristop k implementaciji umetne inteligence.
+EdgeAI predstavlja spremembo paradigme pri uvajanju umetne inteligence, saj zmogljivosti umetne inteligence prenaša iz obdelave v oblaku na lokalne robne naprave. V tem poglavju so predstavljeni temeljni koncepti, ključne tehnologije in praktične uporabe, ki opredeljujejo ta preobrazbeni pristop k uvajanju umetne inteligence.
 
-## Struktura modula
+## Zgradba modula
 
-### [Razdelek 1: Osnove EdgeAI](./01.EdgeAIFundamentals.md)
-Ta razdelek postavlja temelje z primerjavo tradicionalnih modelov AI v oblaku in modelov uvajanja AI na robu. Preučujemo ključne tehnologije, kot so kvantizacija modelov, optimizacija stiskanja in majhni jezikovni modeli (SLM), ki premagujejo računske omejitve robnih naprav. Razprava poudarja, kako te inovacije zagotavljajo izboljšano zaščito zasebnosti, izjemno nizko zakasnitev in zanesljive zmogljivosti za obdelavo brez povezave.
+### [1. razdelek: Osnove EdgeAI](./01.EdgeAIFundamentals.md)
+Ta razdelek postavlja temelje s primerjavo tradicionalne umetne inteligence v oblaku in modelov uvajanja umetne inteligence na robu. Obravnavamo ključne omogočitvene tehnologije, vključno s kvantizacijo modelov, optimizacijo stiskanja in majhnimi jezikovnimi modeli (SLMs) ki premagujejo računske omejitve robnih naprav. Razprava poudarja, kako te inovacije zagotavljajo boljšo zaščito zasebnosti, izjemno nizko zakasnitev in zanesljivo obdelavo brez povezave.
 
-### [Razdelek 2: Študije primerov iz resničnega sveta](./02.RealWorldCaseStudies.md)
-S konkretnimi primeri, kot so ekosistemi modelov Phi in Mu podjetja Microsoft ter sistem poročanja AI družbe Japan Airlines, ta razdelek prikazuje uspešne implementacije EdgeAI v različnih industrijah. Te študije primerov potrjujejo izjemno zmogljivost SLM-jev pri specializiranih nalogah in ponazarjajo praktične prednosti strategij uvajanja na robu.
+### [2. razdelek: Študije primerov iz resničnega sveta](./02.RealWorldCaseStudies.md)
+S konkretnimi primeri, kot so Microsoftovi ekosistemi modelov Phi in Mu ter sistem umetne inteligence za poročanje družbe Japan Airlines, ta razdelek prikazuje uspešne uvedbe EdgeAI v različnih panogah. Te študije primerov potrjujejo izjemno zmogljivost modelov SLM pri specializiranih opravilih in ponazarjajo praktične prednosti strategij uvajanja na robu.
 
-### [Razdelek 3: Praktični vodnik za implementacijo](./03.PracticalImplementationGuide.md)
-Ta razdelek ponuja celovite smernice za pripravo okolja za praktično učenje, vključno z osnovnimi razvojnimi orodji, zahtevami glede strojne opreme, ključnimi viri modelov in okviri za optimizacijo. Postavlja tehnične temelje, ki so potrebni, da se učenci naučijo graditi in uvajati lastne rešitve EdgeAI.
+### [3. razdelek: Praktični vodnik za implementacijo](./03.PracticalImplementationGuide.md)
+Ta razdelek ponuja izčrpna navodila za pripravo okolja za praktično učenje ter obravnava nujna razvojna orodja, zahteve glede strojne opreme, ključne vire modelov in ogrodja za optimizacijo. Vzpostavlja tehnične temelje, ki jih udeleženci potrebujejo za izdelavo in uvajanje lastnih rešitev EdgeAI.
 
-### [Razdelek 4: Strojne platforme za uvajanje EdgeAI](./04.EdgeDeployment.md)
-Ta razdelek raziskuje ekosistem strojne opreme, ki omogoča uvajanje EdgeAI, in zajema platforme podjetij Intel, Qualcomm, NVIDIA ter Windows AI PC-je. Ponuja podrobne primerjave zmogljivosti strojne opreme, tehnike optimizacije, specifične za platformo, ter praktične vidike uvajanja v različnih scenarijih robnega računalništva.
+### [4. razdelek: Strojne platforme za uvajanje umetne inteligence na robu](./04.EdgeDeployment.md)
+Ta razdelek obravnava ekosistem strojne opreme, ki omogoča uvajanje umetne inteligence na robu, in zajema platforme podjetij Intel, Qualcomm in NVIDIA ter računalnike Windows AI. Ponuja podrobne primerjave zmogljivosti strojne opreme, tehnik optimizacije za posamezne platforme in praktičnih vidikov uvajanja v različnih scenarijih robnega računalništva.
 
-## Ključni učni cilji
+## Ključni učni izidi
 
-Do konca tega poglavja bodo bralci razumeli:
-- Temeljne razlike med arhitekturami AI v oblaku in na robu
-- Osnovne tehnike optimizacije za uvajanje na robu
-- Aplikacije iz resničnega sveta in uspešne zgodbe
-- Praktične veščine za implementacijo rešitev EdgeAI
-- Izbor strojnih platform in pristope optimizacije, specifične za platformo
-- Merjenje zmogljivosti in najboljše prakse za uvajanje
+Ob koncu tega poglavja bodo bralci razumeli:
+- temeljne razlike med arhitekturami umetne inteligence v oblaku in na robu
+- ključne tehnike optimizacije za uvajanje na robu
+- uporabe v resničnem svetu in zgodbe o uspehu
+- praktične veščine za implementacijo rešitev EdgeAI
+- izbiro strojnih platform in pristope k optimizaciji za posamezne platforme
+- primerjalno vrednotenje zmogljivosti in najboljše prakse uvajanja
 
-## Prihodnje implikacije
+## Prihodnje posledice
 
-EdgeAI se pojavlja kot ključni trend, ki oblikuje prihodnost uvajanja umetne inteligence, saj odpira pot za razpršene, učinkovite in zasebnost varujoče AI sisteme, ki lahko delujejo neodvisno od povezljivosti v oblaku, hkrati pa ohranjajo visoke standarde zmogljivosti.
+EdgeAI postaja ključni trend, ki oblikuje prihodnost uvajanja umetne inteligence in utira pot porazdeljenim, učinkovitim sistemom umetne inteligence, ki varujejo zasebnost ter lahko delujejo neodvisno od povezave z oblakom, obenem pa ohranjajo visoko raven zmogljivosti.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

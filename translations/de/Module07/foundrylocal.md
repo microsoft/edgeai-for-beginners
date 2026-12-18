@@ -1,21 +1,21 @@
-# Foundry Local auf Windows & Mac
+# Foundry Local unter Windows und Mac
 
-Diese Anleitung hilft Ihnen, Microsoft Foundry Local auf Windows und Mac zu installieren, auszuführen und zu integrieren. Alle Schritte und Befehle wurden anhand der Microsoft Learn-Dokumentation validiert.
+Dieser Leitfaden hilft Ihnen bei der Installation, Ausführung und Integration von Microsoft Foundry Local unter Windows und Mac. Alle Schritte und Befehle wurden anhand der Microsoft Learn-Dokumentation überprüft.
 
 - Erste Schritte: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architektur: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI-Referenz: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - SDKs integrieren: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- HF-Modelle kompilieren (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- Windows AI: Lokal vs. Cloud: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- HF-Modelle kompilieren (Eigenes Modell verwenden): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: lokal oder Cloud: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) Installation / Upgrade auf Windows
+## 1) Installieren / Unter Windows aktualisieren
 
 - Installation:
 ```cmd
 winget install Microsoft.FoundryLocal
 ```
-- Upgrade:
+- Aktualisieren:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
@@ -26,7 +26,7 @@ foundry --version
      
 **Installation / Mac**
 
-**MacOS**: 
+**macOS**: 
 Öffnen Sie ein Terminal und führen Sie den folgenden Befehl aus:
 ```bash
    brew tap microsoft/foundrylocal
@@ -39,13 +39,13 @@ foundry --version
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
-- Service:
+- Dienst:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
 - Cache:
 ```cmd
@@ -54,18 +54,20 @@ foundry cache list
 ```
 
 Hinweise:
-- Der Service stellt eine OpenAI-kompatible REST-API bereit. Der Endpunkt-Port wird dynamisch zugewiesen; verwenden Sie `foundry service status`, um ihn zu ermitteln.
-- Nutzen Sie die SDKs für mehr Komfort; sie übernehmen die Endpunkt-Erkennung automatisch, wo unterstützt.
+- Der Dienst stellt eine OpenAI-kompatible REST-API bereit. Der Port des Endpunkts wird dynamisch zugewiesen; verwenden Sie `foundry server status` um ihn zu ermitteln.
+- Verwenden Sie der Einfachheit halber die SDKs; sofern unterstützt, ermitteln diese den Endpunkt automatisch.
+- Für Windows Foundry Local v2.5.0 wird der Alias small-chat `qwen3-0.6b` aufgelöst zu `qwen3-0.6b-generic-cpu:4`. Verwenden Sie den Alias mit der CLI und die aufgelöste Varianten-ID in OpenAI-kompatiblen Anfragen. Katalogeinträge und nutzbare Varianten hängen vom Gerät, der Hardware und der Verfügbarkeit im Katalog ab; prüfen Sie `foundry model list` auf dem Zielcomputer.
+- Siehe die [Versionshinweise zu Foundry Local v2.5.0](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [SDK-Schnellstarts für v2.5.0](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), und [aktuelle SDK-Referenz](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) Lokalen Endpunkt entdecken (Dynamischer Port)
+## 3) Lokalen Endpunkt ermitteln (Dynamischer Port)
 
-Foundry Local weist bei jedem Start des Services einen dynamischen Port zu:
+Foundry Local weist jedes Mal, wenn der Dienst gestartet wird, einen dynamischen Port zu:
 ```cmd
-foundry service status
+foundry server status
 ```
-Verwenden Sie die gemeldete URL `http://localhost:<PORT>` als Ihre `base_url` mit OpenAI-kompatiblen Pfaden (zum Beispiel `/v1/chat/completions`).
+Verwenden Sie den gemeldeten `http://localhost:<PORT>` als Ihren `base_url` mit OpenAI-kompatiblen Pfaden (zum Beispiel, `/v1/chat/completions`).
 
-## 4) Schneller Test über OpenAI Python SDK
+## 4) Schnelltest mit dem OpenAI Python SDK
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -83,25 +85,25 @@ PY
 Referenzen:
 - SDK-Integration: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) Eigenes Modell bereitstellen (Mit Olive kompilieren)
+## 5) Eigenes Modell verwenden (Mit Olive kompilieren)
 
-Falls Sie ein Modell benötigen, das nicht im Katalog enthalten ist, können Sie es mit Olive zu ONNX für Foundry Local kompilieren.
+Wenn Sie ein Modell benötigen, das nicht im Katalog enthalten ist, kompilieren Sie es mit Olive für Foundry Local in das ONNX-Format.
 
-Ablauf auf hoher Ebene (siehe Dokumentation für Schritte):
+Ablauf auf hoher Ebene (Schritte finden Sie in der Dokumentation):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 Dokumentation:
 - BYOM-Kompilierung: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
 ## 6) Fehlerbehebung
 
-- Service-Status und Logs prüfen:
+- Dienststatus und Protokolle prüfen:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
 - Cache leeren oder verschieben:
 ```cmd
@@ -109,21 +111,23 @@ foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- Auf die neueste Vorschau aktualisieren:
+- Auf die neueste Vorschauversion aktualisieren:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) Verwandte Windows-Entwicklererfahrung
+## 7) Verwandte Themen zur Windows-Entwicklerumgebung
 
-- Windows lokal vs. Cloud-AI-Optionen, einschließlich Foundry Local und Windows ML:
+- Optionen für lokale KI unter Windows oder KI in der Cloud, einschließlich Foundry Local und Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- VS Code AI Toolkit mit Foundry Local (verwenden Sie `foundry service status`, um die Chat-Endpunkt-URL zu erhalten):
+- VS Code AI Toolkit mit Foundry Local (verwenden Sie `foundry server status` um die Chat-Endpunkt-URL abzurufen):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[Weiterer Windows-Entwickler](./windowdeveloper.md)
+[Nächster Beitrag für Windows-Entwickler](./windowdeveloper.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

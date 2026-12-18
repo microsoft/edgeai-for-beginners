@@ -2,11 +2,11 @@
 
 ![Pengantar Edge AI](../../translated_images/id/cover.eb18d1b9605d754b.webp)
 
-Selamat datang dalam perjalanan Anda ke **Edge Artificial Intelligence** – pendekatan revolusioner yang membawa kekuatan AI langsung ke tempat data dibuat dan keputusan perlu diambil. Pengantar ini akan membangun dasar untuk memahami mengapa Edge AI mewakili masa depan komputasi cerdas dan bagaimana Anda dapat menguasai penerapannya.
+Selamat datang dalam perjalanan Anda mengenal **Kecerdasan Buatan Edge** – pendekatan revolusioner yang menghadirkan kemampuan AI langsung ke tempat data dibuat dan keputusan perlu diambil. Pengantar ini akan menjadi landasan untuk memahami alasan Edge AI merupakan masa depan komputasi cerdas dan cara menguasai penerapannya.
 
 ## Apa itu Edge AI?
 
-Edge AI adalah pergeseran mendasar dari pemrosesan AI berbasis cloud tradisional ke **kecerdasan lokal di perangkat**. Alih-alih mengirim data ke server yang jauh, Edge AI memproses informasi langsung di perangkat edge – seperti smartphone, sensor IoT, peralatan industri, kendaraan otonom, dan sistem tertanam.
+Edge AI merupakan pergeseran mendasar dari pemrosesan AI tradisional berbasis cloud menuju **kecerdasan lokal pada perangkat**. Alih-alih mengirim data ke server yang jauh, Edge AI memproses informasi langsung di perangkat edge—ponsel pintar, sensor IoT, peralatan industri, kendaraan otonom, dan sistem tertanam.
 
 ### Paradigma Edge AI
 
@@ -15,196 +15,197 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Pergeseran paradigma ini menghilangkan perjalanan data ke cloud, memungkinkan:
-- **Respon instan** (latensi sub-milidetik)
-- **Privasi yang lebih baik** (data tidak pernah meninggalkan perangkat)
-- **Operasi yang andal** (berfungsi tanpa konektivitas internet)
-- **Pengurangan biaya** (penggunaan bandwidth dan komputasi cloud minimal)
+Saat aplikasi melakukan inferensi secara lokal alih-alih memanggil layanan cloud, aplikasi dapat menghindari perjalanan bolak-balik melalui jaringan tersebut:
+- **Latensi lebih rendah** saat model dan data yang diperlukan tersedia secara lokal; waktu respons sebenarnya bergantung pada perangkat dan beban kerja
+- **Kontrol lebih besar atas data** karena aplikasi dapat memproses data secara lokal alih-alih mengirimkannya ke layanan cloud
+- **Operasi luring** saat aplikasi, model, dan dependensinya tidak memerlukan koneksi jaringan
+- **Transfer data lebih sedikit** dan berpotensi mengurangi penggunaan komputasi cloud, dengan mempertimbangkan biaya perangkat keras lokal, energi, dan pemeliharaan
 
 ## Mengapa Edge AI Penting Saat Ini
 
-### Badai Inovasi yang Sempurna
+### Perpaduan Sempurna Inovasi
 
-Tiga tren teknologi telah bersatu untuk membuat Edge AI tidak hanya mungkin, tetapi juga penting:
+Tiga tren teknologi berpadu sehingga Edge AI tidak hanya memungkinkan, tetapi juga menjadi kebutuhan:
 
-1. **Revolusi Perangkat Keras**: Chipset modern (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) kini memiliki akselerasi AI dalam paket yang ringkas dan hemat daya
-2. **Optimasi Model**: Small Language Models (SLMs) seperti Phi-4, Gemma, dan Mistral memberikan 80-90% kinerja model besar dalam ukuran hanya 10-20%
-3. **Permintaan Dunia Nyata**: Industri membutuhkan AI yang instan, privat, dan andal yang tidak dapat disediakan oleh solusi cloud
+1. **Revolusi Perangkat Keras**: Chipset modern (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) kini menyertakan akselerasi AI dalam perangkat yang ringkas dan hemat daya
+2. **Optimasi Model**: Model Bahasa Kecil (SLM) dapat mengurangi kebutuhan penerapan, tetapi kualitas dan penggunaan sumber daya bergantung pada model, tugas, perangkat keras, dan metode optimasi
+3. **Permintaan Dunia Nyata**: Berbagai industri membutuhkan AI yang instan, privat, dan andal, yang tidak dapat disediakan oleh solusi cloud
 
-### Pendorong Bisnis yang Kritis
+### Pendorong Bisnis Utama
 
 **Privasi & Kepatuhan**
-- Kesehatan: Data pasien harus tetap di tempat (kepatuhan HIPAA)
-- Keuangan: Pemrosesan transaksi membutuhkan kedaulatan data
-- Manufaktur: Proses-proses yang bersifat rahasia perlu dilindungi dari paparan
+- Layanan kesehatan: Lindungi informasi pasien dan patuhi persyaratan yang berlaku bagi organisasi dan penerapan
+- Keuangan: Terapkan persyaratan tata kelola dan residensi data dalam pemrosesan transaksi
+- Manufaktur: Lindungi data operasional dan hak milik dari akses tanpa izin
 
 **Persyaratan Kinerja**
-- Kendaraan otonom: Keputusan yang kritis untuk keselamatan dalam hitungan milidetik
-- Otomasi industri: Pengendalian kualitas dan pemantauan keselamatan secara real-time
-- Gaming & AR/VR: Pengalaman imersif membutuhkan latensi yang tidak terdeteksi
+- Kendaraan otonom: Keputusan penting bagi keselamatan dalam hitungan milidetik
+- Otomatisasi industri: Kontrol kualitas dan pemantauan keselamatan secara waktu nyata
+- Game & AR/VR: Pengalaman imersif menuntut latensi yang tidak terasa
 
 **Efisiensi Ekonomi**
 - Telekomunikasi: Memproses jutaan pembacaan sensor IoT secara lokal
-- Ritel: Analitik di dalam toko tanpa biaya bandwidth yang besar
+- Ritel: Analitik di dalam toko tanpa biaya bandwidth yang sangat besar
 - Kota pintar: Kecerdasan terdistribusi di ribuan perangkat
 
-## Industri yang Ditransformasi oleh Edge AI
+## Industri yang Bertransformasi oleh Edge AI
 
 ### 🏭 **Manufaktur & Industri 4.0**
-- **Pemeliharaan Prediktif**: Model AI pada peralatan industri memprediksi kegagalan sebelum terjadi
-- **Pengendalian Kualitas**: Deteksi cacat secara real-time di jalur produksi
-- **Pemantauan Keselamatan**: Deteksi bahaya dan respons langsung
-- **Rantai Pasokan**: Pengelolaan inventaris cerdas di setiap node
+- **Pemeliharaan Prediktif**: Model AI pada peralatan industri memprediksi kerusakan sebelum terjadi
+- **Kontrol Kualitas**: Deteksi cacat secara waktu nyata di lini produksi
+- **Pemantauan Keselamatan**: Deteksi dan penanganan bahaya secara langsung
+- **Rantai Pasokan**: Manajemen inventaris cerdas di setiap titik
 
-**Dampak Dunia Nyata**: Siemens menggunakan Edge AI untuk pemeliharaan prediktif, mengurangi waktu henti hingga 30-50% dan biaya pemeliharaan hingga 25%.
+**Contoh penggunaan**: Model lokal dapat menganalisis data sensor peralatan dan membantu menandai kondisi yang perlu diperiksa oleh tim pemeliharaan.
 
-### 🏥 **Kesehatan & Perangkat Medis**
-- **Pencitraan Diagnostik**: Analisis X-ray dan MRI berbasis AI di tempat perawatan
+### 🏥 **Layanan Kesehatan & Perangkat Medis**
+- **Pencitraan Diagnostik**: Analisis rontgen dan MRI berbasis AI di titik pelayanan
 - **Pemantauan Pasien**: Penilaian kesehatan berkelanjutan melalui perangkat wearable
-- **Bantuan Bedah**: Panduan real-time selama prosedur
-- **Penemuan Obat**: Pemrosesan lokal simulasi molekuler
+- **Bantuan Bedah**: Panduan waktu nyata selama prosedur
+- **Penemuan Obat**: Pemrosesan simulasi molekuler secara lokal
 
-**Dampak Dunia Nyata**: Solusi Edge AI dari Philips memungkinkan radiolog mendiagnosis kondisi 40% lebih cepat sambil mempertahankan akurasi 99%.
+**Contoh penggunaan**: Alur kerja pencitraan dapat menjalankan model di dekat perangkat untuk membantu memprioritaskan gambar yang perlu ditinjau secara klinis. Setiap penggunaan klinis memerlukan validasi dan pengawasan yang sesuai.
 
 ### 🚗 **Sistem Otonom & Transportasi**
-- **Kendaraan Otonom**: Pengambilan keputusan dalam hitungan detik untuk navigasi dan keselamatan
-- **Manajemen Lalu Lintas**: Pengendalian persimpangan cerdas dan optimasi aliran
-- **Operasi Armada**: Optimasi rute real-time dan pemantauan kesehatan kendaraan
-- **Logistik**: Robot gudang otonom dan sistem pengiriman
+- **Kendaraan Swakemudi**: Pengambilan keputusan dalam sekejap untuk navigasi dan keselamatan
+- **Manajemen Lalu Lintas**: Pengendalian persimpangan dan arus lalu lintas secara cerdas
+- **Operasional Armada**: Optimasi rute dan pemantauan kondisi kendaraan secara waktu nyata
+- **Logistik**: Robot gudang dan sistem pengiriman otonom
 
-**Dampak Dunia Nyata**: Sistem Full Self-Driving Tesla memproses data sensor secara lokal, membuat lebih dari 40 keputusan per detik untuk navigasi otonom yang aman.
+**Contoh penggunaan**: Kendaraan dapat memproses data sensor secara lokal untuk mendukung navigasi dan fitur bantuan pengemudi. Sistem yang berperan penting bagi keselamatan memerlukan validasi yang ketat.
 
 ### 🏙️ **Kota Pintar & Infrastruktur**
-- **Keamanan Publik**: Deteksi ancaman real-time dan respons darurat
-- **Manajemen Energi**: Optimasi jaringan pintar dan integrasi energi terbarukan
-- **Pemantauan Lingkungan**: Kualitas udara, polusi suara, dan pelacakan iklim
-- **Perencanaan Kota**: Analisis aliran lalu lintas dan optimasi infrastruktur
+- **Keselamatan Publik**: Deteksi ancaman dan tanggap darurat secara waktu nyata
+- **Manajemen Energi**: Optimasi jaringan listrik pintar dan integrasi energi terbarukan
+- **Pemantauan Lingkungan**: Kualitas udara, polusi suara, dan pemantauan iklim
+- **Perencanaan Perkotaan**: Analisis arus lalu lintas dan optimasi infrastruktur
 
-**Dampak Dunia Nyata**: Inisiatif kota pintar Singapura menggunakan lebih dari 100.000 sensor Edge AI untuk manajemen lalu lintas, mengurangi waktu perjalanan hingga 25%.
+**Contoh penggunaan**: Sistem lalu lintas dapat memproses data kamera atau sensor secara lokal dan hanya membagikan informasi yang diperlukan untuk manajemen lalu lintas.
 
-### 📱 **Teknologi Konsumen & Mobile**
-- **AI Smartphone**: Fotografi yang ditingkatkan, asisten suara, dan personalisasi
-- **Rumah Pintar**: Otomasi cerdas dan sistem keamanan
+### 📱 **Teknologi Konsumen & Seluler**
+- **AI Ponsel Pintar**: Fotografi yang ditingkatkan, asisten suara, dan personalisasi
+- **Rumah Pintar**: Otomatisasi dan sistem keamanan cerdas
 - **Perangkat Wearable**: Pemantauan kesehatan dan optimasi kebugaran
-- **Gaming**: Peningkatan grafis real-time dan optimasi gameplay
+- **Game**: Peningkatan grafis dan optimasi permainan secara waktu nyata
 
-**Dampak Dunia Nyata**: Neural Engine Apple memproses 15,8 triliun operasi per detik secara lokal, memungkinkan fitur seperti terjemahan bahasa real-time dan fotografi komputasional.
+**Contoh penggunaan**: Ponsel dan PC dapat menjalankan model gambar dan bahasa secara lokal untuk fitur seperti penyempurnaan gambar atau penerjemahan.
 
-## Small Language Models: Mesin Edge AI
+## Model Bahasa Kecil: Mesin Penggerak Edge AI
 
-### Apa itu Small Language Models (SLMs)?
+### Apa Itu Model Bahasa Kecil (SLM)?
 
-SLMs adalah **versi terkompresi dan dioptimalkan** dari model bahasa besar, yang dirancang khusus untuk penerapan di edge:
+Model Bahasa Kecil (SLM) adalah model bahasa yang dirancang atau diadaptasi agar menggunakan lebih sedikit sumber daya dibandingkan banyak model bahasa besar. Ukuran dan kemampuannya berbeda-beda menurut model:
 
-- **Phi-4**: 14B parameter, dioptimalkan untuk penalaran dan pembuatan kode
-- **Gemma 2B/7B**: Model efisien Google untuk berbagai tugas NLP
-- **Mistral-7B**: Model berkinerja tinggi dengan lisensi ramah komersial
-- **Qwen Series**: Model multibahasa Alibaba yang dioptimalkan untuk penerapan mobile
+- **Phi-4**: Anggota keluarga model dengan 14B parameter yang dirancang untuk tugas penalaran dan bahasa
+- **Gemma 3**: Keluarga model Google dengan ukuran dan kemampuan yang berbeda pada tiap variannya
+- **Mistral**: Keluarga model bahasa; periksa lisensi dan persyaratan penerapan model yang dipilih
+- **Qwen**: Keluarga model multibahasa dengan kemampuan dan lisensi yang berbeda-beda menurut versinya
 
 ### Keunggulan SLM
 
-| Kemampuan | Model Bahasa Besar | Small Language Models |
-|-----------|---------------------|-----------------------|
-| **Ukuran** | 70B-405B parameter | 1B-14B parameter |
-| **Memori** | 40-200GB RAM | 2-16GB RAM |
-| **Kecepatan Inferensi** | 2-10 detik | 50-500ms |
-| **Penerapan** | Server kelas atas | Smartphone, perangkat tertanam |
-| **Biaya** | $1000s/bulan | Biaya perangkat keras sekali |
-| **Privasi** | Data dikirim ke cloud | Pemrosesan tetap lokal |
+| Karakteristik | Model Bahasa Besar | Model Bahasa Kecil |
+|------------|----------------------|----------------------|
+| **Ukuran** | Sering kali besar, tetapi bergantung pada model | Sering kali lebih kecil, tetapi bergantung pada model |
+| **Memori** | Bergantung pada model, konteks, dan konfigurasi penyajian | Bergantung pada model, kuantisasi, konteks, dan runtime |
+| **Kecepatan inferensi** | Ukur untuk model dan beban kerja yang digunakan | Ukur pada perangkat sasaran dan beban kerja yang digunakan |
+| **Penerapan** | Umumnya di-host di server | Dapat dijalankan di PC, ponsel, atau perangkat tertanam yang memenuhi persyaratannya |
+| **Biaya** | Dapat mencakup biaya hosting dan penggunaan berkelanjutan | Menghindari sebagian biaya inferensi cloud, tetapi tetap menggunakan perangkat keras dan energi lokal |
+| **Privasi** | Penanganan data bergantung pada layanan dan konfigurasinya | Pemrosesan lokal dapat menjaga data tetap berada di perangkat jika aplikasi dikonfigurasi untuk itu |
 
-### Realitas Kinerja
+### Pemeriksaan Realitas Kinerja
 
-SLM modern mencapai kemampuan luar biasa:
-- **90% kinerja GPT-3.5** dalam banyak tugas
-- **Kemampuan percakapan real-time**
-- **Pembuatan dan debugging kode**
-- **Terjemahan multibahasa**
-- **Analisis dan ringkasan dokumen**
+SLM dapat menjalankan tugas yang berguna pada perangkat keras dengan sumber daya terbatas, tetapi tidak ada satu angka kinerja yang berlaku untuk semua model dan tugas. Bandingkan kandidat menggunakan prompt yang mewakili penggunaan sebenarnya, lalu ukur latensi, kualitas, dan penggunaan sumber daya pada perangkat keras yang akan Anda gunakan.
+
+Bergantung pada model dan runtime, aplikasi SLM dapat mendukung percakapan, bantuan kode, penerjemahan, dan peringkasan dokumen.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan kursus EdgeAI untuk Pemula ini, Anda akan:
+Setelah menyelesaikan kursus EdgeAI untuk Pemula ini, Anda akan dapat:
 
 ### 🎯 **Pengetahuan Dasar**
-- Memahami pendorong teknis dan bisnis di balik adopsi Edge AI
-- Membandingkan arsitektur AI edge vs. cloud dan kasus penggunaannya yang sesuai
+- Memahami pendorong teknis dan bisnis di balik penerapan Edge AI
+- Membandingkan arsitektur AI edge dan cloud serta kasus penggunaan yang sesuai
 - Mengidentifikasi karakteristik dan kemampuan berbagai keluarga SLM
-- Menganalisis persyaratan perangkat keras untuk penerapan Edge AI
+- Menganalisis persyaratan perangkat keras untuk penerapan AI edge
 
 ### 🛠️ **Keterampilan Teknis**
-- Menerapkan SLM di berbagai platform (Windows, mobile, tertanam, hybrid cloud-edge)
-- Mengoptimalkan model untuk batasan edge menggunakan kuantisasi, pemangkasan, dan kompresi
+- Menerapkan SLM di berbagai platform (Windows, seluler, tertanam, hibrida cloud-edge)
+- Mengoptimalkan model untuk keterbatasan edge menggunakan kuantisasi, pruning, dan kompresi
 - Menerapkan aplikasi Edge AI siap produksi dengan pemantauan dan penskalaan
 - Membangun sistem multi-agen dan kerangka kerja pemanggilan fungsi untuk alur kerja yang kompleks
 
-### 🏗️ **Implementasi Praktis**
-- Membuat aplikasi chat dengan pengalihan model lokal dan manajemen percakapan
-- Mengembangkan sistem RAG (Retrieval-Augmented Generation) dengan pemrosesan dokumen lokal
-- Membangun router model yang secara cerdas memilih antara model AI khusus
+### 🏗️ **Penerapan Praktis**
+- Membuat aplikasi obrolan dengan penggantian model lokal dan pengelolaan percakapan
+- Mengembangkan RAG (Generasi Tertambah dengan Pengambilan) dengan pemrosesan dokumen lokal
+- Membangun router model yang secara cerdas memilih di antara model AI khusus
 - Merancang kerangka kerja API dengan streaming, pemantauan kesehatan, dan penanganan kesalahan
 
 ### 🚀 **Penerapan Produksi**
-- Membangun pipeline SLMOps untuk versi model, pengujian, dan penerapan
-- Menerapkan praktik keamanan terbaik untuk aplikasi Edge AI
-- Merancang arsitektur yang dapat diskalakan yang menyeimbangkan pemrosesan edge dan cloud
-- Membuat strategi pemantauan dan pemeliharaan untuk sistem Edge AI produksi
+- Membangun pipeline SLMOps untuk pembuatan versi, pengujian, dan penerapan model
+- Menerapkan praktik terbaik keamanan untuk aplikasi AI edge
+- Merancang arsitektur yang dapat diskalakan dan menyeimbangkan pemrosesan edge dan cloud
+- Membuat strategi pemantauan dan pemeliharaan untuk sistem AI edge produksi
 
 ## Hasil Pembelajaran
 
-Setelah menyelesaikan kursus, Anda akan dilengkapi untuk:
+Setelah menyelesaikan kursus, Anda akan siap untuk:
 
 ### **Penguasaan Teknis**
-✅ **Menerapkan solusi Edge AI siap produksi** di Windows, mobile, dan platform tertanam  
-✅ **Mengoptimalkan model AI untuk batasan edge** mencapai pengurangan ukuran 75% dengan retensi kinerja 85%  
+✅ **Menerapkan solusi Edge AI siap produksi** di berbagai platform Windows, seluler, dan tertanam  
+✅ **Mengevaluasi optimasi model untuk keterbatasan edge**, termasuk dampaknya terhadap ukuran, latensi, dan kualitas tugas
 ✅ **Membangun sistem agen cerdas** dengan pemanggilan fungsi dan orkestrasi multi-model  
-✅ **Membuat arsitektur hybrid edge-cloud yang dapat diskalakan** untuk aplikasi perusahaan  
+✅ **Membuat arsitektur hibrida edge-cloud yang dapat diskalakan** untuk aplikasi perusahaan
 
 ### **Aplikasi Industri**
-✅ **Merancang solusi manufaktur** untuk pemeliharaan prediktif dan pengendalian kualitas  
-✅ **Mengembangkan aplikasi kesehatan** dengan pemrosesan data pasien yang sesuai privasi  
-✅ **Membangun sistem otomotif** untuk pengambilan keputusan real-time dan keselamatan  
-✅ **Menciptakan infrastruktur kota pintar** untuk lalu lintas, keselamatan, dan pemantauan lingkungan  
+✅ **Merancang solusi manufaktur** untuk pemeliharaan prediktif dan kontrol kualitas  
+✅ **Mengembangkan aplikasi layanan kesehatan** dengan pemrosesan data pasien yang mematuhi persyaratan privasi  
+✅ **Membangun sistem otomotif** untuk pengambilan keputusan dan keselamatan secara waktu nyata  
+✅ **Membuat infrastruktur kota pintar** untuk pemantauan lalu lintas, keselamatan, dan lingkungan
 
-### **Kemajuan Karir**
-✅ **EdgeAI Solutions Architect**: Merancang strategi Edge AI yang komprehensif  
-✅ **ML Engineer (Edge Specialization)**: Mengoptimalkan dan menerapkan model untuk lingkungan edge  
-✅ **IoT AI Developer**: Membuat sistem IoT cerdas dengan pemrosesan lokal  
-✅ **Mobile AI Developer**: Membangun aplikasi mobile berbasis AI dengan inferensi lokal  
+### **Pengembangan Karier**
+✅ **Arsitek Solusi EdgeAI**: Merancang strategi Edge AI yang menyeluruh  
+✅ **Insinyur ML (Spesialisasi Edge)**: Mengoptimalkan dan menerapkan model untuk lingkungan edge  
+✅ **Pengembang AI IoT**: Membuat sistem IoT cerdas dengan pemrosesan lokal  
+✅ **Pengembang AI Seluler**: Membangun aplikasi seluler berbasis AI dengan inferensi lokal
 
-## Arsitektur Kursus
+## Struktur Kursus
 
-Kursus ini mengikuti pendekatan **penguasaan progresif**:
+Kursus ini mengikuti **pendekatan penguasaan bertahap**:
 
-### **Fase 1: Dasar** (Modul 01-02)
+### **Tahap 1: Dasar** (Modul 01-02)
 Membangun pemahaman konseptual dan mengeksplorasi keluarga model
 
-### **Fase 2: Implementasi** (Modul 03-04) 
+### **Tahap 2: Penerapan** (Modul 03-04) 
 Menguasai teknik penerapan dan optimasi
 
-### **Fase 3: Produksi** (Modul 05-06)
-Belajar SLMOps dan kerangka kerja agen tingkat lanjut
+### **Tahap 3: Produksi** (Modul 05-06)
+Mempelajari SLMOps dan kerangka kerja agen tingkat lanjut
 
-### **Fase 4: Spesialisasi** (Modul 07-08)
-Implementasi spesifik platform dan sampel yang komprehensif
+### **Tahap 4: Spesialisasi** (Modul 07-08)
+Penerapan khusus platform dan contoh komprehensif
 
-## Metode Keberhasilan
+## Metrik Keberhasilan
 
 Lacak kemajuan Anda dengan hasil konkret berikut:
 
-- **Proyek Portofolio**: 10+ aplikasi siap produksi yang mencakup berbagai industri
-- **Tolok Ukur Kinerja**: Model berjalan dengan waktu inferensi <500ms di perangkat edge
-- **Target Penerapan**: Aplikasi berjalan di Windows, mobile, dan platform tertanam
-- **Kesiapan Perusahaan**: Solusi dengan kerangka kerja pemantauan, penskalaan, dan keamanan
+- **Proyek Portofolio**: Selesaikan dan dokumentasikan satu atau beberapa aplikasi contoh
+- **Tolok Ukur Kinerja**: Ukur latensi model dan penggunaan sumber daya pada perangkat edge pilihan Anda
+- **Target Penerapan**: Aplikasi yang berjalan di platform Windows, seluler, dan tertanam
+- **Kesiapan Perusahaan**: Solusi yang dilengkapi kerangka kerja pemantauan, penskalaan, dan keamanan
 
 ## Memulai
 
-Siap untuk mengubah pemahaman Anda tentang penerapan AI? Perjalanan Anda dimulai dengan **[Modul 01: Dasar-Dasar EdgeAI](./Module01/README.md)**, di mana Anda akan mengeksplorasi dasar teknis yang membuat Edge AI mungkin dan memeriksa studi kasus dunia nyata dari para pemimpin industri.
+Siap mengubah pemahaman Anda tentang penerapan AI? Perjalanan Anda dimulai dengan **[Modul 01: Dasar-Dasar EdgeAI](./Module01/README.md)**, tempat Anda akan mempelajari landasan teknis yang memungkinkan Edge AI dan menelaah studi kasus nyata dari para pemimpin industri.
 
-**Langkah Selanjutnya**: [📚 Modul 01 - Dasar-Dasar EdgeAI →](./Module01/README.md)
-
----
-
-**Masa depan AI adalah lokal, instan, dan privat. Kuasai Edge AI untuk membangun generasi berikutnya dari aplikasi cerdas.**
+**Langkah Berikutnya**: [📚 Modul 01 - Dasar-Dasar EdgeAI →](./Module01/README.md)
 
 ---
 
+**Masa depan AI bersifat lokal, langsung, dan privat. Kuasai Edge AI untuk membangun generasi berikutnya dari aplikasi cerdas.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

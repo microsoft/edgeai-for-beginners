@@ -1,19 +1,19 @@
-# Mwongozo wa Muunganisho wa Open WebUI + Foundry Local
+# Mwongozo wa Kuunganisha Open WebUI na Foundry Local
 
-Mwongozo huu unaonyesha jinsi ya kuunganisha Open WebUI na Microsoft Foundry Local ili kupata kiolesura cha kitaalamu cha ChatGPT kinachotumia mifano ya AI ya ndani.
+Mwongozo huu unaonyesha jinsi ya kuunganisha Open WebUI na Microsoft Foundry Local ili kupata kiolesura cha kitaalamu cha mazungumzo kinachofanana na ChatGPT, kinachoendeshwa na modeli zako za AI za ndani.
 
 ## Muhtasari
 
-Open WebUI hutoa kiolesura cha kisasa, rahisi kutumia cha mazungumzo ambacho kinaweza kuunganishwa na API yoyote inayolingana na OpenAI. Kwa kuunganisha na Foundry Local, unapata:
+Open WebUI hutoa kiolesura cha kisasa na rahisi kutumia cha mazungumzo kinachoweza kuunganishwa na API yoyote inayooana na OpenAI. Ukiunganisha na Foundry Local, unapata:
 
-- **UI ya Kitaalamu**: Kiolesura cha ChatGPT chenye muundo wa kisasa
-- **Faragha ya Ndani**: Usindikaji wote unafanyika kwenye kifaa chako
-- **Kubadilisha Mifano**: Kubadilisha kwa urahisi kati ya mifano tofauti ya ndani
-- **Historia ya Mazungumzo**: Historia ya mazungumzo na muktadha unaoendelea
-- **Upakiaji wa Faili**: Uchanganuzi wa nyaraka na usindikaji wa faili
-- **Personas Maalum**: Maagizo ya mfumo na ubinafsishaji wa majukumu
+- **Kiolesura cha Kitaalamu**: Kiolesura kinachofanana na ChatGPT chenye muundo wa kisasa
+- **Faragha ya Ndani**: Uchakataji wote hufanyika kwenye kifaa chako
+- **Kubadilisha Modeli**: Kubadilisha kwa urahisi kati ya modeli tofauti za ndani
+- **Historia ya Mazungumzo**: Historia ya mazungumzo na muktadha vinavyohifadhiwa
+- **Kupakia Faili**: Uwezo wa kuchanganua hati na kuchakata faili
+- **Wasifu Maalum**: Vidokezo vya mfumo na ubinafsishaji wa majukumu
 
-## Mahitaji
+## Mahitaji ya Awali
 
 ### Programu Zinazohitajika
 
@@ -25,23 +25,23 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### Kupakia Mfano
+### Pakia Modeli
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Usanidi wa Haraka (Unapendekezwa)
+## Usanidi wa Haraka (Unaopendekezwa)
 
 ### Hatua ya 1: Endesha Open WebUI kwa Docker
 
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -72,39 +72,39 @@ docker run -d `
 
 ### Hatua ya 2: Usanidi wa Awali
 
-1. **Fungua Kivinjari**: Tembelea `http://localhost:3000`
-2. **Unda Akaunti**: Sanidi mtumiaji mkuu (mtumiaji wa kwanza anakuwa msimamizi)
-3. **Thibitisha Muunganisho**: Mifano inapaswa kuonekana kiotomatiki kwenye menyu ya kushuka
+1. **Fungua Kivinjari**: Nenda kwenye `http://localhost:3000`
+2. **Fungua Akaunti**: Sanidi mtumiaji msimamizi (mtumiaji wa kwanza anakuwa msimamizi)
+3. **Thibitisha Muunganisho**: Modeli zinapaswa kuonekana kiotomatiki kwenye orodha kunjuzi
 
 ### Hatua ya 3: Jaribu Muunganisho
 
-1. Chagua mfano wako kutoka kwenye menyu ya kushuka (mfano, "phi-4-mini")
-2. Andika ujumbe wa majaribio: "Habari! Unaweza kujitambulisha?"
-3. Unapaswa kuona majibu yanayotiririka kutoka kwa mfano wako wa ndani
+1. Chagua modeli yako kutoka kwenye orodha kunjuzi (kwa mfano, "qwen3-0.6b")
+2. Andika ujumbe wa majaribio: "Hujambo! Je, unaweza kujitambulisha?"
+3. Unapaswa kuona jibu linalotiririka kutoka kwa modeli yako ya ndani
 
-## Usanidi wa Juu
+## Usanidi wa Kina
 
 ### Vigezo vya Mazingira
 
-| Kigezo | Kusudi | Chaguo-msingi | Mfano |
-|--------|--------|--------------|-------|
-| `OPENAI_API_BASE_URL` | Endpoint ya Foundry Local | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API key (inayohitajika lakini haitumiki ndani) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Funguo ya usimbaji wa kikao | inazalishwa kiotomatiki | `your-secret-key` |
+| Kigezo | Madhumuni | Chaguomsingi | Mfano |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Mwisho wa Foundry Local | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | Ufunguo wa API (unahitajika lakini hautumiki ndani ya kifaa) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | Ufunguo wa usimbaji wa kipindi | hutengenezwa kiotomatiki | `your-secret-key` |
 | `ENABLE_SIGNUP` | Ruhusu usajili wa watumiaji wapya | `True` | `False` |
 
 ### Usanidi wa Mwongozo (Njia Mbadala)
 
-Ikiwa vigezo vya mazingira havifanyi kazi, sanidi kwa mkono:
+Ikiwa vigezo vya mazingira havifanyi kazi, sanidi mwenyewe:
 
 1. **Fungua Mipangilio**: Bofya Mipangilio (ikoni ya gia)
-2. **Nenda kwa Muunganisho**: Mipangilio → Muunganisho → OpenAI
-3. **Sanidi Maelezo ya API**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
-   - API Key: `foundry-local-key` (thamani yoyote inafanya kazi)
-4. **Hifadhi na Jaribu**: Bofya "Hifadhi" kisha jaribu na mfano
+2. **Nenda kwenye Miunganisho**: Mipangilio → Miunganisho → OpenAI
+3. **Weka Maelezo ya API**:
+   - URL ya Msingi ya API: `http://host.docker.internal:<port>/v1`
+   - Ufunguo wa API: `foundry-local-key` (thamani yoyote inafanya kazi)
+4. **Hifadhi na Ujaribu**: Bofya "Hifadhi" kisha ujaribu kwa kutumia modeli
 
-### Hifadhi ya Data ya Kudumu
+### Hifadhi ya Data Endelevu
 
 Ili kuhifadhi mazungumzo na mipangilio:
 
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Utatuzi wa Shida
+## Utatuzi wa Matatizo
 
-### Masuala ya Muunganisho
+### Matatizo ya Muunganisho
 
-**Tatizo**: "Connection refused" au mifano haipakii
+**Tatizo**: "Muunganisho umekataliwa" au modeli hazipakii
 
 **Suluhisho**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -144,35 +144,35 @@ docker logs open-webui
 docker restart open-webui
 ```
 
-### Mfano Hauonekani
+### Modeli Haionekani
 
-**Tatizo**: Open WebUI haionyeshi mifano kwenye menyu ya kushuka
+**Tatizo**: Open WebUI haionyeshi modeli kwenye orodha kunjuzi
 
-**Hatua za Urekebishaji**:
+**Hatua za Utatuzi**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Suluhisho**: Hakikisha mfano umepakiwa vizuri:
+**Suluhisho**: Hakikisha modeli imepakuliwa ipasavyo:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Masuala ya Mtandao wa Docker
+### Matatizo ya Mtandao wa Docker
 
-**Tatizo**: `host.docker.internal` haifanyi kazi
+**Tatizo**: `host.docker.internal` haitatui
 
 **Suluhisho la Windows**:
 ```cmd
@@ -181,26 +181,26 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Njia Mbadala**: Tafuta IP ya mashine yako:
+**Njia Mbadala**: Tafuta anwani ya IP ya mashine yako:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### Masuala ya Utendaji
+### Matatizo ya Utendaji
 
-**Majibu Polepole**:
-1. Hakikisha mfano unatumia kasi ya GPU: `foundry service ps`
-2. Thibitisha rasilimali za mfumo zinatosha (RAM/kumbukumbu ya GPU)
-3. Fikiria kutumia mfano mdogo kwa majaribio
+**Majibu ya Polepole**:
+1. Angalia kama modeli inatumia uharakishaji wa GPU: `foundry model ls`
+2. Thibitisha kuwa rasilimali za mfumo zinatosha (RAM/Kumbukumbu ya GPU)
+3. Fikiria kutumia modeli ndogo zaidi kwa majaribio
 
-**Masuala ya Kumbukumbu**:
+**Matatizo ya Kumbukumbu**:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -213,51 +213,51 @@ docker restart open-webui
 
 ### Mazungumzo ya Msingi
 
-1. **Chagua Mfano**: Chagua kutoka kwenye menyu ya kushuka (inaonyesha mifano ya Foundry Local)
-2. **Andika Ujumbe**: Tumia sehemu ya maandishi chini
+1. **Chagua Modeli**: Chagua kutoka kwenye orodha kunjuzi (huonyesha modeli za Foundry Local)
+2. **Andika Ujumbe**: Tumia sehemu ya kuingiza maandishi iliyo chini
 3. **Tuma**: Bonyeza Enter au bofya kitufe cha Tuma
-4. **Tazama Majibu**: Tazama majibu yanayotiririka kwa wakati halisi
+4. **Tazama Jibu**: Tazama jibu likitiririka kwa wakati halisi
 
-### Vipengele vya Juu
+### Vipengele vya Kina
 
-**Upakiaji wa Faili**:
-1. Bofya ikoni ya kipande cha karatasi
-2. Pakia nyaraka (PDF, TXT, nk.)
-3. Uliza maswali kuhusu yaliyomo
-4. Mfano utachanganua na kujibu kulingana na nyaraka
+**Pakia Faili**:
+1. Bofya ikoni ya klipu ya karatasi
+2. Pakia hati (PDF, TXT, n.k.)
+3. Uliza maswali kuhusu maudhui
+4. Modeli itachanganua na kujibu kulingana na hati
 
-**Maagizo ya Mfumo Maalum**:
+**Vidokezo Maalum vya Mfumo**:
 1. Mipangilio → Ubinafsishaji
-2. Sanidi maagizo ya mfumo maalum
-3. Hutoa tabia/mwenendo wa AI thabiti
+2. Weka kidokezo maalum cha mfumo
+3. Huunda haiba ya AI inayoendelea kuwa thabiti/tabia
 
 **Usimamizi wa Mazungumzo**:
-- **Mazungumzo Mapya**: Bofya "+" kuanza mazungumzo mapya
-- **Historia ya Mazungumzo**: Fikia mazungumzo ya awali kutoka kwenye upau wa pembeni
+- **Mazungumzo Mapya**: Bofya "+" ili kuanza mazungumzo mapya
+- **Historia ya Mazungumzo**: Fikia mazungumzo yaliyotangulia kutoka kwenye upau wa pembeni
 - **Hamisha**: Pakua historia ya mazungumzo kama maandishi/JSON
 
-**Ulinganisho wa Mifano**:
-1. Fungua tabo nyingi za kivinjari kwa Open WebUI moja
-2. Chagua mifano tofauti kwenye kila tabo
-3. Linganisha majibu kwa maelekezo sawa
+**Ulinganisho wa Modeli**:
+1. Fungua vichupo vingi vya kivinjari vya Open WebUI hiyo hiyo
+2. Chagua modeli tofauti katika kila kichupo
+3. Linganisha majibu kwa vidokezo vilevile
 
-### Mifumo ya Muunganisho
+### Miundo ya Uunganishaji
 
-**Mtiririko wa Kazi wa Maendeleo**:
+**Mtiririko wa Kazi ya Utengenezaji**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## Utekelezaji wa Uzalishaji
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -288,7 +288,7 @@ docker run -d \
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -325,28 +325,32 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## Hatua Zifuatazo
+## Hatua Zinazofuata
 
-### Mawazo ya Uboreshaji
+### Mawazo ya Maboresho
 
-1. **Mifano Maalum**: Ongeza mifano yako iliyoboreshwa kwa Foundry Local
-2. **Muunganisho wa API**: Unganisha na API za nje kupitia Open WebUI
-3. **Usindikaji wa Nyaraka**: Sanidi mifumo ya RAG ya hali ya juu
-4. **Multi-Modal**: Sanidi mifano ya kuona kwa uchanganuzi wa picha
+1. **Modeli Maalum**: Ongeza modeli zako zilizoboreshwa kwa urekebishaji kwenye Foundry Local
+2. **Uunganishaji wa API**: Unganisha na API za nje kupitia vitendaji vya Open WebUI
+3. **Uchakataji wa Hati**: Sanidi mifumo ya kina ya RAG
+4. **Aina Nyingi za Data**: Sanidi modeli za kuona picha kwa uchanganuzi wa picha
 
-### Mazingatio ya Uwezo wa Kupanuka
+### Mambo ya Kuzingatia Katika Upanuzi
 
-- **Usawazishaji wa Mizigo**: Vifaa vingi vya Foundry Local nyuma ya proxy ya kurudi nyuma
-- **Uelekezaji wa Mifano**: Mifano tofauti kwa matumizi tofauti
-- **Usimamizi wa Rasilimali**: Uboreshaji wa kumbukumbu ya GPU kwa watumiaji wa wakati mmoja
-- **Mkakati wa Hifadhi Nakala**: Hifadhi nakala ya mara kwa mara ya data ya mazungumzo na usanidi
+- **Usawazishaji wa Mzigo**: Matukio mengi ya Foundry Local nyuma ya proksi ya kinyume
+- **Uelekezaji wa Modeli**: Modeli tofauti kwa matumizi tofauti
+- **Usimamizi wa Rasilimali**: Uboreshaji wa kumbukumbu ya GPU kwa watumiaji wengi kwa wakati mmoja
+- **Mkakati wa Hifadhi Nakala**: Hifadhi nakala za mara kwa mara za data ya mazungumzo na usanidi
 
 ## Marejeleo
 
-- [Open WebUI Documentation](https://docs.openwebui.com/)
-- [Open WebUI GitHub Repository](https://github.com/open-webui/open-webui)
-- [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Docker Installation Guide](https://docs.docker.com/get-docker/)
+- [Nyaraka za Open WebUI](https://docs.openwebui.com/)
+- [Hifadhi ya Open WebUI kwenye GitHub](https://github.com/open-webui/open-webui)
+- [Nyaraka za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Mwongozo wa Usakinishaji wa Docker](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

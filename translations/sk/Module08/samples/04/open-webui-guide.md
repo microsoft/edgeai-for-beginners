@@ -1,17 +1,17 @@
-# Open WebUI + Foundry Local Príručka integrácie
+# Sprievodca integráciou Open WebUI + Foundry Local
 
-Táto príručka ukazuje, ako prepojiť Open WebUI s Microsoft Foundry Local pre profesionálne rozhranie podobné ChatGPT, poháňané vašimi lokálnymi AI modelmi.
+Tento sprievodca ukazuje, ako pripojiť Open WebUI k Microsoft Foundry Local a získať profesionálne rozhranie podobné ChatGPT, ktoré využíva vaše lokálne modely AI.
 
 ## Prehľad
 
-Open WebUI poskytuje moderné, používateľsky prívetivé chatovacie rozhranie, ktoré sa môže pripojiť k akémukoľvek API kompatibilnému s OpenAI. Prepojením s Foundry Local získate:
+Open WebUI poskytuje moderné a používateľsky prívetivé chatovacie rozhranie, ktoré sa dokáže pripojiť k ľubovoľnému rozhraniu API kompatibilnému s OpenAI. Po pripojení k Foundry Local získate:
 
-- **Profesionálne rozhranie**: Rozhranie podobné ChatGPT s moderným dizajnom
-- **Lokálne súkromie**: Všetko spracovanie prebieha na vašom zariadení
+- **Profesionálne používateľské rozhranie**: Rozhranie podobné ChatGPT s moderným dizajnom
+- **Lokálne súkromie**: Všetko spracovanie prebieha vo vašom zariadení
 - **Prepínanie modelov**: Jednoduché prepínanie medzi rôznymi lokálnymi modelmi
 - **História konverzácií**: Trvalá história chatu a kontext
-- **Nahrávanie súborov**: Analýza dokumentov a spracovanie súborov
-- **Vlastné osobnosti**: Systémové výzvy a prispôsobenie rolí
+- **Nahrávanie súborov**: Možnosti analýzy dokumentov a spracovania súborov
+- **Vlastné persony**: Systémové pokyny a prispôsobenie rolí
 
 ## Predpoklady
 
@@ -25,23 +25,23 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### Načítanie modelu
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Rýchle nastavenie (odporúčané)
+## Rýchle nastavenie (Odporúčané)
 
 ### Krok 1: Spustenie Open WebUI pomocou Dockeru
 
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,49 +64,49 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Krok 2: Počiatočné nastavenie
+### Krok 2: Úvodné nastavenie
 
 1. **Otvorte prehliadač**: Prejdite na `http://localhost:3000`
-2. **Vytvorte účet**: Nastavte administrátorského používateľa (prvý používateľ sa stane administrátorom)
-3. **Overte pripojenie**: Modely by sa mali automaticky zobraziť v rozbaľovacom zozname
+2. **Vytvorenie účtu**: Nastavte používateľa správcu (prvý používateľ sa stane správcom)
+3. **Overenie pripojenia**: Modely by sa mali automaticky zobraziť v rozbaľovacom zozname
 
-### Krok 3: Otestujte pripojenie
+### Krok 3: Otestovanie pripojenia
 
-1. Vyberte svoj model z rozbaľovacieho zoznamu (napr. "phi-4-mini")
-2. Napíšte testovaciu správu: "Ahoj! Môžeš sa predstaviť?"
-3. Mali by ste vidieť prúdovú odpoveď od vášho lokálneho modelu
+1. Vyberte svoj model z rozbaľovacieho zoznamu (napr. „qwen3-0.6b“)
+2. Napíšte skúšobnú správu: „Ahoj! Môžeš sa predstaviť?“
+3. Mali by ste vidieť priebežne zobrazovanú odpoveď vášho lokálneho modelu
 
-## Pokročilá konfigurácia
+## Rozšírená konfigurácia
 
 ### Premenné prostredia
 
 | Premenná | Účel | Predvolené | Príklad |
 |----------|---------|---------|----------|
-| `OPENAI_API_BASE_URL` | Endpoint Foundry Local | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API kľúč (vyžaduje sa, ale lokálne sa nepoužíva) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Kľúč na šifrovanie relácie | automaticky generovaný | `your-secret-key` |
+| `OPENAI_API_BASE_URL` | Koncový bod Foundry Local | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | Kľúč API (povinný, ale lokálne sa nepoužíva) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | Kľúč šifrovania relácie | vygenerovaný automaticky | `your-secret-key` |
 | `ENABLE_SIGNUP` | Povoliť registráciu nových používateľov | `True` | `False` |
 
-### Manuálna konfigurácia (alternatíva)
+### Manuálna konfigurácia (Alternatívne)
 
-Ak premenné prostredia nefungujú, nastavte manuálne:
+Ak premenné prostredia nefungujú, nakonfigurujte nastavenia manuálne:
 
-1. **Otvorte nastavenia**: Kliknite na Nastavenia (ikona ozubeného kolieska)
-2. **Prejdite na Pripojenia**: Nastavenia → Pripojenia → OpenAI
-3. **Nastavte detaily API**:
-   - Základná URL API: `http://host.docker.internal:51211/v1`
-   - API kľúč: `foundry-local-key` (akákoľvek hodnota funguje)
-4. **Uložte a otestujte**: Kliknite na "Uložiť" a potom otestujte s modelom
+1. **Otvorte nastavenia**: Kliknite na položku Settings (ikona ozubeného kolieska)
+2. **Prejdite na Connections**: Settings → Connections → OpenAI
+3. **Nastavte podrobnosti API**:
+   - Základná URL adresa API: `http://host.docker.internal:<port>/v1`
+   - Kľúč API: `foundry-local-key` (funguje ľubovoľná hodnota)
+4. **Uloženie a otestovanie**: Kliknite na „Save“ a potom otestujte pomocou modelu
 
-### Trvalé ukladanie dát
+### Trvalé ukladanie údajov
 
-Na uchovanie konverzácií a nastavení:
+Ak chcete zachovať konverzácie a nastavenia:
 
 ```cmd
 # Windows - Create data directory
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -126,16 +126,16 @@ docker run -d \
 
 ### Problémy s pripojením
 
-**Problém**: "Pripojenie odmietnuté" alebo modely sa nenačítavajú
+**Problém**: "Pripojenie odmietnuté“ alebo sa nenačítavajú modely
 
 **Riešenia**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,33 +146,33 @@ docker restart open-webui
 
 ### Model sa nezobrazuje
 
-**Problém**: Open WebUI nezobrazuje modely v rozbaľovacom zozname
+**Problém**: Open WebUI nezobrazuje žiadne modely v rozbaľovacom zozname
 
-**Kroky na diagnostiku**:
+**Postup pri ladení**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Riešenie**: Uistite sa, že model je správne načítaný:
+**Oprava**: Uistite sa, že je model správne načítaný:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Problémy so sieťou Dockeru
+### Problémy so sieťou Docker
 
-**Problém**: `host.docker.internal` sa nedá vyriešiť
+**Problém**: `host.docker.internal` sa nedá preložiť
 
 **Riešenie pre Windows**:
 ```cmd
@@ -181,24 +181,24 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Alternatíva**: Nájdite IP adresu vášho zariadenia:
+**Alternatíva**: Zistite IP adresu svojho počítača:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Problémy s výkonom
 
 **Pomalé odpovede**:
-1. Skontrolujte, či model používa akceleráciu GPU: `foundry service ps`
-2. Overte dostatok systémových zdrojov (RAM/pamäť GPU)
-3. Zvážte použitie menšieho modelu na testovanie
+1. Skontrolujte, či model využíva akceleráciu GPU: `foundry model ls`
+2. Overte, či máte dostatok systémových prostriedkov (RAM/pamäť GPU)
+3. Na testovanie zvážte použitie menšieho modelu
 
 **Problémy s pamäťou**:
 ```cmd
@@ -209,60 +209,60 @@ docker stats open-webui
 docker restart open-webui
 ```
 
-## Príručka používania
+## Návod na používanie
 
 ### Základný chat
 
-1. **Vyberte model**: Vyberte z rozbaľovacieho zoznamu (zobrazuje modely Foundry Local)
-2. **Napíšte správu**: Použite textové pole na spodku
-3. **Odošlite**: Stlačte Enter alebo kliknite na tlačidlo Odoslať
-4. **Zobrazenie odpovede**: Sledujte prúdovú odpoveď v reálnom čase
+1. **Výber modelu**: Vyberte z rozbaľovacieho zoznamu (zobrazujú sa modely Foundry Local)
+2. **Napíšte správu**: Použite textové pole v dolnej časti
+3. **Odoslanie**: Stlačte Enter alebo kliknite na tlačidlo Send
+4. **Zobrazenie odpovede**: Sledujte odpoveď priebežne v reálnom čase
 
-### Pokročilé funkcie
+### Rozšírené funkcie
 
 **Nahrávanie súborov**:
 1. Kliknite na ikonu kancelárskej sponky
-2. Nahrajte dokument (PDF, TXT, atď.)
-3. Pýtajte sa otázky o obsahu
-4. Model analyzuje a odpovedá na základe dokumentu
+2. Nahrajte dokument (PDF, TXT atď.)
+3. Pýtajte sa na obsah
+4. Model dokument analyzuje a odpovie na základe jeho obsahu
 
-**Vlastné systémové výzvy**:
-1. Nastavenia → Personalizácia
-2. Nastavte vlastnú systémovú výzvu
-3. Vytvára konzistentnú osobnosť/správanie AI
+**Vlastné systémové pokyny**:
+1. Settings → Personalization
+2. Nastavte vlastný systémový pokyn
+3. Vytvorí konzistentnú osobnosť AI/správanie
 
 **Správa konverzácií**:
-- **Nový chat**: Kliknite na "+" pre začatie novej konverzácie
-- **História chatu**: Prístup k predchádzajúcim konverzáciám z bočného panela
-- **Export**: Stiahnite históriu chatu ako text/JSON
+- **Nový chat**: Kliknutím na „+“ začnite novú konverzáciu
+- **História chatu**: Z bočného panela otvorte predchádzajúce konverzácie
+- **Export**: Stiahnite si históriu chatu ako text/JSON
 
 **Porovnanie modelov**:
-1. Otvorte viacero kariet prehliadača s rovnakým Open WebUI
-2. Vyberte rôzne modely v každej karte
-3. Porovnajte odpovede na rovnaké výzvy
+1. Otvorte viacero kariet prehliadača s tým istým Open WebUI
+2. V každej karte vyberte iné modely
+3. Porovnajte odpovede na rovnaké pokyny
 
 ### Vzory integrácie
 
-**Vývojový pracovný postup**:
+**Vývojový postup**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## Nasadenie do produkcie
 
-### Bezpečné nastavenie
+### Zabezpečené nastavenie
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -288,7 +288,7 @@ docker run -d \
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Monitorovanie a logovanie
+### Monitorovanie a zapisovanie do protokolov
 
 ```cmd
 # View real-time logs
@@ -327,26 +327,30 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ## Ďalšie kroky
 
-### Nápady na vylepšenie
+### Nápady na vylepšenia
 
-1. **Vlastné modely**: Pridajte svoje vlastné jemne doladené modely do Foundry Local
-2. **API integrácia**: Pripojte sa k externým API prostredníctvom funkcií Open WebUI
-3. **Spracovanie dokumentov**: Nastavte pokročilé RAG pipeline
-4. **Multimodálne**: Konfigurujte vizuálne modely na analýzu obrázkov
+1. **Vlastné modely**: Pridajte do Foundry Local vlastné doladené modely
+2. **Integrácia API**: Pripojte sa k externým rozhraniam API pomocou funkcií Open WebUI
+3. **Spracovanie dokumentov**: Nastavte pokročilé kanály RAG
+4. **Multimodalita**: Nakonfigurujte modely počítačového videnia na analýzu obrázkov
 
-### Úvahy o škálovaní
+### Aspekty škálovania
 
-- **Vyvažovanie záťaže**: Viacero inštancií Foundry Local za reverzným proxy
-- **Smerovanie modelov**: Rôzne modely pre rôzne prípady použitia
-- **Správa zdrojov**: Optimalizácia pamäte GPU pre súčasných používateľov
-- **Zálohovacia stratégia**: Pravidelné zálohovanie dát konverzácií a konfigurácií
+- **Rozkladanie záťaže**: Viacero inštancií Foundry Local za reverzným proxy serverom
+- **Smerovanie modelov**: Rôzne modely na rôzne prípady použitia
+- **Správa prostriedkov**: Optimalizácia pamäte GPU pre súbežných používateľov
+- **Stratégia zálohovania**: Pravidelné zálohovanie údajov konverzácií a konfigurácií
 
 ## Referencie
 
-- [Open WebUI Dokumentácia](https://docs.openwebui.com/)
-- [Open WebUI GitHub Repository](https://github.com/open-webui/open-webui)
-- [Foundry Local Dokumentácia](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Docker Príručka inštalácie](https://docs.docker.com/get-docker/)
+- [Dokumentácia Open WebUI](https://docs.openwebui.com/)
+- [Repozitár Open WebUI na GitHube](https://github.com/open-webui/open-webui)
+- [Dokumentácia Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Návod na inštaláciu Dockeru](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

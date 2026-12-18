@@ -1,461 +1,445 @@
-# Modulis 08: Darbas su Microsoft Foundry Local – Pilna kūrėjo įrankių rinkinys
+# 08 modulis: praktinis darbas su „Microsoft Foundry Local“ – visas kūrėjo įrankių rinkinys
 
 ## Apžvalga
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) yra naujos kartos edge AI kūrimas, suteikiantis kūrėjams galingus įrankius kurti, diegti ir mastelizuoti AI programas vietoje, kartu užtikrinant sklandžią integraciją su Azure AI Foundry. Šis modulis suteikia išsamų Foundry Local aptarimą nuo įdiegimo iki pažangios agentų kūrimo.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) – naujos kartos DI kūrimo įrankis, suteikiantis kūrėjams galingas priemones DI programoms kurti, diegti ir plėsti vietoje, kartu užtikrinant sklandžią integraciją su „Azure AI Foundry“. Šiame modulyje išsamiai aptariama „Foundry Local“ – nuo diegimo iki pažangios agentų kūrimo praktikos.
 
 **Pagrindinės technologijos:**
-- Microsoft Foundry Local CLI ir SDK
-- Azure AI Foundry integracija
-- Modelio spėjimas įrenginyje
-- Vietinis modelio talpinimas ir optimizavimas
-- Agentų pagrindu sukurtos architektūros
+- „Microsoft Foundry Local“ CLI ir SDK
+- Integracija su „Azure AI Foundry“
+- Modelių išvedimas įrenginyje
+- Vietinė modelių talpykla ir optimizavimas
+- Agentais pagrįstos architektūros
 
 ## Mokymosi tikslai
 
-Baigę šį modulį, jūs:
+Baigę šį modulį, galėsite:
 
-- **Įvaldykite Foundry Local**: Įdiekite, konfigūruokite ir optimizuokite Windows 11 kūrimui
-- **Diegkite įvairius modelius**: Vietoje vykdykite phi, qwen, deepseek ir GPT modelius su CLI komandomis
-- **Kurti gamybinius sprendimus**: Kurkite AI programas su pažangia užklausų inžinerija ir duomenų integracija
-- **Išnaudokite atvirojo kodo ekosistemą**: Integruokite Hugging Face modelius ir bendruomenės indėlius
-- **Kurti AI agentus**: Kurkite intelektualius agentus su pagrindimu ir koordinavimo galimybėmis
-- **Įgyvendinkite verslo modelius**: Kurkite modulinės, mastelio keitimo AI sprendimus gamybai
+- **Įvaldyti „Foundry Local“**: Įdiegti, konfigūruoti ir optimizuoti darbui su „Windows 11“
+- **Diegti įvairius modelius**: Vykdyti „phi“, „qwen“, „deepseek“ ir GPT modelius vietoje, naudodami CLI komandas
+- **Kurti gamybines sistemas**: Kurti DI programas naudodami pažangias promptų inžinerijos ir duomenų integravimo priemones
+- **Pasitelkti atvirojo kodo ekosistemą**: Integruoti „Hugging Face“ modelius ir bendruomenės indėlį
+- **Kurti DI agentus**: Kurti išmaniuosius agentus su pagrindimo ir orkestravimo galimybėmis
+- **Taikyti įmonių šablonus**: Kurti modulinius, plečiamus DI sprendimus, skirtus diegti gamybinėje aplinkoje
 
-## Sesijos struktūra
+## Užsiėmimų struktūra
 
-### [1: Pradžia su Foundry Local](./01.FoundryLocalSetup.md)
-**Dėmesys**: Įdiegimas, CLI nustatymai, modelio diegimas, aparatūros optimizavimas
+### [1: Darbo su „Foundry Local“ pradžia](./01.FoundryLocalSetup.md)
+**Pagrindinė tema**: Diegimas, CLI sąranka, modelių diegimas ir aparatinės įrangos optimizavimas
 
-**Pagrindinės temos**: Pilnas diegimas • CLI komandos • Modelio talpinimas • Aparatūros pagreitinimas • Daugybinis modelių diegimas
+**Pagrindinės temos**: Visas diegimo procesas • CLI komandos • Modelių talpykla • Aparatinės įrangos spartinimas • Kelių modelių diegimas
 
-**Pavyzdys**: [REST Chat greitas startas](./samples/01/README.md) • [OpenAI SDK integracija](./samples/02/README.md) • [Modelių atranka ir vertinimas](./samples/03/README.md)
+**Pavyzdys**: [Greitoji REST pokalbių sąranka](./samples/01/README.md) • [Integracija su „OpenAI SDK“](./samples/02/README.md) • [Modelių paieška ir našumo palyginimas](./samples/03/README.md)
 
-**Trukmė**: 2-3 valandos | **Lygis**: Pradedantysis
-
----
-
-### [2: AI sprendimų kūrimas su Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Dėmesys**: Pažangi užklausų inžinerija, duomenų integracija, debesų ryšys
-
-**Pagrindinės temos**: Užklausų inžinerija • Duomenų integracija • Azure darbo eiga • Veikimo optimizavimas • Stebėsena
-
-**Pavyzdys**: [Chainlit RAG aplikacija](./samples/04/README.md)
-
-**Trukmė**: 2-3 valandos | **Lygis**: Vidutinis
+**Trukmė**: 2–3 valandos | **Lygis**: Pradedantiesiems
 
 ---
 
-### [3: Atvirojo kodo modeliai Foundry Local](./03.OpenSourceModels.md)
-**Dėmesys**: Hugging Face integracija, BYOM strategijos, bendruomenės modeliai
+### [2: DI sprendimų kūrimas naudojant „Azure AI Foundry“](./02.AzureAIFoundryIntegration.md)
+**Pagrindinė tema**: Pažangi promptų inžinerija, duomenų integravimas ir debesijos ryšys
 
-**Pagrindinės temos**: HuggingFace integracija • Atsinešk savo modelį • Modelių pirmadienio įžvalgos • Bendruomenės indėliai • Modelių atranka
+**Pagrindinės temos**: Promptų inžinerija • Duomenų integravimas • „Azure“ darbo eigos • Našumo optimizavimas • Stebėsena
 
-**Pavyzdys**: [Daugiagentų koordinavimas](./samples/05/README.md)
+**Pavyzdys**: [„Chainlit“ RAG programa](./samples/04/README.md)
 
-**Trukmė**: 2-3 valandos | **Lygis**: Vidutinis
+**Trukmė**: 2–3 valandos | **Lygis**: Vidutinis
+
+---
+
+### [3: Atvirojo kodo modeliai „Foundry Local“ aplinkoje](./03.OpenSourceModels.md)
+**Pagrindinė tema**: Integracija su „Hugging Face“, BYOM strategijos ir bendruomenės modeliai
+
+**Pagrindinės temos**: Integracija su „Hugging Face“ • Savo modelio naudojimas • „Model Mondays“ įžvalgos • Bendruomenės indėlis • Modelių pasirinkimas
+
+**Pavyzdys**: [Kelių agentų orkestravimas](./samples/05/README.md)
+
+**Trukmė**: 2–3 valandos | **Lygis**: Vidutinis
 
 ---
 
 ### [4: Pažangiausių modelių tyrinėjimas](./04.CuttingEdgeModels.md)
-**Dėmesys**: LLM vs SLM, EdgeAI įgyvendinimas, pažangios demonstracijos
+**Pagrindinė tema**: LLM ir SLM, „EdgeAI“ diegimas ir pažangios demonstracijos
 
-**Pagrindinės temos**: Modelių palyginimas • Edge vs debesų spėjimas • Phi + ONNX Runtime • Chainlit RAG aplikacija • WebGPU optimizavimas
+**Pagrindinės temos**: Modelių palyginimas • Išvedimas įrenginyje ir debesijoje • „Phi“ + „ONNX Runtime“ • „Chainlit“ RAG programa • „WebGPU“ optimizavimas
 
-**Pavyzdys**: [Modeliai kaip įrankiai maršrutizatorius](./samples/06/README.md)
+**Pavyzdys**: [Modelių kaip įrankių parinkiklis](./samples/06/README.md)
 
-**Trukmė**: 3-4 valandos | **Lygis**: Pažengęs
-
----
-
-### [5: Greitas AI agentų kūrimas](./05.AIPoweredAgents.md)
-**Dėmesys**: Agentų architektūros, sistemos užklausos, pagrindimas, koordinavimas
-
-**Pagrindinės temos**: Agentų dizaino modeliai • Sistemos užklausų inžinerija • Pagrindimo metodikos • Daugiagentinės sistemos • Gamybos diegimas
-
-**Pavyzdys**: [Daugiagentų koordinavimas](./samples/05/README.md) • [Pažangi daugiagentinė sistema](./samples/09/README.md)
-
-**Trukmė**: 3-4 valandos | **Lygis**: Pažengęs
+**Trukmė**: 3–4 valandos | **Lygis**: Pažengusiems
 
 ---
 
-### [6: Foundry Local – modeliai kaip įrankiai](./06.ModelsAsTools.md)
-**Dėmesys**: Modulinių AI sprendimų kūrimas, verslo mastelio keitimas, gamybos modeliai
+### [5: Greitas DI agentų kūrimas](./05.AIPoweredAgents.md)
+**Pagrindinė tema**: Agentų architektūros, sistemos promptai, pagrindimas ir orkestravimas
 
-**Pagrindinės temos**: Modeliai kaip įrankiai • Vietinis diegimas • SDK/API integracija • Verslo architektūros • Mastelio keitimo strategijos
+**Pagrindinės temos**: Agentų projektavimo šablonai • Sistemos promptų inžinerija • Pagrindimo metodai • Kelių agentų sistemos • Diegimas gamybinėje aplinkoje
 
-**Pavyzdys**: [Modeliai kaip įrankiai maršrutizatorius](./samples/06/README.md) • [Foundry įrankių karkasas](./samples/10/README.md)
+**Pavyzdys**: [Kelių agentų orkestravimas](./samples/05/README.md) • [Pažangi kelių agentų sistema](./samples/09/README.md)
 
-**Trukmė**: 3-4 valandos | **Lygis**: Ekspertas
+**Trukmė**: 3–4 valandos | **Lygis**: Pažengusiems
 
 ---
 
-### [7: Tiesioginės API integracijos modeliai](./samples/07/README.md)
-**Dėmesys**: Gryna REST API integracija be SDK priklausomybių maksimaliam valdymui
+### [6: „Foundry Local“ – modeliai kaip įrankiai](./06.ModelsAsTools.md)
+**Pagrindinė tema**: Moduliniai DI sprendimai, plėtra įmonės mastu ir gamybinės aplinkos šablonai
 
-**Pagrindinės temos**: HTTP kliento įgyvendinimas • Adaptuota autentifikacija • Modelio būklės stebėsena • Srautiniai atsakymai • Gamybinis klaidų valdymas
+**Pagrindinės temos**: Modeliai kaip įrankiai • Diegimas įrenginyje • SDK/API integracija • Įmonių architektūros • Plėtros strategijos
+
+**Pavyzdys**: [Modelių kaip įrankių parinkiklis](./samples/06/README.md) • [„Foundry Tools“ sistema](./samples/10/README.md)
+
+**Trukmė**: 3–4 valandos | **Lygis**: Ekspertams
+
+---
+
+### [7: Tiesioginės API integracijos šablonai](./samples/07/README.md)
+**Pagrindinė tema**: Tiesioginė REST API integracija be SDK priklausomybių, užtikrinanti maksimalią kontrolę
+
+**Pagrindinės temos**: HTTP kliento diegimas • Tinkinta autentifikacija • Modelių būklės stebėsena • Srautinis atsakymų perdavimas • Gamybinės aplinkos klaidų apdorojimas
 
 **Pavyzdys**: [Tiesioginis API klientas](./samples/07/README.md)
 
-**Trukmė**: 2-3 valandos | **Lygis**: Vidutinis
+**Trukmė**: 2–3 valandos | **Lygis**: Vidutinis
 
 ---
 
-### [8: Windows 11 natyvioji pokalbių programa](./samples/08/README.md)
-**Dėmesys**: Modernių natyvių pokalbių programų kūrimas su Foundry Local integracija
+### [8: „Windows 11“ vietinė pokalbių programa](./samples/08/README.md)
+**Pagrindinė tema**: Šiuolaikinių vietinių pokalbių programų kūrimas, integruojant „Foundry Local“
 
-**Pagrindinės temos**: Electron kūrimas • Fluent dizaino sistema • Natyvi Windows integracija • Realiojo laiko srautinimas • Pokalbių sąsajos dizainas
+**Pagrindinės temos**: „Electron“ kūrimas • „Fluent Design System“ • Vietinė „Windows“ integracija • Srautinis duomenų perdavimas realiuoju laiku • Pokalbių sąsajos kūrimas
 
-**Pavyzdys**: [Windows 11 pokalbių programa](./samples/08/README.md)
+**Pavyzdys**: [„Windows 11“ pokalbių programa](./samples/08/README.md)
 
-**Trukmė**: 3-4 valandos | **Lygis**: Pažengęs
-
----
-
-### [9: Pažangi daugiagentų koordinacija](./samples/09/README.md)
-**Dėmesys**: Sudėtinga agentų koordinacija, specializuota užduočių delegacija, bendradarbiavimo AI darbo eiga
-
-**Pagrindinės temos**: Intelektuali agentų koordinacija • Funkcijų kvietimo modeliai • Kryžminė agentų komunikacija • Darbo eigų koordinavimas • Kokybės užtikrinimo mechanizmai
-
-**Pavyzdys**: [Pažangi daugiagentinė sistema](./samples/09/README.md)
-
-**Trukmė**: 4-5 valandos | **Lygis**: Ekspertas
+**Trukmė**: 3–4 valandos | **Lygis**: Pažengusiems
 
 ---
 
-### [10: Foundry Local kaip įrankių karkasas](./samples/10/README.md)
-**Dėmesys**: Įrankių pirmumo architektūra integruojant Foundry Local į esamas programas ir karkasus
+### [9: Pažangus kelių agentų orkestravimas](./samples/09/README.md)
+**Pagrindinė tema**: Sudėtingas agentų koordinavimas, specializuotų užduočių delegavimas ir bendradarbiaujančios DI darbo eigos
 
-**Pagrindinės temos**: LangChain integracija • Semantic Kernel funkcijos • REST API karkasai • CLI įrankiai • Jupyter integracija • Gamybos diegimo modeliai
+**Pagrindinės temos**: Išmanusis agentų koordinavimas • Funkcijų iškvietimo šablonai • Agentų tarpusavio ryšys • Darbo eigos orkestravimas • Kokybės užtikrinimo mechanizmai
 
-**Pavyzdys**: [Foundry įrankių karkasas](./samples/10/README.md)
+**Pavyzdys**: [Pažangi kelių agentų sistema](./samples/09/README.md)
 
-**Trukmė**: 4-5 valandos | **Lygis**: Ekspertas
+**Trukmė**: 4–5 valandos | **Lygis**: Ekspertams
 
-## Išankstiniai reikalavimai
+---
+
+### [10: „Foundry Local“ kaip įrankių sistema](./samples/10/README.md)
+**Pagrindinė tema**: Įrankiais pagrįsta architektūra, skirta „Foundry Local“ integruoti į esamas programas ir sistemas
+
+**Pagrindinės temos**: Integracija su „LangChain“ • „Semantic Kernel“ funkcijos • REST API sistemos • CLI įrankiai • „Jupyter“ integracija • Diegimo gamybinėje aplinkoje šablonai
+
+**Pavyzdys**: [„Foundry Tools“ sistema](./samples/10/README.md)
+
+**Trukmė**: 4–5 valandos | **Lygis**: Ekspertams
+
+## Būtinosios sąlygos
+
+Pagal numatytuosius nustatymus „Foundry Local“ priskiria dinaminį prievadą. „Python“ pavyzdžiai, kuriuose naudojamas v2
+SDK, paleidžia pasirinktinę HTTP paslaugą ir nuskaito jos URL iš `manager.urls`; išorinėms
+klientų programoms gali reikėti naudoti rodomą prievadą `foundry server status`.
 
 ### Sistemos reikalavimai
-- **Operacinė sistema**: Windows 11 (22H2 arba naujesnė)
-- **Atmintis**: 16GB RAM (didesniems modeliams rekomenduojama 32GB)
-- **Saugykla**: 50GB laisvos vietos modelių talpinimui
-- **Aparatūra**: Rekomenduojama NPU palaikoma įranga (Copilot+ PC), GPU neprivaloma
-- **Tinklas**: Aukštos spartos internetas pradiniams modelių atsisiuntimams
+- **Operacinė sistema**: „Windows 11“ (22H2 arba naujesnė versija)
+- **Atmintis**: 16 GB RAM (Didesniems modeliams rekomenduojama 32 GB)
+- **Saugykla**: 50 GB laisvos vietos modelių talpyklai
+- **Aparatinė įranga**: Rekomenduojamas įrenginys su NPU („Copilot+“ kompiuteris), GPU nebūtinas
+- **Tinklas**: Spartus internetas pirminiam modelių atsisiuntimui
 
 ### Kūrimo aplinka
+- „Visual Studio Code“ su „AI Toolkit“ plėtiniu
+- „Python 3.11–3.13“ ir pip (suderinama su bendrinamais „Module08“ reikalavimais)
+- „Git“ versijų kontrolei
+- „PowerShell“ arba komandų eilutė
+- „Azure CLI“ (pasirenkama debesijos integracijai)
 
-- Visual Studio Code su AI Toolkit plėtiniu
-- Python 3.10+ ir pip
-- Git versijų kontrolei
-- PowerShell arba Komandų eilutė
-- Azure CLI (nebūtina, debesų integracijai)
+### Būtinos žinios
+- Pagrindinis DI supratimas/ML sąvokos
+- Darbo su komandine eilute pagrindai
+- „Python“ programavimo pagrindai
+- REST API sąvokos
+- Pagrindinės promptų kūrimo ir modelių išvedimo žinios
 
-### Žinių pagrindai
-- Pagrindinės AI/ML koncepcijų žinios
-- Komandų eilutės pažintis
-- Python programavimo pagrindai
-- REST API koncepcijos
-- Pagrindinės žinios apie užklausų kūrimą ir modelių interpretavimą
+## Modulio tvarkaraštis
 
-## Modulio laiko planas
+**Bendra numatoma skirsnių trukmė**: 28–38 valandos, sudėjus visų dešimties skirsnių trukmę. Keliuose skirsniuose naudojami tie patys pavyzdžiai, todėl ši suma neatspindi laiko, kurio reikia kiekvienam unikaliam pavyzdžiui atlikti vieną kartą.
 
-**Bendra numatoma trukmė**: 30-38 valandos
-
-| Sesija | Fokusavimo sritis | Pavyzdžiai | Laikas | Sudėtingumas |
+| Užsiėmimas | Pagrindinė sritis | Pavyzdžiai | Trukmė | Sudėtingumas |
 |---------|------------|---------|------|------------|
-|  1 | Nustatymas ir pagrindai | 01, 02, 03 | 2-3 valandos | Pradedantysis |
-|  2 | AI sprendimai | 04 | 2-3 valandos | Vidutinio lygio |
-|  3 | Atvirojo kodo | 05 | 2-3 valandos | Vidutinio lygio |
-|  4 | Pažangūs modeliai | 06 | 3-4 valandos | Pažengęs |
-|  5 | AI agentai | 05, 09 | 3-4 valandos | Pažengęs |
-|  6 | Verslo įrankiai | 06, 10 | 3-4 valandos | Ekspertas |
-|  7 | Tiesioginė API integracija | 07 | 2-3 valandos | Vidutinio lygio |
-|  8 | Windows 11 pokalbių programa | 08 | 3-4 valandos | Pažengęs |
-|  9 | Pažangus daugiaagentinis | 09 | 4-5 valandos | Ekspertas |
-| 10 | Įrankių sistema | 10 | 4-5 valandos | Ekspertas |
+|  1 | Sąranka ir pagrindai | 01, 02, 03 | 2–3 valandos | Pradedantiesiems |
+|  2 | DI sprendimai | 04 | 2–3 valandos | Vidutinis |
+|  3 | Atvirasis kodas | 05 | 2–3 valandos | Vidutinis |
+|  4 | Pažangūs modeliai | 06 | 3–4 valandos | Pažengusiems |
+|  5 | DI agentai | 05, 09 | 3–4 valandos | Pažengusiems |
+|  6 | Įmonių įrankiai | 06, 10 | 3–4 valandos | Ekspertams |
+|  7 | Tiesioginė API integracija | 07 | 2–3 valandos | Vidutinis |
+|  8 | „Windows 11“ pokalbių programa | 08 | 3–4 valandos | Pažengusiems |
+|  9 | Pažangūs kelių agentų sprendimai | 09 | 4–5 valandos | Ekspertams |
+| 10 | Įrankių sistema | 10 | 4–5 valandos | Ekspertams |
 
 ## Pagrindiniai ištekliai
 
-**Oficiali dokumentacija:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Šaltinio kodas ir oficialūs pavyzdžiai
-- [Azure AI Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Pilnas nustatymo ir naudojimo vadovas
-- [Model Mondays Series](https://aka.ms/model-mondays) - Kiekvienos savaitės modelių akcentai ir pamokos
+**Oficialioji dokumentacija:**
+- [„Microsoft Foundry Local“ „GitHub“](https://github.com/microsoft/Foundry-Local) – išeities kodas ir oficialūs pavyzdžiai
+- [„Azure AI Foundry“ dokumentacija](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) – išsamus sąrankos ir naudojimo vadovas
+- [„Model Mondays“ serija](https://aka.ms/model-mondays) – savaitės modelių apžvalgos ir mokomosios medžiagos
 
 **Bendruomenė ir pagalba:**
-- [Foundry Local Discussions](https://github.com/microsoft/Foundry-Local/discussions) - Bendruomenės klausimai ir atsakymai bei funkcijų prašymai
-- [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) - Naujausios naujienos ir geriausios praktikos
+- [„Foundry Local“ diskusijos](https://github.com/microsoft/Foundry-Local/discussions) – bendruomenės klausimai ir atsakymai, funkcijų užklausos
+- [„Microsoft“ DI kūrėjų bendruomenė](https://techcommunity.microsoft.com/category/artificialintelligence) – naujausios naujienos ir geriausios praktikos
 
 ## Mokymosi rezultatai
 
-Baigę šį modulį, būsite pasirengę:
+Baigę šį modulį, galėsite:
 
-### Techninė meistrystė
-- **Diegti ir valdyti**: Foundry Local įdiegimus kūrimo ir gamybos aplinkose
-- **Integruoti modelius**: Sklandžiai dirbti su įvairiomis modelių šeimomis iš Microsoft, Hugging Face ir bendruomenės šaltinių
-- **Kūrti programas**: Kurti gamybinio lygio AI programas su pažangiomis funkcijomis ir optimizacijomis
-- **Vystyti agentus**: Įdiegti sudėtingus AI agentus su kontekstualizavimu, samprotavimu ir įrankių integracija
+### Techninės žinios
+- **Diegti ir valdyti**: „Foundry Local“ dieginius kūrimo ir gamybinėse aplinkose
+- **Integruoti modelius**: Sklandžiai dirbti su įvairiomis modelių šeimomis iš „Microsoft“, „Hugging Face“ ir bendruomenės šaltinių
+- **Kurti programas**: Kurti gamybai paruoštas DI programas su pažangiomis funkcijomis ir optimizavimu
+- **Kurti agentus**: Diegti sudėtingus DI agentus su pagrindimo, samprotavimo ir įrankių integravimo galimybėmis
 
-### Strateginis suvokimas
-- **Architektūros sprendimai**: Priimti informuotus sprendimus apie vietinį arba debesų diegimą
-- **Veikimo optimizavimas**: Optimizuoti interpretavimo efektyvumą įvairiose aparatūros konfigūracijose
-- **Įmonių skalavimas**: Projektuoti programas, kurios skalės nuo vietinių prototipų iki įmonių diegimų
-- **Privatumas ir saugumas**: Įgyvendinti privatumo užtikrinančius AI sprendimus su vietine interpretacija
+### Strateginis supratimas
+- **Architektūros sprendimai**: Pagrįstai pasirinkti vietinį arba debesijos diegimą
+- **Našumo optimizavimas**: Optimizuoti išvedimo našumą naudojant skirtingas aparatinės įrangos konfigūracijas
+- **Plėtra įmonės mastu**: Projektuoti programas, kurias galima plėsti nuo vietinių prototipų iki įmonės lygmens dieginių
+- **Privatumas ir sauga**: Diegti privatumą užtikrinančius DI sprendimus, atliekant išvedimą vietoje
 
 ### Inovacijų galimybės
-- **Greita prototipavimas**: Greitai kurti ir testuoti AI programų koncepcijas visiems 10 pavyzdžių modelių
-- **Bendruomenės integracija**: Naudotis atvirojo kodo modeliais ir prisidėti prie ekosistemos
-- **Pažangios schemos**: Įdiegti pažangias AI schemas, įskaitant RAG, agentus ir įrankių integraciją
-- **Sistemos meistrystė**: Ekspertų lygio integracija su LangChain, Semantic Kernel, Chainlit ir Electron
-- **Gamybinis diegimas**: Diegti keičiamus AI sprendimus nuo vietinių prototipų iki įmonių sistemų
-- **Ateities technologijoms pasiruošusi plėtra**: Kurti programas, pasiruošusias naujoms AI technologijoms ir schemoms
+- **Greitas prototipų kūrimas**: Greitai kurti ir išbandyti DI programų koncepcijas pagal visus 10 pavyzdžių šablonų
+- **Integracija į bendruomenę**: Pasitelkti atvirojo kodo modelius ir prisidėti prie ekosistemos
+- **Pažangūs šablonai**: Diegti pažangiausius DI šablonus, įskaitant RAG, agentus ir įrankių integravimą
+- **Sistemų įvaldymas**: Ekspertinio lygio integracija su „LangChain“, „Semantic Kernel“, „Chainlit“ ir „Electron“
+- **Diegimas gamybinėje aplinkoje**: Diegti plečiamus DI sprendimus – nuo vietinių prototipų iki įmonės sistemų
+- **Pasirengimas ateities sprendimams**: Kurti programas, paruoštas naujoms DI technologijoms ir šablonams
 
 ## Pradžia
 
-1. **Aplinka**: Užtikrinti Windows 11 su rekomenduojama aparatine įranga (žr. Reikalavimus)
-2. **Įdiegti Foundry Local**: Vadovautis 1 sesija pilnam diegimui ir konfigūracijai
-3. **Paleisti 01 pavyzdį**: Pradėti nuo pagrindinės REST API integracijos nustatymo patikrinimui
-4. **Eiti per pavyzdžius**: Užbaigti pavyzdžius 01-10 išsamiai meistrystei
+1. **Aplinkos sąranka**: Įsitikinkite, kad naudojate „Windows 11“ ir rekomenduojamą aparatinę įrangą (žr. būtinuosius reikalavimus)
+2. **Įdiekite „Foundry Local“**: Vadovaukitės 1 užsiėmimu, kad atliktumėte visą diegimą ir konfigūravimą
+3. **Paleiskite 01 pavyzdį**: Pradėkite nuo pagrindinės REST API integracijos, kad patikrintumėte sąranką
+4. **Atlikite pavyzdžius nuosekliai**: Atlikite 01–10 pavyzdžius, kad visapusiškai įvaldytumėte medžiagą
 
 ## Sėkmės rodikliai
 
-Sekti pažangą per visus 10 visapusiškų pavyzdžių:
+Stebėkite pažangą atlikdami visus 10 išsamių pavyzdžių:
 
-### Pagrindinis lygis (Pavyzdžiai 01-03)
-- [ ] Sėkmingai įdiegti ir sukonfigūruoti Foundry Local
-- [ ] Užbaigti REST API integraciją (Pavyzdys 01)
-- [ ] Įdiegti OpenAI SDK suderinamumą (Pavyzdys 02)
-- [ ] Atlikti modelių paiešką ir palyginimą (Pavyzdys 03)
+### Pagrindų lygis (01–03 pavyzdžiai)
+- [ ] Sėkmingai įdiekite ir sukonfigūruokite „Foundry Local“
+- [ ] Atlikite REST API integraciją (01 pavyzdys)
+- [ ] Įgyvendinkite suderinamumą su „OpenAI SDK“ (02 pavyzdys)
+- [ ] Atlikite modelių paiešką ir našumo palyginimą (03 pavyzdys)
 
-### Programų lygis (Pavyzdžiai 04-06)
-- [ ] Diegti ir paleisti bent 4 skirtingas modelių šeimas
-- [ ] Kurti funkcionalią RAG pokalbių programą (Pavyzdys 04)
-- [ ] Kurti daugiaagentinę orkestravimo sistemą (Pavyzdys 05)
-- [ ] Įdiegti protingą modelių maršrutizavimą (Pavyzdys 06)
+### Programų lygis (04–06 pavyzdžiai)
+- [ ] Įdiekite ir paleiskite bent 4 skirtingų šeimų modelius
+- [ ] Sukurkite veikiančią RAG pokalbių programą (04 pavyzdys)
+- [ ] Sukurkite kelių agentų orkestravimo sistemą (05 pavyzdys)
+- [ ] Įgyvendinkite išmanųjį modelių parinkimą (06 pavyzdys)
 
-### Pažangios integracijos lygis (Pavyzdžiai 07-10)
-- [ ] Kurti gamybos klasės API klientą (Pavyzdys 07)
-- [ ] Vystyti Windows 11 vietinę pokalbių programą (Pavyzdys 08)
-- [ ] Įdiegti pažangią daugiaagentę sistemą (Pavyzdys 09)
-- [ ] Sukurti išsamų įrankių sistemą (Pavyzdys 10)
+### Pažangios integracijos lygis (07–10 pavyzdžiai)
+- [ ] Sukurkite gamybai paruoštą API klientą (07 pavyzdys)
+- [ ] Sukurkite vietinę „Windows 11“ pokalbių programą (08 pavyzdys)
+- [ ] Įgyvendinkite pažangią kelių agentų sistemą (09 pavyzdys)
+- [ ] Sukurkite išsamią įrankių sistemą (10 pavyzdys)
 
-### Meistrystės rodikliai
-- [ ] Sėkmingai paleisti visus 10 pavyzdžių be klaidų
-- [ ] Tinkinti bent 3 pavyzdžius konkrečioms situacijoms
-- [ ] Diegti 2+ pavyzdžius gamybos aplinkose
-- [ ] Prisidėti tobulinimais ar papildymais prie pavyzdžių kodo
-- [ ] Integruoti Foundry Local schemas į asmeninius/profesinius projektus
+### Įvaldymo požymiai
+- [ ] Sėkmingai paleiskite visus 10 pavyzdžių be klaidų
+- [ ] Pritaikykite bent 3 pavyzdžius konkretiems naudojimo atvejams
+- [ ] Įdiekite 2 ar daugiau pavyzdžių į gamybinę aplinką panašiose aplinkose
+- [ ] Pateikite pavyzdinio kodo patobulinimų ar papildymų
+- [ ] Integruokite „Foundry Local“ šablonus į asmeninius/ir profesinius projektus
 
-## Greito pradžios vadovas - visi 10 pavyzdžių
+## Spartusis pradžios vadovas – visi 10 pavyzdžių
 
-### Aplinkos nustatymas (reikalingas visiems pavyzdžiams)
+### Aplinkos sąranka (Būtina visiems pavyzdžiams)
 
 ```powershell
-# 1. Nukopijuokite ir pereikite į Module08
+# 1. Clone and navigate to Module08
 cd Module08
 
-# 2. Sukurkite Python virtualią aplinką
+# 2. Create Python virtual environment
 py -m venv .venv
 .\.venv\Scripts\activate
 
-# 3. Įdiekite pagrindines priklausomybes
+# 3. Install base dependencies
 pip install -r requirements.txt
 
-# 4. Įdiekite Foundry Local (jei dar neįdiegta)
+# 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Patikrinkite Foundry Local diegimą
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Pagrindiniai baziniai pavyzdžiai (01-06)
+### Pagrindiniai pamatiniai pavyzdžiai (01-06)
 
-**Pavyzdys 01: REST Chat Greitas pradėjimas**
+**01 pavyzdys: greitoji REST pokalbių sąranka**
 ```powershell
-# Paleisti Foundry Local paslaugą
-foundry model run phi-4-mini
-
-# Paleisti REST pokalbių demonstraciją
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Pavyzdys 02: OpenAI SDK integracija**
+**02 pavyzdys: integracija su „OpenAI SDK“**
 ```powershell
-# Įsitikinkite, kad modelis veikia
-foundry status
-
-# Vykdyti SDK demonstraciją
+# Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Pavyzdys 03: Modelių atradimas ir vertinimas**
+**03 pavyzdys: modelių paieška ir našumo palyginimas**
 ```powershell
-# Vykdykite išsamų modelio testavimą
+# Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
-# Arba vykdykite atskirus komponentus
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+# Or run individual components
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Pavyzdys 04: Chainlit RAG programa**
+**04 pavyzdys: „Chainlit“ RAG programa**
 ```powershell
-# Įdiekite Chainlit priklausomybes
-pip install chainlit langchain chromadb
-
-# Paleiskite RAG pokalbių programą
+# Start RAG chat application
 chainlit run samples/04/app.py -w
-# Atidaro naršyklę adresu http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
-**Pavyzdys 05: Daugiaagentinė orkestracija**
+**05 pavyzdys: kelių agentų orkestravimas**
 ```powershell
-# Paleisti agento koordinatoriaus demonstraciją
+# Run agent coordinator demo
 python -m samples.05.agents.coordinator
 
-# Paleisti konkrečių agentų pavyzdžius
+# Run specific agent examples
 python samples/05/examples/specialists_demo.py
 ```
 
-**Pavyzdys 06: Modeliai kaip įrankių maršrutizatorius**
+**06 pavyzdys: modelių kaip įrankių parinkiklis**
 ```powershell
-# Konfigūruoti aplinką
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
-# Paleisti išmanųjį maršrutizatorių
+# Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Pažangūs integracijos pavyzdžiai (07-10)
+### Pažangios integracijos pavyzdžiai (07-10)
 
-**Pavyzdys 07: Tiesioginis API klientas**
+**07 pavyzdys: tiesioginis API klientas**
 ```powershell
-# Pereiti į pavyzdžių katalogą
+# Navigate to sample directory
 cd samples/07
 
-# Įdiegti papildomas priklausomybes
+# Install additional dependencies
 pip install -r requirements.txt
 
-# Vykdyti pagrindinius API pavyzdžius
+# Run basic API examples
 python examples/basic_usage.py
 
-# Išbandyti srautinio perdavimo atsakymus
+# Try streaming responses
 python examples/streaming.py
 
-# Išbandyti gamybos šablonus
+# Test production patterns
 python examples/production.py
 ```
 
-**Pavyzdys 08: Windows 11 pokalbių programa**
+**08 pavyzdys: „Windows 11“ pokalbių programa**
 ```powershell
-# Eiti į pavyzdinį katalogą
+# Navigate to sample directory
 cd samples/08
 
-# Įdiegti Node.js priklausomybes
+# Install Node.js dependencies
 npm install
 
-# Paleisti Electron programą
+# Start Electron application
 npm start
 
-# Arba sukurti gamybai
+# Or build for production
 npm run build
 ```
 
-**Pavyzdys 09: Pažangi daugiaagentinė sistema**
+**09 pavyzdys: pažangi kelių agentų sistema**
 ```powershell
-# Eikite į pavyzdžių katalogą
+# Navigate to sample directory
 cd samples/09
 
-# Įdiekite agento sistemos priklausomybes
+# Install agent system dependencies
 pip install -r requirements.txt
 
-# Vykdykite paprastą koordinavimo pavyzdį
+# Run basic coordination example
 python examples/basic_coordination.py
 
-# Išbandykite sudėtingą darbo eigą
+# Try complex workflow
 python examples/complex_workflow.py
 
-# Interaktyvus agento demonstravimas
+# Interactive agent demo
 python examples/interactive_demo.py
 ```
 
-**Pavyzdys 10: Foundry įrankių sistema**
+**10 pavyzdys: Foundry Tools sistema**
 ```powershell
-# Pereiti į pavyzdinį katalogą
+# Navigate to sample directory
 cd samples/10
 
-# Įdiegti sistemos priklausomybes
+# Install framework dependencies
 pip install -r requirements.txt
 
-# Paleisti pagrindinių įrankių demonstraciją
+# Run basic tools demo
 python examples/basic_tools.py
 
-# Paleisti REST API serverį
+# Start REST API server
 python examples/rest_api_server.py
-# API pasiekiama adresu http://localhost:8080
+# API available at http://localhost:8080
 
-# Išbandyti CLI programą
+# Try CLI application
 python examples/cli_application.py --help
 
-# Paleisti Jupyter užrašų knygutę
+# Launch Jupyter notebook
 jupyter notebook examples/jupyter_notebook.ipynb
 
-# Išbandyti LangChain integraciją
+# Test LangChain integration
 python examples/langchain_demo.py
 ```
 
-### Dažniausiai pasitaikančių problemų šalinimas
+### Dažniausių problemų sprendimas
 
 **Foundry Local ryšio klaidos**
 ```powershell
-# Patikrinkite paslaugos būseną
-foundry status
+# Check service status
+foundry model ls
 
-# Paleiskite iš naujo, jei reikia
+# Restart if needed
 foundry restart
 
-# Patikrinkite galinio taško pasiekiamumą
-curl http://localhost:5273/v1/models
+# Verify endpoint accessibility
+curl http://localhost:<port>/v1/models
 ```
 
 **Modelių įkėlimo problemos**
 ```powershell
-# Patikrinti galimus modelius
-foundry model list --cached
-
-# Atsisiųsti trūkstamus modelius
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Jei reikia, priverstinai perkelti įkėlimą
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Priklausomybių problemos**
 ```powershell
-# Atnaujinkite pip ir iš naujo įdiekite
+# Upgrade pip and reinstall
 python -m pip install --upgrade pip
 pip install -r requirements.txt --force-reinstall
 
-# Node.js pavyzdžiams
+# For Node.js samples
 npm cache clean --force
 npm install
 ```
 
 ## Santrauka
 
+Šis modulis atspindi pažangiausią kraštinio DI kūrimo sritį, kurioje „Microsoft“ įmonėms skirti įrankiai derinami su atvirojo kodo ekosistemos lankstumu ir novatoriškumu. Įvaldę Foundry Local naudodami visus 10 išsamių pavyzdžių, atsidursite DI programų kūrimo priešakyje.
 
-Šis modulis atstovauja pažangiausias krašto AI plėtros galimybes, jungdamas Microsoft įmonių lygio įrankius su atvirojo kodo ekosistemos lankstumu ir inovacijomis. Išmokę Foundry Local per visus 10 išsamiai aptartų pavyzdžių, būsite AI programų kūrimo priekyje.
+**Visas mokymosi kelias:**
+- **Pagrindai** (1–3 pavyzdžiai): API integravimas ir modelių valdymas
+- **Programos** (4–6 pavyzdžiai): RAG, agentai ir išmanusis maršrutizavimas 
+- **Pažangusis lygis** (7–10 pavyzdžiai): gamybinės aplinkos sistemos ir integravimas įmonėje
 
-**Pilnas mokymosi kelias:**
-- **Pagrindai** (Pavyzdžiai 01-03): API integracija ir modelių valdymas
-- **Programėlės** (Pavyzdžiai 04-06): RAG, agentai ir intelektuali maršrutizacija
-- **Pažengusieji** (Pavyzdžiai 07-10): Gamybos sistemos ir įmonių integracija
-
-Dėl Azure OpenAI integracijos (2 sesijai) žr. atskirų pavyzdžių README failus, kuriuose nurodomi reikalingi aplinkos kintamieji ir API versijos nustatymai.
+Apie Azure OpenAI integravimą (2 sesija), reikiamus aplinkos kintamuosius ir API versijos parametrus žr. atskirų pavyzdžių README failuose.
 
 ---
 

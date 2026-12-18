@@ -1,26 +1,26 @@
-# Greito pradžios vadovas dirbtuvėms
+# Trumpasis „Workshop“ pradžios vadovas
 
-## Reikalavimai
+## Būtinosios sąlygos
 
-### 1. Įdiekite Foundry Local
+### 1. Įdiekite „Foundry Local“
 
-Sekite oficialų diegimo vadovą:  
+Vadovaukitės oficialiu diegimo vadovu:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Įdiekite Python priklausomybes
+### 2. Įdiekite „Python“ priklausomybes
 
-Iš dirbtuvių katalogo:
+„Workshop“ kataloge:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,139 +36,139 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Dirbtuvių pavyzdžių paleidimas
+## „Workshop“ pavyzdžių paleidimas
 
-### Sesija 01: Pagrindinis pokalbis
+### 01 sesija: paprastas pokalbis
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Aplinkos kintamieji:**  
+**Aplinkos kintamieji:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Sesija 02: RAG procesas
+### 02 sesija: RAG konvejeris
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Aplinkos kintamieji:**  
+**Aplinkos kintamieji:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Sesija 02: RAG vertinimas (Ragas)
+### 02 sesija: RAG vertinimas (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Pastaba**: Reikalingos papildomos priklausomybės, įdiegtos per `requirements.txt`
+**Pastaba**: Reikia įdiegti papildomas priklausomybes naudojant `requirements.txt`
 
-### Sesija 03: Testavimas
+### 03 sesija: našumo palyginimas
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Aplinkos kintamieji:**  
+**Aplinkos kintamieji:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Rezultatas**: JSON su vėlinimo, pralaidumo ir pirmo ženklo metrikomis
+**Išvestis**: JSON su delsos, pralaidumo ir pirmojo žetono metrikomis
 
-### Sesija 04: Modelių palyginimas
+### 04 sesija: modelių palyginimas
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Aplinkos kintamieji:**  
+**Aplinkos kintamieji:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sesija 05: Daugiaveiksmė agentų orkestracija
+### 05 sesija: kelių agentų orkestravimas
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Aplinkos kintamieji:**  
+**Aplinkos kintamieji:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sesija 06: Modelių maršrutizatorius
+### 06 sesija: modelio maršrutizatorius
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testuoja maršrutizavimo logiką** su keliais ketinimais (kodas, santrauka, klasifikacija)
+**Tikrina maršrutizavimo logiką** naudojant kelis ketinimus (kodas, santrauka, klasifikavimas)
 
-### Sesija 06: Procesas
+### 06 sesija: konvejeris
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Sudėtingas daugiapakopis procesas** su planavimu, vykdymu ir tobulinimu
+**Sudėtingas kelių etapų konvejeris** su planavimu, vykdymu ir tobulinimu
 
-## Skriptai
+## Scenarijai
 
-### Eksportuoti testavimo ataskaitą
+### Eksportuoti našumo palyginimo ataskaitą
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Rezultatas**: Markdown lentelė + JSON metrikos
+**Išvestis**: „Markdown“ lentelė ir JSON metrikos
 
-### Tikrinti Markdown CLI šablonus
+### „Markdown“ CLI šablonų tikrinimas
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Tikslas**: Aptikti pasenusius CLI šablonus dokumentacijoje
+**Paskirtis**: Dokumentacijoje aptikti pasenusius CLI šablonus
 
 ## Testavimas
 
-### Greiti testai
+### Paviršiniai testai
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Testai**: Pagrindinė pagrindinių pavyzdžių funkcionalumo patikra
+**Testai**: Pagrindinės svarbiausių pavyzdžių funkcijos
 
 ## Trikčių šalinimas
 
@@ -176,13 +176,13 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Modulio importavimo klaidos
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Modelis nerastas
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Aplinkos kintamųjų nuoroda
 
 ### Pagrindinė konfigūracija
-| Kintamasis | Numatytasis | Aprašymas |
-|------------|-------------|-----------|
-| `FOUNDRY_LOCAL_ALIAS` | Skiriasi | Naudojamas modelio alias |
-| `FOUNDRY_LOCAL_ENDPOINT` | Automatinis | Pakeisti paslaugos galinį tašką |
+| Kintamasis | Numatytoji reikšmė | Aprašas |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Skiriasi | Naudotinas modelio pseudonimas |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tuščia) | Prisijungimas prie esamos su „OpenAI“ suderinamos paslaugos |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Pasirinktinis vietinės SDK paslaugos susiejimo URL |
 | `SHOW_USAGE` | `0` | Rodyti žetonų naudojimo statistiką |
 | `RETRY_ON_FAIL` | `1` | Įjungti pakartotinio bandymo logiką |
-| `RETRY_BACKOFF` | `1.0` | Pradinė pakartotinio bandymo vėlinimo trukmė (sekundėmis) |
+| `RETRY_BACKOFF` | `1.0` | Pradinis pakartotinio bandymo delsos laikas (sekundės) |
 
-### Sesijai specifiniai
-| Kintamasis | Numatytasis | Aprašymas |
-|------------|-------------|-----------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Įterpimo modelis |
-| `RAG_QUESTION` | Žr. pavyzdį | RAG testavimo klausimas |
-| `BENCH_MODELS` | Skiriasi | Modeliai, atskirti kableliais |
-| `BENCH_ROUNDS` | `3` | Testavimo iteracijos |
-| `BENCH_PROMPT` | Žr. pavyzdį | Testavimo užklausa |
-| `BENCH_STREAM` | `0` | Pirmo ženklo vėlinimo matavimas |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Pagrindinis agento modelis |
+### Konkrečios sesijos
+| Kintamasis | Numatytoji reikšmė | Aprašas |
+|----------|---------|-------------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Įterpinių modelis |
+| `RAG_QUESTION` | Žr. pavyzdį | RAG testo klausimas |
+| `BENCH_MODELS` | Skiriasi | Kableliais atskirti modeliai |
+| `BENCH_ROUNDS` | `3` | Našumo palyginimo iteracijos |
+| `BENCH_PROMPT` | Žr. pavyzdį | Našumo palyginimo užklausa |
+| `BENCH_STREAM` | `0` | Matuoti pirmojo žetono delsą |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Pagrindinio agento modelis |
 | `AGENT_MODEL_EDITOR` | Pagrindinis | Redaktoriaus agento modelis |
-| `SLM_ALIAS` | `phi-4-mini` | Mažas kalbos modelis |
-| `LLM_ALIAS` | `qwen2.5-7b` | Didelis kalbos modelis |
+| `SLM_ALIAS` | `qwen3-0.6b` | Mažasis kalbos modelis |
+| `LLM_ALIAS` | `qwen2.5-7b` | Didysis kalbos modelis |
 | `COMPARE_PROMPT` | Žr. pavyzdį | Palyginimo užklausa |
 
 ## Rekomenduojami modeliai
 
 ### Kūrimas ir testavimas
-- **phi-4-mini** - Subalansuota kokybė ir greitis
-- **qwen2.5-0.5b** - Labai greitas klasifikacijai
-- **gemma-2-2b** - Gera kokybė, vidutinis greitis
+- **qwen3-0.6b** - Mažas modelis, tinkamas pradėti darbą CPU
+- **phi-4-mini** - Subalansuota kokybė ir sparta
+- **qwen2.5-0.5b** - Labai greitas klasifikuojant
+- **qwen3-1.7b** - Didesnė „Qwen 3“ versija
 
 ### Gamybiniai scenarijai
-- **phi-4-mini** - Bendras naudojimas
-- **deepseek-coder-1.3b** - Kodo generavimas
+- **phi-4-mini** - Bendrosios paskirties
+- **qwen2.5-coder-0.5b** - Kodo generavimas
 - **qwen2.5-7b** - Aukštos kokybės atsakymai
 
 ## SDK dokumentacija
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **„Foundry Local“**: https://github.com/microsoft/Foundry-Local
+- **„Python“ SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Pagalba
+## Kaip gauti pagalbos
 
-1. Patikrinkite paslaugos būseną: `foundry service status`  
-2. Peržiūrėkite žurnalus: Patikrinkite Foundry Local paslaugos žurnalus  
-3. Peržiūrėkite SDK dokumentaciją: https://github.com/microsoft/Foundry-Local  
-4. Peržiūrėkite pavyzdinį kodą: Visi pavyzdžiai turi išsamius dokumentacijos aprašymus
+1. Patikrinkite paslaugos būseną: `foundry server status`
+2. Peržiūrėkite žurnalus: patikrinkite „Foundry Local“ paslaugos žurnalus
+3. Peržiūrėkite SDK dokumentaciją: https://github.com/microsoft/Foundry-Local
+4. Peržiūrėkite pavyzdinį kodą: visuose pavyzdžiuose pateikti išsamūs dokumentacijos komentarai
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
-1. Užbaikite visas dirbtuvių sesijas iš eilės  
-2. Eksperimentuokite su skirtingais modeliais  
-3. Pritaikykite pavyzdžius savo poreikiams  
+1. Nuosekliai atlikite visas „Workshop“ sesijas
+2. Išbandykite skirtingus modelius
+3. Pritaikykite pavyzdžius savo naudojimo atvejams
 
 ---
 
 **Paskutinį kartą atnaujinta**: 2025-01-08  
-**Dirbtuvių versija**: Naujausia  
-**SDK**: Foundry Local Python SDK
+**„Workshop“ versija**: Naujausia  
+**SDK**: „Foundry Local“ Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus interpretavimus, atsiradusius naudojant šį vertimą.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

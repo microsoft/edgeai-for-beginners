@@ -1,10 +1,13 @@
-# Foundry Local SDK - Brzi vodič
+# Foundry Local SDK – brzi pregled
+
+Primjeri su namijenjeni Foundry Local Python SDK-u 2.5.0. Proizvod je općenito dostupan (GA), ali PyPI
+ovaj Python paket klasificira kao Alpha; Foundry Local CLI je u pretpregledu (Preview).
 
 ## Instalacija
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Upravljanje uslugama
+## Upravljanje uslugom
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Osnovni obrazac korištenja
+## Osnovni obrazac upotrebe
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Streaming odgovori
+## Odgovor u strujanju
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Utils (Pojednostavljeno)
+## Pomoćni alati za radionicu (pojednostavljeno)
 
 ```python
 from workshop_utils import chat_once
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Uobičajeni modeli i njihovi aliasi
+## Uobičajeni aliasi modela
 
-| Alias | Veličina | Najbolje za |
-|-------|----------|-------------|
-| `phi-4-mini` | ~4B | Općenito, sažimanje |
+| Alias | Veličina | Najprikladnije za |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Mali model za razgovor koji može raditi na CPU-u |
+| `phi-4-mini` | ~4B | Opću upotrebu, sažimanje |
 | `phi-3.5-mini` | ~3.5B | Kodiranje, refaktoriranje |
-| `qwen2.5-0.5b` | ~0.5B | Brza klasifikacija |
+| `qwen2.5-0.5b` | ~0.5B | Brzu klasifikaciju |
 | `qwen2.5-coder-0.5b` | ~0.5B | Generiranje koda |
-| `gemma-2b` | ~2B | Kreativno pisanje |
+| `qwen3-1.7b` | 1.7B | Kreativno pisanje |
 
-## Rukovanje greškama
+## Rukovanje pogreškama
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## Rješavanje problema
+## Otklanjanje poteškoća
 
-### Greška povezivanja
+### Pogreška povezivanja
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Model nije pronađen
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Greška pri uvozu
+### Pogreška pri uvozu
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Napredno: Više modela
+## Napredno: više modela
 
 ```python
 from workshop_utils import get_client
@@ -195,13 +209,13 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Savjeti za performanse
+## Savjeti za bolje performanse
 
-1. **Keširanje klijenata**: Ponovno koristite instance `FoundryLocalManager`
-2. **Grupni zahtjevi**: Obradite više upita sekvencijalno
-3. **Prilagodite max_tokens**: Niže vrijednosti = brži odgovori
-4. **Prethodno učitavanje modela**: Preuzmite prije korištenja u produkciji
-5. **Praćenje korištenja**: Pratite tokene s `SHOW_USAGE=1`
+1. **Predmemorirajte klijente**: Ponovno upotrebljavajte `FoundryLocalManager` instance
+2. **Skupni zahtjevi**: Obradite više upita uzastopno
+3. **Prilagodite max_tokens**: Manja vrijednost = brži odgovori
+4. **Unaprijed učitajte modele**: Preuzmite ih prije upotrebe u produkciji
+5. **Pratite upotrebu**: Pratite tokene pomoću `SHOW_USAGE=1`
 
 ## Resursi
 
@@ -216,16 +230,15 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

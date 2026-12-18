@@ -1,113 +1,115 @@
-# 2 skyrius: Mažų kalbos modelių pagrindai
+# 02 skyrius. Mažųjų kalbos modelių pagrindai 
 
-Šis išsamus pagrindinis skyrius suteikia esminę apžvalgą apie mažus kalbos modelius (SLM), apimant teorinius principus, praktines įgyvendinimo strategijas ir sprendimus, paruoštus diegimui gamyboje. Skyrius sukuria kritinę žinių bazę, leidžiančią suprasti šiuolaikines efektyvias dirbtinio intelekto architektūras ir jų strateginį pritaikymą įvairiose skaičiavimo aplinkose.
+Šiame išsamiame įvadiniame skyriuje nuodugniai nagrinėjami mažieji kalbos modeliai (SLM), aptariami teoriniai principai, praktinio įgyvendinimo strategijos ir parengti diegimo į gamybinę aplinką sprendimai. Skyriuje pateikiamos esminės žinios, padedančios suprasti šiuolaikines efektyvias DI architektūras ir jų strateginį diegimą įvairiose skaičiavimo aplinkose.
 
-## Skyriaus struktūra ir progresyvaus mokymosi sistema
+## Skyriaus struktūra ir nuoseklaus mokymosi sistema
 
-### **[1 skyrius: Microsoft Phi modelių šeimos pagrindai](./01.PhiFamily.md)**
-Pirmasis skyrius pristato Microsoft revoliucinę Phi modelių šeimą, parodant, kaip kompaktiški, efektyvūs modeliai pasiekia puikius rezultatus, tuo pačiu ženkliai sumažindami skaičiavimo poreikius. Šiame pagrindiniame skyriuje aptariama:
+### **[1 skyrius. „Microsoft Phi“ modelių šeimos pagrindai](./01.PhiFamily.md)**
+Pradiniame skyriuje pristatoma novatoriška „Microsoft“ modelių šeima „Phi“ ir parodoma, kaip kompaktiški, efektyvūs modeliai pasiekia įspūdingų rezultatų, kartu gerokai sumažindami skaičiavimo poreikius. Šiame įvadiniame skyriuje aptariama:
 
-- **Dizaino filosofijos evoliucija**: Išsamus Microsoft Phi šeimos vystymosi nuo Phi-1 iki Phi-4 tyrimas, akcentuojant revoliucinį „vadovėlio kokybės“ mokymo metodą ir mastelio keitimą vykdymo metu
-- **Efektyvumo pirmumo architektūra**: Detali parametrų efektyvumo optimizavimo, daugiarūšio integravimo galimybių ir techninės įrangos optimizacijų analizė, apimanti CPU, GPU ir kraštinius įrenginius
-- **Specializuotos galimybės**: Išsamus domeno specifinių variantų, tokių kaip Phi-4-mini-reasoning matematinėms užduotims, Phi-4-multimodal vizijos ir kalbos apdorojimui, ir Phi-3-Silica Windows 11 integracijai, aptarimas
+- **Dizaino filosofijos raida**: Išsami „Microsoft“ modelių šeimos „Phi“ raidos nuo „Phi-1“ iki „Phi-4“ apžvalga, pabrėžiant novatorišką mokymo metodiką, pagrįstą „vadovėlio kokybės“ duomenimis, ir išvadų generavimo mastelio didinimą
+- **Efektyvumas – svarbiausias prioritetas**: Išsami parametrų efektyvumo optimizavimo, multimodalinės integracijos galimybių ir procesoriams, grafinėms plokštėms bei kraštiniams įrenginiams skirtų optimizacijų analizė
+- **Specializuotos galimybės**: Nuodugni „Phi“ modelių variantų apžvalga ir atskiras „Phi Silica“ bei jos palaikomos „Windows“ API pristatymas
 
-Šis skyrius įtvirtina pagrindinį principą, kad modelio efektyvumas ir galimybės gali egzistuoti kartu per inovatyvius mokymo metodus ir architektūros optimizavimą.
+Šiame skyriuje įtvirtinamas esminis principas: dėl novatoriškų mokymo metodikų ir architektūros optimizavimo modelių efektyvumas gali derėti su jų galimybėmis.
 
-### **[2 skyrius: Qwen šeimos pagrindai](./02.QwenFamily.md)**
-Antrasis skyrius pereina prie Alibaba išsamios atvirojo kodo strategijos, parodant, kaip skaidrūs, prieinami modeliai gali pasiekti konkurencingus rezultatus, tuo pačiu išlaikant lankstumą diegimui. Pagrindinės temos:
+### **[2 skyrius. „Qwen“ modelių šeimos pagrindai](./02.QwenFamily.md)**
+Antrajame skyriuje pristatoma „Alibaba“ modelių šeima „Qwen“ ir įvairūs galimi jos svoriai. Prieš naudodami ar platindami konkretų modelio variantą, patikrinkite jo licenciją. Pagrindinės temos:
 
-- **Atvirojo kodo pranašumas**: Išsamus Qwen evoliucijos nuo Qwen 1.0 iki Qwen3 tyrimas, akcentuojant masinio masto mokymą (36 trilijonai žetonų) ir daugiakalbės galimybes 119 kalbų
-- **Pažangi samprotavimo architektūra**: Detali Qwen3 inovatyvių „mąstymo režimo“ galimybių, ekspertų mišinio įgyvendinimų ir specializuotų variantų kodavimui (Qwen-Coder) ir matematikai (Qwen-Math) analizė
-- **Lankstūs diegimo sprendimai**: Išsamus parametrų diapazonų nuo 0,5B iki 235B aptarimas, leidžiantis diegimo scenarijus nuo mobiliųjų įrenginių iki įmonių klasterių
+- **Modelių šeimos apžvalga**: Pasirinktų „Qwen“ kartų ir dokumentuotų jų galimybių pristatymas
+- **Pažangi samprotavimo architektūra**: Išsamiai aptariamos novatoriškos „Qwen3“ „mąstymo režimo“ galimybės, mišriųjų ekspertų modelio realizacijos ir specializuoti programavimo variantai („Qwen-Coder“) ir matematika („Qwen-Math“)
+- **Lankstūs diegimo pasirinkimai**: Nuodugni parametrų diapazono nuo 0.5B iki 235B analizė, apimanti diegimo scenarijus nuo mobiliųjų įrenginių iki įmonių klasterių
 
-Šis skyrius pabrėžia dirbtinio intelekto technologijos demokratizavimą per atvirojo kodo prieinamumą, tuo pačiu išlaikant konkurencingas našumo charakteristikas.
+Šiame skyriuje pabrėžiama modelio pasirinkimo ir diegimo galimybių svarba, taip pat būtinybė patikrinti kiekvieno varianto modelio kortelę ir licenciją.
 
-### **[3 skyrius: Gemma šeimos pagrindai](./03.GemmaFamily.md)**
-Trečiasis skyrius nagrinėja Google išsamų požiūrį į atvirojo kodo daugiarūšį dirbtinį intelektą, parodant, kaip mokslinių tyrimų pagrindu vykdomas vystymas gali suteikti prieinamas, tačiau galingas dirbtinio intelekto galimybes. Šiame skyriuje aptariama:
+### **[3 skyrius. „Gemma“ modelių šeimos pagrindai](./03.GemmaFamily.md)**
+Trečiajame skyriuje pristatomi „Google“ atviro svorių modeliai „Gemma“, kuriems taikomos „Google Gemma“ sąlygos. Skyriuje aptariama:
 
-- **Mokslinių tyrimų skatinamos inovacijos**: Išsamus Gemma 3 ir Gemma 3n architektūrų tyrimas, akcentuojant proveržio Per-Layer Embeddings (PLE) technologiją ir optimizavimo strategijas, orientuotas į mobiliuosius įrenginius
-- **Daugiarūšis pranašumas**: Detali vizijos ir kalbos integracijos, garso apdorojimo galimybių ir funkcijų iškvietimo funkcijų analizė, leidžianti sukurti visapusiškas dirbtinio intelekto patirtis
-- **Mobiliesiems pritaikyta architektūra**: Išsamus Gemma 3n revoliucinio efektyvumo pasiekimų aptarimas, užtikrinantis efektyvų 2B-4B parametrų našumą su atminties poreikiais vos 2-3GB
+- **Moksliniais tyrimais grįstos inovacijos**: Išsami „Gemma 3“ ir „Gemma 3n“ architektūrų apžvalga, pristatanti proveržį žyminčius kiekvieno sluoksnio įterpinius (PLE) technologija ir optimizavimo strategijos, kurių pagrindinis prioritetas – mobilieji įrenginiai
+- **Multimodalinės galimybės**: Išsamiai nagrinėjama vaizdo ir kalbos integracija, garso apdorojimo galimybės bei funkcijų iškvietimo funkcijos, leidžiančios kurti visapusiškus DI sprendimus
+- **Mobiliesiems įrenginiams skirti modeliai**: „Gemma 3n“ variantų apžvalga ir priminimas patikrinti konkrečiai vykdymo aplinkai taikomus atminties reikalavimus
 
-Šis skyrius parodo, kaip pažangūs moksliniai tyrimai gali būti paversti praktiškais, prieinamais dirbtinio intelekto sprendimais, leidžiančiais kurti naujas programų kategorijas.
+Šiame skyriuje parodoma, kaip pažangiausių mokslinių tyrimų rezultatus galima paversti praktiškais ir prieinamais DI sprendimais, leidžiančiais kurti naujų kategorijų programas.
 
-### **[4 skyrius: BitNET šeimos pagrindai](./04.BitNETFamily.md)**
-Ketvirtasis skyrius pristato Microsoft revoliucinį požiūrį į 1-bitų kvantavimą, kuris atspindi ultraefektyvaus dirbtinio intelekto diegimo ribas. Šiame pažangiame skyriuje aptariama:
+### **[4 skyrius. „BitNET“ modelių šeimos pagrindai](./04.BitNETFamily.md)**
+Ketvirtajame skyriuje pristatomas revoliucinis „Microsoft“ požiūris į 1 bito kvantavimą, žymintis itin efektyvaus DI diegimo priešakines pozicijas. Šiame pažangiame skyriuje aptariama:
 
-- **Revoliucinis kvantavimas**: Išsamus 1,58-bitų kvantavimo naudojant ternarinius svorius {-1, 0, +1} tyrimas, pasiekiant 1,37x iki 6,17x greitėjimą su 55-82% energijos taupymu
-- **Optimizuota vykdymo sistema**: Detali bitnet.cpp įgyvendinimo iš [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), specializuotų branduolių ir kryžminės platformos optimizacijų analizė, užtikrinanti precedento neturinčius efektyvumo pasiekimus
-- **Tvaraus dirbtinio intelekto lyderystė**: Išsamus aplinkosaugos privalumų, demokratizuotų diegimo galimybių ir naujų taikymo scenarijų aptarimas, kurį leidžia ekstremalus efektyvumas
+- **Revoliucinis kvantavimas**: Išsami 1,58 bito kvantavimo, naudojant trijų reikšmių svorius, apžvalga {-1, 0, +1}, leidžianti pasiekti nuo 1,37 iki 6,17 karto didesnę spartą ir 55–82 % sumažinti energijos sąnaudas
+- **Optimizuota išvadų generavimo sistema**: Išsamiai aptariamas „bitnet.cpp“ įgyvendinimas, įskaitant [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), specializuotus branduolius ir įvairioms platformoms skirtas optimizacijas, užtikrinančias precedento neturintį efektyvumo padidėjimą
+- **Tvaraus DI lyderystė**: Nuodugni aplinkosauginės naudos, prieinamesnio diegimo galimybių ir dėl itin didelio efektyvumo atsirandančių naujų taikymo scenarijų analizė
 
-Šis skyrius parodo, kaip revoliucinės kvantavimo technikos gali dramatiškai pagerinti dirbtinio intelekto efektyvumą, tuo pačiu išlaikant konkurencingą našumą.
+Šiame skyriuje parodoma, kaip revoliuciniai kvantavimo metodai gali smarkiai padidinti DI efektyvumą, išlaikant konkurencingą našumą.
 
-### **[5 skyrius: Microsoft Mu modelio pagrindai](./05.mumodel.md)**
-Penktasis skyrius nagrinėja Microsoft revoliucinį Mu modelį, sukurtą specialiai diegimui įrenginiuose su Windows. Šiame specializuotame skyriuje aptariama:
+### **[5 skyrius. „Microsoft Mu“ modelio pagrindai](./05.mumodel.md)**
+Penktajame skyriuje nagrinėjamas novatoriškas „Microsoft“ modelis „Mu“, specialiai sukurtas diegti „Windows“ įrenginiuose. Šiame specializuotame skyriuje aptariama:
 
-- **Įrenginiams pritaikyta architektūra**: Išsamus Microsoft specializuoto modelio, integruoto į Windows 11 įrenginius, tyrimas
-- **Sistemos integracija**: Detali Windows 11 gilaus integravimo analizė, parodanti, kaip dirbtinis intelektas gali pagerinti sistemos funkcionalumą per natyvią įgyvendinimą
-- **Privatumo išsaugojimo dizainas**: Išsamus neprisijungus veikimo, vietinio apdorojimo ir privatumo pirmumo architektūros aptarimas, kuris saugo vartotojo duomenis įrenginyje
+- **Architektūra, kurios prioritetas – įrenginys**: Išsami specializuoto „Microsoft“ modelio, integruoto į „Windows 11“ įrenginius ir veikiančio pačiame įrenginyje, apžvalga
+- **Sistemos integracija**: Išsami giliosios integracijos į „Windows 11“ analizė, parodanti, kaip DI gali pagerinti sistemos funkcijas, kai įgyvendinamas kaip savoji funkcija
+- **Privatumą saugantis dizainas**: Nuodugni veikimo neprisijungus, vietinio apdorojimo ir privatumą pirmiausia užtikrinančios architektūros, saugančios naudotojų duomenis įrenginyje, apžvalga
 
-Šis skyrius parodo, kaip specializuoti modeliai gali pagerinti Windows 11 operacinės sistemos funkcionalumą, tuo pačiu išlaikant privatumą ir našumą.
+Šiame skyriuje pristatomas „Phi Silica“ kūrimas „Windows“ aplinkai. Prieinamumas ir spartinimas priklauso nuo palaikomos „Windows“ versijos ir įrenginio; prieš pasirinkdami diegimo aplinką, susipažinkite su oficialia dokumentacija.
 
-### **[6 skyrius: Phi-Silica pagrindai](./06.phisilica.md)**
-Baigiamasis skyrius nagrinėja Microsoft Phi-Silica, ultraefektyvų kalbos modelį, integruotą į Windows 11 Copilot+ kompiuterius su NPU technine įranga. Šiame pažangiame skyriuje aptariama:
+### **[6 skyrius. „Phi Silica“ pagrindai](./06.phisilica.md)**
+Baigiamajame skyriuje pristatomas „Microsoft Phi Silica“ – modelis, veikiantis palaikomuose įrenginiuose ir pasiekiamas per „Windows AI“ API. Skyriuje aptariama:
 
-- **Išskirtiniai efektyvumo rodikliai**: Išsamus Phi-Silica puikių našumo galimybių tyrimas, užtikrinantis 650 žetonų per sekundę su vos 1,5 vatų energijos suvartojimu
-- **NPU optimizacija**: Detali specializuotos architektūros, sukurtos Neural Processing Units Windows 11 Copilot+ kompiuteriuose, analizė
-- **Kūrėjų integracija**: Išsamus Windows App SDK integracijos, užklausų inžinerijos technikų ir geriausių praktikų, skirtų Phi-Silica įgyvendinimui Windows 11 programose, aptarimas
+- **Įrenginių palaikymas**: Kaip patikrinti dabartinius „Windows“ ir aparatinės įrangos reikalavimus
+- **Našumas**: Kodėl matavimų rezultatai priklauso nuo įrenginio, užduoties ir to, ar išvadoms generuoti naudojamas NPU, ar GPU
+- **Integracija kūrėjams**: Nuorodos į palaikomą „Windows AI“ API ir naujausius jos pavyzdžius
 
-Šis skyrius įtvirtina pažangiausią techninės įrangos optimizuotų kalbos modelių diegimą įrenginiuose, parodant, kaip specializuotos modelių architektūros kartu su dedikuota neuronine technine įranga gali užtikrinti išskirtinį dirbtinio intelekto našumą Windows 11 vartotojų įrenginiuose.
+Šiame skyriuje pateikiamos nuorodos į aktualią „Windows“ dokumentaciją, o ne daroma prielaida, kad sparta, energijos sąnaudos ar API galimybės yra nekintamos.
 
 ## Išsamūs mokymosi rezultatai
 
-Baigus šį pagrindinį skyrių, skaitytojai įgis:
+Baigę šį įvadinį skyrių, skaitytojai puikiai išmanys:
 
-1. **Architektūros supratimą**: Gilų skirtingų SLM dizaino filosofijų supratimą ir jų poveikį diegimo scenarijams
-2. **Našumo ir efektyvumo balansą**: Strateginius sprendimų priėmimo gebėjimus, leidžiančius pasirinkti tinkamas modelio architektūras pagal skaičiavimo apribojimus ir našumo reikalavimus
-3. **Diegimo lankstumą**: Supratimą apie kompromisus tarp patentuotos optimizacijos (Phi), atvirojo kodo prieinamumo (Qwen), mokslinių tyrimų skatinamos inovacijos (Gemma) ir revoliucinio efektyvumo (BitNET)
-4. **Perspektyvą ateičiai**: Įžvalgas apie kylančias tendencijas efektyviose dirbtinio intelekto architektūrose ir jų poveikį naujos kartos diegimo strategijoms
+1. **Architektūros supratimas**: Išsamiai supras skirtingas SLM dizaino filosofijas ir jų reikšmę diegimo scenarijams
+2. **Našumo ir efektyvumo pusiausvyra**: Gebės strategiškai pasirinkti tinkamas modelių architektūras, atsižvelgdami į skaičiavimo apribojimus ir našumo reikalavimus
+3. **Diegimo lankstumas**: Gebės palyginti „Phi“, „Qwen“, „Gemma“, „BitNet“ ir „μModel“ modelių šeimų galimybes, aparatinės įrangos reikalavimus ir licencijų sąlygas
+4. **Pasirengimas ateičiai**: Įžvalgos apie naujas efektyvių DI architektūrų tendencijas ir jų reikšmę naujos kartos diegimo strategijoms
 
-## Praktinis įgyvendinimo dėmesys
+## Praktinio įgyvendinimo akcentai
 
-Skyrius išlaiko stiprią praktinę orientaciją, pateikdamas:
+Visame skyriuje daug dėmesio skiriama praktiniams aspektams, pateikiant:
 
-- **Pilnus kodo pavyzdžius**: Gamybai paruoštus įgyvendinimo pavyzdžius kiekvienai modelių šeimai, įskaitant pritaikymo procedūras, optimizavimo strategijas ir diegimo konfigūracijas
-- **Išsamų palyginimą**: Detalius našumo palyginimus tarp skirtingų modelių architektūrų, įskaitant efektyvumo rodiklius, galimybių vertinimus ir naudojimo atvejų optimizavimą
-- **Įmonės saugumą**: Gamybos lygio saugumo įgyvendinimus, stebėjimo strategijas ir geriausias praktikas patikimam diegimui
-- **Sistemos integraciją**: Praktines gaires integracijai su populiariomis sistemomis, įskaitant Hugging Face Transformers, vLLM, ONNX Runtime ir specializuotus optimizavimo įrankius
+- **Išsamius kodo pavyzdžius**: Kiekvienos modelių šeimos paruoštus diegti gamybinėje aplinkoje pavyzdžius, įskaitant koregavimo procedūras, optimizavimo strategijas ir diegimo konfigūracijas
+- **Išsamų lyginamąjį našumo vertinimą**: Išsamius skirtingų modelių architektūrų našumo palyginimus, įskaitant efektyvumo rodiklius, galimybių vertinimus ir naudojimo atvejų optimizavimą
+- **Įmonių saugumas**: Gamybinei aplinkai skirti saugumo sprendimai, stebėsenos strategijos ir patikimo diegimo geriausios praktikos
+- **Integracija su sistemomis**: Praktinės integravimo su populiariomis sistemomis, įskaitant „Hugging Face Transformers“, „vLLM“, „ONNX Runtime“ ir specializuotus optimizavimo įrankius, gairės
 
-## Strateginis technologijų kelias
+## Strateginis technologijų veiksmų planas
 
-Skyrius baigiamas perspektyvia analize:
+Skyrius baigiamas perspektyvine šių sričių analize:
 
-- **Architektūros evoliucija**: Kylančios tendencijos efektyvaus modelio dizaino ir optimizavimo srityje
-- **Techninės įrangos integracija**: Pažanga specializuotuose dirbtinio intelekto akseleratoriuose ir jų poveikis diegimo strategijoms
-- **Ekosistemos vystymas**: Standartizacijos pastangos ir tarpusavio suderinamumo gerinimas tarp skirtingų modelių šeimų
-- **Įmonės pritaikymas**: Strateginiai svarstymai organizaciniam dirbtinio intelekto diegimo planavimui
+- **Architektūros raida**: Naujos efektyvaus modelių projektavimo ir optimizavimo tendencijos
+- **Aparatinės įrangos integracija**: Specializuotų DI spartintuvų pažanga ir jos poveikis diegimo strategijoms
+- **Ekosistemos plėtra**: Standartizavimo pastangos ir skirtingų modelių šeimų sąveikumo tobulinimas
+- **Diegimas įmonėse**: Strateginiai aspektai, į kuriuos reikia atsižvelgti planuojant organizacijos DI diegimą
 
-## Realūs taikymo scenarijai
+## Realaus pasaulio taikymo scenarijai
 
-Kiekviename skyriuje pateikiama išsami praktinių taikymų apžvalga:
+Kiekviename skyriuje išsamiai aptariami praktiniai taikymo būdai:
 
-- **Mobilieji ir kraštiniai skaičiavimai**: Optimizuotos diegimo strategijos resursų apribotose aplinkose
-- **Įmonės taikymas**: Skalabilūs sprendimai verslo analitikai, automatizavimui ir klientų aptarnavimui
-- **Švietimo technologijos**: Prieinamas dirbtinis intelektas personalizuotam mokymuisi ir turinio generavimui
-- **Globalus diegimas**: Daugiakalbiai ir kultūriškai pritaikyti dirbtinio intelekto taikymai
+- **Mobilieji ir kraštiniai skaičiavimai**: Optimizuotos diegimo strategijos ribotų išteklių aplinkoms
+- **Įmonių taikomosios programos**: Keičiami verslo analitikos, automatizavimo ir klientų aptarnavimo sprendimai
+- **Švietimo technologijos**: Prieinamas DI personalizuotam mokymuisi ir turinio generavimui
+- **Diegimas visame pasaulyje**: Daugiakalbės ir tarpkultūrinės DI taikomosios programos
 
 ## Techninės kompetencijos standartai
 
-Skyrius pabrėžia gamybai paruoštą įgyvendinimą per:
+Skyriuje pabrėžiamas įgyvendinimas, parengtas naudoti gamybinėje aplinkoje, pasitelkiant:
 
-- **Optimizavimo meistriškumą**: Pažangias kvantavimo technikas, vykdymo optimizavimą ir resursų valdymą
-- **Našumo stebėjimą**: Išsamų metrikų rinkimą, įspėjimo sistemas ir našumo analizę
-- **Saugumo įgyvendinimą**: Įmonės lygio saugumo priemones, privatumo apsaugą ir atitikties sistemas
-- **Skalavimo planavimą**: Horizontalias ir vertikalias skalavimo strategijas augantiems skaičiavimo poreikiams
+- **Optimizavimo įvaldymas**: Pažangūs kvantavimo metodai, išvadų generavimo optimizavimas ir išteklių valdymas
+- **Našumo stebėsena**: Išsamus rodiklių rinkimas, perspėjimo sistemos ir našumo analizė
+- **Saugumo įgyvendinimas**: Įmonės lygio saugumo priemonės, privatumo apsauga ir atitikties sistemos
+- **Mastelio planavimas**: Horizontaliojo ir vertikaliojo mastelio didinimo strategijos augantiems skaičiavimo poreikiams patenkinti
 
-Šis pagrindinis skyrius yra būtinas išankstinis žingsnis pažangioms SLM diegimo strategijoms, suteikiantis tiek teorinį supratimą, tiek praktinius gebėjimus, reikalingus sėkmingam įgyvendinimui. Išsamus turinys užtikrina, kad skaitytojai bus gerai pasiruošę priimti informuotus architektūrinius sprendimus ir įgyvendinti tvirtus, efektyvius dirbtinio intelekto sprendimus, atitinkančius jų specifinius organizacinius poreikius, tuo pačiu pasiruošiant būsimam technologiniam vystymuisi.
+Šis įvadinis skyrius yra būtina sąlyga norint išmokti pažangių SLM diegimo strategijų; jame suteikiamos sėkmingam įgyvendinimui reikalingos teorinės žinios ir praktiniai gebėjimai. Išsamiai aptarus temas, skaitytojai galės pagrįstai priimti architektūrinius sprendimus ir įgyvendinti patikimus, efektyvius DI sprendimus, atitinkančius konkrečius organizacijos poreikius ir padedančius pasirengti būsimiems technologijų pokyčiams.
 
-Skyrius sujungia pažangius dirbtinio intelekto tyrimus su praktinėmis diegimo realijomis, pabrėždamas, kad šiuolaikinės SLM architektūros gali užtikrinti išskirtinį našumą, tuo pačiu išlaikant operacinį efektyvumą, ekonomiškumą ir aplinkos tvarumą.
+Šiame skyriuje sujungiami pažangiausi DI tyrimai ir praktinio diegimo realijos, pabrėžiant, kad šiuolaikinės SLM architektūros gali užtikrinti išskirtinį našumą, kartu išlaikydamos veiklos efektyvumą, ekonomiškumą ir aplinkos tvarumą.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

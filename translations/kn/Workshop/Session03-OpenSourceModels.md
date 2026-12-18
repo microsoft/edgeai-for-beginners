@@ -27,49 +27,49 @@
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 ಮ್ಯಾಕ್‌ಒಎಸ್ / ಲಿನಕ್ಸ:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 ಮ್ಯಾಕ್‌ಒಎಸ್‌ನಿಂದ ವಿಂಡೋಸ್ ಹೋಸ್ಟ್ ಸೇವೆಗೆ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಮಾಡುವಾಗ, ಸೆಟ್ ಮಾಡಿ:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
+
 ## ಡೆಮೋ ಫ್ಲೋ (30 ನಿಮಿಷ)
 
 ### 1. CLI ಮೂಲಕ ಹಗ್ಗಿಂಗ್ ಫೇಸ್ ಮಾದರಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ (8 ನಿಮಿಷ)
 
 ```powershell
-# ಪಟ್ಟಿಯ ಕ್ಯಾಟಲಾಗ್ ಎಂಟ್ರಿಗಳನ್ನು (ಅಗತ್ಯವಿದ್ದರೆ ಕೈಯಿಂದ ಫಿಲ್ಟರ್ ಮಾಡಿ)
+# List catalog entries (filter manually if needed)
 foundry model list
 
-# ಹೋಲಿಕೆ ಗುರಿಗಳ ಒಂದು ಸೆಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+# Download a set of comparison targets
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
-# ಕ್ಯಾಶೆ ಪರಿಶೀಲಿಸಿ
+# Verify cache
 foundry cache list
 ```
-  
+
 ### 2. ಚಾಲನೆ ಮಾಡಿ & ತ್ವರಿತ ಪರೀಕ್ಷೆ (5 ನಿಮಿಷ)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-  
+
 ### 3. ಬೆಂಚ್‌ಮಾರ್ಕ್ ಸ್ಕ್ರಿಪ್ಟ್ (8 ನಿಮಿಷ)
 
 `samples/03-oss-models/benchmark_models.py` ರಚಿಸಿ:
@@ -86,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -135,13 +135,13 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-  
+
 ಚಾಲನೆ ಮಾಡಿ:
 
 ```powershell
 python samples/03-oss-models/benchmark_models.py
 ```
-  
+
 ### 4. ಕಾರ್ಯಕ್ಷಮತೆ ಹೋಲಿಕೆ (5 ನಿಮಿಷ)
 
 ಲೋಡ್ ಸಮಯ, ಮೆಮೊರಿ ಫುಟ್‌ಪ್ರಿಂಟ್ (ಟಾಸ್ಕ್ ಮ್ಯಾನೇಜರ್ / `nvidia-smi` / OS ಸಂಪನ್ಮೂಲ ಮಾನಿಟರ್ ನೋಡಿ), ಔಟ್‌ಪುಟ್ ಗುಣಮಟ್ಟ ಮತ್ತು ವೇಗದ ವ್ಯತ್ಯಾಸಗಳನ್ನು ಚರ್ಚಿಸಿ. ಪೈಥಾನ್ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಸ್ಕ್ರಿಪ್ಟ್ (ಸೆಷನ್ 3) ಬಳಸಿ ಲೇಟೆನ್ಸಿ ಮತ್ತು ಥ್ರೂಪುಟ್; GPU ವೇಗವರ್ಧನೆ ಸಕ್ರಿಯಗೊಳಿಸಿದ ನಂತರ ಪುನರಾವರ್ತಿಸಿ.
@@ -162,10 +162,10 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
-  
+
 ಎಲ್ಲಾ ಗುರಿ ಮಾದರಿಗಳು ಕಾಣಿಸಬೇಕು ಮತ್ತು ಪ್ರೋಬ್ ಚಾಟ್ ವಿನಂತಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಕು.
 
 ## ಮಾದರಿ ದೃಶ್ಯ ಮತ್ತು ಕಾರ್ಯಾಗಾರ ನಕ್ಷೆ
@@ -186,7 +186,7 @@ curl http://localhost:5273/v1/models
     "Provide two scenarios where an SLM is preferable to an LLM."
 ]
 ```
-  
+
 ಪ್ರತಿ ಮಾದರಿಗಾಗಿ ಪ್ರಾಂಪ್ಟ್ ಅನ್ನು ಲೂಪ್ ಮಾಡಿ, ಪ್ರತಿ ಪ್ರಾಂಪ್ಟ್ ಲೇಟೆನ್ಸಿಯನ್ನು ಹಿಡಿದು ವಿತರಣೆ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಮತ್ತು ಹೊರಗಿನ ಮೌಲ್ಯಗಳನ್ನು ಪತ್ತೆಮಾಡಿ.
 
 ## ಮಾದರಿ ಆಯ್ಕೆ ಚಟುವಟಿಕೆ
@@ -212,17 +212,17 @@ class CustomModelAdapter:
 
 # ಸ್ಥಳೀಯ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ನೋಂದಣಿ (ಭವಿಷ್ಯ ವಿಸ್ತರಣಾ ಬಿಂದು)
 ```
-  
+
 ಅಡಾಪ್ಟರ್ ಇಂಟರ್ಫೇಸ್‌ಗಳ ಅಭಿವೃದ್ಧಿಗಾಗಿ ಅಧಿಕೃತ ರೆಪೊವನ್ನು ನೋಡಿ:  
 https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## ಸಮಸ್ಯೆ ಪರಿಹಾರ
 
 | ಸಮಸ್ಯೆ | ಕಾರಣ | ಪರಿಹಾರ |
-|---------|--------|---------|
-| ಮಿಸ್ಟ್ರಲ್-7b ನಲ್ಲಿ OOM | RAM/GPU ಕೊರತೆ | ಇತರ ಮಾದರಿಗಳನ್ನು ನಿಲ್ಲಿಸಿ; ಸಣ್ಣ ರೂಪಾಂತರ ಪ್ರಯತ್ನಿಸಿ |
-| ಮೊದಲ ಪ್ರತಿಕ್ರಿಯೆ ನಿಧಾನ | ಶೀತಲ ಲೋಡ್ | ನಿಯಮಿತ ಲಘು ತೂಕದ ಪ್ರಾಂಪ್ಟ್ ಮೂಲಕ ತಾಪಮಾನ ಇಡಿ |
-| ಡೌನ್‌ಲೋಡ್ ನಿಲ್ಲುತ್ತದೆ | ನೆಟ್‌ವರ್ಕ್ ಅಸ್ಥಿರತೆ | ಮರುಪ್ರಯತ್ನಿಸಿ; ಆಫ್-ಪೀಕ್ ಸಮಯದಲ್ಲಿ ಪೂರ್ವಹೊಂದಿಕೆ ಮಾಡಿ |
+|-------|-------|-----|
+| mistral-7b-v0.2 ನಲ್ಲಿ OOM | ಸಾಕಷ್ಟು RAM ಇಲ್ಲ/GPU | ಇತರ ಮಾದರಿಗಳನ್ನು ನಿಲ್ಲಿಸಿ; ಚಿಕ್ಕ ರೂಪಾಂತರವನ್ನು ಪ್ರಯತ್ನಿಸಿ |
+| ಮೊದಲ ಪ್ರತಿಕ್ರಿಯೆ ನಿಧಾನ | ಆರಂಭಿಕ ಲೋಡ್ | ನಿಯತಕಾಲಿಕವಾಗಿ ಹಗುರವಾದ ಪ್ರಾಂಪ್ಟ್ ನೀಡಿ ಸಕ್ರಿಯವಾಗಿರಿಸಿ |
+| ಡೌನ್‌ಲೋಡ್ ನಿಲ್ಲುತ್ತದೆ | ನೆಟ್‌ವರ್ಕ್ ಅಸ್ಥಿರತೆ | ಮರುಪ್ರಯತ್ನಿಸಿ; ಕಡಿಮೆ ಬಳಕೆಯ ಸಮಯದಲ್ಲಿ ಮುಂಚಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ |
 
 ## ಉಲ್ಲೇಖಗಳು
 
@@ -257,7 +257,7 @@ with open("benchmark_report.md", "w") as f:
         for row in summary:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
-  
+
 #### ನಿರ್ಧಾರಾತ್ಮಕ ಪ್ರಾಂಪ್ಟ್ ಸೆಟ್ ಉದಾಹರಣೆ
 
 ```json
@@ -267,12 +267,12 @@ with open("benchmark_report.md", "w") as f:
     "Explain when to choose an SLM over an LLM."
 ]
 ```
-  
+
 ಹೋಲಿಕೆಗಾಗಿ ರ್ಯಾಂಡಮ್ ಪ್ರಾಂಪ್ಟ್‌ಗಳ ಬದಲು ಸ್ಥಿರ ಪಟ್ಟಿಯನ್ನು ಲೂಪ್ ಮಾಡಿ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,21 @@
 # Támogatás
 
-## Hogyan lehet hibákat jelenteni és segítséget kérni  
+## Hogyan jelents be problémákat és kérj segítséget  
 
-Ez a projekt a GitHub Issues-t használja a hibák és funkciókérések nyomon követésére. Kérjük, keresse meg a meglévő hibákat, mielőtt újakat jelentene, hogy elkerülje a duplikációkat. Új hibák esetén jelentse a hibát vagy funkciókérést új Issue-ként.
+Ez a projekt a GitHub Issues segítségével követi nyomon a hibákat és a funkciókkal kapcsolatos kéréseket. Kérjük, új bejelentés előtt keress rá a meglévő 
+problémákra, hogy elkerüld a duplikált bejelentéseket. Új bejelentés esetén hibát vagy 
+funkciókérést új Issue-ként jelents be.
 
-Ha segítségre vagy kérdése van a projekt használatával kapcsolatban, kérjük:
-- Nézze meg az [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4) csatornát, ahol szakértők és más fejlesztők gyűlnek össze.
+Ha segítségre vagy válaszokra van szükséged a projekt használatával kapcsolatban:
+- Nézd meg a [Azure AI Foundry Discordot](https://discord.com/invite/ByRwuEEgH4) ahol szakértők és fejlesztőtársaid gyűlnek össze
 
-## Microsoft Támogatási Irányelve  
+## A Microsoft támogatási irányelve  
 
-A Model Context Protocol (MCP) for Beginners projekthez nyújtott támogatás az itt felsorolt forrásokra korlátozódik.
+A kezdőknek szóló Model Context Protocol-projekt támogatása (MCP) a fent felsorolt forrásokra korlátozódik.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

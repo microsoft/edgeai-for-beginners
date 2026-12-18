@@ -1,10 +1,13 @@
-# Foundry Local SDK - விரைவான குறிப்புகள்
+# Foundry Local SDK - விரைவு குறிப்புக் கையேடு
+
+இந்த எடுத்துக்காட்டுகள் Foundry Local Python SDK 2.5.0-ஐ இலக்காகக் கொண்டவை. தயாரிப்பு GA நிலையில் உள்ளது, ஆனால் PyPI
+இந்த Python தொகுப்பை Alpha என வகைப்படுத்துகிறது; Foundry Local CLI Preview நிலையில் உள்ளது.
 
 ## நிறுவல்
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## அடிப்படை பயன்பாட்டு முறை
+## அடிப்படைப் பயன்பாட்டு முறை
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## வொர்க்ஷாப் உதவிகள் (எளிமைப்படுத்தப்பட்டது)
+## Workshop Utils (எளிமைப்படுத்தப்பட்டது)
 
 ```python
 from workshop_utils import chat_once
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## பொதுவான மாடல் மாற்றுப்பெயர்கள்
+## பொதுவான மாதிரி மாற்றுப்பெயர்கள்
 
-| மாற்றுப்பெயர் | அளவு | சிறந்த பயன்பாடு |
-|--------------|------|------------------|
-| `phi-4-mini` | ~4B | பொதுவானது, சுருக்கம் |
+| மாற்றுப்பெயர் | அளவு | மிகவும் ஏற்றது |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | CPU-இல் இயங்கக்கூடிய சிறிய அரட்டை மாதிரி |
+| `phi-4-mini` | ~4B | பொதுப் பயன்பாடு, சுருக்கம் |
 | `phi-3.5-mini` | ~3.5B | குறியீடு, மறுசீரமைப்பு |
 | `qwen2.5-0.5b` | ~0.5B | வேகமான வகைப்படுத்தல் |
 | `qwen2.5-coder-0.5b` | ~0.5B | குறியீடு உருவாக்கம் |
-| `gemma-2b` | ~2B | படைப்பாற்றல் எழுத்து |
+| `qwen3-1.7b` | 1.7B | படைப்பாற்றல் மிக்க எழுத்தாக்கம் |
 
-## பிழை கையாளுதல்
+## பிழைகளைக் கையாளுதல்
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## சிக்கல்களை சரிசெய்தல்
+## பிழைத்திருத்தம்
 
-### இணைப்பு பிழை
+### இணைப்புப் பிழை
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### மாடல் கிடைக்கவில்லை
+### மாதிரி கிடைக்கவில்லை
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### இறக்குமதி பிழை
+### இறக்குமதிப் பிழை
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## மேம்பட்டது: பல மாடல்கள்
+## மேம்பட்டது: பல மாதிரிகள்
 
 ```python
 from workshop_utils import get_client
@@ -197,35 +211,34 @@ for alias, (client, model_id) in clients.items():
 
 ## செயல்திறன் குறிப்புகள்
 
-1. **கிளையன்ட்களை காசே செய்யவும்**: `FoundryLocalManager` உதாரணங்களை மீண்டும் பயன்படுத்தவும்
-2. **தொகுதி கோரிக்கைகள்**: பல கேள்விகளை தொடர்ச்சியாக செயல்படுத்தவும்
-3. **max_tokens ஐ சரிசெய்யவும்**: குறைவானது = வேகமான பதில்கள்
-4. **மாடல்களை முன்கூட்டியே ஏற்றவும்**: உற்பத்தி பயன்பாட்டிற்கு முன் பதிவிறக்கவும்
-5. **பயன்பாட்டை கண்காணிக்கவும்**: `SHOW_USAGE=1` மூலம் டோக்கன்களை கண்காணிக்கவும்
+1. **கிளையண்டுகளை கேஷ் செய்யவும்**: மீண்டும் பயன்படுத்தவும் `FoundryLocalManager` நிகழ்வுகளை
+2. **கோரிக்கைகளைத் தொகுப்பாக அனுப்பவும்**: பல prompt-களை வரிசையாகச் செயலாக்கவும்
+3. **சரிசெய்யவும் max_tokens**: குறைந்த மதிப்பு = வேகமான பதில்கள்
+4. **மாதிரிகளை முன்கூட்டியே ஏற்றவும்**: உற்பத்திப் பயன்பாட்டிற்கு முன் பதிவிறக்கவும்
+5. **பயன்பாட்டைக் கண்காணிக்கவும்**: டோக்கன்களைக் கண்காணிக்க `SHOW_USAGE=1`
 
 ## வளங்கள்
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Issues**: https://github.com/microsoft/Foundry-Local/issues
+- **சிக்கல்கள்**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**விரைவான தொடக்கம்:**
+**விரைவு தொடக்கம்:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**குறிப்பு**:  
-இந்த ஆவணம் [Co-op Translator](https://github.com/Azure/co-op-translator) என்ற AI மொழிபெயர்ப்பு சேவையைப் பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சிக்கின்றோம், ஆனால் தானியக்க மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறான தகவல்கள் இருக்கக்கூடும் என்பதை தயவுசெய்து கவனத்தில் கொள்ளுங்கள். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

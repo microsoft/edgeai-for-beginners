@@ -1,21 +1,21 @@
 # Open WebUI + Foundry Local 統合ガイド
 
-このガイドでは、Open WebUIをMicrosoft Foundry Localに接続し、ローカルAIモデルを活用したプロフェッショナルなChatGPT風インターフェースを構築する方法を説明します。
+このガイドでは、Open WebUIをMicrosoft Foundry Localに接続し、ローカルAIモデルを活用したChatGPTのようなプロフェッショナルなインターフェースを構築する方法を説明します。
 
 ## 概要
 
-Open WebUIは、OpenAI互換APIに接続可能なモダンで使いやすいチャットインターフェースを提供します。Foundry Localと接続することで以下の利点が得られます：
+Open WebUIは、OpenAI互換APIに接続できる、モダンで使いやすいチャットインターフェースを提供します。Foundry Localに接続すると、次の機能を利用できます。
 
-- **プロフェッショナルなUI**: ChatGPT風のモダンなデザインのインターフェース
-- **ローカルプライバシー**: すべての処理がデバイス上で行われる
-- **モデル切り替え**: 簡単に異なるローカルモデルを切り替え可能
-- **会話履歴**: 永続的なチャット履歴とコンテキスト
-- **ファイルアップロード**: ドキュメント解析やファイル処理機能
-- **カスタムパーソナ**: システムプロンプトや役割のカスタマイズ
+- **プロフェッショナルなUI**: モダンなデザインのChatGPT風インターフェース
+- <strong>ローカルでのプライバシー保護</strong>: すべての処理がデバイス上で行われる
+- <strong>モデルの切り替え</strong>: さまざまなローカルモデルを簡単に切り替え
+- <strong>会話履歴</strong>: チャット履歴とコンテキストを保持
+- <strong>ファイルのアップロード</strong>: 文書分析とファイル処理機能
+- <strong>カスタムペルソナ</strong>: システムプロンプトと役割のカスタマイズ
 
-## 必要条件
+## 前提条件
 
-### 必須ソフトウェア
+### 必要なソフトウェア
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### モデルのロード
+### モデルの読み込み
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## クイックセットアップ（推奨）
+## クイックセットアップ (推奨)
 
-### ステップ1: DockerでOpen WebUIを実行
+### 手順1：DockerでOpen WebUIを実行する
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,49 +64,49 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### ステップ2: 初期設定
+### 手順2：初期セットアップ
 
-1. **ブラウザを開く**: `http://localhost:3000` にアクセス
-2. **アカウント作成**: 管理者ユーザーを設定（最初のユーザーが管理者になります）
-3. **接続確認**: モデルが自動的にドロップダウンに表示されるはずです
+1. <strong>ブラウザーを開く</strong>: 次の場所に移動します `http://localhost:3000`
+2. <strong>アカウントを作成する</strong>: 管理者ユーザーを設定します (最初のユーザーが管理者になります)
+3. <strong>接続を確認する</strong>: モデルが自動的にドロップダウンに表示されるはずです
 
-### ステップ3: 接続テスト
+### 手順3：接続をテストする
 
-1. ドロップダウンからモデルを選択（例: "phi-4-mini"）
-2. テストメッセージを入力: "こんにちは！自己紹介をお願いします。"
-3. ローカルモデルからストリーミングレスポンスが表示されるはずです
+1. ドロップダウンからモデルを選択します (例：「qwen3-0.6b」)
+2. テストメッセージを入力します：「こんにちは! 自己紹介をしてください」
+3. ローカルモデルからストリーミング応答が表示されるはずです
 
-## 高度な設定
+## 詳細設定
 
 ### 環境変数
 
-| 変数 | 目的 | デフォルト | 例 |
-|------|------|-----------|----|
-| `OPENAI_API_BASE_URL` | Foundry Localのエンドポイント | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | APIキー（ローカルでは必須ではありません） | - | `foundry-local-key` |
+| 変数 | 用途 | デフォルト | 例 |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Foundry Localのエンドポイント | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | APIキー (必須ですが、ローカルでは使用されません) | - | `foundry-local-key` |
 | `WEBUI_SECRET_KEY` | セッション暗号化キー | 自動生成 | `your-secret-key` |
-| `ENABLE_SIGNUP` | 新規ユーザー登録を許可 | `True` | `False` |
+| `ENABLE_SIGNUP` | 新規ユーザー登録を許可する | `True` | `False` |
 
-### 手動設定（代替方法）
+### 手動設定 (代替方法)
 
-環境変数が機能しない場合は、手動で設定します：
+環境変数が機能しない場合は、手動で設定します。
 
-1. **設定を開く**: 設定（歯車アイコン）をクリック
-2. **接続に移動**: 設定 → 接続 → OpenAI
-3. **API詳細を設定**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
-   - API Key: `foundry-local-key`（任意の値でOK）
-4. **保存とテスト**: 「保存」をクリックし、モデルでテスト
+1. <strong>設定を開く</strong>: 「設定」をクリックします (歯車アイコン)
+2. **「接続」に移動します**: 設定 → 接続 → OpenAI
+3. **APIの詳細を設定する**:
+   - APIベースURL： `http://host.docker.internal:<port>/v1`
+   - APIキー： `foundry-local-key` (任意の値で動作します)
+4. <strong>保存してテストする</strong>: 「保存」をクリックし、モデルでテストします
 
-### 永続的なデータ保存
+### 永続データストレージ
 
-会話や設定を保存するには：
+会話と設定を永続化するには：
 
 ```cmd
 # Windows - Create data directory
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 ## トラブルシューティング
 
-### 接続問題
+### 接続の問題
 
-**問題**: "Connection refused" またはモデルが読み込まれない
+<strong>問題</strong>: "接続が拒否されました」またはモデルが読み込まれない
 
-**解決策**:
+<strong>解決策</strong>:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,61 +146,61 @@ docker restart open-webui
 
 ### モデルが表示されない
 
-**問題**: Open WebUIでドロップダウンにモデルが表示されない
+<strong>問題</strong>: Open WebUIのドロップダウンにモデルが表示されない
 
-**デバッグ手順**:
+<strong>デバッグ手順</strong>:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**修正**: モデルが正しくロードされていることを確認：
+<strong>修正方法</strong>: モデルが正しく読み込まれていることを確認します。
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Dockerネットワーク問題
+### Dockerネットワークの問題
 
-**問題**: `host.docker.internal` が解決されない
+<strong>問題</strong>: `host.docker.internal` 名前を解決できない
 
-**Windowsの解決策**:
+**Windowsでの解決方法**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**代替方法**: マシンのIPを確認：
+<strong>代替方法</strong>: マシンのIPアドレスを確認します。
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### パフォーマンス問題
+### パフォーマンスの問題
 
-**レスポンスが遅い**:
-1. モデルがGPUアクセラレーションを使用しているか確認: `foundry service ps`
-2. システムリソース（RAM/GPUメモリ）が十分か確認
-3. テストには小型モデルを使用することを検討
+<strong>応答が遅い</strong>:
+1. モデルがGPUアクセラレーションを使用しているか確認します。 `foundry model ls`
+2. 十分なシステムリソースがあることを確認する (RAM/GPUメモリ)
+3. テストにはより小さなモデルの使用を検討してください
 
-**メモリ問題**:
+<strong>メモリの問題</strong>:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -213,56 +213,56 @@ docker restart open-webui
 
 ### 基本的なチャット
 
-1. **モデルを選択**: ドロップダウンからFoundry Localモデルを選択
-2. **メッセージを入力**: 下部のテキスト入力を使用
-3. **送信**: Enterキーを押すか送信ボタンをクリック
-4. **レスポンスを確認**: ストリーミングレスポンスをリアルタイムで表示
+1. <strong>モデルを選択する</strong>: ドロップダウンから選択します (Foundry Localのモデルが表示されます)
+2. <strong>メッセージを入力する</strong>: 下部のテキスト入力欄を使います
+3. <strong>送信する</strong>: Enterキーを押すか、「送信」ボタンをクリックします
+4. <strong>応答を確認する</strong>: ストリーミング応答をリアルタイムで確認します
 
 ### 高度な機能
 
-**ファイルアップロード**:
-1. クリップアイコンをクリック
-2. ドキュメントをアップロード（PDF、TXTなど）
-3. コンテンツに関する質問をする
-4. モデルがドキュメントを解析し、回答を提供
+<strong>ファイルのアップロード</strong>:
+1. クリップアイコンをクリックします
+2. 文書をアップロードします (PDF、TXTなど)
+3. 内容について質問します
+4. モデルが文書を分析し、その内容に基づいて応答します
 
-**カスタムシステムプロンプト**:
+<strong>カスタムシステムプロンプト</strong>:
 1. 設定 → パーソナライズ
-2. カスタムシステムプロンプトを設定
-3. 一貫したAIの性格や振る舞いを作成
+2. カスタムシステムプロンプトを設定します
+3. 一貫したAIの人格と/動作を作成します
 
-**会話管理**:
-- **新しいチャット**: "+"をクリックして新しい会話を開始
-- **チャット履歴**: サイドバーから以前の会話にアクセス
-- **エクスポート**: チャット履歴をテキスト/JSON形式でダウンロード
+<strong>会話の管理</strong>:
+- <strong>新しいチャット</strong>: 「+」をクリックして新しい会話を開始します
+- <strong>チャット履歴</strong>: サイドバーから以前の会話にアクセスします
+- <strong>エクスポート</strong>: チャット履歴をテキスト形式でダウンロードします/JSON
 
-**モデル比較**:
-1. 同じOpen WebUIを複数のブラウザタブで開く
-2. 各タブで異なるモデルを選択
-3. 同じプロンプトに対するレスポンスを比較
+<strong>モデルの比較</strong>:
+1. 同じOpen WebUIを複数のブラウザータブで開きます
+2. 各タブで異なるモデルを選択します
+3. 同じプロンプトへの応答を比較します
 
 ### 統合パターン
 
-**開発ワークフロー**:
+<strong>開発ワークフロー</strong>:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## 本番環境へのデプロイ
 
-### セキュアな設定
+### セキュアなセットアップ
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### マルチユーザー設定
+### マルチユーザーのセットアップ
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### モニタリングとログ
+### 監視とログ記録
 
 ```cmd
 # View real-time logs
@@ -327,26 +327,30 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ## 次のステップ
 
-### 強化アイデア
+### 機能強化のアイデア
 
-1. **カスタムモデル**: Foundry Localに独自の微調整モデルを追加
-2. **API統合**: Open WebUIの機能を通じて外部APIに接続
-3. **ドキュメント処理**: 高度なRAGパイプラインを設定
-4. **マルチモーダル**: 画像解析用のビジョンモデルを設定
+1. <strong>カスタムモデル</strong>: 独自にファインチューニングしたモデルをFoundry Localに追加します
+2. **API統合**: Open WebUIの関数を使って外部APIに接続します
+3. <strong>文書処理</strong>: 高度なRAGパイプラインをセットアップします
+4. <strong>マルチモーダル</strong>: 画像分析用のビジョンモデルを設定します
 
-### スケーリングの考慮事項
+### スケーリングに関する考慮事項
 
-- **ロードバランシング**: リバースプロキシの背後に複数のFoundry Localインスタンスを配置
-- **モデルルーティング**: ユースケースに応じた異なるモデルを使用
-- **リソース管理**: 同時ユーザー向けのGPUメモリ最適化
-- **バックアップ戦略**: 会話データと設定の定期的なバックアップ
+- <strong>負荷分散</strong>: リバースプロキシの背後に複数のFoundry Localインスタンスを配置します
+- <strong>モデルのルーティング</strong>: 用途に応じて異なるモデルを使用します
+- <strong>リソース管理</strong>: 同時利用時のGPUメモリを最適化します
+- <strong>バックアップ戦略</strong>: 会話データと設定を定期的にバックアップします
 
 ## 参考資料
 
-- [Open WebUI Documentation](https://docs.openwebui.com/)
-- [Open WebUI GitHub Repository](https://github.com/open-webui/open-webui)
-- [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Docker Installation Guide](https://docs.docker.com/get-docker/)
+- [Open WebUIのドキュメント](https://docs.openwebui.com/)
+- [Open WebUIのGitHubリポジトリ](https://github.com/open-webui/open-webui)
+- [Foundry Localのドキュメント](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Dockerインストールガイド](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

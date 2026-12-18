@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime-demo
 
-Denne demoen viser hvordan man kan kjøre AI-modeller direkte i nettleseren ved hjelp av WebGPU for maskinvareakselerasjon og ONNX Runtime Web.
+Denne demoen viser hvordan du kjører AI-modeller direkte i nettleseren ved hjelp av WebGPU for maskinvareakselerasjon og ONNX Runtime Web.
 
-## Hva Dette Demonstrerer
+## Dette demonstreres
 
-- **Nettleserbasert AI**: Kjører modeller helt og holdent i nettleseren
-- **WebGPU-akselerasjon**: Maskinvareakselerert inferens når tilgjengelig
+- **Nettleserbasert AI**: Kjør modeller utelukkende i nettleseren
+- **WebGPU-akselerasjon**: Maskinvareakselerert inferens når det er tilgjengelig
 - **Personvern først**: Ingen data forlater enheten din
-- **Ingen installasjon**: Fungerer i enhver kompatibel nettleser
-- **Smidig fallback**: Går over til CPU hvis WebGPU ikke er tilgjengelig
+- **Ingen installasjon**: Fungerer i alle kompatible nettlesere
+- **Sømløs reservefunksjon**: Bruker CPU som reserve hvis WebGPU ikke er tilgjengelig
 
 ## Krav
 
 **Nettleserkompatibilitet:**
 - Chrome/Edge 113+ med WebGPU aktivert
-- Sjekk WebGPU-status: `chrome://gpu`
+- Kontroller WebGPU-status: `chrome://gpu`
 - Aktiver WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Kjøre Demoen
+## Kjør demoen
 
-### Alternativ 1: Lokal Server (Anbefalt)
+### Alternativ 1: Lokal server (Anbefales)
 
 ```cmd
 # Navigate to the demo directory
@@ -33,81 +33,85 @@ python -m http.server 5173
 
 ### Alternativ 2: VS Code Live Server
 
-1. Installer "Live Server"-utvidelsen i VS Code
-2. Høyreklikk på `index.html` → "Open with Live Server"
+1. Installer utvidelsen «Live Server» i VS Code
+2. Høyreklikk `index.html` → «Åpne med Live Server»
 3. Demoen åpnes automatisk i nettleseren
 
-## Hva Du Vil Se
+## Dette får du se
 
-1. **WebGPU-deteksjon**: Sjekker nettleserkompatibilitet
-2. **Modellinnlasting**: Laster ned og initialiserer MNIST-klassifiserer
-3. **Inferensutførelse**: Kjører prediksjon på eksempeldata
-4. **Ytelsesmålinger**: Viser lastetid og inferenshastighet
-5. **Resultatvisning**: Prediksjonskonfidens og råutdata
+1. **Oppdagelse av WebGPU**: Kontrollerer nettleserkompatibilitet
+2. **Innlasting av modell**: Laster ned og initialiserer MNIST-klassifikatoren
+3. **Kjøring av inferens**: Kjører prediksjon på eksempeldata
+4. **Ytelsesmålinger**: Viser innlastingstid og inferenshastighet
+5. **Visning av resultater**: Prediksjonssikkerhet og råutdata
 
-## Forventet Ytelse
+## Forventet ytelse
 
-| Utførelsesleverandør | Modellinnlasting | Inferens | Notater |
-|-----------------------|------------------|----------|---------|
-| **WebGPU**           | ~2-5s           | ~10-50ms | Maskinvareakselerert |
-| **CPU (WASM)**       | ~2-5s           | ~50-200ms | Programvarefallback |
+| Kjøringsmiljø | Modellinnlasting | Inferens | Merknader |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Maskinvareakselerert |
+| **CPU (WASM)** | ~2–5 s | ~50–200 ms | Programvarebasert reserve |
 
 ## Feilsøking
 
-**WebGPU Ikke Tilgjengelig:**
+**WebGPU er ikke tilgjengelig:**
 - Oppdater til Chrome/Edge 113+
 - Aktiver WebGPU i `chrome://flags`
-- Sjekk at GPU-driverne er oppdaterte
-- Demoen vil automatisk gå over til CPU
+- Kontroller at GPU-driverne er oppdaterte
+- Demoen bruker automatisk CPU som reserve
 
-**Innlastingsfeil:**
-- Sørg for at du serverer via HTTP (ikke file://)
-- Sjekk nettverkstilkoblingen for modellnedlasting
-- Verifiser at CORS ikke blokkerer ONNX-modellen
+**Feil ved innlasting:**
+- Kontroller at du bruker HTTP (ikke file://)
+- Kontroller nettverkstilkoblingen for nedlasting av modellen
+- Kontroller at CORS ikke blokkerer ONNX-modellen
 
 **Ytelsesproblemer:**
-- WebGPU gir betydelig hastighetsforbedring over CPU
-- Første kjøring kan være tregere på grunn av modellnedlasting
-- Etterfølgende kjøringer bruker nettleserens cache
+- WebGPU gir betydelig høyere hastighet enn CPU
+- Første kjøring kan være tregere på grunn av nedlasting av modellen
+- Ved senere kjøringer brukes nettleserens hurtigbuffer
 
 ## Integrasjon med Foundry Local
 
 Denne WebGPU-demoen utfyller Foundry Local ved å vise:
 
-- **Klientbasert inferens** for maksimal personvern
-- **Offline-funksjonalitet** når internett ikke er tilgjengelig  
-- **Edge-distribusjon** for ressursbegrensede miljøer
-- **Hybridarkitekturer** som kombinerer lokal og serverbasert inferens
+- **Inferens på klientsiden** for maksimalt personvern
+- **Frakoblede funksjoner** når internett ikke er tilgjengelig  
+- **Kantdistribusjon** for miljøer med begrensede ressurser
+- **Hybride arkitekturer** som kombinerer lokal inferens og inferens på serveren
 
-For produksjonsapplikasjoner, vurder:
-- Bruk Foundry Local for serverbasert inferens
-- Bruk WebGPU for klientbasert for- og etterprosessering
-- Implementer intelligent ruting mellom lokal og fjernbasert inferens
+For produksjonsapplikasjoner bør du vurdere å:
+- Bruke Foundry Local til inferens på serversiden
+- Bruke WebGPU til forhåndsbehandling på klientsiden/etterbehandling
+- Implementere intelligent ruting mellom lokal/og ekstern inferens
 
-## Tekniske Detaljer
+## Tekniske detaljer
 
-**Brukt Modell:**
-- MNIST-sifferklassifiserer (ONNX-format)
-- Input: 28x28 gråskalabilder
-- Output: 10-klasses sannsynlighetsfordeling
-- Størrelse: ~500KB (rask nedlasting)
+**Modell som brukes:**
+- MNIST-sifferklassifikator (ONNX-format)
+- Inndata: gråtonebilder på 28x28 piksler
+- Utdata: sannsynlighetsfordeling for 10 klasser
+- Størrelse: ~500 KB (rask nedlasting)
 
 **ONNX Runtime Web:**
-- WebGPU utførelsesleverandør for GPU-akselerasjon
-- WASM utførelsesleverandør for CPU-fallback
+- WebGPU-kjøringsmiljø for GPU-akselerasjon
+- WASM-kjøringsmiljø for CPU-reserve
 - Automatisk optimalisering og grafoptimalisering
 
-**Nettleser-APIer:**
+**Nettleser-API-er:**
 - WebGPU for maskinvaretilgang
-- Web Workers for bakgrunnsprosessering (fremtidig forbedring)
+- Web Workers for bakgrunnsbehandling (forbedring i fremtiden)
 - WebAssembly for effektiv beregning
 
-## Neste Steg
+## Neste steg
 
-- Prøv med egne ONNX-modeller
-- Implementer ekte bildeopplasting og klassifisering
+- Prøv med egendefinerte ONNX-modeller
+- Implementer opplasting og klassifisering av bilder
 - Legg til strømmende inferens for større modeller
-- Integrer med kamera-/mikrofoninngang
+- Integrer med kamera/og mikrofoninngang
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

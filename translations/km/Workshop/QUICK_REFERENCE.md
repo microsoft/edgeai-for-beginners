@@ -1,134 +1,137 @@
-# Workshop Samples - ប័ណ្ណតំណាងយោងរហ័ស
+# ឧទាហរណ៍សិក្ខាសាលា - កាតយោងរហ័ស
 
-**បន្ទាន់សម័យចុងក្រោយ**: តុលា 8, 2025
+**បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ**: ថ្ងៃទី 8 ខែតុលា ឆ្នាំ 2025
 
 ---
 
-## 🚀 ចាប់ផ្តើមឆាប់
+## 🚀 ចាប់ផ្តើមរហ័ស
 
 ```bash
-# 1. ប្រាកដថា Foundry Local កំពុងដំណើរការ
-foundry service status
-foundry model run phi-4-mini
+# 1. Ensure Foundry Local is running
+foundry server status
+foundry run qwen3-0.6b
 
-# 2. តំឡើងការរាប់បញ្ចូល
+# 2. Install dependencies
 pip install -r Workshop/requirements.txt
 
-# 3. រត់គំរូមួយ
+# 3. Run a sample
 cd Workshop/samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
 ---
 
-## 📂 ទិដ្ឋភាពទូទៅនៃសំណុំឧទាហរណ៍
+## 📂 ទិដ្ឋភាពទូទៅនៃគំរូ
 
-| វគ្គ | ឧទាហរណ៍ | គោលបំណង | ពេលវេលា |
+| វគ្គ | គំរូ | គោលបំណង | ពេលវេលា |
 |---------|--------|---------|------|
-| 01 | `chat_bootstrap.py` | ការជជែកមូលដ្ឋាន + ចាក់បញ្ចាំង | ~30វិនាទី |
-| 02 | `rag_pipeline.py` | RAG ជាមួយ embeddings | ~45វិនាទី |
-| 02 | `rag_eval_ragas.py` | វាយតម្លៃ RAG | ~60វិនាទី |
-| 03 | `benchmark_oss_models.py` | វាយតម្លៃម៉ូដែល | ~2 នាទី |
-| 04 | `model_compare.py` | ប្រៀបធៀប SLM ជាមួយ LLM | ~45វិនាទី |
-| 05 | `agents_orchestrator.py` | ប្រព័ន្ធភ្នាក់ងារច្រើន | ~60វិនាទី |
-| 06 | `models_router.py` | បញ្ជូនបំណង | ~45វិនាទី |
-| 06 | `models_pipeline.py` | បណ្តាញកាលបរិច្ឆេទច្រើនជំហាន | ~60វិនាទី |
+| 01 | `chat_bootstrap.py` | ការជជែកមូលដ្ឋាន + ការផ្សាយជាបន្តបន្ទាប់ | ~30 វិនាទី |
+| 02 | `rag_pipeline.py` | RAG ជាមួយ embeddings | ~45 វិនាទី |
+| 02 | `rag_eval_ragas.py` | ការវាយតម្លៃ RAG | ~60 វិនាទី |
+| 03 | `benchmark_oss_models.py` | ការធ្វើតេស្តសមត្ថភាពម៉ូដែល | ~2 នាទី |
+| 04 | `model_compare.py` | SLM ធៀបនឹង LLM | ~45 វិនាទី |
+| 05 | `agents_orchestrator.py` | ប្រព័ន្ធភ្នាក់ងារច្រើន | ~60 វិនាទី |
+| 06 | `models_router.py` | ការបញ្ជូនតាមចេតនា | ~45 វិនាទី |
+| 06 | `models_pipeline.py` | ដំណើរការច្រើនជំហាន | ~60 វិនាទី |
 
 ---
 
-## 🛠️ អថេរស្ថានីយ
+## 🛠️ អថេរបរិស្ថាន
 
-### ជាទីបំផុត
+### សំខាន់ៗ
 ```bash
-# ជ្រើសម៉ូដែល
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+# Choose model
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# លុបផ្ទៃបង្ហាញរួច (ជាជម្រើស)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 
-# បង្ហាញការប្រើប្រាស់សញ្ញាតវ៉ាន់
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
+
+# Show token usage
 set SHOW_USAGE=1
 ```
 
-### ជាពិសេសសម្រាប់វគ្គ
+### ជាក់លាក់តាមវគ្គ
 ```bash
-# អង្គភាព 02: RAG
+# Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
-# អង្គភាព 03: ការប្រមូលផ្តុំ
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+# Session 03: Benchmarking
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
-# អង្គភាព 04: ការប្រៀបធៀប
-set SLM_ALIAS=phi-4-mini
+# Session 04: Comparison
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
-# អង្គភាព 05: អ្នកតំណាង
-set AGENT_MODEL_PRIMARY=phi-4-mini
+# Session 05: Agents
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
-# អង្គភាព 06: បណ្ដាញបង្ហូរ
+# Session 06: Pipeline
 set PIPELINE_TASK="Your task here"
 ```
 
 ---
 
-## ✅ ការផ្ទៀងផ្ទាត់ និង ការធ្វើតេស្ត
+## ✅ ការផ្ទៀងផ្ទាត់ និងការធ្វើតេស្ត
 
 ```bash
-# ផ្ទៀងផ្ទាត់វេយ្យាករណ៍ និងការនាំចូល
+# Validate syntax and imports
 python scripts/validate_samples.py
 
-# ផ្ទៀងផ្ទាត់សម័យនិយមជាក់លាក់
+# Validate specific session
 python scripts/validate_samples.py --session 01
 
-# រត់តេស្តម៉ូខ
+# Run smoke tests
 python scripts/test_samples.py --quick
 
-# ការធ្វើតេស្តលម្អិត
+# Verbose testing
 python scripts/test_samples.py --verbose
 ```
 
 ---
 
-## 🐛 ការ​ដោះស្រាយ​បញ្ហា
+## 🐛 ការដោះស្រាយបញ្ហា
 
-### កំហុសភ្ជាប់
+### កំហុសក្នុងការតភ្ជាប់
 ```bash
-# ពិនិត្យ Foundry ទីលាន
-foundry service status
+# Check Foundry Local
+foundry server status
 
-# ចាប់ផ្តើម ប្រសិនបើចាំបាច់
-foundry service start
-foundry model run phi-4-mini
+# Start if needed
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### កំហុសនាំចូល
+### កំហុសក្នុងការនាំចូល
 ```bash
-# ដំឡើងការពឹងផ្អែកដែលខ្វះ
-pip install sentence-transformers ragas datasets
+# Install missing dependencies
+pip install sentence-transformers ragas==0.4.4 datasets
 
-# ឬដំឡើងទាំងអស់
+# Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### មិនឃើញម៉ូដែល
+### រកមិនឃើញម៉ូដែល
 ```bash
-# បញ្ជីម៉ូដែលដែលមាន
-foundry model ls
+# List available models
+foundry model list
 
-# ទាញយកម៉ូដែល
-foundry model download phi-4-mini
+# Download model
+foundry model download qwen3-0.6b
 ```
 
-### ប្រតិបត្តិការយឺត
+### ដំណើរការយឺត
 ```bash
-# ប្រើម៉ូដែលតូចជាងនេះ
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+# Use smaller model
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# កាត់បន្ថយវដ្តបញ្ជាក់សមត្ថភាព
+# Reduce benchmark rounds
 set BENCH_ROUNDS=1
 ```
 
@@ -136,7 +139,7 @@ set BENCH_ROUNDS=1
 
 ## 📖 លំនាំទូទៅ
 
-### ជជែកមូលដ្ឋាន
+### ការជជែកមូលដ្ឋាន
 ```python
 from workshop_utils import chat_once
 
@@ -148,13 +151,13 @@ text, usage = chat_once(
 )
 ```
 
-### ទទួលបានភ្ញៀវ
+### ទទួល Client
 ```python
 from workshop_utils import get_client
 
 manager, client, model_id = get_client(
     alias='phi-4-mini',
-    endpoint=None  # ស្វ័យប្រវត្តិ​រកឃើញ
+    endpoint=None  # Auto-detect
 )
 ```
 
@@ -164,11 +167,11 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### ចាក់បញ្ចាំង
+### ការផ្សាយជាបន្តបន្ទាប់
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -183,53 +186,54 @@ for chunk in stream:
 
 ---
 
-## 📊 ជ្រើសរើសម៉ូដែល
+## 📊 ការជ្រើសរើសម៉ូដែល
 
-| ម៉ូដែល | ទំហំ | ល្អសម្រាប់ | ល្បឿន |
+| ម៉ូដែល | ទំហំ | ស័ក្តិសមបំផុតសម្រាប់ | ល្បឿន |
 |-------|------|----------|-------|
-| `qwen2.5-0.5b` | 0.5B | ការរៀបចំប្រភេទលឿន | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | បង្កើតកូដឆាប់រហ័ស | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | សរសេរច្នៃប្រឌិត | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | កូដ, ការប្រែប្រួល | ⚡⚡ |
-| `phi-4-mini` | 4B | ទូទៅ, សង្ខេប | ⚡⚡ |
-| `qwen2.5-7b` | 7B | គំនិតស្មុគស្មាញ | ⚡ |
+| `qwen2.5-0.5b` | 0.5B | ការចាត់ថ្នាក់រហ័ស | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0.5B | ការបង្កើតកូដរហ័ស | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1.7B | ការសរសេរបែបច្នៃប្រឌិត | ⚡⚡ |
+| `phi-3.5-mini` | 3.5B | កូដ ការរៀបចំកូដឡើងវិញ | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | ការប្រើប្រាស់ទូទៅ ការសង្ខេប | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | ការប្រើប្រាស់ទូទៅ ការសង្ខេប | ⚡⚡ |
+| `qwen2.5-7b` | 7B | ការវែកញែកស្មុគស្មាញ | ⚡ |
 
 ---
 
 ## 🔗 ធនធាន
 
-- **អត្ថបទ SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **ការយោងរហ័ស**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **ឯកសារ SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **ឯកសារយោងរហ័ស**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
-## 💡 យោបល់
+## 💡 គន្លឹះ
 
-1. **ផ្ទុកភ្ញៀវចាំ**: `workshop_utils` ផ្ទុកសម្រាប់អ្នក
-2. **ប្រើម៉ូដែលតូចជាង**: ចាប់ផ្តើមជាមួយ `qwen2.5-0.5b` សម្រាប់ការធ្វើតេស្ត
-3. **បើកបង្ហាញស្ថិតិការប្រើប្រាស់**: កំណត់ `SHOW_USAGE=1` ដើម្បីតាមដាន token
-4. **ដំណើរការជាក្រុម**: ដំណើរការប្រដាប់ផ្សេងៗតាមលំដាប់
-5. **បន្ថយ max_tokens**: កាត់បន្ថយភាពយឺតសម្រាប់ការឆ្លើយតបលឿន
+1. **រក្សាទុក Client ក្នុងឃ្លាំងសម្ងាត់**: `workshop_utils` នឹងរក្សាទុកក្នុងឃ្លាំងសម្ងាត់ជំនួសអ្នក
+2. **ប្រើម៉ូដែលតូចជាង**: ចាប់ផ្តើមជាមួយ `qwen3-0.6b` សម្រាប់ការធ្វើតេស្ត
+3. **បើកស្ថិតិការប្រើប្រាស់**: កំណត់ `SHOW_USAGE=1` ដើម្បីតាមដានចំនួន token
+4. **ដំណើរការជាបាច់**: ដំណើរការ prompt ច្រើនតាមលំដាប់លំដោយ
+5. **បន្ថយ max_tokens max_tokens**: ជួយកាត់បន្ថយភាពយឺតយ៉ាវ ដើម្បីទទួលបានការឆ្លើយតបរហ័ស
 
 ---
 
-## 🎯 សំណុំដំណើរការ
+## 🎯 លំហូរការងារគំរូ
 
-### ពិនិត្យគ្រប់យ៉ាង
+### សាកល្បងអ្វីៗទាំងអស់
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### វាយតម្លៃម៉ូដែល
+### ធ្វើតេស្តសមត្ថភាពម៉ូដែល
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### បណ្តាញ RAG
+### បំពង់ដំណើរការ RAG
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**ជំនួយរហ័ស**: ប្រតិបត្តិឧទាហរណ៍ណាមួយជាមួយ `--help` ពីថត `samples` ឬពិនិត្យ docstring:
+**ជំនួយរហ័ស**: ដំណើរការគំរូណាមួយដោយប្រើ `--help` ពីថត `samples` ឬពិនិត្យមើល docstring៖
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**សំណុំឧទាហរណ៍ទាំងអស់បានបន្ទាន់សម័យខែតុលា 2025 ជាមួយនឹងអនុសាសន៍ល្អបំផុតនៃ Foundry Local SDK** ✨
+**គំរូទាំងអស់ត្រូវបានធ្វើបច្ចុប្បន្នភាពក្នុងខែតុលា ឆ្នាំ 2025 ដោយអនុវត្តតាមការអនុវត្តល្អបំផុតរបស់ Foundry Local SDK** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពួកយើងខំប្រឹងប្រែងដើម្បីមានត្រឹមត្រូវ សូមយល់ដឹងថាការបកប្រែដោយស្វ័យប្រវត្តិនេះអាចមានកំហុស ឬមិនត្រឹមត្រូវ។ ឯកសារដើមដែលមានភាសាដើមគួរត្រូវបានគេយកជា ប្រភពយោងចម្បង។ សម្រាប់ព័ត៌មានសំខាន់ៗ គួរតែប្រើការបកប្រែដោយអ្នកជំនាញ។ ពួកយើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

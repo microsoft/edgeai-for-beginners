@@ -1,41 +1,36 @@
-# דוגמה למפגש 6: מודלים ככלים
+# דוגמה 6: מודלים ככלים
 
-הדוגמה הזו מיישמת רישום כלים מינימלי + נתב שמבחר מודל על בסיס בקשת המשתמש ומבצע קריאה לנקודת הקצה של Foundry Local התואמת ל-OpenAI.
+הדוגמה הזו מממשת נתב מינימלי + רישום כלים, שבוחר מודל על סמך הנחיית המשתמש וקורא לנקודת הקצה התואמת ל-OpenAI של Foundry Local.
 
 ## קבצים
-- `router.py`: רישום פשוט וניתוב לפי היגיון; גילוי נקודת קצה + בדיקת בריאות.
+- `router.py`: רישום פשוט וניתוב היוריסטי; גילוי נקודת קצה + בדיקת תקינות.
 
 ## הפעלה (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
-
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
 
 ## הערות
-- הנתב משתמש בהיגיון פשוט המבוסס על מילות מפתח כדי לבחור בין כלים `general`, `reasoning`, ו-`code`, ומדפיס `/v1/models` בעת ההפעלה.
-- ניתן להגדיר באמצעות משתני סביבה:
+- הנתב טוען כל מודל בקטלוג שהוגדר, מאתר את מזהה הווריאנט שלו, מפעיל את שירות האינטרנט האופציונלי של SDK ומנתב בקשות באמצעות המזהים האלה.
+- הגדרה באמצעות משתני סביבה:
 ```cmd
-set BASE_URL=http://localhost:8000
-set API_KEY=
 REM Override models per tool
-set GENERAL_MODEL=phi-4-mini
-set REASONING_MODEL=deepseek-r1-7b
-set CODE_MODEL=qwen2.5-7b
+set GENERAL_MODEL=qwen3-0.6b
+set REASONING_MODEL=phi-3.5-mini
+set CODE_MODEL=qwen2.5-0.5b
 REM Or provide a full JSON registry
-set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepseek-r1-7b"},"code":{"model":"qwen2.5-7b"}}
+set TOOL_REGISTRY={"general":{"model":"qwen3-0.6b"},"reasoning":{"model":"phi-3.5-mini"},"code":{"model":"qwen2.5-0.5b"}}
 ```
 
-## מקורות
-- Foundry Local (לימוד): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- אינטגרציה עם SDKs להסקה: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+## הפניות
+- Foundry Local (למידה): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- שילוב עם ערכות SDK להסקה: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס AI [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור הסמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. אנו לא נושאים באחריות לאי הבנות או פירושים שגויים הנובעים משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

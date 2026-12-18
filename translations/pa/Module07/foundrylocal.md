@@ -1,51 +1,51 @@
-# ਫਾਊਂਡਰੀ ਲੋਕਲ Windows ਅਤੇ Mac 'ਤੇ
+# Windows ਅਤੇ Mac 'ਤੇ Foundry Local
 
-ਇਹ ਗਾਈਡ ਤੁਹਾਨੂੰ Windows ਅਤੇ Mac 'ਤੇ Microsoft Foundry Local ਨੂੰ ਇੰਸਟਾਲ, ਚਲਾਉਣ ਅਤੇ ਇੰਟਿਗ੍ਰੇਟ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ। ਸਾਰੇ ਕਦਮ ਅਤੇ ਕਮਾਂਡ Microsoft Learn ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਅਨੁਸਾਰ ਪ੍ਰਮਾਣਿਤ ਹਨ।
+ਇਹ ਗਾਈਡ Windows ਅਤੇ Mac 'ਤੇ Microsoft Foundry Local ਨੂੰ ਇੰਸਟਾਲ ਕਰਨ, ਚਲਾਉਣ ਅਤੇ ਏਕੀਕ੍ਰਿਤ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦੀ ਹੈ। ਸਾਰੇ ਕਦਮਾਂ ਅਤੇ ਕਮਾਂਡਾਂ ਦੀ Microsoft Learn ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਪੁਸ਼ਟੀ ਕੀਤੀ ਗਈ ਹੈ।
 
-- ਸ਼ੁਰੂ ਕਰੋ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- ਸ਼ੁਰੂਆਤ ਕਰੋ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - ਆਰਕੀਟੈਕਚਰ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI ਰਿਫਰੈਂਸ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- SDKs ਨੂੰ ਇੰਟਿਗ੍ਰੇਟ ਕਰੋ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- HF ਮਾਡਲਾਂ ਨੂੰ ਕੰਪਾਇਲ ਕਰੋ (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- Windows AI: ਲੋਕਲ ਵਿਰੁੱਧ ਕਲਾਉਡ: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- CLI ਹਵਾਲਾ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- SDKs ਨੂੰ ਏਕੀਕ੍ਰਿਤ ਕਰੋ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- HF Models ਕੰਪਾਇਲ ਕਰੋ (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: ਲੋਕਲ ਬਨਾਮ ਕਲਾਉਡ: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) Windows 'ਤੇ ਇੰਸਟਾਲ / ਅਪਗ੍ਰੇਡ ਕਰੋ
+## 1) ਇੰਸਟਾਲ ਕਰੋ / Windows 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ
 
-- ਇੰਸਟਾਲ:
+- ਇੰਸਟਾਲ ਕਰੋ:
 ```cmd
 winget install Microsoft.FoundryLocal
 ```
-- ਅਪਗ੍ਰੇਡ:
+- ਅੱਪਗ੍ਰੇਡ:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
-- ਵਰਜਨ ਚੈੱਕ:
+- ਵਰਜਨ ਦੀ ਜਾਂਚ:
 ```cmd
 foundry --version
 ```
      
-**ਇੰਸਟਾਲ / Mac**
+**ਇੰਸਟਾਲ ਕਰੋ / Mac**
 
 **MacOS**: 
-ਟਰਮੀਨਲ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਓ:
+ਟਰਮੀਨਲ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਓ:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
 ```
 
-## 2) CLI ਬੇਸਿਕਸ (ਤਿੰਨ ਸ਼੍ਰੇਣੀਆਂ)
+## 2) CLI ਦੀਆਂ ਬੁਨਿਆਦੀ ਗੱਲਾਂ (ਤਿੰਨ ਸ਼੍ਰੇਣੀਆਂ)
 
 - ਮਾਡਲ:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
-- ਸਰਵਿਸ:
+- ਸੇਵਾ:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
 - ਕੈਸ਼:
 ```cmd
@@ -54,18 +54,20 @@ foundry cache list
 ```
 
 ਨੋਟਸ:
-- ਸਰਵਿਸ OpenAI-ਅਨੁਕੂਲ REST API ਨੂੰ ਐਕਸਪੋਜ਼ ਕਰਦੀ ਹੈ। ਐਂਡਪੋਇੰਟ ਪੋਰਟ ਡਾਇਨੈਮਿਕ ਤਰੀਕੇ ਨਾਲ ਐਲੋਕੇਟ ਹੁੰਦੀ ਹੈ; ਇਸਨੂੰ ਖੋਜਣ ਲਈ `foundry service status` ਵਰਤੋ।
-- ਸਹੂਲਤ ਲਈ SDKs ਵਰਤੋ; ਇਹ ਜਿੱਥੇ ਸਪੋਰਟ ਕੀਤੇ ਜਾਂਦੇ ਹਨ, ਐਂਡਪੋਇੰਟ ਖੋਜ ਨੂੰ ਆਟੋਮੈਟਿਕ ਤਰੀਕੇ ਨਾਲ ਸੰਭਾਲਦੇ ਹਨ।
+- ਸੇਵਾ OpenAI-ਅਨੁਕੂਲ REST API ਮੁਹੱਈਆ ਕਰਦੀ ਹੈ। ਐਂਡਪੌਇੰਟ ਪੋਰਟ ਗਤੀਸ਼ੀਲ ਤੌਰ 'ਤੇ ਨਿਰਧਾਰਤ ਹੁੰਦਾ ਹੈ; ਇਸਨੂੰ ਲੱਭਣ ਲਈ ਵਰਤੋ `foundry server status` ਇਸਨੂੰ ਲੱਭਣ ਲਈ।
+- ਸਹੂਲਤ ਲਈ SDKs ਵਰਤੋ; ਜਿੱਥੇ ਸਹਾਇਤਾ ਉਪਲਬਧ ਹੋਵੇ, ਇਹ ਆਪਣੇ ਆਪ ਐਂਡਪੌਇੰਟ ਲੱਭ ਲੈਂਦੇ ਹਨ।
+- Windows Foundry Local v2.5.0 ਲਈ, small-chat ਉਪਨਾਮ `qwen3-0.6b` ਇਸ ਵਿੱਚ ਬਦਲਦਾ ਹੈ `qwen3-0.6b-generic-cpu:4`. ਉਪਨਾਮ ਨੂੰ CLI ਨਾਲ ਅਤੇ ਹੱਲ ਹੋਏ variant ID ਨੂੰ OpenAI-ਅਨੁਕੂਲ ਬੇਨਤੀਆਂ ਵਿੱਚ ਵਰਤੋ। ਕੈਟਾਲਾਗ ਦੀਆਂ ਐਂਟਰੀਆਂ ਅਤੇ ਵਰਤਣਯੋਗ variants ਡਿਵਾਈਸ, ਹਾਰਡਵੇਅਰ ਅਤੇ ਕੈਟਾਲਾਗ ਦੀ ਉਪਲਬਧਤਾ 'ਤੇ ਨਿਰਭਰ ਕਰਦੇ ਹਨ; ਟਾਰਗੇਟ ਮਸ਼ੀਨ 'ਤੇ `foundry model list` ਇਸਦੀ ਜਾਂਚ ਕਰੋ।
+- ਵੇਖੋ [Foundry Local v2.5.0 ਦੀਆਂ ਰਿਲੀਜ਼ ਨੋਟਸ](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [v2.5.0 SDK ਦੀਆਂ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤੀ ਗਾਈਡਾਂ](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), ਅਤੇ [ਮੌਜੂਦਾ SDK ਹਵਾਲਾ](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) ਲੋਕਲ ਐਂਡਪੋਇੰਟ ਦੀ ਖੋਜ ਕਰੋ (ਡਾਇਨੈਮਿਕ ਪੋਰਟ)
+## 3) ਲੋਕਲ ਐਂਡਪੌਇੰਟ ਲੱਭੋ (ਗਤੀਸ਼ੀਲ ਪੋਰਟ)
 
-Foundry Local ਹਰ ਵਾਰ ਸਰਵਿਸ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਇੱਕ ਡਾਇਨੈਮਿਕ ਪੋਰਟ ਐਲੋਕੇਟ ਕਰਦਾ ਹੈ:
+Foundry Local ਹਰ ਵਾਰ ਸੇਵਾ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਇੱਕ ਗਤੀਸ਼ੀਲ ਪੋਰਟ ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ:
 ```cmd
-foundry service status
+foundry server status
 ```
-ਰਿਪੋਰਟ ਕੀਤੇ `http://localhost:<PORT>` ਨੂੰ OpenAI-ਅਨੁਕੂਲ ਪਾਥਾਂ ਨਾਲ ਆਪਣੇ `base_url` ਵਜੋਂ ਵਰਤੋ (ਉਦਾਹਰਨ ਲਈ, `/v1/chat/completions`)।
+ਦਿਖਾਏ ਗਏ `http://localhost:<PORT>` ਨੂੰ ਆਪਣੇ `base_url` ਵਜੋਂ OpenAI-ਅਨੁਕੂਲ ਪਾਥਾਂ ਨਾਲ ਵਰਤੋ (ਉਦਾਹਰਨ ਲਈ, `/v1/chat/completions`).
 
-## 4) OpenAI Python SDK ਰਾਹੀਂ ਤੇਜ਼ ਟੈਸਟ
+## 4) OpenAI Python SDK ਰਾਹੀਂ ਤੁਰੰਤ ਜਾਂਚ
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,57 +75,59 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
 print(resp.choices[0].message.content)
 PY
 ```
-ਰਿਫਰੈਂਸ:
-- SDK ਇੰਟਿਗ੍ਰੇਸ਼ਨ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+ਹਵਾਲੇ:
+- SDK ਏਕੀਕਰਨ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
 ## 5) ਆਪਣਾ ਮਾਡਲ ਲਿਆਓ (Olive ਨਾਲ ਕੰਪਾਇਲ ਕਰੋ)
 
-ਜੇ ਤੁਹਾਨੂੰ ਕੈਟਾਲਾਗ ਵਿੱਚ ਮੌਜੂਦ ਮਾਡਲ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਸਨੂੰ Olive ਦੀ ਵਰਤੋਂ ਕਰਕੇ Foundry Local ਲਈ ONNX ਵਿੱਚ ਕੰਪਾਇਲ ਕਰੋ।
+ਜੇ ਤੁਹਾਨੂੰ ਕੈਟਾਲਾਗ ਵਿੱਚ ਨਾ ਹੋਣ ਵਾਲਾ ਮਾਡਲ ਚਾਹੀਦਾ ਹੈ, ਤਾਂ Olive ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇਸਨੂੰ Foundry Local ਲਈ ONNX ਵਿੱਚ ਕੰਪਾਇਲ ਕਰੋ।
 
-ਉੱਚ-ਸਤਹ ਦਾ ਪ੍ਰਵਾਹ (ਕਦਮਾਂ ਲਈ ਦਸਤਾਵੇਜ਼ ਵੇਖੋ):
+ਉੱਚ-ਪੱਧਰੀ ਕਾਰਜ-ਪ੍ਰਵਾਹ (ਕਦਮਾਂ ਲਈ ਦਸਤਾਵੇਜ਼ ਵੇਖੋ):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 ਦਸਤਾਵੇਜ਼:
 - BYOM ਕੰਪਾਇਲ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) ਟਰਬਲਸ਼ੂਟਿੰਗ
+## 6) ਸਮੱਸਿਆ-ਨਿਵਾਰਣ
 
-- ਸਰਵਿਸ ਸਥਿਤੀ ਅਤੇ ਲੌਗਸ ਚੈੱਕ ਕਰੋ:
+- ਸੇਵਾ ਦੀ ਸਥਿਤੀ ਅਤੇ ਲੌਗ ਜਾਂਚੋ:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- ਕੈਸ਼ ਨੂੰ ਸਾਫ ਕਰੋ ਜਾਂ ਮੂਵ ਕਰੋ:
+- ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ ਜਾਂ ਇਸਨੂੰ ਕਿਸੇ ਹੋਰ ਥਾਂ ਲਿਜਾਓ:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- ਨਵੀਂ ਪ੍ਰੀਵਿਊ ਵਿੱਚ ਅਪਡੇਟ ਕਰੋ:
+- ਨਵੀਨਤਮ ਪ੍ਰੀਵਿਊ 'ਤੇ ਅੱਪਡੇਟ ਕਰੋ:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) ਸੰਬੰਧਿਤ Windows ਡਿਵੈਲਪਰ ਅਨੁਭਵ
+## 7) ਸੰਬੰਧਿਤ Windows Developer Experience
 
-- Windows ਲੋਕਲ ਵਿਰੁੱਧ ਕਲਾਉਡ AI ਚੋਣਾਂ, ਜਿਸ ਵਿੱਚ Foundry Local ਅਤੇ Windows ML ਸ਼ਾਮਲ ਹਨ:
+- Windows 'ਤੇ ਲੋਕਲ ਬਨਾਮ ਕਲਾਉਡ AI ਦੇ ਵਿਕਲਪ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ Foundry Local ਅਤੇ Windows ML ਸ਼ਾਮਲ ਹਨ:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- VS Code AI Toolkit Foundry Local ਨਾਲ (ਚੈਟ ਐਂਡਪੋਇੰਟ URL ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ `foundry service status` ਵਰਤੋ):
+- Foundry Local ਨਾਲ VS Code AI Toolkit (ਵਰਤੋ `foundry server status` ਚੈਟ ਐਂਡਪੌਇੰਟ URL ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[ਅਗਲਾ Windows ਡਿਵੈਲਪਰ](./windowdeveloper.md)
+[ਅਗਲਾ Windows Developer](./windowdeveloper.md)
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਚੀਤਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

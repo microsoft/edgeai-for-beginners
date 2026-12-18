@@ -1,38 +1,38 @@
-# Intégration de Foundry Local en tant qu'outils
+# Foundry Local comme intégration d’outils
 
-Un cadre complet pour intégrer Microsoft Foundry Local en tant qu'outils appelables dans des applications plus vastes, conformément aux modèles officiels de Microsoft pour l'intégration d'IA basée sur des outils.
+Un cadre complet permettant d’intégrer Microsoft Foundry Local sous forme d’outils appelables dans des applications plus vastes, selon les modèles officiels de Microsoft pour l’intégration d’IA basée sur des outils.
 
-## Aperçu
+## Vue d’ensemble
 
-Cet exemple montre comment exposer les modèles Foundry Local en tant qu'outils réutilisables pouvant être intégrés dans des applications, des flux de travail et des environnements de développement existants. Il illustre les modèles recommandés par Microsoft pour l'intégration d'outils et l'appel de fonctions.
+Cet exemple montre comment exposer les modèles Foundry Local sous forme d’outils réutilisables pouvant être intégrés à des applications, des flux de travail et des environnements de développement existants. Il présente les modèles recommandés par Microsoft pour l’intégration d’outils et l’appel de fonctions.
 
 ## Concepts clés
 
-### 🔧 **Architecture centrée sur les outils**
-- Modèles Foundry Local en tant que fonctions appelables
-- Interfaces et schémas d'outils standardisés
-- Intégration fluide avec les bases de code existantes
-- Définitions d'outils sécurisées par type et validation
+### 🔧 **Architecture axée sur les outils**
+- Modèles Foundry Local sous forme de fonctions appelables
+- Interfaces et schémas d’outils standardisés
+- Intégration transparente aux bases de code existantes
+- Définitions d’outils sûres du point de vue des types et validation
 
-### ⚡ **Modèles d'appel de fonctions**
-- Implémentation de l'appel de fonctions Microsoft Foundry Local
-- Définitions d'outils compatibles avec OpenAI
-- Validation et conversion automatique des paramètres
-- Gestion des erreurs et formatage des réponses
+### ⚡ **Modèles d’appel de fonctions**
+- Implémentation de l’appel de fonctions avec Microsoft Foundry Local
+- Définitions d’outils compatibles avec OpenAI
+- Validation et conversion automatiques des paramètres
+- Gestion des erreurs et mise en forme des réponses
 
-### 🔌 **Cadres d'intégration**
-- **Intégration LangChain** : Support natif des outils LangChain
-- **Semantic Kernel** : Fonctions Microsoft Semantic Kernel
-- **API REST** : Points de terminaison basés sur HTTP
-- **Outils CLI** : Intégration via interface en ligne de commande
-- **Jupyter Notebooks** : Outils de développement interactifs
+### 🔌 **Cadres d’intégration**
+- **Intégration LangChain**: Prise en charge native des outils LangChain
+- **Semantic Kernel**: Fonctions Microsoft Semantic Kernel
+- **API REST**: Points de terminaison d’outils basés sur HTTP
+- **Outils CLI**: Intégration à l’interface en ligne de commande
+- **Notebooks Jupyter**: Outils de développement interactifs
 
-### 🎯 **Modèles de cas d'utilisation**
-- Outils d'analyse et de génération de code
+### 🎯 **Modèles de cas d’utilisation**
+- Outils d’analyse et de génération de code
 - Traitement et synthèse de contenu
 - Analyse et visualisation de données
-- Recherche et récupération d'informations
-- Systèmes d'aide à la décision
+- Recherche et récupération d’informations
+- Systèmes d’aide à la décision
 
 ## Architecture
 
@@ -68,21 +68,21 @@ Cet exemple montre comment exposer les modèles Foundry Local en tant qu'outils 
 
 ## Prérequis
 
-### Configuration système
-- **Python** : 3.9+ avec support asyncio
-- **Node.js** : v18+ (pour les intégrations JavaScript)
-- **Mémoire** : 12 Go ou plus recommandé
-- **Stockage** : 10 Go ou plus pour les modèles et outils
+### Configuration système requise
+- **Python**: 3.11–3.13 avec prise en charge d’asyncio
+- **Node.js**: v18+ (pour les intégrations JavaScript)
+- **Mémoire**: 12 Go ou plus recommandés
+- **Stockage**: 10 Go ou plus pour les modèles et les outils
 
 ### Dépendances principales
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Dépendances spécifiques au cadre
+### Dépendances propres aux cadres
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## Démarrage rapide
 
-### 1. Création d'un outil de base
+### 1. Création d’un outil de base
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. Intégration API REST
+### 3. Intégration d’une API REST
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -224,7 +228,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Modèles d'outils principaux
+## Modèles d’outils de base
 
 ### 1. Outils basés sur des fonctions
 ```python
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Outils de streaming
+### 3. Outils en continu
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## Exemples d'intégration
+## Exemples d’intégration
 
 ### Intégration LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Intégration Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## Modèles avancés
 
-### 1. Composition d'outils
+### 1. Composition d’outils
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Outils sensibles au contexte
+### 2. Outils tenant compte du contexte
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Chaînage d'outils
+### 3. Chaînage d’outils
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Gestion des pools de modèles
+### 2. Gestion du pool de modèles
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -696,7 +691,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
 
 ## Surveillance et observabilité
 
-### 1. Métriques des outils
+### 1. Indicateurs des outils
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Surveillance de la santé
+### 2. Surveillance de l’état de santé
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. Analyse de l'utilisation
+### 3. Analyse de l’utilisation
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Résultats d'apprentissage
+## Objectifs d’apprentissage
 
-Après avoir complété cet exemple, vous comprendrez :
+À l’issue de cet exemple, vous comprendrez :
 
-1. **Modèles d'intégration d'outils**
-   - Conception d'outils basés sur des fonctions et des classes
-   - Modèles d'intégration Microsoft Foundry Local
-   - Validation des schémas et sécurité des types
+1. **Modèles d’intégration d’outils**
+   - Conception d’outils basés sur des fonctions et des classes
+   - Modèles d’intégration Microsoft Foundry Local
+   - Validation des schémas et sûreté des types
    - Gestion des erreurs et récupération
 
-2. **Intégration des cadres**
-   - Développement d'outils LangChain
-   - Intégration des fonctions Semantic Kernel
-   - Intégration des cadres API REST
-   - Développement d'applications CLI
+2. **Intégration de cadres**
+   - Développement d’outils LangChain
+   - Intégration de fonctions Semantic Kernel
+   - Intégration de cadres d’API REST
+   - Développement d’applications CLI
 
-3. **Considérations pour la production**
-   - Stratégies d'optimisation des performances
-   - Gestion de la mise en cache et des ressources
+3. **Considérations relatives à la production**
+   - Stratégies d’optimisation des performances
+   - Mise en cache et gestion des ressources
    - Surveillance et observabilité
    - Sécurité et validation
 
-4. **Modèles d'outils avancés**
-   - Composition et chaînage d'outils
-   - Traitement sensible au contexte
-   - Opérations par lots et en streaming
-   - Développement d'intégrations personnalisées
+4. **Modèles avancés d’outils**
+   - Composition et chaînage d’outils
+   - Traitement tenant compte du contexte
+   - Opérations par lots et en continu
+   - Développement d’intégrations personnalisées
 
-## Prochaines étapes
+## Étapes suivantes
 
-- **Projets d'intégration** : Construisez des intégrations personnalisées avec vos cadres préférés
-- **Développement d'outils** : Créez des outils spécialisés pour votre domaine
-- **Optimisation des performances** : Adaptez les outils à vos cas d'utilisation spécifiques
-- **Déploiement en production** : Faites évoluer les outils pour un usage en entreprise
+- **Projets d’intégration**: Créez des intégrations personnalisées avec les cadres de votre choix
+- **Développement d’outils**: Créez des outils spécialisés pour votre domaine
+- **Optimisation des performances**: Optimisez pour vos cas d’utilisation spécifiques
+- **Déploiement en production**: Adaptez les outils aux besoins de l’entreprise
 
 ## Contribution
 
-Consultez les directives du dépôt principal pour les instructions de contribution.
+Consultez les directives du dépôt principal pour savoir comment contribuer.
 
 ## Licence
 
-Cet exemple suit la même licence que le projet Microsoft Foundry Local.
+Cet exemple est régi par la même licence que le projet Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,29 @@
-# Session 5 Exemple : Orchestration Multi-Agent
+# Exemple de la session 5 : orchestration multi-agents
 
-Cet exemple illustre un modèle de coordination + spécialistes en utilisant le point de terminaison compatible OpenAI de Foundry Local.
+Cet exemple présente un modèle de coordination avec des spécialistes qui utilise le point de terminaison compatible avec OpenAI de Foundry Local.
 
-## Exécution (cmd.exe)
+## Exécuter (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry model run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
-## Validation
-```cmd
-curl http://localhost:8000/v1/models
-```
+Le SDK télécharge et charge le modèle par défaut `qwen3-0.6b` puis démarre son service HTTP facultatif.
 
-## Résolution des problèmes
-- Si VS Code signale que `import specialists` est non résolu dans `coordinator.py`, assurez-vous de l'exécuter en tant que module et que l'interpréteur pointe vers `Module08/.venv` :
-	- Exécutez : `python -m samples.05.agents.coordinator`
-	- Sélectionnez l'interpréteur : `Module08/.venv/Scripts/python.exe` (Ctrl+Shift+P → Python : Select Interpreter)
+## Dépannage
+- Si VS Code signale `import specialists` comme non résolu dans `coordinator.py`, veillez à exécuter en tant que module et à ce que l’interpréteur pointe vers `Module08/.venv`:
+	- Exécuter : `python -m samples.05.agents.coordinator`
+	- Sélectionner l’interpréteur : `Module08/.venv/Scripts/python.exe` (Ctrl+Maj+P → Python : Sélectionner l’interpréteur)
 
 ## Références
-- Foundry Local (Apprendre) : https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Vue d'ensemble des agents Azure AI : https://learn.microsoft.com/azure/ai-services/agents/overview
-- Exemple d'appel de fonction (Foundry Local) : https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
+- Foundry Local (En savoir plus): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- Présentation des agents Azure AI : https://learn.microsoft.com/azure/ai-services/agents/overview
+- Exemple d’appel de fonction (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
 # Ukážka 04: Produkčné chatovacie aplikácie s Chainlit
 
-Komplexná ukážka, ktorá demonštruje rôzne prístupy k vytváraniu produkčne pripravených chatovacích aplikácií pomocou Microsoft Foundry Local, vrátane moderných webových rozhraní, streamovania odpovedí a najnovších technológií prehliadača.
+Komplexná ukážka predstavujúca viacero prístupov k vytváraniu produkčne pripravených chatovacích aplikácií pomocou Microsoft Foundry Local. Zahŕňa moderné webové rozhrania, streamované odpovede a najnovšie technológie prehliadačov.
 
-## Čo je zahrnuté
+## Čo obsahuje
 
-- **🚀 Chainlit Chat App** (`app.py`): Produkčne pripravená chatovacia aplikácia so streamovaním
-- **🌐 WebGPU Demo** (`webgpu-demo/`): AI inferencia v prehliadači s hardvérovou akceleráciou
+- **🚀 Chatovacia aplikácia Chainlit** (`app.py`): Produkčne pripravená chatovacia aplikácia so streamovaním
+- **🌐 Ukážka WebGPU** (`webgpu-demo/`): Odvodzovanie pomocou AI v prehliadači s hardvérovou akceleráciou
 - **🎨 Integrácia Open WebUI** (`open-webui-guide.md`): Profesionálne rozhranie podobné ChatGPT
-- **📚 Edukačný notebook** (`chainlit_app.ipynb`): Interaktívne vzdelávacie materiály
+- **📚 Vzdelávací zápisník** (`chainlit_app.ipynb`): Interaktívne vzdelávacie materiály
 
-## Rýchly štart
+## Rýchly začiatok
 
-### 1. Chainlit Chat Application
+### 1. Chatovacia aplikácia Chainlit
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -26,7 +26,7 @@ chainlit run samples\04\app.py -w --port 8080
 
 Otvára sa na: `http://localhost:8080`
 
-### 2. WebGPU Browser Demo
+### 2. Ukážka WebGPU v prehliadači
 
 ```cmd
 # Navigate to WebGPU demo
@@ -43,7 +43,7 @@ Otvára sa na: `http://localhost:5173`
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -52,36 +52,37 @@ Otvára sa na: `http://localhost:3000`
 
 ## Architektonické vzory
 
-### Matrica rozhodovania medzi lokálnym a cloudovým riešením
+### Rozhodovacia matica: lokálne alebo cloudové riešenie
 
 | Scenár | Odporúčanie | Dôvod |
-|--------|-------------|-------|
-| **Citlivé údaje** | 🏠 Lokálne (Foundry) | Dáta nikdy neopustia zariadenie |
+|----------|----------------|--------|
+| **Údaje citlivé z hľadiska ochrany súkromia** | 🏠 Lokálne (Foundry) | Údaje nikdy neopustia zariadenie |
 | **Komplexné uvažovanie** | ☁️ Cloud (Azure OpenAI) | Prístup k väčším modelom |
-| **Chat v reálnom čase** | 🏠 Lokálne (Foundry) | Nižšia latencia, rýchlejšie odpovede |
-| **Analýza dokumentov** | 🔄 Hybrid | Lokálne na extrakciu, cloud na analýzu |
+| **Chat v reálnom čase** | 🏠 Lokálne (Foundry) | Nižšia latencia a rýchlejšie odpovede |
+| **Analýza dokumentov** | 🔄 Hybridne | Lokálne na extrakciu, cloud na analýzu |
 | **Generovanie kódu** | 🏠 Lokálne (Foundry) | Ochrana súkromia + špecializované modely |
-| **Výskumné úlohy** | ☁️ Cloud (Azure OpenAI) | Potrebná široká databáza znalostí |
+| **Výskumné úlohy** | ☁️ Cloud (Azure OpenAI) | Vyžaduje sa rozsiahla znalostná báza |
 
 ### Porovnanie technológií
 
-| Technológia | Použitie | Výhody | Nevýhody |
-|-------------|----------|--------|----------|
-| **Chainlit** | Python vývojári, rýchle prototypovanie | Jednoduché nastavenie, podpora streamovania | Len pre Python |
-| **WebGPU** | Maximálne súkromie, offline scenáre | Nativné prehliadačové, bez potreby servera | Obmedzená veľkosť modelu |
-| **Open WebUI** | Produkčné nasadenie, tímy | Profesionálne UI, správa používateľov | Vyžaduje Docker |
+| Technológia | Prípad použitia | Výhody | Nevýhody |
+|------------|----------|------|------|
+| **Chainlit** | Vývojári v jazyku Python, rýchle prototypovanie | Jednoduché nastavenie, podpora streamovania | Iba Python |
+| **WebGPU** | Maximálne súkromie, scenáre bez pripojenia | Natívne v prehliadači, server nie je potrebný | Obmedzená veľkosť modelu |
+| **Open WebUI** | Produkčné nasadenie, tímy | Profesionálne používateľské rozhranie, správa používateľov | Vyžaduje Docker |
 
 ## Predpoklady
 
 - **Foundry Local**: Nainštalované a spustené ([Stiahnuť](https://aka.ms/foundry-local-installer))
-- **Python**: Verzia 3.10+ s virtuálnym prostredím
-- **Model**: Aspoň jeden načítaný (`foundry model run phi-4-mini`)
-- **Prehliadač**: Chrome/Edge s podporou WebGPU pre demo
+- **Python**: 3.11 až 3.13 s virtuálnym prostredím
+- **Chainlit**: 2.12.0, nainštalovaný z `Module08/requirements.txt`
+- **Model**: Kompatibilný lokálny model, napríklad `qwen3-0.6b`
+- **Prehliadač**: Chrome/Edge s podporou WebGPU pre ukážky
 - **Docker**: Pre Open WebUI (voliteľné)
 
 ## Inštalácia a nastavenie
 
-### 1. Nastavenie Python prostredia
+### 1. Nastavenie prostredia Python
 
 ```cmd
 # Navigate to Module08 directory
@@ -102,27 +103,27 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Ukážkové aplikácie
 
-### Chainlit Chat Application
+### Chatovacia aplikácia Chainlit
 
 **Funkcie:**
-- 🚀 **Streamovanie v reálnom čase**: Tokeny sa zobrazujú počas ich generovania
-- 🛡️ **Robustné spracovanie chýb**: Plynulé zotavenie pri problémoch
-- 🎨 **Moderné UI**: Profesionálne chatovacie rozhranie pripravené na použitie
+- 🚀 **Streamovanie v reálnom čase**: Tokeny sa zobrazujú počas generovania
+- 🛡️ **Robustné spracovanie chýb**: Plynulé zníženie funkčnosti a obnova
+- 🎨 **Moderné používateľské rozhranie**: Profesionálne chatovacie rozhranie pripravené na okamžité použitie
 - 🔧 **Flexibilná konfigurácia**: Premenné prostredia a automatická detekcia
-- 📱 **Responzívny dizajn**: Funguje na desktopoch aj mobilných zariadeniach
+- 📱 **Responzívny dizajn**: Funguje na stolových počítačoch aj mobilných zariadeniach
 
-**Rýchly štart:**
+**Rýchly začiatok:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,19 +133,19 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU Browser Demo
+### Ukážka WebGPU v prehliadači
 
 **Funkcie:**
-- 🌐 **AI nativné pre prehliadač**: Nepotrebuje server, beží priamo v prehliadači
+- 🌐 **Natívna AI v prehliadači**: Server nie je potrebný, všetko beží v prehliadači
 - ⚡ **Akcelerácia WebGPU**: Hardvérová akcelerácia, ak je dostupná
-- 🔒 **Maximálne súkromie**: Dáta nikdy neopustia vaše zariadenie
-- 🎯 **Bez inštalácie**: Funguje v akomkoľvek kompatibilnom prehliadači
-- 🔄 **Plynulý prechod**: Automaticky prejde na CPU, ak WebGPU nie je dostupné
+- 🔒 **Maximálne súkromie**: Žiadne údaje nikdy neopustia vaše zariadenie
+- 🎯 **Bez inštalácie**: Funguje v každom kompatibilnom prehliadači
+- 🔄 **Plynulé prepnutie**: Ak WebGPU nie je dostupné, použije sa procesor
 
 **Spustenie:**
 ```cmd
@@ -156,44 +157,44 @@ python -m http.server 5173
 ### Integrácia Open WebUI
 
 **Funkcie:**
-- 🎨 **Rozhranie podobné ChatGPT**: Profesionálne, známe UI
-- 👥 **Podpora viacerých používateľov**: Účty používateľov a história konverzácií
+- 🎨 **Rozhranie podobné ChatGPT**: Profesionálne a známe používateľské rozhranie
+- 👥 **Podpora viacerých používateľov**: Používateľské účty a história konverzácií
 - 📁 **Spracovanie súborov**: Nahrávanie a analýza dokumentov
 - 🔄 **Prepínanie modelov**: Jednoduché prepínanie medzi rôznymi modelmi
-- 🐳 **Nasadenie pomocou Dockeru**: Produkčne pripravené kontajnerové nastavenie
+- 🐳 **Nasadenie pomocou Docker**: Kontajnerizované nastavenie pripravené na produkčné použitie
 
 **Rýchle nastavenie:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Referencia konfigurácie
+## Referenčné informácie o konfigurácii
 
 ### Premenné prostredia
 
 | Premenná | Popis | Predvolená hodnota | Príklad |
-|----------|-------|--------------------|---------|
-| `MODEL` | Alias modelu na použitie | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Endpoint Foundry Local | Automaticky detekovaný | `http://localhost:51211` |
-| `API_KEY` | API kľúč (voliteľný pre lokálne) | `""` | `your-api-key` |
+|----------|-------------|---------|----------|
+| `MODEL` | Alias modelu, ktorý sa má použiť | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Koncový bod Foundry Local | Zistí sa automaticky | `http://localhost:<port>` |
+| `API_KEY` | Kľúč API (pre lokálne použitie voliteľný) | `""` | `your-api-key` |
 
 ## Riešenie problémov
 
 ### Bežné problémy
 
-**Chainlit aplikácia:**
+**Aplikácia Chainlit:**
 
 1. **Služba nie je dostupná:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
 2. **Konflikty portov:**
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Problémy s Python prostredím:**
+3. **Problémy s prostredím Python:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -215,22 +216,22 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**WebGPU demo:**
+**Ukážka WebGPU:**
 
 1. **WebGPU nie je podporované:**
-   - Aktualizujte na Chrome/Edge 113+
-   - Aktivujte WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+   - Aktualizujte na Chrome/alebo Edge 113+
+   - Povoľte WebGPU: `chrome://flags/#enable-unsafe-webgpu`
    - Skontrolujte stav GPU: `chrome://gpu`
-   - Demo automaticky prejde na CPU
+   - Ukážka sa automaticky prepne na procesor
 
-2. **Chyby pri načítaní modelu:**
-   - Skontrolujte internetové pripojenie na stiahnutie modelu
-   - Skontrolujte konzolu prehliadača na chyby CORS
-   - Overte, že používate HTTP (nie file://)
+2. **Chyby pri načítavaní modelu:**
+   - Na stiahnutie modelu sa uistite, že máte internetové pripojenie
+   - Skontrolujte chyby CORS v konzole prehliadača
+   - Overte, že obsah poskytujete cez HTTP (nie cez file:////)
 
 **Open WebUI:**
 
-1. **Odmietnuté pripojenie:**
+1. **Pripojenie odmietnuté:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -245,20 +246,20 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Modely sa nezobrazujú:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Kontrolný zoznam validácie
+### Kontrolný zoznam overenia
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -276,26 +277,26 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 ### Optimalizácia výkonu
 
 **Chainlit:**
-- Používajte streamovanie pre lepší vnímaný výkon
-- Implementujte pooling pripojení pre vysokú súbežnosť
-- Cache odpovede modelu pre opakované dotazy
-- Monitorujte pamäť pri veľkých históriách konverzácií
+- Na dosiahnutie lepšie vnímaného výkonu používajte streamovanie
+- Pri vysokej súbežnosti implementujte združovanie pripojení
+- Odpovede modelu na opakované požiadavky ukladajte do vyrovnávacej pamäte
+- Pri dlhých históriách konverzácií sledujte využitie pamäte
 
 **WebGPU:**
-- Používajte WebGPU pre maximálne súkromie a rýchlosť
-- Implementujte kvantizáciu modelu pre menšie modely
-- Používajte Web Workers na spracovanie na pozadí
-- Cache skompilované modely v úložisku prehliadača
+- Na dosiahnutie maximálneho súkromia a rýchlosti používajte WebGPU
+- Pri menších modeloch implementujte kvantizáciu modelu
+- Na spracovanie na pozadí používajte Web Workers
+- Kompilované modely ukladajte do vyrovnávacej pamäte prehliadača
 
 **Open WebUI:**
-- Používajte perzistentné objemy pre históriu konverzácií
-- Konfigurujte limity zdrojov pre Docker kontajner
-- Implementujte stratégie zálohovania pre údaje používateľov
-- Nastavte reverzný proxy server pre SSL termináciu
+- Na uchovávanie histórie konverzácií používajte trvalé zväzky
+- Nastavte limity zdrojov pre kontajner Docker
+- Implementujte stratégie zálohovania používateľských údajov
+- Nastavte reverzný proxy server na ukončenie SSL
 
 ### Vzory integrácie
 
-**Hybridné lokálne/cloudové riešenie:**
+**Hybridné lokálne riešenie/cloudové riešenie:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Multimodálna pipeline:**
+**Multimodálny kanál spracovania:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -326,40 +327,42 @@ async def analyze_document(file_path: str):
 
 ## Produkčné nasadenie
 
-### Bezpečnostné úvahy
+### Bezpečnostné aspekty
 
-- **API kľúče**: Používajte premenné prostredia, nikdy ich nezapisujte priamo
-- **Sieť**: Používajte HTTPS v produkcii, zvážte VPN pre prístup tímu
-- **Kontrola prístupu**: Implementujte autentifikáciu pre Open WebUI
-- **Ochrana údajov**: Auditujte, ktoré údaje zostávajú lokálne a ktoré idú do cloudu
-- **Aktualizácie**: Udržujte Foundry Local a kontajnery aktualizované
+- **Kľúče API**: Používajte premenné prostredia, nikdy ich nezapisujte priamo do kódu
+- **Sieť**: V produkčnom prostredí používajte HTTPS; pre tímový prístup zvážte VPN
+- **Riadenie prístupu**: Implementujte overovanie totožnosti pre Open WebUI
+- **Ochrana súkromia údajov**: Skontrolujte, ktoré údaje zostávajú lokálne a ktoré sa odosielajú do cloudu
+- **Aktualizácie**: Udržiavajte Foundry Local a kontajnery aktualizované
 
 ### Monitorovanie a údržba
 
-- **Kontroly stavu**: Implementujte monitorovanie endpointov
-- **Logovanie**: Centralizujte logy zo všetkých komponentov
-- **Metriky**: Sledujte časy odozvy, chybovosť, využitie zdrojov
-- **Zálohovanie**: Pravidelné zálohovanie údajov z konverzácií a konfigurácií
+- **Kontroly stavu**: Implementujte monitorovanie koncových bodov
+- **Zaznamenávanie**: Centralizujte protokoly zo všetkých komponentov
+- **Metriky**: Sledujte časy odozvy, mieru chýb a využitie zdrojov
+- **Zálohovanie**: Pravidelne zálohujte údaje konverzácií a konfigurácie
 
 ## Referencie a zdroje
 
 ### Dokumentácia
-- [Chainlit Dokumentácia](https://docs.chainlit.io/) - Kompletný sprievodca frameworkom
-- [Foundry Local Dokumentácia](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Oficiálne Microsoft dokumenty
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - Integrácia WebGPU
-- [Open WebUI Dokumentácia](https://docs.openwebui.com/) - Pokročilá konfigurácia
+- [Dokumentácia Chainlit](https://docs.chainlit.io/) – Kompletná príručka k frameworku
+- [Dokumentácia Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) – Oficiálna dokumentácia Microsoftu
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) – Integrácia WebGPU
+- [Dokumentácia Open WebUI](https://docs.openwebui.com/) – Pokročilá konfigurácia
 
 ### Ukážkové súbory
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Produkčná Chainlit aplikácia
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Edukačný notebook
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - AI inferencia v prehliadači
-- [`open-webui-guide.md`](./open-webui-guide.md) - Kompletné nastavenie Open WebUI
+- [`app.py`](../../../../../Module08/samples/04/app.py) – Produkčná aplikácia Chainlit
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) – Vzdelávací zápisník
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) – Odvodzovanie pomocou AI v prehliadači
+- [`open-webui-guide.md`](./open-webui-guide.md) – Kompletné nastavenie Open WebUI
 
 ### Súvisiace ukážky
-- [Dokumentácia Session 4](../../04.CuttingEdgeModels.md) - Kompletný sprievodca session
-- [Foundry Local Samples](https://github.com/microsoft/foundry-local/tree/main/samples) - Oficiálne ukážky
+- [Dokumentácia k relácii 4](../../04.CuttingEdgeModels.md) – Kompletná príručka k relácii
+- [Ukážky Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) – Oficiálne ukážky
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

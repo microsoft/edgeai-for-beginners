@@ -1,12 +1,12 @@
-# মাল্টি-এজেন্ট অর্কেস্ট্রেশন সিস্টেম - ফাউন্ড্রি লোকাল
+# মাল্টি-এজেন্ট অর্কেস্ট্রেশন সিস্টেম - Foundry Local
 
-মাইক্রোসফট ফাউন্ড্রি লোকাল দ্বারা চালিত একটি উন্নত মাল্টি-এজেন্ট সিস্টেম যা বুদ্ধিমান এজেন্ট সমন্বয়, বিশেষায়িত কাজের প্রতিনিধিত্ব এবং সহযোগিতামূলক সমস্যা সমাধানের প্যাটার্ন প্রদর্শন করে।
+Microsoft Foundry Local দ্বারা চালিত একটি উন্নত মাল্টি-এজেন্ট সিস্টেম, যা বুদ্ধিদীপ্ত এজেন্ট সমন্বয়, বিশেষায়িত কাজ বণ্টন এবং সহযোগিতামূলক সমস্যা সমাধানের ধরন প্রদর্শন করে।
 
 ## সংক্ষিপ্ত বিবরণ
 
-এই নমুনাটি দেখায় কীভাবে ফাউন্ড্রি লোকাল ব্যবহার করে উন্নত এআই এজেন্ট সিস্টেম তৈরি করা যায়, মাইক্রোসফটের অফিসিয়াল প্যাটার্নগুলি কার্যকলাপ কলিং, এজেন্ট অর্কেস্ট্রেশন এবং সহযোগিতামূলক এআই ওয়ার্কফ্লো বাস্তবায়নের জন্য।
+এই নমুনায় Foundry Local ব্যবহার করে কীভাবে অত্যাধুনিক AI এজেন্ট সিস্টেম তৈরি করতে হয়, তা দেখানো হয়েছে। এতে ফাংশন কলিং, এজেন্ট অর্কেস্ট্রেশন এবং সহযোগিতামূলক AI কর্মপ্রবাহের জন্য Microsoft-এর আনুষ্ঠানিক পদ্ধতিগুলো বাস্তবায়ন করা হয়েছে।
 
-## স্থাপত্য
+## আর্কিটেকচার
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -31,62 +31,59 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## প্রধান বৈশিষ্ট্য
+## মূল বৈশিষ্ট্য
 
-### 🤖 **বুদ্ধিমান এজেন্ট সমন্বয়**
-- গতিশীল কাজ বিশ্লেষণ এবং এজেন্ট নির্বাচন
-- স্বয়ংক্রিয় কাজের বিতরণ
-- ফলাফল সংগ্রহ এবং সংশ্লেষণ
-- এজেন্টগুলির মধ্যে যোগাযোগ প্রোটোকল
+### 🤖 **বুদ্ধিদীপ্ত এজেন্ট সমন্বয়**
+- গতিশীল কাজ বিশ্লেষণ ও এজেন্ট নির্বাচন
+- স্বয়ংক্রিয় কাজের চাপ বণ্টন
+- ফলাফল একত্রিতকরণ ও সমন্বয়
+- এজেন্টগুলোর মধ্যে যোগাযোগের প্রোটোকল
 
-### 🔧 **বিশেষায়িত এজেন্ট প্রকার**
-- **কোড বিশেষজ্ঞ**: প্রোগ্রামিং, ডিবাগিং, কোড রিভিউ
-- **ডেটা বিশ্লেষক**: ডেটা প্রক্রিয়াকরণ, ভিজ্যুয়ালাইজেশন, অন্তর্দৃষ্টি
-- **গবেষণা সহকারী**: তথ্য সংগ্রহ, সারসংক্ষেপ
-- **লেখা বিশেষজ্ঞ**: বিষয়বস্তু তৈরি, সম্পাদনা, ডকুমেন্টেশন
+### 🔧 **বিশেষায়িত এজেন্টের ধরন**
+- **কোড বিশেষজ্ঞ**: প্রোগ্রামিং, ডিবাগিং, কোড পর্যালোচনা
+- **ডেটা বিশ্লেষক**: ডেটা প্রক্রিয়াকরণ, দৃশ্যায়ন, অন্তর্দৃষ্টি
+- **গবেষণা সহকারী**: তথ্য সংগ্রহ, সারসংক্ষেপ তৈরি
+- **লেখালেখি বিশেষজ্ঞ**: বিষয়বস্তু তৈরি, সম্পাদনা, নথিপত্র
 - **সমস্যা সমাধানকারী**: জটিল যুক্তি, সিদ্ধান্ত গ্রহণ
 
-### ⚡ **উন্নত কার্যকলাপ কলিং**
-- মাইক্রোসফট ফাউন্ড্রি লোকাল কার্যকলাপ কলিং প্যাটার্ন
+### ⚡ **উন্নত ফাংশন কলিং**
+- Microsoft Foundry Local-এর ফাংশন কলিং পদ্ধতি
 - টাইপ-নিরাপদ টুল সংজ্ঞা
 - স্বয়ংক্রিয় প্যারামিটার যাচাইকরণ
-- ত্রুটি পরিচালনা এবং পুনরুদ্ধার
-- টুল চেইনিং এবং সংমিশ্রণ
+- ত্রুটি সামলানো ও পুনরুদ্ধার
+- টুল চেইনিং ও সমন্বয়
 
 ### 🎯 **স্মার্ট কাজ রাউটিং**
-- উদ্দেশ্য শ্রেণীবিভাগ এবং বিশ্লেষণ
-- এজেন্ট সক্ষমতা মিলানো
-- লোড ব্যালেন্সিং এবং অপ্টিমাইজেশন
-- ব্যাকআপ এবং পুনরাবৃত্তি পরিচালনা
+- উদ্দেশ্য শ্রেণিবিন্যাস ও বিশ্লেষণ
+- এজেন্টের সক্ষমতার সঙ্গে কাজ মেলানো
+- লোড ব্যালান্সিং ও অপ্টিমাইজেশন
+- বিকল্প ব্যবস্থা ও অপ্রয়োজনীয়তা সামলানো
 
-## প্রয়োজনীয়তা
+## পূর্বশর্ত
 
-### সিস্টেমের প্রয়োজনীয়তা
-- **পাইথন**: ৩.৯+ asyncio সমর্থন সহ
-- **মেমরি**: একাধিক এজেন্টের জন্য ১৬ জিবি+ সুপারিশকৃত
-- **স্টোরেজ**: একাধিক মডেলের জন্য ১৫ জিবি+
-- **সিপিইউ/জিপিইউ**: মাল্টি-কোর প্রসেসর, জিপিইউ সুপারিশকৃত
+### সিস্টেমের আবশ্যকতা
+- **Python**: asyncio সমর্থনসহ 3.11–3.13
+- **মেমরি**: একাধিক এজেন্টের জন্য 16GB+ সুপারিশ করা হয়
+- **স্টোরেজ**: একাধিক মডেলের জন্য 15GB+
+- **CPU/GPU**: মাল্টি-কোর প্রসেসর; GPU সুপারিশ করা হয়
 
-### নির্ভরশীলতা
+### নির্ভরতা
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### ফাউন্ড্রি লোকাল সেটআপ
+### Foundry Local সেটআপ
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## দ্রুত শুরু
 
-### ১. মৌলিক মাল্টি-এজেন্ট ওয়ার্কফ্লো
+### ১. প্রাথমিক মাল্টি-এজেন্ট কর্মপ্রবাহ
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### ৩. কার্যকলাপ কলিং ইন্টিগ্রেশন
+### ৩. ফাংশন কলিং ইন্টিগ্রেশন
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,7 +205,7 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## এজেন্ট প্রকারের গভীর বিশ্লেষণ
+## এজেন্টের ধরন সম্পর্কে বিস্তারিত
 
 ### ১. কোড বিশেষজ্ঞ এজেন্ট
 ```python
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## অর্কেস্ট্রেশন প্যাটার্ন
+## অর্কেস্ট্রেশন পদ্ধতি
 
-### ১. ক্রমাগত ওয়ার্কফ্লো
+### ১. ক্রমিক কর্মপ্রবাহ
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### ২. সমান্তরাল কার্যকরী
+### ২. সমান্তরাল সম্পাদন
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## কার্যকলাপ কলিং ইন্টিগ্রেশন
+## ফাংশন কলিং ইন্টিগ্রেশন
 
-### মাইক্রোসফট ফাউন্ড্রি লোকাল প্যাটার্ন
+### Microsoft Foundry Local-এর পদ্ধতি
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## উন্নত সমন্বয় বৈশিষ্ট্য
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### ২. ফলাফল সংশ্লেষণ
+### ২. ফলাফল সমন্বয়
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -424,20 +433,20 @@ class QualityController:
 
 ## কর্মক্ষমতা অপ্টিমাইজেশন
 
-### ১. মডেল লোড ব্যালেন্সিং
+### ১. মডেল লোড ব্যালান্সিং
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### ২. ক্যাশিং এবং মেমরি
+### ২. ক্যাশিং ও মেমরি
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### ৩. একযোগে কার্যকরী
+### ৩. সমসাময়িক সম্পাদন
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## ব্যবহার উদাহরণ
+## ব্যবহারের উদাহরণ
 
-### উদাহরণ ১: সফটওয়্যার ডেভেলপমেন্ট ওয়ার্কফ্লো
+### উদাহরণ ১: সফটওয়্যার উন্নয়ন কর্মপ্রবাহ
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### উদাহরণ ২: গবেষণা এবং বিশ্লেষণ
+### উদাহরণ ২: গবেষণা ও বিশ্লেষণ
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### উদাহরণ ৩: সমস্যা সমাধানের সেশন
+### উদাহরণ ৩: সমস্যা সমাধানের অধিবেশন
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## কনফিগারেশন এবং কাস্টমাইজেশন
+## কনফিগারেশন ও কাস্টমাইজেশন
 
 ### এজেন্ট কনফিগারেশন
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### ওয়ার্কফ্লো কাস্টমাইজেশন
+### কর্মপ্রবাহ কাস্টমাইজেশন
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## পর্যবেক্ষণ এবং বিশ্লেষণ
+## পর্যবেক্ষণ ও অ্যানালিটিক্স
 
 ### কর্মক্ষমতা ট্র্যাকিং
 ```python
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### গুণমান মেট্রিক্স
+### গুণমানের মেট্রিক
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## শেখার ফলাফল
 
-এই নমুনাটি সম্পন্ন করার পরে আপনি বুঝতে পারবেন:
+এই নমুনাটি সম্পন্ন করার পর, আপনি বুঝতে পারবেন:
 
-১. **মাল্টি-এজেন্ট সিস্টেম স্থাপত্য**
-   - এজেন্ট সমন্বয় প্যাটার্ন
-   - কাজ বিতরণ কৌশল
-   - ফলাফল সংশ্লেষণ কৌশল
-   - এজেন্টগুলির মধ্যে প্রসঙ্গ ব্যবস্থাপনা
+1. **মাল্টি-এজেন্ট সিস্টেম আর্কিটেকচার**
+   - এজেন্ট সমন্বয়ের পদ্ধতি
+   - কাজ বণ্টনের কৌশল
+   - ফলাফল সমন্বয়ের কৌশল
+   - এজেন্টগুলোর মধ্যে প্রসঙ্গ ব্যবস্থাপনা
 
-২. **মাইক্রোসফট ফাউন্ড্রি লোকাল ইন্টিগ্রেশন**
-   - কার্যকলাপ কলিং বাস্তবায়ন
-   - টুল ইন্টিগ্রেশন প্যাটার্ন
-   - মাল্টি-মডেল অর্কেস্ট্রেশন
+2. **Microsoft Foundry Local ইন্টিগ্রেশন**
+   - ফাংশন কলিং বাস্তবায়ন
+   - টুল ইন্টিগ্রেশনের পদ্ধতি
+   - একাধিক মডেলের অর্কেস্ট্রেশন
    - কর্মক্ষমতা অপ্টিমাইজেশন
 
-৩. **উন্নত এআই অর্কেস্ট্রেশন**
-   - ওয়ার্কফ্লো ডিজাইন এবং কার্যকরী
-   - গুণমান নিশ্চিতকরণ প্রক্রিয়া
-   - ত্রুটি পরিচালনা এবং পুনরুদ্ধার
-   - স্কেলযোগ্যতা বিবেচনা
+3. **উন্নত AI অর্কেস্ট্রেশন**
+   - কর্মপ্রবাহের নকশা ও সম্পাদন
+   - গুণমান নিশ্চিতকরণ ব্যবস্থা
+   - ত্রুটি সামলানো ও পুনরুদ্ধার
+   - স্কেলযোগ্যতা-সংক্রান্ত বিবেচনা
 
-৪. **প্রোডাকশন সিস্টেম ডিজাইন**
-   - পর্যবেক্ষণ এবং বিশ্লেষণ
+4. **প্রোডাকশন সিস্টেমের নকশা**
+   - পর্যবেক্ষণ ও অ্যানালিটিক্স
    - কনফিগারেশন ব্যবস্থাপনা
-   - নিরাপত্তা সেরা অনুশীলন
+   - নিরাপত্তার সেরা অনুশীলন
    - কর্মক্ষমতা টিউনিং
 
 ## পরবর্তী পদক্ষেপ
 
-- **নমুনা ১০**: ফাউন্ড্রি লোকাল টুলস ইন্টিগ্রেশন হিসাবে
+- **নমুনা 10**: টুল ইন্টিগ্রেশন হিসেবে Foundry Local
 - **উন্নত বিষয়**: কাস্টম এজেন্ট উন্নয়ন
 - **স্কেলিং**: বিতরণকৃত এজেন্ট সিস্টেম
-- **ইন্টিগ্রেশন**: এন্টারপ্রাইজ ওয়ার্কফ্লো ইন্টিগ্রেশন
+- **ইন্টিগ্রেশন**: এন্টারপ্রাইজ কর্মপ্রবাহ ইন্টিগ্রেশন
 
 ## অবদান
 
-অবদান নির্দেশনার জন্য প্রধান রিপোজিটরি নির্দেশিকা দেখুন।
+অবদান রাখার নির্দেশনার জন্য মূল রিপোজিটরির নির্দেশিকা দেখুন।
 
 ## লাইসেন্স
 
-এই নমুনাটি মাইক্রোসফট ফাউন্ড্রি লোকাল প্রকল্পের মতো একই লাইসেন্স অনুসরণ করে।
+এই নমুনাটি Microsoft Foundry Local প্রকল্পের একই লাইসেন্স অনুসরণ করে।
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

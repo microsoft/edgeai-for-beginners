@@ -1,21 +1,25 @@
-# Primjer 02: Integracija OpenAI SDK-a
+# Primjer 02: Integracija s OpenAI SDK-om
 
-Prikazuje naprednu integraciju s OpenAI Python SDK-om, podržavajući i Microsoft Foundry Local i Azure OpenAI uz streaming odgovore i pravilno rukovanje greškama.
+Prikazuje naprednu integraciju s OpenAI Python SDK-om, uz podršku za Microsoft Foundry Local i Azure OpenAI, strujanje odgovora i pravilno rukovanje pogreškama.
 
 ## Pregled
 
 Ovaj primjer prikazuje:
 - Jednostavno prebacivanje između Foundry Local i Azure OpenAI
-- Streaming chat odgovora za bolje korisničko iskustvo
-- Pravilnu upotrebu FoundryLocalManager SDK-a
-- Robusne mehanizme za rukovanje greškama i rezervne opcije
-- Kodne obrasce spremne za produkciju
+- Strujanje dovršetaka razgovora za bolje korisničko iskustvo
+- Pravilnu upotrebu SDK-a FoundryLocalManager
+- Robusno rukovanje pogreškama i mehanizme za zamjenski način rada
+- Obrasce koda spremne za produkciju
+
+Putanja za Azure oblak koristi GA API Microsoft Foundry Models v1. Postavite
+krajnju točku resursa bez putanje; primjer dodaje `/openai/v1/` i ne
+zahtijeva `api-version` postavku.
 
 ## Preduvjeti
 
-- **Foundry Local**: Instaliran i pokrenut (za lokalnu inferenciju)
-- **Python**: Verzija 3.8 ili novija s OpenAI SDK-om
-- **Azure OpenAI**: Valjani endpoint i API ključ (za inferenciju u oblaku)
+- **Foundry Local**: Instaliran (SDK učitava odabrani model i može pokrenuti neobaveznu HTTP uslugu)
+- **Python**: 3.11–3.13 sa zajedničkim zahtjevima za Module08 i OpenAI SDK-om
+- **Azure OpenAI**: Valjana krajnja točka i API ključ (za zaključivanje u oblaku)
 
 ## Instalacija
 
@@ -31,28 +35,22 @@ Ovaj primjer prikazuje:
    pip install -r requirements.txt
    ```
 
-3. **Pokrenite Foundry Local (za lokalni način rada):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Odaberite lokalni model (neobavezno):** postavite `MODEL` na pseudonim iz kataloga; zadana je vrijednost `qwen3-0.6b`.
 
-## Scenariji korištenja
+Primjer strujanja prikazuje upozorenje kada model ne vrati vidljiv tekst ili dosegne svoje
+ograničenje izlaza. Uspješan HTTP odgovor ne znači uvijek da je odgovor potpun.
+Uz zadani model Foundry Local Qwen3, brzi početak dodaje dokumentirani
+`/no_think` prekidač i koristi najmanje 512 izlaznih tokena kako bi kratka demonstracija imala dovoljno prostora
+za vidljiv tekst. Ostali pružatelji usluga i pseudonimi modela zadržavaju postojeće postavke.
+
+## Scenariji upotrebe
 
 ### Foundry Local (Zadano)
 
-**Opcija 1: Korištenje FoundryLocalManager-a (Preporučeno)**
+**1. mogućnost: upotreba FoundryLocalManager (Preporučeno)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**Opcija 2: Ručna konfiguracija**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,40 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
 ## Arhitektura koda
 
-### Klijentski tvornički obrazac
+### Obrazac tvorničke funkcije
 
-Primjer koristi tvornički obrazac za kreiranje odgovarajućih klijenata:
+Primjer koristi obrazac tvorničke funkcije za izradu odgovarajućih klijenata:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
-### Streaming odgovori
+### Odgovori u strujanju
 
-Primjer prikazuje streaming za generiranje odgovora u stvarnom vremenu:
+Primjer prikazuje strujanje za generiranje odgovora u stvarnom vremenu:
 
 ```python
 stream = client.chat.completions.create(
@@ -113,20 +114,17 @@ for chunk in stream:
 
 ### Konfiguracija Foundry Local
 
-| Varijabla | Opis | Zadano | Obavezno |
-|-----------|------|--------|----------|
-| `MODEL` | Alias modela koji se koristi | `phi-4-mini` | Ne |
-| `BASE_URL` | Endpoint Foundry Local | `http://localhost:8000` | Ne |
-| `API_KEY` | API ključ (opcionalno za lokalno) | `""` | Ne |
+| Varijabla | Opis | Zadana vrijednost | Obavezno |
+|----------|-------------|---------|----------|
+| `MODEL` | Pseudonim za Foundry Local ili naziv implementacije za Azure | `qwen3-0.6b` | Ne |
 
 ### Konfiguracija Azure OpenAI
 
-| Varijabla | Opis | Zadano | Obavezno |
-|-----------|------|--------|----------|
-| `AZURE_OPENAI_ENDPOINT` | Endpoint resursa Azure OpenAI | - | Da |
+| Varijabla | Opis | Zadana vrijednost | Obavezno |
+|----------|-------------|---------|----------|
+| `AZURE_OPENAI_ENDPOINT` | Krajnja točka resursa Azure OpenAI | - | Da |
 | `AZURE_OPENAI_API_KEY` | API ključ za Azure OpenAI | - | Da |
-| `AZURE_OPENAI_API_VERSION` | Verzija API-ja | `2024-08-01-preview` | Ne |
-| `MODEL` | Naziv implementacije na Azureu | `your-deployment-name` | Da |
+| `MODEL` | Naziv implementacije za Azure | `your-deployment-name` | Da |
 
 ## Napredne značajke
 
@@ -134,43 +132,42 @@ for chunk in stream:
 
 Primjer automatski otkriva odgovarajuću uslugu na temelju varijabli okruženja:
 
-1. **Azure način rada**: Ako su postavljeni `AZURE_OPENAI_ENDPOINT` i `AZURE_OPENAI_API_KEY`
-2. **Foundry SDK način rada**: Ako je Foundry Local SDK dostupan
-3. **Ručni način rada**: Rezervna opcija za ručnu konfiguraciju
+1. **Način rada Azure**: Ako su `AZURE_OPENAI_ENDPOINT` i `AZURE_OPENAI_API_KEY` postavljeni
+2. **Foundry Local**: Koristi se po zadanim postavkama ako vjerodajnice za Azure nisu konfigurirane
 
-### Rukovanje greškama
+### Rukovanje pogreškama
 
-- Graciozan prelazak s SDK-a na ručnu konfiguraciju
-- Jasne poruke o greškama za otklanjanje problema
-- Pravilno rukovanje iznimkama za mrežne probleme
-- Validacija obaveznih varijabli okruženja
+- Jasne poruke o pogreškama radi lakšeg otklanjanja poteškoća
+- Jasne poruke o pogreškama radi lakšeg otklanjanja poteškoća
+- Pravilno rukovanje iznimkama pri mrežnim problemima
+- Provjera obaveznih varijabli okruženja
 
-## Razmatranja o performansama
+## Razmatranja performansi
 
-### Lokalno vs Oblak
+### Kompromisi između lokalnog rada i rada u oblaku
 
 **Prednosti Foundry Local:**
 - ✅ Nema troškova API-ja
-- ✅ Privatnost podataka (podaci ne napuštaju uređaj)
-- ✅ Niska latencija za podržane modele
-- ✅ Radi offline
+- ✅ Privatnost podataka (nikakvi podaci ne napuštaju uređaj)
+- ✅ Malo kašnjenje za podržane modele
+- ✅ Radi izvan mreže
 
 **Prednosti Azure OpenAI:**
 - ✅ Pristup najnovijim velikim modelima
-- ✅ Veći kapacitet obrade
-- ✅ Nema zahtjeva za lokalnim računalnim resursima
+- ✅ Veći protok
+- ✅ Nisu potrebni lokalni računalni resursi
 - ✅ SLA na razini poduzeća
 
-## Otklanjanje problema
+## Otklanjanje poteškoća
 
 ### Uobičajeni problemi
 
-1. **Upozorenje "Nije moguće koristiti Foundry SDK":**
+1. **Pogreška pri uvozu SDK-a:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Pogreške autentifikacije na Azureu:**
+2. **Pogreške pri autentifikaciji za Azure:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
@@ -179,38 +176,37 @@ Primjer automatski otkriva odgovarajuću uslugu na temelju varijabli okruženja:
 
 3. **Model nije dostupan:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-### Provjere zdravlja
+### Provjere ispravnosti
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## Sljedeći koraci
 
-- **Primjer 03**: Otkrivanje modela i benchmarking
-- **Primjer 04**: Izrada Chainlit RAG aplikacije
+- **Primjer 03**: Otkrivanje modela i usporedno testiranje
+- **Primjer 04**: Izrada RAG aplikacije u Chainlitu
 - **Primjer 05**: Orkestracija više agenata
 - **Primjer 06**: Usmjeravanje modela kao alata
 
 ## Reference
 
-- [Azure OpenAI Dokumentacija](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK Referenca](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [OpenAI Python SDK Dokumentacija](https://github.com/openai/openai-python)
-- [Vodič za streaming odgovore](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [Dokumentacija za Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Životni ciklus API-ja Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Referenca za Foundry Local SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Dokumentacija za OpenAI Python SDK](https://github.com/openai/openai-python)
+- [Vodič za dovršetke u strujanju](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

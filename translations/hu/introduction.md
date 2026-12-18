@@ -1,12 +1,12 @@
-# Bevezetés az Edge AI világába kezdőknek
+# Bevezetés az Edge AI-ba kezdőknek
 
-![Edge AI Bevezetés](../../translated_images/hu/cover.eb18d1b9605d754b.webp)
+![Bevezetés az Edge AI-ba](../../translated_images/hu/cover.eb18d1b9605d754b.webp)
 
-Üdvözlünk az **Edge Mesterséges Intelligencia** világában – egy forradalmi megközelítés, amely az MI erejét közvetlenül oda hozza, ahol az adatok keletkeznek és döntéseket kell hozni. Ez a bevezető segít megérteni, miért képviseli az Edge AI az intelligens számítástechnika jövőjét, és hogyan sajátíthatod el annak alkalmazását.
+Üdvözlünk az utadon, amelynek során megismerkedsz a **peremhálózati mesterséges intelligenciával** – egy forradalmi megközelítéssel, amely közvetlenül oda viszi az MI erejét, ahol az adatok keletkeznek, és ahol döntéseket kell hozni. Ez a bevezető megalapozza annak megértését, hogy miért jelenti az Edge AI az intelligens számítástechnika jövőjét, és hogyan sajátíthatod el a megvalósítását.
 
 ## Mi az Edge AI?
 
-Az Edge AI alapvető változást jelent a hagyományos, felhőalapú MI feldolgozástól a **helyi, eszközön történő intelligencia** irányába. Ahelyett, hogy az adatokat távoli szerverekre küldenénk, az Edge AI közvetlenül az edge eszközökön dolgozza fel az információkat – például okostelefonokon, IoT szenzorokon, ipari berendezéseken, önvezető járműveken és beágyazott rendszereken.
+Az Edge AI alapvető változást jelent a hagyományos, felhőalapú MI-feldolgozáshoz képest: **helyi, eszközön futó intelligenciát**. Ahelyett, hogy az adatokat távoli szerverekre küldené, az Edge AI közvetlenül a peremeszközökön – okostelefonokon, IoT-érzékelőkön, ipari berendezéseken, autonóm járműveken és beágyazott rendszereken – dolgozza fel az információkat.
 
 ### Az Edge AI paradigmája
 
@@ -15,196 +15,197 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Ez a paradigmaváltás megszünteti a felhőbe történő oda-vissza utazást, lehetővé téve:
-- **Azonnali válaszokat** (szubmilliszekundumos késleltetés)
-- **Fokozott adatvédelmet** (az adatok nem hagyják el az eszközt)
-- **Megbízható működést** (internetkapcsolat nélkül is működik)
-- **Csökkentett költségeket** (minimális sávszélesség- és felhőhasználat)
+Amikor egy alkalmazás felhőszolgáltatás hívása helyett helyben végez következtetést, elkerülheti a hálózati oda-vissza utat:
+- **Alacsonyabb késleltetés** ha a modell és a szükséges adatok helyben rendelkezésre állnak; a tényleges válaszidő az eszköztől és a munkaterheléstől függ
+- **Nagyobb ellenőrzés az adatok felett** mivel az alkalmazás helyben dolgozhatja fel az adatokat ahelyett, hogy felhőszolgáltatásnak küldené el őket
+- **Offline működés** ha az alkalmazás, a modell és annak függőségei nem igényelnek hálózati kapcsolatot
+- **Kevesebb adatátvitel** és potenciálisan kisebb felhőalapú számítási igény, a helyi hardver, energiafelhasználás és karbantartás költségeivel mérlegelve
 
-## Miért fontos az Edge AI most?
+## Miért fontos most az Edge AI?
 
 ### Az innováció tökéletes vihara
 
-Három technológiai trend találkozott, hogy az Edge AI ne csak lehetséges, hanem elengedhetetlen legyen:
+Három technológiai trend találkozott, amelyeknek köszönhetően az Edge AI nemcsak lehetségessé, hanem nélkülözhetetlenné is vált:
 
-1. **Hardverforradalom**: A modern chipkészletek (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) kompakt, energiahatékony csomagokban kínálnak MI-gyorsítást.
-2. **Modellek optimalizálása**: Kis nyelvi modellek (SLM-ek), mint a Phi-4, Gemma és Mistral, a nagy modellek teljesítményének 80-90%-át nyújtják a méretük 10-20%-ával.
-3. **Valós igények**: Az iparágak azonnali, privát és megbízható MI-t igényelnek, amit a felhőmegoldások nem tudnak biztosítani.
+1. **Hardverforradalom**: A modern lapkakészletek (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) most már kompakt, energiahatékony csomagokban kínálnak MI-gyorsítást
+2. **Modelloptimalizálás**: A kis nyelvi modellek (az SLM-ek) csökkenthetik a telepítés erőforrásigényét, de a minőség és az erőforrás-felhasználás a modelltől, a feladattól, a hardvertől és az optimalizálási módszertől függ
+3. **Valós igények**: Az iparágaknak azonnali, privát és megbízható MI-re van szükségük, amelyet a felhőmegoldások nem tudnak biztosítani
 
-### Kritikus üzleti hajtóerők
+### A legfontosabb üzleti hajtóerők
 
 **Adatvédelem és megfelelőség**
-- Egészségügy: A betegadatoknak helyben kell maradniuk (HIPAA megfelelőség)
-- Pénzügy: A tranzakciófeldolgozás adat-szuverenitást igényel
-- Gyártás: A szabadalmazott folyamatokat meg kell védeni a kiszivárgástól
+- Egészségügy: A betegek adatainak védelme, valamint a szervezetre és a telepítésre vonatkozó követelmények betartása
+- Pénzügy: Az adatkezelési és adatlokalizációs követelmények alkalmazása a tranzakciófeldolgozás során
+- Gyártás: Az üzemi és tulajdonosi adatok védelme az illetéktelen hozzáféréstől
 
 **Teljesítménykövetelmények**
-- Önjáró járművek: Életbevágó döntések milliszekundumok alatt
-- Ipari automatizálás: Valós idejű minőségellenőrzés és biztonsági felügyelet
-- Játékok és AR/VR: Magával ragadó élmények, amelyek nulla érzékelhető késleltetést igényelnek
+- Autonóm járművek: Kritikus, életbevágó döntések ezredmásodpercek alatt
+- Ipari automatizálás: Valós idejű minőség-ellenőrzés és biztonsági felügyelet
+- Játék és AR/VR: A magával ragadó élményekhez észlelhetetlen késleltetés szükséges
 
 **Gazdasági hatékonyság**
-- Telekommunikáció: Milliónyi IoT szenzor adatainak helyi feldolgozása
-- Kiskereskedelem: Bolti elemzések hatalmas sávszélességi költségek nélkül
-- Okos városok: Elosztott intelligencia több ezer eszközön
+- Távközlés: IoT-érzékelők milliónyi adatának helyi feldolgozása
+- Kiskereskedelem: Bolti elemzés hatalmas sávszélességköltségek nélkül
+- Okosvárosok: Elosztott intelligencia több ezer eszközön
 
 ## Az Edge AI által átalakított iparágak
 
 ### 🏭 **Gyártás és Ipar 4.0**
-- **Prediktív karbantartás**: Az ipari berendezéseken futó MI modellek előre jelzik a meghibásodásokat
-- **Minőségellenőrzés**: Valós idejű hibafelismerés a gyártósorokon
-- **Biztonsági felügyelet**: Azonnali veszélyfelismerés és reagálás
-- **Ellátási lánc**: Intelligens készletkezelés minden csomóponton
+- **Prediktív karbantartás**: Az ipari berendezéseken futó MI-modellek előre jelzik a meghibásodásokat
+- **Minőség-ellenőrzés**: Valós idejű hibafelismerés a gyártósorokon
+- **Biztonsági felügyelet**: A veszélyek azonnali észlelése és kezelése
+- **Ellátási lánc**: Intelligens készletgazdálkodás minden csomópontban
 
-**Valós hatás**: A Siemens az Edge AI-t használja prediktív karbantartásra, csökkentve az állásidőt 30-50%-kal és a karbantartási költségeket 25%-kal.
+**Példa a felhasználásra**: Egy helyi modell elemezheti a berendezések érzékelőinek adatait, és segíthet megjelölni a karbantartó csapat által kivizsgálandó állapotokat.
 
-### 🏥 **Egészségügy és orvosi eszközök**
-- **Diagnosztikai képalkotás**: MI-alapú röntgen- és MRI-elemzés a betegellátás helyszínén
-- **Betegfelügyelet**: Folyamatos egészségügyi értékelés viselhető eszközökön keresztül
-- **Sebészeti segítség**: Valós idejű iránymutatás műtétek során
+### 🏥 **Egészségügy és orvostechnikai eszközök**
+- **Diagnosztikai képalkotás**: MI-alapú röntgen- és MRI-elemzés az ellátás helyszínén
+- **Betegmegfigyelés**: Folyamatos állapotfelmérés viselhető eszközökkel
+- **Sebészeti segítségnyújtás**: Valós idejű útmutatás a beavatkozások során
 - **Gyógyszerkutatás**: Molekuláris szimulációk helyi feldolgozása
 
-**Valós hatás**: A Philips Edge AI megoldásai lehetővé teszik a radiológusok számára, hogy 40%-kal gyorsabban diagnosztizáljanak, miközben 99%-os pontosságot tartanak fenn.
+**Példa a felhasználásra**: A képalkotási munkafolyamatban az eszköz közelében futó modell segíthet előnyben részesíteni a klinikai felülvizsgálatra váró képeket. Minden klinikai felhasználás megfelelő validálást és felügyeletet igényel.
 
-### 🚗 **Önjáró rendszerek és közlekedés**
-- **Önjáró járművek**: Pillanatnyi döntéshozatal navigáció és biztonság érdekében
-- **Forgalomirányítás**: Intelligens kereszteződés-vezérlés és áramlásoptimalizálás
-- **Flottaüzemeltetés**: Valós idejű útvonal-optimalizálás és járműállapot-felügyelet
-- **Logisztika**: Autonóm raktári robotok és szállítórendszerek
+### 🚗 **Autonóm rendszerek és közlekedés**
+- **Önvezető járművek**: Másodperc törtrésze alatt meghozott döntések a navigáció és a biztonság érdekében
+- **Forgalomirányítás**: Intelligens kereszteződés-vezérlés és forgalomoptimalizálás
+- **Járműflotta-üzemeltetés**: Valós idejű útvonal-optimalizálás és a járművek állapotának felügyelete
+- **Logisztika**: Autonóm raktári robotok és kézbesítőrendszerek
 
-**Valós hatás**: A Tesla Full Self-Driving rendszere helyben dolgozza fel a szenzoradatokat, másodpercenként több mint 40 döntést hozva a biztonságos autonóm navigáció érdekében.
+**Példa a felhasználásra**: A jármű helyben dolgozhatja fel az érzékelők adatait a navigáció és a vezetéstámogató funkciók segítésére. A biztonságkritikus rendszerek szigorú validálást igényelnek.
 
-### 🏙️ **Okos városok és infrastruktúra**
-- **Közbiztonság**: Valós idejű fenyegetésfelismerés és vészhelyzeti reagálás
-- **Energiagazdálkodás**: Okos hálózat optimalizálása és megújuló energia integrációja
-- **Környezeti megfigyelés**: Levegőminőség, zajszennyezés és klíma nyomon követése
-- **Várostervezés**: Forgalomáramlás elemzése és infrastruktúra optimalizálása
+### 🏙️ **Okosvárosok és infrastruktúra**
+- **Közbiztonság**: Valós idejű fenyegetésészlelés és vészhelyzeti reagálás
+- **Energiagazdálkodás**: Az intelligens villamosenergia-hálózat optimalizálása és a megújuló energia integrálása
+- **Környezeti megfigyelés**: Levegőminőség, zajszennyezés és éghajlatváltozás követése
+- **Várostervezés**: A forgalom elemzése és az infrastruktúra optimalizálása
 
-**Valós hatás**: Szingapúr okos város kezdeményezése több mint 100,000 Edge AI szenzort használ a forgalomirányításra, csökkentve az ingázási időt 25%-kal.
+**Példa a felhasználásra**: A forgalomirányító rendszer helyben dolgozhatja fel a kamerák vagy érzékelők adatait, és csak a forgalomirányításhoz szükséges információkat oszthatja meg.
 
-### 📱 **Fogyasztói technológia és mobil**
-- **Okostelefon MI**: Fejlett fotózás, hangasszisztensek és személyre szabás
-- **Okos otthonok**: Intelligens automatizálás és biztonsági rendszerek
-- **Viselhető eszközök**: Egészségügyi monitorozás és fitnesz optimalizálás
-- **Játékok**: Valós idejű grafikai javítás és játékmenet optimalizálás
+### 📱 **Fogyasztói technológia és mobil eszközök**
+- **Okostelefonos MI**: Továbbfejlesztett fényképezés, hangasszisztensek és személyre szabás
+- **Okosotthonok**: Intelligens automatizálási és biztonsági rendszerek
+- **Viselhető eszközök**: Egészségügyi megfigyelés és az edzés optimalizálása
+- **Játék**: Valós idejű grafikai fejlesztések és a játékmenet optimalizálása
 
-**Valós hatás**: Az Apple Neural Engine másodpercenként 15,8 billió műveletet dolgoz fel helyben, lehetővé téve olyan funkciókat, mint a valós idejű nyelvi fordítás és számítógépes fotózás.
+**Példa a felhasználásra**: A telefonok és a PC-k helyben futtathatnak kép- és nyelvi modelleket olyan funkciókhoz, mint a képfeljavítás vagy a fordítás.
 
-## Kis nyelvi modellek: Az Edge AI motorja
+## Kis nyelvi modellek: az Edge AI motorjai
 
-### Mik azok a kis nyelvi modellek (SLM-ek)?
+### Mik azok a kis nyelvi modellek ((SLM-ek))?
 
-Az SLM-ek a nagy nyelvi modellek **tömörített, optimalizált verziói**, amelyeket kifejezetten edge környezetben való telepítésre terveztek:
+A kis nyelvi modellek ((SLM-ek)) olyan nyelvi modellek, amelyeket úgy terveztek vagy alakítottak át, hogy kevesebb erőforrást igényeljenek, mint sok nagyméretű nyelvi modell. Méretük és képességeik modellenként eltérnek:
 
-- **Phi-4**: 14B paraméter, optimalizálva érvelésre és kódgenerálásra
-- **Gemma 2B/7B**: Google hatékony modelljei különféle NLP feladatokra
-- **Mistral-7B**: Nagy teljesítményű modell kereskedelmi-barát licenceléssel
-- **Qwen sorozat**: Alibaba többnyelvű modelljei mobil telepítésre optimalizálva
+- **Phi-4**: Egy 14B paraméteres modellcsalád-tag, amelyet következtetési és nyelvi feladatokra terveztek
+- **Gemma 3**: A Google modellcsaládja, amelynek változatai különböző méretűek és képességűek
+- **Mistral**: Nyelvimodell-család; ellenőrizd a kiválasztott modell licencét és telepítési követelményeit
+- **Qwen**: Többnyelvű modellcsalád, amelynek képességei és licencei verziónként eltérnek
 
-### Az SLM előnyei
+### Az SLM-ek előnyei
 
-| Képesség | Nagy nyelvi modellek | Kis nyelvi modellek |
-|----------|----------------------|----------------------|
-| **Méret** | 70B-405B paraméter | 1B-14B paraméter |
-| **Memória** | 40-200GB RAM | 2-16GB RAM |
-| **Inferencia sebessége** | 2-10 másodperc | 50-500ms |
-| **Telepítés** | Nagy teljesítményű szerverek | Okostelefonok, beágyazott eszközök |
-| **Költség** | $1000/hónap | Egyszeri hardverköltség |
-| **Adatvédelem** | Adatok a felhőbe küldve | Feldolgozás helyben marad |
+| Jellemző | Nagy nyelvi modellek | Kis nyelvi modellek |
+|------------|----------------------|----------------------|
+| **Méret** | Gyakran nagy, de modellenként eltérő | Gyakran kisebb, de modellenként eltérő |
+| **Memória** | A modelltől, a kontextustól és a kiszolgálási beállításoktól függ | A modelltől, a kvantálástól, a kontextustól és a futtatókörnyezettől függ |
+| **Következtetési sebesség** | Mérd meg az adott modell és munkaterhelés esetén | Mérd meg a célkészüléken és az adott munkaterhelés mellett |
+| **Telepítés** | Jellemzően szervereken üzemeltetik | Futtatható az igényeinek megfelelő PC-ken, telefonokon vagy beágyazott eszközökön |
+| **Költség** | Folyamatos üzemeltetési és használati költségekkel járhat | Elkerülhetők bizonyos felhőalapú következtetési költségek, de a helyi hardver és energia továbbra is szükséges |
+| **Adatvédelem** | Az adatkezelés a szolgáltatástól és a konfigurációtól függ | Helyi feldolgozással az adatok az eszközön tarthatók, ha az alkalmazás beállítása ezt lehetővé teszi |
 
-### Teljesítmény valóságellenőrzés
+### A teljesítmény reális értékelése
 
-A modern SLM-ek figyelemre méltó képességeket érnek el:
-- **A GPT-3.5 teljesítményének 90%-a** számos feladatban
-- **Valós idejű beszélgetési képességek**
-- **Kódgenerálás és hibakeresés**
-- **Többnyelvű fordítás**
-- **Dokumentumelemzés és összefoglalás**
+Az SLM-ek korlátozott erőforrású hardveren is hasznos feladatokat végezhetnek, de nincs olyan teljesítményadat, amely minden modellre és feladatra érvényes. Hasonlítsd össze a jelölteket reprezentatív promptokkal, és mérd a késleltetést, a minőséget és az erőforrás-felhasználást azon a hardveren, amelyen telepíteni tervezed őket.
+
+A modelltől és a futtatókörnyezettől függően az SLM-alkalmazások támogathatják a párbeszédet, a kódolási segítségnyújtást, a fordítást és a dokumentumok összefoglalását.
 
 ## Tanulási célok
 
-Az EdgeAI kezdőknek szóló kurzus elvégzésével:
+A kezdőknek szóló EdgeAI-kurzus elvégzésével képes leszel:
 
 ### 🎯 **Alapvető ismeretek**
-- Értsd meg az Edge AI alkalmazásának technikai és üzleti hajtóerőit
-- Hasonlítsd össze az edge és felhő MI architektúrákat és azok megfelelő felhasználási eseteit
-- Azonosítsd a különböző SLM családok jellemzőit és képességeit
-- Elemezd az Edge AI telepítéséhez szükséges hardverkövetelményeket
+- Megérteni az Edge AI elterjedése mögött álló műszaki és üzleti hajtóerőket
+- Összehasonlítani az edge- és felhőalapú MI-architektúrákat, valamint a megfelelő felhasználási területeiket
+- Azonosítani a különböző SLM-családok jellemzőit és képességeit
+- Elemezni az Edge AI telepítéséhez szükséges hardverkövetelményeket
 
-### 🛠️ **Technikai készségek**
-- Telepíts SLM-eket különböző platformokra (Windows, mobil, beágyazott, felhő-edge hibrid)
-- Optimalizáld a modelleket edge korlátokhoz kvantálás, metszés és tömörítés segítségével
-- Valósíts meg gyártásra kész Edge AI alkalmazásokat monitorozással és skálázással
-- Építs többügynökös rendszereket és funkcióhívási keretrendszereket összetett munkafolyamatokhoz
+### 🛠️ **Műszaki készségek**
+- SLM-ek telepítése különféle platformokon (Windows, mobil, beágyazott és hibrid felhő-edge környezetek)
+- Modellek optimalizálása az edge korlátaihoz kvantálás, ritkítás és tömörítés segítségével
+- Éles környezetre kész Edge AI-alkalmazások megvalósítása felügyelettel és skálázással
+- Többügynökös rendszerek és függvényhívási keretrendszerek létrehozása összetett munkafolyamatokhoz
 
 ### 🏗️ **Gyakorlati megvalósítás**
-- Hozz létre chatalkalmazásokat helyi modellváltással és beszélgetéskezeléssel
-- Fejlessz RAG (Retrieval-Augmented Generation) rendszereket helyi dokumentumfeldolgozással
-- Építs modellirányítókat, amelyek intelligensen választanak a specializált MI modellek között
-- Tervezd meg API keretrendszereket streaminggel, állapotfigyeléssel és hibakezeléssel
+- Csevegőalkalmazások létrehozása helyi modellváltással és beszélgetéskezeléssel
+- RAG-rendszerek (visszakereséssel kiegészített generálással) fejlesztése helyi dokumentumfeldolgozással
+- Olyan modellirányítók létrehozása, amelyek intelligensen választanak a specializált MI-modellek között
+- Streaminget, állapotfelügyeletet és hibakezelést biztosító API-keretrendszerek tervezése
 
-### 🚀 **Gyártási telepítés**
-- Hozz létre SLMOps csatornákat modellverziózásra, tesztelésre és telepítésre
-- Valósíts meg biztonsági legjobb gyakorlatokat Edge AI alkalmazásokhoz
-- Tervezd meg skálázható architektúrákat, amelyek egyensúlyozzák az edge és felhő feldolgozást
-- Hozz létre monitorozási és karbantartási stratégiákat gyártási Edge AI rendszerekhez
+### 🚀 **Éles környezetbe telepítés**
+- SLMOps-folyamatok kialakítása a modellek verziókezeléséhez, teszteléséhez és telepítéséhez
+- Biztonsági bevált gyakorlatok alkalmazása Edge AI-alkalmazásoknál
+- Skálázható architektúrák tervezése az edge- és felhőalapú feldolgozás egyensúlyba hozására
+- Éles Edge AI-rendszerek felügyeleti és karbantartási stratégiáinak kidolgozása
 
 ## Tanulási eredmények
 
 A kurzus elvégzése után képes leszel:
 
-### **Technikai jártasság**
-✅ **Gyártásra kész Edge AI megoldásokat telepíteni** Windows, mobil és beágyazott platformokon  
-✅ **Optimalizálni MI modelleket edge korlátokhoz**, elérve 75%-os méretcsökkentést 85%-os teljesítménymegtartással  
-✅ **Intelligens ügynökrendszereket építeni** funkcióhívással és többmodellű orkestrációval  
-✅ **Skálázható edge-felhő hibrid architektúrákat létrehozni** vállalati alkalmazásokhoz  
+### **Műszaki jártasság**
+✅ **Éles környezetre kész Edge AI-megoldások telepítésére** Windows-, mobil- és beágyazott platformokon  
+✅ **Az edge korlátaihoz igazított modelloptimalizálás értékelésére**, beleértve a méretre, a késleltetésre és a feladatminőségre gyakorolt hatásait
+✅ **Intelligens ügynökrendszerek létrehozására** függvényhívással és többmodellű vezérléssel  
+✅ **Skálázható, edge és felhő közötti hibrid architektúrák létrehozására** nagyvállalati alkalmazásokhoz
 
 ### **Iparági alkalmazások**
-✅ **Gyártási megoldásokat tervezni** prediktív karbantartásra és minőségellenőrzésre  
-✅ **Egészségügyi alkalmazásokat fejleszteni** adatvédelmi szempontból megfelelőségi betegadat-feldolgozással  
-✅ **Autóipari rendszereket építeni** valós idejű döntéshozatalra és biztonságra  
-✅ **Okos városi infrastruktúrát létrehozni** forgalom, biztonság és környezetfigyelés céljából  
+✅ **Gyártási megoldások tervezésére** prediktív karbantartáshoz és minőség-ellenőrzéshez  
+✅ **Egészségügyi alkalmazások fejlesztésére** a betegek adatainak adatvédelmi előírásoknak megfelelő feldolgozásával  
+✅ **Autóipari rendszerek létrehozására** valós idejű döntéshozatalhoz és biztonsághoz  
+✅ **Okosvárosi infrastruktúra létrehozására** forgalom-, közbiztonsági és környezeti megfigyeléshez
 
-### **Karrierfejlesztés**
-✅ **EdgeAI megoldásarchitekt**: Átfogó Edge AI stratégiák tervezése  
-✅ **ML mérnök (Edge specializáció)**: Modellek optimalizálása és telepítése edge környezetekben  
-✅ **IoT MI fejlesztő**: Intelligens IoT rendszerek létrehozása helyi feldolgozással  
-✅ **Mobil MI fejlesztő**: MI-alapú mobilalkalmazások építése helyi inferenciával  
+### **Karrierépítés**
+✅ **Edge AI-megoldástervező**: Átfogó Edge AI-stratégiák tervezése  
+✅ **Gépi tanulási mérnök (Edge-specializáció)**: Modellek optimalizálása és telepítése peremkörnyezetekben  
+✅ **IoT MI-fejlesztő**: Intelligens, helyi feldolgozást végző IoT-rendszerek létrehozása  
+✅ **Mobil MI-fejlesztő**: MI-alapú mobilalkalmazások létrehozása helyi következtetéssel
 
-## Kurzus felépítése
+## A kurzus felépítése
 
-Ez a kurzus **progresszív elsajátítási megközelítést** követ:
+A kurzus egy **fokozatos tudáselsajátítási megközelítést**:
 
-### **1. Fázis: Alapok** (01-02 modulok)
-Építsd fel a fogalmi megértést és fedezd fel a modellcsaládokat
+### **1. szakasz: Alapok** (01–02. modul)
+A fogalmi alapok megteremtése és a modellcsaládok megismerése
 
-### **2. Fázis: Megvalósítás** (03-04 modulok)
-Sajátítsd el a telepítési és optimalizálási technikákat
+### **2. szakasz: Megvalósítás** (03–04. modul) 
+A telepítési és optimalizálási technikák elsajátítása
 
-### **3. Fázis: Gyártás** (05-06 modulok)
-Tanuld meg az SLMOps-t és a fejlett ügynökkeretrendszereket
+### **3. szakasz: Éles környezet** (05–06. modul)
+Az SLMOps és a fejlett ügynök-keretrendszerek megismerése
 
-### **4. Fázis: Specializáció** (07-08 modulok)
-Platformspecifikus megvalósítás és átfogó minták
+### **4. szakasz: Specializáció** (07–08. modul)
+Platformspecifikus megvalósítás és átfogó példák
 
-## Sikerességi mutatók
+## Sikermutatók
 
-Kövesd nyomon a fejlődésedet ezekkel a konkrét eredményekkel:
+Kövesd a haladásodat az alábbi konkrét eredményekkel:
 
-- **Portfólió projektek**: 10+ gyártásra kész alkalmazás több iparágban
-- **Teljesítmény mérföldkövek**: Modellek <500ms inferenciaidővel edge eszközökön
-- **Telepítési célok**: Alkalmazások futtatása Windows, mobil és beágyazott platformokon
-- **Vállalati készenlét**: Megoldások monitorozási, skálázási és biztonsági keretrendszerekkel
+- **Portfólióprojektek**: Készíts el és dokumentálj egy vagy több mintalkalmazást
+- **Teljesítménytesztek**: Mérd meg a modell késleltetését és erőforrás-felhasználását a választott edge-eszközön
+- **Telepítési célplatformok**: Windows-, mobil- és beágyazott platformokon futó alkalmazások
+- **Nagyvállalati használatra való felkészültség**: Felügyelettel, skálázással és biztonsági keretrendszerekkel rendelkező megoldások
 
 ## Kezdés
 
-Készen állsz arra, hogy átalakítsd az MI telepítéséről alkotott elképzeléseidet? Az utazásod az **[01. modul: EdgeAI alapok](./Module01/README.md)** című fejezettel kezdődik, ahol felfedezheted az Edge AI lehetőségeit és megvizsgálhatod az iparági vezetők valós esettanulmányait.
+Készen állsz arra, hogy átalakítsd az MI-telepítésről alkotott ismereteidet? Az utad itt kezdődik: **[01. modul: Az EdgeAI alapjai](./Module01/README.md)**, ahol megismered az Edge AI-t lehetővé tevő műszaki alapokat, és az iparág vezető szereplőinek valós esettanulmányait vizsgálod meg.
 
-**Következő lépés**: [📚 01. modul - EdgeAI alapok →](./Module01/README.md)
-
----
-
-**Az MI jövője helyi, azonnali és privát. Sajátítsd el az Edge AI-t, hogy megalkosd az intelligens alkalmazások következő generációját.**
+**Következő lépés**: [📚 01. modul – Az EdgeAI alapjai →](./Module01/README.md)
 
 ---
 
+**Az MI jövője helyi, azonnali és privát. Sajátítsd el az Edge AI-t, hogy megépíthesd az intelligens alkalmazások következő generációját..**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,125 +1,125 @@
-# Ghid de Dezvoltare Windows Edge AI
+# Ghid de dezvoltare Edge AI pentru Windows
 
 ## Introducere
 
-Bine ați venit la Windows Edge AI Development - ghidul dumneavoastră cuprinzător pentru construirea de aplicații inteligente care valorifică puterea AI-ului pe dispozitiv folosind platforma Windows AI Foundry de la Microsoft. Acest ghid este conceput special pentru dezvoltatorii Windows care doresc să integreze capacitățile de ultimă generație ale Edge AI în aplicațiile lor, beneficiind în același timp de întregul spectru de accelerare hardware Windows.
+Bine ați venit la Dezvoltarea Edge AI pentru Windows — ghidul complet pentru crearea de aplicații inteligente care valorifică puterea inteligenței artificiale pe dispozitiv, folosind platforma Windows AI Foundry de la Microsoft. Acest ghid este conceput special pentru dezvoltatorii Windows care doresc să integreze în aplicațiile lor capabilități Edge AI de ultimă generație, valorificând întregul spectru de accelerare hardware Windows.
 
 ### Avantajul Windows AI
 
-Windows AI Foundry reprezintă o platformă unificată, fiabilă și securizată care susține întregul ciclu de viață al dezvoltatorului AI - de la selecția și ajustarea modelelor până la optimizare și implementare pe arhitecturi CPU, GPU, NPU și cloud hibrid. Această platformă democratizează dezvoltarea AI oferind:
+Windows AI Foundry este o platformă unificată, fiabilă și sigură, care acceptă întregul ciclu de viață al dezvoltării AI — de la selectarea și ajustarea fină a modelelor până la optimizarea și implementarea pe arhitecturi CPU, GPU, NPU și cloud hibrid. Această platformă democratizează dezvoltarea AI prin furnizarea de:
 
-- **Abstracție hardware**: Implementare fără întreruperi pe siliciu AMD, Intel, NVIDIA și Qualcomm
-- **Inteligență pe dispozitiv**: AI care respectă confidențialitatea, rulând complet pe hardware-ul local
-- **Performanță optimizată**: Modele pre-optimizate pentru configurațiile hardware Windows
-- **Pregătit pentru întreprinderi**: Caracteristici de securitate și conformitate la nivel de producție
+- **Abstractizarea hardware-ului**: Implementare fără întreruperi pe procesoare AMD, Intel, NVIDIA și Qualcomm
+- **Inteligență pe dispozitiv**: AI care protejează confidențialitatea și rulează complet pe hardware local
+- **Performanță optimizată**: Modele preoptimizate pentru configurațiile hardware Windows
+- **Pregătit pentru întreprinderi**: Funcții de securitate și conformitate de nivel de producție
 
-### Windows ML
-Windows Machine Learning (ML) permite dezvoltatorilor C#, C++ și Python să ruleze modele AI ONNX local pe PC-urile Windows prin ONNX Runtime, cu gestionare automată a furnizorilor de execuție pentru diferite hardware (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) poate fi folosit cu modele din PyTorch, Tensorflow/Keras, TFLite, scikit-learn și alte framework-uri.
+### Windows ML 
+Windows Machine Learning (ML) le permite dezvoltatorilor C#, C++ și Python să ruleze local modele AI ONNX pe PC-uri Windows prin ONNX Runtime, cu gestionarea automată a furnizorilor de execuție pentru diferite componente hardware (CPU-uri, GPU-uri, NPU-uri). [ONNX Runtime](https://onnxruntime.ai/docs/) poate fi utilizat cu modele din PyTorch, Tensorflow/Keras, TFLite, scikit-learn și alte cadre de lucru.
 
 
-![WindowsML O diagramă care ilustrează un model ONNX care trece prin Windows ML pentru a ajunge apoi la NPUs, GPUs și CPUs.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML Diagramă care ilustrează un model ONNX care trece prin Windows ML pentru a ajunge apoi la NPU-uri, GPU-uri și CPU-uri.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML oferă o copie comună la nivel Windows a ONNX Runtime, plus posibilitatea de a descărca dinamic furnizorii de execuție (EP-uri).
+Windows ML oferă o copie partajată a ONNX Runtime la nivelul întregului sistem Windows, precum și posibilitatea de a descărca dinamic furnizori de execuție (EP-uri).
 
 ### De ce Windows pentru Edge AI?
 
-**Suport hardware universal**
-Windows ML oferă optimizare hardware automată în întregul ecosistem Windows, asigurând performanța optimă a aplicațiilor AI indiferent de arhitectura siliciului suportată.
+**Compatibilitate universală cu hardware-ul**
+Windows ML oferă optimizare hardware automată în întregul ecosistem Windows, asigurând performanța optimă a aplicațiilor AI, indiferent de arhitectura de siliciu subiacentă.
 
 **Runtime AI integrat**
-Motorul de inferență Windows ML încorporat elimină cerințele complexe de configurare, permițând dezvoltatorilor să se concentreze pe logica aplicației și nu pe infrastructură.
+Motorul de inferență Windows ML încorporat elimină cerințele complexe de configurare, permițând dezvoltatorilor să se concentreze asupra logicii aplicației, nu asupra infrastructurii.
 
-**Optimizare Copilot+ PC**
-API-uri special create pentru dispozitivele Windows de generație următoare cu unități de procesare neurală dedicate (NPUs), oferind performanțe excepționale pe watt consumat.
+**Optimizare pentru PC-urile Copilot+**
+API-uri concepute special pentru dispozitivele Windows de generație următoare, cu unități dedicate de procesare neuronală (NPU-uri) care oferă performanțe excepționale per watt.
 
-**Ecosistem pentru dezvoltatori**
-Unelte bogate, inclusiv integrare Visual Studio, documentație cuprinzătoare și aplicații de exemplu care accelerează ciclurile de dezvoltare.
+**Ecosistemul dezvoltatorilor**
+Instrumente bogate, inclusiv integrare cu Visual Studio, documentație cuprinzătoare și aplicații demonstrative care accelerează ciclurile de dezvoltare.
 
 ## Obiective de învățare
 
-Parcurgând acest ghid de dezvoltare Windows Edge AI, veți stăpâni abilitățile esențiale pentru construirea aplicațiilor AI pregătite pentru producție pe platforma Windows.
+Parcurgând acest ghid de dezvoltare Edge AI pentru Windows, veți dobândi competențele esențiale pentru crearea de aplicații AI pregătite pentru producție pe platforma Windows.
 
 ### Competențe tehnice de bază
 
 **Stăpânirea Windows AI Foundry**
-- Înțelegerea arhitecturii și componentelor platformei Windows AI Foundry
-- Navigarea întregului ciclu de viață al dezvoltării AI în ecosistemul Windows
+- Înțelegerea arhitecturii și a componentelor platformei Windows AI Foundry
+- Parcurgerea întregului ciclu de dezvoltare AI în ecosistemul Windows
 - Implementarea celor mai bune practici de securitate pentru aplicațiile AI pe dispozitiv
 - Optimizarea aplicațiilor pentru diferite configurații hardware Windows
 
 **Expertiză în integrarea API-urilor**
-- Stăpânirea API-urilor Windows AI pentru aplicații text, viziune și multimodale
-- Implementarea integrării modelului lingvistic Phi Silica pentru generare și raționament text
-- Implementarea capabilităților de viziune computerizată folosind API-urile încorporate de procesare a imaginii
-- Personalizarea modelelor pre-antrenate folosind tehnici LoRA (Low-Rank Adaptation)
+- Stăpânirea API-urilor Windows AI pentru aplicații de text, viziune și multimodale
+- Implementarea integrării modelului lingvistic Phi Silica pentru generarea de text și raționament
+- Implementarea capabilităților de viziune computerizată folosind API-uri integrate de procesare a imaginilor
+- Personalizarea modelelor preantrenate folosind LoRA (Adaptare de rang redus) tehnici
 
 **Implementarea Foundry Local**
-- Răsfoirea, evaluarea și implementarea modelelor lingvistice open-source folosind Foundry Local CLI
-- Înțelegerea optimizării și cuantizării modelelor pentru implementare locală
-- Implementarea capacităților AI offline care funcționează fără conexiune la internet
-- Gestionarea ciclurilor de viață și actualizărilor modelelor în medii de producție
+- Răsfoirea, evaluarea și implementarea modelelor lingvistice open-source folosind CLI-ul Foundry Local
+- Înțelegerea optimizării și cuantizării modelelor pentru implementarea locală
+- Implementarea capabilităților AI offline, care funcționează fără conectivitate la internet
+- Gestionarea ciclurilor de viață și a actualizărilor modelelor în mediile de producție
 
 **Implementarea Windows ML**
-- Aducerea modelelor ONNX personalizate în aplicații Windows folosind Windows ML
+- Integrarea modelelor ONNX personalizate în aplicațiile Windows folosind Windows ML
 - Valorificarea accelerării hardware automate pe arhitecturi CPU, GPU și NPU
-- Implementarea inferenței în timp real cu utilizare optimă a resurselor
+- Implementarea inferenței în timp real cu utilizarea optimă a resurselor
 - Proiectarea aplicațiilor AI scalabile pentru diverse categorii de dispozitive Windows
 
-### Abilități de dezvoltare a aplicațiilor
+### Competențe de dezvoltare a aplicațiilor
 
-**Dezvoltare Windows cross-platform**
-- Construirea de aplicații alimentate de AI folosind .NET MAUI pentru implementare universală Windows
-- Integrarea capacităților AI în Win32, UWP și Aplicații Web Progresive
-- Implementarea designurilor UI responsive care se adaptează la stările procesării AI
-- Gestionarea operațiunilor AI asincrone cu modele adecvate de experiență utilizator
+**Dezvoltare Windows multiplatformă**
+- Crearea de aplicații bazate pe AI folosind .NET MAUI pentru implementarea universală pe Windows
+- Integrarea capabilităților AI în aplicații Win32, UWP și Progressive Web
+- Implementarea unor interfețe responsive, care se adaptează la stările de procesare AI
+- Gestionarea operațiilor AI asincrone folosind modele adecvate pentru experiența utilizatorului
 
 **Optimizarea performanței**
 - Profilarea și optimizarea performanței inferenței AI pe diferite configurații hardware
-- Implementarea managementului eficient al memoriei pentru modele lingvistice mari
-- Proiectarea aplicațiilor care degradează elegant în funcție de capabilitățile hardware disponibile
-- Aplicarea strategiilor de caching pentru operațiunile AI utilizate frecvent
+- Implementarea gestionării eficiente a memoriei pentru modelele lingvistice mari
+- Proiectarea aplicațiilor care se adaptează elegant în funcție de capabilitățile hardware disponibile
+- Aplicarea strategiilor de memorare în cache pentru operațiile AI utilizate frecvent
 
 **Pregătirea pentru producție**
-- Implementarea gestionării cuprinzătoare a erorilor și mecanismelor de fallback
+- Implementarea gestionării cuprinzătoare a erorilor și a mecanismelor de rezervă
 - Proiectarea telemetriei și monitorizării performanței aplicațiilor AI
 - Aplicarea celor mai bune practici de securitate pentru stocarea și execuția modelelor AI locale
-- Planificarea strategiilor de implementare pentru aplicații enterprise și consumer
+- Planificarea strategiilor de implementare pentru aplicații de întreprindere și de consum
 
-### Înțelegere business și strategică
+### Înțelegere comercială și strategică
 
 **Arhitectura aplicațiilor AI**
-- Proiectarea arhitecturilor hibride care optimizează între procesarea AI locală și cloud
-- Evaluarea compromisurilor între dimensiunea modelului, acuratețe și viteza inferenței
-- Planificarea arhitecturilor fluxului de date care mențin confidențialitatea și permit inteligența
-- Implementarea soluțiilor AI eficiente ca cost și scalabile în funcție de cererile utilizatorilor
+- Proiectarea arhitecturilor hibride care optimizează procesarea AI locală și în cloud
+- Evaluarea compromisurilor dintre dimensiunea modelului, precizie și viteza inferenței
+- Planificarea arhitecturilor fluxurilor de date care mențin confidențialitatea și permit inteligența
+- Implementarea unor soluții AI eficiente din punctul de vedere al costurilor, care se adaptează cererii utilizatorilor
 
 **Poziționarea pe piață**
-- Înțelegerea avantajelor competitive ale aplicațiilor AI native Windows
-- Identificarea cazurilor de utilizare în care AI-ul pe dispozitiv oferă experiențe superioare utilizatorului
-- Dezvoltarea strategiilor go-to-market pentru aplicații Windows îmbunătățite cu AI
-- Poziționarea aplicațiilor pentru a valorifica beneficiile ecosistemului Windows
+- Înțelegerea avantajelor competitive ale aplicațiilor AI native pentru Windows
+- Identificarea cazurilor de utilizare în care AI pe dispozitiv oferă experiențe superioare utilizatorilor
+- Dezvoltarea strategiilor de lansare pe piață pentru aplicații Windows îmbunătățite cu AI
+- Poziționarea aplicațiilor pentru a valorifica avantajele ecosistemului Windows
 
-## Exemple AI Windows App SDK
+## Exemple AI pentru Windows App SDK
 
-Windows App SDK oferă exemple cuprinzătoare care demonstrează integrarea AI în mai multe framework-uri și scenarii de implementare. Aceste exemple sunt referințe esențiale pentru înțelegerea tiparelor de dezvoltare AI Windows.
+Windows App SDK oferă exemple cuprinzătoare care demonstrează integrarea AI în mai multe cadre de lucru și scenarii de implementare. Aceste exemple sunt referințe esențiale pentru înțelegerea modelelor de dezvoltare AI pentru Windows.
 
 ### Exemple Windows AI Foundry
 
-| Exemplu | Framework | Domeniu de interes | Caracteristici principale |
-|--------|-----------|--------------------|-------------------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integrare API-uri Windows AI | Aplicație completă WinUI demonstrând API-uri Windows AI, optimizare ARM64, implementare ambalată |
+| Exemplu | Cadru de lucru | Domeniu de interes | Caracteristici principale |
+|--------|-----------|------------|-------------|
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integrarea API-urilor Windows AI | Aplicație WinUI completă care demonstrează API-urile Windows AI, optimizarea ARM64 și implementarea cu pachet |
 
-**Tehnologii cheie:**
+**Tehnologii principale:**
 - API-uri Windows AI
-- Framework WinUI 3
-- Optimizare platformă ARM64
-- Compatibilitate Copilot+ PC
-- Implementare aplicație ambalată
+- Cadru de lucru WinUI 3
+- Optimizare pentru platforma ARM64
+- Compatibilitate cu PC-urile Copilot+
+- Implementarea aplicațiilor cu pachet
 
-**Prerechizite:**
-- Windows 11 cu PC Copilot+ recomandat
+**Cerințe preliminare:**
+- Windows 11, se recomandă un PC Copilot+
 - Visual Studio 2022
-- Configurație build ARM64
+- Configurație de compilare ARM64
 - Windows App SDK 1.8.1+
 
 ### Exemple Windows ML
@@ -127,540 +127,538 @@ Windows App SDK oferă exemple cuprinzătoare care demonstrează integrarea AI �
 #### Exemple C++
 
 | Exemplu | Tip | Domeniu de interes | Caracteristici principale |
-|--------|-----|-------------------|-------------------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicație consolă | Windows ML de bază | Descoperire EP, opțiuni linie comandă, compilare model |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicație consolă | Implementare Framework | Runtime partajat, amprentă de implementare redusă |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicație consolă | Implementare autonomă | Implementare stand-alone, fără dependențe runtime |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Utilizare bibliotecă | WindowsML în bibliotecă partajată, management memorie |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | Tutorial ResNet | Conversia modelului, compilare EP, tutorial Build 2025 |
+|--------|------|------------|-------------|
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicație de consolă | Windows ML de bază | Descoperirea EP-urilor, opțiuni pentru linia de comandă, compilarea modelelor |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicație de consolă | Implementare dependentă de cadru | Runtime partajat, amprentă de implementare mai mică |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicație de consolă | Implementare autonomă | Implementare independentă, fără dependențe de runtime |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Utilizarea bibliotecii | WindowsML într-o bibliotecă partajată, gestionarea memoriei |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demonstrație | Tutorial ResNet | Conversia modelului, compilarea EP-urilor, tutorial Build 2025 |
 
-#### Exemple C#
+#### Exemple C# Aplicații
 
-**Aplicații consolă**
+**Aplicații de consolă**
 
 | Exemplu | Tip | Domeniu de interes | Caracteristici principale |
-|--------|-----|-------------------|-------------------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Aplicație consolă | Integrare C# de bază | Utilizare helper comun, interfață linie comandă |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | Tutorial ResNet | Conversie model, compilare EP, tutorial Build 2025 |
+|--------|------|------------|-------------|
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Aplicație de consolă | Integrare C# de bază | Utilizarea funcțiilor auxiliare partajate, interfață pentru linia de comandă |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demonstrație | Tutorial ResNet | Conversia modelului, compilarea EP-urilor, tutorial Build 2025 |
 
 **Aplicații GUI**
 
-| Exemplu | Framework | Domeniu de interes | Caracteristici principale |
-|--------|-----------|--------------------|-------------------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | GUI Desktop | Clasificare imagini cu interfață WPF |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | GUI tradițional | Clasificare imagini cu Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | GUI modern | Clasificare imagini cu interfață WinUI 3 |
+| Exemplu | Cadru de lucru | Domeniu de interes | Caracteristici principale |
+|--------|-----------|------------|-------------|
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | GUI desktop | Clasificarea imaginilor cu interfață WPF |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | GUI tradițional | Clasificarea imaginilor cu Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | GUI modern | Clasificarea imaginilor cu interfață WinUI 3 |
 
 #### Exemple Python
 
 | Exemplu | Limbaj | Domeniu de interes | Caracteristici principale |
-|--------|--------|-------------------|-------------------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Clasificare imagini | Legături WinML Python, procesare batch de imagini |
+|--------|----------|------------|-------------|
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Clasificarea imaginilor | Legături Python pentru WinML, procesarea imaginilor în lot |
 
-### Prerechizite pentru exemple
+### Cerințe preliminare pentru exemple
 
 **Cerințe de sistem:**
-- PC cu Windows 11, versiunea 24H2 (build 26100) sau mai mare
-- Visual Studio 2022 cu workload-uri C++ și .NET
-- Windows App SDK 1.8.1 sau mai nou
-- Python 3.10-3.13 pentru exemple Python pe dispozitive x64 și ARM64
+- PC cu Windows 11, versiunea 24H2 (compilarea 26100) sau o versiune ulterioară
+- Visual Studio 2022 cu încărcăturile de lucru C++ și .NET
+- Windows App SDK 1.8.1 sau o versiune ulterioară
+- Python 3.10-3.13 pentru exemplele Python pe dispozitive x64 și ARM64
 
 **Specifice Windows AI Foundry:**
-- PC Copilot+ recomandat pentru performanță optimă
-- Configurație build ARM64 pentru exemplele Windows AI
-- Identitate pachet obligatorie (aplicațiile neambalate nu mai sunt suportate)
+- Se recomandă un PC Copilot+ pentru performanță optimă
+- Configurație de compilare ARM64 pentru exemplele Windows AI
+- Este necesară identitatea pachetului (aplicațiile fără pachet nu mai sunt acceptate)
 
-### Flux comun pentru exemple
+### Flux de lucru comun pentru exemple
 
 Majoritatea exemplelor Windows ML urmează acest tipar standard:
 
-1. **Inițializează mediul** - Creează mediul ONNX Runtime
-2. **Înregistrează furnizorii de execuție** - Descoperă și înregistrează acceleratorii hardware disponibili (CPU, GPU, NPU)
-3. **Încarcă modelul** - Încarcă modelul ONNX, opțional compilează pentru hardware-ul țintă
-4. **Preprocesează intrarea** - Convertește imagini/date în formatul de intrare al modelului
-5. **Rulează inferența** - Rulează modelul și obține predicții
-6. **Procesează rezultatele** - Aplică softmax și afișează cele mai bune predicții
+1. **Inițializarea mediului** - Crearea mediului ONNX Runtime
+2. **Înregistrarea furnizorilor de execuție** - Descoperirea și înregistrarea acceleratoarelor hardware disponibile (CPU, GPU, NPU)
+3. **Încărcarea modelului** - Încărcarea modelului ONNX, cu posibilitatea compilării pentru hardware-ul vizat
+4. **Preprocesarea intrării** - Conversia imaginilor/datelor în formatul de intrare al modelului
+5. **Executarea inferenței** - Executarea modelului și obținerea predicțiilor
+6. **Procesarea rezultatelor** - Aplicarea softmax și afișarea predicțiilor principale
 
-### Fișiere de model folosite
+### Fișiere de model utilizate
 
 | Model | Scop | Inclus | Note |
-|-------|------|---------|-------|
-| SqueezeNet | Clasificare imagini ușoară | ✅ Inclus | Pre-antrenat, gata de utilizare |
-| ResNet-50 | Clasificare imagini de înaltă acuratețe | ❌ Necesită conversie | Folosiți [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) pentru conversie |
+|-------|---------|----------|-------|
+| SqueezeNet | Clasificare ușoară a imaginilor | ✅ Inclus | Preantrenat, gata de utilizare |
+| ResNet-50 | Clasificare a imaginilor de înaltă precizie | ❌ Necesită conversie | Folosiți [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) pentru conversie |
 
-### Suport hardware
+### Compatibilitate hardware
 
 Toate exemplele detectează și utilizează automat hardware-ul disponibil:
-- **CPU** - Suport universal pe toate dispozitivele Windows
-- **GPU** - Detectare și optimizare automată pentru hardware-ul grafic disponibil
-- **NPU** - Valorifică unitățile de procesare neurală pe dispozitivele suportate (PC-uri Copilot+)
+- **CPU** - Compatibilitate universală cu toate dispozitivele Windows
+- **GPU** - Detectare automată și optimizare pentru hardware-ul grafic disponibil
+- **NPU** - Valorifică unitățile de procesare neuronală pe dispozitivele compatibile (PC-uri Copilot+)
 
 ## Componentele platformei Windows AI Foundry
 
 ### 1. API-uri Windows AI
 
-API-urile Windows AI oferă capabilități AI gata de utilizare alimentate de modele pe dispozitiv, optimizate pentru eficiență și performanță pe dispozitivele Copilot+ PC cu configurare minimă necesară.
+API-urile Windows AI oferă capabilități AI gata de utilizare, bazate pe modele de pe dispozitiv și optimizate pentru eficiență și performanță pe PC-urile Copilot+, cu o configurare minimă.
 
-#### Categorii de API-uri principale
+#### Categorii principale de API-uri
 
-**Model lingvistic Phi Silica**
-- Model lingvistic mic, dar puternic pentru generare de text și raționament
-- Optimizat pentru inferență în timp real cu consum minim de energie
-- Suport pentru ajustare personalizată folosind tehnici LoRA
-- Integrare cu căutarea semantică Windows și recuperarea cunoștințelor
+**Modelul lingvistic Phi Silica**
+- Model lingvistic compact, dar puternic, pentru generarea de text și raționament
+- Optimizat pentru inferență în timp real, cu un consum minim de energie
+- Acceptă ajustarea fină personalizată folosind tehnici LoRA
+- Integrare cu căutarea semantică și regăsirea cunoștințelor din Windows
 
-**API-uri Viziune Computerizată**
-- **Recunoaștere text (OCR)**: Extrage text din imagini cu acuratețe ridicată
-- **Superrezoluție imagine**: Mărește rezoluția imaginilor folosind modele AI locale
-- **Segmentare imagine**: Identifică și izolează obiecte specifice în imagini
-- **Descriere imagine**: Generează descrieri textuale detaliate pentru conținut vizual
-- **Ștergere obiect**: Elimină obiecte nedorite din imagini folosind inpainting AI
+**API-uri de viziune computerizată**
+- **Recunoașterea textului (OCR)**: Extragerea textului din imagini cu precizie ridicată
+- **Super-rezoluție a imaginilor**: Mărirea imaginilor folosind modele AI locale
+- **Segmentarea imaginilor**: Identificarea și izolarea anumitor obiecte din imagini
+- **Descrierea imaginilor**: Generarea unor descrieri textuale detaliate pentru conținutul vizual
+- **Ștergerea obiectelor**: Eliminarea obiectelor nedorite din imagini prin completare inteligentă cu AI
 
 **Capabilități multimodale**
-- **Integrare viziune-text**: Combină înțelegerea textului și a imaginii
-- **Căutare semantică**: Permite interogări în limbaj natural în conținut multimedia
-- **Recuperare cunoștințe**: Construiește experiențe inteligente de căutare cu date locale
+- **Integrare între viziune și limbaj**: Combinarea înțelegerii textului și a imaginilor
+- **Căutare semantică**: Activarea interogărilor în limbaj natural pentru conținut multimedia
+- **Regăsirea cunoștințelor**: Crearea unor experiențe de căutare inteligente cu date locale
 
 ### 2. Foundry Local
 
-Foundry Local oferă dezvoltatorilor acces rapid la modele lingvistice open-source gata de utilizare pe Windows Silicon, oferind posibilitatea de a răsfoi, testa, interacționa și implementa modele în aplicații locale.
+Foundry Local le oferă dezvoltatorilor acces rapid la modele lingvistice open-source, gata de utilizare, pe dispozitivele Windows cu procesoare de siliciu, permițându-le să răsfoiască, să testeze, să interacționeze cu și să implementeze modele în aplicații locale.
 
-#### Exemple aplicații Foundry Local
+#### Aplicații demonstrative Foundry Local
 
-Repository-ul [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) oferă exemple cuprinzătoare în mai multe limbaje și framework-uri, demonstrând tipare de integrare și cazuri de utilizare diverse.
+Depozitul [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) oferă exemple cuprinzătoare pentru mai multe limbaje de programare și cadre de lucru, demonstrând diverse modele de integrare și cazuri de utilizare.
 
-| Exemplu | Limbaj/Framework | Domeniu de interes | Caracteristici principale |
-|--------|-------------------|-------------------|-------------------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Implementare RAG | Integrare Semantic Kernel, magazin vectorial Qdrant, embeddings JINA, ingestie documente, chat streaming |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Aplicație chat desktop | Chat cross-platform, comutare modele local/cloud, integrare SDK OpenAI, streaming în timp real |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Integrare de bază | Utilizare simplă SDK, inițializare model, funcționalitate de chat de bază |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Integrare de bază | Utilizare SDK Python, răspunsuri streaming, API compatibil OpenAI |
+| Exemplu | Limbaj/Cadru de lucru | Domeniu de interes | Caracteristici principale |
+|--------|-------------------|------------|-------------|
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Implementare RAG | Integrare Semantic Kernel, depozit vectorial Qdrant, încorporări JINA, ingestia documentelor, chat în flux continuu |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Aplicație desktop de chat | Chat multiplatformă, comutare locală/între modele cloud, integrare OpenAI SDK, flux în timp real |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Integrare de bază | Utilizare simplă a SDK-ului, inițializarea modelului, funcționalități de bază pentru chat |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Integrare de bază | Utilizarea SDK-ului Python, răspunsuri în flux continuu, API compatibil cu OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrare de sistem | Utilizarea SDK-ului de nivel inferior, operații asincrone, client HTTP reqwest |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integrare Sisteme | Utilizare SDK la nivel scăzut, operațiuni asincrone, client HTTP reqwest |
+#### Categorii de exemple în funcție de cazul de utilizare
 
-#### Categorii de Exemple după Caz de Utilizare
+**RAG (Generare cu regăsire augmentată)**
+- **dotNET/rag**: Implementare RAG completă folosind Semantic Kernel, baza de date vectorială Qdrant și încorporări JINA
+- **Arhitectură**: Ingestia documentelor → Segmentarea textului → Încorporări vectoriale → Căutare după similaritate → Răspunsuri cu context
+- **Tehnologii**: Microsoft.SemanticKernel, Qdrant.Client, încorporări BERT ONNX, completare de chat în flux continuu
 
-**RAG (Generare Îmbunătățită prin Recuperare)**
-- **dotNET/rag**: Implementare completă RAG folosind Semantic Kernel, baza de date vectorială Qdrant și încorporări JINA
-- **Arhitectură**: Ingestie document → Fragmentare text → Încorporări vectoriale → Căutare similaritate → Răspunsuri conștiente de context
-- **Tehnologii**: Microsoft.SemanticKernel, Qdrant.Client, încorporări BERT ONNX, completare chat în streaming
+**Aplicații desktop**
+- **electron/foundry-chat**: Aplicație de chat pregătită pentru producție, cu comutare între modele locale și/cloud
+- **Caracteristici**: Selector de modele, răspunsuri în flux continuu, gestionarea erorilor, implementare multiplatformă
+- **Arhitectură**: Proces principal Electron, comunicație IPC, scripturi preload securizate
 
-**Aplicații Desktop**
-- **electron/foundry-chat**: Aplicație de chat pregătită pentru producție cu comutare model local/cloud
-- **Funcționalități**: Selector model, răspunsuri în streaming, gestionare erori, implementare cross-platform
-- **Arhitectură**: Proces principal Electron, comunicare IPC, scripturi preload securizate
+**Exemple de integrare SDK**
+- **JavaScript (Node.js)**: Interacțiune de bază cu modelul și răspunsuri în flux continuu
+- **Python**: Utilizarea API-ului compatibil cu OpenAI, cu flux asincron
+- **Rust**: Integrare de nivel inferior cu reqwest și tokio pentru operații asincrone
 
-**Exemple de Integrare SDK**
-- **JavaScript (Node.js)**: Interacțiune de bază cu modelul și răspunsuri în streaming
-- **Python**: Utilizare API compatibil OpenAI cu streaming asincron
-- **Rust**: Integrare la nivel scăzut cu reqwest și tokio pentru operațiuni asincrone
+#### Cerințe preliminare pentru exemplele Foundry Local
 
-#### Cerințe preliminare pentru Exemplele Foundry Local
-
-**Cerințe de Sistem:**
+**Cerințe de sistem:**
 - Windows 11 cu Foundry Local instalat
-- Node.js v16+ pentru exemple JavaScript/Electron
-- .NET 8.0+ pentru exemple C#
+- Node.js v16+ pentru JavaScript/exemple Electron
+- .NET 8.0+ pentru C# exemple
 - Python 3.10+ pentru exemple Python
 - Rust 1.70+ pentru exemple Rust
 
 **Instalare:**
 ```powershell
-# Instalează Foundry Local
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# Verifică instalarea
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### Configurare Specifică Exemplului
+#### Configurare specifică exemplelor
 
-**Exemplul dotNET RAG:**
+**Exemplu RAG dotNET:**
 ```powershell
-# Instalați pachetele necesare prin NuGet
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Porniți baza de date vectorială Qdrant
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Rulați notebook-ul Jupyter
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Exemplul Electron Chat:**
+**Exemplu de chat Electron:**
 ```powershell
-# Setează variabilele de mediu pentru revenirea în cloud
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# Instalează dependențele și rulează
+# Install dependencies and run
 npm install
 npm start
 ```
 
-**Exemple JavaScript/Python/Rust:**
+**JavaScript/Python/Exemple Rust:**
 ```powershell
-# Descarcă modelul (exemplu cu phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# Rulează exemplul respectiv
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
 ```
 
-#### Funcționalități Cheie
+#### Caracteristici cheie
 
-**Catalog de Modele**
+**Catalog de modele**
 - Colecție cuprinzătoare de modele open-source preoptimizate
-- Modele optimizate pentru CPU, GPU și NPU pentru implementare imediată
-- Suport pentru familii populare de modele, inclusiv Llama, Mistral, Phi și modele specializate pe domenii
+- Modele optimizate pentru CPU-uri, GPU-uri și NPU-uri, gata pentru implementare imediată
+- Compatibilitate cu familii populare de modele, inclusiv Llama, Mistral, Phi și modele specializate pentru domenii specifice
 
 **Integrare CLI**
-- Interfață de linie de comandă pentru managementul și implementarea modelelor
-- Fluxuri automate de lucru pentru optimizare și cuantizare
-- Integrare cu medii de dezvoltare populare și pipeline-uri CI/CD
+- Interfață de linie de comandă pentru gestionarea și implementarea modelelor
+- Fluxuri de lucru automatizate pentru optimizare și cuantizare
+- Integrare cu medii populare de dezvoltare și cu pipeline-uri/CI/CD
 
-**Implementare Locală**
-- Funcționare complet offline fără dependențe cloud
-- Suport pentru formate și configurații personalizate de modele
-- Servirea eficientă a modelelor cu optimizare hardware automată
+**Implementare locală**
+- Funcționare complet offline, fără dependențe de cloud
+- Compatibilitate cu formate și configurații de modele personalizate
+- Servire eficientă a modelelor, cu optimizare automată pentru hardware
 
 ### 3. Windows ML
 
-Windows ML servește ca platforma AI de bază și runtime integrat pentru inferențe pe Windows, permițând dezvoltatorilor să implementeze modele personalizate eficient pe întreaga gamă largă de hardware Windows.
+Windows ML servește drept platformă AI de bază și runtime integrat pentru inferență în Windows, permițând dezvoltatorilor să implementeze eficient modele personalizate pe întregul ecosistem hardware Windows.
 
-#### Beneficii ale Arhitecturii
+#### Avantajele arhitecturii
 
-**Suport Universal pentru Hardware**
-- Optimizare automată pentru siliciul AMD, Intel, NVIDIA și Qualcomm
-- Suport pentru execuție CPU, GPU și NPU cu comutare transparentă
-- Abstracția hardware care elimină munca de optimizare specifică platformei
+**Compatibilitate universală cu hardware-ul**
+- Optimizare automată pentru procesoare AMD, Intel, NVIDIA și Qualcomm
+- Compatibilitate cu execuția pe CPU, GPU și NPU, cu comutare transparentă
+- Abstracție hardware care elimină necesitatea optimizării specifice platformei
 
-**Flexibilitate Model**
-- Suport pentru formatul model ONNX cu conversie automată din cadre populare
-- Implementare modele personalizate cu performanță de nivel producție
-- Integrare cu arhitecturi existente de aplicații Windows
+**Flexibilitatea modelelor**
+- Compatibilitate cu formatul de model ONNX și conversie automată din cadre de lucru populare
+- Implementarea modelelor personalizate cu performanță de nivel de producție
+- Integrare cu arhitecturile de aplicații Windows existente
 
-**Integrare Enterprise**
-- Compatibil cu cadrele de securitate și conformitate Windows
-- Suport pentru instrumente de implementare și management pentru enterprise
-- Integrare cu sistemele de management și monitorizare ale dispozitivelor Windows
+**Integrare enterprise**
+- Compatibilitate cu cadrele de securitate și conformitate Windows
+- Compatibilitate cu instrumentele enterprise de implementare și gestionare
+- Integrare cu sistemele Windows de gestionare și monitorizare a dispozitivelor
 
-## Flux de Lucru în Dezvoltare
+## Fluxul de lucru pentru dezvoltare
 
-### Faza 1: Configurarea Mediului și a Uneltelor
+### Etapa 1: Configurarea mediului și a instrumentelor
 
-**Pregătirea Mediului de Dezvoltare**
-1. Instalați Visual Studio 2022 cu sarcinile C++ și .NET
-2. Instalați Windows App SDK 1.8.1 sau versiuni ulterioare
-3. Configurați uneltele CLI Windows AI Foundry
+**Pregătirea mediului de dezvoltare**
+1. Instalați Visual Studio 2022 cu componentele de lucru C++ și .NET
+2. Instalați Windows App SDK 1.8.1 sau o versiune ulterioară
+3. Configurați instrumentele CLI Windows AI Foundry
 4. Configurați extensia AI Toolkit pentru Visual Studio Code
-5. Stabiliți unelte pentru profilare și monitorizare a performanței
-6. Asigurați configurația build ARM64 pentru optimizarea PC-ului Copilot+
+5. Configurați instrumente de profilare și monitorizare a performanței
+6. Asigurați configurarea compilării ARM64 pentru optimizarea Copilot+ PC
 
-**Configurarea Repozitoriului cu Exemple**
-1. Clonați [Windows App SDK Samples repository](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Navigați la `Samples/WindowsAIFoundry/cs-winui` pentru exemple API Windows AI
-3. Navigați la `Samples/WindowsML` pentru exemple complete Windows ML
-4. Revizuiți [cerințele de build](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) pentru platformele țintă
+**Configurarea depozitului de exemple**
+1. Clonați depozitul [Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Navigați la `Samples/WindowsAIFoundry/cs-winui` pentru exemple de API Windows AI
+3. Navigați la `Samples/WindowsML` pentru exemple Windows ML cuprinzătoare
+4. Consultați [cerințele de compilare](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) pentru platformele vizate
 
-**Explorarea Galeriei AI Dev**
-- Explorați aplicații example și implementări de referință
+**Explorarea AI Dev Gallery**
+- Explorați aplicațiile demonstrative și implementările de referință
 - Testați API-urile Windows AI cu demonstrații interactive
-- Revizuiți codul sursă pentru bune practici și modele
-- Identificați exemple relevante pentru cazul dvs. specific de utilizare
+- Consultați codul sursă pentru bune practici și modele de implementare
+- Identificați exemplele relevante pentru cazul dvs. specific de utilizare
 
-### Faza 2: Selecția Modelului și Integrarea
+### Etapa 2: Selectarea și integrarea modelelor
 
-**Analiza Cerințelor**
+**Analiza cerințelor**
 - Definiți cerințele funcționale pentru capabilitățile AI
-- Stabiliți constrângerile de performanță și țintele de optimizare
+- Stabiliți limitele de performanță și obiectivele de optimizare
 - Evaluați cerințele de confidențialitate și securitate
 - Planificați arhitectura de implementare și strategiile de scalare
 
-**Evaluarea Modelului**
+**Evaluarea modelelor**
 - Folosiți Foundry Local pentru a testa modele open-source pentru cazul dvs. de utilizare
-- Evaluați API-urile Windows AI în raport cu cerințele modelului personalizat
-- Evaluați compromisurile între dimensiunea modelului, acuratețe și viteza inferenței
+- Comparați API-urile Windows AI cu cerințele modelelor personalizate
+- Evaluați compromisurile dintre dimensiunea modelului, precizie și viteza de inferență
 - Prototipați abordări de integrare cu modelele selectate
 
-### Faza 3: Dezvoltarea Aplicației
+### Etapa 3: Dezvoltarea aplicației
 
-**Integrare de Bază**
-- Implementați integrarea API Windows AI cu gestionare corectă a erorilor
-- Proiectați interfețe care să acomodeze fluxurile de procesare AI
-- Implementați strategii de caching și optimizare pentru inferența modelelor
+**Integrarea de bază**
+- Implementați integrarea API-urilor Windows AI cu gestionarea adecvată a erorilor
+- Proiectați interfețe de utilizator care să țină cont de fluxurile de lucru pentru procesarea AI
+- Implementați strategii de memorare în cache și optimizare pentru inferența modelelor
 - Adăugați telemetrie și monitorizare pentru performanța operațiunilor AI
 
-**Testare și Validare**
+**Testare și validare**
 - Testați aplicațiile pe diferite configurații hardware Windows
-- Validați metrici de performanță în diverse condiții de încărcare
-- Implementați testare automată pentru fiabilitatea funcționalității AI
-- Realizați teste de experiență a utilizatorului cu funcții îmbunătățite AI
+- Validați indicatorii de performanță în diverse condiții de încărcare
+- Implementați testarea automatizată pentru a asigura fiabilitatea funcționalității AI
+- Testați experiența utilizatorului pentru caracteristicile îmbunătățite cu AI
 
-### Faza 4: Optimizare și Implementare
+### Etapa 4: Optimizare și implementare
 
-**Optimizarea Performanței**
-- Profilarea performanței aplicației pe diferite configurații hardware țintă
+**Optimizarea performanței**
+- Profilați performanța aplicației pe configurațiile hardware vizate
 - Optimizați utilizarea memoriei și strategiile de încărcare a modelelor
-- Implementați comportament adaptiv bazat pe capabilitățile hardware disponibile
-- Ajustați experiența utilizatorilor pentru scenarii diferite de performanță
+- Implementați un comportament adaptiv în funcție de capabilitățile hardware disponibile
+- Ajustați experiența utilizatorului pentru diferite scenarii de performanță
 
-**Implementare în Producție**
-- Ambalați aplicațiile cu dependențele corecte ale modelelor AI
+**Implementarea în producție**
+- Împachetați aplicațiile cu dependențele corespunzătoare ale modelelor AI
 - Implementați mecanisme de actualizare pentru modele și logica aplicației
-- Configurați monitorizare și analiză pentru mediile de producție
-- Planificați strategii de lansare pentru implementările enterprise și consumatori
+- Configurați monitorizarea și analiza pentru mediile de producție
+- Planificați strategiile de lansare pentru implementări enterprise și destinate consumatorilor
 
-## Exemple Practice de Implementare
+## Exemple practice de implementare
 
-### Exemplu 1: Aplicație Inteligentă pentru Procesarea Documentelor
+### Exemplul 1: Aplicație inteligentă pentru procesarea documentelor
 
-Construiți o aplicație Windows care procesează documente folosind multiple capabilități AI:
+Creați o aplicație Windows care procesează documente folosind mai multe capabilități AI:
 
-**Tehnologii Folosite:**
-- Phi Silica pentru rezumarea documentelor și răspuns la întrebări
-- API-uri OCR pentru extragere text din documente scanate
-- API-uri de descriere imagini pentru analiza tabelelor și diagramelor
+**Tehnologii utilizate:**
+- Phi Silica pentru rezumarea documentelor și răspunsuri la întrebări
+- API-uri OCR pentru extragerea textului din documente scanate
+- API-uri de descriere a imaginilor pentru analiza diagramelor și graficelor
 - Modele ONNX personalizate pentru clasificarea documentelor
 
-**Abordare de Implementare:**
-- Proiectați o arhitectură modulară cu componente AI plugabile
-- Implementați procesare asincronă pentru loturi mari de documente
-- Adăugați indicatori de progres și suport pentru anulare în operațiuni lungi
-- Includeți capabilitate offline pentru procesarea documentelor sensibile
+**Abordarea implementării:**
+- Proiectați o arhitectură modulară cu componente AI interschimbabile
+- Implementați procesarea asincronă pentru loturi mari de documente
+- Adăugați indicatori de progres și suport pentru anularea operațiilor de durată
+- Includeți funcționarea offline pentru procesarea documentelor sensibile
 
-### Exemplu 2: Sistem de Gestionare a Inventarului pentru Retail
+### Exemplul 2: Sistem de gestionare a inventarului pentru retail
 
-Creați un sistem de inventar alimentat de AI pentru aplicații retail:
+Creați un sistem de inventar bazat pe AI pentru aplicații de retail:
 
-**Tehnologii Folosite:**
+**Tehnologii utilizate:**
 - Segmentarea imaginilor pentru identificarea produselor
-- Modele vizuale personalizate pentru clasificarea brandului și categoriei
-- Implementare Foundry Local a modelelor de limbaj specializate retail
-- Integrare cu sisteme POS și de inventar existente
+- Modele de viziune personalizate pentru clasificarea mărcilor și categoriilor
+- Implementarea Foundry Local a modelelor lingvistice specializate pentru retail
+- Integrare cu sistemele POS și de inventar existente
 
-**Abordare de Implementare:**
-- Construiți integrare cameră pentru scanare în timp real a produselor
-- Implementați recunoaștere coduri de bare și vizuală a produselor
-- Adăugați interogări de inventar în limbaj natural folosind modele locale de limbaj
-- Proiectați o arhitectură scalabilă pentru implementare multi-magazin
+**Abordarea implementării:**
+- Construiți integrarea camerei pentru scanarea produselor în timp real
+- Implementați recunoașterea codurilor de bare și a produselor vizuale
+- Adăugați interogări în limbaj natural despre inventar, folosind modele lingvistice locale
+- Proiectați o arhitectură scalabilă pentru implementarea în mai multe magazine
 
-### Exemplu 3: Asistent de Documentare în Sănătate
+### Exemplul 3: Asistent pentru documentația medicală
 
-Dezvoltați un instrument de documentare în sănătate care respectă confidențialitatea:
+Dezvoltați un instrument de documentare medicală care protejează confidențialitatea:
 
-**Tehnologii Folosite:**
-- Phi Silica pentru generare note medicale și suport decizional clinic
-- OCR pentru digitizarea înregistrărilor medicale scrise de mână
-- Modele personalizate medicale implementate prin Windows ML
-- Stocare locală vectorială pentru recuperarea cunoștințelor medicale
+**Tehnologii utilizate:**
+- Phi Silica pentru generarea notelor medicale și sprijinirea deciziilor clinice
+- OCR pentru digitizarea fișelor medicale scrise de mână
+- Modele lingvistice medicale personalizate implementate prin Windows ML
+- Stocare locală de vectori pentru regăsirea informațiilor medicale
 
-**Abordare de Implementare:**
-- Asigurați funcționare complet offline pentru confidențialitatea pacientului
-- Implementați validarea și sugestia terminologiei medicale
-- Adăugați jurnalizare audit pentru conformitate cu reglementările
+**Abordarea implementării:**
+- Asigurați funcționarea complet offline pentru protejarea confidențialității pacienților
+- Implementați validarea și sugerarea terminologiei medicale
+- Adăugați jurnalizarea de audit pentru conformitatea cu reglementările
 - Proiectați integrarea cu sistemele existente de dosare medicale electronice
 
-## Strategii de Optimizare a Performanței
+## Strategii de optimizare a performanței
 
-### Dezvoltare Conștientă de Hardware
+### Dezvoltare adaptată la hardware
 
-**Optimizare NPU**
-- Proiectați aplicații pentru a valorifica capabilitățile NPU pe PC-uri Copilot+
-- Implementați fallback grațios la GPU/CPU pe dispozitive fără NPU
-- Optimizați formatele modelelor pentru accelerare specifică NPU
+**Optimizarea NPU**
+- Proiectați aplicații care să folosească capabilitățile NPU ale PC-urilor Copilot+
+- Implementați revenirea fără întreruperi la GPU/și CPU pe dispozitivele fără NPU
+- Optimizați formatele modelelor pentru accelerarea specifică NPU
 - Monitorizați utilizarea NPU și caracteristicile termice
 
-**Gestionarea Memoriei**
-- Implementați strategii eficiente de încărcare și caching al modelelor
-- Utilizați maparea memoriei pentru modele mari pentru reducerea timpului de pornire
-- Proiectați aplicații conștiente de memorie pentru dispozitive cu resurse limitate
+**Gestionarea memoriei**
+- Implementați strategii eficiente de încărcare și memorare în cache a modelelor
+- Folosiți maparea memoriei pentru modelele mari, reducând astfel timpul de pornire
+- Proiectați aplicații cu consum redus de memorie pentru dispozitive cu resurse limitate
 - Implementați cuantizarea modelelor pentru optimizarea memoriei
 
-**Eficiența Bateriei**
-- Optimizați operațiunile AI pentru consum minim de energie
-- Implementați procesare adaptivă bazată pe starea bateriei
-- Proiectați procesare eficientă în fundal pentru operațiuni AI continue
-- Utilizați unelte de profilare a consumului energetic pentru optimizare
+**Eficiența bateriei**
+- Optimizați operațiunile AI pentru un consum minim de energie
+- Implementați procesarea adaptivă în funcție de nivelul bateriei
+- Proiectați procesarea eficientă în fundal pentru operațiunile AI continue
+- Folosiți instrumente de profilare a consumului pentru a optimiza utilizarea energiei
 
-### Considerații privind Scalabilitatea
+### Considerații privind scalabilitatea
 
-**Multi-threading**
-- Proiectați operațiuni AI sigure pentru fire pentru procesare concurentă
-- Implementați distribuția eficientă a muncii pe nucleele disponibile
-- Utilizați pattern-uri async/await pentru operațiuni AI neblocante
-- Planificați optimizarea pool-ului de fire pentru diferite configurații hardware
+**Execuția cu mai multe fire**
+- Proiectați operațiuni AI sigure pentru fire de execuție, destinate procesării concurente
+- Implementați distribuirea eficientă a sarcinilor între nucleele disponibile
+- Folosiți modele/async/await pentru operațiuni AI neblocante
+- Planificați optimizarea pool-ului de fire de execuție pentru diferite configurații hardware
 
-**Strategii de Caching**
-- Implementați caching inteligent pentru operațiunile AI utilizate frecvent
-- Proiectați strategii de invalidare a cache-ului pentru actualizări de modele
-- Utilizați caching persistent pentru operațiuni costisitoare de preprocesare
-- Implementați caching distribuit pentru scenarii multi-utilizator
+**Strategii de memorare în cache**
+- Implementați memorarea inteligentă în cache pentru operațiunile AI utilizate frecvent
+- Proiectați strategii de invalidare a cache-ului pentru actualizările modelelor
+- Folosiți memorarea persistentă în cache pentru operațiunile costisitoare de preprocesare
+- Implementați memorarea distribuită în cache pentru scenarii cu mai mulți utilizatori
 
-## Cele Mai Bune Practici pentru Securitate și Confidențialitate
+## Cele mai bune practici de securitate și confidențialitate
 
-### Protecția Datelor
+### Protecția datelor
 
-**Procesare Locală**
+**Procesare locală**
 - Asigurați-vă că datele sensibile nu părăsesc niciodată dispozitivul local
-- Implementați stocare securizată pentru modelele AI și date temporare
-- Utilizați funcționalitățile de securitate Windows pentru sandboxing-ul aplicației
-- Aplicați criptare pentru modelele stocate și rezultatele intermediare de procesare
+- Implementați stocarea securizată pentru modelele AI și datele temporare
+- Folosiți caracteristicile de securitate Windows pentru izolarea aplicațiilor
+- Aplicați criptarea modelelor stocate și a rezultatelor intermediare ale procesării
 
-**Securitatea Modelului**
-- Validați integritatea modelului înainte de încărcare și executare
+**Securitatea modelelor**
+- Validați integritatea modelelor înainte de încărcare și execuție
 - Implementați mecanisme securizate de actualizare a modelelor
-- Utilizați modele semnate pentru a preveni manipularea
-- Aplicați controale de acces pentru fișierele model și configurații
+- Folosiți modele semnate pentru a preveni modificarea neautorizată
+- Aplicați controale de acces pentru fișierele modelelor și configurații
 
-### Considerații privind Conformitatea
+### Considerații privind conformitatea
 
-**Aliniere cu Reglementările**
-- Proiectați aplicații care să respecte GDPR, HIPAA și alte cerințe legale
-- Implementați jurnalizare audit pentru procesele decizionale AI
-- Oferiți funcții de transparență pentru rezultatele generate de AI
-- Permiteți controlul utilizatorilor asupra procesării datelor AI
+**Alinierea la reglementări**
+- Proiectați aplicații care să respecte GDPR, HIPAA și alte cerințe de reglementare
+- Implementați jurnalizarea de audit pentru procesele de luare a deciziilor AI
+- Asigurați transparența rezultatelor generate de AI
+- Permiteți utilizatorilor să controleze procesarea datelor de către AI
 
-**Securitate Enterprise**
-- Integrați cu politicile de securitate enterprise Windows
-- Susțineți implementarea gestionată prin unelte de management enterprise
-- Implementați controale de acces bazate pe roluri pentru funcționalitățile AI
-- Oferiți controale administrative pentru funcționalitatea AI
+**Securitate enterprise**
+- Integrați-vă cu politicile de securitate enterprise Windows
+- Asigurați suport pentru implementarea gestionată prin instrumente de management enterprise
+- Implementați controale de acces bazate pe roluri pentru caracteristicile AI
+- Furnizați controale administrative pentru funcționalitatea AI
 
-## Depanare și Debugging
+## Depanare și diagnosticare
 
-### Provocări Comune în Dezvoltare
+### Provocări comune în dezvoltare
 
-**Probleme de Configurare Build**
-- Asigurați configurația platformei ARM64 pentru exemple API Windows AI
-- Verificați compatibilitatea versiunii Windows App SDK (minimum 1.8.1)
-- Verificați configurarea identității pachetului (cerută pentru API-urile Windows AI)
-- Validarea suportului uneltelor build pentru versiunea framework țintă
+**Probleme de configurare a compilării**
+- Asigurați configurarea platformei ARM64 pentru exemplele de API Windows AI
+- Verificați compatibilitatea versiunii Windows App SDK (Este necesară versiunea 1.8.1 sau ulterioară)
+- Verificați dacă identitatea pachetului este configurată corect (necesară pentru API-urile Windows AI)
+- Validați dacă instrumentele de compilare acceptă versiunea cadrului de lucru vizat
 
-**Probleme de Încărcare a Modelului**
-- Validați compatibilitatea modelului ONNX cu Windows ML
-- Verificați integritatea fișierului model și cerințele de format
-- Verificați cerințele de capabilitate hardware pentru modele specifice
-- Depanați probleme de alocare memorie în timpul încărcării modelului
-- Asigurați înregistrarea providerului de execuție pentru accelerare hardware
+**Probleme la încărcarea modelelor**
+- Validați compatibilitatea modelelor ONNX cu Windows ML
+- Verificați integritatea fișierelor modelului și cerințele de format
+- Verificați cerințele privind capabilitățile hardware pentru anumite modele
+- Depanați problemele de alocare a memoriei în timpul încărcării modelelor
+- Asigurați înregistrarea furnizorului de execuție pentru accelerarea hardware
 
-**Considerații privind Modurile de Implementare**
-- **Mod Self-Contained**: Suport complet cu dimensiune mai mare a implementării
-- **Mod Framework-Dependent**: Amprentă mai mică dar necesită runtime partajat
-- **Aplicații Neîmpachetate**: Nu mai sunt suportate pentru API-urile Windows AI
-- Folosiți `dotnet run -p:Platform=ARM64 -p:SelfContained=true` pentru implementare self-contained ARM64
+**Considerații privind modul de implementare**
+- **Mod autonom**: Complet acceptat, dar cu o dimensiune mai mare a implementării
+- **Mod dependent de cadru de lucru**: Amprentă redusă, dar necesită un runtime partajat
+- **Aplicații fără pachet**: Nu mai sunt acceptate pentru API-urile Windows AI
+- Folosiți `dotnet run -p:Platform=ARM64 -p:SelfContained=true` pentru implementarea ARM64 autonomă
 
-**Probleme de Performanță**
-- Profilarea performanței aplicației pe diferite configurații hardware
-- Identificarea blocajelor în pipeline-urile de procesare AI
-- Optimizarea operațiunilor de preprocesare și postprocesare a datelor
-- Implementarea monitorizării performanței și alertelor
+**Probleme de performanță**
+- Profilați performanța aplicației pe diferite configurații hardware
+- Identificați blocajele din pipeline-urile de procesare AI
+- Optimizați operațiunile de preprocesare și postprocesare a datelor
+- Implementați monitorizarea performanței și alertele
 
-**Dificultăți de Integrare**
-- Depanarea problemelor de integrare API cu gestionare corectă a erorilor
-- Validarea formatelor datelor de intrare și a cerințelor de preprocesare
-- Testarea extinsă a cazurilor-limită și a condițiilor de eroare
-- Implementarea unei logări complete pentru depanarea problemelor din producție
+**Dificultăți de integrare**
+- Depanați problemele de integrare a API-urilor cu gestionarea adecvată a erorilor
+- Validați formatele datelor de intrare și cerințele de preprocesare
+- Testați temeinic cazurile-limită și condițiile de eroare
+- Implementați jurnalizarea cuprinzătoare pentru depanarea problemelor din producție
 
-### Unelte și Tehnici de Debugging
+### Instrumente și tehnici de depanare
 
-**Integrare Visual Studio**
-- Folosiți debugger-ul AI Toolkit pentru analiza execuției modelelor
-- Implementați profilare de performanță pentru operațiunile AI
-- Depanați operațiile AI asincrone cu gestionare corectă a excepțiilor
-- Folosiți unelte de profilare a memoriei pentru optimizare
+**Integrarea cu Visual Studio**
+- Folosiți depanatorul AI Toolkit pentru analiza execuției modelelor
+- Implementați profilarea performanței pentru operațiunile AI
+- Depanați operațiunile AI asincrone cu gestionarea adecvată a excepțiilor
+- Folosiți instrumente de profilare a memoriei pentru optimizare
 
-**Unelte Windows AI Foundry**
-- Valorificați Foundry Local CLI pentru testarea și validarea modelelor
-- Utilizați uneltele de testare API Windows AI pentru verificarea integrării
-- Implementați logare personalizată pentru monitorizarea operațiunilor AI
-- Creați testări automate pentru fiabilitatea funcționalității AI
+**Instrumente Windows AI Foundry**
+- Folosiți CLI-ul Foundry Local pentru testarea și validarea modelelor
+- Folosiți instrumentele de testare a API-urilor Windows AI pentru verificarea integrării
+- Implementați jurnalizarea personalizată pentru monitorizarea operațiunilor AI
+- Creați teste automatizate pentru a asigura fiabilitatea funcționalității AI
 
-## Pregătirea Aplicațiilor pentru Viitor
+## Pregătirea aplicațiilor pentru viitor
 
-### Tehnologii Emergente
+### Tehnologii emergente
 
-**Hardware de Ultimă Generație**
-- Proiectați aplicații pentru a valorifica viitoarele capabilități NPU
-- Planificați modele cu dimensiuni și complexitate crescute
-- Implementați arhitecturi adaptive pentru hardware în evoluție
-- Luați în considerare algoritmi pregătiți pentru cuantice pentru compatibilitate viitoare
+**Hardware de generație următoare**
+- Proiectați aplicații care să folosească viitoarele capabilități NPU
+- Planificați creșterea dimensiunii și complexității modelelor
+- Implementați arhitecturi adaptive pentru hardware-ul în continuă evoluție
+- Luați în considerare algoritmi pregătiți pentru calculul cuantic, pentru compatibilitate viitoare
 
-**Capabilități AI Avansate**
-- Pregătiți integrarea AI multimodală pe mai multe tipuri de date
-- Planificați AI colaborativ în timp real între mai multe dispozitive
+**Capabilități AI avansate**
+- Pregătiți-vă pentru integrarea AI multimodală, cu suport pentru mai multe tipuri de date
+- Planificați colaborarea AI în timp real între mai multe dispozitive
 - Proiectați pentru capabilități de învățare federată
-- Luați în considerare arhitecturi hibride edge-cloud
+- Luați în considerare arhitecturi hibride de inteligență edge-cloud
 
-### Învățare Continuă și Adaptare
+### Învățare și adaptare continuă
 
-**Actualizări de Model**
-- Implementați mecanisme fluente de actualizare a modelelor
-- Proiectați aplicații să se adapteze la capabilități îmbunătățite ale modelelor
-- Planificați compatibilitate înapoi cu modelele existente
-- Implementați testare A/B pentru evaluarea performanței modelelor
+**Actualizări ale modelelor**
+- Implementați mecanisme de actualizare fără întreruperi a modelelor
+- Proiectați aplicații care să se adapteze la capabilitățile îmbunătățite ale modelelor
+- Planificați compatibilitatea inversă cu modelele existente
+- Implementați testarea/A/B pentru evaluarea performanței modelelor
 
-**Evoluția Funcționalităților**
-- Proiectați arhitecturi modulare care să acomodeze noi capabilități AI
-- Planificați integrarea noilor API-uri Windows AI emergente
-- Implementați feature flags pentru lansarea graduală a capacităților
-- Proiectați interfețe care să se adapteze la funcții AI îmbunătățite
+**Evoluția caracteristicilor**
+- Proiectați arhitecturi modulare care să permită adăugarea de capabilități AI noi
+- Planificați integrarea viitoarelor API-uri Windows AI
+- Implementați indicatoare de caracteristici pentru lansarea treptată a capabilităților
+- Proiectați interfețe de utilizator care să se adapteze la caracteristicile AI îmbunătățite
 
 ## Concluzie
 
-Dezvoltarea Windows Edge AI reprezintă convergența capabilităților AI puternice cu platforma Windows robustă, securizată și scalabilă. Prin stăpânirea ecosistemului Windows AI Foundry, dezvoltatorii pot crea aplicații inteligente care oferă experiențe excepționale utilizatorilor păstrând cele mai înalte standarde de confidențialitate, securitate și performanță.
+Dezvoltarea Edge AI pentru Windows reprezintă convergența dintre capabilitățile AI puternice și platforma Windows robustă, sigură și scalabilă. Stăpânind ecosistemul Windows AI Foundry, dezvoltatorii pot crea aplicații inteligente care oferă experiențe excepționale utilizatorilor, respectând în același timp cele mai înalte standarde de confidențialitate, securitate și performanță.
 
-Combinația de API-uri Windows AI, Foundry Local și Windows ML oferă o bază fără egal pentru construirea următoarei generații de aplicații inteligente Windows. Pe măsură ce AI continuă să evolueze, platforma Windows asigură scalabilitatea aplicațiilor tale cu tehnologiile emergente, menținând compatibilitatea și performanța pe ecosistemul divers de hardware Windows.
+Combinația dintre API-urile Windows AI, Foundry Local și Windows ML oferă o bază fără egal pentru dezvoltarea următoarei generații de aplicații Windows inteligente. Pe măsură ce AI continuă să evolueze, platforma Windows garantează că aplicațiile dvs. vor putea scala odată cu tehnologiile emergente, păstrând compatibilitatea și performanța pe diversul ecosistem hardware Windows.
 
-Indiferent dacă dezvoltați aplicații pentru consumatori, soluții enterprise sau unelte industriale specializate, dezvoltarea Windows Edge AI vă oferă puterea să creați experiențe inteligente, responsive și profund integrate care valorifică întregul potențial al dispozitivelor moderne Windows.
+Indiferent dacă dezvoltați aplicații pentru consumatori, soluții enterprise sau instrumente specializate pentru anumite industrii, dezvoltarea Edge AI pentru Windows vă permite să creați experiențe inteligente, receptive și profund integrate, care valorifică pe deplin potențialul dispozitivelor Windows moderne.
 
-## Resurse Suplimentare
+## Resurse suplimentare
 
-### Documentație și Învățare
+### Documentație și învățare
 - [Documentația Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
-- [Referință API-uri Windows AI](https://learn.microsoft.com/windows/ai/apis/)
-- [Ghid de începere pentru construirea unei aplicații cu API-urile Windows AI](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Introducere Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Referință pentru API-urile Windows AI](https://learn.microsoft.com/windows/ai/apis/)
+- [Începeți să creați o aplicație cu API-urile Windows AI](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Introducere în Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Prezentare generală Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Cerințe de sistem Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
+- [Cerințe de sistem pentru Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
 - [Configurarea mediului de dezvoltare Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Repozitoare și cod exemplu
+### Depozite de exemple și cod
 - [Exemple Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
 - [Exemple Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
 - [Exemple de inferență ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Repozitorul de exemple Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Depozitul de exemple Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
 
-### Unelte de dezvoltare
+### Instrumente de dezvoltare
 - [AI Toolkit pentru Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [Galeria AI Dev](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
 - [Exemple Windows AI](https://learn.microsoft.com/windows/ai/samples/)
-- [Unelte pentru conversia modelelor](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
+- [Instrumente de conversie a modelelor](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
-### Suport tehnic
+### Asistență tehnică
 - [Documentația Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Documentația ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Documentația Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Raportează probleme - Exemple Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Raportați probleme - Exemple Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
-### Comunitate și suport
+### Comunitate și asistență
 - [Comunitatea dezvoltatorilor Windows](https://developer.microsoft.com/en-us/windows/)
-- [Blog Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
-- [Training AI Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Blogul Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
+- [Formare AI Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Acest ghid este conceput să evolueze împreună cu ecosistemul Windows AI în continuă dezvoltare rapidă. Actualizările regulate asigură alinierea la cele mai recente capabilități ale platformei și cele mai bune practici de dezvoltare.*
+*Acest ghid este conceput să evolueze odată cu ecosistemul Windows AI, care avansează rapid. Actualizările regulate asigură alinierea la cele mai recente capabilități ale platformei și la cele mai bune practici de dezvoltare.*
 
-[08. Lucru practic cu Microsoft Foundry Local - Setul complet de unelte pentru dezvoltatori](../Module08/README.md)
+[08. Practică cu Microsoft Foundry Local - Set complet de instrumente pentru dezvoltatori](../Module08/README.md)
 
 ---
 

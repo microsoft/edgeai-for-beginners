@@ -1,29 +1,29 @@
-# 5 sesijos pavyzdys: Daugelio agentų koordinavimas
+# 5 sesijos pavyzdys: kelių agentų orkestravimas
 
-Šiame pavyzdyje demonstruojamas koordinatoriaus + specialistų modelis naudojant Foundry Local OpenAI suderinamą galinį tašką.
+Šiame pavyzdyje demonstruojamas koordinatoriaus ir specialistų šablonas, naudojant su OpenAI suderinamą Foundry Local galinį punktą.
 
 ## Paleidimas (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry model run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
-## Patikrinimas
-```cmd
-curl http://localhost:8000/v1/models
-```
+SDK atsisiunčia ir įkelia numatytąjį `qwen3-0.6b` modelį, tada paleidžia pasirenkamą HTTP tarnybą.
 
 ## Trikčių šalinimas
-- Jei VS Code pažymi `import specialists` kaip neišspręstą `coordinator.py` faile, įsitikinkite, kad paleidžiate kaip modulį ir interpretatorius nukreiptas į `Module08/.venv`:
+- Jei VS Code pažymi `import specialists` kaip neišspręstą faile `coordinator.py`, įsitikinkite, kad paleidžiate kaip modulį, o interpretuotojas nurodo į `Module08/.venv`:
 	- Paleiskite: `python -m samples.05.agents.coordinator`
-	- Pasirinkite interpretatorių: `Module08/.venv/Scripts/python.exe` (Ctrl+Shift+P → Python: Select Interpreter)
+	- Pasirinkite interpretuotoją: `Module08/.venv/Scripts/python.exe` (Ctrl+Shift+P → Python: Select Interpreter)
 
 ## Nuorodos
-- Foundry Local (Mokymasis): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Azure AI agentų apžvalga: https://learn.microsoft.com/azure/ai-services/agents/overview
-- Funkcijų kvietimo pavyzdys (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
+- Foundry Local (Sužinokite): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- Azure AI Agents apžvalga: https://learn.microsoft.com/azure/ai-services/agents/overview
+- Funkcijų iškvietimo pavyzdys (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

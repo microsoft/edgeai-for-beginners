@@ -1,15 +1,15 @@
-# Töötuba Näidised - Kiire Viitekaart
+# Töötoa näited – kiirviide
 
 **Viimati uuendatud**: 8. oktoober 2025
 
 ---
 
-## 🚀 Kiire alustamine
+## 🚀 Kiirstart
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,18 +21,18 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 Näidiste ülevaade
+## 📂 Näidete ülevaade
 
-| Sessioon | Näidis | Eesmärk | Aeg |
-|----------|--------|---------|------|
-| 01 | `chat_bootstrap.py` | Põhiline vestlus + voogedastus | ~30s |
-| 02 | `rag_pipeline.py` | RAG koos sisenditega | ~45s |
-| 02 | `rag_eval_ragas.py` | RAG hindamine | ~60s |
-| 03 | `benchmark_oss_models.py` | Mudelite võrdlus | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Multi-agent süsteem | ~60s |
-| 06 | `models_router.py` | Kavatsuste suunamine | ~45s |
-| 06 | `models_pipeline.py` | Mitmeastmeline torustik | ~60s |
+| Seanss | Näidis | Eesmärk | Aeg |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Põhiline vestlus + voogedastus | ~30 s |
+| 02 | `rag_pipeline.py` | RAG manustega | ~45 s |
+| 02 | `rag_eval_ragas.py` | RAG-i hindamine | ~60 s |
+| 03 | `benchmark_oss_models.py` | Mudelite võrdlus | ~2 min |
+| 04 | `model_compare.py` | SLM vs LLM | ~45 s |
+| 05 | `agents_orchestrator.py` | Mitme agendiga süsteem | ~60 s |
+| 06 | `models_router.py` | Kavatsuse suunamine | ~45 s |
+| 06 | `models_pipeline.py` | Mitmeetapiline töövoog | ~60 s |
 
 ---
 
@@ -41,32 +41,35 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### Olulised
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### Sessioonipõhised
+### Seansipõhised
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -98,35 +101,35 @@ python scripts/test_samples.py --verbose
 ### Ühenduse viga
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### Impordiviga
+### Importimisviga
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Mudelit ei leitud
+### Mudel pole leitud
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Aeglane jõudlus
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### Kliendi hankimine
+### Hangi klient
 ```python
 from workshop_utils import get_client
 
@@ -164,7 +167,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -183,33 +186,34 @@ for chunk in stream:
 
 ---
 
-## 📊 Mudeli valik
+## 📊 Mudeli valimine
 
-| Mudel | Suurus | Parim kasutus | Kiirus |
-|-------|--------|--------------|--------|
-| `qwen2.5-0.5b` | 0.5B | Kiire klassifikatsioon | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Kiire koodi genereerimine | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Loov kirjutamine | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Kood, refaktorimine | ⚡⚡ |
-| `phi-4-mini` | 4B | Üldine, kokkuvõtted | ⚡⚡ |
-| `qwen2.5-7b` | 7B | Keeruline arutlemine | ⚡ |
+| Mudel | Suurus | Sobib kõige paremini | Kiirus |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0,5B | Kiire klassifitseerimine | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0,5B | Kiire koodi genereerimine | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1,7B | Loovkirjutamine | ⚡⚡ |
+| `phi-3.5-mini` | 3,5B | Kood, refaktoreerimine | ⚡⚡ |
+| `qwen3-0.6b` | 0,6B | Üldotstarbeline, kokkuvõtted | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Üldotstarbeline, kokkuvõtted | ⚡⚡ |
+| `qwen2.5-7b` | 7B | Keerukas arutlus | ⚡ |
 
 ---
 
 ## 🔗 Ressursid
 
 - **SDK dokumentatsioon**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Kiire viide**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **Kiirviide**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Näpunäited
 
-1. **Vahemälu kliendid**: `workshop_utils` teeb seda teie eest
-2. **Kasuta väiksemaid mudeleid**: Alusta testimiseks `qwen2.5-0.5b` mudeliga
-3. **Luba kasutusstatistika**: Määra `SHOW_USAGE=1`, et jälgida tokenite kasutust
-4. **Partii töötlemine**: Töötle mitu sisendit järjest
-5. **Vähenda max_tokens väärtust**: Vähendab latentsust kiirete vastuste jaoks
+1. **Puhverda kliendid**: `workshop_utils` puhverdab teie eest
+2. **Kasuta väiksemaid mudeleid**: Alusta mudeliga `qwen3-0.6b` testimiseks
+3. **Luba kasutusstatistika**: Määra `SHOW_USAGE=1` tokenite jälgimiseks
+4. **Paketttöötlus**: Töötle mitu viipa järjest
+5. **Vähenda max_tokens**: Vähendab kiirete vastuste latentsust
 
 ---
 
@@ -221,22 +225,22 @@ python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Mudelite võrdlemine
+### Võrdle mudeleid
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG torustik
+### RAG-i töövoog
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Multi-agent süsteem
+### Mitme agendiga süsteem
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Kiire abi**: Käivita ükskõik milline näidis `--help` käsuga `samples` kataloogist või vaata docstring'i:
+**Kiirabi**: Käivita mis tahes näidis käsuga `--help` kataloogist `samples` või vaata docstring'i:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Kõik näidised uuendatud oktoobris 2025 vastavalt Foundry Local SDK parimatele praktikatele** ✨
+**Kõiki näiteid uuendati 2025. aasta oktoobris, järgides Foundry Local SDK parimaid tavasid ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palun olge teadlik, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

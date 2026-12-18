@@ -1,41 +1,41 @@
-# Workshop Notebooks - Mwongozo wa Kutatua Matatizo
+# Madaftari ya Warsha - Mwongozo wa Utatuzi wa Matatizo
 
-## Jedwali la Maudhui
+## Yaliyomo
 
-- [Masuala ya Kawaida na Suluhisho](../../../../Workshop/notebooks)
-- [Masuala Maalum ya Kipindi cha 04](../../../../Workshop/notebooks)
-- [Masuala Maalum ya Kipindi cha 05](../../../../Workshop/notebooks)
-- [Masuala Maalum ya Kipindi cha 06](../../../../Workshop/notebooks)
-- [Masuala Maalum ya Vifaa](../../../../Workshop/notebooks)
-- [Amri za Uchunguzi](../../../../Workshop/notebooks)
-- [Kupata Msaada](../../../../Workshop/notebooks)
+- [Matatizo ya Kawaida na Suluhisho](#common-issues-and-solutions)
+- [Matatizo Mahususi ya Kipindi cha 04](#session-04-specific-issues)
+- [Matatizo Mahususi ya Kipindi cha 05](#session-05-specific-issues)
+- [Matatizo Mahususi ya Kipindi cha 06](#session-06-specific-issues)
+- [Matatizo Mahususi ya Vifaa](#hardware-specific-issues)
+- [Amri za Utambuzi](#diagnostic-commands)
+- [Kupata Usaidizi](#getting-help)
 
 ---
 
-## Masuala ya Kawaida na Suluhisho
+## Matatizo ya Kawaida na Suluhisho
 
-### 🔴 CUDA Out of Memory
+### 🔴 CUDA: Kumbukumbu Imekwisha
 
-**Ujumbe wa Kosa:**
+**Ujumbe wa Hitilafu:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Chanzo:** GPU haina VRAM ya kutosha kupakia modeli.
+**Sababu Kuu:** GPU haina VRAM ya kutosha kupakia modeli.
 
 **Suluhisho:**
 
-#### Chaguo 1: Tumia Aina za CPU (Inapendekezwa)
+#### Chaguo la 1: Tumia Matoleo ya CPU (Inapendekezwa)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Chaguo 2: Tumia Modeli Ndogo kwenye GPU
+#### Chaguo la 2: Tumia Modeli Ndogo kwenye GPU
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,98 +43,98 @@ CATALOG = {
 }
 ```
 
-#### Chaguo 3: Futa Kumbukumbu ya GPU
+#### Chaguo la 3: Futa Kumbukumbu ya GPU
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Chaguo 4: Ongeza Kumbukumbu ya GPU (ikiwa inawezekana)
-- Funga tabo za kivinjari, wahariri wa video, au programu nyingine za GPU
-- Punguza athari za kuona za Windows
-- Tumia GPU iliyojitolea ikiwa una GPU iliyojumuishwa + iliyojitolea
+#### Chaguo la 4: Ongeza Kumbukumbu ya GPU (ikiwezekana)
+- Funga vichupo vya kivinjari, vihariri video au programu nyingine za GPU
+- Punguza madoido ya mwonekano ya Windows
+- Tumia GPU maalumu ikiwa una GPU jumuishi na maalumu
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Hitilafu ya Muunganisho
 
-**Ujumbe wa Kosa:**
+**Ujumbe wa Hitilafu:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Chanzo:** Huduma ya Foundry Local haifanyi kazi au haifikiki.
+**Sababu Kuu:** Huduma ya Foundry Local haifanyi kazi au haipatikani.
 
 **Suluhisho:**
 
-#### Hatua 1: Angalia Hali ya Huduma
+#### Hatua ya 1: Angalia Hali ya Huduma
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Hatua 2: Anzisha Huduma Ikiwa Imezimwa
+#### Hatua ya 2: Anzisha Huduma Ikiwa Imesimama
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Hatua 3: Thibitisha Endpoint
+#### Hatua ya 3: Thibitisha Endpoint
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### Hatua 4: Pakia Modeli Zinazohitajika
+#### Hatua ya 4: Pakia Modeli Zinazohitajika
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Hatua 5: Washa Upya Kernel ya Notebook
-Baada ya kuanzisha huduma na kupakia modeli, washa upya kernel ya notebook na uendeshe seli zote tena.
+#### Hatua ya 5: Anzisha Upya Kernel ya Daftari
+Baada ya kuanzisha huduma na kupakia modeli, anzisha upya kernel ya daftari na utekeleze seli zote tena.
 
 ---
 
-### 🔴 Model Not Found in Catalog
+### 🔴 Modeli Haipatikani Kwenye Katalogi
 
-**Ujumbe wa Kosa:**
+**Ujumbe wa Hitilafu:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Chanzo:** Modeli haijapakuliwa au kupakiwa kwenye Foundry Local.
+**Sababu Kuu:** Modeli haijapakuliwa au kupakiwa kwenye Foundry Local.
 
 **Suluhisho:**
 
-#### Chaguo 1: Pakua na Pakia Modeli
+#### Chaguo la 1: Pakua na Upakie Modeli
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Chaguo 2: Tumia Hali ya Uchaguzi wa Kiotomatiki
-Sasisha CATALOG yako kutumia majina ya modeli ya msingi (bila kiambishi awali `-cpu`):
+#### Chaguo la 2: Tumia Hali ya Uteuzi Otomatiki
+Sasisha CATALOG yako ili itumie majina ya modeli msingi (bila `-cpu` kiambishi tamati):
 
 ```python
 CATALOG = {
@@ -144,189 +144,190 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK itachagua kiotomatiki aina bora (CPU, GPU, au NPU) kwa vifaa vyako.
+Foundry Local SDK itachagua kiotomatiki toleo linalofaa zaidi (CPU, GPU au NPU) kwa maunzi yako.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Failed Loading Model
+### 🔴 HttpResponseError: 500 - Imeshindwa Kupakia Modeli
 
-**Ujumbe wa Kosa:**
+**Ujumbe wa Hitilafu:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Chanzo:** Faili ya modeli imeharibika au haipatani na vifaa.
+**Sababu Kuu:** Faili ya modeli imeharibika au haiendani na maunzi.
 
 **Suluhisho:**
 
 #### Pakua Modeli Tena
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### Tumia Aina Tofauti
+#### Tumia Toleo Tofauti
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: Hakuna Moduli Iliyopatikana
 
-**Ujumbe wa Kosa:**
+**Ujumbe wa Hitilafu:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Chanzo:** kifurushi cha foundry-local-sdk hakijasakinishwa.
+**Sababu Kuu:** Kifurushi cha foundry-local-sdk hakijasakinishwa.
 
 **Suluhisho:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Ombi la Kwanza Lenye Polepole
+### ⚠ Ombi la Kwanza ni Polepole
 
-**Dalili:** Kukamilisha kwa mara ya kwanza kunachukua sekunde 30+, maombi yanayofuata ni ya haraka.
+**Dalili:** Ukamilishaji wa kwanza huchukua zaidi ya sekunde 30; maombi yanayofuata huwa ya haraka.
 
-**Chanzo:** Hii ni tabia ya kawaida - huduma inapakua modeli kwenye kumbukumbu kwa ombi la kwanza.
+**Sababu Kuu:** Hii ni tabia ya kawaida - huduma hupakia modeli kwenye kumbukumbu inapopokea ombi la kwanza.
 
 **Suluhisho:**
 
-#### Pakia Modeli Kabla
+#### Pakia Modeli Mapema
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Weka Huduma Ikiwa Inaendelea
+#### Wacha Huduma Iendelee Kufanya Kazi
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Masuala Maalum ya Kipindi cha 04
+## Matatizo Mahususi ya Kipindi cha 04
 
-### Usanidi Mbaya wa Bandari
+### Usanidi Usio Sahihi wa Port
 
-**Tatizo:** Notebook inaunganisha kwenye bandari isiyo sahihi (55769 vs 59959 vs 57127)
+**Tatizo:** Daftari linatumia endpoint iliyopitwa na wakati au isiyo sahihi.
 
 **Suluhisho:**
 
-1. Angalia ni bandari gani Foundry Local inatumia:
+1. Angalia endpoint ambayo Foundry Local inatumia:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Sasisha Seli ya 10 kwenye notebook:
+2. Sasisha Seli ya 10 kwenye daftari:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Washa upya kernel na uendeshe seli 6, 8, 10, 12, 16, 20, 22 tena
+3. Anzisha upya kernel na utekeleze seli za 6, 8, 10, 12, 16, 20, 22 tena
 
 ---
 
-### Uchaguzi Mbaya wa Modeli
+### Uteuzi Usio Sahihi wa Modeli
 
-**Tatizo:** Notebook inaonyesha gpt-oss-20b au qwen2.5-7b badala ya qwen2.5-3b
+**Tatizo:** Daftari linaonyesha gpt-oss-20b au qwen2.5-7b badala ya qwen2.5-1.5b
 
 **Suluhisho:**
 
-1. Washa upya kernel ya notebook (inafuta hali ya zamani ya variable)
-2. Endesha Seli ya 10 tena (Weka Majina ya Modeli)
-3. Endesha Seli ya 12 tena (Onyesha Usanidi)
-4. **Thibitisha:** Seli ya 12 inapaswa kuonyesha `LLM Model: qwen2.5-3b`
+1. Anzisha upya kernel ya daftari (hufuta hali ya zamani ya vigeu)
+2. Tekeleza Seli ya 10 tena (Weka Majina Mbadala ya Modeli)
+3. Tekeleza Seli ya 12 tena (Onyesha Usanidi)
+4. **Thibitisha:** Seli ya 12 inapaswa kuonyesha `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Seli ya Uchunguzi Inashindwa
+### Seli ya Utambuzi Inashindwa
 
-**Tatizo:** Seli ya 16 inaonyesha "❌ Foundry Local service not found!"
+**Tatizo:** Seli ya 16 inaonyesha "❌ Huduma ya Foundry Local haikupatikana!"
 
 **Suluhisho:**
 
-1. Thibitisha huduma inafanya kazi:
+1. Thibitisha kuwa huduma inafanya kazi:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. Jaribu endpoint kwa mkono:
+2. Jaribu endpoint mwenyewe:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. Ikiwa curl inafanya kazi lakini notebook haifanyi:
-   - Washa upya kernel ya notebook
-   - Endesha seli kwa mpangilio: 6, 8, 10, 12, 14, 16
+3. Ikiwa curl inafanya kazi lakini daftari halifanyi:
+   - Anzisha upya kernel ya daftari
+   - Tekeleza seli kwa mpangilio: 6, 8, 10, 12, 14, 16
 
 4. Ikiwa curl inashindwa:
-   - Anzisha huduma: `foundry service start`
-   - Pakia modeli: `foundry model run phi-4-mini` na `foundry model run qwen2.5-3b`
+   - Anzisha huduma: `foundry server start`
+   - Pakia modeli: `foundry run phi-4-mini` na `foundry run qwen2.5-1.5b`
 
 ---
 
 ### Ukaguzi wa Awali Unashindwa
 
-**Tatizo:** Seli ya 20 inaonyesha makosa ya muunganisho ingawa uchunguzi umepita
+**Tatizo:** Seli ya 20 inaonyesha hitilafu za muunganisho ingawa ukaguzi wa utambuzi ulifaulu
 
 **Suluhisho:**
 
-1. Angalia modeli zimepakiwa:
+1. Angalia ikiwa modeli zimepakiwa:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
 2. Ikiwa modeli hazipo:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Endesha Seli ya 20 tena baada ya modeli kupakiwa
+3. Tekeleza Seli ya 20 tena baada ya modeli kupakiwa
 
 ---
 
 ### Ulinganisho Unashindwa na Thamani za None
 
-**Tatizo:** Seli ya 22 inakamilika lakini inaonyesha latency kama None
+**Tatizo:** Seli ya 22 inakamilika lakini inaonyesha muda wa kusubiri kama None
 
 **Suluhisho:**
 
-1. Angalia kwamba ukaguzi wa awali umepita kwanza (Seli ya 20)
-2. Endesha Seli ya 22 tena - modeli zinaweza kuhitaji kupasha moto kwa ombi la kwanza
-3. Thibitisha modeli zote zimepakiwa: `foundry model ls`
+1. Kwanza hakikisha ukaguzi wa awali ulifaulu (Seli ya 20)
+2. Tekeleza Seli ya 22 tena - huenda modeli zinahitaji kupata joto katika ombi la kwanza
+3. Thibitisha kuwa modeli zote mbili zimepakiwa: `foundry model list`
 
 ---
 
-## Masuala Maalum ya Kipindi cha 05
+## Matatizo Mahususi ya Kipindi cha 05
 
-### Wakala Anatumia Modeli Mbaya
+### Wakala Unatumia Modeli Isiyo Sahihi
 
-**Tatizo:** Wakala hatumii modeli inayotarajiwa
+**Tatizo:** Wakala hatumii modeli iliyotarajiwa
 
 **Suluhisho:**
 
@@ -337,43 +338,43 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Washa upya kernel ikiwa modeli si sahihi.
+Anzisha upya kernel ikiwa modeli si sahihi.
 
 ---
 
-### Kumbukumbu ya Muktadha Inazidi
+### Muktadha wa Kumbukumbu Umezidi Kikomo
 
-**Tatizo:** Majibu ya wakala yanapungua ubora kadri muda unavyosonga
+**Tatizo:** Majibu ya wakala yanazidi kuwa mabaya kadiri muda unavyopita
 
-**Suluhisho:** Tayari imeshughulikiwa kiotomatiki - mawakala wanahifadhi tu ujumbe 6 wa mwisho kwenye kumbukumbu.
+**Suluhisho:** Tayari hushughulikiwa kiotomatiki - mawakala huhifadhi ujumbe 6 wa mwisho pekee kwenye kumbukumbu.
 
 ---
 
-## Masuala Maalum ya Kipindi cha 06
+## Matatizo Mahususi ya Kipindi cha 06
 
-### Mkanganyiko wa Modeli ya CPU vs GPU
+### Mkanganyiko wa Modeli za CPU na GPU
 
-**Tatizo:** Kupata makosa ya CUDA wakati wa kutumia usanidi wa chaguo-msingi
+**Tatizo:** Kupata hitilafu za CUDA unapotumia usanidi chaguomsingi
 
-**Suluhisho:** Usanidi wa chaguo-msingi sasa unatumia modeli za CPU. Ikiwa unaona makosa ya CUDA:
+**Suluhisho:** Usanidi chaguomsingi sasa hutumia modeli za CPU. Ukiona hitilafu za CUDA:
 
-1. Thibitisha unatumia katalogi ya CPU ya chaguo-msingi:
+1. Thibitisha kuwa unatumia katalogi chaguomsingi ya CPU:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. Washa upya kernel na uendeshe seli zote tena
+2. Anzisha upya kernel na utekeleze seli zote tena
 
 ---
 
 ### Utambuzi wa Nia Haufanyi Kazi
 
-**Tatizo:** Maelekezo yanapelekwa kwenye modeli zisizo sahihi
+**Tatizo:** Maelekezo yanaelekezwa kwa modeli zisizo sahihi
 
 **Suluhisho:**
 
@@ -385,62 +386,62 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Sasisha RULES ikiwa mifumo inahitaji marekebisho.
+Sasisha RULES ikiwa mifumo inahitaji kurekebishwa.
 
 ---
 
-## Masuala Maalum ya Vifaa
+## Matatizo Mahususi ya Vifaa
 
-### NVIDIA GPU
+### GPU ya NVIDIA
 
 **Angalia Hali ya GPU:**
 ```bash
 nvidia-smi
 ```
 
-**Masuala ya Kawaida:**
-- **Dereva imepitwa na wakati**: Sasisha madereva ya NVIDIA
-- **Toleo la CUDA halilingani**: Sakinisha tena Foundry Local
-- **Kumbukumbu ya GPU imegawanyika**: Washa upya mfumo
+**Matatizo ya Kawaida:**
+- **Kiendeshi kimepitwa na wakati**: Sasisha viendeshi vya NVIDIA
+- **Toleo la CUDA halilingani**: Sakinisha upya Foundry Local
+- **Kumbukumbu ya GPU imegawanyika**: Anzisha upya mfumo
 
-### Qualcomm NPU
+### NPU ya Qualcomm
 
 **Angalia Hali ya NPU:**
 ```bash
 foundry device info
 ```
 
-**Masuala ya Kawaida:**
-- **Madereva ya NPU hayajasakinishwa**: Sakinisha madereva ya Qualcomm NPU
-- **Aina ya NPU haipatikani**: Tumia aina ya CPU
-- **Toleo la Windows ni la zamani sana**: Sasisha hadi Windows 11 ya hivi karibuni
+**Matatizo ya Kawaida:**
+- **Viendeshi vya NPU havijasakinishwa**: Sakinisha viendeshi vya NPU vya Qualcomm
+- **Toleo la NPU halipatikani**: Tumia toleo la CPU
+- **Toleo la Windows ni la zamani mno**: Sasisha hadi Windows 11 ya hivi karibuni
 
 ### Mifumo ya CPU Pekee
 
 **Modeli Zinazopendekezwa:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
 **Vidokezo vya Utendaji:**
 - Tumia modeli ndogo zaidi
 - Punguza max_tokens
-- Kuwa na subira kwa ombi la kwanza
+- Kuwa na subira zaidi kwa ombi la kwanza
 
 ---
 
-## Amri za Uchunguzi
+## Amri za Utambuzi
 
 ### Angalia Kila Kitu
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
-### Katika Python
+### Kwenye Python
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,12 +475,12 @@ except Exception as e:
 
 ---
 
-## Kupata Msaada
+## Kupata Usaidizi
 
-### 1. Angalia Magogo
+### 1. Angalia Kumbukumbu za Matukio
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
@@ -487,81 +488,83 @@ foundry service logs
 
 ### 2. Masuala ya GitHub
 - Tafuta masuala yaliyopo: https://github.com/microsoft/Foundry-Local/issues
-- Unda suala jipya na:
-  - Ujumbe wa kosa (maandishi kamili)
-  - Matokeo ya `foundry service status`
+- Fungua suala jipya lenye:
+  - Ujumbe wa hitilafu (maandishi kamili)
+  - Matokeo ya `foundry server status`
   - Matokeo ya `foundry --version`
-  - Taarifa za GPU/NPU (nvidia-smi, nk.)
-  - Hatua za kuzalisha tatizo
+  - taarifa za GPU/NPU (nvidia-smi, n.k.)
+  - Hatua za kurudia tatizo
 
 ### 3. Nyaraka
-- **Hifadhi Kuu**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Marejeleo ya CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Kutatua Matatizo**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Hazina Kuu**: https://github.com/microsoft/Foundry-Local
+- **SDK ya Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Rejeleo la CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Utatuzi wa Matatizo**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Orodha ya Haraka ya Marekebisho
+## Orodha ya Kukagua ya Marekebisho ya Haraka
 
-Wakati mambo yanakwenda vibaya, jaribu haya kwa mpangilio:
+Mambo yanapoharibika, jaribu haya kwa mpangilio:
 
-- [ ] Angalia huduma inafanya kazi: `foundry service status`
-- [ ] Anzisha upya huduma: `foundry service stop && foundry service start`
-- [ ] Thibitisha modeli ipo: `foundry model ls | grep phi-4-mini`
-- [ ] Pakia modeli zinazohitajika: `foundry model run phi-4-mini`
-- [ ] Angalia kumbukumbu ya GPU: `nvidia-smi` (ikiwa NVIDIA)
-- [ ] Jaribu aina ya CPU: Tumia `phi-4-mini-cpu` badala ya `phi-4-mini`
-- [ ] Washa upya kernel ya notebook
-- [ ] Futa matokeo ya notebook na uendeshe seli zote tena
-- [ ] Sakinisha tena SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
+- [ ] Angalia ikiwa huduma inafanya kazi: `foundry server status`
+- [ ] Anzisha upya huduma: `foundry server stop && foundry server start`
+- [ ] Thibitisha kuwa modeli ipo: `foundry model list | grep phi-4-mini`
+- [ ] Pakia modeli zinazohitajika: `foundry run phi-4-mini`
+- [ ] Angalia kumbukumbu ya GPU: `nvidia-smi` (ikiwa unatumia NVIDIA)
+- [ ] Tumia jina mbadala la msingi linaloweza kutumia CPU kama vile `qwen3-0.6b`; acha katalogi ichague toleo
+- [ ] Anzisha upya kernel ya daftari
+- [ ] Futa matokeo ya daftari na utekeleze seli zote tena
+- [ ] Sakinisha upya SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
 - [ ] Washa upya mfumo (hatua ya mwisho)
 
 ---
 
-## Vidokezo vya Kuzuia
+## Vidokezo vya Kuzuia Matatizo
 
-### Mazoea Bora
+### Mbinu Bora
 
-1. **Daima angalia huduma kwanza:**
+1. **Kagua huduma kwanza kila wakati:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Tumia aina za CPU kwa chaguo-msingi:**
+2. **Tumia matoleo ya CPU kwa chaguomsingi:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Pakia modeli kabla ya kuendesha notebook:**
+3. **Pakia modeli mapema kabla ya kuendesha madaftari:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Weka huduma ikiwa inaendelea:**
-   - Usizime/anzishe huduma bila sababu
-   - Iache iendelee kufanya kazi nyuma kati ya vipindi
+4. **Acha huduma iendelee kufanya kazi:**
+   - Usisimamishe/wala kuanzisha huduma bila sababu
+   - Iache iendelee nyuma ya pazia kati ya vipindi
 
 5. **Fuatilia rasilimali:**
    - Angalia kumbukumbu ya GPU kabla ya kuendesha
-   - Funga programu za GPU zisizo za lazima
-   - Tumia Task Manager / nvidia-smi
+   - Funga programu zisizohitajika za GPU
+   - Tumia Kidhibiti Kazi / nvidia-smi
 
 6. **Sasisha mara kwa mara:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**Ilisasishwa Mwisho:** Oktoba 8, 2025
+**Ilisasishwa Mara ya Mwisho:** 8 Oktoba, 2025
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

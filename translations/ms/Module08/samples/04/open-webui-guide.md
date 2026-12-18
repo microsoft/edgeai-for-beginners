@@ -1,21 +1,21 @@
 # Panduan Integrasi Open WebUI + Foundry Local
 
-Panduan ini menunjukkan cara menghubungkan Open WebUI ke Microsoft Foundry Local untuk mendapatkan antara muka profesional seperti ChatGPT yang dikuasakan oleh model AI tempatan anda.
+Panduan ini menunjukkan cara menyambungkan Open WebUI kepada Microsoft Foundry Local untuk mendapatkan antara muka seperti ChatGPT yang profesional, dikuasakan oleh model AI tempatan anda.
 
 ## Gambaran Keseluruhan
 
-Open WebUI menyediakan antara muka chat yang moden dan mesra pengguna yang boleh disambungkan ke mana-mana API yang serasi dengan OpenAI. Dengan menghubungkannya ke Foundry Local, anda akan mendapat:
+Open WebUI menyediakan antara muka sembang moden dan mesra pengguna yang boleh disambungkan kepada mana-mana API yang serasi dengan OpenAI. Dengan menyambungkannya kepada Foundry Local, anda akan mendapat:
 
-- **UI Profesional**: Antara muka seperti ChatGPT dengan reka bentuk moden
+- **Antara Muka Profesional**: Antara muka seperti ChatGPT dengan reka bentuk moden
 - **Privasi Tempatan**: Semua pemprosesan berlaku pada peranti anda
 - **Pertukaran Model**: Mudah bertukar antara model tempatan yang berbeza
-- **Sejarah Perbualan**: Sejarah chat dan konteks yang berterusan
-- **Muat Naik Fail**: Analisis dokumen dan keupayaan pemprosesan fail
-- **Persona Tersuai**: Prompt sistem dan penyesuaian peranan
+- **Sejarah Perbualan**: Sejarah sembang dan konteks yang kekal
+- **Muat Naik Fail**: Keupayaan analisis dokumen dan pemprosesan fail
+- **Persona Tersuai**: Penyesuaian prompt sistem dan peranan
 
 ## Prasyarat
 
-### Perisian Diperlukan
+### Perisian yang Diperlukan
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,23 +25,23 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### Muatkan Model
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Persediaan Cepat (Disyorkan)
+## Persediaan Pantas (Disyorkan)
 
 ### Langkah 1: Jalankan Open WebUI dengan Docker
 
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -72,39 +72,39 @@ docker run -d `
 
 ### Langkah 2: Persediaan Awal
 
-1. **Buka Pelayar**: Navigasi ke `http://localhost:3000`
-2. **Buat Akaun**: Tetapkan pengguna admin (pengguna pertama menjadi admin)
-3. **Sahkan Sambungan**: Model sepatutnya muncul secara automatik dalam dropdown
+1. **Buka Pelayar**: Pergi ke `http://localhost:3000`
+2. **Cipta Akaun**: Sediakan pengguna pentadbir (pengguna pertama akan menjadi pentadbir)
+3. **Sahkan Sambungan**: Model sepatutnya muncul secara automatik dalam menu lungsur
 
 ### Langkah 3: Uji Sambungan
 
-1. Pilih model anda dari dropdown (contohnya, "phi-4-mini")
-2. Taip mesej ujian: "Hello! Can you introduce yourself?"
-3. Anda sepatutnya melihat respons streaming daripada model tempatan anda
+1. Pilih model anda daripada menu lungsur (contohnya, "qwen3-0.6b")
+2. Taip mesej ujian: "Hello! Bolehkah anda memperkenalkan diri?"
+3. Anda sepatutnya melihat respons penstriman daripada model tempatan anda
 
 ## Konfigurasi Lanjutan
 
-### Pembolehubah Persekitaran
+### Pemboleh Ubah Persekitaran
 
-| Pembolehubah | Tujuan | Lalai | Contoh |
-|--------------|--------|-------|--------|
-| `OPENAI_API_BASE_URL` | Endpoint Foundry Local | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | Kunci API (diperlukan tetapi tidak digunakan secara tempatan) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Kunci penyulitan sesi | auto-generated | `your-secret-key` |
-| `ENABLE_SIGNUP` | Benarkan pendaftaran pengguna baru | `True` | `False` |
+| Pemboleh Ubah | Tujuan | Lalai | Contoh |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Titik akhir Foundry Local | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | Kunci API (diperlukan tetapi tidak digunakan secara setempat) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | Kunci penyulitan sesi | dijana secara automatik | `your-secret-key` |
+| `ENABLE_SIGNUP` | Benarkan pendaftaran pengguna baharu | `True` | `False` |
 
 ### Konfigurasi Manual (Alternatif)
 
-Jika pembolehubah persekitaran tidak berfungsi, konfigurasikan secara manual:
+Jika pemboleh ubah persekitaran tidak berfungsi, konfigurasikannya secara manual:
 
 1. **Buka Tetapan**: Klik Tetapan (ikon gear)
-2. **Navigasi ke Sambungan**: Tetapan → Sambungan → OpenAI
+2. **Pergi ke Sambungan**: Tetapan → Sambungan → OpenAI
 3. **Tetapkan Butiran API**:
-   - URL Asas API: `http://host.docker.internal:51211/v1`
-   - Kunci API: `foundry-local-key` (sebarang nilai berfungsi)
-4. **Simpan dan Uji**: Klik "Simpan" kemudian uji dengan model
+   - URL Asas API: `http://host.docker.internal:<port>/v1`
+   - Kunci API: `foundry-local-key` (sebarang nilai boleh digunakan)
+4. **Simpan dan Uji**: Klik "Simpan", kemudian uji dengan model
 
-### Penyimpanan Data Berterusan
+### Penyimpanan Data Kekal
 
 Untuk mengekalkan perbualan dan tetapan:
 
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -126,16 +126,16 @@ docker run -d \
 
 ### Masalah Sambungan
 
-**Masalah**: "Connection refused" atau model tidak dimuatkan
+**Masalah**: "Sambungan ditolak" atau model tidak dimuatkan
 
 **Penyelesaian**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,26 +146,26 @@ docker restart open-webui
 
 ### Model Tidak Muncul
 
-**Masalah**: Open WebUI tidak menunjukkan model dalam dropdown
+**Masalah**: Open WebUI tidak memaparkan model dalam menu lungsur
 
-**Langkah Debugging**:
+**Langkah Penyahpepijatan**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Penyelesaian**: Pastikan model dimuatkan dengan betul:
+**Penyelesaian**: Pastikan model telah dimuatkan dengan betul:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
@@ -174,31 +174,31 @@ foundry model run phi-4-mini
 
 **Masalah**: `host.docker.internal` tidak dapat diselesaikan
 
-**Penyelesaian Windows**:
+**Penyelesaian untuk Windows**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Alternatif**: Cari IP mesin anda:
+**Alternatif**: Cari alamat IP mesin anda:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Masalah Prestasi
 
 **Respons Perlahan**:
-1. Periksa model menggunakan pecutan GPU: `foundry service ps`
-2. Sahkan sumber sistem mencukupi (RAM/memori GPU)
-3. Pertimbangkan menggunakan model yang lebih kecil untuk ujian
+1. Pastikan model menggunakan pecutan GPU: `foundry model ls`
+2. Pastikan sumber sistem mencukupi (RAM/Memori GPU)
+3. Pertimbangkan untuk menggunakan model yang lebih kecil bagi ujian
 
 **Masalah Memori**:
 ```cmd
@@ -211,33 +211,33 @@ docker restart open-webui
 
 ## Panduan Penggunaan
 
-### Chat Asas
+### Sembang Asas
 
-1. **Pilih Model**: Pilih dari dropdown (menunjukkan model Foundry Local)
-2. **Taip Mesej**: Gunakan input teks di bahagian bawah
+1. **Pilih Model**: Pilih daripada menu lungsur (memaparkan model Foundry Local)
+2. **Taip Mesej**: Gunakan medan input teks di bahagian bawah
 3. **Hantar**: Tekan Enter atau klik butang Hantar
-4. **Lihat Respons**: Lihat respons streaming secara langsung
+4. **Lihat Respons**: Lihat respons penstriman dalam masa nyata
 
 ### Ciri Lanjutan
 
 **Muat Naik Fail**:
 1. Klik ikon klip kertas
-2. Muat naik dokumen (PDF, TXT, dll.)
+2. Muat naik dokumen (PDF, TXT dan sebagainya)
 3. Tanya soalan tentang kandungan
-4. Model akan menganalisis dan memberi respons berdasarkan dokumen
+4. Model akan menganalisis dan memberikan respons berdasarkan dokumen
 
 **Prompt Sistem Tersuai**:
-1. Tetapan → Personalisasi
+1. Tetapan → Pemperibadian
 2. Tetapkan prompt sistem tersuai
-3. Mewujudkan personaliti/tingkah laku AI yang konsisten
+3. Mewujudkan personaliti AI yang konsisten/tingkah laku
 
 **Pengurusan Perbualan**:
-- **Chat Baru**: Klik "+" untuk memulakan perbualan baru
-- **Sejarah Chat**: Akses perbualan sebelumnya dari bar sisi
-- **Eksport**: Muat turun sejarah chat sebagai teks/JSON
+- **Sembang Baharu**: Klik "+" untuk memulakan perbualan baharu
+- **Sejarah Sembang**: Akses perbualan terdahulu daripada bar sisi
+- **Eksport**: Muat turun sejarah sembang sebagai teks/JSON
 
 **Perbandingan Model**:
-1. Buka beberapa tab pelayar ke Open WebUI yang sama
+1. Buka berbilang tab pelayar kepada Open WebUI yang sama
 2. Pilih model yang berbeza dalam setiap tab
 3. Bandingkan respons kepada prompt yang sama
 
@@ -246,21 +246,21 @@ docker restart open-webui
 **Aliran Kerja Pembangunan**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## Penggunaan di Produksi
+## Penggunaan dalam Pengeluaran
 
 ### Persediaan Selamat
 
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Persediaan Multi-Pengguna
+### Persediaan Berbilang Pengguna
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Pemantauan dan Log
+### Pemantauan dan Pengelogan
 
 ```cmd
 # View real-time logs
@@ -329,17 +329,17 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ### Idea Penambahbaikan
 
-1. **Model Tersuai**: Tambahkan model yang telah dihaluskan ke Foundry Local
-2. **Integrasi API**: Sambungkan ke API luaran melalui fungsi Open WebUI
-3. **Pemprosesan Dokumen**: Tetapkan pipeline RAG yang canggih
-4. **Multi-Modal**: Konfigurasikan model penglihatan untuk analisis imej
+1. **Model Tersuai**: Tambahkan model terlaras halus anda sendiri kepada Foundry Local
+2. **Integrasi API**: Sambungkan kepada API luaran melalui fungsi Open WebUI
+3. **Pemprosesan Dokumen**: Sediakan saluran paip RAG lanjutan
+4. **Berbilang Modaliti**: Konfigurasikan model penglihatan untuk analisis imej
 
-### Pertimbangan Skalabiliti
+### Pertimbangan Penskalaan
 
-- **Pengimbangan Beban**: Beberapa instance Foundry Local di belakang proxy terbalik
-- **Penghalaan Model**: Model yang berbeza untuk kegunaan yang berbeza
+- **Pengimbangan Beban**: Berbilang tika Foundry Local di belakang proksi songsang
+- **Penghalaan Model**: Model berbeza untuk kegunaan yang berbeza
 - **Pengurusan Sumber**: Pengoptimuman memori GPU untuk pengguna serentak
-- **Strategi Sandaran**: Sandaran berkala data perbualan dan konfigurasi
+- **Strategi Sandaran**: Sandaran berkala bagi data perbualan dan konfigurasi
 
 ## Rujukan
 
@@ -350,3 +350,7 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

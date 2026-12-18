@@ -1,10 +1,13 @@
-# Foundry Local SDK - Gyors Referencia
+# Foundry Local SDK – gyors áttekintés
+
+A példák a Foundry Local Python SDK 2.5.0 verziójára készültek. A termék GA, de a PyPI
+ezt a Python-csomagot Alpha besorolásúként tartja nyilván; a Foundry Local CLI Preview állapotú.
 
 ## Telepítés
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Szolgáltatáskezelés
+## Szolgáltatás kezelése
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Alapvető Használati Minta
+## Alapvető használati minta
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Streaming Válasz
+## Folyamatos válasz
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Eszközök (Egyszerűsített)
+## Workshop Utils (Egyszerűsített)
 
 ```python
 from workshop_utils import chat_once
@@ -96,7 +106,7 @@ print(text)
 print(f"Tokens used: {usage.total_tokens}")
 ```
 
-## Környezeti Változók
+## Környezeti változók
 
 ```python
 import os
@@ -110,19 +120,23 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Gyakori Modell Aliasok
+## Gyakori modellaliasok
 
-| Alias | Méret | Legjobb Felhasználás |
-|-------|-------|-----------------------|
-| `phi-4-mini` | ~4B | Általános, összegzés |
-| `phi-3.5-mini` | ~3.5B | Kód, átalakítás |
-| `qwen2.5-0.5b` | ~0.5B | Gyors osztályozás |
-| `qwen2.5-coder-0.5b` | ~0.5B | Kódgenerálás |
-| `gemma-2b` | ~2B | Kreatív írás |
+| Alias | Méret | Ajánlott felhasználás |
+|-------|------|----------|
+| `qwen3-0.6b` | 0,6B | Kis méretű, CPU-n futtatható csevegés |
+| `phi-4-mini` | ~4B | Általános használat, összefoglalás |
+| `phi-3.5-mini` | ~3,5B | Kód, refaktorálás |
+| `qwen2.5-0.5b` | ~0,5B | Gyors osztályozás |
+| `qwen2.5-coder-0.5b` | ~0,5B | Kódgenerálás |
+| `qwen3-1.7b` | 1,7B | Kreatív írás |
 
 ## Hibakezelés
 
@@ -130,49 +144,49 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
 ## Hibaelhárítás
 
-### Kapcsolódási Hiba
+### Kapcsolódási hiba
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### Modell Nem Található
+### A modell nem található
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Importálási Hiba
+### Importálási hiba
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Haladó: Több Modell
+## Haladó: több modell
 
 ```python
 from workshop_utils import get_client
@@ -195,37 +209,36 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Teljesítmény Tippek
+## Teljesítménnyel kapcsolatos tippek
 
-1. **Ügyfél Cache-elése**: Használja újra a `FoundryLocalManager` példányokat
-2. **Batch Kérések**: Több prompt feldolgozása egymás után
-3. **max_tokens beállítása**: Alacsonyabb = gyorsabb válaszok
-4. **Modellek Előzetes Betöltése**: Töltse le őket a termelési használat előtt
-5. **Használat Monitorozása**: Kövesse a tokeneket `SHOW_USAGE=1` segítségével
+1. **Gyorsítótárazza az ügyfélpéldányokat**: Használja újra a `FoundryLocalManager` példányokat
+2. **Kötegelt kérések**: Több prompt feldolgozása egymás után
+3. **Állítsa be a max_tokens**: Alacsonyabb érték = gyorsabb válaszok
+4. **Töltse be előre a modelleket**: Töltse le őket éles használat előtt
+5. **Kövesse nyomon a használatot**: Kövesse nyomon a tokeneket a `SHOW_USAGE=1`
 
-## Erőforrások
+## Források
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Hibák**: https://github.com/microsoft/Foundry-Local/issues
+- **Problémák**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**Gyors Kezdés:**
+**Gyors kezdés:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

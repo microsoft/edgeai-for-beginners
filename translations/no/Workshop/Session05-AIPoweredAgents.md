@@ -1,31 +1,31 @@
-# Sesjon 5: Bygg AI-drevne agenter raskt med Foundry Local
+# Økt 5: Bygg AI-agenter raskt med Foundry Local
 
 ## Sammendrag
 
-Design og orkestrer AI-agenter med flere roller ved hjelp av Foundry Locals lav-latens og personvernvennlige runtime. Du vil definere agentroller, minnestrategier, verktøyinnkallingsmønstre og utførelsesgrafer. Sesjonen introduserer rammeverksmønstre som kan utvides med Chainlit eller LangGraph. Startprosjektet utvider den eksisterende agentarkitekturen for å legge til minnepersistens og evalueringskroker.
+Utform og orkestrer AI-agenter med flere roller ved hjelp av Foundry Locals kjøretidsmiljø med lav forsinkelse og personvern. Du skal definere agentroller, minnestrategier, mønstre for verktøykall og kjøringsgrafer. Økten introduserer stillasmønstre som du kan utvide med Chainlit eller LangGraph. Startprosjektet utvider det eksisterende eksemplet på en agentarkitektur med vedvarende minne og evalueringskoblinger.
 
 ## Læringsmål
 
-- **Definer roller**: Systemprompter og kapasitetsgrenser
-- **Implementer minne**: Korttidsminne (samtale), langtidsminne (vektor / fil), midlertidige notatblokker
-- **Bygg arbeidsflyter**: Sekvensielle, forgrenede og parallelle agentsteg
-- **Integrer verktøy**: Lettvektig funksjonsinnkallingsmønster for verktøy
-- **Evaluer**: Grunnleggende spor + vurdering basert på rubrikkskåring
+- **Definere roller**: Systemmeldinger og grenser for funksjonalitet
+- **Implementere minne**: Korttids (samtale), langsiktig (vektor / fil), midlertidige kladdeblokker
+- **Bygge arbeidsflyter**: Sekvensielle, forgrenede og parallelle agenttrinn
+- **Integrere verktøy**: En lettvektsmetode for funksjonskall fra verktøy
+- **Evaluere**: Enkel sporing og vurdering av resultater basert på kriterier
 
 ## Forutsetninger
 
-- Sesjoner 1–4 fullført
+- Økt 1–4 fullført
 - Python med `foundry-local-sdk`, `openai`, valgfritt `chainlit`
-- Lokale modeller i drift (minst `phi-4-mini`)
+- Lokale modeller som kjører (minst `qwen3-0.6b`)
 
-### Snutt for tverrplattformmiljø
+### Plattformuavhengig miljøutdrag
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,18 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Hvis agenter kjøres fra macOS mot en ekstern Windows-vertsserver:
+Hvis du kjører agenter fra macOS mot en ekstern Windows-vertstjeneste:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Demonstrasjonsflyt (30 min)
 
-## Demo-flyt (30 min)
-
-### 1. Definer agentroller og minne (7 min)
+### 1. Definere agentroller og minne (7 min)
 
 Opprett `samples/05-agents/agents_core.py`:
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,15 +111,13 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI-rammeverksmønster (3 min)
+### 2. Mønster for CLI-stillas (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
-### 3. Legg til verktøyinnkalling (7 min)
+### 3. Legge til verktøykall (7 min)
 
 Utvid med `samples/05-agents/tools.py`:
 
@@ -141,8 +138,7 @@ TOOLS = {
 }
 ```
 
-
-Endre `agents_core.py` for å tillate enkel verktøysyntaks: brukeren skriver `#tool:get_time`, og agenten utvider verktøyutdata til konteksten før generering.
+Endre `agents_core.py` for å tillate enkel verktøysyntaks: brukeren skriver `#tool:get_time` og agenten utvider verktøyresultatet til konteksten før generering.
 
 ### 4. Orkestrert arbeidsflyt (6 min)
 
@@ -153,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -176,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
 ### 5. Startprosjekt: Utvid `05-agent-architecture` (7 min)
 
 Legg til:
-1. Lag for vedvarende minne (f.eks. JSON-linjer som legger til samtaler)
-2. Enkel evalueringsrubrikk: faktualitet / klarhet / stilplassholdere
-3. Valgfri Chainlit front-end (to faner: samtale og spor)
-4. Valgfri LangGraph-stil tilstandsmaskin (hvis avhengighet legges til) for forgreningsbeslutninger
+1. Lag for vedvarende minne (f.eks. ved å legge til samtaler i JSON Lines-format)
+2. Enkelt evalueringskriterium: faktatrohet / tydelighet / stilplassholdere
+3. Valgfritt Chainlit-grensesnitt (to faner: samtale og sporinger)
+4. Valgfri tilstandsmaskin i LangGraph-stil (hvis du legger til en avhengighet) for forgreningsbeslutninger
 
 ## Valideringssjekkliste
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Forvent strukturert pipeline-utdata med notat om verktøyinnsprøyting.
+Forvent strukturert utdata fra pipelinen med et notat om innsetting av verktøy.
 
 ## Oversikt over minnestrategier
 
 | Lag | Formål | Eksempel |
-|-----|--------|----------|
-| Korttidsminne | Samtalekontinuitet | Siste N meldinger |
-| Episodisk | Sesjonsminne | JSON per sesjon |
-| Semantisk | Langtidsminne | Vektorlager med sammendrag |
-| Notatblokk | Resonneringssteg | Inline tankerekke (privat) |
+|-------|---------|---------|
+| Korttidsminne | Kontinuitet i dialogen | De siste N meldingene |
+| Episodisk | Gjenfinning av økter | JSON per økt |
+| Semantisk | Langsiktig gjenfinning | Vektorlager med sammendrag |
+| Kladdeblokk | Resonneringstrinn | Innebygd tankerekke (privat) |
 
-## Evalueringskroker (Konseptuelt)
+## Evalueringskoblinger (Konseptuelt)
 
 ```python
 evaluation = {
@@ -215,14 +210,13 @@ evaluation = {
 }
 ```
 
-
 ## Feilsøking
 
 | Problem | Årsak | Løsning |
-|---------|-------|--------|
-| Gjentakende svar | Kontekstvinduet er for stort/lite | Juster parameter for minnevindu |
-| Verktøy ikke innkalt | Feil syntaks | Bruk formatet `#tool:tool_name` |
-| Langsom orkestrering | Flere kalde modeller | Forhåndskjør oppvarmingsprompter |
+|-------|------|------------|
+| Gjentakende svar | Kontekstvinduet er for stort/lite | Juster parameteren for minnevinduet |
+| Verktøyet ble ikke kalt | Feil syntaks | Bruk `#tool:tool_name` formatet |
+| Langsom orkestrering | Flere modeller som må startes fra kald tilstand | Kjør oppvarmingsmeldinger på forhånd |
 
 ## Referanser
 
@@ -232,29 +226,28 @@ evaluation = {
 
 ---
 
-**Varighet på sesjon**: 30 min  
+**Øktvarighet**: 30 min  
 **Vanskelighetsgrad**: Avansert
 
-## Eksempelscenario og workshopkartlegging
+## Eksempelscenario og tilordning til workshop
 
-| Workshop-skript | Scenario | Mål | Eksempelprompt |
-|-----------------|----------|-----|----------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Kunnskapsforskningsbot som lager ledelsesvennlige sammendrag | To-agent pipeline (forskning → redaksjonell polering) med valgfritt distinkte modeller | Forklar hvorfor edge-inferens er viktig for samsvar. |
-| (Utvidet) `tools.py`-konsept | Legg til verktøy for tid- og tokenestimering | Demonstrer lettvektig verktøyinnkallingsmønster | #tool:get_time |
+| Workshoppmanual | Scenario | Mål | Eksempel på ledetekst |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot for kunnskapsinnhenting som lager sammendrag tilpasset ledere | Pipeline med to agenter (research → redaksjonell finpuss) med mulighet for ulike modeller | Forklar hvorfor inferens på kanten er viktig for samsvarskrav. |
+| (Utvidet) `tools.py` konsept | Legg til verktøy for beregning av tid og tokenbruk | Demonstrer et lettvektsmønster for verktøykall | #verktøy:get_time |
 
-### Scenariofortelling
-Teamet for samsvarsdokumentasjon trenger raske interne oppsummeringer hentet fra lokal kunnskap uten å sende utkast til skytjenester. En forskeragent samler konsise faktuelle punkter; en redaktøragent omskriver for ledelsesmessig klarhet. Distinkte modellaliaser kan tildeles for å optimalisere latens (rask SLM) vs stilistisk raffinering (større modell kun når nødvendig).
+### Scenariefortelling
+Teamet for samsvarsdokumentasjon trenger raske interne sammendrag basert på lokal kunnskap, uten å sende utkast til skytjenester. En researcher-agent samler korte, faktabaserte punkter; en redaktør-agent skriver dem om slik at de blir tydelige for ledere. Det kan tilordnes egne modellaliaser for å optimalisere forsinkelsen (rask SLM) sammenlignet med stilistisk finpuss (større modell bare når det er nødvendig).
 
 ### Eksempel på miljø med flere modeller
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Struktur for spor (valgfritt)
+### Sporingsstruktur (Valgfritt)
 ```json
 {
     "step": 1,
@@ -262,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Lagres hvert steg til en JSONL-fil for senere rubrikkskåring.
+Lagre hvert trinn i en JSONL-fil for senere vurdering etter kriterier.
 
 ### Valgfrie forbedringer
 
 | Tema | Forbedring | Fordel | Implementeringsskisse |
-|------|------------|--------|-----------------------|
-| Roller med flere modeller | Distinkte modeller per agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Spesialisering og hastighet | Velg alias miljøvariabler, kall `chat_once` med alias per rolle |
-| Strukturerte spor | JSON-spor for hver handling (verktøy, input, latens, tokens) | Feilsøking og evaluering | Legg til dict i en liste; skriv `.jsonl` til slutt |
-| Minnepersistens | Gjenlastbar dialogkontekst | Sesjonskontinuitet | Dump `Agent.memory` til `sessions/<ts>.json` |
-| Verktøyregister | Dynamisk oppdagelse av verktøy | Utvidbarhet | Vedlikehold `TOOLS`-dict og inspiser navn/beskrivelse |
-| Gjentakelse og tilbakefall | Robust lange kjeder | Reduser midlertidige feil | Pakk `act` med try/except + eksponentiell tilbakefall |
-| Rubrikkskåring | Automatiserte kvalitative etiketter | Spor forbedringer | Sekundær passering som ber modellen: "Vurder klarhet 1-5" |
-| Vektorminne | Semantisk gjenkalling | Rik langtidskontekst | Legg inn sammendrag, hent topp-k inn i systemmelding |
-| Strømmende svar | Raskere oppfattet respons | Forbedret brukeropplevelse | Bruk strømming når tilgjengelig og flush delvise tokens |
-| Deterministiske tester | Kontroll av regresjon | Stabil CI | Kjør med `temperature=0`, faste promptfrø |
-| Parallelle forgreninger | Raskere utforskning | Gjennomstrømning | Bruk `concurrent.futures` for uavhengige agentsteg |
+|-------|------------|---------|-----------------------|
+| Roller med flere modeller | Ulike modeller for hver agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Spesialisering og hastighet | Velg alias fra miljøvariabler, kall `chat_once` med alias per rolle |
+| Strukturerte sporinger | JSON-sporing av hver handling(verktøy, inndata, forsinkelse, token) | Feilsøking og evaluering | Legg til en ordbok i en liste; skriv `.jsonl` til slutt |
+| Vedvarende minne | Dialogkontekst som kan lastes inn på nytt | Kontinuitet mellom økter | Skriv ut `Agent.memory` til `sessions/<ts>.json` |
+| Verktøyregister | Dynamisk oppdagelse av verktøy | Utvidbarhet | Vedlikehold `TOOLS` ordbok og inspiser navn/beskrivelse |
+| Nye forsøk og ventetid | Robuste, lange kjeder | Reduser midlertidige feil | Pakk inn `act` med try/except og eksponentiell ventetid |
+| Vurdering etter kriterier | Automatiserte kvalitative etiketter | Følg med på forbedringer | Sekundært trinn med ledetekst til modellen: «Vurder tydelighet fra 1 til 5» |
+| Vektorminne | Semantisk gjenfinning | Omfattende langtidskontekst | Lag innbygginger av sammendrag, og hent de øverste k inn i systemmeldingen |
+| Strømmende svar | Raskere opplevd responstid | Forbedret brukeropplevelse | Bruk strømming når det blir tilgjengelig, og send delvise token fortløpende |
+| Deterministiske tester | Regresjonskontroll | Stabil CI | Kjør med `temperature=0`, faste frø for ledetekster |
+| Parallell forgrening | Raskere utforsking | Gjennomstrømming | Bruk `concurrent.futures` for uavhengige agenttrinn |
 
-#### Eksempel på sporregistrering
+#### Eksempel på sporingspost
 
 ```python
 trace.append({
@@ -295,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Enkel evalueringsprompt
+#### Enkel evalueringsledetekst
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Lagres (`answer`, `rating`) par for å bygge en historisk kvalitetsgraf.
+Lagre (`answer`, `rating`) par for å lage en historisk kvalitetsgraf.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på dets opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

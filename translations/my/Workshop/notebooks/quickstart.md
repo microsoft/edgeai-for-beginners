@@ -1,20 +1,20 @@
-# Workshop Notebooks - အမြန်စတင်ရန်လမ်းညွှန်
+# Workshop Notebooks - အမြန်စတင်လမ်းညွှန်
 
-## အကြောင်းအရာများ
+## မာတိကာ
 
-- [လိုအပ်ချက်များ](../../../../Workshop/notebooks)
-- [မူလတပ်ဆင်မှု](../../../../Workshop/notebooks)
-- [Session 04: မော်ဒယ်နှိုင်းယှဉ်မှု](../../../../Workshop/notebooks)
-- [Session 05: Multi-Agent Orchestrator](../../../../Workshop/notebooks)
-- [Session 06: Intent-Based Model Routing](../../../../Workshop/notebooks)
-- [ပတ်ဝန်းကျင် Variables](../../../../Workshop/notebooks)
-- [အများဆုံးအသုံးပြုသော Commands](../../../../Workshop/notebooks)
+- [ကြိုတင်လိုအပ်ချက်များ](#prerequisites)
+- [ကနဦးသတ်မှတ်ပြင်ဆင်မှု](#initial-setup)
+- [Session 04: မော်ဒယ်များ နှိုင်းယှဉ်ခြင်း](#session-04-model-comparison)
+- [Session 05: Multi-Agent Orchestrator](#session-05-multi-agent-orchestrator)
+- [Session 06: ရည်ရွယ်ချက်အခြေပြု မော်ဒယ်လမ်းကြောင်းရွေးချယ်ခြင်း](#session-06-intent-based-model-routing)
+- [ပတ်ဝန်းကျင် ကိန်းရှင်များ](#environment-variables)
+- [အသုံးများသော ညွှန်ကြားချက်များ](#common-commands)
 
 ---
 
-## လိုအပ်ချက်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
-### 1. Foundry Local ကိုတပ်ဆင်ပါ
+### 1. Foundry Local ကို ထည့်သွင်းပါ
 
 **Windows:**
 ```bash
@@ -27,191 +27,191 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**တပ်ဆင်မှုကိုအတည်ပြုပါ:**
+**ထည့်သွင်းမှုကို အတည်ပြုပါ:**
 ```bash
 foundry --version
 ```
 
-### 2. Python Dependencies ကိုတပ်ဆင်ပါ
+### 2. Python မှီခိုမှုများကို ထည့်သွင်းပါ
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-သို့မဟုတ် တစ်ခုချင်းစီတပ်ဆင်ပါ:
+သို့မဟုတ် တစ်ခုချင်းစီ ထည့်သွင်းပါ:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## မူလတပ်ဆင်မှု
+## ကနဦးသတ်မှတ်ပြင်ဆင်မှု
 
-### Foundry Local Service ကိုစတင်ပါ
+### Foundry Local ဝန်ဆောင်မှုကို စတင်ပါ
 
-**Notebook မည်သည့်အရာမဆိုမလုပ်မီလိုအပ်သည်:**
+**မည်သည့် notebook ကိုမျှ မလုပ်ဆောင်မီ လိုအပ်သည်:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
-မျှော်မှန်းထားသော output:
+မျှော်မှန်းထားသော ရလဒ်:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### မော်ဒယ်များကိုဒေါင်းလုဒ်လုပ်ပြီး Load လုပ်ပါ
+### မော်ဒယ်များကို ဒေါင်းလုဒ်လုပ်ပြီး ဖွင့်ပါ
 
-Notebook များသည်အောက်ပါမော်ဒယ်များကို default အဖြစ်အသုံးပြုသည်:
+Notebook များတွင် မူလအားဖြင့် ဤမော်ဒယ်များကို အသုံးပြုသည်:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### တပ်ဆင်မှုကိုအတည်ပြုပါ
+### သတ်မှတ်ပြင်ဆင်မှုကို အတည်ပြုပါ
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Session 04: မော်ဒယ်နှိုင်းယှဉ်မှု
+## Session 04: မော်ဒယ်များ နှိုင်းယှဉ်ခြင်း
 
 ### ရည်ရွယ်ချက်
-Small Language Models (SLM) နှင့် Large Language Models (LLM) တို့၏ performance ကိုနှိုင်းယှဉ်ပါ။
+သေးငယ်သော ဘာသာစကားမော်ဒယ်များ (SLM) နှင့် ကြီးမားသော ဘာသာစကားမော်ဒယ်များအကြား စွမ်းဆောင်ရည်ကို နှိုင်းယှဉ်ပါ (LLM).
 
-### အမြန်တပ်ဆင်မှု
+### အမြန်သတ်မှတ်ပြင်ဆင်မှု
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Notebook ကို run လုပ်ခြင်း
+### Notebook ကို လုပ်ဆောင်ခြင်း
 
-1. **ဖွင့်ပါ** `session04_model_compare.ipynb` ကို VS Code သို့မဟုတ် Jupyter တွင်
-2. **Kernel ကို restart လုပ်ပါ** (Kernel → Restart Kernel)
-3. **Cell အားလုံးကိုအဆင့်လိုက် run လုပ်ပါ**
+1. **ဖွင့်ပါ** `session04_model_compare.ipynb` VS Code သို့မဟုတ် Jupyter တွင်
+2. **Kernel ကို ပြန်စတင်ပါ** (Kernel → Kernel ကို ပြန်စတင်ပါ)
+3. **ဆဲလ်အားလုံးကို လုပ်ဆောင်ပါ** အစဉ်လိုက်
 
-### အဓိက Configuration
+### အဓိက သတ်မှတ်ချက်များ
 
-**Default မော်ဒယ်များ:**
-- **SLM:** `phi-4-mini` (~4GB RAM, ပိုမြန်)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, memory-optimized)
+**မူလမော်ဒယ်များ:**
+- **SLM:** `phi-4-mini` (~RAM 4GB၊ ပိုမြန်သည်)
+- **LLM:** `qwen2.5-1.5b` (~3GB၊ မှတ်ဉာဏ်အသုံးပြုမှုကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ထားသည်)
 
-**Environment Variables (optional):**
+**ပတ်ဝန်းကျင် ကိန်းရှင်များ (ရွေးချယ်နိုင်သည်):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### မျှော်မှန်းထားသော Output
+### မျှော်မှန်းထားသော ရလဒ်
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
 ```
 
-### Customize လုပ်ခြင်း
+### စိတ်ကြိုက်ပြင်ဆင်ခြင်း
 
-**မော်ဒယ်များကိုအခြားအရာများအသုံးပြုပါ:**
+**အခြားမော်ဒယ်များကို အသုံးပြုပါ:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Custom prompt:**
+**စိတ်ကြိုက် prompt:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Validation Checklist
+### စစ်ဆေးအတည်ပြုရန် စာရင်း
 
-- [ ] Cell 12 တွင်မှန်ကန်သောမော်ဒယ်များ (phi-4-mini, qwen2.5-3b) ပြပါ
-- [ ] Cell 12 တွင်မှန်ကန်သော endpoint (port 59959) ပြပါ
-- [ ] Cell 16 diagnostic pass (✅ Service is running)
-- [ ] Cell 20 pre-flight check pass (မော်ဒယ်နှစ်ခုစလုံးအဆင်ပြေ)
-- [ ] Cell 22 နှိုင်းယှဉ်မှုပြီးစီးပြီး latency values ပြပါ
-- [ ] Cell 24 validation တွင် 🎉 ALL CHECKS PASSED! ပြပါ
+- [ ] Cell 12 တွင် မှန်ကန်သော မော်ဒယ်များကို ပြသသည် (phi-4-mini, qwen2.5-1.5b)
+- [ ] Cell 12 တွင် မှန်ကန်သော endpoint ကို ပြသသည် (port <port>)
+- [ ] Cell 16 ၏ ရောဂါရှာဖွေစစ်ဆေးမှု အောင်မြင်သည် (✅ ဝန်ဆောင်မှု လုပ်ဆောင်နေသည်)
+- [ ] Cell 20 ၏ ကြိုတင်စစ်ဆေးမှု အောင်မြင်သည် (မော်ဒယ်နှစ်ခုစလုံး အဆင်ပြေသည်)
+- [ ] Cell 22 တွင် တုံ့ပြန်ချိန်တန်ဖိုးများနှင့်အတူ နှိုင်းယှဉ်မှု ပြီးဆုံးသည်
+- [ ] Cell 24 ၏ အတည်ပြုချက်တွင် 🎉 စစ်ဆေးမှုအားလုံး အောင်မြင်ကြောင်း ပြသည်!
 
-### အချိန်ခန့်မှန်းချက်
-- **ပထမဆုံး run:** 5-10 မိနစ် (မော်ဒယ်များကိုဒေါင်းလုဒ်လုပ်ခြင်းအပါအဝင်)
-- **နောက်တစ်ကြိမ် run:** 1-2 မိနစ်
+### ခန့်မှန်းကြာချိန်
+- **ပထမဆုံးအကြိမ် လုပ်ဆောင်မှု:** 5-10 မိနစ် (မော်ဒယ်များ ဒေါင်းလုဒ်လုပ်ချိန် အပါအဝင်)
+- **နောက်ပိုင်း လုပ်ဆောင်မှုများ:** 1-2 မိနစ်
 
 ---
 
 ## Session 05: Multi-Agent Orchestrator
 
 ### ရည်ရွယ်ချက်
-Foundry Local SDK ကိုအသုံးပြုပြီး Multi-Agent တွေကိုပေါင်းစည်းခြင်း - အေးဂျင့်များသည် output များကိုပိုမိုကောင်းမွန်အောင်လုပ်ဆောင်ပါသည်။
+Foundry Local SDK ကို အသုံးပြု၍ အေးဂျင့်များစွာ ပူးပေါင်းလုပ်ဆောင်ပုံကို ပြသသည် - အေးဂျင့်များသည် ပိုမိုကောင်းမွန်သော ရလဒ်များရရှိရန် အတူတကွ လုပ်ဆောင်သည်။
 
-### အမြန်တပ်ဆင်မှု
+### အမြန်သတ်မှတ်ပြင်ဆင်မှု
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Notebook ကို run လုပ်ခြင်း
+### Notebook ကို လုပ်ဆောင်ခြင်း
 
 1. **ဖွင့်ပါ** `session05_agents_orchestrator.ipynb`
-2. **Kernel ကို restart လုပ်ပါ**
-3. **Cell အားလုံးကိုအဆင့်လိုက် run လုပ်ပါ**
+2. **Kernel ကို ပြန်စတင်ပါ**
+3. **ဆဲလ်အားလုံးကို လုပ်ဆောင်ပါ** အစဉ်လိုက်
 
-### အဓိက Configuration
+### အဓိက သတ်မှတ်ချက်များ
 
-**Default Setup (အေးဂျင့်နှစ်ခုစလုံးအတွက်တူညီသောမော်ဒယ်):**
+**မူလသတ်မှတ်ပြင်ဆင်မှု (အေးဂျင့်နှစ်ခုစလုံးအတွက် မော်ဒယ်တစ်မျိုးတည်း):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Advanced Setup (မော်ဒယ်များကွဲပြားခြင်း):**
+**အဆင့်မြင့် သတ်မှတ်ပြင်ဆင်မှု (မော်ဒယ်အမျိုးမျိုး):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
 os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # High quality for editing
 ```
 
-### Architecture
+### ဖွဲ့စည်းပုံ
 
 ```
 User Question
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### မျှော်မှန်းထားသော Output
+### မျှော်မှန်းထားသော ရလဒ်
 
 ```
 ================================================================================
@@ -239,16 +239,16 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
 Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 ```
 
-### Extensions
+### ထပ်မံတိုးချဲ့မှုများ
 
-**အေးဂျင့်များကိုပိုမိုထည့်ပါ:**
+**အေးဂျင့်များ ထပ်ထည့်ပါ:**
 ```python
 critic = Agent(
     name='Critic',
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**Batch testing:**
+**အစုလိုက် စမ်းသပ်ခြင်း:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,49 +270,49 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### အချိန်ခန့်မှန်းချက်
-- **ပထမ run:** 3-5 မိနစ်
-- **နောက်တစ်ကြိမ် run:** မေးခွန်းတစ်ခုလျှင် 1-2 မိနစ်
+### ခန့်မှန်းကြာချိန်
+- **ပထမဆုံးအကြိမ် လုပ်ဆောင်မှု:** 3-5 မိနစ်
+- **နောက်ပိုင်း လုပ်ဆောင်မှုများ:** မေးခွန်းတစ်ခုလျှင် 1-2 မိနစ်
 
 ---
 
-## Session 06: Intent-Based Model Routing
+## Session 06: ရည်ရွယ်ချက်အခြေပြု မော်ဒယ်လမ်းကြောင်းရွေးချယ်ခြင်း
 
 ### ရည်ရွယ်ချက်
-Detected intent အပေါ်မူတည်ပြီး prompt များကိုအထူးပြုမော်ဒယ်များသို့အလိုအလျောက်ပို့ခြင်း။
+သိရှိထားသော ရည်ရွယ်ချက်အပေါ် မူတည်၍ prompt များကို အထူးပြုမော်ဒယ်များထံ ဉာဏ်ရည်ထက်မြက်စွာ လမ်းကြောင်းရွေးချယ်ပေးပါသည်။
 
-### အမြန်တပ်ဆင်မှု
+### အမြန်သတ်မှတ်ပြင်ဆင်မှု
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**မှတ်ချက်:** Session 06 သည် CPU မော်ဒယ်များကို default အဖြစ်အသုံးပြုသည်။
+**မှတ်ချက်:** အများဆုံး ကိုက်ညီအသုံးပြုနိုင်စေရန် Session 06 တွင် CPU မော်ဒယ်များကို မူလအဖြစ် သတ်မှတ်ထားသည်။
 
-### Notebook ကို run လုပ်ခြင်း
+### Notebook ကို လုပ်ဆောင်ခြင်း
 
 1. **ဖွင့်ပါ** `session06_models_router.ipynb`
-2. **Kernel ကို restart လုပ်ပါ**
-3. **Cell အားလုံးကိုအဆင့်လိုက် run လုပ်ပါ
+2. **Kernel ကို ပြန်စတင်ပါ**
+3. **ဆဲလ်အားလုံးကို လုပ်ဆောင်ပါ** အစဉ်လိုက်
 
-### အဓိက Configuration
+### အဓိက သတ်မှတ်ချက်များ
 
-**Default Catalog (CPU မော်ဒယ်များ):**
+**မူလကတ်တလောက် (CPU မော်ဒယ်များ):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**Alternative (GPU မော်ဒယ်များ):**
+**အခြားရွေးချယ်စရာ (GPU မော်ဒယ်များ):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -322,42 +322,42 @@ CATALOG = {
 }
 ```
 
-### Intent Detection
+### ရည်ရွယ်ချက် ရှာဖွေသိရှိခြင်း
 
-Router သည် regex patterns ကိုအသုံးပြုပြီး intent ကို detect လုပ်သည်:
+လမ်းကြောင်းရွေးချယ်ကိရိယာသည် ရည်ရွယ်ချက်ကို ရှာဖွေရန် regex ပုံစံများကို အသုံးပြုသည်:
 
-| Intent | Pattern ဥပမာများ | Routed To |
+| ရည်ရွယ်ချက် | ပုံစံ ဥပမာများ | လမ်းကြောင်းပို့သည့်နေရာ |
 |--------|-----------------|-----------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | အခြားအားလုံး | phi-4-mini-cpu |
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | အခြားအားလုံး | qwen3-0.6b |
 
-### မျှော်မှန်းထားသော Output
+### မျှော်မှန်းထားသော ရလဒ်
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
 ✓ Success! All prompts routed correctly.
 ```
 
-### Customize လုပ်ခြင်း
+### စိတ်ကြိုက်ပြင်ဆင်ခြင်း
 
-**Custom intent ထည့်ပါ:**
+**စိတ်ကြိုက်ရည်ရွယ်ချက် ထည့်ပါ:**
 ```python
 import re
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Token tracking ကို enable လုပ်ပါ:**
+**တိုကင်ခြေရာခံခြင်းကို ဖွင့်ပါ:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### GPU မော်ဒယ်များသို့ပြောင်းခြင်း
+### GPU မော်ဒယ်များသို့ ပြောင်းခြင်း
 
-8GB+ VRAM ရှိပါက:
+သင့်တွင် VRAM 8GB နှင့်အထက် ရှိပါက:
 
-1. **Cell #6** တွင် CPU catalog ကို comment out လုပ်ပါ
-2. GPU catalog ကို uncomment လုပ်ပါ
-3. GPU မော်ဒယ်များကို load လုပ်ပါ:
+1. တွင် **Cell #6**, CPU ကတ်တလောက်ကို မှတ်ချက်အဖြစ် ပိတ်ထားပါ
+2. GPU ကတ်တလောက်၏ မှတ်ချက်ကို ဖယ်ရှားပါ
+3. GPU မော်ဒယ်များကို ဖွင့်ပါ:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Kernel ကို restart လုပ်ပြီး notebook ကိုပြန် run လုပ်ပါ
+4. Kernel ကို ပြန်စတင်ပြီး notebook ကို ပြန်လုပ်ဆောင်ပါ
 
-### အချိန်ခန့်မှန်းချက်
-- **ပထမ run:** 5-10 မိနစ် (မော်ဒယ်များကို load လုပ်ခြင်း)
-- **နောက်တစ်ကြိမ် run:** စမ်းသပ်မှုတစ်ခုလျှင် 30-60 စက္ကန့်
+### ခန့်မှန်းကြာချိန်
+- **ပထမဆုံးအကြိမ် လုပ်ဆောင်မှု:** 5-10 မိနစ် (မော်ဒယ်ဖွင့်ချိန်)
+- **နောက်ပိုင်း လုပ်ဆောင်မှုများ:** စမ်းသပ်မှုတစ်ခုလျှင် 30-60 စက္ကန့်
 
 ---
 
-## ပတ်ဝန်းကျင် Variables
+## ပတ်ဝန်းကျင် ကိန်းရှင်များ
 
-### Global Configuration
+### ကမ္ဘာလုံးဆိုင်ရာ သတ်မှတ်ချက်များ
 
-Jupyter/VS Code ကိုစတင်မီ set လုပ်ပါ:
+Jupyter ကို မစတင်မီ သတ်မှတ်ပါ/VS Code:
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### Notebook အတွင်း Configuration
+### Notebook အတွင်း သတ်မှတ်ပြင်ဆင်ခြင်း
 
-Notebook မည်သည့်အရာမဆိုအစမှာ set လုပ်ပါ:
+မည်သည့် notebook မဆို အစတွင် သတ်မှတ်ပါ:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,75 +447,76 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## အများဆုံးအသုံးပြုသော Commands
+## အသုံးများသော ညွှန်ကြားချက်များ
 
-### Service Management
+### ဝန်ဆောင်မှု စီမံခန့်ခွဲမှု
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### Model Management
+### မော်ဒယ် စီမံခန့်ခွဲမှု
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Endpoint စမ်းသပ်ခြင်း
+### Endpoint များကို စမ်းသပ်ခြင်း
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### Diagnostic Commands
+### ရောဂါရှာဖွေရေး ညွှန်ကြားချက်များ
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## အကောင်းဆုံးအကြံပြုချက်များ
+## အကောင်းဆုံး လုပ်ဆောင်နည်းများ
 
-### Notebook မည်သည့်အရာမဆိုစတင်မီ
+### မည်သည့် Notebook ကိုမျှ မစတင်မီ
 
-1. **Service run လုပ်နေသည်ကိုစစ်ဆေးပါ:**
+1. **ဝန်ဆောင်မှု လုပ်ဆောင်နေကြောင်း စစ်ဆေးပါ:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **မော်ဒယ်များ load လုပ်ထားသည်ကိုအတည်ပြုပါ:**
+2. **မော်ဒယ်များ ဖွင့်ထားကြောင်း အတည်ပြုပါ:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Notebook kernel ကို restart လုပ်ပါ** run ပြန်လုပ်မည်ဆိုပါက
+3. **Notebook kernel ကို ပြန်စတင်ပါ** ပြန်လည်လုပ်ဆောင်ပါက
 
-4. **Output အားလုံးကိုရှင်းလင်းပါ** run အသစ်အတွက်
+4. **ရလဒ်အားလုံးကို ရှင်းလင်းပါ** အစမှ စတင်လုပ်ဆောင်ရန်
 
-### Resource Management
+### ရင်းမြစ်များကို စီမံခန့်ခွဲခြင်း
 
-1. **CPU မော်ဒယ်များကို default အဖြစ်အသုံးပြုပါ** compatibility အတွက်
-2. **GPU မော်ဒယ်များသို့ပြောင်းပါ** 8GB+ VRAM ရှိပါကသာ
-3. **GPU application အခြားများကိုပိတ်ပါ** run မလုပ်မီ
-4. **Service ကို run လုပ်နေပါစေ** notebook session များအကြား
-5. **Resource usage ကိုစောင့်ကြည့်ပါ** Task Manager / nvidia-smi ဖြင့်
+1. **မူလအားဖြင့် CPU မော်ဒယ်များကို အသုံးပြုပါ** ကိုက်ညီအသုံးပြုနိုင်ရန်
+2. **GPU မော်ဒယ်များသို့ ပြောင်းပါ** VRAM 8GB နှင့်အထက် ရှိမှသာ
+3. **အခြား GPU အက်ပ်များကို ပိတ်ပါ** မလုပ်ဆောင်မီ
+4. **ဝန်ဆောင်မှုကို ဆက်လက်ဖွင့်ထားပါ** notebook အစည်းအဝေးများအကြား
+5. **ရင်းမြစ်အသုံးပြုမှုကို စောင့်ကြည့်ပါ** Task Manager ဖြင့် / nvidia-smi
 
-### Troubleshooting
+### ပြဿနာဖြေရှင်းခြင်း
 
-1. **Code ကို debug မလုပ်မီ service ကိုစစ်ဆေးပါ**
-2. **Stale configuration တွေ့ပါက kernel ကို restart လုပ်ပါ**
-3. **Cell diagnostic များကိုပြန် run လုပ်ပါ** ပြောင်းလဲမှုများအပြီး
-4. **မော်ဒယ်အမည်များကိုစစ်ဆေးပါ** load လုပ်ထားသောအရာနှင့်ကိုက်ညီမှုရှိသည်ကို
-5. **Endpoint port ကိုစစ်ဆေးပါ** service status နှင့်ကိုက်ညီမှုရှိသည်ကို
-
----
-
-## အမြန်ရယူရန်: Model Aliases
-
-### အများဆုံးအသုံးပြုသောမော်ဒယ်များ
-
-| Alias | Size | အကောင်းဆုံးအသုံးပြုမှု | RAM/VRAM | Variants |
-|-------|------|----------------|----------|----------|
-| `phi-4-mini` | ~4B | General chat, summarization | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Code generation, refactoring | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | General tasks, efficient | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Fast, low resource | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Classification, minimal resource | 1-2GB | `-cpu`, `-cuda-gpu` |
-
-### Variant Naming
-
-- **Base name** (ဥပမာ `phi-4-mini`): Hardware အတွက်အကောင်းဆုံး variant ကို auto-select လုပ်သည်
-- **`-cpu`**: CPU-optimized, မည်သည့်နေရာတွင်မဆိုအလုပ်လုပ်သည်
-- **`-cuda-gpu`**: NVIDIA GPU optimized, 8GB+ VRAM လိုအပ်သည်
-- **`-npu`**: Qualcomm NPU optimized, NPU drivers လိုအပ်သည်
-
-**အကြံပြုချက်:** Base name များ (suffix မပါ) ကိုအသုံးပြုပြီး Foundry Local ကိုအကောင်းဆုံး variant ကို auto-select လုပ်ပါ။
+1. **အမြဲတမ်း ဝန်ဆောင်မှုကို ဦးစွာစစ်ဆေးပါ** ကုဒ်ကို အမှားရှာဖွေခြင်းမပြုမီ
+2. **Kernel ကို ပြန်စတင်ပါ** ဟောင်းနေသော သတ်မှတ်ချက်များကို တွေ့ပါက
+3. **ရောဂါရှာဖွေရေးဆဲလ်များကို ပြန်လုပ်ဆောင်ပါ** ပြောင်းလဲမှုတစ်ခုခု ပြုလုပ်ပြီးနောက်
+4. **မော်ဒယ်အမည်များကို စစ်ဆေးပါ** ဖွင့်ထားသော မော်ဒယ်နှင့် ကိုက်ညီပါစေ
+5. **Endpoint port ကို အတည်ပြုပါ** ဝန်ဆောင်မှုအခြေအနေနှင့် ကိုက်ညီပါစေ
 
 ---
 
-## အောင်မြင်မှုအညွှန်းများ
+## အမြန်ကိုးကားရန်: မော်ဒယ်အမည်ပြောင်များ
 
-သင်အဆင်သင့်ဖြစ်နေပြီဆိုပါက:
+### အသုံးများသော မော်ဒယ်များ
 
-✅ `foundry service status` တွင် "running" ပြပါ
-✅ `foundry model ls` တွင်လိုအပ်သောမော်ဒယ်များပြပါ
-✅ Service သည်မှန်ကန်သော endpoint တွင်ရရှိနိုင်ပါသည်
-✅ Health check သည် 200 OK ပြန်ပေးပါသည်
-✅ Notebook diagnostic cells pass
-✅ Output တွင် connection error မရှိပါ
+| အမည်ပြောင် | အရွယ်အစား | အကောင်းဆုံးအသုံးပြုရန် | RAM/VRAM | မျိုးကွဲများ |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | ယေဘုယျ စကားပြောဆိုမှု၊ အကျဉ်းချုပ်ရေးခြင်း | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | ကုဒ်ဖန်တီးခြင်း၊ ပြန်လည်ပြင်ဆင်ခြင်း | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | ယေဘုယျလုပ်ငန်းများ၊ ထိရောက်မှုရှိ | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | မြန်ဆန်၊ ရင်းမြစ်အသုံးပြုမှုနည်း | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | အမျိုးအစားခွဲခြားခြင်း၊ ရင်းမြစ်အသုံးပြုမှု အနည်းဆုံး | 1-2GB | `-cpu`, `-cuda-gpu` |
+
+### မျိုးကွဲအမည်ပေးခြင်း
+
+- **အခြေခံအမည်** (ဥပမာ `phi-4-mini`): သင့်ဟာ့ဒ်ဝဲအတွက် အကောင်းဆုံးမျိုးကွဲကို အလိုအလျောက် ရွေးချယ်ပေးသည်
+- **`-cpu`**: CPU အတွက် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ထားပြီး နေရာတိုင်းတွင် အလုပ်လုပ်သည်
+- **`-cuda-gpu`**: NVIDIA GPU အတွက် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ထားပြီး VRAM 8GB နှင့်အထက် လိုအပ်သည်
+- **`-npu`**: Qualcomm NPU အတွက် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ထားပြီး NPU driver များ လိုအပ်သည်
+
+**အကြံပြုချက်:** အခြေခံအမည်များကို အသုံးပြုပါ (နောက်ဆက်မပါဘဲ) အကောင်းဆုံးမျိုးကွဲကို Foundry Local က အလိုအလျောက် ရွေးချယ်ပေးစေရန်။
 
 ---
 
-## အကူအညီရယူခြင်း
+## အောင်မြင်ကြောင်း ညွှန်ပြချက်များ
 
-### Documentation
-- **Main Repository**: https://github.com/microsoft/Foundry-Local
+အောက်ပါတို့ကို တွေ့ရပါက အသင့်ဖြစ်ပါပြီ:
+
+✅ `foundry server status` "running" ဟု ပြသသည်
+✅ `foundry model list` လိုအပ်သော မော်ဒယ်များကို ပြသသည်
+✅ မှန်ကန်သော endpoint တွင် ဝန်ဆောင်မှုကို အသုံးပြုနိုင်သည်
+✅ Health check က 200 OK ပြန်ပေးသည်
+✅ Notebook ရောဂါရှာဖွေရေးဆဲလ်များ အောင်မြင်သည်
+✅ ရလဒ်တွင် ချိတ်ဆက်မှု အမှားများ မရှိပါ
+
+---
+
+## အကူအညီ ရယူရန်
+
+### စာရွက်စာတမ်းများ
+- **အဓိက Repository**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Troubleshooting**: ဒီ directory ထဲရှိ `troubleshooting.md` ကိုကြည့်ပါ
+- **CLI ကိုးကားချက်**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **ပြဿနာဖြေရှင်းခြင်း**: ကြည့်ပါ `troubleshooting.md` ဤလမ်းညွှန်တွင်
 
-### GitHub Issues
+### GitHub ပြဿနာများ
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**နောက်ဆုံးအပ်ဒိတ်:** October 8, 2025  
+**နောက်ဆုံး အပ်ဒိတ်:** 2025 ခုနှစ် အောက်တိုဘာ 8 ရက်
 **ဗားရှင်း:** Workshop Notebooks 2.0
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုမှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

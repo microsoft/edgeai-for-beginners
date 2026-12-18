@@ -43,11 +43,11 @@ Tämä työpaja tukee erilaisia laitteisto ympäristöjä:
 ## Tarvitset
 
 ### Ohjelmistolistat ✅
-- **Python 3.10+** (koodauskielesi)
-- **Ollama** (ajaa tekoälymalleja koneellasi)
-- **VS Code** (editorisi)
-- **Python-laajennus** (tekee VS Codesta älykkäämmän)
-- **Git** (koodin hakemiseen)
+- **Python 3.11+** (Koodauskielesi)
+- **Ollama** (Suorittaa tekoälymalleja koneellasi)
+- **VS Code** (Koodieditorisi)
+- **Python-laajennus** (Tekee VS Codesta älykkäämmän)
+- **Git** (Koodin hakemiseen)
 
 ### Laitteistotarkastus 💻
 - **Voin ajaa tämän?**: 8GB RAM, 10GB vapaata tilaa (toimii, mutta voi olla hidasta)
@@ -58,11 +58,11 @@ Tämä työpaja tukee erilaisia laitteisto ympäristöjä:
 
 ### Vaihe 1: Python tehostus
 
-Varmista että sinulla on Python 3.10 tai uudempi:
+Varmista, että käytössäsi on Python 3.11 tai uudempi:
 
 ```bash
 python --version
-# Näyttää Python 3.10.x tai uudemman version
+# Should show Python 3.11.x or higher
 ```
 
 Ei Pythonia? Lataa se osoitteesta [python.org](https://python.org) — se on ilmainen!
@@ -107,10 +107,19 @@ Olet oikeasti valmis aloittamaan. Rakennetaan tekoälytaikuutta!
 Asenna kaikki työpajan vaatimat riippuvuudet:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Tämä asentaa Microsoft Agent Frameworkin ja kaikki tarvittavat paketit. Ota kahvia — ensimmäinen asennus voi kestää muutaman minuutin! ☕*
+
+Suorita tämä komento tietovaraston juuresta. Vaatimustiedosto lukitsee yhteensopivat Agent Framework-
+ja Ollama Python -julkaisut; DevUI ja Ollama-integraatio ovat esiversiopaketteja.
+Kopioi `WorkshopForAgentic/code/.env.example` kohteeseen `WorkshopForAgentic/code/.env`
+ja aseta `OLLAMA_CHAT_MODEL_ID` arvoksi `qwen3:8b`, joka on lueteltu
+[Ollaman mallikirjastossa](https://ollama.com/library/qwen3). Hakuesimerkeissä
+tarvitaan myös Ollama API -avain tiedostossa `OLLAMA_API_KEY`: verkohaku on isännöity
+palvelu ja lähettää hakukyselyt Ollamalle, vaikka keskustelu toimii paikallisesti.
+Älä koskaan lisää avaintasi versionhallintaan. Käynnistä Ollama-palvelin ennen esimerkkien suorittamista.
 
 ## Työpajan ohjeet
 
@@ -145,5 +154,5 @@ Löysitkö bugin? Onko idea? Jätä Issue tai PR! Rakastamme yhteisön energiaa.
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, tulee ottaa huomioon, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen omalla kielellä tulee pitää virallisena lähteenä. Tärkeissä tiedoissa suositellaan ammattilaisen tekemää ihmislingvististä käännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai virhetulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

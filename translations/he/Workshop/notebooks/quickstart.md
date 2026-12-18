@@ -1,18 +1,18 @@
-# מדריך מהיר למחברות סדנה
+# מחברות הסדנה - מדריך התחלה מהירה
 
-## תוכן עניינים
+## תוכן העניינים
 
-- [דרישות מקדימות](../../../../Workshop/notebooks)
-- [הגדרה ראשונית](../../../../Workshop/notebooks)
-- [מפגש 04: השוואת מודלים](../../../../Workshop/notebooks)
-- [מפגש 05: מתזמר רב-סוכנים](../../../../Workshop/notebooks)
-- [מפגש 06: ניתוב מודלים מבוסס כוונה](../../../../Workshop/notebooks)
-- [משתני סביבה](../../../../Workshop/notebooks)
-- [פקודות נפוצות](../../../../Workshop/notebooks)
+- [דרישות מוקדמות](#prerequisites)
+- [הגדרה ראשונית](#initial-setup)
+- [מפגש 04: השוואת מודלים](#session-04-model-comparison)
+- [מפגש 05: מתזמר מרובה סוכנים](#session-05-multi-agent-orchestrator)
+- [מפגש 06: ניתוב מודלים מבוסס כוונה](#session-06-intent-based-model-routing)
+- [משתני סביבה](#environment-variables)
+- [פקודות נפוצות](#common-commands)
 
 ---
 
-## דרישות מקדימות
+## דרישות מוקדמות
 
 ### 1. התקנת Foundry Local
 
@@ -27,70 +27,70 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**אימות התקנה:**
+**אימות ההתקנה:**
 ```bash
 foundry --version
 ```
 
-### 2. התקנת תלותים ב-Python
+### 2. התקנת התלויות של Python
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-או התקנה פרטנית:
+או התקינו כל אחת בנפרד:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
 ## הגדרה ראשונית
 
-### הפעלת שירות Foundry Local
+### הפעלת השירות Foundry Local
 
-**נדרש לפני הפעלת כל מחברת:**
+**נדרש לפני הפעלת מחברת כלשהי:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 פלט צפוי:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### הורדה וטעינת מודלים
+### הורדה וטעינה של מודלים
 
-המחברות משתמשות במודלים הבאים כברירת מחדל:
+המחברות משתמשות במודלים האלה כברירת מחדל:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### אימות הגדרה
+### אימות ההגדרה
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
@@ -98,37 +98,37 @@ curl http://localhost:59959/v1/models
 ## מפגש 04: השוואת מודלים
 
 ### מטרה
-השוואת ביצועים בין מודלים קטנים (SLM) למודלים גדולים (LLM).
+השוואת ביצועים בין מודלי שפה קטנים (SLM) לבין מודלי שפה גדולים (LLM).
 
 ### הגדרה מהירה
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### הפעלת המחברת
 
-1. **פתחו** `session04_model_compare.ipynb` ב-VS Code או Jupyter
-2. **אתחלו את הליבה** (Kernel → Restart Kernel)
-3. **הריצו את כל התאים** לפי הסדר
+1. **פתחו** `session04_model_compare.ipynb` ב-VS Code או ב-Jupyter
+2. **הפעילו מחדש את הליבה** (Kernel → Restart Kernel)
+3. **הפעילו את כל התאים** לפי הסדר
 
 ### הגדרות עיקריות
 
-**מודלים ברירת מחדל:**
+**מודלים המוגדרים כברירת מחדל:**
 - **SLM:** `phi-4-mini` (~4GB RAM, מהיר יותר)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, מותאם לזיכרון)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, מותאם לשימוש בזיכרון)
 
 **משתני סביבה (אופציונלי):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### פלט צפוי
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,7 +148,7 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### התאמה אישית
 
-**שימוש במודלים שונים:**
+**שימוש במודלים אחרים:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
@@ -159,46 +159,46 @@ os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### רשימת בדיקות אימות
+### רשימת בדיקה לאימות
 
-- [ ] תא 12 מציג מודלים נכונים (phi-4-mini, qwen2.5-3b)
-- [ ] תא 12 מציג נקודת קצה נכונה (פורט 59959)
-- [ ] תא 16 בדיקת אבחון עברה (✅ השירות פועל)
-- [ ] תא 20 בדיקת טרום טיסה עברה (שני המודלים תקינים)
-- [ ] תא 22 השוואה הושלמה עם ערכי זמן תגובה
-- [ ] תא 24 אימות מציג 🎉 כל הבדיקות עברו!
+- [ ] תא 12 מציג את המודלים הנכונים (phi-4-mini, qwen2.5-1.5b)
+- [ ] תא 12 מציג את נקודת הקצה הנכונה (יציאה <port>)
+- [ ] בדיקת האבחון בתא 16 עוברת בהצלחה (✅ השירות פועל)
+- [ ] בדיקת ההכנה בתא 20 עוברת בהצלחה (שני המודלים תקינים)
+- [ ] ההשוואה בתא 22 מסתיימת עם ערכי השהיה
+- [ ] האימות בתא 24 מציג 🎉 כל הבדיקות עברו בהצלחה!
 
 ### הערכת זמן
-- **הרצה ראשונה:** 5-10 דקות (כולל הורדת מודלים)
-- **הרצות נוספות:** 1-2 דקות
+- **בהרצה הראשונה:** 5-10 דקות (כולל הורדת המודלים)
+- **בהרצות הבאות:** 1-2 דקות
 
 ---
 
-## מפגש 05: מתזמר רב-סוכנים
+## מפגש 05: מתזמר מרובה סוכנים
 
 ### מטרה
-הדגמת שיתוף פעולה בין סוכנים באמצעות Foundry Local SDK - הסוכנים עובדים יחד ליצירת תוצרים משופרים.
+הדגמת שיתוף פעולה בין כמה סוכנים באמצעות Foundry Local SDK - הסוכנים עובדים יחד כדי להפיק תוצאות משופרות.
 
 ### הגדרה מהירה
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### הפעלת המחברת
 
 1. **פתחו** `session05_agents_orchestrator.ipynb`
-2. **אתחלו את הליבה**
-3. **הריצו את כל התאים** לפי הסדר
+2. **הפעילו מחדש את הליבה**
+3. **הפעילו את כל התאים** לפי הסדר
 
 ### הגדרות עיקריות
 
-**הגדרה ברירת מחדל (אותו מודל לשני הסוכנים):**
+**הגדרה כברירת מחדל (אותו מודל לשני הסוכנים):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**בדיקות בקבוצות:**
+**בדיקות באצווה:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -271,48 +271,48 @@ for q in test_questions:
 ```
 
 ### הערכת זמן
-- **הרצה ראשונה:** 3-5 דקות
-- **הרצות נוספות:** 1-2 דקות לשאלה
+- **בהרצה הראשונה:** 3-5 דקות
+- **בהרצות הבאות:** 1-2 דקות לכל שאלה
 
 ---
 
 ## מפגש 06: ניתוב מודלים מבוסס כוונה
 
 ### מטרה
-ניתוב חכם של הנחיות למודלים מתמחים בהתאם לכוונה שזוהתה.
+ניתוב מושכל של הנחיות למודלים ייעודיים על סמך הכוונה שזוהתה.
 
 ### הגדרה מהירה
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**הערה:** מפגש 06 משתמש במודלים מבוססי CPU כברירת מחדל לצורך תאימות מרבית.
+**הערה:** מפגש 06 משתמש כברירת מחדל במודלים למעבד, לתאימות מרבית.
 
 ### הפעלת המחברת
 
 1. **פתחו** `session06_models_router.ipynb`
-2. **אתחלו את הליבה**
-3. **הריצו את כל התאים** לפי הסדר
+2. **הפעילו מחדש את הליבה**
+3. **הפעילו את כל התאים** לפי הסדר
 
 ### הגדרות עיקריות
 
-**קטלוג ברירת מחדל (מודלים CPU):**
+**קטלוג ברירת מחדל (מודלים למעבד):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**חלופה (מודלים GPU):**
+**חלופה (מודלים למעבד הגרפי):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -324,31 +324,31 @@ CATALOG = {
 
 ### זיהוי כוונה
 
-הנתב משתמש בתבניות regex לזיהוי כוונה:
+הנתב משתמש בתבניות regex כדי לזהות כוונה:
 
-| כוונה | דוגמאות לתבניות | מנותב ל- |
-|-------|-----------------|-----------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | כל השאר | phi-4-mini-cpu |
+| כוונה | דוגמאות לתבניות | ניתוב אל |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | כל דבר אחר | qwen3-0.6b |
 
 ### פלט צפוי
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**הפעלת מעקב אחר טוקנים:**
+**הפעלת מעקב אחר אסימונים:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### מעבר למודלים GPU
+### מעבר למודלים למעבד הגרפי
 
 אם יש לכם 8GB+ VRAM:
 
-1. בתא **#6**, הגיבו את קטלוג ה-CPU
-2. בטלו את ההערה מקטלוג ה-GPU
-3. טענו מודלים GPU:
+1. בתא **תא #6**, העירו את ההערה בשורת קטלוג המעבד
+2. בטלו את ההערה בשורת קטלוג המעבד הגרפי
+3. טענו את מודלי המעבד הגרפי:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. אתחלו את הליבה והריצו את המחברת מחדש
+4. הפעילו מחדש את הליבה והפעילו שוב את המחברת
 
 ### הערכת זמן
-- **הרצה ראשונה:** 5-10 דקות (טעינת מודלים)
-- **הרצות נוספות:** 30-60 שניות לבדיקה
+- **בהרצה הראשונה:** 5-10 דקות (טעינת המודלים)
+- **בהרצות הבאות:** 30-60 שניות לכל בדיקה
 
 ---
 
 ## משתני סביבה
 
-### הגדרה גלובלית
+### הגדרה כללית
 
-יש להגדיר לפני הפעלת Jupyter/VS Code:
+הגדירו לפני הפעלת Jupyter/ב-VS Code:
 
-**Windows (Command Prompt):**
+**Windows (שורת הפקודה):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### הגדרה בתוך המחברת
+### הגדרה מתוך המחברת
 
-יש להגדיר בתחילת כל מחברת:
+הגדירו בתחילת כל מחברת:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -449,42 +449,42 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ## פקודות נפוצות
 
-### ניהול שירות
+### ניהול השירות
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### ניהול מודלים
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
@@ -494,16 +494,17 @@ foundry model info phi-4-mini
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -529,72 +530,72 @@ foundry device info
 
 ## שיטות עבודה מומלצות
 
-### לפני הפעלת כל מחברת
+### לפני הפעלת מחברת כלשהי
 
 1. **בדקו שהשירות פועל:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **וודאו שהמודלים נטענו:**
+2. **ודאו שהמודלים נטענו:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **אתחלו את ליבת המחברת** אם מריצים מחדש
+3. **הפעילו מחדש את ליבת המחברת** אם מפעילים שוב
 
 4. **נקו את כל הפלטים** להרצה נקייה
 
 ### ניהול משאבים
 
-1. **השתמשו במודלים CPU כברירת מחדל** לצורך תאימות
-2. **עברו למודלים GPU** רק אם יש לכם 8GB+ VRAM
-3. **סגרו יישומי GPU אחרים** לפני ההרצה
-4. **השאירו את השירות פועל** בין מפגשי מחברות
-5. **עקבו אחר שימוש במשאבים** באמצעות Task Manager / nvidia-smi
+1. **השתמשו כברירת מחדל במודלים למעבד** לתאימות
+2. **עברו למודלים למעבד הגרפי** רק אם יש לכם 8GB+ VRAM
+3. **סגרו יישומים אחרים המשתמשים במעבד הגרפי** לפני ההפעלה
+4. **השאירו את השירות פועל** בין הפעלות של מחברות
+5. **עקבו אחר השימוש במשאבים** באמצעות מנהל המשימות / nvidia-smi
 
 ### פתרון בעיות
 
-1. **תמיד בדקו את השירות תחילה** לפני ניפוי שגיאות בקוד
-2. **אתחלו את הליבה** אם אתם רואים הגדרות ישנות
-3. **הריצו מחדש תאי אבחון** לאחר כל שינוי
-4. **וודאו ששמות המודלים** תואמים למה שנטען
-5. **אמתו את פורט נקודת הקצה** תואם למצב השירות
+1. **בדקו תמיד תחילה את השירות** לפני איתור תקלות בקוד
+2. **הפעילו מחדש את הליבה** אם מופיעה תצורה ישנה
+3. **הפעילו שוב את תאי האבחון** לאחר כל שינוי
+4. **בדקו ששמות המודלים** תואמים למודלים שנטענו
+5. **ודאו את היציאה של נקודת הקצה** ושהיא תואמת למצב השירות
 
 ---
 
-## הפניה מהירה: כינויים למודלים
+## עיון מהיר: כינויים של מודלים
 
 ### מודלים נפוצים
 
-| כינוי | גודל | שימוש מיטבי | RAM/VRAM | וריאנטים |
-|-------|------|-------------|----------|----------|
-| `phi-4-mini` | ~4B | צ'אט כללי, סיכום | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | יצירת קוד, שכתוב | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | משימות כלליות, יעיל | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | מהיר, משאבים נמוכים | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | סיווג, משאבים מינימליים | 1-2GB | `-cpu`, `-cuda-gpu` |
+| כינוי | גודל | מתאים במיוחד ל | RAM/VRAM | גרסאות |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | שיחה כללית, סיכום | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | יצירת קוד, ארגון מחדש של קוד | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | משימות כלליות, יעיל | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | מהיר, דורש מעט משאבים | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | סיווג, דרישות משאבים מזעריות | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### שמות וריאנטים
+### שמות הגרסאות
 
-- **שם בסיס** (לדוגמה, `phi-4-mini`): בוחר אוטומטית את הווריאנט הטוב ביותר עבור החומרה שלכם
-- **`-cpu`**: מותאם ל-CPU, עובד בכל מקום
-- **`-cuda-gpu`**: מותאם ל-GPU של NVIDIA, דורש 8GB+ VRAM
-- **`-npu`**: מותאם ל-NPU של Qualcomm, דורש דרייברים ל-NPU
+- **שם בסיס** (לדוגמה, `phi-4-mini`): בחירה אוטומטית של הגרסה המתאימה ביותר לחומרה שלכם
+- **`-cpu`**: מותאם למעבד, פועל בכל מקום
+- **`-cuda-gpu`**: מותאם למעבדי NVIDIA, נדרש 8GB+ VRAM
+- **`-npu`**: מותאם למאיץ NPU של Qualcomm, נדרשים מנהלי התקנים של NPU
 
-**המלצה:** השתמשו בשמות בסיס (ללא סיומת) ותנו ל-Foundry Local לבחור אוטומטית את הווריאנט הטוב ביותר.
+**המלצה:** השתמשו בשמות הבסיס (ללא סיומת) והניחו ל-Foundry Local לבחור אוטומטית את הגרסה המתאימה ביותר.
 
 ---
 
-## מדדי הצלחה
+## סימנים להצלחה
 
-אתם מוכנים כאשר:
+הכול מוכן כשרואים:
 
-✅ `foundry service status` מציג "פועל"
-✅ `foundry model ls` מציג את המודלים הנדרשים
+✅ `foundry server status` מציג "running"
+✅ `foundry model list` מציג את המודלים הנדרשים
 ✅ השירות נגיש בנקודת הקצה הנכונה
-✅ בדיקת בריאות מחזירה 200 OK
-✅ תאי אבחון במחברת עוברים
+✅ בדיקת התקינות מחזירה 200 OK
+✅ תאי האבחון במחברת עוברים בהצלחה
 ✅ אין שגיאות חיבור בפלט
 
 ---
@@ -602,10 +603,10 @@ foundry device info
 ## קבלת עזרה
 
 ### תיעוד
-- **מאגר ראשי**: https://github.com/microsoft/Foundry-Local
+- **המאגר הראשי**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **פתרון בעיות**: ראו `troubleshooting.md` בתיקייה זו
+- **מדריך CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **פתרון בעיות**: עיינו ב `troubleshooting.md` שנמצא בספרייה זו
 
 ### בעיות ב-GitHub
 - https://github.com/microsoft/Foundry-Local/issues
@@ -613,10 +614,12 @@ foundry device info
 
 ---
 
-**עודכן לאחרונה:** 8 באוקטובר 2025  
-**גרסה:** מחברות סדנה 2.0
+**עודכן לאחרונה:** 8 באוקטובר 2025
+**גרסה:** מחברות הסדנה 2.0
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

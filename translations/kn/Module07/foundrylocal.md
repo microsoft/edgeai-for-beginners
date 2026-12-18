@@ -1,21 +1,21 @@
-# ವಿಂಡೋಸ್ ಮತ್ತು ಮ್ಯಾಕ್‌ನಲ್ಲಿ ಫೌಂಡ್ರಿ ಲೋಕಲ್
+# Windows ಮತ್ತು Mac ನಲ್ಲಿ Foundry Local
 
-ಈ ಮಾರ್ಗದರ್ಶಿ ನಿಮಗೆ ವಿಂಡೋಸ್ ಮತ್ತು ಮ್ಯಾಕ್‌ನಲ್ಲಿ ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸಲು, ಚಾಲನೆ ಮಾಡಲು ಮತ್ತು ಸಂಯೋಜಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಎಲ್ಲಾ ಹಂತಗಳು ಮತ್ತು ಆಜ್ಞೆಗಳು ಮೈಕ್ರೋಸಾಫ್ಟ್ ಲರ್ನ್ ಡಾಕ್ಸ್ ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.
+ಈ ಮಾರ್ಗದರ್ಶಿ Windows ಮತ್ತು Mac ನಲ್ಲಿ Microsoft Foundry Local ಅನ್ನು ಸ್ಥಾಪಿಸಲು, ಚಲಾಯಿಸಲು ಮತ್ತು ಸಂಯೋಜಿಸಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಎಲ್ಲಾ ಹಂತಗಳು ಮತ್ತು ಆಜ್ಞೆಗಳನ್ನು Microsoft Learn ದಸ್ತಾವೇಜುಗಳೊಂದಿಗೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.
 
 - ಪ್ರಾರಂಭಿಸಿ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
-- ವಾಸ್ತುಶಿಲ್ಪ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
+- ಆರ್ಕಿಟೆಕ್ಚರ್: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI ಉಲ್ಲೇಖ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - SDKಗಳನ್ನು ಸಂಯೋಜಿಸಿ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- HF ಮಾದರಿಗಳನ್ನು ಸಂಯೋಜಿಸಿ (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- ವಿಂಡೋಸ್ AI: ಲೋಕಲ್ ವಿರುದ್ಧ ಕ್ಲೌಡ್: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- HF ಮಾದರಿಗಳನ್ನು ಕಂಪೈಲ್ ಮಾಡಿ (ನಿಮ್ಮದೇ ಮಾದರಿಯನ್ನು ತರುವುದು (BYOM)): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: ಸ್ಥಳೀಯ vs ಕ್ಲೌಡ್: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) ವಿಂಡೋಸ್‌ನಲ್ಲಿ ಸ್ಥಾಪನೆ / ನವೀಕರಣ
+## 1) ಸ್ಥಾಪನೆ / Windows ನಲ್ಲಿ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ
 
-- ಸ್ಥಾಪಿಸಿ:
+- ಸ್ಥಾಪನೆ:
 ```cmd
 winget install Microsoft.FoundryLocal
 ```
-- ನವೀಕರಿಸಿ:
+- ಅಪ್‌ಗ್ರೇಡ್:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
@@ -24,10 +24,10 @@ winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
      
-**ಸ್ಥಾಪನೆ / ಮ್ಯಾಕ್**
+**ಸ್ಥಾಪನೆ / Mac**
 
-**ಮ್ಯಾಕ್ಓಎಸ್**: 
-ಟರ್ಮಿನಲ್ ತೆರೆಯಿರಿ ಮತ್ತು ಕೆಳಗಿನ ಆಜ್ಞೆಯನ್ನು ಚಾಲನೆ ಮಾಡಿ:
+**MacOS**: 
+ಟರ್ಮಿನಲ್ ತೆರೆಯಿರಿ ಮತ್ತು ಕೆಳಗಿನ ಆಜ್ಞೆಯನ್ನು ಚಲಾಯಿಸಿ:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
@@ -39,33 +39,35 @@ foundry --version
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - ಸೇವೆ:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
-- ಕ್ಯಾಶೆ:
+- ಕ್ಯಾಶ್:
 ```cmd
 foundry cache --help
 foundry cache list
 ```
 
 ಟಿಪ್ಪಣಿಗಳು:
-- ಸೇವೆ OpenAI-ಸಮ್ಮತ REST API ಅನ್ನು ಬಹಿರಂಗಪಡಿಸುತ್ತದೆ. ಎಂಡ್ಪಾಯಿಂಟ್ ಪೋರ್ಟ್ ಡೈನಾಮಿಕ್ ಆಗಿ ಹಂಚಿಕೆಯಾಗುತ್ತದೆ; ಅದನ್ನು ಕಂಡುಹಿಡಿಯಲು `foundry service status` ಬಳಸಿ.
-- ಅನುಕೂಲಕ್ಕಾಗಿ SDKಗಳನ್ನು ಬಳಸಿ; ಅವು ಎಂಡ್ಪಾಯಿಂಟ್ ಕಂಡುಹಿಡಿಯುವಿಕೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ವಹಿಸುತ್ತವೆ, ಬೆಂಬಲಿತ ಸ್ಥಳಗಳಲ್ಲಿ.
+- ಸೇವೆಯು OpenAI-ಹೊಂದಾಣಿಕೆಯ REST API ಅನ್ನು ಒದಗಿಸುತ್ತದೆ. ಎಂಡ್‌ಪಾಯಿಂಟ್ ಪೋರ್ಟ್ ಕ್ರಿಯಾತ್ಮಕವಾಗಿ ನಿಯೋಜಿಸಲಾಗುತ್ತದೆ; ಅದನ್ನು ಕಂಡುಹಿಡಿಯಲು ಬಳಸಿ `foundry server status` ಅದನ್ನು ಕಂಡುಹಿಡಿಯಲು.
+- ಅನುಕೂಲಕ್ಕಾಗಿ SDKಗಳನ್ನು ಬಳಸಿ; ಬೆಂಬಲಿತವಾಗಿರುವಲ್ಲಿ ಅವು ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಹಚ್ಚುತ್ತವೆ.
+- Windows Foundry Local v2.5.0 ಗಾಗಿ, small-chat ಅಲಿಯಾಸ್ `qwen3-0.6b` ಇದಕ್ಕೆ ಪರಿಹರಿಸಲ್ಪಡುತ್ತದೆ `qwen3-0.6b-generic-cpu:4`. CLI ಜೊತೆಗೆ ಅಲಿಯಾಸ್ ಅನ್ನು ಮತ್ತು OpenAI-ಹೊಂದಾಣಿಕೆಯ ವಿನಂತಿಗಳಲ್ಲಿ ಪರಿಹರಿಸಲಾದ ರೂಪಾಂತರ ID ಅನ್ನು ಬಳಸಿ. ಕ್ಯಾಟಲಾಗ್ ನಮೂದುಗಳು ಮತ್ತು ಬಳಸಬಹುದಾದ ರೂಪಾಂತರಗಳು ಸಾಧನ, ಹಾರ್ಡ್‌ವೇರ್ ಮತ್ತು ಕ್ಯಾಟಲಾಗ್ ಲಭ್ಯತೆಯ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿರುತ್ತವೆ; ಗುರಿ ಯಂತ್ರದಲ್ಲಿ `foundry model list` ಪರಿಶೀಲಿಸಿ.
+- ಇದನ್ನು ನೋಡಿ [Foundry Local v2.5.0 ಬಿಡುಗಡೆ ಟಿಪ್ಪಣಿಗಳು](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [v2.5.0 SDK ತ್ವರಿತ ಪ್ರಾರಂಭ ಮಾರ್ಗದರ್ಶಿಗಳು](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), ಮತ್ತು [ಪ್ರಸ್ತುತ SDK ಉಲ್ಲೇಖ](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) ಲೋಕಲ್ ಎಂಡ್ಪಾಯಿಂಟ್ ಅನ್ನು ಕಂಡುಹಿಡಿಯಿರಿ (ಡೈನಾಮಿಕ್ ಪೋರ್ಟ್)
+## 3) ಸ್ಥಳೀಯ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಪತ್ತೆಹಚ್ಚಿ (ಕ್ರಿಯಾತ್ಮಕ ಪೋರ್ಟ್)
 
-ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸೇವೆ ಪ್ರತಿ ಬಾರಿ ಪ್ರಾರಂಭವಾಗುವಾಗ ಡೈನಾಮಿಕ್ ಪೋರ್ಟ್ ಅನ್ನು ಹಂಚಿಕೆಯಾಗಿಸುತ್ತದೆ:
+ಸೇವೆ ಪ್ರಾರಂಭವಾಗುವ ಪ್ರತಿ ಬಾರಿ Foundry Local ಕ್ರಿಯಾತ್ಮಕ ಪೋರ್ಟ್ ಅನ್ನು ನಿಯೋಜಿಸುತ್ತದೆ:
 ```cmd
-foundry service status
+foundry server status
 ```
- ವರದಿಯಾದ `http://localhost:<PORT>` ಅನ್ನು ನಿಮ್ಮ `base_url` ಆಗಿ OpenAI-ಸಮ್ಮತ ಮಾರ್ಗಗಳೊಂದಿಗೆ (ಉದಾಹರಣೆಗೆ, `/v1/chat/completions`) ಬಳಸಿ.
+ವರದಿಯಾದುದನ್ನು ಬಳಸಿ `http://localhost:<PORT>` ನಿಮ್ಮ `base_url` OpenAI-ಹೊಂದಾಣಿಕೆಯ ಮಾರ್ಗಗಳೊಂದಿಗೆ (ಉದಾಹರಣೆಗೆ, `/v1/chat/completions`).
 
-## 4) OpenAI ಪೈಥಾನ್ SDK ಮೂಲಕ ತ್ವರಿತ ಪರೀಕ್ಷೆ
+## 4) OpenAI Python SDK ಮೂಲಕ ತ್ವರಿತ ಪರೀಕ್ಷೆ
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -83,49 +85,49 @@ PY
 ಉಲ್ಲೇಖಗಳು:
 - SDK ಸಂಯೋಜನೆ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) ನಿಮ್ಮದೇ ಮಾದರಿ ತಂದುಕೊಡಿ (ಒಲಿವ್ ಬಳಸಿ ಸಂಯೋಜಿಸಿ)
+## 5) ನಿಮ್ಮದೇ ಮಾದರಿಯನ್ನು ತರುವುದು (Olive ಬಳಸಿ ಕಂಪೈಲ್ ಮಾಡಿ)
 
-ನೀವು ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಮಾದರಿಯನ್ನು ಬೇಕಾದರೆ, ಅದನ್ನು ಫೌಂಡ್ರಿ ಲೋಕಲ್‌ಗೆ ONNX ಗೆ ಸಂಯೋಜಿಸಲು ಒಲಿವ್ ಬಳಸಿ.
+ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಮಾದರಿ ನಿಮಗೆ ಬೇಕಾದರೆ, Olive ಬಳಸಿ ಅದನ್ನು Foundry Local ಗಾಗಿ ONNXಗೆ ಕಂಪೈಲ್ ಮಾಡಿ.
 
-ಮೇಲ್ಮಟ್ಟದ ಪ್ರಕ್ರಿಯೆ (ಹಂತಗಳಿಗಾಗಿ ಡಾಕ್ಸ್ ನೋಡಿ):
+ಉನ್ನತ ಮಟ್ಟದ ಕಾರ್ಯಪ್ರವಾಹ (ಹಂತಗಳಿಗಾಗಿ ದಸ್ತಾವೇಜುಗಳನ್ನು ನೋಡಿ):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
-ಡಾಕ್ಸ್:
-- BYOM ಸಂಯೋಜನೆ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+ದಸ್ತಾವೇಜುಗಳು:
+- BYOM ಕಂಪೈಲ್: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) ಸಮಸ್ಯೆ ಪರಿಹಾರ
+## 6) ದೋಷನಿವಾರಣೆ
 
-- ಸೇವೆ ಸ್ಥಿತಿ ಮತ್ತು ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ:
+- ಸೇವೆಯ ಸ್ಥಿತಿ ಮತ್ತು ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- ಕ್ಯಾಶೆ ತೆರವುಗೊಳಿಸಿ ಅಥವಾ ಸ್ಥಳಾಂತರಿಸಿ:
+- ಕ್ಯಾಶ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಿ ಅಥವಾ ಸ್ಥಳಾಂತರಿಸಿ:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- ಇತ್ತೀಚಿನ ಪೂರ್ವವೀಕ್ಷಣೆಗೆ ನವೀಕರಿಸಿ:
+- ಇತ್ತೀಚಿನ ಪ್ರಿವ್ಯೂಗೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) ಸಂಬಂಧಿತ ವಿಂಡೋಸ್ ಡೆವಲಪರ್ ಅನುಭವ
+## 7) ಸಂಬಂಧಿತ Windows Developer Experience
 
-- ವಿಂಡೋಸ್ ಲೋಕಲ್ ವಿರುದ್ಧ ಕ್ಲೌಡ್ AI ಆಯ್ಕೆಗಳು, ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಮತ್ತು ವಿಂಡೋಸ್ ML ಸೇರಿ:
+- Foundry Local ಮತ್ತು Windows ML ಸೇರಿದಂತೆ, Windows ಸ್ಥಳೀಯ ಅಥವಾ ಕ್ಲೌಡ್ AI ಆಯ್ಕೆಗಳು:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಜೊತೆಗೆ VS ಕೋಡ್ AI ಟೂಲ್ಕಿಟ್ (`foundry service status` ಬಳಸಿ ಚಾಟ್ ಎಂಡ್ಪಾಯಿಂಟ್ URL ಪಡೆಯಿರಿ):
+- Foundry Local ಜೊತೆಗೆ VS Code AI Toolkit (ಬಳಸಿ `foundry server status` ಚಾಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್ URL ಪಡೆಯಲು):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[ಮುಂದಿನ ವಿಂಡೋಸ್ ಡೆವಲಪರ್](./windowdeveloper.md)
+[ಮುಂದಿನ Windows Developer](./windowdeveloper.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು [Co-op Translator](https://github.com/Azure/co-op-translator) ಎಂಬ AI ಅನುವಾದ ಸೇವೆಯನ್ನು ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ಶುದ್ಧತೆಯತ್ತ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ತಪ್ಪುಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

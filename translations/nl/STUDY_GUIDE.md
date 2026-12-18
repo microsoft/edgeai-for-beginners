@@ -1,820 +1,760 @@
-# EdgeAI voor Beginners: Leertrajecten en Studieplanning
+# EdgeAI voor beginners: leertrajecten en studieschema
 
-### Intensief Leertraject (1 week)
+De cursus bevat een introductie en Modules 01–08. Gebruik de onderstaande leertrajecten om
+een volgorde te kiezen die bij je doelen past en selecteer vervolgens de bijbehorende oefeningen en
+voorbeelden.
 
-| Dag | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Dag 0 | Module 0: Introductie tot EdgeAI | 1-2 uur |
-| Dag 1 | Module 1: EdgeAI Basisprincipes | 3 uur |
-| Dag 2 | Module 2: SLM Grondslagen | 3 uur |
-| Dag 3 | Module 3: SLM Implementatie | 2 uur |
-| Dag 4-5 | Module 4: Modeloptimalisatie (6 frameworks) | 4 uur |
-| Dag 6 | Module 5: SLMOps | 3 uur |
-| Dag 7 | Module 6-7: AI Agents & Ontwikkeltools | 4 uur |
-| Dag 8 | Module 8: Foundry Local Toolkit (Moderne Implementatie) | 1 uur |
-
-### Intensief Leertraject (2 weken)
-
-| Dag | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Dag 1-2 | Module 1: EdgeAI Basisprincipes | 3 uur |
-| Dag 3-4 | Module 2: SLM Grondslagen | 3 uur |
-| Dag 5-6 | Module 3: SLM Implementatie | 2 uur |
-| Dag 7-8 | Module 4: Modeloptimalisatie | 4 uur |
-| Dag 9-10 | Module 5: SLMOps | 3 uur |
-| Dag 11-12 | Module 6: AI Agents | 2 uur |
-| Dag 13-14 | Module 7: Ontwikkeltools | 3 uur |
-
-### Deeltijdstudie (4 weken)
-
-| Week | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Week 1 | Module 1-2: Basisprincipes & SLM Grondslagen | 6 uur |
-| Week 2 | Module 3-4: Implementatie & Optimalisatie | 6 uur |
-| Week 3 | Module 5-6: SLMOps & AI Agents | 5 uur |
-| Week 4 | Module 7: Ontwikkeltools & Integratie | 3 uur |
-
-| Dag | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Dag 0 | Module 0: Introductie tot EdgeAI | 1-2 uur |
-| Dag 1-2 | Module 1: EdgeAI Basisprincipes | 3 uur |
-| Dag 3-4 | Module 2: SLM Grondslagen | 3 uur |
-| Dag 5-6 | Module 3: SLM Implementatie | 2 uur |
-| Dag 7-8 | Module 4: Modeloptimalisatie | 4 uur |
-| Dag 9-10 | Module 5: SLMOps | 3 uur |
-| Dag 11-12 | Module 6: SLM Agentische Systemen | 2 uur |
-| Dag 13-14 | Module 7: EdgeAI Implementatievoorbeelden | 2 uur |
-
-| Module | Einddatum | Besteedde Uren | Belangrijke Inzichten |
-|--------|----------------|-------------|--------------|
-| Module 0: Introductie tot EdgeAI | | | |
-| Module 1: EdgeAI Basisprincipes | | | |
-| Module 2: SLM Grondslagen | | | |
-| Module 3: SLM Implementatie | | | |
-| Module 4: Modeloptimalisatie (6 frameworks) | | | |
-| Module 5: SLMOps | | | |
-| Module 6: SLM Agentische Systemen | | | |
-| Module 7: EdgeAI Implementatievoorbeelden | | | |
-| Praktische Oefeningen | | | |
-| Mini-project | | | |
-
-### Deeltijdstudie (4 weken)
-
-| Week | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Week 1 | Module 1-2: Basisprincipes & SLM Grondslagen | 6 uur |
-| Week 2 | Module 3-4: Implementatie & Optimalisatie | 6 uur |
-| Week 3 | Module 5-6: SLMOps & AI Agents | 5 uur |
-| Week 4 | Module 7: Ontwikkeltools & Integratie | 3 uur |
+De repository stelt geen gevalideerde totale duur vast. Module08 vermeldt
+schattingen per onderdeel, maar sommige onderdelen gebruiken dezelfde voorbeelden opnieuw. Beschouw die
+schattingen als richtlijn voor elk onderdeel, niet als de tijd die nodig is voor een unieke
+volledige cursus van begin tot eind.
 
 ## Introductie
 
-Welkom bij de EdgeAI voor Beginners studiegids! Dit document is ontworpen om je te helpen de cursusmaterialen effectief te doorlopen en je leerervaring te maximaliseren. Het biedt gestructureerde leertrajecten, voorgestelde studieplanningen, samenvattingen van kernconcepten en aanvullende bronnen om je begrip van Edge AI-technologieën te verdiepen.
+Welkom bij de studiegids EdgeAI voor beginners! Dit document is bedoeld om je te helpen het cursusmateriaal effectief te doorlopen en je leerervaring te maximaliseren. Het biedt gestructureerde leertrajecten, aanbevolen studieschema's, samenvattingen van belangrijke concepten en aanvullende bronnen om je kennis van Edge AI-technologieën te verdiepen.
 
-Dit is een beknopte cursus van 20 uur die essentiële kennis over EdgeAI biedt in een tijdsefficiënt formaat, perfect voor drukke professionals en studenten die snel praktische vaardigheden willen opdoen in dit opkomende vakgebied.
+Gebruik deze gids om je studie te plannen, niet als een cursus met een vaste duur. De
+benodigde tijd hangt af van welke modules, optionele voorbeelden en oefeningen je
+voltooit.
 
 ## Cursusoverzicht
 
-Deze cursus is georganiseerd in acht uitgebreide modules:
+De cursus begint met een introductie, gevolgd door acht modules:
 
-0. **Introductie tot EdgeAI** - Basis en context met toepassingen in de industrie en leerdoelen
-1. **EdgeAI Basisprincipes en Transformatie** - Begrip van kernconcepten en technologische verschuiving
-2. **Grondslagen van Kleine Taalmodellen (SLM)** - Verkenning van verschillende SLM-families en hun architecturen
-3. **Implementatie van Kleine Taalmodellen** - Praktische implementatiestrategieën
-4. **Modelformaatconversie en Kwantisatie** - Geavanceerde optimalisatie met 6 frameworks, waaronder OpenVINO
-5. **SLMOps - Operaties van Kleine Taalmodellen** - Beheer van de productlevenscyclus en implementatie
-6. **SLM Agentische Systemen** - AI-agents, functieaanroepen en Model Context Protocol
-7. **EdgeAI Implementatievoorbeelden** - AI Toolkit, Windows-ontwikkeling en platformspecifieke implementaties
-8. **Microsoft Foundry Local – Complete Ontwikkeltoolkit** - Lokale ontwikkeling met hybride Azure-integratie (Module 08)
+0. **Introductie tot EdgeAI** - Basis en context met industriële toepassingen en leerdoelen
+1. **Basisprincipes en transformatie van EdgeAI** - Inzicht in de kernconcepten en de technologische verschuiving
+2. **Basisprincipes van kleine taalmodellen** - Verkenning van diverse SLM-families en hun architecturen
+3. **Implementatie van kleine taalmodellen** - Praktische implementatiestrategieën toepassen
+4. **Conversie en kwantisering van modelformaten** - Geavanceerde optimalisatie met 6 frameworks, waaronder OpenVINO
+5. **SLMOps - beheer van kleine taalmodellen** - Beheer van de productielevenscyclus en implementatie
+6. **Agentische SLM-systemen** - AI-agenten, functieaanroepen en Model Context Protocol
+7. **Voorbeelden van EdgeAI-implementaties** - AI Toolkit, Windows-ontwikkeling en platformspecifieke implementaties
+8. **Microsoft Foundry Local – complete toolkit voor ontwikkelaars** - Lokaalgerichte ontwikkeling met hybride Azure-integratie (Module 08)
 
-## Hoe deze studiegids te gebruiken
+## Deze studiegids gebruiken
 
-- **Progressief leren**: Volg de modules in volgorde voor de meest samenhangende leerervaring
-- **Kenniscontrolepunten**: Gebruik de zelfevaluatievragen na elke sectie
-- **Praktische oefeningen**: Voltooi de voorgestelde oefeningen om theoretische concepten te versterken
-- **Aanvullende bronnen**: Verken extra materialen voor onderwerpen die je het meest interesseren
+- **Stapsgewijs leren**: Doorloop de modules op volgorde voor de meest samenhangende leerervaring
+- **Kennistoetsen**: Gebruik de zelfevaluatievragen na elk onderdeel
+- **Praktische oefeningen**: Maak de voorgestelde oefeningen om theoretische concepten te versterken
+- **Aanvullende bronnen**: Verken extra materiaal over onderwerpen die je het meest interesseren
 
-## Aanbevolen studieplanning
+## Aanbevelingen voor studieschema's
 
-### Intensief Leertraject (1 week)
+### Intensief leertraject
 
-| Dag | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Dag 0 | Module 0: Introductie tot EdgeAI | 1-2 uur |
-| Dag 1-2 | Module 1: EdgeAI Basisprincipes | 6 uur |
-| Dag 3-4 | Module 2: SLM Grondslagen | 8 uur |
-| Dag 5 | Module 3: SLM Implementatie | 3 uur |
-| Dag 6 | Module 8: Foundry Local Toolkit | 3 uur |
+Doorloop de introductie en Modules 01–08 op volgorde. Richt je op de
+leerdoelen van elke module en kies vervolgens de oefeningen die aansluiten bij je
+ervaring en beschikbare configuratie.
 
-### Deeltijdstudie (3 weken)
+### Leertraject in deeltijd
 
-| Week | Focus | Geschatte Uren |
-|------|-------|------------------|
-| Week 1 | Module 0: Introductie + Module 1: EdgeAI Basisprincipes | 7-9 uur |
-| Week 2 | Module 2: SLM Grondslagen | 7-8 uur |
-| Week 3 | Module 3: SLM Implementatie (3u) + Module 8: Foundry Local Toolkit (2-3u) | 5-6 uur |
+| Studieblok | Focus |
+|-------------|-------|
+| 1 | Modules 01–02: basisprincipes van Edge AI en SLM-modelfamilies |
+| 2 | Modules 03–04: lokale en cloudimplementatie en modeloptimalisatie |
+| 3 | Modules 05–07: SLMOps, AI-agenten en platformimplementatie |
+| 4 | Module 08: Foundry Local-voorbeelden en optionele geavanceerde onderwerpen |
 
 ## Module 0: Introductie tot EdgeAI
 
-### Belangrijke Leerdoelen
+### Belangrijke leerdoelen
 
-- Begrijpen wat Edge AI is en waarom het belangrijk is in het huidige technologische landschap
-- Identificeren van belangrijke industrieën die getransformeerd zijn door Edge AI en hun specifieke toepassingen
-- De voordelen van Kleine Taalmodellen (SLMs) voor implementatie aan de rand begrijpen
-- Duidelijke leerverwachtingen en resultaten voor de volledige cursus vaststellen
-- Carrièremogelijkheden en vaardigheidseisen in het Edge AI-veld herkennen
+- Begrijpen wat Edge AI is en waarom het belangrijk is in het huidige technologielandschap
+- Belangrijke sectoren identificeren die door Edge AI veranderen, en hun specifieke toepassingen
+- De voordelen van kleine taalmodellen begrijpen (SLM's) voor implementatie aan de edge
+- Duidelijke leerverwachtingen en resultaten vaststellen voor de volledige cursus
+- Carrièremogelijkheden en vereiste vaardigheden op het gebied van Edge AI herkennen
 
-### Studie Focusgebieden
+### Aandachtsgebieden
 
-#### Sectie 1: Edge AI Paradigma en Definitie
-- **Prioriteitsconcepten**: 
-  - Edge AI versus traditionele cloud AI-verwerking
+#### Onderdeel 1: Edge AI-paradigma en definitie
+- **Belangrijke concepten**: 
+  - Edge AI versus traditionele AI-verwerking in de cloud
   - De convergentie van hardware, modeloptimalisatie en zakelijke behoeften
-  - Real-time, privacybeschermende en kostenefficiënte AI-implementatie
+  - Realtime AI-implementatie die privacy beschermt en kostenefficiënt is
 
-#### Sectie 2: Toepassingen in de Industrie
-- **Prioriteitsconcepten**: 
-  - Productie & Industrie 4.0: Voorspellend onderhoud en kwaliteitscontrole
-  - Gezondheidszorg: Diagnostische beeldvorming en patiëntmonitoring
-  - Autonome Systemen: Zelfrijdende voertuigen en transport
-  - Slimme Steden: Verkeersbeheer en openbare veiligheid
-  - Consumententechnologie: Smartphones, wearables en slimme huizen
+#### Onderdeel 2: Toepassingen in de industrie
+- **Belangrijke concepten**: 
+  - Productie en Industrie 4.0: voorspellend onderhoud en kwaliteitscontrole
+  - Gezondheidszorg: diagnostische beeldvorming en patiëntmonitoring
+  - Autonome systemen: zelfrijdende voertuigen en transport
+  - Slimme steden: verkeersbeheer en openbare veiligheid
+  - Consumententechnologie: smartphones, wearables en slimme woningen
 
-#### Sectie 3: Grondslagen van Kleine Taalmodellen
-- **Prioriteitsconcepten**: 
-  - Kenmerken en prestatievergelijkingen van SLMs
-  - Efficiëntie van parameters versus capaciteitsafwegingen
-  - Randimplementatiebeperkingen en optimalisatiestrategieën
+#### Onderdeel 3: Basisprincipes van kleine taalmodellen
+- **Belangrijke concepten**: 
+  - Kenmerken en prestatievergelijkingen van SLM's
+  - Afweging tussen parameterefficiëntie en mogelijkheden
+  - Beperkingen en optimalisatiestrategieën voor implementatie aan de edge
 
-#### Sectie 4: Leerframework en Carrièrepad
-- **Prioriteitsconcepten**: 
-  - Cursusarchitectuur en progressieve beheersingsaanpak
+#### Onderdeel 4: Leerraamwerk en loopbaantraject
+- **Belangrijke concepten**: 
+  - Cursusopbouw en stapsgewijze beheersing
   - Technische vaardigheden en praktische implementatiedoelen
-  - Carrièreontwikkelingsmogelijkheden en toepassingen in de industrie
+  - Mogelijkheden voor loopbaanontwikkeling en industriële toepassingen
 
 ### Zelfevaluatievragen
 
-1. Wat zijn de drie belangrijkste technologische trends die Edge AI mogelijk hebben gemaakt?
-2. Vergelijk de voordelen en uitdagingen van Edge AI versus cloud-gebaseerde AI.
-3. Noem drie industrieën waar Edge AI kritieke zakelijke waarde biedt en leg uit waarom.
-4. Hoe maken Kleine Taalmodellen Edge AI praktisch voor implementatie in de echte wereld?
-5. Wat zijn de belangrijkste technische vaardigheden die je tijdens deze cursus ontwikkelt?
-6. Beschrijf de vier-fasen leerbenadering die in deze cursus wordt gebruikt.
+1. Welke drie belangrijke technologische trends hebben Edge AI mogelijk gemaakt?
+2. Vergelijk de voordelen en uitdagingen van Edge AI met AI in de cloud.
+3. Noem drie sectoren waarin Edge AI belangrijke zakelijke waarde biedt en leg uit waarom.
+4. Hoe maken kleine taalmodellen Edge AI praktisch toepasbaar voor implementatie in de echte wereld?
+5. Welke belangrijke technische vaardigheden ontwikkel je tijdens deze cursus?
+6. Beschrijf de leerbenadering in vier fasen die deze cursus gebruikt.
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Industrieonderzoek**: Kies een toepassing in de industrie en onderzoek een echte Edge AI-implementatie (30 minuten)
-2. **Modelverkenning**: Bekijk beschikbare Kleine Taalmodellen op Hugging Face en vergelijk hun parameteraantallen en capaciteiten (30 minuten)
-3. **Leerplanning**: Bekijk de volledige cursusstructuur en maak je persoonlijke studieplanning (15 minuten)
+1. **Sectoronderzoek**: Kies een toepassing in een sector en onderzoek een Edge AI-implementatie uit de praktijk (30 minuten)
+2. **Modellen verkennen**: Blader door de beschikbare kleine taalmodellen op Hugging Face en vergelijk hun aantal parameters en mogelijkheden (30 minuten)
+3. **Studieplanning**: Bekijk de volledige cursusstructuur en maak je persoonlijke studieschema (15 minuten)
 
-### Aanvullende Materialen
+### Aanvullend materiaal
 
-- [Edge AI Markt Overzicht - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
-- [Overzicht Kleine Taalmodellen - Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Overzicht van de Edge AI-markt - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [Overzicht van kleine taalmodellen - Hugging Face](https://huggingface.co/blog/small-language-models)
 - [Edge Computing Foundation](https://www.edgecomputing.org/)
 
-## Module 1: EdgeAI Basisprincipes en Transformatie
+## Module 1: Basisprincipes en transformatie van EdgeAI
 
-### Belangrijke Leerdoelen
+### Belangrijke leerdoelen
 
-- Begrijpen van de verschillen tussen cloud-gebaseerde en rand-gebaseerde AI
-- Beheersen van kernoptimalisatietechnieken voor omgevingen met beperkte middelen
-- Analyseren van echte toepassingen van EdgeAI-technologieën
-- Opzetten van een ontwikkelomgeving voor EdgeAI-projecten
+- De verschillen tussen AI in de cloud en AI aan de edge begrijpen
+- Belangrijke optimalisatietechnieken voor omgevingen met beperkte middelen beheersen
+- Praktische toepassingen van EdgeAI-technologieën analyseren
+- Een ontwikkelomgeving opzetten voor EdgeAI-projecten
 
-### Studie Focusgebieden
+### Aandachtsgebieden
 
-#### Sectie 1: EdgeAI Basisprincipes
-- **Prioriteitsconcepten**: 
-  - Rand- versus Cloud computing paradigma's
-  - Modelkwantisatietechnieken
-  - Hardwareversnellingopties (NPUs, GPUs, CPUs)
-  - Privacy- en beveiligingsvoordelen
+#### Onderdeel 1: Basisprincipes van EdgeAI
+- **Belangrijke concepten**: 
+  - Paradigma's van edge- en cloudcomputing
+  - Modelkwantiseringstechnieken
+  - Opties voor hardwareversnelling (NPU's, GPU's, CPU's)
+  - Voordelen op het gebied van privacy en beveiliging
 
-- **Aanvullende Materialen**:
-  - [TensorFlow Lite Documentatie](https://www.tensorflow.org/lite)
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
-  - [Edge Impulse Documentatie](https://docs.edgeimpulse.com)
+- **Aanvullend materiaal**:
+  - [TensorFlow Lite-documentatie](https://www.tensorflow.org/lite)
+  - [ONNX Runtime op GitHub](https://github.com/microsoft/onnxruntime)
+  - [Edge Impulse-documentatie](https://docs.edgeimpulse.com)
 
-#### Sectie 2: Echte Casestudies
-- **Prioriteitsconcepten**: 
-  - Microsoft Phi & Mu model ecosysteem
-  - Praktische implementaties in verschillende industrieën
-  - Implementatieoverwegingen
+#### Onderdeel 2: Praktijkvoorbeelden
+- **Belangrijke concepten**: 
+  - Ecosysteem van Microsoft Phi- en Mu-modellen
+  - Praktische implementaties in verschillende sectoren
+  - Aandachtspunten voor implementatie
 
-#### Sectie 3: Praktische Implementatiegids
-- **Prioriteitsconcepten**: 
-  - Opzetten van ontwikkelomgeving
-  - Kwantisatie- en optimalisatietools
-  - Beoordelingsmethoden voor EdgeAI-implementaties
+#### Onderdeel 3: Praktische implementatiegids
+- **Belangrijke concepten**: 
+  - De ontwikkelomgeving instellen
+  - Kwantiserings- en optimalisatietools
+  - Evaluatiemethoden voor EdgeAI-implementaties
 
-#### Sectie 4: Randimplementatie Hardware
-- **Prioriteitsconcepten**: 
-  - Vergelijkingen van hardwareplatforms
+#### Onderdeel 4: Hardware voor implementatie aan de edge
+- **Belangrijke concepten**: 
+  - Vergelijking van hardwareplatforms
   - Optimalisatiestrategieën voor specifieke hardware
-  - Implementatieoverwegingen
+  - Aandachtspunten voor implementatie
 
 ### Zelfevaluatievragen
 
-1. Vergelijk en contrasteer cloud-gebaseerde AI met rand-gebaseerde AI-implementaties.
-2. Leg drie belangrijke technieken uit voor het optimaliseren van modellen voor randimplementatie.
-3. Wat zijn de belangrijkste voordelen van het uitvoeren van AI-modellen aan de rand?
-4. Beschrijf het proces van het kwantiseren van een model en hoe dit de prestaties beïnvloedt.
-5. Leg uit hoe verschillende hardwareversnellers (NPUs, GPUs, CPUs) invloed hebben op EdgeAI-implementatie.
+1. Vergelijk AI-implementaties in de cloud met AI-implementaties aan de edge en bespreek de verschillen.
+2. Leg drie belangrijke technieken uit voor het optimaliseren van modellen voor implementatie aan de edge.
+3. Wat zijn de belangrijkste voordelen van AI-modellen uitvoeren aan de edge?
+4. Beschrijf het kwantiseringsproces van een model en het effect ervan op de prestaties.
+5. Leg uit hoe verschillende hardwareversnellers (NPU's, GPU's, CPU's) de implementatie van EdgeAI beïnvloeden.
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Snelle Omgevingsinstelling**: Configureer een minimale ontwikkelomgeving met de essentiële pakketten (30 minuten)
-2. **Modelverkenning**: Download en bekijk een vooraf getraind klein taalmodel (1 uur)
-3. **Basis Kwantisatie**: Probeer eenvoudige kwantisatie op een klein model (1 uur)
+1. **Snelle omgevingsconfiguratie**: Configureer een minimale ontwikkelomgeving met de essentiële pakketten (30 minuten)
+2. **Modellen verkennen**: Download en bestudeer een vooraf getraind klein taalmodel (1 uur)
+3. **Basisquantisering**: Probeer een klein model eenvoudig te kwantiseren (1 uur)
 
-## Module 2: Grondslagen van Kleine Taalmodellen
+## Module 2: Basisprincipes van kleine taalmodellen
 
-### Belangrijke Leerdoelen
+### Belangrijke leerdoelen
 
-- Begrijpen van de architectonische principes van verschillende SLM-families
-- Vergelijken van modelcapaciteiten op basis van verschillende parameterschalen
-- Evalueren van modellen op efficiëntie, capaciteit en implementatievereisten
-- Geschikte toepassingen herkennen voor verschillende modelfamilies
+- De architectuurprincipes van verschillende SLM-families begrijpen
+- De mogelijkheden van modellen met verschillende aantallen parameters vergelijken
+- Modellen beoordelen op efficiëntie, mogelijkheden en implementatievereisten
+- Geschikte toepassingen voor verschillende modelfamilies herkennen
 
-### Studie Focusgebieden
+### Aandachtsgebieden
 
-#### Sectie 1: Microsoft Phi Modelfamilie
-- **Prioriteitsconcepten**: 
-  - Ontwikkeling van ontwerpfilosofie
-  - Efficiëntiegerichte architectuur
-  - Gespecialiseerde capaciteiten
+#### Onderdeel 1: Microsoft Phi-modelfamilie
+- **Belangrijke concepten**: 
+  - Ontwikkeling van de ontwerpfilosofie
+  - Architectuur gericht op efficiëntie
+  - Gespecialiseerde mogelijkheden
 
-#### Sectie 2: Qwen Familie
-- **Prioriteitsconcepten**: 
-  - Open source bijdragen
+#### Onderdeel 2: Qwen-familie
+- **Belangrijke concepten**: 
+  - Bijdragen aan open source
   - Schaalbare implementatieopties
   - Geavanceerde redeneerarchitectuur
 
-#### Sectie 3: Gemma Familie
-- **Prioriteitsconcepten**: 
-  - Onderzoeksgerichte innovatie
-  - Multimodale capaciteiten
+#### Onderdeel 3: Gemma-familie
+- **Belangrijke concepten**: 
+  - Innovatie gedreven door onderzoek
+  - Multimodale mogelijkheden
   - Optimalisatie voor mobiele apparaten
 
-#### Sectie 4: BitNET Familie
-- **Prioriteitsconcepten**: 
-  - 1-bit kwantisatietechnologie
-  - Optimalisatieframework voor inferentie
+#### Onderdeel 4: BitNET-familie
+- **Belangrijke concepten**: 
+  - 1-bit-kwantiseringstechnologie
+  - Raamwerk voor inferentieoptimalisatie
   - Duurzaamheidsoverwegingen
 
-#### Sectie 5: Microsoft Mu Model
-- **Prioriteitsconcepten**: 
-  - Apparaatgerichte architectuur
+#### Onderdeel 5: Microsoft Mu-model
+- **Belangrijke concepten**: 
+  - Architectuur gericht op apparaten
   - Systeemintegratie met Windows
-  - Privacybeschermende werking
+  - Werking met behoud van privacy
 
-#### Sectie 6: Phi-Silica
-- **Prioriteitsconcepten**: 
-  - NPU-geoptimaliseerde architectuur
-  - Prestatiemetrics
-  - Ontwikkelaarsintegratie
+#### Onderdeel 6: Phi-Silica
+- **Belangrijke concepten**: 
+  - Architectuur geoptimaliseerd voor NPU's
+  - Prestatiestatistieken
+  - Integratie voor ontwikkelaars
 
 ### Zelfevaluatievragen
 
-1. Vergelijk de architectonische benaderingen van de Phi- en Qwen-modelfamilies.
-2. Leg uit hoe BitNET's kwantisatietechnologie verschilt van traditionele kwantisatie.
-3. Wat zijn de unieke voordelen van het Mu-model voor Windows-integratie?
+1. Vergelijk de architecturale benaderingen van de Phi- en Qwen-modelfamilies.
+2. Leg uit waarin de kwantiseringstechnologie van BitNET verschilt van traditionele kwantisering.
+3. Wat zijn de unieke voordelen van het Mu-model voor integratie met Windows?
 4. Beschrijf hoe Phi-Silica NPU-hardware benut voor prestatieoptimalisatie.
-5. Voor een mobiele applicatie met beperkte connectiviteit, welke modelgroep zou het meest geschikt zijn en waarom?
+5. Welke modelfamilie is het meest geschikt voor een mobiele toepassing met beperkte connectiviteit, en waarom?
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Modelvergelijking**: Snelle benchmark van twee verschillende SLM-modellen (1 uur)
-2. **Eenvoudige Tekstgeneratie**: Basisimplementatie van tekstgeneratie met een klein model (1 uur)
-3. **Snelle Optimalisatie**: Pas een optimalisatietechniek toe om de inferentiesnelheid te verbeteren (1 uur)
+1. **Modellen vergelijken**: Voer een snelle benchmark uit van twee verschillende SLM-modellen (1 uur)
+2. **Eenvoudige tekstgeneratie**: Een eenvoudige implementatie van tekstgeneratie met een klein model (1 uur)
+3. **Snelle optimalisatie**: Pas één optimalisatietechniek toe om de inferentiesnelheid te verbeteren (1 uur)
 
-## Module 3: Implementatie van Kleine Taalmodellen
+## Module 3: Implementatie van kleine taalmodellen
 
-### Belangrijke Leerdoelen
+### Belangrijke leerdoelen
 
 - Geschikte modellen selecteren op basis van implementatiebeperkingen
-- Optimalisatietechnieken beheersen voor verschillende implementatiescenario's
+- Optimalisatietechnieken voor verschillende implementatiescenario's beheersen
 - SLM's implementeren in zowel lokale als cloudomgevingen
-- Productieklare configuraties ontwerpen voor EdgeAI-toepassingen
+- Productiegerichte configuraties ontwerpen voor EdgeAI-toepassingen
 
-### Studiegebieden
+### Aandachtsgebieden
 
-#### Sectie 1: Geavanceerd Leren over SLM
-- **Prioriteitsconcepten**: 
-  - Parameterclassificatiekader
+#### Onderdeel 1: Geavanceerd leren over SLM's
+- **Belangrijke concepten**: 
+  - Raamwerk voor parameterclassificatie
   - Geavanceerde optimalisatietechnieken
-  - Strategieën voor modelacquisitie
+  - Strategieën voor het verkrijgen van modellen
 
-#### Sectie 2: Implementatie in Lokale Omgeving
-- **Prioriteitsconcepten**: 
-  - Ollama-platformimplementatie
-  - Microsoft Foundry lokale oplossingen
+#### Onderdeel 2: Implementatie in een lokale omgeving
+- **Belangrijke concepten**: 
+  - Implementatie op het Ollama-platform
+  - Lokale oplossingen van Microsoft Foundry
   - Vergelijkende analyse van frameworks
 
-#### Sectie 3: Containerized Cloud Deployment
-- **Prioriteitsconcepten**: 
-  - vLLM voor hoge prestaties bij inferentie
+#### Onderdeel 3: Gecontaineriseerde cloudimplementatie
+- **Belangrijke concepten**: 
+  - Inferentie met hoge prestaties via vLLM
   - Containerorkestratie
-  - Implementatie van ONNX Runtime
+  - Implementatie met ONNX Runtime
 
 ### Zelfevaluatievragen
 
-1. Welke factoren moeten worden overwogen bij het kiezen tussen lokale implementatie en cloudimplementatie?
+1. Met welke factoren moet je rekening houden bij de keuze tussen lokale implementatie en implementatie in de cloud?
 2. Vergelijk Ollama en Microsoft Foundry Local als implementatieopties.
-3. Leg de voordelen uit van containerisatie voor SLM-implementatie.
-4. Wat zijn de belangrijkste prestatiestatistieken om te monitoren voor een edge-geïmplementeerde SLM?
-5. Beschrijf een complete implementatieworkflow van modelselectie tot productie.
+3. Leg de voordelen van containerisatie voor de implementatie van SLM's uit.
+4. Welke belangrijke prestatiestatistieken moet je bewaken voor een aan de edge geïmplementeerde SLM?
+5. Beschrijf een volledige implementatieworkflow, van modelselectie tot implementatie in productie.
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Basisimplementatie in Lokale Omgeving**: Implementeer een eenvoudig SLM met Ollama (1 uur)
+1. **Basisimplementatie lokaal**: Implementeer een eenvoudige SLM met Ollama (1 uur)
 2. **Prestatiecontrole**: Voer een snelle benchmark uit op je geïmplementeerde model (30 minuten)
-3. **Eenvoudige Integratie**: Maak een minimale applicatie die je geïmplementeerde model gebruikt (1 uur)
+3. **Eenvoudige integratie**: Maak een minimale toepassing die je geïmplementeerde model gebruikt (1 uur)
 
-## Module 4: Modelformaatconversie en Kwantisatie
+## Module 4: Conversie en kwantisering van modelformaten
 
-### Belangrijke Leerdoelen
+### Belangrijke leerdoelen
 
-- Geavanceerde kwantisatietechnieken beheersen van 1-bit tot 8-bit precisie
+- Geavanceerde kwantiseringstechnieken beheersen, van 1-bit tot 8-bit precisie
 - Strategieën voor formaatconversie begrijpen (GGUF, ONNX)
-- Optimalisatie implementeren over zes frameworks (Llama.cpp, Olive, OpenVINO, MLX, workflow-synthese)
-- Geoptimaliseerde modellen implementeren voor productie-edge-omgevingen op Intel-, Apple- en cross-platform hardware
+- Optimalisatie implementeren met zes frameworks (Llama.cpp, Olive, OpenVINO, MLX, workflowsynthese)
+- Geoptimaliseerde modellen implementeren in productieomgevingen aan de edge met hardware van Intel, Apple en meerdere platforms
 
-### Studiegebieden
+### Aandachtsgebieden
 
-#### Sectie 1: Basisprincipes van Kwantisatie
-- **Prioriteitsconcepten**: 
-  - Precisieclassificatiekader
-  - Afwegingen tussen prestaties en nauwkeurigheid
-  - Optimalisatie van geheugengebruik
+#### Onderdeel 1: Basisprincipes van kwantisering
+- **Belangrijke concepten**: 
+  - Raamwerk voor precisieclassificatie
+  - Afweging tussen prestaties en nauwkeurigheid
+  - Optimalisatie van het geheugengebruik
 
-#### Sectie 2: Implementatie van Llama.cpp
-- **Prioriteitsconcepten**: 
-  - Cross-platform implementatie
-  - GGUF-formaatoptimalisatie
-  - Hardwareversnellingsmethoden
+#### Onderdeel 2: Implementatie van Llama.cpp
+- **Belangrijke concepten**: 
+  - Implementatie voor meerdere platforms
+  - Optimalisatie van het GGUF-formaat
+  - Technieken voor hardwareversnelling
 
-#### Sectie 3: Microsoft Olive Suite
-- **Prioriteitsconcepten**: 
+#### Onderdeel 3: Microsoft Olive-suite
+- **Belangrijke concepten**: 
   - Hardwarebewuste optimalisatie
   - Implementatie op ondernemingsniveau
   - Geautomatiseerde optimalisatieworkflows
 
-#### Sectie 4: OpenVINO Toolkit
-- **Prioriteitsconcepten**: 
+#### Onderdeel 4: OpenVINO Toolkit
+- **Belangrijke concepten**: 
   - Optimalisatie voor Intel-hardware
-  - Neural Network Compression Framework (NNCF)
-  - Cross-platform inferentie-implementatie
+  - Framework voor compressie van neurale netwerken (NNCF)
+  - Inferentie-implementatie op meerdere platforms
   - OpenVINO GenAI voor LLM-implementatie
 
-#### Sectie 5: Apple MLX Framework
-- **Prioriteitsconcepten**: 
+#### Onderdeel 5: Apple MLX-framework
+- **Belangrijke concepten**: 
   - Optimalisatie voor Apple Silicon
-  - Gecombineerde geheugenarchitectuur
+  - Architectuur met gedeeld geheugen
   - LoRA-finetuningmogelijkheden
 
-#### Sectie 6: Workflow-synthese voor Edge AI-ontwikkeling
-- **Prioriteitsconcepten**: 
-  - Gecombineerde workflowarchitectuur
-  - Beslissingsbomen voor frameworkselectie
+#### Onderdeel 6: Synthese van de Edge AI-ontwikkelworkflow
+- **Belangrijke concepten**: 
+  - Geünificeerde workflowarchitectuur
+  - Beslisbomen voor frameworkselectie
   - Validatie van productiegereedheid
-  - Strategieën voor toekomstbestendigheid
+  - Strategieën om toekomstbestendig te blijven
 
 ### Zelfevaluatievragen
 
-1. Vergelijk kwantisatiestrategieën over verschillende precisieniveaus (1-bit tot 8-bit).
-2. Leg de voordelen uit van het GGUF-formaat voor edge-implementatie.
-3. Hoe verbetert hardwarebewuste optimalisatie in Microsoft Olive de implementatie-efficiëntie?
-4. Wat zijn de belangrijkste voordelen van OpenVINO's NNCF voor modelcompressie?
-5. Beschrijf hoe Apple MLX de gecombineerde geheugenarchitectuur benut voor optimalisatie.
-6. Hoe helpt workflow-synthese bij het selecteren van optimale optimalisatieframeworks?
+1. Vergelijk kwantiseringsstrategieën voor verschillende precisieniveaus (1-bit tot 8-bit).
+2. Leg de voordelen van het GGUF-formaat voor implementatie aan de edge uit.
+3. Hoe verbetert hardwarebewuste optimalisatie in Microsoft Olive de efficiëntie van implementaties?
+4. Wat zijn de belangrijkste voordelen van NNCF in OpenVINO voor modelcompressie?
+5. Beschrijf hoe Apple MLX de architectuur met gedeeld geheugen benut voor optimalisatie.
+6. Hoe helpt workflowsynthese bij het selecteren van optimale optimalisatieframeworks?
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Modelkwantisatie**: Pas verschillende kwantisatieniveaus toe op een model en vergelijk de resultaten (1 uur)
-2. **OpenVINO-optimalisatie**: Gebruik NNCF om een model te comprimeren voor Intel-hardware (1 uur)
-3. **Frameworkvergelijking**: Test hetzelfde model op drie verschillende optimalisatieframeworks (1 uur)
-4. **Prestatiebenchmarking**: Meet de impact van optimalisatie op inferentiesnelheid en geheugengebruik (1 uur)
+1. **Modelkwantisering**: Pas verschillende kwantiseringsniveaus toe op een model en vergelijk de resultaten (1 uur)
+2. **OpenVINO-optimalisatie**: Gebruik NNCF om een model voor Intel-hardware te comprimeren (1 uur)
+3. **Vergelijking van frameworks**: Test hetzelfde model met drie verschillende optimalisatieframeworks (1 uur)
+4. **Prestatiebenchmarking**: Meet de impact van optimalisatie op de inferentiesnelheid en het geheugengebruik (1 uur)
 
-## Module 5: SLMOps - Operaties voor Kleine Taalmodellen
+## Module 5: SLMOps - beheer van kleine taalmodellen
 
-### Belangrijke Leerdoelen
+### Belangrijkste leerdoelen
 
-- Begrijp principes van levenscyclusbeheer in SLMOps
-- Beheers distillatie- en finetuningtechnieken voor edge-implementatie
-- Implementeer strategieën voor productie-implementatie met monitoring
-- Bouw workflows voor operaties en onderhoud van SLM's op ondernemingsniveau
+- Inzicht krijgen in de principes van levenscyclusbeheer van SLMOps
+- Technieken voor distillatie en fine-tuning beheersen voor implementatie op edge-apparaten
+- Productie-implementatiestrategieën met monitoring toepassen
+- Workflows voor SLM-beheer en -onderhoud op bedrijfsniveau opzetten
 
-### Studiegebieden
+### Studieonderwerpen
 
-#### Sectie 1: Introductie tot SLMOps
-- **Prioriteitsconcepten**: 
-  - Paradigmaverschuiving in AI-operaties door SLMOps
-  - Kostenbesparing en privacy-first architectuur
+#### Sectie 1: Inleiding tot SLMOps
+- **Kernbegrippen**: 
+  - Paradigmaverschuiving van SLMOps in AI-operaties
+  - Kostenefficiëntie en een privacygerichte architectuur
   - Strategische bedrijfsimpact en concurrentievoordelen
 
 #### Sectie 2: Modeldistillatie
-- **Prioriteitsconcepten**: 
+- **Kernbegrippen**: 
   - Technieken voor kennisoverdracht
-  - Implementatie van een tweefasig distillatieproces
+  - Implementatie van een distillatieproces in twee fasen
   - Distillatieworkflows in Azure ML
 
-#### Sectie 3: Finetuningstrategieën
-- **Prioriteitsconcepten**: 
-  - Parameter-efficiënte finetuning (PEFT)
-  - Geavanceerde methoden zoals LoRA en QLoRA
-  - Multi-adaptertraining en hyperparameteroptimalisatie
+#### Sectie 3: Fine-tuningstrategieën
+- **Kernbegrippen**: 
+  - Parameter-efficiënte fine-tuning (PEFT)
+  - Geavanceerde LoRA- en QLoRA-methoden
+  - Training met meerdere adapters en hyperparameteroptimalisatie
 
-#### Sectie 4: Productie-implementatie
-- **Prioriteitsconcepten**: 
+#### Sectie 4: Implementatie in productie
+- **Kernbegrippen**: 
   - Modelconversie en kwantisatie voor productie
-  - Configuratie voor Foundry Local-implementatie
+  - Configuratie van Foundry Local-implementatie
   - Prestatiebenchmarking en kwaliteitsvalidatie
 
 ### Zelfevaluatievragen
 
-1. Hoe verschilt SLMOps van traditionele MLOps?
-2. Leg de voordelen uit van modeldistillatie voor edge-implementatie.
-3. Wat zijn de belangrijkste overwegingen voor finetuning van SLM's in omgevingen met beperkte middelen?
-4. Beschrijf een complete productie-implementatiepijplijn voor Edge AI-toepassingen.
+1. Waarin verschilt SLMOps van traditionele MLOps?
+2. Leg de voordelen uit van modeldistillatie voor implementatie op edge-apparaten.
+3. Wat zijn de belangrijkste aandachtspunten bij fine-tuning van SLM's in omgevingen met beperkte resources?
+4. Beschrijf een volledige productie-implementatiepipeline voor edge-AI-toepassingen.
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Basisdistillatie**: Maak een kleiner model van een groter teachermodel (1 uur)
-2. **Finetuningexperiment**: Finetune een model voor een specifiek domein (1 uur)
-3. **Implementatiepijplijn**: Stel een basis CI/CD-pijplijn op voor modelimplementatie (1 uur)
+1. **Basisdistillatie**: Maak een kleiner model op basis van een groter teacher-model (1 uur)
+2. **Fine-tuningexperiment**: Stem een model af op een specifiek domein (1 uur)
+3. **Implementatiepipeline**: Stel een eenvoudige CI/CD-pipeline voor modelimplementatie in (1 uur)
 
-## Module 6: SLM Agentische Systemen - AI Agents en Functieaanroepen
+## Module 6: Agentische SLM-systemen - AI-agents en functieaanroepen
 
-### Belangrijke Leerdoelen
+### Belangrijkste leerdoelen
 
-- Bouw intelligente AI-agents voor edge-omgevingen met Kleine Taalmodellen
-- Implementeer functieaanroepmogelijkheden met systematische workflows
-- Beheers integratie van Model Context Protocol (MCP) voor gestandaardiseerde toolinteractie
+- Bouw intelligente AI-agents voor edge-omgevingen met behulp van kleine taalmodellen
+- Implementeer mogelijkheden voor functieaanroepen met systematische workflows
+- Beheers het Model Context Protocol (MCP) integratie voor gestandaardiseerde interactie met tools
 - Creëer geavanceerde agentische systemen met minimale menselijke tussenkomst
 
-### Studiegebieden
+### Studieonderwerpen
 
-#### Sectie 1: AI Agents en SLM Grondslagen
-- **Prioriteitsconcepten**: 
-  - Kader voor agentclassificatie (reflex, modelgebaseerd, doelgebaseerd, lerende agents)
+#### Sectie 1: AI-agents en SLM-beginselen
+- **Kernbegrippen**: 
+  - Raamwerk voor agentclassificatie (reflex-, modelgebaseerde, doelgerichte en lerende agents)
   - Analyse van afwegingen tussen SLM en LLM
-  - Ontwerppatronen specifiek voor edge-agents
-  - Optimalisatie van middelen voor agents
+  - Ontwerppatronen voor agents gericht op edge-apparaten
+  - Resourceoptimalisatie voor agents
 
-#### Sectie 2: Functieaanroepen in Kleine Taalmodellen
-- **Prioriteitsconcepten**: 
-  - Implementatie van systematische workflows (intentieherkenning, JSON-uitvoer, externe uitvoering)
+#### Sectie 2: Functieaanroepen in kleine taalmodellen
+- **Kernbegrippen**: 
+  - Implementatie van systematische workflows (intentiedetectie, JSON-uitvoer, externe uitvoering)
   - Platformspecifieke implementaties (Phi-4-mini, geselecteerde Qwen-modellen, Microsoft Foundry Local)
   - Geavanceerde voorbeelden (samenwerking tussen meerdere agents, dynamische toolselectie)
-  - Overwegingen voor productie (rate limiting, audit logging, beveiligingsmaatregelen)
+  - Aandachtspunten voor productie (snelheidsbegrenzing, auditregistratie, beveiligingsmaatregelen)
 
-#### Sectie 3: Integratie van Model Context Protocol (MCP)
-- **Prioriteitsconcepten**: 
+#### Sectie 3: Model Context Protocol (MCP) integratie
+- **Kernbegrippen**: 
   - Protocolarchitectuur en gelaagd systeemontwerp
-  - Ondersteuning voor meerdere backends (Ollama voor ontwikkeling, vLLM voor productie)
+  - Ondersteuning voor meerdere back-ends (Ollama voor ontwikkeling, vLLM voor productie)
   - Verbindingsprotocollen (STDIO- en SSE-modi)
   - Toepassingen in de praktijk (webautomatisering, gegevensverwerking, API-integratie)
 
 ### Zelfevaluatievragen
 
-1. Wat zijn de belangrijkste architecturale overwegingen voor edge AI-agents?
-2. Hoe verbeteren functieaanroepen de mogelijkheden van agents?
-3. Leg de rol uit van Model Context Protocol in agentcommunicatie.
+1. Wat zijn de belangrijkste architectuuraandachtspunten voor edge-AI-agents?
+2. Hoe vergroten functieaanroepen de mogelijkheden van agents?
+3. Leg de rol uit van Model Context Protocol in de communicatie tussen agents.
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Eenvoudige Agent**: Bouw een basis AI-agent met functieaanroepen (1 uur)
+1. **Eenvoudige agent**: Bouw een eenvoudige AI-agent met functieaanroepen (1 uur)
 2. **MCP-integratie**: Implementeer MCP in een agenttoepassing (30 minuten)
 
-## Workshop: Praktische Leerroute
+## Workshop: Praktijkgericht leertraject
 
-### Belangrijke Leerdoelen
+### Belangrijkste leerdoelen
 
-- Bouw productieklare AI-toepassingen met Foundry Local SDK en best practices
-- Implementeer uitgebreide foutafhandeling en gebruikersfeedbackpatronen
-- Creëer RAG-pijplijnen met kwaliteitsbeoordeling en prestatiemonitoring
-- Ontwikkel multi-agentsystemen met coördinatorpatronen
-- Beheers intelligente modelroutering voor taakgebaseerde modelselectie
-- Implementeer lokaal-georiënteerde AI-oplossingen met privacybeschermende architecturen
+- Bouw productieklare AI-toepassingen met Foundry Local SDK en aanbevolen werkwijzen
+- Implementeer uitgebreide patronen voor foutafhandeling en gebruikersfeedback
+- Maak RAG-pipelines met kwaliteitsevaluatie en prestatiemonitoring
+- Ontwikkel systemen met meerdere agents en coördinatorpatronen
+- Beheers intelligente modelroutering voor taakgerichte modelselectie
+- Implementeer local-first AI-oplossingen met privacybeschermende architecturen
 
-### Studiegebieden
+### Studieonderwerpen
 
 #### Sessie 01: Aan de slag met Foundry Local
-- **Prioriteitsconcepten**:
-  - Integratie van FoundryLocalManager SDK en automatische serviceontdekking
+- **Kernbegrippen**:
+  - Integratie van de FoundryLocalManager SDK en automatische servicedetectie
   - Basis- en streamingchatimplementaties
   - Patronen voor foutafhandeling en gebruikersfeedback
-  - Configuratie op basis van omgeving
+  - Configuratie op basis van de omgeving
 
 #### Sessie 02: AI-oplossingen bouwen met RAG
-- **Prioriteitsconcepten**:
-  - In-memory vector embeddings met sentence-transformers
-  - Implementatie van RAG-pijplijnen (ophalen → genereren)
-  - Kwaliteitsbeoordeling met RAGAS-metrics
-  - Veiligheid bij het importeren van optionele afhankelijkheden
+- **Kernbegrippen**:
+  - Vector-embeddings in het geheugen met sentence-transformers
+  - Implementatie van een RAG-pipeline (ophalen → genereren)
+  - Kwaliteitsevaluatie met RAGAS-statistieken
+  - Veilig importeren van optionele afhankelijkheden
 
-#### Sessie 03: Open Source Modellen
-- **Prioriteitsconcepten**:
-  - Benchmarkingstrategieën voor meerdere modellen
+#### Sessie 03: Open-sourcemodellen
+- **Kernbegrippen**:
+  - Strategieën voor benchmarking van meerdere modellen
   - Metingen van latentie en doorvoer
-  - Gracieus degraderen en foutherstel
-  - Prestatievergelijking tussen modelgroepen
+  - Geleidelijke terugval en foutherstel
+  - Prestatievergelijking tussen modelfamilies
 
-#### Sessie 04: Geavanceerde Modellen
-- **Prioriteitsconcepten**:
-  - Methodologie voor vergelijking tussen SLM en LLM
-  - Type hints en uitgebreide uitvoerformattering
+#### Sessie 04: Geavanceerde modellen
+- **Kernbegrippen**:
+  - Methodologie voor vergelijking van SLM's en LLM's
+  - Typehints en uitgebreide uitvoeropmaak
   - Foutafhandeling per model
   - Gestructureerde resultaten voor analyse
 
-#### Sessie 05: AI-aangedreven Agents
-- **Prioriteitsconcepten**:
-  - Orkestratie van meerdere agents met coördinatorpatroon
-  - Geheugenbeheer en statustracking voor agents
-  - Foutafhandeling in pijplijnen en loggen van stadia
+#### Sessie 05: AI-agents
+- **Kernbegrippen**:
+  - Orkestratie van meerdere agents met het coördinatorpatroon
+  - Geheugenbeheer en statusregistratie van agents
+  - Foutafhandeling in de pipeline en registratie per fase
   - Prestatiemonitoring en statistieken
 
-#### Sessie 06: Modellen als Tools
-- **Prioriteitsconcepten**:
-  - Intentieherkenning en patroonmatching
-  - Algoritmen voor modelroutering op basis van trefwoorden
-  - Meerstappige pijplijnen (plannen → uitvoeren → verfijnen)
+#### Sessie 06: Modellen als tools
+- **Kernbegrippen**:
+  - Intentiedetectie en patroonherkenning
+  - Modelrouteringsalgoritmen op basis van trefwoorden
+  - Pipelines met meerdere stappen (plannen → uitvoeren → verfijnen)
   - Uitgebreide functiedocumentatie
 
 ### Zelfevaluatievragen
 
-1. Hoe vereenvoudigt FoundryLocalManager het servicemanagement in vergelijking met handmatige REST-aanroepen?
-2. Leg het belang uit van importguards voor optionele afhankelijkheden zoals sentence-transformers.
-3. Welke strategieën zorgen voor gracieus degraderen in benchmarking van meerdere modellen?
-4. Hoe orkestreert het coördinatorpatroon meerdere specialistische agents?
-5. Beschrijf de componenten van een intelligente modelrouter.
-6. Wat zijn de belangrijkste elementen van productieklare foutafhandeling?
+1. Hoe vereenvoudigt FoundryLocalManager het servicebeheer in vergelijking met handmatige REST-aanroepen?
+2. Leg het belang uit van importbeveiliging voor optionele afhankelijkheden zoals sentence-transformers.
+3. Welke strategieën zorgen voor geleidelijke terugval bij benchmarking van meerdere modellen?
+4. Hoe orkestreert het coördinatorpatroon meerdere gespecialiseerde agents?
+5. Beschrijf de onderdelen van een intelligente modelrouter.
+6. Wat zijn de belangrijkste onderdelen van productieklare foutafhandeling?
 
-### Praktische Oefeningen
+### Praktische oefeningen
 
-1. **Chatapplicatie**: Implementeer streamingchat met foutafhandeling (45 minuten)
-2. **RAG-pijplijn**: Bouw een minimale RAG met kwaliteitsbeoordeling (1 uur)
-3. **Modelbenchmarking**: Vergelijk 3+ modellen op prestaties (1 uur)
-4. **Multi-agentsysteem**: Maak een coördinator met 2 specialistische agents (1,5 uur)
-5. **Intelligente Router**: Bouw taakgebaseerde modelselectie (1 uur)
-6. **Productie-implementatie**: Voeg monitoring en uitgebreide foutafhandeling toe (45 minuten)
+1. **Chattoepassing**: Implementeer streamingchat met foutafhandeling (45 minuten)
+2. **RAG-pipeline**: Bouw een minimale RAG-oplossing met kwaliteitsevaluatie (1 uur)
+3. **Modelbenchmarking**: Vergelijk 3+ modellen op basis van prestaties (1 uur)
+4. **Systeem met meerdere agents**: Maak een coördinator met 2 gespecialiseerde agents (1,5 uur)
+5. **Intelligente router**: Bouw taakgerichte modelselectie (1 uur)
+6. **Implementatie in productie**: Voeg monitoring en uitgebreide foutafhandeling toe (45 minuten)
 
-### Tijdstoewijzing
+### Tijdsbesteding
 
 **Geconcentreerd leren (1 week)**:
 - Dag 1: Sessie 01-02 (Chat + RAG) - 3 uur
-- Dag 2: Sessie 03-04 (Benchmarking + Vergelijking) - 3 uur
-- Dag 3: Sessie 05-06 (Agents + Routering) - 3 uur
+- Dag 2: Sessie 03-04 (Benchmarking + vergelijking) - 3 uur
+- Dag 3: Sessie 05-06 (Agents + routering) - 3 uur
 - Dag 4: Praktische oefeningen en validatie - 2 uur
 
 **Deeltijdstudie (2 weken)**:
-- Week 1: Sessies 01-03 (6 uur totaal)
-- Week 2: Sessies 04-06 + oefeningen (5 uur totaal)
+- Week 1: Sessies 01–03
+- Week 2: Sessies 04–06 en geselecteerde oefeningen
 
-## Module 7: EdgeAI Implementatievoorbeelden
+## Module 7: Voorbeelden van EdgeAI-implementaties
 
-### Belangrijke Leerdoelen
+### Belangrijkste leerdoelen
 
-- Beheers AI Toolkit voor Visual Studio Code voor uitgebreide EdgeAI-ontwikkelingsworkflows
-- Verkrijg expertise in Windows AI Foundry-platform en NPU-optimalisatiestrategieën
-- Implementeer EdgeAI op meerdere hardwareplatforms en implementatiescenario's
+- Beheers AI Toolkit for Visual Studio Code voor uitgebreide EdgeAI-ontwikkelworkflows
+- Verwerf expertise in het Windows AI Foundry-platform en strategieën voor NPU-optimalisatie
+- Implementeer EdgeAI op meerdere hardwareplatforms en in verschillende implementatiescenario's
 - Bouw productieklare EdgeAI-toepassingen met platformspecifieke optimalisaties
 
-### Studiegebieden
+### Studieonderwerpen
 
-#### Sectie 1: AI Toolkit voor Visual Studio Code
-- **Prioriteitsconcepten**: 
-  - Uitgebreide Edge AI-ontwikkelomgeving binnen VS Code
-  - Modelcatalogus en ontdekking voor edge-implementatie
-  - Lokale test-, optimalisatie- en agentontwikkelingsworkflows
-  - Prestatiemonitoring en evaluatie voor edge-scenario's
+#### Sectie 1: AI Toolkit for Visual Studio Code
+- **Kernbegrippen**: 
+  - Uitgebreide ontwikkelomgeving voor edge-AI in VS Code
+  - Modelcatalogus en detectie van modellen voor edge-implementatie
+  - Workflows voor lokaal testen, optimaliseren en agentontwikkeling
+  - Prestatiemonitoring en evaluatie voor edgescenario's
 
-#### Sectie 2: Windows EdgeAI Ontwikkelingsgids
-- **Prioriteitsconcepten**: 
-  - Uitgebreid overzicht van Windows AI Foundry-platform
+#### Sectie 2: Ontwikkelhandleiding voor Windows EdgeAI
+- **Kernbegrippen**: 
+  - Uitgebreid overzicht van het Windows AI Foundry-platform
   - Phi Silica API voor efficiënte NPU-inferentie
-  - Computer Vision API's voor beeldverwerking en OCR
-  - Foundry Local CLI voor lokale ontwikkeling en testen
+  - Computer Vision-API's voor beeldverwerking en OCR
+  - Foundry Local CLI voor lokale ontwikkeling en tests
 
-#### Sectie 3: Platformspecifieke Implementaties
-- **Prioriteitsconcepten**: 
-  - Implementatie op NVIDIA Jetson Orin Nano (67 TOPS AI-prestaties)
-  - Mobiele applicaties met .NET MAUI en ONNX Runtime GenAI
-  - Azure EdgeAI-oplossingen met cloud-edge hybride architectuur
+#### Sectie 3: Platformspecifieke implementaties
+- **Kernbegrippen**: 
+  - Implementatie op NVIDIA Jetson Orin Nano (67 TOPS aan AI-prestaties)
+  - Mobiele toepassingen met .NET MAUI en ONNX Runtime GenAI
+  - Azure EdgeAI-oplossingen met een hybride cloud-edge-architectuur
   - Windows ML-optimalisatie met universele hardwareondersteuning
   - Foundry Local-toepassingen met privacygerichte RAG-implementatie
 
 ### Zelfevaluatievragen
 
-1. Hoe stroomlijnt AI Toolkit de EdgeAI-ontwikkelingsworkflow?
+1. Hoe stroomlijnt AI Toolkit de EdgeAI-ontwikkelworkflow?
 2. Vergelijk implementatiestrategieën op verschillende hardwareplatforms.
 3. Wat zijn de voordelen van Windows AI Foundry voor edge-ontwikkeling?
-4. Leg uit wat de rol is van NPU-optimalisatie in moderne Edge AI-toepassingen.  
-5. Hoe maakt de Phi Silica API gebruik van NPU-hardware voor prestatieoptimalisatie?  
-6. Vergelijk de voordelen van lokale versus cloudimplementatie voor privacygevoelige toepassingen.  
+4. Leg de rol uit van NPU-optimalisatie in moderne edge-AI-toepassingen.
+5. Hoe benut de Phi Silica API NPU-hardware voor prestatieoptimalisatie?
+6. Vergelijk de voordelen van lokale implementatie met die van cloudimplementatie voor privacygevoelige toepassingen.
 
-### Praktische Oefeningen  
+### Praktische oefeningen
 
-1. **AI Toolkit Instellen**: Configureer de AI Toolkit en optimaliseer een model (1 uur)  
-2. **Windows AI Foundry**: Bouw een eenvoudige Windows AI-toepassing met de Phi Silica API (1 uur)  
-3. **Cross-Platform Implementatie**: Implementeer hetzelfde model op twee verschillende platforms (1 uur)  
-4. **NPU-optimalisatie**: Test de prestaties van de NPU met Windows AI Foundry-tools (30 minuten)  
+1. **AI Toolkit instellen**: Configureer AI Toolkit en optimaliseer een model (1 uur)
+2. **Windows AI Foundry**: Bouw een eenvoudige Windows AI-toepassing met de Phi Silica API (1 uur)
+3. **Implementatie op meerdere platforms**: Implementeer hetzelfde model op twee verschillende platforms (1 uur)
+4. **NPU-optimalisatie**: Test NPU-prestaties met de Windows AI Foundry-tools (30 minuten)
 
-## Module 8: Microsoft Foundry Local – Complete Ontwikkelaarstoolkit (Gemoderniseerd)  
+## Module 8: Microsoft Foundry Local – Complete ontwikkelaarstoolkit (Gemoderniseerd)
 
-### Belangrijkste Leerdoelen  
+### Belangrijkste leerdoelen
 
-- Foundry Local installeren en configureren met moderne SDK-integratie  
-- Geavanceerde multi-agent systemen implementeren met coördinatorpatronen  
-- Intelligente modelrouters bouwen met automatische taakgebaseerde selectie  
-- Productierijpe AI-oplossingen implementeren met uitgebreide monitoring  
-- Integreren met Azure AI Foundry voor hybride implementatiescenario's  
-- Moderne SDK-patronen beheersen met FoundryLocalManager en OpenAI-client  
+- Installeer en configureer Foundry Local met moderne SDK-integratie
+- Implementeer geavanceerde systemen met meerdere agents en coördinatorpatronen
+- Bouw intelligente modelrouters met automatische taakgerichte selectie
+- Implementeer productieklare AI-oplossingen met uitgebreide monitoring
+- Integreer met Azure AI Foundry voor hybride implementatiescenario's
+- Beheers moderne SDK-patronen met FoundryLocalManager en OpenAI-client
 
-### Studiegebieden  
+### Studieonderwerpen
 
-#### Sectie 1: Moderne Installatie en Configuratie  
-- **Prioritaire Concepten**:  
-  - Integratie van FoundryLocalManager SDK  
-  - Automatische service-detectie en gezondheidsmonitoring  
-  - Configuratiepatronen op basis van omgeving  
-  - Overwegingen voor productie-implementatie  
+#### Sectie 1: Moderne installatie en configuratie
+- **Kernbegrippen**: 
+  - Integratie van de FoundryLocalManager SDK
+  - Automatische servicedetectie en statusmonitoring
+  - Configuratiepatronen op basis van de omgeving
+  - Aandachtspunten voor implementatie in productie
 
-#### Sectie 2: Geavanceerde Multi-Agent Systemen  
-- **Prioritaire Concepten**:  
-  - Coördinatorpatroon met specialistische agents  
-  - Specialisatie van agents voor ophalen, redeneren en uitvoeren  
-  - Feedbackloopmechanismen voor verfijning  
-  - Prestaties monitoren en statistieken bijhouden  
+#### Sectie 2: Geavanceerde systemen met meerdere agents
+- **Kernbegrippen**: 
+  - Coördinatorpatroon met gespecialiseerde agents
+  - Specialisatie van agents voor ophalen, redeneren en uitvoeren
+  - Feedbacklusmechanismen voor verfijning
+  - Prestatiemonitoring en registratie van statistieken
 
-#### Sectie 3: Intelligente Modelroutering  
-- **Prioritaire Concepten**:  
-  - Modelselectie-algoritmen op basis van trefwoorden  
-  - Ondersteuning voor meerdere modellen (algemeen, redeneren, code, creatief)  
-  - Configuratie van omgevingsvariabelen voor flexibiliteit  
-  - Gezondheidscontrole van services en foutafhandeling  
+#### Sectie 3: Intelligente modelroutering
+- **Kernbegrippen**: 
+  - Modelselectiealgoritmen op basis van trefwoorden
+  - Ondersteuning voor meerdere modellen (algemeen, redeneren, code, creatief)
+  - Configuratie van omgevingsvariabelen voor flexibiliteit
+  - Servicegezondheidscontroles en foutafhandeling
 
-#### Sectie 4: Productierijpe Implementatie  
-- **Prioritaire Concepten**:  
-  - Uitgebreide foutafhandeling en fallback-mechanismen  
-  - Verzoekmonitoring en prestatiebewaking  
-  - Interactieve Jupyter-notebookvoorbeelden met benchmarks  
-  - Integratiepatronen met bestaande toepassingen  
+#### Sectie 4: Productieklare implementatie
+- **Kernbegrippen**: 
+  - Uitgebreide foutafhandeling en terugvalmechanismen
+  - Verzoekmonitoring en prestatieregistratie
+  - Interactieve Jupyter-notebookvoorbeelden met benchmarks
+  - Integratiepatronen met bestaande toepassingen
 
-### Zelfbeoordelingsvragen  
+### Zelfevaluatievragen
 
-1. Hoe verschilt de moderne FoundryLocalManager-aanpak van handmatige REST-aanroepen?  
-2. Leg het coördinatorpatroon uit en hoe het specialistische agents orkestreert.  
-3. Hoe selecteert de intelligente router geschikte modellen op basis van de inhoud van een query?  
-4. Wat zijn de belangrijkste componenten van een productierijp AI-agentsysteem?  
-5. Hoe implementeer je uitgebreide gezondheidsmonitoring voor Foundry Local-services?  
-6. Vergelijk de voordelen van de gemoderniseerde aanpak met traditionele implementatiepatronen.  
+1. Waarin verschilt de moderne FoundryLocalManager-aanpak van handmatige REST-aanroepen?
+2. Leg het coördinatorpatroon uit en hoe het gespecialiseerde agents orkestreert.
+3. Hoe selecteert de intelligente router geschikte modellen op basis van de inhoud van een query?
+4. Wat zijn de belangrijkste onderdelen van een productieklare AI-agentsysteem?
+5. Hoe implementeer je uitgebreide statusmonitoring voor Foundry Local-services?
+6. Vergelijk de voordelen van de gemoderniseerde aanpak met traditionele implementatiepatronen.
 
-### Praktische Oefeningen  
+### Praktische oefeningen
 
-1. **Moderne SDK Instellen**: Configureer FoundryLocalManager met automatische service-detectie (30 minuten)  
-2. **Multi-Agent Systeem**: Voer de geavanceerde coördinator uit met specialistische agents (30 minuten)  
-3. **Intelligente Routering**: Test de modelrouter met verschillende querytypes (30 minuten)  
-4. **Interactieve Verkenning**: Gebruik de Jupyter-notebooks om geavanceerde functies te verkennen (45 minuten)  
-5. **Productie-implementatie**: Implementeer monitoring- en foutafhandelingspatronen (30 minuten)  
-6. **Hybride Integratie**: Configureer Azure AI Foundry fallback-scenario's (30 minuten)  
+1. **Moderne SDK instellen**: Configureer FoundryLocalManager met automatische servicedetectie (30 minuten)
+2. **Systeem met meerdere agents**: Voer de geavanceerde coördinator met gespecialiseerde agents uit (30 minuten)
+3. **Intelligente routering**: Test de modelrouter met verschillende typen queries (30 minuten)
+4. **Interactief verkennen**: Gebruik de Jupyter-notebooks om geavanceerde functies te verkennen (45 minuten)
+5. **Implementatie in productie**: Implementeer patronen voor monitoring en foutafhandeling (30 minuten)
+6. **Hybride integratie**: Configureer terugvalscenario's voor Azure AI Foundry (30 minuten)
 
-## Tijdstoewijzingsgids  
 
-Om het meeste uit de uitgebreide cursus van 30 uur te halen (inclusief workshop), is hier een voorgestelde tijdsindeling:  
+## Richtlijn voor tijdsbesteding
 
-| Activiteit | Tijdstoewijzing | Beschrijving |  
-|------------|----------------|--------------|  
-| Kernmateriaal lezen | 12 uur | Focus op de essentiële concepten in elke module |  
-| Praktische oefeningen | 10 uur | Praktische implementatie van belangrijke technieken (inclusief workshop) |  
-| Zelfbeoordeling | 3 uur | Test je begrip door middel van vragen en reflectie |  
-| Mini-project | 5 uur | Toepassen van kennis in een kleine praktische implementatie |  
+Plan je tijd rond de onderwerpen en praktische opdrachten die je kiest. De repository
+geeft geen gevalideerde totale tijdsduur voor de cursus en de Workshop samen.
 
-### Belangrijke Focusgebieden bij Tijdgebrek  
+| Activiteit | Aanbevolen focus |
+|----------|-----------------|
+| Kernmateriaal | Lees de modules die aansluiten bij je leerdoelen. |
+| Praktische oefeningen | Kies oefeningen voor de runtimes en hardware die voor jou beschikbaar zijn. |
+| Zelfevaluatie | Gebruik de vragen na elke sectie om je begrip te controleren. |
+| Miniproject | Pas een of meer cursusconcepten toe in een klein praktijkproject. |
 
-**Als je slechts 10 uur hebt:**  
-- Voltooi Module 0 (Introductie) en Modules 1, 2 en 3 (kernconcepten van EdgeAI)  
-- Doe ten minste één praktische oefening per module  
-- Focus op het begrijpen van de kernconcepten in plaats van implementatiedetails  
+### Kies een leeromvang
 
-**Als je 20 uur kunt besteden:**  
-- Voltooi alle acht modules (inclusief Introductie)  
-- Voer belangrijke praktische oefeningen uit elke module uit  
-- Voltooi een mini-project uit Module 7  
-- Verken ten minste 2-3 aanvullende bronnen  
+**Voor een korte introductie:**
+- Lees de inleiding en kies de kernbegrippen uit modules 01–03.
+- Voltooi één oefening die in jouw beschikbare omgeving kan worden uitgevoerd.
 
-**Als je meer dan 20 uur hebt:**  
-- Voltooi alle modules (inclusief Introductie) met gedetailleerde oefeningen  
-- Bouw meerdere mini-projecten  
-- Verken geavanceerde optimalisatietechnieken in Module 4  
-- Implementeer productie-implementatie uit Module 5  
+**Voor een cursusoverzicht:**
+- Doorloop de leerdoelen in modules 01–08.
+- Kies praktische oefeningen en een miniproject op basis van je interesses.
 
-## Essentiële Bronnen  
+**Voor meer verdieping:**
+- Voltooi naast de modulelessen ook optionele voorbeelden en notebooks.
+- Neem waar relevant het materiaal van Workshop of WorkshopForAgentic op.
 
-Deze zorgvuldig geselecteerde bronnen bieden de meeste waarde voor je beperkte studietijd:  
+## Essentiële bronnen
 
-### Must-Read Documentatie  
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - De meest efficiënte tool voor modeloptimalisatie  
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - De snelste manier om SLM's lokaal te implementeren  
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Referentie voor een toonaangevend edge-geoptimaliseerd model  
-- [OpenVINO Documentatie](https://docs.openvino.ai/2025/index.html) - Intels uitgebreide optimalisatietoolkit  
-- [AI Toolkit voor VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Geïntegreerde EdgeAI-ontwikkelomgeving  
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows-specifiek EdgeAI-ontwikkelplatform  
+Deze zorgvuldig geselecteerde bronnen bieden de meeste waarde als je weinig studietijd hebt:
 
-### Tijdbesparende Tools  
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Snelle toegang tot en implementatie van modellen  
-- [Gradio](https://www.gradio.app/docs/interface) - Snelle UI-ontwikkeling voor AI-demo's  
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Vereenvoudigde modeloptimalisatie  
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Efficiënte CPU-inferentie  
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Framework voor compressie van neurale netwerken  
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Toolkit voor implementatie van grote taalmodellen  
+### Verplichte documentatie
+- [Aan de slag met ONNX Runtime](https://onnxruntime.ai/docs/get-started/with-python.html) - De efficiëntste tool voor modeloptimalisatie
+- [Ollama Snelstart](https://github.com/ollama/ollama#get-started) - De snelste manier om SLM's lokaal te implementeren
+- [Microsoft Phi-modellen](https://ai.azure.com/explore/models?q=phi) - Blader door de actuele Phi-modelcatalogus
+- [OpenVINO-documentatie](https://docs.openvino.ai/2025/index.html) - Uitgebreide optimalisatietoolkit van Intel
+- [AI Toolkit voor VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Geïntegreerde ontwikkelomgeving voor EdgeAI
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - EdgeAI-ontwikkelplatform specifiek voor Windows
 
-## Voortgangsvolgtemplate  
+### Tijdbesparende tools
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Snelle toegang tot modellen en implementatie
+- [Gradio](https://www.gradio.app/docs/interface) - Snelle ontwikkeling van gebruikersinterfaces voor AI-demo's
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Vereenvoudigde modeloptimalisatie
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Efficiënte CPU-inferentie
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Framework voor neurale-netwerkcompressie
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Toolkit voor de implementatie van grote taalmodellen
 
-Gebruik deze vereenvoudigde template om je leerproces door de 20-uur durende cursus bij te houden:  
+## Voortgangsregistratiesjabloon
 
-| Module | Voltooiingsdatum | Besteed Uren | Belangrijkste Leerpunten |  
-|--------|------------------|--------------|--------------------------|  
-| Module 0: Introductie tot EdgeAI | | | |  
-| Module 1: EdgeAI Grondbeginselen | | | |  
-| Module 2: SLM Grondslagen | | | |  
-| Module 3: SLM Implementatie | | | |  
-| Module 4: Modeloptimalisatie | | | |  
-| Module 5: SLMOps | | | |  
-| Module 6: AI Agents | | | |  
-| Module 7: Ontwikkeltools | | | |  
-| Workshop: Praktisch Leren | | | |  
-| Module 8: Foundry Local Toolkit | | | |  
-| Praktische Oefeningen | | | |  
-| Mini-Project | | | |  
+Gebruik dit sjabloon om je leerproces bij te houden:
 
-## Mini Project Ideeën  
+| Module | Voltooiingsdatum | Bestede uren | Belangrijkste inzichten |
+|--------|----------------|-------------|---------------|
+| Module 0: Inleiding tot EdgeAI | | | |
+| Module 1: De basis van EdgeAI | | | |
+| Module 2: De basis van SLM's | | | |
+| Module 3: SLM-implementatie | | | |
+| Module 4: Modeloptimalisatie | | | |
+| Module 5: SLMOps | | | |
+| Module 6: AI-agents | | | |
+| Module 7: Ontwikkeltools | | | |
+| Workshop: Praktijkgericht leren | | | |
+| Module 8: Foundry Local Toolkit | | | |
+| Praktijkoefeningen | | | |
+| Miniproject | | | |
 
-Overweeg een van deze projecten te voltooien om EdgeAI-concepten te oefenen (elk ontworpen om 2-4 uur te duren):  
+## Ideeën voor miniprojecten
 
-### Beginnersprojecten (2-3 uur elk)  
-1. **Edge Tekstassistent**: Maak een eenvoudige offline tekstaanvullingstool met een klein taalmodel  
-2. **Modelvergelijkingsdashboard**: Bouw een basisvisualisatie van prestatiestatistieken voor verschillende SLM's  
-3. **Optimalisatie-experiment**: Meet de impact van verschillende kwantisatieniveaus op hetzelfde basismodel  
+Overweeg een van deze projecten uit te voeren om EdgeAI-concepten in de praktijk te brengen (elk ontworpen om 2-4 uur te duren):
 
-### Intermediaire Projecten (3-4 uur elk)  
-4. **AI Toolkit Workflow**: Gebruik de VS Code AI Toolkit om een model van begin tot eind te optimaliseren en te implementeren  
-5. **Windows AI Foundry Toepassing**: Maak een Windows-app met de Phi Silica API en NPU-optimalisatie  
-6. **Cross-Platform Implementatie**: Implementeer hetzelfde geoptimaliseerde model op Windows (OpenVINO) en mobiel (.NET MAUI)  
-7. **Functieoproepende Agent**: Bouw een AI-agent met functieoproepmogelijkheden voor edge-scenario's  
+### Projecten voor beginners (elk 2-3 uur)
+1. **Edge-tekstassistent**: Maak met een klein taalmodel een eenvoudige offline tool voor tekstaanvulling
+2. **Dashboard voor modelvergelijking**: Bouw een eenvoudige visualisatie van prestatiegegevens van verschillende SLM's
+3. **Optimalisatie-experiment**: Meet de invloed van verschillende kwantiseringsniveaus op hetzelfde basismodel
 
-### Geavanceerde Integratieprojecten (4-5 uur elk)  
-8. **OpenVINO Optimalisatiepijplijn**: Implementeer volledige modeloptimalisatie met NNCF en GenAI-toolkit  
-9. **SLMOps Pijplijn**: Implementeer een volledige modellevenscyclus van training tot edge-implementatie  
-10. **Multi-Model Edge Systeem**: Implementeer meerdere gespecialiseerde modellen die samenwerken op edge-hardware  
-11. **MCP Integratiesysteem**: Bouw een agentisch systeem met Model Context Protocol voor toolinteractie  
+### Projecten op gemiddeld niveau (elk 3-4 uur)
+4. **Workflow met AI Toolkit**: Gebruik AI Toolkit voor VS Code om een model van begin tot eind te optimaliseren en te implementeren
+5. **Windows AI Foundry-applicatie**: Maak een Windows-app met de Phi Silica-API en NPU-optimalisatie
+6. **Platformonafhankelijke implementatie**: Implementeer hetzelfde geoptimaliseerde model op Windows (OpenVINO) en mobiel (.NET MAUI)
+7. **Agent met functieaanroepen**: Bouw een AI-agent met mogelijkheden voor functieaanroepen voor Edge-scenario's
 
-## Referenties  
+### Geavanceerde integratieprojecten (elk 4-5 uur)
+8. **OpenVINO-optimalisatiepipeline**: Implementeer volledige modeloptimalisatie met NNCF en de GenAI-toolkit
+9. **SLMOps-pipeline**: Implementeer een volledige modellevenscyclus, van training tot Edge-implementatie
+10. **Edge-systeem met meerdere modellen**: Implementeer meerdere gespecialiseerde modellen die samenwerken op Edge-hardware
+11. **MCP-integratiesysteem**: Bouw een agentisch systeem dat Model Context Protocol gebruikt voor interactie met tools
 
-- Microsoft Learn (Foundry Local)  
-  - Overzicht: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/  
-  - Aan de slag: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started  
-  - CLI-referentie: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli  
-  - Integreren met inference SDK's: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks  
-  - Open WebUI how-to: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui  
-  - Hugging Face-modellen compileren: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models  
-- Azure AI Foundry  
-  - Overzicht: https://learn.microsoft.com/en-us/azure/ai-foundry/  
-  - Agents (overzicht): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview  
-- Optimalisatie- en Inferentietools  
-  - Microsoft Olive (docs): https://microsoft.github.io/Olive/  
-  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive  
-  - ONNX Runtime (aan de slag): https://onnxruntime.ai/docs/get-started/with-python.html  
-  - ONNX Runtime Olive-integratie: https://onnxruntime.ai/docs/performance/olive.html  
-  - OpenVINO (docs): https://docs.openvino.ai/2025/index.html  
-  - Apple MLX (docs): https://ml-explore.github.io/mlx/build/html/index.html  
-- Implementatiekaders en Modellen  
-  - Llama.cpp: https://github.com/ggml-ai/llama.cpp  
-  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index  
-  - vLLM (docs): https://docs.vllm.ai/  
-  - Ollama (quick start): https://github.com/ollama/ollama#get-started  
-- Ontwikkeltools (Windows en VS Code)  
-  - AI Toolkit voor VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview  
-  - Windows ML (overzicht): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview  
+## Naslagmateriaal
 
-## Leercommunity  
+- Microsoft Learn (Foundry Local)
+  - Overzicht: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
+  - Aan de slag: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
+  - CLI-naslag: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
+  - Integreren met inferentie-SDK's: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Handleiding voor Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Hugging Face-modellen compileren: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Azure AI Foundry
+  - Overzicht: https://learn.microsoft.com/en-us/azure/ai-foundry/
+  - Agents (overzicht): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Tools voor optimalisatie en inferentie
+  - Microsoft Olive (documentatie): https://microsoft.github.io/Olive/
+  - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
+  - ONNX Runtime (aan de slag): https://onnxruntime.ai/docs/get-started/with-python.html
+  - ONNX Runtime Olive-integratie: https://onnxruntime.ai/docs/performance/olive.html
+  - OpenVINO (documentatie): https://docs.openvino.ai/2025/index.html
+  - Apple MLX (documentatie): https://ml-explore.github.io/mlx/build/html/index.html
+- Frameworks en modellen voor implementatie
+  - Llama.cpp: https://github.com/ggml-ai/llama.cpp
+  - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
+  - vLLM (documentatie): https://docs.vllm.ai/
+  - Ollama (snel aan de slag): https://github.com/ollama/ollama#get-started
+- Ontwikkeltools (Windows en VS Code)
+  - AI Toolkit voor VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - Windows ML (overzicht): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
-Doe mee aan de discussie en verbind met medeleerlingen:  
-- GitHub Discussies op de [EdgeAI for Beginners repository](https://github.com/microsoft/edgeai-for-beginners/discussions)  
-- [Microsoft Tech Community](https://techcommunity.microsoft.com/)  
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)  
+## Leergemeenschap
 
-## Conclusie  
+Neem deel aan de discussie en kom in contact met andere cursisten:
+- GitHub-discussies over de [EdgeAI for Beginners-repository](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- [Microsoft Tech Community](https://techcommunity.microsoft.com/)
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
-EdgeAI vertegenwoordigt de voorhoede van kunstmatige intelligentie-implementatie, waarbij krachtige mogelijkheden direct naar apparaten worden gebracht en tegelijkertijd kritieke zorgen over privacy, latentie en connectiviteit worden aangepakt. Deze 20-uur durende cursus biedt je de essentiële kennis en praktische vaardigheden om direct met EdgeAI-technologieën aan de slag te gaan.  
+## Conclusie
 
-De cursus is bewust beknopt en gericht op de belangrijkste concepten, zodat je snel waardevolle expertise kunt opdoen zonder een overweldigende tijdsinvestering. Onthoud dat praktische oefening, zelfs met eenvoudige voorbeelden, de sleutel is tot het versterken van wat je hebt geleerd.  
+EdgeAI brengt AI-mogelijkheden dichter bij de apparaten en services die ze gebruiken. Deze gids helpt je een basis te leggen, met geselecteerde voorbeelden te oefenen en geavanceerde onderwerpen in je eigen tempo te verkennen.
 
-Veel leerplezier!  
+De cursus is bewust beknopt en gericht op de belangrijkste concepten, zodat je snel waardevolle expertise kunt opbouwen zonder dat het buitensporig veel tijd kost. Onthoud dat praktijkervaring, zelfs met eenvoudige voorbeelden, essentieel is om te onthouden wat je hebt geleerd.
+
+Veel leerplezier!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

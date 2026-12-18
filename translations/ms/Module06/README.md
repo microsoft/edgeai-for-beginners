@@ -1,57 +1,57 @@
-# Bab 06: Sistem Agen SLM: Gambaran Menyeluruh
+# Bab 06: Sistem Agenik SLM: Gambaran Keseluruhan Komprehensif
 
-Landskap kecerdasan buatan sedang mengalami transformasi asas apabila kita beralih daripada chatbot sederhana kepada agen AI canggih yang dikuasakan oleh Small Language Models (SLMs). Panduan menyeluruh ini meneroka tiga aspek kritikal sistem agen SLM moden: konsep asas dan strategi pelaksanaan, keupayaan pemanggilan fungsi, dan integrasi revolusioner Model Context Protocol (MCP).
+Bab ini memperkenalkan agen AI dan Model Bahasa Kecil (SLM) melalui tiga pelajaran: konsep agen dan integrasi setempat yang didokumenkan, panggilan fungsi dan Protokol Konteks Model (MCP). Contoh-contoh ini membezakan Python yang boleh dijalankan daripada perbandingan konseptual supaya anda boleh menyemak setiap API berdasarkan dokumentasi semasanya.
 
-## [Bahagian 1: Asas Agen AI dan Small Language Models](./01.IntroduceAgent.md)
+## [Bahagian 1: Asas Agen AI dan Model Bahasa Kecil](./01.IntroduceAgent.md)
 
-Bahagian pertama menetapkan pemahaman asas tentang agen AI dan Small Language Models, memposisikan tahun 2025 sebagai era agen AI selepas era chatbot pada tahun 2023 dan ledakan copilot pada tahun 2024. Bahagian ini memperkenalkan **sistem AI agen** yang berfikir, membuat keputusan, merancang, menggunakan alat, dan melaksanakan tugas dengan input manusia yang minimum.
+Bahagian pertama memperkenalkan konsep agen, model kecil dan pertimbangan kompromi pelaksanaan pada peranti pinggir. Bahagian ini merangkumi satu contoh Python yang didokumenkan menggunakan Microsoft Agent Framework dengan Foundry Local. Perbandingan dengan masa jalan lain bersifat konseptual, bukannya arahan pemasangan atau contoh API yang disahkan.
 
 ### Konsep Utama yang Dibincangkan:
-- **Kerangka Pengelasan Agen**: Daripada agen refleks sederhana kepada agen pembelajaran, menyediakan taksonomi menyeluruh untuk pelbagai senario pengkomputeran
-- **Asas SLM**: Mendefinisikan Small Language Models sebagai model dengan kurang daripada 10 bilion parameter yang boleh melakukan inferens praktikal pada peranti pengguna
-- **Strategi Pengoptimuman Lanjutan**: Meliputi pelaksanaan format GGUF, teknik kuantisasi (Q4_K_M, Q5_K_S, Q8_0), dan kerangka yang dioptimumkan untuk edge seperti Llama.cpp dan Apple MLX
-- **Perbandingan SLM vs LLM**: Menunjukkan pengurangan kos sebanyak 10-30× dengan SLM sambil mengekalkan keberkesanan untuk 70-80% tugas agen biasa
+- **Konsep agen**: Cara model, alat dan aplikasi berfungsi bersama
+- **Asas SLM**: Cara saiz dan keupayaan model setempat mempengaruhi keperluan peranti
+- **Pertimbangan kompromi pelaksanaan pada peranti pinggir**: Pertimbangan untuk format model, perkakasan dan inferens setempat
+- **Integrasi yang didokumenkan**: Contoh Python untuk menyambungkan agen kepada Foundry Local
 
-Bahagian ini diakhiri dengan strategi pelaksanaan praktikal menggunakan Ollama, VLLM, dan penyelesaian edge Microsoft, menetapkan SLM sebagai masa depan pelaksanaan AI agen yang menjimatkan kos dan melindungi privasi.
+Pelajaran ini menerangkan pendekatan masa jalan lain pada peringkat konseptual. Pelajaran ini tidak mendakwa bahawa pemprosesan setempat sahaja menjamin privasi, keselamatan atau operasi luar talian.
 
-## [Bahagian 2: Pemanggilan Fungsi dalam Small Language Models](./02.FunctionCalling.md)
+## [Bahagian 2: Panggilan Fungsi dalam Model Bahasa Kecil](./02.FunctionCalling.md)
 
-Bahagian kedua mendalami **keupayaan pemanggilan fungsi**, mekanisme yang mengubah model bahasa statik menjadi agen AI dinamik yang mampu berinteraksi dengan dunia nyata. Penjelasan teknikal ini merangkumi aliran kerja lengkap daripada pengesanan niat kepada integrasi respons.
+Bahagian kedua mengupas secara mendalam **keupayaan panggilan fungsi**, mekanisme yang mengubah model bahasa statik menjadi agen AI dinamik yang mampu berinteraksi dengan dunia sebenar. Kupasan teknikal ini merangkumi aliran kerja lengkap daripada pengesanan niat hingga penyepaduan respons.
 
-### Kawasan Pelaksanaan Teras:
-- **Aliran Kerja Sistematik**: Penjelasan terperinci tentang integrasi alat, definisi fungsi, pengesanan niat, penjanaan output JSON, dan pelaksanaan luaran
-- **Pelaksanaan Khusus Platform**: Panduan menyeluruh untuk Phi-4-mini dengan Ollama, pemanggilan fungsi Qwen3, dan integrasi Microsoft Foundry Local
-- **Contoh Lanjutan**: Sistem kolaborasi multi-agen, pemilihan alat dinamik, dan corak integrasi perusahaan dengan pengendalian ralat yang menyeluruh
-- **Pertimbangan Pengeluaran**: Had kadar, log audit, langkah keselamatan, dan strategi pengoptimuman prestasi
+### Bidang Pelaksanaan Teras:
+- **Aliran Kerja Sistematik**: Penerokaan terperinci tentang integrasi alat, takrifan fungsi, pengesanan niat, penjanaan output JSON dan pelaksanaan luaran
+- **Integrasi Foundry Local**: Contoh Python yang menggunakan SDK semasa dan bentuk permintaan panggilan alat yang serasi dengan OpenAI
+- **Corak konseptual**: Contoh alat tersuai, aliran kerja berbilang langkah dan pengesahan pada bahagian aplikasi
+- **Pertimbangan untuk Pengeluaran**: Had kadar, pengelogan audit, langkah keselamatan dan strategi pengoptimuman prestasi
 
-Bahagian ini menyediakan pemahaman teori dan corak pelaksanaan praktikal, membolehkan pembangun membina sistem pemanggilan fungsi yang kukuh yang boleh menangani segala-galanya daripada panggilan API sederhana kepada aliran kerja perusahaan berbilang langkah yang kompleks.
+Pelajaran ini membezakan contoh Foundry Local yang boleh dijalankan daripada integrasi konseptual atau yang dihoskan secara luaran, yang memerlukan persediaan pakej dan perkhidmatan semasa masing-masing.
 
-## [Bahagian 3: Integrasi Model Context Protocol (MCP)](./03.IntroduceMCP.md)
+## [Bahagian 3: Protokol Konteks Model (MCP) Integrasi](./03.IntroduceMCP.md)
 
-Bahagian terakhir memperkenalkan **Model Context Protocol (MCP)**, kerangka revolusioner yang menyeragamkan cara model bahasa berinteraksi dengan alat dan sistem luaran. Bahagian ini menunjukkan bagaimana MCP mencipta jambatan antara model AI dan dunia nyata melalui protokol yang ditakrifkan dengan baik.
+Bahagian terakhir memperkenalkan **Protokol Konteks Model (MCP)**, standard terbuka untuk menyambungkan aplikasi AI dengan alat dan data. Contoh-contohnya menggunakan SDK Python rasmi `mcp` 2.3.0 dan merangkumi stdio serta pengangkutan Streamable HTTP semasa.
 
 ### Sorotan Integrasi:
-- **Arkitektur Protokol**: Reka bentuk sistem berlapis yang merangkumi lapisan aplikasi, klien LLM, klien MCP, dan pemprosesan alat
-- **Sokongan Multi-Backend**: Pelaksanaan fleksibel yang menyokong kedua-dua Ollama (pembangunan tempatan) dan vLLM (pengeluaran)
-- **Protokol Sambungan**: Mod STDIO untuk komunikasi proses langsung dan mod SSE untuk penstriman berasaskan HTTP
-- **Aplikasi Dunia Nyata**: Automasi web, pemprosesan data, dan contoh integrasi API dengan pengendalian ralat yang menyeluruh
+- **Seni bina protokol**: Hos, klien, pelayan serta alat, sumber dan prompt yang didedahkan oleh mereka
+- **Aliran protokol semasa**: Metadata penemuan, permintaan HTTP POST tanpa keadaan dan respons khusus permintaan
+- **Pengangkutan**: stdio untuk subproses setempat dan Streamable HTTP untuk akses rangkaian; strim GET lama ialah kaedah legasi
+- **Keselamatan**: Pengesahan Origin, pengikatan setempat, pengesahan identiti, output alat yang tidak dipercayai dan pengasingan
 
-Integrasi MCP menunjukkan bagaimana SLM boleh ditingkatkan dengan keupayaan luaran, mengimbangi jumlah parameter yang lebih kecil melalui fungsi yang dipertingkatkan sambil mengekalkan manfaat pelaksanaan tempatan dan kecekapan sumber.
+MCP tidak bergantung pada saiz model atau penyedia. Menyambungkan pelayan tidak secara automatik menjadikan alatnya selamat; aplikasi hos mesti mengesahkan output dan mengawal kebenaran.
 
 ## Implikasi Strategik
 
-Secara keseluruhan, ketiga-tiga bahagian ini membentangkan kerangka menyeluruh untuk memahami dan melaksanakan sistem agen SLM. Evolusi daripada konsep asas melalui pemanggilan fungsi kepada integrasi MCP menunjukkan jalan yang jelas ke arah pelaksanaan AI yang didemokrasikan di mana:
+Secara bersama, tiga bahagian ini membina pemahaman daripada asas agen, kepada panggilan fungsi, seterusnya kepada kebolehoperasian MCP:
 
-- **Kecekapan bertemu keupayaan** melalui model kecil yang dioptimumkan
-- **Keberkesanan kos** membolehkan penerapan yang meluas
-- **Protokol yang diseragamkan** memastikan interoperabiliti
-- **Pelaksanaan tempatan** melindungi privasi dan mengurangkan latensi
+- **Pemilihan model** mengimbangi kualiti tugasan dengan kekangan peranti
+- **Alat yang dikawal aplikasi** boleh memperluas keupayaan model
+- **MCP** menyediakan protokol bersama untuk menyambungkan klien dan pelayan
+- **Kawalan keselamatan** kekal menjadi tanggungjawab aplikasi dan pelayan
 
-Perkembangan ini bukan sahaja mewakili kemajuan teknologi tetapi juga perubahan paradigma ke arah sistem AI yang lebih mudah diakses, cekap, dan praktikal yang boleh beroperasi dengan berkesan dalam persekitaran yang terhad sumber sambil memberikan keupayaan agen yang canggih.
-
-Gabungan SLM dengan strategi pelaksanaan lanjutan, pemanggilan fungsi yang kukuh, dan protokol integrasi alat yang diseragamkan meletakkan sistem ini sebagai asas untuk generasi seterusnya agen AI yang akan mengubah cara kita berinteraksi dengan dan mendapat manfaat daripada kecerdasan buatan di seluruh industri dan aplikasi.
+Pelajaran ini menggunakan integrasi setempat yang didokumenkan apabila tersedia dan menandakan dengan jelas corak kod yang belum disahkan sebagai konseptual. Sahkan versi pakej, keupayaan model dan tingkah laku keselamatan sebelum menyesuaikan contoh untuk aplikasi.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

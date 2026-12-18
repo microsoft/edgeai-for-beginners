@@ -1,10 +1,13 @@
-# مرجع سریع - Foundry Local SDK
+# مرجع سریع Foundry Local SDK
+
+این مثال‌ها برای Foundry Local Python SDK نسخهٔ 2.5.0 طراحی شده‌اند. محصول به‌صورت عمومی عرضه شده است، اما PyPI
+این بستهٔ پایتون را در ردهٔ آلفا قرار می‌دهد؛ Foundry Local CLI در مرحلهٔ پیش‌نمایش است.
 
 ## نصب
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## الگوی استفاده پایه
+## الگوی استفادهٔ پایه
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## پاسخ‌دهی استریم
+## پاسخ جریانی
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## ابزارهای Workshop (ساده‌شده)
+## ابزارهای کارگاه (ساده‌شده)
 
 ```python
 from workshop_utils import chat_once
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## نام‌های مستعار مدل‌های رایج
+## نام‌های مستعار رایج مدل‌ها
 
-| نام مستعار | اندازه | بهترین کاربرد |
-|------------|--------|---------------|
-| `phi-4-mini` | ~4B | عمومی، خلاصه‌سازی |
-| `phi-3.5-mini` | ~3.5B | کدنویسی، بازسازی کد |
-| `qwen2.5-0.5b` | ~0.5B | طبقه‌بندی سریع |
-| `qwen2.5-coder-0.5b` | ~0.5B | تولید کد |
-| `gemma-2b` | ~2B | نوشتن خلاقانه |
+| نام مستعار | اندازه | مناسب برای |
+|-------|------|----------|
+| `qwen3-0.6b` | ۰٫۶B | گفت‌وگوی کوچک با قابلیت اجرا روی CPU |
+| `phi-4-mini` | ~۴B | کاربرد عمومی، خلاصه‌سازی |
+| `phi-3.5-mini` | ~۳٫۵B | کدنویسی، بازآرایی |
+| `qwen2.5-0.5b` | ~۰٫۵B | دسته‌بندی سریع |
+| `qwen2.5-coder-0.5b` | ~۰٫۵B | تولید کد |
+| `qwen3-1.7b` | ۱٫۷B | نویسندگی خلاقانه |
 
-## مدیریت خطاها
+## مدیریت خطا
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## رفع اشکال
+## عیب‌یابی
 
 ### خطای اتصال
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### مدل پیدا نشد
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### خطای وارد کردن
+### خطای درون‌ریزی
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## پیشرفته: مدل‌های متعدد
+## پیشرفته: چندین مدل
 
 ```python
 from workshop_utils import get_client
@@ -195,20 +209,20 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## نکات عملکردی
+## نکات عملکرد
 
-1. **کش کردن کلاینت‌ها**: از نمونه‌های `FoundryLocalManager` مجدداً استفاده کنید
-2. **درخواست‌های دسته‌ای**: پردازش چندین درخواست به صورت متوالی
+1. **ذخیره‌سازی مراجع در حافظهٔ نهان**: استفادهٔ مجدد از `FoundryLocalManager` نمونه‌ها
+2. **درخواست‌های دسته‌ای**: پردازش چندین فرمان به‌ترتیب
 3. **تنظیم max_tokens**: مقدار کمتر = پاسخ‌های سریع‌تر
-4. **پیش‌بارگذاری مدل‌ها**: قبل از استفاده در تولید، دانلود کنید
-5. **نظارت بر استفاده**: توکن‌ها را با `SHOW_USAGE=1` دنبال کنید
+4. **بارگذاری اولیهٔ مدل‌ها**: پیش از استفاده در محیط عملیاتی، دانلود کنید
+5. **پایش میزان استفاده**: پیگیری توکن‌ها با `SHOW_USAGE=1`
 
 ## منابع
 
-- **GitHub**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Discord**: https://aka.ms/foundry-local-discord
-- **Issues**: https://github.com/microsoft/Foundry-Local/issues
+- **گیت‌هاب**: https://github.com/microsoft/Foundry-Local
+- **SDK پایتون**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **دیسکورد**: https://aka.ms/foundry-local-discord
+- **گزارش خطاها**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
@@ -216,16 +230,15 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم ترجمه‌ها دقیق باشند، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه انسانی حرفه‌ای استفاده کنید. ما هیچ مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

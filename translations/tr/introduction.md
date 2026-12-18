@@ -1,12 +1,12 @@
-# Edge AI'ye Giriş: Yeni Başlayanlar İçin
+# Yeni Başlayanlar İçin Edge AI'ye Giriş
 
-![Edge AI Giriş](../../translated_images/tr/cover.eb18d1b9605d754b.webp)
+![Edge AI'ye Giriş](../../translated_images/tr/cover.eb18d1b9605d754b.webp)
 
-**Edge Yapay Zeka** dünyasına hoş geldiniz – verilerin oluşturulduğu ve kararların alınması gerektiği yere yapay zekanın gücünü getiren devrim niteliğinde bir yaklaşım. Bu giriş bölümü, Edge AI'nin neden akıllı bilişimin geleceğini temsil ettiğini ve nasıl uygulanacağını öğrenebileceğinizi anlamanız için temel oluşturacak.
+Şu alandaki yolculuğunuza hoş geldiniz: **Uç Yapay Zekâ** – yapay zekânın gücünü doğrudan verilerin oluşturulduğu ve kararların alınması gereken yerlere taşıyan devrim niteliğinde bir yaklaşım. Bu giriş, Edge AI'nin neden akıllı bilişimin geleceğini temsil ettiğini ve uygulamasında nasıl ustalaşabileceğinizi anlamanız için temel oluşturacaktır.
 
-## Edge AI Nedir?
+## Edge AI nedir?
 
-Edge AI, geleneksel bulut tabanlı yapay zeka işleminden **yerel, cihaz üzerinde zeka** anlayışına temel bir geçişi temsil eder. Verileri uzak sunuculara göndermek yerine, Edge AI bilgiyi doğrudan uç cihazlarda işler – akıllı telefonlar, IoT sensörleri, endüstriyel ekipmanlar, otonom araçlar ve gömülü sistemler.
+Edge AI, geleneksel bulut tabanlı yapay zekâ işlemeden **yerel, cihaz üzerinde çalışan zekâya**. temel bir geçişi temsil eder. Verileri uzak sunuculara göndermek yerine Edge AI, bilgileri doğrudan uç cihazlarda işler: akıllı telefonlarda, IoT sensörlerinde, endüstriyel ekipmanlarda, otonom araçlarda ve gömülü sistemlerde.
 
 ### Edge AI Paradigması
 
@@ -15,196 +15,197 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Bu paradigma değişimi, buluta yapılan gidiş-dönüşü ortadan kaldırarak şu avantajları sağlar:
-- **Anında yanıtlar** (milisaniye altı gecikme)
-- **Gelişmiş gizlilik** (veriler cihazdan ayrılmaz)
-- **Güvenilir çalışma** (internet bağlantısı olmadan çalışır)
-- **Düşük maliyetler** (minimum bant genişliği ve bulut işlem kullanımı)
+Bir uygulama, bulut hizmetini çağırmak yerine çıkarımı yerel olarak gerçekleştirdiğinde ağ üzerinden gidiş-dönüşü önleyebilir:
+- **Daha düşük gecikme** model ve gerekli veriler yerel olarak kullanılabilir olduğunda; gerçek yanıt süresi cihaza ve iş yüküne bağlıdır
+- **Veriler üzerinde daha fazla denetim** çünkü uygulama verileri bulut hizmetine göndermek yerine yerel olarak işleyebilir
+- **Çevrimdışı çalışma** uygulama, model ve bağımlılıkları ağ bağlantısı gerektirmediğinde
+- **Daha az veri aktarımı** ve bulut bilişimi kullanımının potansiyel olarak azalması; buna karşılık yerel donanım, enerji ve bakım maliyetleri de göz önünde bulundurulmalıdır
 
-## Edge AI Neden Şimdi Önemli?
+## Edge AI neden şimdi önemli?
 
-### İnovasyonun Mükemmel Fırtınası
+### Yeniliğin Kusursuz Fırtınası
 
-Üç teknolojik trend, Edge AI'yi sadece mümkün değil, aynı zamanda gerekli hale getirdi:
+Üç teknolojik eğilim bir araya gelerek Edge AI'yi yalnızca mümkün değil, aynı zamanda vazgeçilmez hâle getirdi:
 
-1. **Donanım Devrimi**: Modern çipsetler (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) artık kompakt, enerji verimli paketlerde yapay zeka hızlandırma sunuyor.
-2. **Model Optimizasyonu**: Phi-4, Gemma ve Mistral gibi Küçük Dil Modelleri (SLM'ler), büyük modellerin performansının %80-90'ını %10-20 boyutunda sunuyor.
-3. **Gerçek Dünya Talebi**: Endüstriler, bulut çözümlerinin sağlayamayacağı anlık, özel ve güvenilir yapay zekaya ihtiyaç duyuyor.
+1. **Donanım Devrimi**: Modern yonga setleri (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) artık yapay zekâ hızlandırmasını kompakt ve enerji tasarruflu paketlere sığdırıyor
+2. **Model Optimizasyonu**: Küçük Dil Modelleri (SLM'ler) dağıtım gereksinimlerini azaltabilir; ancak kalite ve kaynak kullanımı modele, göreve, donanıma ve optimizasyon yöntemine bağlıdır
+3. **Gerçek Dünya Talebi**: Sektörler, bulut çözümlerinin sağlayamadığı anlık, gizli ve güvenilir yapay zekâya ihtiyaç duyuyor
 
-### Kritik İş Etkenleri
+### Temel İşletme Gereksinimleri
 
 **Gizlilik ve Uyumluluk**
-- Sağlık: Hasta verileri yerel kalmalı (HIPAA uyumluluğu)
-- Finans: İşlem işleme veri egemenliği gerektirir
-- Üretim: Özel süreçlerin ifşa edilmeden korunması gerekir
+- Sağlık: Hasta bilgilerini koruyun ve kuruluş ile dağıtım için geçerli gerekliliklere uyun
+- Finans: İşlem verilerine ilişkin veri yönetişimi ve veri yerleşimi gerekliliklerini uygulayın
+- Üretim: Operasyonel ve mülkiyete tabi verileri yetkisiz erişime karşı koruyun
 
 **Performans Gereksinimleri**
 - Otonom araçlar: Milisaniyeler içinde hayati kararlar
-- Endüstriyel otomasyon: Gerçek zamanlı kalite kontrol ve güvenlik izleme
-- Oyun & AR/VR: Sıfır algılanabilir gecikme gerektiren sürükleyici deneyimler
+- Endüstriyel otomasyon: Gerçek zamanlı kalite kontrolü ve güvenlik izleme
+- Oyun ve AR/VR: Sürükleyici deneyimler, algılanabilir gecikmenin sıfır olmasını gerektirir
 
 **Ekonomik Verimlilik**
-- Telekomünikasyon: Milyonlarca IoT sensör okumasını yerel olarak işleme
-- Perakende: Büyük bant genişliği maliyetleri olmadan mağaza içi analiz
-- Akıllı şehirler: Binlerce cihazda dağıtılmış zeka
+- Telekomünikasyon: Milyonlarca IoT sensör ölçümünün yerel olarak işlenmesi
+- Perakende: Yüksek bant genişliği maliyetleri olmadan mağaza içi analiz
+- Akıllı şehirler: Binlerce cihaza yayılan dağıtık zekâ
 
-## Edge AI ile Dönüşen Endüstriler
+## Edge AI ile Dönüşen Sektörler
 
-### 🏭 **Üretim & Endüstri 4.0**
-- **Tahmine Dayalı Bakım**: Endüstriyel ekipmanlarda yapay zeka modelleri, arızaları oluşmadan önce tahmin eder.
-- **Kalite Kontrol**: Üretim hatlarında gerçek zamanlı kusur tespiti.
-- **Güvenlik İzleme**: Anında tehlike tespiti ve müdahale.
-- **Tedarik Zinciri**: Her düğümde akıllı envanter yönetimi.
+### 🏭 **Üretim ve Endüstri 4.0**
+- **Kestirimci Bakım**: Endüstriyel ekipmanlardaki yapay zekâ modelleri, arızalar meydana gelmeden önce bunları tahmin eder
+- **Kalite Kontrolü**: Üretim hatlarında gerçek zamanlı kusur tespiti
+- **Güvenlik İzleme**: Tehlikelerin anında tespiti ve bunlara müdahale
+- **Tedarik Zinciri**: Her noktada akıllı envanter yönetimi
 
-**Gerçek Dünya Etkisi**: Siemens, tahmine dayalı bakım için Edge AI kullanarak arıza sürelerini %30-50 ve bakım maliyetlerini %25 oranında azaltıyor.
+**Örnek kullanım alanı**: Yerel bir model, ekipman sensör verilerini analiz edebilir ve bakım ekibinin incelemesi gereken durumları belirlemeye yardımcı olabilir.
 
-### 🏥 **Sağlık & Medikal Cihazlar**
-- **Tanısal Görüntüleme**: Nokta bakımda yapay zeka destekli X-ray ve MRI analizi.
-- **Hasta İzleme**: Giyilebilir cihazlarla sürekli sağlık değerlendirmesi.
-- **Cerrahi Yardım**: Prosedürler sırasında gerçek zamanlı rehberlik.
-- **İlaç Keşfi**: Moleküler simülasyonların yerel işlenmesi.
+### 🏥 **Sağlık ve Tıbbi Cihazlar**
+- **Tanısal Görüntüleme**: Bakım noktasında yapay zekâ destekli röntgen ve MR analizi
+- **Hasta İzleme**: Giyilebilir cihazlarla sürekli sağlık değerlendirmesi
+- **Cerrahi Destek**: İşlemler sırasında gerçek zamanlı yönlendirme
+- **İlaç Keşfi**: Moleküler simülasyonların yerel olarak işlenmesi
 
-**Gerçek Dünya Etkisi**: Philips'in Edge AI çözümleri, radyologların koşulları %40 daha hızlı teşhis etmesini sağlarken %99 doğruluk oranını koruyor.
+**Örnek kullanım alanı**: Bir görüntüleme iş akışı, klinik inceleme için görüntülere öncelik verilmesine yardımcı olmak üzere modeli cihazın yakınında çalıştırabilir. Klinik amaçlı her kullanım uygun doğrulama ve gözetim gerektirir.
 
-### 🚗 **Otonom Sistemler & Ulaşım**
-- **Otonom Araçlar**: Navigasyon ve güvenlik için anlık karar verme.
-- **Trafik Yönetimi**: Akıllı kavşak kontrolü ve akış optimizasyonu.
-- **Filo Operasyonları**: Gerçek zamanlı rota optimizasyonu ve araç sağlığı izleme.
-- **Lojistik**: Otonom depo robotları ve teslimat sistemleri.
+### 🚗 **Otonom Sistemler ve Ulaşım**
+- **Sürücüsüz Araçlar**: Navigasyon ve güvenlik için saniyeden kısa sürede karar verme
+- **Trafik Yönetimi**: Akıllı kavşak denetimi ve trafik akışının optimizasyonu
+- **Filo Operasyonları**: Gerçek zamanlı rota optimizasyonu ve araç sağlığının izlenmesi
+- **Lojistik**: Otonom depo robotları ve teslimat sistemleri
 
-**Gerçek Dünya Etkisi**: Tesla'nın Tam Otonom Sürüş sistemi, sensör verilerini yerel olarak işleyerek güvenli otonom navigasyon için saniyede 40+ karar alıyor.
+**Örnek kullanım alanı**: Bir araç, navigasyon ve sürücü destek özelliklerini desteklemek için sensör verilerini yerel olarak işleyebilir. Güvenlik açısından kritik sistemler titiz doğrulama gerektirir.
 
-### 🏙️ **Akıllı Şehirler & Altyapı**
-- **Kamu Güvenliği**: Gerçek zamanlı tehdit tespiti ve acil durum müdahalesi.
-- **Enerji Yönetimi**: Akıllı şebeke optimizasyonu ve yenilenebilir enerji entegrasyonu.
-- **Çevresel İzleme**: Hava kalitesi, gürültü kirliliği ve iklim takibi.
-- **Kentsel Planlama**: Trafik akışı analizi ve altyapı optimizasyonu.
+### 🏙️ **Akıllı Şehirler ve Altyapı**
+- **Kamu Güvenliği**: Tehditlerin gerçek zamanlı tespiti ve acil durumlara müdahale
+- **Enerji Yönetimi**: Akıllı şebeke optimizasyonu ve yenilenebilir enerjinin entegrasyonu
+- **Çevresel İzleme**: Hava kalitesi, gürültü kirliliği ve iklim takibi
+- **Şehir Planlaması**: Trafik akışı analizi ve altyapı optimizasyonu
 
-**Gerçek Dünya Etkisi**: Singapur'un akıllı şehir girişimi, trafik yönetimi için 100.000+ Edge AI sensörü kullanarak yolculuk sürelerini %25 oranında azaltıyor.
+**Örnek kullanım alanı**: Bir trafik sistemi, kamera veya sensör verilerini yerel olarak işleyip yalnızca trafik yönetimi için gerekli bilgileri paylaşabilir.
 
-### 📱 **Tüketici Teknolojisi & Mobil**
-- **Akıllı Telefon AI**: Gelişmiş fotoğrafçılık, sesli asistanlar ve kişiselleştirme.
-- **Akıllı Evler**: Akıllı otomasyon ve güvenlik sistemleri.
-- **Giyilebilir Cihazlar**: Sağlık izleme ve fitness optimizasyonu.
-- **Oyun**: Gerçek zamanlı grafik iyileştirme ve oyun optimizasyonu.
+### 📱 **Tüketici Teknolojileri ve Mobil Cihazlar**
+- **Akıllı Telefon Yapay Zekâsı**: Gelişmiş fotoğrafçılık, sesli asistanlar ve kişiselleştirme
+- **Akıllı Evler**: Akıllı otomasyon ve güvenlik sistemleri
+- **Giyilebilir Cihazlar**: Sağlık izleme ve fitness optimizasyonu
+- **Oyun**: Gerçek zamanlı grafik iyileştirme ve oyun performansı optimizasyonu
 
-**Gerçek Dünya Etkisi**: Apple'ın Neural Engine'i, yerel olarak saniyede 15.8 trilyon işlem gerçekleştirerek gerçek zamanlı dil çevirisi ve hesaplamalı fotoğrafçılık gibi özellikleri mümkün kılıyor.
+**Örnek kullanım alanı**: Telefonlar ve bilgisayarlar, görüntü iyileştirme veya çeviri gibi özellikler için görüntü ve dil modellerini yerel olarak çalıştırabilir.
 
 ## Küçük Dil Modelleri: Edge AI'nin Motoru
 
-### Küçük Dil Modelleri (SLM'ler) Nedir?
+### Küçük Dil Modelleri (SLM'ler)?
 
-SLM'ler, büyük dil modellerinin **sıkıştırılmış, optimize edilmiş versiyonlarıdır** ve özellikle uç cihazlarda kullanım için tasarlanmıştır:
+Küçük Dil Modelleri (SLM'ler) birçok büyük dil modeline kıyasla daha az kaynak kullanacak şekilde tasarlanmış veya uyarlanmış dil modelleridir. Boyutları ve yetenekleri modele göre değişir:
 
-- **Phi-4**: 14B parametre, akıl yürütme ve kod üretimi için optimize edilmiş.
-- **Gemma 2B/7B**: Google'ın çeşitli NLP görevleri için verimli modelleri.
-- **Mistral-7B**: Ticari dostu lisanslama ile yüksek performanslı model.
-- **Qwen Serisi**: Alibaba'nın mobil dağıtım için optimize edilmiş çok dilli modelleri.
+- **Phi-4**: Akıl yürütme ve dil görevleri için tasarlanmış, 14B parametreli bir model ailesi üyesi
+- **Gemma 3**: Farklı varyantlarında çeşitli boyutlara ve yeteneklere sahip Google model ailesi
+- **Mistral**: Bir dil modeli ailesi; seçtiğiniz modelin lisansını ve dağıtım gereksinimlerini kontrol edin
+- **Qwen**: Yetenekleri ve lisansları sürüme göre değişen çok dilli bir model ailesi
 
-### SLM Avantajı
+### SLM'lerin Avantajı
 
 | Özellik | Büyük Dil Modelleri | Küçük Dil Modelleri |
-|---------|---------------------|---------------------|
-| **Boyut** | 70B-405B parametre | 1B-14B parametre |
-| **Bellek** | 40-200GB RAM | 2-16GB RAM |
-| **Çıkarım Hızı** | 2-10 saniye | 50-500ms |
-| **Dağıtım** | Yüksek performanslı sunucular | Akıllı telefonlar, gömülü cihazlar |
-| **Maliyet** | Aylık $1000'lar | Tek seferlik donanım maliyeti |
-| **Gizlilik** | Veri buluta gönderilir | İşleme yerel kalır |
+|------------|----------------------|----------------------|
+| **Boyut** | Genellikle büyüktür, ancak modele göre değişir | Genellikle daha küçüktür, ancak modele göre değişir |
+| **Bellek** | Modele, bağlama ve sunum yapılandırmasına bağlıdır | Modele, kuantizasyona, bağlama ve çalışma zamanına bağlıdır |
+| **Çıkarım hızı** | Seçtiğiniz model ve iş yükü için ölçün | Hedef cihaz ve iş yükü üzerinde ölçün |
+| **Dağıtım** | Genellikle sunucularda barındırılır | Gereksinimlerini karşılayan bilgisayarlarda, telefonlarda veya gömülü cihazlarda çalışabilir |
+| **Maliyet** | Süregelen barındırma ve kullanım maliyetleri içerebilir | Bazı bulut çıkarım maliyetlerini ortadan kaldırır; ancak yerel donanım ve enerji kullanmaya devam eder |
+| **Gizlilik** | Verilerin işlenme biçimi hizmete ve yapılandırmaya bağlıdır | Uygulama bu şekilde yapılandırıldığında yerel işleme, verilerin cihazda kalmasını sağlayabilir |
 
-### Performans Gerçekliği
+### Performans Gerçekleri
 
-Modern SLM'ler olağanüstü yeteneklere ulaşır:
-- **GPT-3.5 performansının %90'ı** birçok görevde
-- **Gerçek zamanlı konuşma** yetenekleri
-- **Kod üretimi ve hata ayıklama**
-- **Çok dilli çeviri**
-- **Belge analizi ve özetleme**
+SLM'ler kısıtlı donanımlarda yararlı işler yapabilir; ancak tüm modeller ve görevler için geçerli tek bir performans değeri yoktur. Aday modelleri temsili istemlerle karşılaştırın; dağıtmayı planladığınız donanımda gecikmeyi, kaliteyi ve kaynak kullanımını ölçün.
+
+Modele ve çalışma zamanına bağlı olarak SLM uygulamaları sohbet, kod yardımı, çeviri ve belge özetleme işlevlerini destekleyebilir.
 
 ## Öğrenme Hedefleri
 
-Bu EdgeAI için Yeni Başlayanlar kursunu tamamlayarak şunları öğreneceksiniz:
+Yeni Başlayanlar İçin EdgeAI kursunu tamamladığınızda şunları yapabileceksiniz:
 
-### 🎯 **Temel Bilgi**
-- Edge AI benimsenmesinin teknik ve iş etkenlerini anlayın.
-- Edge ve bulut AI mimarilerini karşılaştırın ve uygun kullanım alanlarını belirleyin.
-- Farklı SLM ailelerinin özelliklerini ve yeteneklerini tanıyın.
-- Edge AI dağıtımı için donanım gereksinimlerini analiz edin.
+### 🎯 **Temel Bilgiler**
+- Edge AI'nin benimsenmesinin ardındaki teknik ve ticari etkenleri anlayın
+- Uç ve bulut yapay zekâ mimarilerini ve uygun kullanım alanlarını karşılaştırın
+- Farklı SLM ailelerinin özelliklerini ve yeteneklerini belirleyin
+- Uç yapay zekâ dağıtımı için gereken donanımı analiz edin
 
 ### 🛠️ **Teknik Beceriler**
-- SLM'leri çeşitli platformlarda (Windows, mobil, gömülü, bulut-uç hibrit) dağıtın.
-- Modelleri kuantizasyon, budama ve sıkıştırma kullanarak uç kısıtlamalar için optimize edin.
-- İzleme ve ölçeklendirme ile üretime hazır Edge AI uygulamaları uygulayın.
-- Karmaşık iş akışları için çoklu ajan sistemleri ve işlev çağırma çerçeveleri oluşturun.
+- SLM'leri çeşitli platformlarda dağıtın (Windows, mobil, gömülü, bulut-uç hibrit)
+- Kuantizasyon, budama ve sıkıştırma kullanarak modelleri uçtaki kısıtlamalara göre optimize edin
+- İzleme ve ölçeklendirme özelliklerine sahip, üretime hazır Edge AI uygulamaları geliştirin
+- Karmaşık iş akışları için çok etmenli sistemler ve işlev çağırma çerçeveleri oluşturun
 
-### 🏗️ **Pratik Uygulama**
-- Yerel model geçişi ve konuşma yönetimi ile sohbet uygulamaları oluşturun.
-- Yerel belge işleme ile RAG (Retrieval-Augmented Generation) sistemleri geliştirin.
-- Uzmanlaşmış yapay zeka modelleri arasında akıllıca seçim yapan model yönlendiriciler oluşturun.
-- Akış, sağlık izleme ve hata işleme ile API çerçeveleri tasarlayın.
+### 🏗️ **Uygulamalı Geliştirme**
+- Yerel model değiştirme ve sohbet yönetimi özelliklerine sahip sohbet uygulamaları oluşturun
+- RAG (Getirim Destekli Üretim) sistemlerini yerel belge işleme özellikleriyle geliştirin
+- Uzmanlaşmış yapay zekâ modelleri arasında akıllıca seçim yapan model yönlendiricileri oluşturun
+- Akış, sistem sağlığı izleme ve hata işleme özelliklerine sahip API çerçeveleri tasarlayın
 
-### 🚀 **Üretim Dağıtımı**
-- Model sürümleme, test ve dağıtım için SLMOps boru hatları oluşturun.
-- Edge AI uygulamaları için güvenlik en iyi uygulamalarını uygulayın.
-- Edge ve bulut işlemeyi dengeleyen ölçeklenebilir mimariler tasarlayın.
-- Üretim Edge AI sistemleri için izleme ve bakım stratejileri oluşturun.
+### 🚀 **Üretim Ortamına Dağıtım**
+- Model sürümleme, test ve dağıtım için SLMOps işlem hatları oluşturun
+- Uç yapay zekâ uygulamaları için güvenlik en iyi uygulamalarını hayata geçirin
+- Uç ve bulut işlemeyi dengeleyen ölçeklenebilir mimariler tasarlayın
+- Üretim ortamındaki uç yapay zekâ sistemleri için izleme ve bakım stratejileri oluşturun
 
 ## Öğrenme Çıktıları
 
 Kursu tamamladığınızda şunları yapabilecek donanıma sahip olacaksınız:
 
-### **Teknik Uzmanlık**
-✅ **Üretime hazır Edge AI çözümleri** Windows, mobil ve gömülü platformlarda dağıtın  
-✅ **Edge kısıtlamaları için yapay zeka modellerini optimize edin** %75 boyut azaltımı ve %85 performans koruma sağlayın  
-✅ **Akıllı ajan sistemleri oluşturun** işlev çağırma ve çoklu model orkestrasyonu ile  
-✅ **Kurumsal uygulamalar için ölçeklenebilir uç-bulut hibrit mimariler tasarlayın**
+### **Teknik Yetkinlik**
+✅ **Üretime hazır Edge AI çözümlerini dağıtın** Windows, mobil ve gömülü platformlarda  
+✅ **Uç kısıtlamaları için model optimizasyonunu değerlendirin**, boyut, gecikme ve görev kalitesi üzerindeki etkileri dâhil
+✅ **Akıllı etmen sistemleri oluşturun** işlev çağırma ve çok modelli düzenleme özellikleriyle  
+✅ **Ölçeklenebilir uç-bulut hibrit mimariler oluşturun** kurumsal uygulamalar için
 
-### **Endüstri Uygulamaları**
-✅ **Tahmine dayalı bakım ve kalite kontrol için üretim çözümleri tasarlayın**  
-✅ **Hasta verilerini gizlilik uyumlu şekilde işleyen sağlık uygulamaları geliştirin**  
-✅ **Gerçek zamanlı karar verme ve güvenlik için otomotiv sistemleri oluşturun**  
-✅ **Trafik, güvenlik ve çevresel izleme için akıllı şehir altyapısı oluşturun**
+### **Sektörel Uygulamalar**
+✅ **Üretim çözümleri tasarlayın** kestirimci bakım ve kalite kontrolü için  
+✅ **Sağlık uygulamaları geliştirin** gizlilik mevzuatına uygun hasta verisi işleme özellikleriyle  
+✅ **Otomotiv sistemleri oluşturun** gerçek zamanlı karar verme ve güvenlik için  
+✅ **Akıllı şehir altyapısı oluşturun** trafik, güvenlik ve çevresel izleme için
 
-### **Kariyer İlerlemesi**
-✅ **EdgeAI Çözümleri Mimarı**: Kapsamlı Edge AI stratejileri tasarlayın  
-✅ **ML Mühendisi (Edge Uzmanlığı)**: Modelleri uç ortamlar için optimize edin ve dağıtın  
-✅ **IoT AI Geliştiricisi**: Yerel işlemle akıllı IoT sistemleri oluşturun  
-✅ **Mobil AI Geliştiricisi**: Yerel çıkarımla AI destekli mobil uygulamalar geliştirin
+### **Kariyer Gelişimi**
+✅ **EdgeAI Çözüm Mimarı**: Kapsamlı uç yapay zekâ stratejileri tasarlayın  
+✅ **Makine Öğrenimi Mühendisi (Uç Uzmanlığı)**: Uç ortamlar için modelleri optimize edin ve dağıtın  
+✅ **IoT Yapay Zekâ Geliştiricisi**: Yerel işleme özelliklerine sahip akıllı IoT sistemleri oluşturun  
+✅ **Mobil Yapay Zekâ Geliştiricisi**: Yerel çıkarım kullanan yapay zekâ destekli mobil uygulamalar geliştirin
 
-## Kurs Mimarisi
+## Kursun Yapısı
 
-Bu kurs **ilerlemeli ustalık yaklaşımını** takip eder:
+Bu kurs, **adım adım yetkinlik geliştirme yaklaşımını**:
 
-### **Faz 1: Temel** (Modüller 01-02)
-Kavramsal anlayış oluşturun ve model ailelerini keşfedin.
+### **1. Aşama: Temeller** (Modüller 01-02)
+Kavramsal anlayışınızı geliştirin ve model ailelerini keşfedin
 
-### **Faz 2: Uygulama** (Modüller 03-04) 
-Dağıtım ve optimizasyon tekniklerinde ustalaşın.
+### **2. Aşama: Uygulama** (Modüller 03-04) 
+Dağıtım ve optimizasyon tekniklerinde ustalaşın
 
-### **Faz 3: Üretim** (Modüller 05-06)
-SLMOps ve gelişmiş ajan çerçevelerini öğrenin.
+### **3. Aşama: Üretim** (Modüller 05-06)
+SLMOps ve gelişmiş etmen çerçevelerini öğrenin
 
-### **Faz 4: Uzmanlık** (Modüller 07-08)
-Platforma özel uygulama ve kapsamlı örnekler.
+### **4. Aşama: Uzmanlaşma** (Modüller 07-08)
+Platforma özgü uygulama ve kapsamlı örnekler
 
 ## Başarı Ölçütleri
 
 İlerlemenizi şu somut çıktılarla takip edin:
 
-- **Portföy Projeleri**: Birden fazla endüstriyi kapsayan 10+ üretime hazır uygulama.
-- **Performans Kriterleri**: Edge cihazlarda <500ms çıkarım süresiyle çalışan modeller.
-- **Dağıtım Hedefleri**: Windows, mobil ve gömülü platformlarda çalışan uygulamalar.
-- **Kurumsal Hazırlık**: İzleme, ölçeklendirme ve güvenlik çerçeveleriyle çözümler.
+- **Portföy Projeleri**: Bir veya daha fazla örnek uygulamayı tamamlayıp belgeleyin
+- **Performans Karşılaştırmaları**: Seçtiğiniz uç cihazda model gecikmesini ve kaynak kullanımını ölçün
+- **Dağıtım Hedefleri**: Windows, mobil ve gömülü platformlarda çalışan uygulamalar
+- **Kurumsal Hazırlık**: İzleme, ölçeklendirme ve güvenlik çerçevelerine sahip çözümler
 
-## Başlarken
+## Başlangıç
 
-AI dağıtım anlayışınızı dönüştürmeye hazır mısınız? Yolculuğunuz **[Modül 01: EdgeAI Temelleri](./Module01/README.md)** ile başlıyor. Burada Edge AI'yi mümkün kılan teknik temelleri keşfedecek ve sektör liderlerinden gerçek dünya vaka çalışmalarını inceleyeceksiniz.
+Yapay zekâ dağıtımına ilişkin anlayışınızı dönüştürmeye hazır mısınız? Yolculuğunuz şu modülle başlıyor: **[Modül 01: EdgeAI Temelleri](./Module01/README.md)**, Burada Edge AI'yi mümkün kılan teknik temelleri keşfedecek ve sektör liderlerinin gerçek dünya vaka incelemelerini ele alacaksınız.
 
 **Sonraki Adım**: [📚 Modül 01 - EdgeAI Temelleri →](./Module01/README.md)
 
 ---
 
-**Yapay zekanın geleceği yerel, anlık ve özel. Edge AI'yi öğrenerek bir sonraki nesil akıllı uygulamaları oluşturun.**
+**Yapay zekânın geleceği yerel, anlık ve gizlidir. Yeni nesil akıllı uygulamalar geliştirmek için Edge AI'de ustalaşın.**
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,21 +1,21 @@
-# Open WebUI + Foundry Local - Integraatio-opas
+# Open WebUI- ja Foundry Local -integrointiopas
 
-Tämä opas näyttää, kuinka yhdistää Open WebUI Microsoft Foundry Localiin, jotta saat ammattimaisen ChatGPT-tyylisen käyttöliittymän, joka hyödyntää paikallisia AI-mallejasi.
+Tässä oppaassa näytetään, miten Open WebUI yhdistetään Microsoft Foundry Local -palveluun, jotta paikallisilla tekoälymalleillasi toimiva käyttöliittymä tarjoaa ammattimaisen, ChatGPT:tä muistuttavan käyttökokemuksen.
 
 ## Yleiskatsaus
 
-Open WebUI tarjoaa modernin ja käyttäjäystävällisen chat-käyttöliittymän, joka voi yhdistyä mihin tahansa OpenAI-yhteensopivaan API:iin. Yhdistämällä sen Foundry Localiin saat:
+Open WebUI tarjoaa modernin ja helppokäyttöisen keskustelukäyttöliittymän, joka voidaan yhdistää mihin tahansa OpenAI-yhteensopivaan APIin. Kun yhdistät sen Foundry Local -palveluun, saat käyttöösi seuraavat ominaisuudet:
 
-- **Ammattimainen käyttöliittymä**: ChatGPT-tyylinen käyttöliittymä modernilla suunnittelulla
-- **Paikallinen yksityisyys**: Kaikki käsittely tapahtuu omalla laitteellasi
-- **Mallien vaihto**: Helppo vaihtaa eri paikallisten mallien välillä
-- **Keskusteluhistoria**: Pysyvä chat-historia ja konteksti
-- **Tiedostojen lataus**: Dokumenttianalyysi ja tiedostojen käsittelyominaisuudet
-- **Mukautetut roolit**: Järjestelmäkehotteiden ja roolien räätälöinti
+- **Ammattimainen käyttöliittymä**: ChatGPT:tä muistuttava, modernisti suunniteltu käyttöliittymä
+- **Paikallinen tietosuoja**: Kaikki käsittely tapahtuu laitteellasi
+- **Mallien vaihtaminen**: Voit helposti vaihtaa eri paikallisten mallien välillä
+- **Keskusteluhistoria**: Pysyvä keskusteluhistoria ja konteksti
+- **Tiedostojen lataaminen**: Asiakirjojen analysointi ja tiedostojen käsittely
+- **Mukautetut persoonat**: Järjestelmäkehotteiden ja roolien mukauttaminen
 
-## Esivaatimukset
+## Edellytykset
 
-### Tarvittava ohjelmisto
+### Tarvittavat ohjelmistot
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,23 +25,23 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### Mallin lataaminen
+### Lataa malli
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## Pikakäyttöönotto (suositeltu)
+## Pika-asennus (Suositus)
 
 ### Vaihe 1: Käynnistä Open WebUI Dockerilla
 
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -73,40 +73,40 @@ docker run -d `
 ### Vaihe 2: Alkuasetukset
 
 1. **Avaa selain**: Siirry osoitteeseen `http://localhost:3000`
-2. **Luo käyttäjätili**: Määritä admin-käyttäjä (ensimmäinen käyttäjästä tulee admin)
-3. **Vahvista yhteys**: Mallien pitäisi näkyä automaattisesti pudotusvalikossa
+2. **Luo tili**: Määritä järjestelmänvalvojan käyttäjä (ensimmäisestä käyttäjästä tulee järjestelmänvalvoja)
+3. **Tarkista yhteys**: Mallien pitäisi ilmestyä avattavaan luetteloon automaattisesti
 
 ### Vaihe 3: Testaa yhteys
 
-1. Valitse mallisi pudotusvalikosta (esim. "phi-4-mini")
-2. Kirjoita testiviesti: "Hei! Voitko esitellä itsesi?"
-3. Näet mallin suorittaman vastausvirran reaaliajassa
+1. Valitse mallisi avattavasta luettelosta (esim. ”qwen3-0.6b”)
+2. Kirjoita testiviesti: ”Hei! Voitko esitellä itsesi?”
+3. Paikallisen mallisi pitäisi vastata suoratoistona
 
-## Edistynyt konfigurointi
+## Lisäasetukset
 
 ### Ympäristömuuttujat
 
-| Muuttuja | Tarkoitus | Oletus | Esimerkki |
-|----------|-----------|--------|-----------|
-| `OPENAI_API_BASE_URL` | Foundry Local -päätepiste | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API-avain (vaaditaan, mutta ei käytetä paikallisesti) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Istunnon salausavain | automaattisesti luotu | `your-secret-key` |
-| `ENABLE_SIGNUP` | Uusien käyttäjien rekisteröinti | `True` | `False` |
+| Muuttuja | Käyttötarkoitus | Oletusarvo | Esimerkki |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Foundry Local -päätepiste | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | API-avain (pakollinen, mutta sitä ei käytetä paikallisesti) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | Istunnon salausavain | luodaan automaattisesti | `your-secret-key` |
+| `ENABLE_SIGNUP` | Salli uusien käyttäjien rekisteröityminen | `True` | `False` |
 
-### Manuaalinen konfigurointi (vaihtoehto)
+### Manuaalinen määritys (Vaihtoehtoinen tapa)
 
-Jos ympäristömuuttujat eivät toimi, konfiguroi manuaalisesti:
+Jos ympäristömuuttujat eivät toimi, määritä asetukset manuaalisesti:
 
-1. **Avaa asetukset**: Klikkaa asetukset (rataskuvake)
-2. **Siirry yhteyksiin**: Asetukset → Yhteydet → OpenAI
+1. **Avaa asetukset**: Valitse Asetukset (rataskuvake)
+2. **Siirry kohtaan Yhteydet**: Asetukset → Yhteydet → OpenAI
 3. **Määritä API-tiedot**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
-   - API Key: `foundry-local-key` (mikä tahansa arvo toimii)
-4. **Tallenna ja testaa**: Klikkaa "Tallenna" ja testaa mallilla
+   - API:n perus-URL: `http://host.docker.internal:<port>/v1`
+   - API-avain: `foundry-local-key` (mikä tahansa arvo käy)
+4. **Tallenna ja testaa**: Valitse ”Tallenna” ja testaa sitten mallilla
 
-### Pysyvä tietojen tallennus
+### Pysyvä tallennustila
 
-Keskustelujen ja asetusten tallentamiseksi:
+Voit säilyttää keskustelut ja asetukset seuraavasti:
 
 ```cmd
 # Windows - Create data directory
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -126,16 +126,16 @@ docker run -d \
 
 ### Yhteysongelmat
 
-**Ongelma**: "Yhteys kielletty" tai mallit eivät lataudu
+**Ongelma**: "Yhteys evätty” tai malleja ei ladata
 
 **Ratkaisut**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,31 +146,31 @@ docker restart open-webui
 
 ### Malli ei näy
 
-**Ongelma**: Open WebUI ei näytä malleja pudotusvalikossa
+**Ongelma**: Open WebUI ei näytä avattavassa luettelossa malleja
 
 **Vianmääritysvaiheet**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
 **Korjaus**: Varmista, että malli on ladattu oikein:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Docker-verkko-ongelmat
+### Docker-verkon ongelmat
 
 **Ongelma**: `host.docker.internal` ei ratkea
 
@@ -181,24 +181,24 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Vaihtoehto**: Etsi koneesi IP-osoite:
+**Vaihtoehtoinen tapa**: Selvitä tietokoneesi IP-osoite:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Suorituskykyongelmat
 
 **Hitaat vastaukset**:
-1. Varmista, että malli käyttää GPU-kiihdytystä: `foundry service ps`
-2. Tarkista järjestelmän resurssit (RAM/GPU-muisti)
-3. Kokeile pienempää mallia testaukseen
+1. Tarkista, että malli käyttää GPU-kiihdytystä: `foundry model ls`
+2. Varmista, että järjestelmän resurssit riittävät (RAM-muisti/GPU-muisti)
+3. Kokeile testauksessa pienempää mallia
 
 **Muistiongelmat**:
 ```cmd
@@ -213,56 +213,56 @@ docker restart open-webui
 
 ### Peruskeskustelu
 
-1. **Valitse malli**: Valitse pudotusvalikosta (näyttää Foundry Local -mallit)
-2. **Kirjoita viesti**: Käytä tekstikenttää alareunassa
-3. **Lähetä**: Paina Enter tai klikkaa Lähetä-painiketta
-4. **Näe vastaus**: Katso reaaliaikainen vastausvirta
+1. **Valitse malli**: Valitse avattavasta luettelosta (näyttää Foundry Local -mallit)
+2. **Kirjoita viesti**: Käytä alareunan tekstikenttää
+3. **Lähetä**: Paina Enter-näppäintä tai valitse Lähetä-painike
+4. **Näytä vastaus**: Näet vastauksen suoratoistona reaaliajassa
 
-### Edistyneet ominaisuudet
+### Lisäominaisuudet
 
-**Tiedoston lataus**:
-1. Klikkaa paperiliitinkuvaketta
-2. Lataa dokumentti (PDF, TXT jne.)
-3. Kysy kysymyksiä sisällöstä
-4. Malli analysoi ja vastaa dokumentin perusteella
+**Tiedoston lataaminen**:
+1. Valitse paperiliitinkuvake
+2. Lataa asiakirja (PDF, TXT jne.)
+3. Esitä sisältöä koskevia kysymyksiä
+4. Malli analysoi asiakirjan ja vastaa sen perusteella
 
 **Mukautetut järjestelmäkehotteet**:
-1. Asetukset → Personointi
-2. Määritä mukautettu järjestelmäkehotus
-3. Luo johdonmukainen AI-persoonallisuus/käyttäytyminen
+1. Asetukset → Mukauttaminen
+2. Määritä mukautettu järjestelmäkehote
+3. Luo tekoälylle johdonmukaisen persoonallisuuden/ja toimintatavan
 
-**Keskustelun hallinta**:
-- **Uusi keskustelu**: Klikkaa "+" aloittaaksesi uuden keskustelun
-- **Keskusteluhistoria**: Pääsy aiempiin keskusteluihin sivupalkista
-- **Vie**: Lataa keskusteluhistoria tekstinä/JSON-muodossa
+**Keskustelujen hallinta**:
+- **Uusi keskustelu**: Aloita uusi keskustelu valitsemalla ”+”
+- **Keskusteluhistoria**: Avaa aiemmat keskustelut sivupalkista
+- **Vie**: Lataa keskusteluhistoria tekstitiedostona/JSON-muodossa
 
 **Mallien vertailu**:
-1. Avaa useita selaimen välilehtiä samaan Open WebUI:hin
-2. Valitse eri mallit jokaisessa välilehdessä
+1. Avaa useita selainvälilehtiä samaan Open WebUI -palveluun
+2. Valitse kussakin välilehdessä eri malli
 3. Vertaa vastauksia samoihin kehotteisiin
 
-### Integraatiomallit
+### Integrointimallit
 
-**Kehitystyön kulku**:
+**Kehitystyönkulku**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## Tuotantokäyttöönotto
 
-### Turvallinen asennus
+### Suojattu määritys
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Monen käyttäjän asennus
+### Usean käyttäjän määritys
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### Seuranta ja lokitus
+### Valvonta ja lokitiedot
 
 ```cmd
 # View real-time logs
@@ -325,28 +325,32 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-### Parannusideat
+### Parannusideoita
 
-1. **Mukautetut mallit**: Lisää omia hienosäädettyjä malleja Foundry Localiin
-2. **API-integraatio**: Yhdistä ulkoisiin API:ihin Open WebUI:n kautta
-3. **Dokumenttien käsittely**: Määritä edistyneet RAG-putket
-4. **Monimodaalisuus**: Konfiguroi visiomallit kuvien analysointiin
+1. **Mukautetut mallit**: Lisää omia hienosäädettyjä malleja Foundry Local -palveluun
+2. **API-integrointi**: Yhdistä ulkoisiin API-rajapintoihin Open WebUI -toimintojen avulla
+3. **Asiakirjojen käsittely**: Määritä edistyneitä RAG-putkia
+4. **Monimodaalisuus**: Määritä näkömalleja kuvien analysointiin
 
-### Skaalausnäkökohdat
+### Skaalaamiseen liittyviä huomioita
 
-- **Kuormantasoitus**: Useita Foundry Local -instansseja käänteisen välityspalvelimen takana
+- **Kuormantasaus**: Useita Foundry Local -instansseja käänteisvälityspalvelimen takana
 - **Mallien reititys**: Eri mallit eri käyttötarkoituksiin
 - **Resurssien hallinta**: GPU-muistin optimointi samanaikaisille käyttäjille
-- **Varmuuskopiointistrategia**: Keskustelutietojen ja konfiguraatioiden säännöllinen varmuuskopiointi
+- **Varmuuskopiointistrategia**: Keskustelutietojen ja määritysten säännöllinen varmuuskopiointi
 
 ## Viitteet
 
-- [Open WebUI Dokumentaatio](https://docs.openwebui.com/)
-- [Open WebUI GitHub Repository](https://github.com/open-webui/open-webui)
-- [Foundry Local Dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Docker Asennusopas](https://docs.docker.com/get-docker/)
+- [Open WebUI -dokumentaatio](https://docs.openwebui.com/)
+- [Open WebUI GitHub -tietovarasto](https://github.com/open-webui/open-webui)
+- [Foundry Local -dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Dockerin asennusopas](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

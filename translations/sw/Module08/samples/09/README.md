@@ -1,12 +1,12 @@
-# Mfumo wa Uratibu wa Wakala Wengi - Foundry Local
+# Mfumo wa Uratibu wa Mawakala Wengi - Foundry Local
 
-Mfumo wa hali ya juu wa wakala wengi unaotumia Microsoft Foundry Local unaoonyesha uratibu wa wakala wenye akili, ugawaji wa kazi maalum, na mifumo ya kutatua matatizo kwa ushirikiano.
+Mfumo wa hali ya juu wa mawakala wengi unaotumia Microsoft Foundry Local, unaoonyesha uratibu mahiri wa mawakala, ugawaji wa kazi maalumu na mifumo shirikishi ya kutatua matatizo.
 
 ## Muhtasari
 
-Mfano huu unaonyesha jinsi ya kujenga mifumo ya wakala wa AI yenye ustadi kwa kutumia Foundry Local, ukitekeleza mifumo rasmi ya Microsoft kwa kuita kazi, uratibu wa wakala, na mtiririko wa kazi wa AI kwa ushirikiano.
+Sampuli hii inaonyesha jinsi ya kujenga mifumo changamano ya mawakala wa AI kwa kutumia Foundry Local, kwa kutekeleza mifumo rasmi ya Microsoft ya kuita vitendaji, kuratibu mawakala na kuboresha mtiririko shirikishi wa kazi za AI.
 
-## Muundo
+## Muundo wa Mfumo
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -33,43 +33,43 @@ Mfano huu unaonyesha jinsi ya kujenga mifumo ya wakala wa AI yenye ustadi kwa ku
 
 ## Vipengele Muhimu
 
-### 🤖 **Uratibu wa Wakala Wenye Akili**
-- Uchambuzi wa kazi kwa njia ya nguvu na uteuzi wa wakala
+### 🤖 **Uratibu Mahiri wa Mawakala**
+- Uchambuzi wa kazi unaobadilika na uteuzi wa mawakala
 - Usambazaji wa mzigo wa kazi kiotomatiki
-- Muunganiko wa matokeo na muhtasari
-- Itifaki za mawasiliano kati ya wakala
+- Ukusanyaji na usanisi wa matokeo
+- Itifaki za mawasiliano kati ya mawakala
 
-### 🔧 **Aina Maalum za Wakala**
-- **Mtaalamu wa Nambari**: Kuprogramu, kusahihisha hitilafu, ukaguzi wa nambari
-- **Mchambuzi wa Takwimu**: Usindikaji wa takwimu, uonyeshaji, maarifa
-- **Msaidizi wa Utafiti**: Kukusanya taarifa, muhtasari
-- **Mtaalamu wa Uandishi**: Uundaji wa maudhui, uhariri, nyaraka
-- **Mtatuzi wa Matatizo**: Ufikiri wa hali ngumu, kufanya maamuzi
+### 🔧 **Aina Maalumu za Mawakala**
+- **Mtaalamu wa Msimbo**: Kuprogramu, utatuzi wa hitilafu na ukaguzi wa msimbo
+- **Mchambuzi wa Data**: Uchakataji wa data, uoneshaji wa data na maarifa
+- **Msaidizi wa Utafiti**: Ukusanyaji wa taarifa na ufupishaji
+- **Mtaalamu wa Uandishi**: Uundaji wa maudhui, uhariri na uwekaji wa nyaraka
+- **Mtatuzi wa Matatizo**: Uchanganuzi changamano na kufanya maamuzi
 
-### ⚡ **Kuita Kazi kwa Hali ya Juu**
-- Mifumo ya Microsoft Foundry Local ya kuita kazi
-- Ufafanuzi wa zana salama kwa aina
+### ⚡ **Utumiaji wa Hali ya Juu wa Kuita Vitendaji**
+- Mifumo ya kuita vitendaji ya Microsoft Foundry Local
+- Ufafanuzi wa zana unaozingatia aina za data
 - Uthibitishaji wa vigezo kiotomatiki
-- Kushughulikia hitilafu na urejeshaji
-- Muunganiko wa zana na muundo
+- Udhibiti na utatuzi wa hitilafu
+- Kuunganisha na kupanga zana kwa mfuatano
 
-### 🎯 **Uelekezaji wa Kazi kwa Akili**
-- Uainishaji wa nia na uchambuzi
-- Ulinganishaji wa uwezo wa wakala
-- Usawazishaji wa mzigo na uboreshaji
-- Kushughulikia hali ya dharura na kurudia
+### 🎯 **Uelekezaji Mahiri wa Kazi**
+- Uainishaji na uchanganuzi wa nia
+- Ulinganifu wa uwezo wa mawakala
+- Usawazishaji na uboreshaji wa mzigo
+- Udhibiti wa njia mbadala na urudufu
 
 ## Mahitaji ya Awali
 
 ### Mahitaji ya Mfumo
-- **Python**: 3.9+ yenye msaada wa asyncio
-- **Kumbukumbu**: 16GB+ inapendekezwa kwa wakala wengi
-- **Hifadhi**: 15GB+ kwa miundo mingi
-- **CPU/GPU**: Kichakataji cha msingi nyingi, GPU inapendekezwa
+- **Python**: 3.11–3.13 yenye uwezo wa kutumia asyncio
+- **Kumbukumbu**: Inapendekezwa 16GB+ kwa mawakala wengi
+- **Hifadhi**: 15GB+ kwa modeli nyingi
+- **CPU/GPU**: Kichakataji chenye viini vingi; GPU inapendekezwa
 
 ### Vitegemezi
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Usanidi wa Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Kuanza Haraka
+## Mwanzo wa Haraka
 
-### 1. Mtiririko wa Kazi wa Wakala Wengi wa Msingi
+### 1. Mtiririko wa Kawaida wa Kazi wa Mawakala Wengi
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Uundaji wa Wakala Maalum
+### 2. Kuunda Wakala Maalumu
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Muunganiko wa Kuita Kazi
+### 3. Muunganisho wa Kuita Vitendaji
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Uchambuzi wa Aina za Wakala
+## Uchambuzi wa Kina wa Aina za Mawakala
 
-### 1. Wakala Mtaalamu wa Nambari
+### 1. Wakala wa Mtaalamu wa Msimbo
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Wakala Msaidizi wa Utafiti
+### 2. Wakala wa Msaidizi wa Utafiti
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Wakala wa Uchambuzi wa Takwimu
+### 3. Wakala wa Uchambuzi wa Data
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Mifumo ya Uratibu
+## Miundo ya Uratibu
 
-### 1. Mtiririko wa Kazi wa Mfululizo
+### 1. Mtiririko wa Kazi wa Mfuatano
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Uteuzi wa Wakala kwa Njia ya Nguvu
+### 3. Uteuzi Mahiri wa Mawakala
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Muunganiko wa Kuita Kazi
+## Muunganisho wa Kuita Vitendaji
 
 ### Mifumo ya Microsoft Foundry Local
 ```python
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Vipengele vya Uratibu wa Hali ya Juu
+## Vipengele vya Hali ya Juu vya Uratibu
 
 ### 1. Usimamizi wa Muktadha
 ```python
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Muhtasari wa Matokeo
+### 2. Usanisi wa Matokeo
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -424,20 +433,20 @@ class QualityController:
 
 ## Uboreshaji wa Utendaji
 
-### 1. Usawazishaji wa Mzigo wa Miundo
+### 1. Usawazishaji wa Mzigo wa Modeli
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Kuhifadhi na Kumbukumbu
+### 2. Akiba na Kumbukumbu
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Mifano ya Matumizi
 
-### Mfano 1: Mtiririko wa Kazi wa Maendeleo ya Programu
+### Mfano wa 1: Mtiririko wa Kazi wa Utengenezaji wa Programu
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Mfano 2: Utafiti na Uchambuzi
+### Mfano wa 2: Utafiti na Uchambuzi
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Mfano 3: Kikao cha Kutatua Matatizo
+### Mfano wa 3: Kipindi cha Kutatua Matatizo
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Ufuatiliaji na Uchambuzi
+## Ufuatiliaji na Takwimu za Uchanganuzi
 
 ### Ufuatiliaji wa Utendaji
 ```python
@@ -624,38 +633,38 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Matokeo ya Kujifunza
 
-Baada ya kukamilisha mfano huu, utaelewa:
+Baada ya kukamilisha sampuli hii, utaelewa:
 
-1. **Muundo wa Mfumo wa Wakala Wengi**
-   - Mifumo ya uratibu wa wakala
+1. **Muundo wa Mfumo wa Mawakala Wengi**
+   - Miundo ya uratibu wa mawakala
    - Mikakati ya usambazaji wa kazi
-   - Mbinu za muhtasari wa matokeo
-   - Usimamizi wa muktadha kati ya wakala
+   - Mbinu za usanisi wa matokeo
+   - Usimamizi wa muktadha katika mawakala wote
 
-2. **Muunganiko wa Microsoft Foundry Local**
-   - Utekelezaji wa kuita kazi
-   - Mifumo ya muunganiko wa zana
-   - Uratibu wa miundo mingi
+2. **Muunganisho wa Microsoft Foundry Local**
+   - Utekelezaji wa kuita vitendaji
+   - Miundo ya muunganisho wa zana
+   - Uratibu wa modeli nyingi
    - Uboreshaji wa utendaji
 
-3. **Uratibu wa AI wa Hali ya Juu**
-   - Ubunifu na utekelezaji wa mtiririko wa kazi
-   - Mifumo ya uhakikisho wa ubora
-   - Kushughulikia hitilafu na urejeshaji
-   - Mazingatio ya upanuzi
+3. **Uratibu wa Hali ya Juu wa AI**
+   - Usanifu na utekelezaji wa mtiririko wa kazi
+   - Mbinu za uhakikisho wa ubora
+   - Udhibiti na utatuzi wa hitilafu
+   - Mambo ya kuzingatia kuhusu uwezo wa kupanuka
 
-4. **Ubunifu wa Mfumo wa Uzalishaji**
-   - Ufuatiliaji na uchambuzi
+4. **Usanifu wa Mfumo wa Matumizi Halisi**
+   - Ufuatiliaji na takwimu za uchanganuzi
    - Usimamizi wa usanidi
-   - Mazoea bora ya usalama
+   - Mbinu bora za usalama
    - Urekebishaji wa utendaji
 
-## Hatua Zifuatazo
+## Hatua Zinazofuata
 
-- **Mfano 10**: Foundry Local kama Muunganiko wa Zana
-- **Mada za Hali ya Juu**: Uundaji wa wakala maalum
-- **Upanuzi**: Mifumo ya wakala iliyosambazwa
-- **Muunganiko**: Muunganiko wa mtiririko wa kazi wa biashara
+- **Sampuli ya 10**: Foundry Local kama Muunganisho wa Zana
+- **Mada za Hali ya Juu**: Utengenezaji wa mawakala maalumu
+- **Upanuzi**: Mifumo ya mawakala iliyosambazwa
+- **Muunganisho**: Muunganisho wa mtiririko wa kazi wa biashara
 
 ## Kuchangia
 
@@ -663,7 +672,11 @@ Tazama miongozo ya hazina kuu kwa maelekezo ya kuchangia.
 
 ## Leseni
 
-Mfano huu unafuata leseni sawa na mradi wa Microsoft Foundry Local.
+Sampuli hii inatumia leseni sawa na mradi wa Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

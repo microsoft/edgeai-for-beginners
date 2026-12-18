@@ -2,21 +2,21 @@
 
 ## Abstract
 
-Design and manage multi-role AI agents using Foundry Local’s low-latency, privacy-focused runtime. You’ll define agent roles, memory strategies, tool invocation patterns, and execution workflows. This session introduces scaffolding patterns that can be extended with Chainlit or LangGraph. The starter project builds on the existing agent architecture sample to include memory persistence and evaluation hooks.
+Design and orchestrate multi-role AI agents leveraging Foundry Local’s low-latency, privacy-preserving runtime. You’ll define agent roles, memory strategies, tool invocation patterns, and execution graphs. The session introduces scaffolding patterns you can extend with Chainlit or LangGraph. Starter project extends the existing agent architecture sample to add memory persistence + evaluation hooks.
 
 ## Learning Objectives
 
-- **Define Roles**: System prompts and capability boundaries
-- **Implement Memory**: Short-term (conversation), long-term (vector/file), ephemeral scratchpads
+- **Define Roles**: System prompts & capability boundaries
+- **Implement Memory**: Short-term (conversation), long-term (vector / file), ephemeral scratchpads
 - **Scaffold Workflows**: Sequential, branching, and parallel agent steps
-- **Integrate Tools**: Lightweight function tool invocation pattern
-- **Evaluate**: Basic trace and rubric-driven outcome scoring
+- **Integrate Tools**: Lightweight function tool calling pattern
+- **Evaluate**: Basic trace + rubric-driven outcome scoring
 
 ## Prerequisites
 
-- Completion of Sessions 1–4
+- Sessions 1–4 completed
 - Python with `foundry-local-sdk`, `openai`, optional `chainlit`
-- Local models running (minimum `phi-4-mini`)
+- Local models running (at least `qwen3-0.6b`)
 
 ### Cross-Platform Environment Snippet
 
@@ -25,7 +25,7 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,14 +33,13 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 If running agents from macOS against a remote Windows host service:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Flow (30 min)
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,13 +111,11 @@ if __name__ == "__main__":
     demo()
 ```
 
-
 ### 2. CLI Scaffolding Pattern (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
-
 
 ### 3. Add Tool Invocation (7 min)
 
@@ -141,7 +138,7 @@ TOOLS = {
 }
 ```
 
-Modify `agents_core.py` to enable simple tool syntax: users write `#tool:get_time`, and the agent incorporates tool output into the context before generating responses.
+Modify `agents_core.py` to allow simple tool syntax: user writes `#tool:get_time` and agent expands tool output into context before generation.
 
 ### 4. Orchestrated Workflow (6 min)
 
@@ -152,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,32 +172,31 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
 ### 5. Starter Project: Extend `05-agent-architecture` (7 min)
 
 Add:
-1. Persistent memory layer (e.g., appending conversations to JSON lines)
-2. Simple evaluation rubric: placeholders for factuality, clarity, and style
-3. Optional Chainlit front-end (two tabs: conversation and traces)
-4. Optional LangGraph-style state machine (if adding dependency) for branching decisions
+1. Persistent memory layer (e.g., JSON lines append of conversations)
+2. Simple evaluation rubric: factuality / clarity / style placeholders
+3. Optional Chainlit front-end (two tabs: conversation & traces)
+4. Optional LangGraph style state machine (if adding dependency) for branching decisions
 
 ## Validation Checklist
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Expect structured pipeline output with tool injection notes.
+Expect structured pipeline output with tool injection note.
 
 ## Memory Strategies Overview
 
-| Layer       | Purpose              | Example               |
-|-------------|----------------------|-----------------------|
-| Short-term  | Dialogue continuity  | Last N messages       |
-| Episodic    | Session recall       | JSON per session      |
-| Semantic    | Long-term retrieval  | Vector store of summaries |
-| Scratchpad  | Reasoning steps      | Inline chain-of-thought (private) |
+| Layer | Purpose | Example |
+|-------|---------|---------|
+| Short-term | Dialogue continuity | Last N messages |
+| Episodic | Session recall | JSON per session |
+| Semantic | Long-term retrieval | Vector store of summaries |
+| Scratchpad | Reasoning steps | Inline chain-of-thought (private) |
 
 ## Evaluation Hooks (Conceptual)
 
@@ -214,14 +210,13 @@ evaluation = {
 }
 ```
 
-
 ## Troubleshooting
 
-| Issue              | Cause                  | Resolution                     |
-|--------------------|------------------------|---------------------------------|
-| Repetitive answers | Context window too large/small | Adjust memory window parameter |
-| Tool not invoked   | Incorrect syntax       | Use `#tool:tool_name` format   |
-| Slow orchestration | Multiple cold models   | Pre-run warmup prompts         |
+| Issue | Cause | Resolution |
+|-------|------|------------|
+| Repetitive answers | Context window too large/small | Tune memory window parameter |
+| Tool not invoked | Wrong syntax | Use `#tool:tool_name` format |
+| Slow orchestration | Multiple cold models | Pre-run warmup prompts |
 
 ## References
 
@@ -236,27 +231,23 @@ evaluation = {
 
 ## Sample Scenario & Workshop Mapping
 
-| Workshop Script                                      | Scenario                                           | Objective                                      | Example Prompt                                |
-|-----------------------------------------------------|---------------------------------------------------|-----------------------------------------------|-----------------------------------------------|
+| Workshop Script | Scenario | Objective | Example Prompt |
+|-----------------|----------|-----------|----------------|
 | `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Knowledge research bot producing executive-friendly summaries | Two-agent pipeline (research → editorial polish) with optional distinct models | Explain why edge inference matters for compliance. |
-| (Extended) `tools.py` concept                       | Add time & token estimation tools                 | Demonstrate lightweight tool invocation pattern | #tool:get_time                                |
+| (Extended) `tools.py` concept | Add time & token estimation tools | Demonstrate lightweight tool invocation pattern | #tool:get_time |
 
 ### Scenario Narrative
-
-The compliance documentation team needs quick internal briefs sourced from local knowledge without sending drafts to cloud services. A researcher agent gathers concise factual points; an editor agent rewrites them for executive clarity. Distinct model aliases can be assigned to optimize latency (fast SLM) versus stylistic refinement (larger model only when necessary).
+The compliance documentation team needs fast internal briefs sourced from local knowledge without sending drafts to cloud services. A researcher agent gathers concise factual bullets; an editor agent rewrites for executive clarity. Distinct model aliases can be assigned to optimize latency (fast SLM) vs stylistic refinement (larger model only when needed).
 
 ### Example Multi-Model Environment
-
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
 ### Trace Structure (Optional)
-
 ```json
 {
     "step": 1,
@@ -264,7 +255,7 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
@@ -272,18 +263,18 @@ Persist each step to a JSONL file for later rubric scoring.
 
 ### Optional Enhancements
 
-| Theme              | Enhancement                  | Benefit                     | Implementation Sketch       |
-|--------------------|-----------------------------|----------------------------|-----------------------------|
-| Multi-Model Roles  | Distinct models per agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specialization & speed      | Select alias env vars, call `chat_once` with per-role alias |
-| Structured Traces  | JSON trace of each act(tool,input,latency,tokens) | Debug & evaluation          | Append dict to a list; write `.jsonl` at end |
-| Memory Persistence | Reloadable dialog context   | Session continuity          | Dump `Agent.memory` to `sessions/<ts>.json` |
-| Tool Registry      | Dynamic tool discovery      | Extensibility               | Maintain `TOOLS` dict & introspect names/descriptions |
-| Retry & Backoff    | Robust long chains          | Reduce transient failures   | Wrap `act` with try/except + exponential backoff |
-| Rubric Scoring     | Automated qualitative labels | Track improvements          | Secondary pass prompting model: "Rate clarity 1-5" |
-| Vector Memory      | Semantic recall             | Rich long-term context      | Embed summaries, retrieve top-k into system message |
-| Streaming Replies  | Faster perceived response   | UX improvement              | Use streaming once available and flush partial tokens |
-| Deterministic Tests| Regression control          | Stable CI                   | Run with `temperature=0`, fixed prompt seeds |
-| Parallel Branching | Faster exploration          | Throughput                  | Use `concurrent.futures` for independent agent steps |
+| Theme | Enhancement | Benefit | Implementation Sketch |
+|-------|------------|---------|-----------------------|
+| Multi-Model Roles | Distinct models per agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specialization & speed | Select alias env vars, call `chat_once` with per-role alias |
+| Structured Traces | JSON trace of each act(tool,input,latency,tokens) | Debug & evaluation | Append dict to a list; write `.jsonl` at end |
+| Memory Persistence | Reloadable dialog context | Session continuity | Dump `Agent.memory` to `sessions/<ts>.json` |
+| Tool Registry | Dynamic tool discovery | Extensibility | Maintain `TOOLS` dict & instrospect names/desc |
+| Retry & Backoff | Robust long chains | Reduce transient failures | Wrap `act` with try/except + exponential backoff |
+| Rubric Scoring | Automated qualitative labels | Track improvements | Secondary pass prompting model: "Rate clarity 1-5" |
+| Vector Memory | Semantic recall | Rich long-term context | Embed summaries, retrieve top-k into system message |
+| Streaming Replies | Faster perceived response | UX improvement | Use streaming once available and flush partial tokens |
+| Deterministic Tests | Regression control | Stable CI | Run with `temperature=0`, fixed prompt seeds |
+| Parallel Branching | Faster exploration | Throughput | Use `concurrent.futures` for independent agent steps |
 
 #### Trace Record Example
 
@@ -297,7 +288,6 @@ trace.append({
 })
 ```
 
-
 #### Simple Evaluation Prompt
 
 ```python
@@ -309,5 +299,7 @@ Persist (`answer`, `rating`) pairs to build a historical quality graph.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-# Sample 04: កម្មវិធី Chat សម្រាប់ផលិតកម្មជាមួយ Chainlit
+# គំរូ 04៖ កម្មវិធីជជែកផលិតកម្មជាមួយ Chainlit
 
-ឧទាហរណ៍ទំហំពិពេញដែលបង្ហាញពីវិធីផ្សេងៗក្នុងការកសាងកម្មវិធីជជែកដែលត្រៀមសម្រាប់ផលិតកម្មដោយប្រើ Microsoft Foundry Local, មានផ្ទាំងបណ្តាញទំនើប, ចម្លើយបន្ត (streaming), និងបច្ចេកវិទ្យារុករកទំនärkពេលនេះ។
+គំរូដ៏ទូលំទូលាយដែលបង្ហាញវិធីសាស្ត្រជាច្រើនសម្រាប់បង្កើតកម្មវិធីជជែកដែលរួចរាល់សម្រាប់ការដាក់ឱ្យប្រើប្រាស់ក្នុងផលិតកម្ម ដោយប្រើ Microsoft Foundry Local និងមានចំណុចប្រទាក់បណ្ដាញទំនើប ការឆ្លើយតបជាបន្តបន្ទាប់ និងបច្ចេកវិទ្យាកម្មវិធីរុករកទំនើបបំផុត។
 
-## What's Included
+## អ្វីដែលរួមបញ្ចូល
 
-- **🚀 Chainlit Chat App** (`app.py`): កម្មវិធីជជែកសម្រាប់ផលិតកម្មដែលមានចលនា streaming
-- **🌐 WebGPU Demo** (`webgpu-demo/`): ការបញ្ជាផ្ទាល់ AI ក្នុងកម្មវិធីរុករកជាមួយ присហារដ៏លឿន
-- **🎨 Open WebUI Integration** (`open-webui-guide.md`): ផ្ទាំងមុខងារដូច ChatGPT សម្រាប់ការប្រើប្រាស់វិជ្ជាជីវៈ
-- **📚 Educational Notebook** (`chainlit_app.ipynb`): សម្ភារៈសិក្សាអន្តរកម្ម
+- **🚀 កម្មវិធីជជែក Chainlit** (`app.py`)៖ កម្មវិធីជជែករួចរាល់សម្រាប់ផលិតកម្មដែលមានការឆ្លើយតបជាបន្តបន្ទាប់
+- **🌐 ការបង្ហាញ WebGPU** (`webgpu-demo/`)៖ ការសន្និដ្ឋាន AI តាមកម្មវិធីរុករកដោយមានការបង្កើនល្បឿនផ្នែករឹង
+- **🎨 ការរួមបញ្ចូល Open WebUI** (`open-webui-guide.md`)៖ ចំណុចប្រទាក់វិជ្ជាជីវៈស្រដៀង ChatGPT
+- **📚 សៀវភៅកត់ត្រាសិក្សា** (`chainlit_app.ipynb`)៖ សម្ភារៈសិក្សាអន្តរកម្ម
 
-## Quick Start
+## ចាប់ផ្ដើមរហ័ស
 
-### 1. Chainlit Chat Application
+### 1. កម្មវិធីជជែក Chainlit
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-បើកនៅ: `http://localhost:8080`
+បើកនៅ៖ `http://localhost:8080`
 
-### 2. WebGPU Browser Demo
+### 2. ការបង្ហាញ WebGPU តាមកម្មវិធីរុករក
 
 ```cmd
 # Navigate to WebGPU demo
@@ -36,52 +36,53 @@ cd Module08\samples\04\webgpu-demo
 python -m http.server 5173
 ```
 
-បើកនៅ: `http://localhost:5173`
+បើកនៅ៖ `http://localhost:5173`
 
-### 3. Open WebUI Setup
+### 3. ការរៀបចំ Open WebUI
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-បើកនៅ: `http://localhost:3000`
+បើកនៅ៖ `http://localhost:3000`
 
-## Architecture Patterns
+## លំនាំស្ថាបត្យកម្ម
 
-### Local vs Cloud Decision Matrix
+### តារាងសម្រេចចិត្តរវាងក្នុងម៉ាស៊ីន និងលើពពក
 
-| Scenario | Recommendation | Reason |
+| ស្ថានភាព | អនុសាសន៍ | មូលហេតុ |
 |----------|----------------|--------|
-| **Privacy-Sensitive Data** | 🏠 Local (Foundry) | ទិន្នន័យមិនដែលចាកចេញពីឧបករណ៍ |
-| **Complex Reasoning** | ☁️ Cloud (Azure OpenAI) | ចូលដំណើរការម៉ូឌែលទំហំធំជាង |
-| **Real-time Chat** | 🏠 Local (Foundry) | ពេលយឺតទាប, ចម្លើយលឿនជាង |
-| **Document Analysis** | 🔄 Hybrid | នៅលើកន្លែងសម្រាប់ការទាញទិន្នន័យ, cloud សម្រាប់វិភាគ |
-| **Code Generation** | 🏠 Local (Foundry) | ភាពឯកជន + ម៉ូឌែលឯកជនជាពិសេស |
-| **Research Tasks** | ☁️ Cloud (Azure OpenAI) | តម្រូវប្រភពចំណេះទូលំទូលាយ |
+| **ទិន្នន័យដែលត្រូវការភាពឯកជន** | 🏠 ក្នុងម៉ាស៊ីន (Foundry) | ទិន្នន័យមិនចាកចេញពីឧបករណ៍ឡើយ |
+| **ការវែកញែកស្មុគស្មាញ** | ☁️ លើពពក (Azure OpenAI) | អាចប្រើម៉ូដែលធំជាងបាន |
+| **ការជជែកតាមពេលវេលាជាក់ស្ដែង** | 🏠 ក្នុងម៉ាស៊ីន (Foundry) | ភាពយឺតយ៉ាវទាប និងការឆ្លើយតបលឿនជាង |
+| **ការវិភាគឯកសារ** | 🔄 កូនកាត់ | ប្រើក្នុងម៉ាស៊ីនសម្រាប់ស្រង់ព័ត៌មាន និងលើពពកសម្រាប់វិភាគ |
+| **ការបង្កើតកូដ** | 🏠 ក្នុងម៉ាស៊ីន (Foundry) | ភាពឯកជន + ម៉ូដែលឯកទេស |
+| **កិច្ចការស្រាវជ្រាវ** | ☁️ លើពពក (Azure OpenAI) | ត្រូវការឃ្លាំងចំណេះដឹងទូលំទូលាយ |
 
-### Technology Comparison
+### ការប្រៀបធៀបបច្ចេកវិទ្យា
 
-| Technology | Use Case | Pros | Cons |
+| បច្ចេកវិទ្យា | ករណីប្រើប្រាស់ | គុណសម្បត្តិ | គុណវិបត្តិ |
 |------------|----------|------|------|
-| **Chainlit** | Python developers, rapid prototyping | កំណត់បានងាយ, គាំទ្រការបន្ត (streaming) | គ្រាន់តែ Python |
-| **WebGPU** | Maximum privacy, offline scenarios | ជាមូលដ្ឋានក្នុងរុករក, មិនចាំបាច់ម៉ាស៊ីនមេ | ទំហំម៉ូឌែលមានកំណូត |
-| **Open WebUI** | Production deployment, teams | ផ្ទាំង UI វិជ្ជាជីវៈ, គ្រប់គ្រងអ្នកប្រើ | តម្រូវ Docker |
+| **Chainlit** | អ្នកអភិវឌ្ឍ Python ការបង្កើតគំរូដើមរហ័ស | ងាយស្រួលរៀបចំ គាំទ្រការបញ្ជូនជាបន្តបន្ទាប់ | ប្រើតែ Python ប៉ុណ្ណោះ |
+| **WebGPU** | ភាពឯកជនអតិបរមា និងស្ថានភាពក្រៅបណ្ដាញ | ដំណើរការដោយផ្ទាល់ក្នុងកម្មវិធីរុករក មិនត្រូវការម៉ាស៊ីនមេ | ទំហំម៉ូដែលមានកម្រិត |
+| **Open WebUI** | ការដាក់ឱ្យប្រើប្រាស់ក្នុងផលិតកម្ម ក្រុមការងារ | ចំណុចប្រទាក់វិជ្ជាជីវៈ ការគ្រប់គ្រងអ្នកប្រើប្រាស់ | ត្រូវការ Docker |
 
-## Prerequisites
+## តម្រូវការជាមុន
 
-- **Foundry Local**: ត្រូវបានដំឡើង និងកំពុងដំណើរការ ([ទាញយក](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ ជាមួយ virtual environment
-- **Model**: តិចទៅតាមមួយបានផ្ទុក (`foundry model run phi-4-mini`)
-- **Browser**: Chrome/Edge ដែលគាំទ្រ WebGPU សម្រាប់ការបង្ហាញ
+- **Foundry Local**: បានដំឡើង និងកំពុងដំណើរការ ([ទាញយក](https://aka.ms/foundry-local-installer))
+- **Python**: 3.11 ដល់ 3.13 ជាមួយបរិស្ថាននិម្មិត
+- **Chainlit**: 2.12.0 ដំឡើងពី `Module08/requirements.txt`
+- **ម៉ូដែល**: ម៉ូដែលក្នុងម៉ាស៊ីនដែលឆបគ្នា ដូចជា `qwen3-0.6b`
+- **កម្មវិធីរុករក**: Chrome/Edge ដែលគាំទ្រ WebGPU សម្រាប់ការបង្ហាញ
 - **Docker**: សម្រាប់ Open WebUI (ជាជម្រើស)
 
-## Installation & Setup
+## ការដំឡើង និងការរៀបចំ
 
-### 1. Python Environment Setup
+### 1. ការរៀបចំបរិស្ថាន Python
 
 ```cmd
 # Navigate to Module08 directory
@@ -95,34 +96,34 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Foundry Local Setup
+### 2. ការរៀបចំ Foundry Local
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
-## Sample Applications
+## កម្មវិធីគំរូ
 
-### Chainlit Chat Application
+### កម្មវិធីជជែក Chainlit
 
 **លក្ខណៈពិសេស:**
-- 🚀 **ការបន្តពេលពិត**: តួអក្សរបង្ហាញជាពេលកើតមាន
-- 🛡️ **ការគ្រប់គ្រងកំហុសរឹងមាំ**: ការធ្លាក់ចុះយ៉ាងរលូន និងការស្ដារឡើងវិញ
-- 🎨 **UI ទំនើប**: ផ្ទាំងជជែកវិជ្ជាជីវៈដែលរួចរាល់
-- 🔧 **ការកំណត់បត់បែន**: អថេរបរិយាកាស និងការរកឃើញដោយស្វ័យប្រវត្តិ
-- 📱 **រចនាឆ្លើយតប**: ធ្វើការលើកុំព្យូទ័រ និងឧបករណ៍កាន់ដៃ
+- 🚀 **ការបញ្ជូនជាបន្តបន្ទាប់តាមពេលវេលាជាក់ស្ដែង**: ថូខឹនបង្ហាញនៅពេលកំពុងបង្កើត
+- 🛡️ **ការដោះស្រាយកំហុសប្រកបដោយភាពរឹងមាំ**: ការបន្តដំណើរការ និងស្ដារឡើងវិញដោយរលូន
+- 🎨 **ចំណុចប្រទាក់ទំនើប**: មានចំណុចប្រទាក់ជជែកវិជ្ជាជីវៈស្រាប់
+- 🔧 **ការកំណត់រចនាសម្ព័ន្ធបត់បែន**: អថេរបរិស្ថាន និងការរកឃើញដោយស្វ័យប្រវត្តិ
+- 📱 **រចនាសម្របតាមអេក្រង់**: ដំណើរការលើឧបករណ៍កុំព្យូទ័រ និងទូរសព្ទ
 
-**ចាប់ផ្តើមរហ័ស:**
+**ចាប់ផ្ដើមរហ័ស:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,71 +133,71 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU Browser Demo
+### ការបង្ហាញ WebGPU តាមកម្មវិធីរុករក
 
 **លក្ខណៈពិសេស:**
-- 🌐 **AI បន្ទាត់ក្នុងរុករក**: មិនចាំបាច់ម៉ាស៊ីនមេ, រត់ទាំងមូលក្នុងកម្មវិធីរុករក
-- ⚡ **ជំរុញដោយ WebGPU**: ជំរុញដោយឧបករណ៍ពេលមាន
-- 🔒 **ភាពឯកជនខ្ពស់បំផុត**: ទិន្នន័យមិនដែលចាកចេញពីឧបករណ៍របស់អ្នក
-- 🎯 **មិនចាំបាច់ដំឡើង**: ធ្វើការនៅលើរុករកដែលស្គាល់
-- 🔄 **វិលត្រឡប់យ៉ាងរលូន**: វិលទៅ CPU បើ WebGPU មិនមាន
+- 🌐 **AI ដំណើរការដោយផ្ទាល់ក្នុងកម្មវិធីរុករក**: មិនត្រូវការម៉ាស៊ីនមេ ដំណើរការទាំងស្រុងក្នុងកម្មវិធីរុករក
+- ⚡ **ការបង្កើនល្បឿន WebGPU**: ការបង្កើនល្បឿនផ្នែករឹងនៅពេលមាន
+- 🔒 **ភាពឯកជនអតិបរមា**: គ្មានទិន្នន័យណាមួយចាកចេញពីឧបករណ៍របស់អ្នកឡើយ
+- 🎯 **មិនចាំបាច់ដំឡើង**: ដំណើរការក្នុងកម្មវិធីរុករកដែលឆបគ្នាណាមួយ
+- 🔄 **ការប្ដូរទៅជម្រើសផ្សេងដោយរលូន**: ប្ដូរទៅប្រើ CPU ប្រសិនបើ WebGPU មិនមាន
 
-**កំពុងរត់:**
+**កំពុងដំណើរការ:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Open WebUI Integration
+### ការរួមបញ្ចូល Open WebUI
 
 **លក្ខណៈពិសេស:**
-- 🎨 **ផ្ទាំងដូច ChatGPT**: UI វិជ្ជាជីវៈ និងស្របចិត្ត
-- 👥 **គាំទ្រប្រើប្រាស់ច្រើនជន**: គណនីអ្នកប្រើ និងប្រវត្តិការជជែក
-- 📁 **ដំណោះស្រាយឯកសារ**: ផ្ទុកឡើង និងវិភាគឯកសារ
-- 🔄 **ប្តូរម៉ូឌែលបានងាយ**: ប្តូរវាងម៉ូឌែលផ្សេងៗបានយ៉ាងងាយ
-- 🐳 **ដាក់នៅលើ Docker**: កំណត់ container សម្រាប់ផលិតកម្ម
+- 🎨 **ចំណុចប្រទាក់ស្រដៀង ChatGPT**: ចំណុចប្រទាក់វិជ្ជាជីវៈ និងធ្លាប់ស្គាល់
+- 👥 **គាំទ្រអ្នកប្រើច្រើននាក់**: គណនីអ្នកប្រើ និងប្រវត្តិសន្ទនា
+- 📁 **ដំណើរការឯកសារ**: ផ្ទុកឡើង និងវិភាគឯកសារ
+- 🔄 **ប្ដូរម៉ូដែល**: ងាយស្រួលប្ដូររវាងម៉ូដែលផ្សេងៗ
+- 🐳 **ការដាក់ឱ្យប្រើប្រាស់ Docker**: ការរៀបចំជាកុងតឺន័រដែលរួចរាល់សម្រាប់ផលិតកម្ម
 
-**ការកំណត់រហ័ស:**
+**ការរៀបចំរហ័ស:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Configuration Reference
+## ឯកសារយោងការកំណត់រចនាសម្ព័ន្ធ
 
-### Environment Variables
+### អថេរបរិស្ថាន
 
-| Variable | Description | Default | Example |
+| អថេរ | ការពិពណ៌នា | លំនាំដើម | ឧទាហរណ៍ |
 |----------|-------------|---------|----------|
-| `MODEL` | ឈ្មោះម៉ូឌែលដែលប្រើ | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | ចំណុចចូល Foundry Local | Auto-detected | `http://localhost:51211` |
-| `API_KEY` | កូនសោ API (ច្រើនជាឧបករណ៍សម្រាប់លើកន្លែង) | `""` | `your-api-key` |
+| `MODEL` | ឈ្មោះហៅក្រៅម៉ូដែលដែលត្រូវប្រើ | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | ចំណុចបញ្ចប់ Foundry Local | រកឃើញដោយស្វ័យប្រវត្តិ | `http://localhost:<port>` |
+| `API_KEY` | សោ API (ជាជម្រើសសម្រាប់ការប្រើក្នុងម៉ាស៊ីន) | `""` | `your-api-key` |
 
-## Troubleshooting
+## ការដោះស្រាយបញ្ហា
 
-### Common Issues
+### បញ្ហាទូទៅ
 
-**Chainlit Application:**
+**កម្មវិធី Chainlit:**
 
-1. **Service not available:**
+1. **សេវាកម្មមិនអាចប្រើបាន:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Port conflicts:**
+2. **ការប៉ះទង្គិចច្រក:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Python environment issues:**
+3. **បញ្ហាបរិស្ថាន Python:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -215,22 +216,22 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**WebGPU Demo:**
+**ការបង្ហាញ WebGPU:**
 
-1. **WebGPU not supported:**
-   - អាប់ដេតទៅ Chrome/Edge 113+
-   - បើក WebGPU: `chrome://flags/#enable-unsafe-webgpu`
-   - ពិនិត្យស្ថានភាព GPU: `chrome://gpu`
-   - ការបង្ហាញនឹងវិលទៅ CPU ដោយស្វ័យប្រវត្តិ
+1. **មិនគាំទ្រ WebGPU:**
+   - ធ្វើបច្ចុប្បន្នភាពទៅ Chrome/Edge 113+
+   - បើក WebGPU៖ `chrome://flags/#enable-unsafe-webgpu`
+   - ពិនិត្យស្ថានភាព GPU៖ `chrome://gpu`
+   - ការបង្ហាញនឹងប្ដូរទៅប្រើ CPU ដោយស្វ័យប្រវត្តិ
 
-2. **Model loading errors:**
-   - ប្រាកដថាមានការតភ្ជាប់អ៊ីនធឺណេតសម្រាប់ទាញម៉ូឌែល
-   - ពិនិត្យ console រុករកសម្រាប់កំហុស CORS
+2. **កំហុសពេលផ្ទុកម៉ូដែល:**
+   - ត្រូវប្រាកដថាមានការតភ្ជាប់អ៊ីនធឺណិតសម្រាប់ទាញយកម៉ូដែល
+   - ពិនិត្យកុងសូលកម្មវិធីរុករករកកំហុស CORS
    - ផ្ទៀងផ្ទាត់ថាអ្នកកំពុងបម្រើតាម HTTP (មិនមែន file://)
 
 **Open WebUI:**
 
-1. **Connection refused:**
+1. **ការតភ្ជាប់ត្រូវបានបដិសេធ:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -242,23 +243,23 @@ docker run -d --name open-webui -p 3000:8080 \
    docker logs open-webui
    ```
 
-2. **Models not appearing:**
+2. **មិនបង្ហាញម៉ូដែល:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Validation Checklist
+### បញ្ជីត្រួតពិនិត្យការផ្ទៀងផ្ទាត់
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,97 +272,97 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Advanced Usage
+## ការប្រើប្រាស់កម្រិតខ្ពស់
 
-### Performance Optimization
+### ការបង្កើនប្រសិទ្ធភាពដំណើរការ
 
 **Chainlit:**
-- ប្រើការបន្ត (streaming) សម្រាប់អានគិតថាដំណើរការលឿនឡើង
-- អនុវត្ត connection pooling សម្រាប់ concurrency ខ្ពស់
-- ស្កេរការ cache ចម្លើយម៉ូឌែលសម្រាប់សំណើដែលធម្មតា
-- ត្រួតពិនិត្យការប្រើ memory ជាមួយប្រវត្តិជជែកធំៗ
+- ប្រើការបញ្ជូនជាបន្តបន្ទាប់ ដើម្បីឱ្យអ្នកប្រើមានអារម្មណ៍ថាដំណើរការលឿនជាង
+- អនុវត្តការប្រើប្រាស់បណ្ដុំការតភ្ជាប់សម្រាប់ការប្រើប្រាស់ដំណាលគ្នាច្រើន
+- ដាក់ចម្លើយម៉ូដែលក្នុងឃ្លាំងសម្ងាត់សម្រាប់សំណួរដែលសួរដដែលៗ
+- តាមដានការប្រើប្រាស់អង្គចងចាំ នៅពេលប្រវត្តិសន្ទនាមានទំហំធំ
 
 **WebGPU:**
-- ប្រើ WebGPU សម្រាប់ភាពឯកជន និងល្បឿនអតិបរមា
-- អនុវត្ត quantization សម្រាប់ម៉ូឌែលតូច
-- ប្រើ Web Workers សម្រាប់ដំណើរការផ្ទៃខាងក្រោយ
-- Cache ម៉ូឌែលដែលបានសម្រួលក្នុង storage រុករក
+- ប្រើ WebGPU ដើម្បីទទួលបានភាពឯកជន និងល្បឿនអតិបរមា
+- អនុវត្តការបង្រួមបរិមាណម៉ូដែល ដើម្បីឱ្យម៉ូដែលមានទំហំតូចជាង
+- ប្រើ Web Workers សម្រាប់ដំណើរការនៅផ្ទៃខាងក្រោយ
+- ដាក់ម៉ូដែលដែលបានចងក្រងក្នុងឃ្លាំងសម្ងាត់របស់កម្មវិធីរុករក
 
 **Open WebUI:**
-- ប្រើ volume រឹងសម្រាប់ប្រវត្តិជជែក
-- កំណត់កម្រិតធនធានសម្រាប់ container Docker
-- អនុវត្តយុទ្ធសាស្ត្របម្រុងទុកសម្រាប់ទិន្នន័យអ្នកប្រើ
-- ដំឡើង reverse proxy សម្រាប់ SSL termination
+- ប្រើទំហំផ្ទុកអចិន្ត្រៃយ៍សម្រាប់ប្រវត្តិសន្ទនា
+- កំណត់ដែនកំណត់ធនធានសម្រាប់កុងតឺន័រ Docker
+- អនុវត្តយុទ្ធសាស្ត្របម្រុងទុកទិន្នន័យអ្នកប្រើ
+- រៀបចំប្រូកស៊ីបញ្ច្រាសសម្រាប់បញ្ចប់ SSL
 
-### Integration Patterns
+### លំនាំនៃការរួមបញ្ចូល
 
-**Hybrid Local/Cloud:**
+**កូនកាត់ក្នុងម៉ាស៊ីន/លើពពក:**
 ```python
-# ដឹកជញ្ជូនដោយផ្អែកលើភាពស្មុគស្មាញ និងតម្រូវការការពារភាពឯកជន
+# Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
     if metadata.get("contains_pii"):
-        return await foundry_local_completion(prompt)  # ពាក់ព័ន្ធនឹងភាពឯកជន
+        return await foundry_local_completion(prompt)  # Privacy-sensitive
     elif len(prompt.split()) > 200:
-        return await azure_openai_completion(prompt)   # ការគិតវិនិច្ឆ័យស្មុគស្មាញ
+        return await azure_openai_completion(prompt)   # Complex reasoning
     else:
-        return await foundry_local_completion(prompt)  # លំនាំដើមក្នុងស្រុក
+        return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Multi-Modal Pipeline:**
+**បំពង់ដំណើរការច្រើនទម្រង់:**
 ```python
-# ផ្សំសមត្ថភាព AI ផ្សេងៗ
+# Combine different AI capabilities
 async def analyze_document(file_path: str):
-    # 1. OCR ជាមួយ WebGPU (នៅលើកម្មវិធីរុករក)
+    # 1. OCR with WebGPU (browser-based)
     text = await webgpu_ocr(file_path)
     
-    # 2. ការវិភាគជាមួយ Foundry Local (ឯកជន)
+    # 2. Analysis with Foundry Local (private)
     summary = await foundry_local_analyze(text)
     
-    # 3. ការកែលម្អជាមួយពពក (ប្រសិនបើចាំបាច់)
+    # 3. Enhancement with cloud (if needed)
     if summary.confidence < 0.8:
         summary = await azure_openai_enhance(summary)
     
     return summary
 ```
 
-## Production Deployment
+## ការដាក់ឱ្យប្រើប្រាស់ក្នុងផលិតកម្ម
 
-### Security Considerations
+### ការពិចារណាអំពីសុវត្ថិភាព
 
-- **API Keys**: ប្រើអថេរបរិយាកាស, កុំដាក់​ជា​កូដដាច់
-- **Network**: ប្រើ HTTPS នៅក្នុង​ផលិតកម្ម, ពិចារណា VPN សម្រាប់ចូលពីក្រុម
-- **Access Control**: អនុវត្ត authentication សម្រាប់ Open WebUI
-- **Data Privacy**: វាយតម្លៃថាអ្វីនៅតែក្នុងកន្លែង ប្រឆាំងនឹងអ្វីទៅកាន់ cloud
-- **Updates**: រក្សា Foundry Local និង containers ឱ្យទាន់សម័យ
+- **សោ API**: ប្រើអថេរបរិស្ថាន កុំសរសេរកូដកំណត់តម្លៃផ្ទាល់ជាដាច់ខាត
+- **បណ្ដាញ**: ប្រើ HTTPS ក្នុងផលិតកម្ម និងពិចារណាប្រើ VPN សម្រាប់ការចូលប្រើរបស់ក្រុម
+- **ការគ្រប់គ្រងការចូលប្រើ**: អនុវត្តការផ្ទៀងផ្ទាត់អត្តសញ្ញាណសម្រាប់ Open WebUI
+- **ភាពឯកជនទិន្នន័យ**: ធ្វើសវនកម្មថាទិន្នន័យណាខ្លះនៅក្នុងម៉ាស៊ីន និងទិន្នន័យណាខ្លះទៅកាន់ពពក
+- **បច្ចុប្បន្នភាព**: រក្សា Foundry Local និងកុងតឺន័រឱ្យទាន់សម័យ
 
-### Monitoring and Maintenance
+### ការតាមដាន និងថែទាំ
 
-- **Health Checks**: អនុវត្តការត្រួតពិនិត្យ endpoint
-- **Logging**: មណ្ឌលហៅ logs ពីគ្រប់ក	component
-- **Metrics**: តាមដានពេលឆ្លើយតប, អត្រាកំហុស, និងការប្រើធនធាន
-- **Backup**: បម្រុងទុកប្រវត្តិជជែក និងការកំណត់បញ្ជា​រៀងរាល់ពេល
+- **ការត្រួតពិនិត្យសុខភាពប្រព័ន្ធ**: អនុវត្តការតាមដានចំណុចបញ្ចប់
+- **ការកត់ត្រា**: ប្រមូលផ្ដុំកំណត់ហេតុពីសមាសធាតុទាំងអស់
+- **រង្វាស់**: តាមដានរយៈពេលឆ្លើយតប អត្រាកំហុស និងការប្រើប្រាស់ធនធាន
+- **ការបម្រុងទុក**: បម្រុងទុកទិន្នន័យសន្ទនា និងការកំណត់រចនាសម្ព័ន្ធជាប្រចាំ
 
-## References and Resources
+## ឯកសារយោង និងធនធាន
 
-### Documentation
-- [Chainlit Documentation](https://docs.chainlit.io/) - មគ្គុទេសក៏សម្រាប់ស៊ុមក្របខ័ណ្ឌពេញលេញ
-- [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - ឯកសារ​ផ្លូវការ Microsoft
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - การចូលដំណើរការ WebGPU
-- [Open WebUI Documentation](https://docs.openwebui.com/) - ការកំណត់តំរូវជាន់ខ្ពស់
+### ឯកសារ
+- [ឯកសារ Chainlit](https://docs.chainlit.io/) - មគ្គុទ្ទេសក៍ក្របខណ្ឌពេញលេញ
+- [ឯកសារ Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - ឯកសារផ្លូវការរបស់ Microsoft
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - ការរួមបញ្ចូល WebGPU
+- [ឯកសារ Open WebUI](https://docs.openwebui.com/) - ការកំណត់រចនាសម្ព័ន្ធកម្រិតខ្ពស់
 
-### Sample Files
+### ឯកសារគំរូ
 - [`app.py`](../../../../../Module08/samples/04/app.py) - កម្មវិធី Chainlit សម្រាប់ផលិតកម្ម
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - សៀវភៅចំណាំសិក្សា
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - ការបញ្ជាផ្ទាល់ AI ក្នុងរុករក
-- [`open-webui-guide.md`](./open-webui-guide.md) - ការកំណត់ Open WebUI ពេញលេញ
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - សៀវភៅកត់ត្រាសិក្សា
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - ការសន្និដ្ឋាន AI តាមកម្មវិធីរុករក
+- [`open-webui-guide.md`](./open-webui-guide.md) - ការរៀបចំ Open WebUI ពេញលេញ
 
-### Related Samples
-- [Session 4 Documentation](../../04.CuttingEdgeModels.md) - មគ្គុទេសក៏សម្រាប់សម័យពេញលេញ
-- [Foundry Local Samples](https://github.com/microsoft/foundry-local/tree/main/samples) - ឧទាហរណ៍ផ្លូវការ
+### គំរូពាក់ព័ន្ធ
+- [ឯកសារវគ្គ 4](../../04.CuttingEdgeModels.md) - មគ្គុទ្ទេសក៍វគ្គពេញលេញ
+- [គំរូ Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - គំរូផ្លូវការ
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ប្រកាសបដិសេធ**:
-ឯកសារនេះបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator). ទោះបីយើងខិតខំស្វែងរកភាពត្រឹមត្រូវក៏ដោយ សូមចំណាំថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬ មិនត្រឹមត្រូវ។ ឯកសារដើមនៅក្នុងភាសាដើម គួរត្រូវបានចាត់ទុកថាជាប្រភពដែលអាចទុកចិត្តបាន។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមពិចារណាបកប្រែដោយអ្នកជំនាញមនុស្សវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬ ការបកស្រាយខុសណាមួយដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

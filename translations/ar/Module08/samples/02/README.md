@@ -1,20 +1,24 @@
-# العينة 02: تكامل OpenAI SDK
+# العينة 02: التكامل مع OpenAI SDK
 
-عرض تكامل متقدم مع OpenAI Python SDK، يدعم كل من Microsoft Foundry Local وAzure OpenAI مع استجابات متدفقة ومعالجة أخطاء بشكل صحيح.
+يوضح هذا التكامل المتقدم مع OpenAI Python SDK، مع دعم كلٍّ من Microsoft Foundry Local وAzure OpenAI، واستجابات البث ومعالجة الأخطاء على نحو سليم.
 
 ## نظرة عامة
 
-تُبرز هذه العينة:
-- التبديل السلس بين Foundry Local وAzure OpenAI
-- استكمال المحادثات المتدفقة لتحسين تجربة المستخدم
-- الاستخدام الصحيح لـ FoundryLocalManager SDK
-- آليات معالجة الأخطاء والاحتياطيات القوية
-- أنماط كود جاهزة للإنتاج
+تعرض هذه العينة ما يلي:
+- التبديل بسلاسة بين Foundry Local وAzure OpenAI
+- استكمالات المحادثة المتدفقة لتجربة مستخدم أفضل
+- الاستخدام السليم لـ FoundryLocalManager SDK
+- معالجة قوية للأخطاء وآليات احتياطية
+- أنماط برمجية جاهزة للاستخدام في بيئات الإنتاج
+
+يستخدم مسار Azure السحابي واجهة Microsoft Foundry Models v1 API المتاحة عمومًا. عيّن
+نقطة نهاية المورد من دون مسار؛ إذ تُضيف العينة `/openai/v1/` ولا تُضيف
+ولا تتطلب `api-version` إعدادًا.
 
 ## المتطلبات الأساسية
 
-- **Foundry Local**: مثبت ويعمل (للاستدلال المحلي)
-- **Python**: الإصدار 3.8 أو أحدث مع OpenAI SDK
+- **Foundry Local**: مثبّت (يحمّل SDK النموذج المحدد ويمكنه بدء خدمة HTTP الاختيارية)
+- **Python**: الإصدارات 3.11–3.13 مع متطلبات Module08 المشتركة وOpenAI SDK
 - **Azure OpenAI**: نقطة نهاية صالحة ومفتاح API (للاستدلال السحابي)
 
 ## التثبيت
@@ -31,32 +35,24 @@
    pip install -r requirements.txt
    ```
 
-3. **تشغيل Foundry Local (للوضع المحلي):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **اختيار نموذج محلي (اختياري):** اضبط `MODEL` على اسم مستعار في الكتالوج؛ والقيمة الافتراضية هي `qwen3-0.6b`.
 
+يُصدر مثال البث تحذيرًا عندما لا يُرجع النموذج نصًا ظاهرًا أو يبلغ حدّ
+الإخراج. ولا تعني استجابة HTTP الناجحة دائمًا أن الإجابة مكتملة.
+باستخدام نموذج Qwen3 الافتراضي في Foundry Local، يضيف دليل البدء السريع الخيار الموثّق
+`/no_think` ويستخدم 512 رمزًا على الأقل للإخراج لإتاحة مساحة كافية للعرض التوضيحي القصير
+لنص ظاهر. وتحتفظ موفّرات أخرى وأسماء النماذج المستعارة بإعداداتها الحالية.
 
 ## سيناريوهات الاستخدام
 
-### Foundry Local (الوضع الافتراضي)
+### Foundry Local (افتراضي)
 
 **الخيار 1: استخدام FoundryLocalManager (موصى به)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
-
-**الخيار 2: التكوين اليدوي**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
-python samples\02\sdk_quickstart.py
-```
-
 
 ### Azure OpenAI
 
@@ -64,42 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
+## بنية التعليمات البرمجية
 
-## هيكل الكود
-
-### نمط مصنع العميل
+### نمط مصنع العملاء
 
 تستخدم العينة نمط المصنع لإنشاء العملاء المناسبين:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
-
 ### الاستجابات المتدفقة
 
-تُظهر العينة كيفية استخدام التدفق لتوليد استجابات في الوقت الفعلي:
+تعرض العينة البث لإنشاء الاستجابات في الوقت الفعلي:
 
 ```python
 stream = client.chat.completions.create(
@@ -113,41 +110,36 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-
 ## متغيرات البيئة
 
-### تكوين Foundry Local
+### إعداد Foundry Local
 
-| المتغير | الوصف | الافتراضي | مطلوب |
-|---------|-------|----------|--------|
-| `MODEL` | اسم النموذج المستخدم | `phi-4-mini` | لا |
-| `BASE_URL` | نقطة نهاية Foundry Local | `http://localhost:8000` | لا |
-| `API_KEY` | مفتاح API (اختياري للوضع المحلي) | `""` | لا |
+| المتغير | الوصف | القيمة الافتراضية | مطلوب |
+|----------|-------------|---------|----------|
+| `MODEL` | الاسم المستعار لـ Foundry Local أو اسم نشر Azure | `qwen3-0.6b` | لا |
 
-### تكوين Azure OpenAI
+### إعداد Azure OpenAI
 
-| المتغير | الوصف | الافتراضي | مطلوب |
-|---------|-------|----------|--------|
+| المتغير | الوصف | القيمة الافتراضية | مطلوب |
+|----------|-------------|---------|----------|
 | `AZURE_OPENAI_ENDPOINT` | نقطة نهاية مورد Azure OpenAI | - | نعم |
-| `AZURE_OPENAI_API_KEY` | مفتاح API لـ Azure OpenAI | - | نعم |
-| `AZURE_OPENAI_API_VERSION` | إصدار API | `2024-08-01-preview` | لا |
-| `MODEL` | اسم النشر في Azure | `your-deployment-name` | نعم |
+| `AZURE_OPENAI_API_KEY` | مفتاح Azure OpenAI API | - | نعم |
+| `MODEL` | اسم نشر Azure | `your-deployment-name` | نعم |
 
 ## الميزات المتقدمة
 
-### اكتشاف الخدمة التلقائي
+### الاكتشاف التلقائي للخدمات
 
-تكتشف العينة الخدمة المناسبة تلقائيًا بناءً على متغيرات البيئة:
+تكتشف العينة الخدمة المناسبة تلقائيًا استنادًا إلى متغيرات البيئة:
 
-1. **وضع Azure**: إذا تم تعيين `AZURE_OPENAI_ENDPOINT` و`AZURE_OPENAI_API_KEY`
-2. **وضع Foundry SDK**: إذا كان Foundry Local SDK متاحًا
-3. **الوضع اليدوي**: الرجوع إلى التكوين اليدوي
+1. **وضع Azure**: إذا `AZURE_OPENAI_ENDPOINT` و `AZURE_OPENAI_API_KEY` مُعيّنان
+2. **Foundry Local**: يُستخدم افتراضيًا عند عدم إعداد بيانات اعتماد Azure
 
 ### معالجة الأخطاء
 
-- الانتقال السلس من SDK إلى التكوين اليدوي
-- رسائل خطأ واضحة لاستكشاف الأخطاء وإصلاحها
-- معالجة استثناءات الشبكة بشكل صحيح
+- رسائل خطأ واضحة لاستكشاف المشكلات وإصلاحها
+- رسائل خطأ واضحة لاستكشاف المشكلات وإصلاحها
+- معالجة الاستثناءات المتعلقة بمشكلات الشبكة على نحو سليم
 - التحقق من متغيرات البيئة المطلوبة
 
 ## اعتبارات الأداء
@@ -155,22 +147,22 @@ for chunk in stream:
 ### المفاضلة بين المحلي والسحابي
 
 **مزايا Foundry Local:**
-- ✅ لا توجد تكاليف API
-- ✅ خصوصية البيانات (لا تغادر البيانات الجهاز)
+- ✅ لا تكاليف لواجهات API
+- ✅ خصوصية البيانات (لا تغادر أي بيانات الجهاز)
 - ✅ زمن استجابة منخفض للنماذج المدعومة
-- ✅ يعمل بدون اتصال بالإنترنت
+- ✅ يعمل دون اتصال بالإنترنت
 
 **مزايا Azure OpenAI:**
 - ✅ الوصول إلى أحدث النماذج الكبيرة
-- ✅ إنتاجية أعلى
-- ✅ لا توجد متطلبات للحوسبة المحلية
-- ✅ اتفاقية مستوى خدمة على مستوى المؤسسات
+- ✅ معدل نقل أعلى
+- ✅ لا حاجة إلى موارد حوسبة محلية
+- ✅ اتفاقية مستوى خدمة بمستوى المؤسسات
 
 ## استكشاف الأخطاء وإصلاحها
 
 ### المشكلات الشائعة
 
-1. **تحذير "تعذر استخدام Foundry SDK":**
+1. **خطأ في استيراد SDK:**
    ```cmd
    pip install foundry-local-sdk
    ```
@@ -182,42 +174,39 @@ for chunk in stream:
    # Should be: https://your-resource.openai.azure.com
    ```
 
-3. **النموذج غير متوفر:**
+3. **النموذج غير متاح:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-
-### فحوصات الصحة
+### فحوصات السلامة
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
-
 
 ## الخطوات التالية
 
-- **العينة 03**: اكتشاف النماذج واختبار الأداء
-- **العينة 04**: بناء تطبيق Chainlit RAG
-- **العينة 05**: تنسيق متعدد الوكلاء
-- **العينة 06**: توجيه النماذج كأدوات
+- **العينة 03**: اكتشاف النماذج وقياس الأداء
+- **العينة 04**: إنشاء تطبيق RAG باستخدام Chainlit
+- **العينة 05**: تنسيق عمل وكلاء متعددين
+- **العينة 06**: توجيه النماذج بوصفها أدوات
 
 ## المراجع
 
 - [وثائق Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [دورة حياة واجهة Microsoft Foundry Models v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
 - [مرجع Foundry Local SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [وثائق OpenAI Python SDK](https://github.com/openai/openai-python)
 - [دليل الاستكمالات المتدفقة](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

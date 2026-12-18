@@ -1,40 +1,40 @@
-# Skripte za delavnico
+# Skripte delavnice
 
-Ta imenik vsebuje avtomatizacijske in podporne skripte, ki se uporabljajo za ohranjanje kakovosti in doslednosti gradiva za delavnico.
+Ta imenik vsebuje skripte za avtomatizacijo in podporo, ki se uporabljajo za vzdrževanje kakovosti in doslednosti gradiv za delavnico.
 
 ## Vsebina
 
 | Datoteka | Namen |
-|----------|-------|
-| `lint_markdown_cli.py` | Preverja markdown kode za zastarele vzorce ukazov Foundry Local CLI znotraj blokov kode. |
-| `export_benchmark_markdown.py` | Izvaja večmodelno primerjavo latence in generira poročila v Markdown + JSON formatu. |
+|------|---------|
+| `lint_markdown_cli.py` | Preverja ograje kode v Markdownu in blokira zastarele vzorce ukazov Foundry Local CLI. |
+| `export_benchmark_markdown.py` | Izvede primerjalno meritev zakasnitve z več modeli ter ustvari poročili v Markdownu in JSON-u. |
 
-## 1. Preverjanje vzorcev Markdown CLI
+## 1. Linter vzorcev ukazov CLI v Markdownu
 
-`lint_markdown_cli.py` pregleduje vse neprevedene `.md` datoteke za nedovoljene vzorce Foundry Local CLI **znotraj blokov kode** (``` ... ```). Informativni tekst lahko še vedno omenja zastarele ukaze za zgodovinski kontekst.
+`lint_markdown_cli.py` pregleda vse datoteke, ki niso prevodi `.md` za nedovoljene vzorce ukazov Foundry Local CLI **znotraj ograjenih blokov kode** (``` ... ```). Informativno besedilo lahko zaradi zgodovinskega konteksta še vedno omenja zastarele ukaze.
 
-### Zastareli vzorci (blokirani znotraj blokov kode)
+### Zastareli vzorci (Blokirani znotraj ograjenih blokov kode)
 
-Preverjevalnik blokira zastarele vzorce CLI. Uporabite sodobne alternative.
+Linter blokira zastarele vzorce ukazov CLI. Namesto njih uporabite sodobne alternative.
 
-### Zahtevane zamenjave
-| Zastarelo | Uporabite namesto |
-|-----------|-------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Skripta za primerjavo + sistemska orodja (`Task Manager`, `nvidia-smi`) |
+### Obvezne zamenjave
+| Zastarelo | Uporabite namesto tega |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Primerjalna skripta in sistemska orodja (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Izhodne kode
 | Koda | Pomen |
-|------|-------|
+|------|---------|
 | 0 | Ni zaznanih kršitev |
-| 1 | Najdeni so bili eden ali več zastarelih vzorcev |
+| 1 | Najden je bil vsaj en zastarel vzorec |
 
-### Lokalno izvajanje
-Iz korenskega imenika repozitorija (priporočeno):
+### Lokalni zagon
+Iz korenske mape repozitorija (priporočeno):
 
 Windows (PowerShell):
 ```powershell
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Predhodni zavezujoči kavelj (neobvezno)
+### Kavelj pred objavo (Izbirno)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-To blokira zaveze, ki uvajajo zastarele vzorce.
+To prepreči objavo sprememb, ki uvajajo zastarele vzorce.
 
 ### Integracija CI
-GitHub Action delovni tok (`.github/workflows/markdown-cli-lint.yml`) izvaja preverjevalnik ob vsakem potisku in zahtevi za združitev v veje `main` in `Reactor`. Neuspešne naloge je treba popraviti pred združitvijo.
+Potek dela GitHub Action (`.github/workflows/markdown-cli-lint.yml`) zažene linter ob vsakem potisku sprememb in zahtevku za združitev v `main` ter `Reactor` veje. Neuspešna opravila je treba odpraviti pred združitvijo.
 
 ### Dodajanje novih zastarelih vzorcev
 1. Odprite `lint_markdown_cli.py`.
-2. Dodajte par `(regex, suggestion)` v seznam `DEPRECATED`. Uporabite surovi niz in vključite meje besed `\b`, kjer je to primerno.
-3. Lokalno zaženite preverjevalnik, da preverite zaznavanje.
-4. Zavežite in potisnite; CI bo uveljavil novo pravilo.
+2. Dodajte nabor `(regex, suggestion)` na `DEPRECATED` seznam. Uporabite surovi niz in po potrebi vključite `\b` meje besed.
+3. Zaženite linter lokalno, da preverite zaznavanje.
+4. Objavite spremembo; CI bo uveljavil novo pravilo.
 
-Primer dodatka:
+Primer dodajanja:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Dovoljenje za pojasnjevalne omembe
-Ker se preverjanje izvaja samo znotraj blokov kode, lahko varno opisujete zastarele ukaze v narativnem tekstu. Če jih *morate* prikazati znotraj bloka, dodajte blok brez trojnih nazobčanj (npr. z zamikom ali citatom) ali preoblikujte v psevdokodo.
+### Dovoljevanje pojasnjevalnih omemb
+Ker se pravila uveljavljajo samo za ograjene bloke kode, lahko zastarele ukaze varno opišete v pripovednem besedilu. Če jih *morate* za primerjavo prikazati znotraj ograjenega bloka, dodajte blok kode **brez** treh povratnih apostrofov (npr. z zamikom ali navednicami) ali pa jih preoblikujte v psevdokodo.
 
-### Preskakovanje določenih datotek (napredno)
-Če je potrebno, zavijte primere v ločeno datoteko zunaj repozitorija ali preimenujte z drugačno končnico med osnutkom. Namerni preskoki za prevedene kopije so samodejni (poti, ki vsebujejo `translations`).
+### Izpuščanje določenih datotek (Napredno)
+Po potrebi stare primere med pripravo premaknite v ločeno datoteko zunaj repozitorija ali jim spremenite pripono. Namerni izpusti za prevedene kopije so samodejni (poti, ki vsebujejo `translations`).
 
 ### Odpravljanje težav
 | Težava | Vzrok | Rešitev |
-|--------|-------|---------|
-| Preverjevalnik označi vrstico, ki ste jo posodobili | Regex preširok | Zožite vzorec z dodatno mejo besede (`\b`) ali sidri |
-| CI ne uspe, lokalno pa uspe | Različna različica Pythona ali nekomitirane spremembe | Ponovno zaženite lokalno, zagotovite čisto delovno drevo, preverite različico Pythona v delovnem toku (3.11) |
-| Potrebno začasno obiti | Nujna popravka | Takoj uporabite popravke; razmislite o uporabi začasne veje in nadaljnjega PR (izogibajte se dodajanju stikal za obhod) |
+|-------|-------|-----------|
+| Linter označi vrstico, ki ste jo posodobili | Preširok regularni izraz | Zožite vzorec z dodatno mejo besede (`\b`) ali sidri |
+| CI ne uspe, lokalno pa deluje | Druga različica Pythona ali neobjavljene spremembe | Znova zaženite lokalno, preverite, ali je delovno drevo čisto, in različico Pythona v poteku dela (3.11) |
+| Začasno obiti preverjanje | Nujni popravek | Popravek takoj uporabite; razmislite o začasni veji in naknadnem zahtevku za združitev (izogibajte se dodajanju stikal za obhod preverjanja) |
 
-### Razlogi
-Ohranjanje dokumentacije usklajene s *trenutno* stabilno površino CLI preprečuje težave pri delavnici, zmanjšuje zmedo udeležencev in centralizira merjenje zmogljivosti z vzdrževanimi Python skriptami namesto z zastarelimi podukazi CLI.
+### Utemeljitev
+Ohranjanje dokumentacije v skladu z *trenutno* stabilno površino CLI preprečuje zaplete na delavnici, zmanjšuje zmedo udeležencev in centralizira merjenje zmogljivosti prek vzdrževanih skript Python, namesto da bi se podukazi CLI nenadzorovano spreminjali.
 
 ---
-Vzdrževano kot del orodij za zagotavljanje kakovosti delavnice. Za izboljšave (npr. samodejno popravljanje predlogov ali generiranje poročil v HTML), odprite težavo ali predložite PR.
+Vzdržuje se kot del nabora orodij za zagotavljanje kakovosti delavnice. Za izboljšave (npr. predloge za samodejne popravke ali ustvarjanje poročil HTML), odprite prijavo ali pošljite zahtevek za združitev.
 
-## 2. Skripta za validacijo vzorcev
+## 2. Skripta za preverjanje vzorcev
 
-`validate_samples.py` preverja vse Python vzorčne datoteke glede sintakse, uvozov in skladnosti z najboljšimi praksami.
+`validate_samples.py` preveri vse vzorčne datoteke Python glede sintakse, uvozov in skladnosti z najboljšimi praksami.
 
 ### Uporaba
 ```bash
@@ -106,24 +106,24 @@ python scripts/validate_samples.py --summary
 ```
 
 ### Kaj preverja
-- ✅ Veljavnost Python sintakse
+- ✅ Veljavnost sintakse Python
 - ✅ Prisotnost zahtevanih uvozov
-- ✅ Implementacija obravnave napak (podroben način)
-- ✅ Uporaba tipov (podroben način)
-- ✅ Dokumentacija funkcij (podroben način)
-- ✅ Povezave na SDK reference (podroben način)
+- ✅ Implementacija obravnave napak (podrobni način)
+- ✅ Uporaba namigov za tipe (podrobni način)
+- ✅ Nizi dokumentacije funkcij (podrobni način)
+- ✅ Povezave do referenc SDK (podrobni način)
 
-### Okoljske spremenljivke
+### Spremenljivke okolja
 - `SKIP_IMPORT_CHECK=1` - Preskoči preverjanje uvozov
 - `SKIP_SYNTAX_CHECK=1` - Preskoči preverjanje sintakse
 
 ### Izhodne kode
-- `0` - Vsi vzorci so uspešno prestali validacijo
-- `1` - Eden ali več vzorcev ni prestalo validacije
+- `0` - Vsi vzorci so uspešno prestali preverjanje
+- `1` - Vsaj en vzorec ni prestal preverjanja
 
-## 3. Skripta za testiranje vzorcev
+## 3. Zaganjalnik preizkusov vzorcev
 
-`test_samples.py` izvaja osnovne teste na vseh vzorcih, da preveri, ali se izvajajo brez napak.
+`test_samples.py` izvede hitre preizkuse vseh vzorcev in preveri, ali se izvajajo brez napak.
 
 ### Uporaba
 ```bash
@@ -140,36 +140,36 @@ python scripts/test_samples.py --quick
 python scripts/test_samples.py --verbose
 ```
 
-### Predpogoji
-- Zagnana storitev Foundry Local: `foundry service start`
-- Naloženi modeli: `foundry model run phi-4-mini`
+### Pogoji
+- Storitev Foundry Local se izvaja: `foundry server start`
+- Naloženi modeli: `foundry run phi-4-mini`
 - Nameščene odvisnosti: `pip install -r requirements.txt`
 
-### Kaj testira
+### Kaj preizkuša
 - ✅ Vzorec se lahko izvede brez napak med izvajanjem
-- ✅ Zahtevani izhod je generiran
-- ✅ Pravilno obravnavanje napak ob neuspehu
+- ✅ Ustvari se zahtevani izhod
+- ✅ Ustrezna obravnava napak ob neuspehu
 - ✅ Zmogljivost (čas izvajanja)
 
-### Okoljske spremenljivke
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model za testiranje
-- `TEST_TIMEOUT=30` - Časovna omejitev na vzorec v sekundah
+### Spremenljivke okolja
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model za preizkušanje
+- `TEST_TIMEOUT=30` - Časovna omejitev za posamezen vzorec v sekundah
 
-### Pričakovane napake
-Nekateri testi lahko ne uspejo, če niso nameščene neobvezne odvisnosti (npr. `ragas`, `sentence-transformers`). Namestite z:
+### Pričakovani neuspehi
+Nekateri preizkusi morda ne bodo uspeli, če izbirne odvisnosti niso nameščene (npr. `ragas`, `sentence-transformers`). Namestite z ukazom:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Izhodne kode
-- `0` - Vsi testi so uspešno prestali
-- `1` - Eden ali več testov ni prestalo
+- `0` - Vsi preizkusi so uspeli
+- `1` - Vsaj en preizkus ni uspel
 
-## 4. Izvoznik primerjalnih podatkov v Markdown
+## 4. Izvoznik primerjalnih meritev v Markdown
 
 Skripta: `export_benchmark_markdown.py`
 
-Generira reproducibilno tabelo zmogljivosti za niz modelov.
+Ustvari ponovljivo tabelo zmogljivosti za nabor modelov.
 
 ### Uporaba
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Izhodi
 | Datoteka | Opis |
-|----------|------|
-| `benchmark_report.md` | Tabela v Markdown formatu (povprečje, p95, tokeni/sek, opcijsko prvi token) |
-| `benchmark_report.json` | Surova matrika za primerjavo in zgodovino |
+|------|-------------|
+| `benchmark_report.md` | Tabela Markdown (povprečje, p95, žetoni/sek., po želji tudi zakasnitev do prvega žetona) |
+| `benchmark_report.json` | Polje neobdelanih meritev za primerjavo razlik in spremljanje zgodovine |
 
 ### Možnosti
 | Zastavica | Opis | Privzeto |
-|-----------|------|---------|
-| `--models` | Seznam modelov, ločen z vejicami | (obvezno) |
+|------|-------------|---------|
+| `--models` | Vzdevki modelov, ločeni z vejicami | (obvezno) |
 | `--prompt` | Poziv, uporabljen v vsakem krogu | (obvezno) |
-| `--rounds` | Število krogov na model | 3 |
-| `--output` | Izhodna datoteka v Markdown formatu | `benchmark_report.md` |
-| `--json` | Izhodna datoteka v JSON formatu | `benchmark_report.json` |
-| `--fail-on-empty` | Ne ničelna izhodna koda, če vsi primerjalni testi ne uspejo | izklopljeno |
+| `--rounds` | Število krogov za posamezen model | 3 |
+| `--output` | Izhodna datoteka Markdown | `benchmark_report.md` |
+| `--json` | Izhodna datoteka JSON | `benchmark_report.json` |
+| `--fail-on-empty` | Nen ničelna izhodna koda, če vsi primerjalni preizkusi ne uspejo | izklopljeno |
 
-Okoljska spremenljivka `BENCH_STREAM=1` doda merjenje latence prvega tokena.
+Spremenljivka okolja `BENCH_STREAM=1` doda meritev zakasnitve do prvega žetona.
 
 ### Opombe
-- Uporablja `workshop_utils` za dosledno inicializacijo modelov in predpomnjenje.
-- Če se izvaja iz drugega delovnega imenika, skripta poskuša najti alternativne poti do `workshop_utils`.
-- Za primerjavo GPU: izvedite enkrat, omogočite pospeševanje prek konfiguracije CLI, ponovno izvedite in primerjajte JSON.
+- Znova uporabi `workshop_utils` za dosledno inicializacijo modelov in predpomnjenje.
+- Če se skripta zažene iz drugega delovnega imenika, poskusi z nadomestnimi potmi poiskati `workshop_utils`.
+- Za primerjavo GPU-ja: zaženite enkrat, omogočite pospeševanje prek konfiguracije CLI, znova zaženite in primerjajte datoteki JSON.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje AI [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku naj se šteje za avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

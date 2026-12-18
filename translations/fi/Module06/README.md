@@ -1,57 +1,57 @@
-# Luku 06: SLM-agenttijärjestelmät: Kattava yleiskatsaus
+# Luku 06: Agenttiset SLM-järjestelmät: kattava yleiskatsaus
 
-Tekoälyn kenttä kokee merkittävän muutoksen, kun siirrymme yksinkertaisista chatbot-ohjelmista kehittyneisiin AI-agentteihin, joita tukevat pienet kielimallit (SLM). Tämä kattava opas käsittelee kolmea keskeistä osa-aluetta nykyaikaisissa SLM-agenttijärjestelmissä: perustavanlaatuiset käsitteet ja käyttöönoton strategiat, toimintojen kutsumiskyvyt sekä vallankumouksellinen Model Context Protocol (MCP) -integraatio.
+Tässä luvussa esitellään tekoälyagentit ja pienet kielimallit (SLM:t) kolmen oppitunnin kautta: agenttien käsitteet ja dokumentoitu paikallinen integraatio, funktiokutsut sekä Model Context Protocol (MCP). Esimerkeissä erotetaan suoritettava Python-koodi käsitteellisistä vertailuista, jotta voit tarkistaa kunkin API:n ajantasaisesta dokumentaatiosta.
 
-## [Osio 1: AI-agenttien ja pienten kielimallien perusta](./01.IntroduceAgent.md)
+## [Osio 1: Tekoälyagenttien ja pienten kielimallien perusteet](./01.IntroduceAgent.md)
 
-Ensimmäinen osio luo perustan AI-agenttien ja pienten kielimallien ymmärtämiselle, ja asettaa vuoden 2025 AI-agenttien aikakaudeksi chatbotien aikakauden (2023) ja copilot-buumin (2024) jälkeen. Tässä osiossa esitellään **agenttiset AI-järjestelmät**, jotka ajattelevat, järkeilevät, suunnittelevat, käyttävät työkaluja ja suorittavat tehtäviä minimaalisella ihmisen panoksella.
+Ensimmäisessä osiossa esitellään agenttien käsitteitä, pieniä malleja ja reunalaskennan käyttöönottoon liittyviä kompromisseja. Osio sisältää yhden dokumentoidun Python-esimerkin, jossa Microsoft Agent Framework yhdistetään Foundry Local -palveluun. Vertailut muihin suoritusympäristöihin ovat käsitteellisiä, eivätkä ne ole asennusohjeita tai vahvistettuja API-esimerkkejä.
 
-### Keskeiset käsitteet:
-- **Agenttien luokittelukehys**: Yksinkertaisista refleksiagenteista oppiviin agentteihin, tarjoten kattavan taksonomian eri laskentaskenaarioille
-- **SLM:n perusteet**: Määritellään pienet kielimallit malleiksi, joissa on alle 10 miljardia parametria ja jotka voivat suorittaa käytännön päättelyä kuluttajalaitteilla
-- **Edistyneet optimointistrategiat**: Käsitellään GGUF-muodon käyttöönottoa, kvantisointitekniikoita (Q4_K_M, Q5_K_S, Q8_0) ja reunalaitteille optimoituja kehyksiä, kuten Llama.cpp ja Apple MLX
-- **SLM vs LLM -vaihtokaupat**: Näytetään 10–30× kustannussäästö SLM:ien avulla samalla säilyttäen tehokkuus 70–80 %:ssa tyypillisistä agenttitehtävistä
+### Käsiteltävät keskeiset käsitteet:
+- **Agenttien käsitteet**: Miten mallit, työkalut ja sovellukset toimivat yhdessä
+- **SLM-perusteet**: Miten paikallisen mallin koko ja ominaisuudet vaikuttavat laitteen vaatimuksiin
+- **Reunalaskennan käyttöönoton kompromissit**: Mallimuotoihin, laitteistoon ja paikalliseen päättelyyn liittyvät seikat
+- **Dokumentoitu integraatio**: Python-esimerkki agentin yhdistämisestä Foundry Local -palveluun
 
-Osio päättyy käytännön käyttöönoton strategioihin Ollaman, VLLM:n ja Microsoftin reunaratkaisujen avulla, ja vahvistaa SLM:t kustannustehokkaan ja yksityisyyttä suojelevan agenttisen AI:n tulevaisuutena.
+Oppitunnilla kuvataan muita suoritusympäristötapoja käsitteellisellä tasolla. Siinä ei väitetä, että pelkkä paikallinen käsittely takaisi yksityisyyden, tietoturvan tai verkkoyhteydettömän toiminnan.
 
-## [Osio 2: Toimintojen kutsuminen pienissä kielimalleissa](./02.FunctionCalling.md)
+## [Osio 2: Funktiokutsut pienissä kielimalleissa](./02.FunctionCalling.md)
 
-Toinen osio syventyy **toimintojen kutsumiskykyihin**, mekanismiin, joka muuttaa staattiset kielimallit dynaamisiksi AI-agenteiksi, jotka kykenevät vuorovaikutukseen todellisessa maailmassa. Tämä tekninen syväluotaus kattaa koko työnkulun intentin tunnistamisesta vastauksen integrointiin.
+Toisessa osiossa perehdytään syvällisesti **funktiokutsujen ominaisuuksiin**, mekanismiin, joka muuntaa staattiset kielimallit dynaamisiksi tekoälyagenteiksi, jotka pystyvät toimimaan vuorovaikutuksessa todellisen maailman kanssa. Tässä teknisessä syväluotauksessa käsitellään koko työnkulkua tarkoitteen tunnistamisesta vastauksen integrointiin.
 
 ### Keskeiset toteutusalueet:
-- **Systemaattinen työnkulku**: Yksityiskohtainen tarkastelu työkalujen integroinnista, toimintojen määrittelystä, intentin tunnistamisesta, JSON-tulosten luomisesta ja ulkoisesta suorittamisesta
-- **Alustakohtaiset toteutukset**: Kattavat oppaat Phi-4-mini Ollaman kanssa, Qwen3:n toimintojen kutsuminen ja Microsoft Foundry Local -integraatio
-- **Edistyneet esimerkit**: Moniagenttiset yhteistyöjärjestelmät, dynaaminen työkalujen valinta ja yritysintegraatiomallit kattavalla virheenkäsittelyllä
-- **Tuotantokäytön näkökohdat**: Nopeusrajoitukset, auditointilokit, turvallisuustoimenpiteet ja suorituskyvyn optimointistrategiat
+- **Järjestelmällinen työnkulku**: Työkalujen integroinnin, funktioiden määrittelyn, tarkoitteen tunnistamisen, JSON-tulosteen muodostamisen ja ulkoisen suorituksen yksityiskohtainen tarkastelu
+- **Foundry Local -integraatio**: Python-esimerkki, jossa käytetään nykyistä SDK:ta ja OpenAI-yhteensopivaa työkalukutsupyyntömuotoa
+- **Käsitteelliset mallit**: Esimerkkejä mukautetuista työkaluista, monivaiheisista työnkuluista ja sovelluksen puolella tehtävästä validoinnista
+- **Tuotantokäyttöön liittyvät seikat**: Nopeusrajoitus, auditointilokikirjaus, turvatoimet ja suorituskyvyn optimointistrategiat
 
-Tämä osio tarjoaa sekä teoreettista ymmärrystä että käytännön toteutusmalleja, jotka mahdollistavat kehittäjille vankkojen toimintojen kutsumisjärjestelmien rakentamisen, jotka voivat käsitellä kaikkea yksinkertaisista API-kutsuista monimutkaisiin monivaiheisiin yritystyönkulkuihin.
+Oppitunnilla erotetaan suoritettava Foundry Local -esimerkki käsitteellisistä tai ulkoisesti isännöidyistä integraatioista, jotka edellyttävät oman ajantasaisen paketti- ja palveluasetuksensa.
 
 ## [Osio 3: Model Context Protocol (MCP) -integraatio](./03.IntroduceMCP.md)
 
-Viimeinen osio esittelee **Model Context Protocol (MCP)** -protokollan, vallankumouksellisen kehyksen, joka standardoi kielimallien vuorovaikutuksen ulkoisten työkalujen ja järjestelmien kanssa. Tässä osiossa näytetään, kuinka MCP luo sillan AI-mallien ja todellisen maailman välille hyvin määriteltyjen protokollien avulla.
+Viimeisessä osiossa esitellään **Model Context Protocol (MCP)**, avoin standardi tekoälysovellusten yhdistämiseen työkaluihin ja dataan. Esimerkeissä käytetään virallista Python SDK:ta `mcp` versiota 2.3.0, ja niissä käsitellään stdio- ja nykyistä Streamable HTTP -siirtotapaa.
 
-### Integraation kohokohdat:
-- **Protokollan arkkitehtuuri**: Kerrostettu järjestelmän suunnittelu, joka kattaa sovellus-, LLM-asiakas-, MCP-asiakas- ja työkalujen käsittelykerrokset
-- **Monitaustatuki**: Joustava toteutus, joka tukee sekä Ollamaa (paikallinen kehitys) että vLLM:ää (tuotanto) taustoina
-- **Yhteysprotokollat**: STDIO-tila suoraa prosessiviestintää varten ja SSE-tila HTTP-pohjaista suoratoistoa varten
-- **Todelliset sovellukset**: Verkkoprosessointi, datankäsittely ja API-integraatioesimerkit kattavalla virheenkäsittelyllä
+### Integraation keskeiset kohdat:
+- **Protokollan arkkitehtuuri**: Isännät, asiakkaat, palvelimet sekä niiden tarjoamat työkalut, resurssit ja kehotteet
+- **Nykyinen protokollavirta**: Löytämisen metatiedot, tilattomat HTTP POST -pyynnöt ja pyyntökohtaiset vastaukset
+- **Siirtotavat**: stdio paikallisille aliprosesseille ja Streamable HTTP verkkokäyttöön; vanha GET-virta on vanhentunut
+- **Tietoturva**: Alkuperän validointi, paikallinen sidonta, todennus, epäluotettavien työkalujen tulosteet ja eristys
 
-MCP-integraatio osoittaa, kuinka SLM:t voidaan laajentaa ulkoisilla kyvyillä, kompensoiden niiden pienempää parametrimäärää parannetulla toiminnallisuudella samalla säilyttäen paikallisen käyttöönoton ja resurssitehokkuuden edut.
+MCP ei ole riippuvainen mallin koosta tai tarjoajasta. Palvelimen yhdistäminen ei tee sen työkaluista automaattisesti turvallisia; isäntäsovelluksen on validoitava tulosteet ja hallittava käyttöoikeuksia.
 
 ## Strategiset vaikutukset
 
-Nämä kolme osiota yhdessä tarjoavat kattavan kehyksen SLM-agenttijärjestelmien ymmärtämiseen ja toteuttamiseen. Kehitys perustavanlaatuisista käsitteistä toimintojen kutsumiseen ja MCP-integraatioon osoittaa selkeän polun kohti demokratisoitua AI:n käyttöönottoa, jossa:
+Nämä kolme osiota etenevät yhdessä agenttien perusteista funktiokutsujen kautta MCP-yhteentoimivuuteen:
 
-- **Tehokkuus kohtaa kyvykkyyden** optimoitujen pienten mallien avulla
-- **Kustannustehokkuus** mahdollistaa laajan käyttöönoton
-- **Standardoidut protokollat** varmistavat yhteentoimivuuden
-- **Paikallinen käyttöönotto** säilyttää yksityisyyden ja vähentää viivettä
+- **Mallin valinta** tasapainottaa tehtävien laadun ja laitteen rajoitteet
+- **Sovelluksen hallitsemat työkalut** voivat laajentaa mallin ominaisuuksia
+- **MCP** tarjoaa yhteisen protokollan asiakkaiden ja palvelinten yhdistämiseen
+- **Tietoturvakontrollit** ovat edelleen sovelluksen ja palvelimen vastuulla
 
-Tämä kehitys edustaa paitsi teknologista edistystä myös paradigman muutosta kohti helpommin saavutettavia, tehokkaampia ja käytännöllisempiä AI-järjestelmiä, jotka voivat toimia tehokkaasti resurssirajoitteisissa ympäristöissä samalla tarjoten kehittyneitä agenttikyvykkyyksiä.
-
-SLM:ien yhdistäminen edistyneisiin käyttöönoton strategioihin, vankkoihin toimintojen kutsumismekanismeihin ja standardoituihin työkalujen integraatioprotokolliin asettaa nämä järjestelmät seuraavan sukupolven AI-agenttien perustaksi, jotka muuttavat tapaa, jolla vuorovaikutamme tekoälyn kanssa ja hyödymme siitä eri toimialoilla ja sovelluksissa.
+Oppitunneilla käytetään dokumentoitua paikallista integraatiota silloin, kun sellainen on saatavilla, ja vahvistamattomat koodimallit merkitään selkeästi käsitteellisiksi. Tarkista pakettiversiot, mallin ominaisuudet ja tietoturvakäyttäytyminen ennen esimerkkien mukauttamista sovellukseen.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,30 +1,30 @@
-# 6. ülés: Foundry Local – Modellek mint eszközök
+# 6. alkalom: Foundry Local – modellek eszközként
 
 ## Összefoglaló
 
-Kezeld a modelleket összetett eszközökként egy helyi AI operációs rétegben. Ez az ülés bemutatja, hogyan lehet láncolni több specializált SLM/LLM hívást, szelektíven irányítani a feladatokat, és egy egységes SDK felületet biztosítani az alkalmazások számára. Készíteni fogsz egy könnyű modellirányítót + feladat-tervezőt, integrálod egy alkalmazás szkriptbe, és felvázolod a skálázási utat az Azure AI Foundry felé a termelési munkaterhelésekhez.
+A modelleket összeállítható eszközökként kezeljük egy helyi AI-működési rétegen belül. Ez az alkalom bemutatja, hogyan fűzhetők össze különféle specializált SLM-ek/és LLM-hívások, hogyan irányíthatók célzottan a feladatok, és hogyan tehető elérhetővé egy egységes SDK-felület az alkalmazások számára. Létrehozol egy egyszerű modellirányítót és feladattervezőt, integrálod egy alkalmazás parancsfájljába, és felvázolod az Azure AI Foundryre történő skálázás útját az éles környezetű munkaterhelésekhez.
 
 ## Tanulási célok
 
-- **Modellek elképzelése** mint deklarált képességekkel rendelkező atomikus eszközök
-- **Kérések irányítása** szándék / heurisztikus pontozás alapján
-- **Láncolás** több lépéses feladatok között (bontás → megoldás → finomítás)
-- **Egységes kliens API integrálása** a downstream alkalmazásokhoz
-- **Skálázás** tervezése felhőbe (ugyanaz az OpenAI-kompatibilis szerződés)
+- **Modellek koncepcionális kezelése** deklarált képességekkel rendelkező atomi eszközökként
+- **Kérések irányítása** a szándék alapján / heurisztikus pontozással
+- **Kimenetek láncolása** többlépéses feladatokon keresztül (felbontás → megoldás → finomítás)
+- **Integrálás** egységes kliens-API az alkalmazások számára
+- **A felhőbe skálázás** megtervezése (ugyanazzal az OpenAI-kompatibilis szerződéssel)
 
 ## Előfeltételek
 
-- 1–5. ülések elvégzése
-- Több helyi modell gyorsítótárazva (pl. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Az 1–5. alkalom elvégzése
+- Több helyi modell gyorsítótárazva (például `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Keresztplatform környezet snippet
+### Többplatformos környezetkódrészlet
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,20 +32,19 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Távoli/VM szolgáltatás elérése macOS-ről:
+Távoli/VM-szolgáltatás elérése macOS-ről:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Bemutató menete (30 perc)
 
-### 1. Eszköz képességeinek deklarálása (5 perc)
+### 1. Eszközképességek deklarálása (5 perc)
 
-Hozd létre a `samples/06-tools/models_catalog.py` fájlt:
+Létrehozás `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. Szándékfelismerés és útválasztás (8 perc)
 
-### 2. Szándék felismerés és irányítás (8 perc)
-
-Hozd létre a `samples/06-tools/router.py` fájlt:
+Létrehozás `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. Többlépéses feladatok láncolása (7 perc)
 
-### 3. Többlépéses feladatláncolás (7 perc)
-
-Hozd létre a `samples/06-tools/pipeline.py` fájlt:
+Létrehozás `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ Hozd létre a `samples/06-tools/pipeline.py` fájlt:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
+### 4. Kezdőprojekt: átalakítás `06-models-as-tools` (5 perc)
 
-### 4. Kezdő projekt: Adaptáld a `06-models-as-tools` fájlt (5 perc)
+Bővítések:
+- Folyamatos tokenfeldolgozás támogatásának hozzáadása (fokozatos felhasználói felületi frissítés)
+- Bizalmi pontszám hozzáadása: lexikai átfedés vagy promptértékelési szempontrendszer
+- Trace-JSON exportálása (szándék → modell → késleltetés → tokenhasználat)
+- Gyorsítótár-újrahasználat megvalósítása az ismétlődő részfeladatokhoz
 
-Fejlesztések:
-- Streaming token támogatás hozzáadása (progresszív UI frissítés)
-- Bizalmi pontozás hozzáadása: lexikai átfedés vagy prompt rubrika
-- Trace JSON exportálása (szándék → modell → késleltetés → token használat)
-- Gyorsítótár újrahasználat megvalósítása ismételt al-lépésekhez
+### 5. Skálázási út az Azure-ig (5 perc)
 
-### 5. Skálázási út az Azure felé (5 perc)
-
-| Réteg | Helyi (Foundry) | Felhő (Azure AI Foundry) | Átmeneti stratégia |
+| Réteg | Helyi (Foundry) | Felhő (Azure AI Foundry) | Átállási stratégia |
 |-------|-----------------|--------------------------|---------------------|
-| Irányítás | Heurisztikus Python | Tartós mikroszolgáltatás | API konténerizálása és telepítése |
-| Modellek | SLM-ek gyorsítótárazva | Kezelt telepítések | Helyi nevek leképezése telepítési azonosítókra |
-| Megfigyelhetőség | CLI statisztikák/kézi | Központi naplózás és metrikák | Strukturált trace események hozzáadása |
-| Biztonság | Csak helyi hoszt | Azure hitelesítés / hálózat | Kulcstár bevezetése titkokhoz |
-| Költség | Eszköz erőforrás | Fogyasztás alapú számlázás | Költségkorlátok hozzáadása |
+| Útválasztás | Heurisztikus Python | Tartós mikroszolgáltatás | Konténerizálás és API üzembe helyezése |
+| Modellek | Gyorsítótárazott SLM-ek | Felügyelt üzembe helyezések | Helyi nevek hozzárendelése az üzembehelyezési azonosítókhoz |
+| Megfigyelhetőség | CLI-statisztikák/kézi | Központi naplózás és metrikák | Strukturált trace-események hozzáadása |
+| Biztonság | Csak helyi gazdagép | Azure-hitelesítés / hálózatkezelés | Titkos adatokhoz való hozzáférés biztosítása kulcstárral |
+| Költség | Eszközerőforrás | Fogyasztásalapú számlázás | Költségkeret-védőkorlátok hozzáadása |
 
-## Érvényesítési ellenőrzőlista
+## Ellenőrzőlista
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Várható szándék-alapú modellválasztás és végső finomított kimenet.
+Szándékalapú modellválasztásra és végső, finomított kimenetre számíts.
 
-## Hibakeresés
+## Hibaelhárítás
 
-| Probléma | Ok | Megoldás |
-|----------|----|----------|
-| Minden feladat ugyanahhoz a modellhez irányítva | Gyenge szabályok | INTENT_RULES regex készlet gazdagítása |
-| A pipeline középen elakad | Hiányzó modell betöltve | Futtasd a `foundry model run <model>` parancsot |
-| Alacsony kimeneti összhang | Nincs finomítási fázis | Összegzés/validációs lépés hozzáadása |
+| Probléma | Ok | Javítás |
+|---------|-------|-----|
+| Minden feladat ugyanahhoz a modellhez van irányítva | Gyenge szabályok | Bővítsd a INTENT_RULES regex-készletet |
+| A folyamat félúton meghiúsul | Nincs betöltve a modell | Futtasd `foundry run <model>` |
+| Gyenge összhang a kimenetben | Nincs finomítási fázis | Adj hozzá összefoglalási/és ellenőrzési lépést |
 
-## Referenciák
+## Hivatkozások
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - Azure AI Foundry dokumentáció: https://learn.microsoft.com/azure/ai-foundry
-- Prompt minőségi minták: Lásd 2. ülés
+- Promptminőségi minták: lásd a 2. alkalmat
 
 ---
 
-**Ülés időtartama**: 30 perc  
-**Nehézségi szint**: Haladó
+**Az alkalom időtartama**: 30 perc  
+**Nehézség**: Haladó
 
-## Példa forgatókönyv és workshop térkép
+## Mintaforgatókönyv és műhelymunka-hozzárendelés
 
-| Workshop szkriptek / jegyzetfüzetek | Forgatókönyv | Célkitűzés | Adatkészlet / katalógus forrás |
-|------------------------------------|--------------|------------|-------------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Fejlesztői asszisztens vegyes szándékú promptok kezelésére (refaktorálás, összegzés, osztályozás) | Heurisztikus szándék → modell alias irányítás token használattal | Inline `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Többlépéses tervezés és finomítás komplex kódolási segítségnyújtási feladathoz | Bontás → specializált végrehajtás → összegzés finomítási lépés | Ugyanaz a `CATALOG`; lépések a terv kimenetéből származnak |
+| Műhelymunka-parancsfájlok / Jegyzetfüzetek | Forgatókönyv | Cél | Adatkészlet / Katalógus forrása |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Vegyes szándékú promptokat kezelő fejlesztői asszisztens (refaktorálás, összefoglalás, osztályozás) | Heurisztikus szándék → modellalias útválasztás tokenhasználattal | Beágyazott `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Többlépéses tervezés és finomítás összetett kódolási feladatokhoz | Felbontás → specializált végrehajtás → összefoglaló finomítási lépés | Ugyanaz `CATALOG`; a lépések a terv kimenetéből származnak |
 
-### Forgatókönyv narratíva
-Egy mérnöki produktivitási eszköz heterogén feladatokat kap: kód refaktorálása, architekturális jegyzetek összegzése, visszajelzések osztályozása. A késleltetés és az erőforrás-felhasználás minimalizálása érdekében egy kis általános modell tervez és összegzi, egy kódra specializált modell kezeli a refaktorálást, és egy könnyű osztályozásra képes modell címkézi a visszajelzéseket. A pipeline szkript bemutatja a láncolást + finomítást; az irányító szkript az adaptív egyetlen prompt irányítást izolálja.
+### A forgatókönyv leírása
+Egy mérnöki produktivitást növelő eszköz sokféle feladatot kap: kód refaktorálását, architekturális jegyzetek összefoglalását és visszajelzések osztályozását. A késleltetés és az erőforrás-felhasználás minimalizálásához egy kis, általános célú modell készíti el a tervet és az összefoglalókat, egy kódolásra specializált modell végzi a refaktorálást, egy könnyű, osztályozásra képes modell pedig címkézi a visszajelzéseket. A folyamat parancsfájlja bemutatja a láncolást és a finomítást; az útválasztó parancsfájlja pedig elkülöníti az adaptív, egyetlen prompton alapuló útválasztást.
 
-### Katalógus pillanatkép
+### Katalógus-pillanatkép
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Példa teszt promptok
+### Példateszt-promptok
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Trace kiterjesztés (opcionális)
-Adj hozzá lépésenkénti trace JSON sorokat a `models_pipeline.py` fájlhoz:
+### Trace-bővítmény (Opcionális)
+Lépésenkénti trace-JSON-sorok hozzáadása ehhez: `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
+### Eszkalációs heurisztika (Ötlet)
+Ha a terv olyan kulcsszavakat tartalmaz, mint az „optimalizálás”, „biztonság”, vagy a lépés hossza > 280 karakter → válts nagyobb modellre (például `gpt-oss-20b`) csak az adott lépésnél.
 
-### Eszkalációs heurisztika (ötlet)
-Ha a terv kulcsszavakat tartalmaz, mint "optimalizálás", "biztonság", vagy a lépés hossza > 280 karakter → eszkalálás nagyobb modellre (pl. `gpt-oss-20b`) csak arra a lépésre.
+### Opcionális bővítések
 
-### Opcionális fejlesztések
+| Terület | Bővítés | Érték | Tipp |
+|------|-------------|-------|------|
+| Gyorsítótárazás | A kezelő- és kliensobjektumok újrafelhasználása | Kisebb késleltetés, kevesebb többletterhelés | Használd a `workshop_utils.get_client` |
+| Használati metrikák | Tokenek és lépésenkénti késleltetés rögzítése | Profilozás és optimalizálás | Mérd az egyes irányított hívások idejét; tárold őket a trace-listában |
+| Adaptív útválasztás | Bizalmi szint / költségtudatos | Jobb minőség–költség arány | Pontozás hozzáadása: ha a prompt > N karakteres, vagy a regex tartományspecifikus egyezést talál → irányítás nagyobb modellhez |
+| Dinamikus képességjegyzék | A katalógus újratöltése futás közben | Nincs szükség újraindításra vagy ismételt üzembe helyezésre | Betöltés `catalog.json` futás közben; a fájl időbélyegének figyelése |
+| Tartalék stratégia | Megbízhatóság meghibásodások esetén | Nagyobb rendelkezésre állás | Elsődleges próbálkozás → kivétel esetén tartalék alias |
+| Folyamatos adatfolyamú folyamat | Korai visszajelzés | Jobb felhasználói élmény | Minden lépés adatfolyamként továbbítása, a végső finomítás bemenetének pufferelése |
+| Vektoralapú szándékbeágyazások | Árnyaltabb útválasztás | Pontosabb szándékfelismerés | Prompt beágyazása, klaszterezése és a centroid képességhez rendelése |
+| Trace exportálása | Ellenőrizhető lánc | Megfelelőségi/jelentéskészítés | JSON-sorok kibocsátása: lépés, szándék, modell, latency_ms, tokenek |
+| Költségszimuláció | Felhőbe költözés előtti becslés | Költségvetés-tervezés | Elméleti költség hozzárendelése/tokenenként és modellenként, valamint összesítés feladatonként |
+| Determinisztikus mód | Reprodukálhatóság | Stabil teljesítménymérés | Környezeti változó: `temperature=0`, rögzített lépésszám |
 
-| Terület | Fejlesztés | Érték | Tipp |
-|---------|------------|-------|------|
-| Gyorsítótárazás | Újrahasználható manager + kliens objektumok | Alacsonyabb késleltetés, kevesebb terhelés | Használj `workshop_utils.get_client` |
-| Használati metrikák | Tokenek és lépésenkénti késleltetés rögzítése | Profilozás és optimalizálás | Mérd az egyes irányított hívásokat; tárold a trace listában |
-| Adaptív irányítás | Bizalom / költség tudatos | Jobb minőség-költség arány | Pontozás hozzáadása: ha a prompt > N karakter vagy regex illeszkedik a domainhez → eszkalálás nagyobb modellre |
-| Dinamikus képesség-regisztráció | Katalógus hot reload | Újratelepítés nélküli frissítés | Töltsd be a `catalog.json` fájlt futásidőben; figyeld a fájl időbélyegét |
-| Visszaesési stratégia | Hiba esetén robusztusság | Magasabb rendelkezésre állás | Próbáld meg az elsődlegest → hiba esetén tartalék alias |
-| Streaming pipeline | Korai visszajelzés | UX javítás | Streameld az egyes lépéseket és puffereld a végső finomítási bemenetet |
-| Vektor szándék beágyazások | Finomabb irányítás | Magasabb szándék pontosság | Ágyazd be a promptot, klaszterezd és térképezd a centroidot → képesség |
-| Trace exportálás | Auditálható lánc | Megfelelőség/jelentéskészítés | JSON sorok kibocsátása: lépés, szándék, modell, késleltetés_ms, tokenek |
-| Költség szimuláció | Felhő előzetes becslés | Költségtervezés | Rendelj jelképes költséget/token modellenként és összesítsd feladatonként |
-| Determinisztikus mód | Reprodukálhatóság | Stabil benchmarking | Környezet: `temperature=0`, fix lépésszám |
-
-#### Trace struktúra példa
+#### Trace-struktúra – példa
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Adaptív eszkaláció vázlat
+#### Adaptív eszkaláció – vázlat
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Modellkatalógus hot reload
+#### Modellkatalógus újratöltése futás közben
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

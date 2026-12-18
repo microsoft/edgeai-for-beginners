@@ -1,26 +1,26 @@
-# Työpajan pikaopas
+# Workshopin pika-aloitusopas
 
-## Esivaatimukset
+## Edellytykset
 
 ### 1. Asenna Foundry Local
 
-Noudata virallista asennusohjetta:
+Noudata virallista asennusopasta:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Asenna Python-riippuvuudet
 
-Työpajan hakemistosta:
+Workshop-hakemistosta:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,7 +36,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Työpajan esimerkkien suorittaminen
+## Workshop-esimerkkien suorittaminen
 
 ### Istunto 01: Peruskeskustelu
 
@@ -47,7 +47,7 @@ python -m session01.chat_bootstrap "What are the benefits of local AI?"
 
 **Ympäristömuuttujat:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -60,7 +60,7 @@ python -m session02.rag_pipeline
 
 **Ympäristömuuttujat:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,9 +72,9 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Huom**: Vaatii lisäriippuvuuksia, jotka asennetaan `requirements.txt`-tiedoston kautta
+**Huomautus**: Edellyttää lisäriippuvuuksien asentamista komennolla `requirements.txt`
 
-### Istunto 03: Suorituskyvyn arviointi
+### Istunto 03: Suorituskyvyn vertailu
 
 ```bash
 cd Workshop/samples
@@ -83,13 +83,13 @@ python -m session03.benchmark_oss_models
 
 **Ympäristömuuttujat:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Tuloste**: JSON, joka sisältää viive-, läpimeno- ja ensimmäisen tokenin metrikat
+**Tuloste**: JSON, joka sisältää viiveen, läpimenon ja ensimmäisen tokenin mittarit
 
 ### Istunto 04: Mallien vertailu
 
@@ -100,12 +100,12 @@ python -m session04.model_compare
 
 **Ympäristömuuttujat:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Istunto 05: Moniagenttinen orkestrointi
+### Istunto 05: Moniagenttiorkestrointi
 
 ```bash
 cd Workshop/samples
@@ -114,8 +114,8 @@ python -m session05.agents_orchestrator
 
 **Ympäristömuuttujat:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -126,7 +126,7 @@ cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testaa reitityslogiikkaa** useilla tarkoituksilla (koodi, tiivistäminen, luokittelu)
+**Testaa reitityslogiikkaa** useilla tarkoitteilla (koodi, tiivistäminen, luokittelu)
 
 ### Istunto 06: Putki
 
@@ -134,55 +134,55 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**Monimutkainen monivaiheinen putki**, joka sisältää suunnittelun, toteutuksen ja tarkennuksen
+**Monivaiheinen putki** suunnittelulla, suorittamisella ja tarkentamisella
 
-## Skriptit
+## Komentosarjat
 
-### Vie suorituskykyraportti
+### Vie vertailuraportti
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Tuloste**: Markdown-taulukko + JSON-metrikat
+**Tuloste**: Markdown-taulukko ja JSON-mittarit
 
-### Markdown CLI -mallien tarkistus
+### Markdown CLI -mallien lint-tarkistus
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Tarkoitus**: Havaitse vanhentuneet CLI-mallit dokumentaatiosta
+**Tarkoitus**: Tunnistaa vanhentuneet CLI-mallit dokumentaatiosta
 
 ## Testaus
 
-### Savutestit
+### Pikatestit
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Testit**: Keskeisten esimerkkien perustoiminnallisuus
+**Testaa**: Keskeisten esimerkkien perustoiminnallisuuden
 
-## Vianetsintä
+## Vianmääritys
 
-### Palvelu ei käynnissä
+### Palvelu ei ole käynnissä
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Moduulin tuontivirheet
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Mallia ei löydy
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Ympäristömuuttujien viite
 
-### Ydinmääritykset
-| Muuttuja | Oletus | Kuvaus |
+### Keskeiset määritykset
+| Muuttuja | Oletusarvo | Kuvaus |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | Vaihtelee | Käytettävä mallialias |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Ylikirjoita palvelun päätepiste |
+| `FOUNDRY_LOCAL_ALIAS` | Vaihtelee | Käytettävä mallin alias |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tyhjä) | Yhdistä olemassa olevaan OpenAI-yhteensopivaan palveluun |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valinnainen paikallisen SDK-palvelun sidontaosoite |
 | `SHOW_USAGE` | `0` | Näytä tokenien käyttötilastot |
-| `RETRY_ON_FAIL` | `1` | Ota käyttöön uudelleenyritto |
-| `RETRY_BACKOFF` | `1.0` | Alustava viive uudelleenyrittämisessä (sekuntia) |
+| `RETRY_ON_FAIL` | `1` | Ota uudelleenyrityslogiikka käyttöön |
+| `RETRY_BACKOFF` | `1.0` | Alkuperäinen uudelleenyrityksen viive (sekuntia) |
 
 ### Istuntokohtaiset
-| Muuttuja | Oletus | Kuvaus |
+| Muuttuja | Oletusarvo | Kuvaus |
 |----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Upotusmalli |
 | `RAG_QUESTION` | Katso esimerkki | RAG-testikysymys |
 | `BENCH_MODELS` | Vaihtelee | Pilkulla erotetut mallit |
-| `BENCH_ROUNDS` | `3` | Suorituskykytestin iteroinnit |
-| `BENCH_PROMPT` | Katso esimerkki | Suorituskykytestin kehotus |
+| `BENCH_ROUNDS` | `3` | Vertailukierrosten määrä |
+| `BENCH_PROMPT` | Katso esimerkki | Vertailukehote |
 | `BENCH_STREAM` | `0` | Mittaa ensimmäisen tokenin viive |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Ensisijainen agenttimalli |
-| `AGENT_MODEL_EDITOR` | Ensisijainen | Editorin agenttimalli |
-| `SLM_ALIAS` | `phi-4-mini` | Pieni kielimalli |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Ensisijaisen agentin malli |
+| `AGENT_MODEL_EDITOR` | Ensisijainen | Muokkaaja-agentin malli |
+| `SLM_ALIAS` | `qwen3-0.6b` | Pieni kielimalli |
 | `LLM_ALIAS` | `qwen2.5-7b` | Suuri kielimalli |
-| `COMPARE_PROMPT` | Katso esimerkki | Vertailukehotus |
+| `COMPARE_PROMPT` | Katso esimerkki | Vertailukehote |
 
 ## Suositellut mallit
 
 ### Kehitys ja testaus
+- **qwen3-0.6b** - Pieni, suorittimeen soveltuva lähtökohta
 - **phi-4-mini** - Tasapainoinen laatu ja nopeus
-- **qwen2.5-0.5b** - Erittäin nopea luokittelussa
-- **gemma-2-2b** - Hyvä laatu, kohtuullinen nopeus
+- **qwen2.5-0.5b** - Erittäin nopea luokitteluun
+- **qwen3-1.7b** - Suurempi Qwen 3 -vaihtoehto
 
-### Tuotantokäyttö
+### Tuotantokäyttötilanteet
 - **phi-4-mini** - Yleiskäyttöinen
-- **deepseek-coder-1.3b** - Koodin generointi
-- **qwen2.5-7b** - Korkealaatuiset vastaukset
+- **qwen2.5-coder-0.5b** - Koodin generointi
+- **qwen2.5-7b** - Laadukkaat vastaukset
 
 ## SDK-dokumentaatio
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Apua saatavilla
+## Ohjeiden saaminen
 
-1. Tarkista palvelun tila: `foundry service status`
-2. Katso lokit: Tarkista Foundry Local -palvelun lokit
+1. Tarkista palvelun tila: `foundry server status`
+2. Tarkastele lokeja: Tarkista Foundry Local -palvelun lokit
 3. Tarkista SDK-dokumentaatio: https://github.com/microsoft/Foundry-Local
-4. Tutustu esimerkkikoodiin: Kaikissa esimerkeissä on yksityiskohtaiset kommentit
+4. Tutustu esimerkkikoodiin: Kaikissa esimerkeissä on yksityiskohtaiset docstring-kommentit
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-1. Suorita kaikki työpajan istunnot järjestyksessä
-2. Kokeile erilaisia malleja
-3. Muokkaa esimerkkejä omiin käyttötarkoituksiisi
+1. Suorita kaikki Workshop-istunnot järjestyksessä
+2. Kokeile eri malleja
+3. Muokkaa esimerkkejä käyttötapauksiisi sopiviksi
 
 ---
 
-**Viimeksi päivitetty**: 2025-01-08  
-**Työpajan versio**: Uusin  
-**SDK**: Foundry Local Python SDK
+**Päivitetty viimeksi**: 2025-01-08  
+**Workshop-versio**: Uusin  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

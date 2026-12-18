@@ -62,26 +62,23 @@
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
 ### ವ್ಯವಸ್ಥೆ ಅಗತ್ಯಗಳು
-- **Python**: 3.9+ asyncio ಬೆಂಬಲದೊಂದಿಗೆ
-- **ಮೆಮೊರಿ**: ಬಹು ಏಜೆಂಟ್‌ಗಳಿಗೆ 16GB+ ಶಿಫಾರಸು
-- **ಸಂಗ್ರಹಣೆ**: ಬಹು ಮಾದರಿಗಳಿಗೆ 15GB+
-- **CPU/GPU**: ಬಹು-ಕೋರ್ ಪ್ರೊಸೆಸರ್, GPU ಶಿಫಾರಸು
+- **Python**: asyncio ಬೆಂಬಲದೊಂದಿಗೆ 3.11–3.13
+- **ಮೆಮೊರಿ**: ಬಹು ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ 16GB+ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ
+- **ಸಂಗ್ರಹಣೆ**: ಬಹು ಮಾದರಿಗಳಿಗಾಗಿ 15GB+
+- **CPU/GPU**: ಬಹು-ಕೋರ್ ಪ್ರೊಸೆಸರ್, GPU ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ
 
 ### ಅವಲಂಬನೆಗಳು
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸೆಟ್‌ಅಪ್
 ```powershell
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ
+# Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# ಏಜೆಂಟ್‌ಗಳಿಗೆ ಶಿಫಾರಸು ಮಾಡಲಾದ ಮಾದರಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## ತ್ವರಿತ ಪ್ರಾರಂಭ
@@ -90,14 +87,14 @@ foundry model download phi-3.5-mini
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
-# ಆರ್ಕೆಸ್ಟ್ರೇಟರ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
+# Initialize the orchestrator
 orchestrator = AgentOrchestrator()
 
-# ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+# Add specialized agents
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
-# ಸಂಕೀರ್ಣ ಕಾರ್ಯವನ್ನು ನಿರ್ವಹಿಸಿ
+# Execute a complex task
 result = await orchestrator.execute_task(
     "Create a Python script that analyzes web traffic data and generates a report"
 )
@@ -322,7 +319,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ### ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಮಾದರಿಗಳು
 ```python
-# ಮೈಕ್ರೋಸಾಫ್ಟ್‌ನ ಫಂಕ್ಷನ್ ಕಾಲಿಂಗ್ ಸ್ಕೀಮಾ ಅನುಸಾರ ಸಾಧನಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ
+# Define tools following Microsoft's function calling schema
 def define_foundry_tools():
     return [
         {
@@ -354,25 +351,37 @@ def define_foundry_tools():
         }
     ]
 
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್‌ನೊಂದಿಗೆ ಏಕೀಕರಣ
+# Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # ಫಂಕ್ಷನ್ ಕಾಲಿಂಗ್‌ಗೆ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಸಂರಚಿಸಿ
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
-    # ಸಂಭಾಷಣೆಯಲ್ಲಿ ಸಾಧನಗಳನ್ನು ಬಳಸಿ
+    # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## ಉನ್ನತ ಮಟ್ಟದ ಸಂಯೋಜನೆ ವೈಶಿಷ್ಟ್ಯಗಳು
@@ -426,12 +435,12 @@ class QualityController:
 
 ### 1. ಮಾದರಿ ಲೋಡ್ ಸಮತೋಲನ
 ```python
-# ಉತ್ತಮ ಸಂಪನ್ಮೂಲ ಬಳಕೆಗೆ ಮಾದರಿಗಳನ್ನು ಏಜೆಂಟ್‌ಗಳ ನಡುವೆ ಹಂಚಿಕೆಮಾಡಿ
+# Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -470,13 +479,13 @@ orchestrator.configure_concurrency(concurrency_config)
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
-    # ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಆರ್ಕೆಸ್ಟ್ರೇಟರ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
+    # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
-    # ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯವನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ
+    # Define the development task
     task = """
     Create a web application that:
     1. Analyzes user behavior data
@@ -485,7 +494,7 @@ async def software_development_workflow():
     4. Has comprehensive tests
     """
     
-    # ಸಂಯೋಜಿತ ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ನಿರ್ವಹಿಸಿ
+    # Execute coordinated workflow
     result = await orchestrator.execute_workflow(
         task=task,
         workflow_type="software_development",
@@ -559,16 +568,16 @@ async def collaborative_problem_solving():
 
 ### ಏಜೆಂಟ್ ಸಂರಚನೆ
 ```python
-# ವೈಯಕ್ತಿಕ ಏಜೆಂಟ್‌ಗಳನ್ನು ಸಂರಚಿಸಿ
+# Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -668,6 +677,6 @@ print(f"Completeness: {quality_report.completeness_score}")
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ತಪ್ಪುಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

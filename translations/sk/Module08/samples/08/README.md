@@ -1,454 +1,222 @@
-# Windows 11 Chat Sample - Foundry Local
+# Ukážka chatu vo Windows 11 – Foundry Local
 
-Moderná chatovacia aplikácia pre Windows 11, ktorá integruje Microsoft Foundry Local s krásnym natívnym rozhraním. Vytvorená pomocou Electronu a podľa oficiálnych vzorov Microsoft Foundry Local.
+Táto ukážka v Electron poskytuje jednoduché desktopové rozhranie na chatovanie s modelom spusteným
+vo vašom počítači. Electron kombinuje webové rozhranie s desktopovou aplikáciou.
+Začnite tu a preskúmajte načítavanie modelov, požiadavky na chat a obmedzený most
+medzi rozhraním a procesom hlavnej aplikácie.
 
-## Prehľad
+Ukážka používa JavaScriptové SDK Foundry Local **2.5.0**. Spúšťa voliteľnú
+lokálnu službu HTTP a odosiela požiadavky kompatibilné s OpenAI pomocou **vyriešeného modelu
+ID**, nie aliasu z katalógu. Nepoužíva cloudový model ani nevyžaduje cloudový kľúč.
 
-Tento príklad ukazuje, ako vytvoriť produkčne pripravenú chatovaciu aplikáciu, ktorá využíva lokálne AI modely prostredníctvom Foundry Local, poskytujúc používateľom súkromné AI konverzácie bez závislosti na cloude.
+## Požiadavky
 
-## Funkcie
+Použite Windows 11 na hardvéri x64 alebo ARM64, s aspoň 8 GB RAM a 10 GB voľného
+úložiska. Väčšie modely potrebujú viac pamäte. Na inštaláciu
+závislostí a stiahnutie modelu je potrebný prístup na internet; odpovede sa generujú lokálne.
 
-### 🎨 **Natívny dizajn Windows 11**
-- Integrácia Fluent Design System
-- Efekty materiálu Mica a transparentnosť
-- Podpora natívneho tematického vzhľadu Windows 11
-- Responzívne rozloženie pre všetky veľkosti obrazovky
-- Automatické prepínanie medzi tmavým a svetlým režimom
+Nainštalujte [Node.js 26 LTS](https://nodejs.org/en/download) s npm **vo verzii 11.21.3 alebo novšej**,
+a Git. Pri nasledujúcich kontrolách sa použili Node.js 26.15.0 a npm 11.21.3. Balík
+podporuje Node.js 22.12 alebo novší, ale použite podporované vydanie LTS, nie
+vydanie po skončení životnosti. Electron je závislosťou projektu, takže globálnu inštaláciu
+Electronu nepotrebujete.
 
-### 🤖 **Integrácia AI modelov**
-- Integrácia služby Foundry Local
-- Podpora viacerých modelov s možnosťou ich výmeny
-- Odpovede v reálnom čase
-- Prepínanie medzi lokálnymi a cloudovými modelmi
-- Monitorovanie stavu modelov
+Ak chcete voliteľne kontrolovať katalóg z príkazového riadka, nainštalujte Foundry Local **2.5.0**
+podľa pokynov na stránke [Foundry Local](https://foundrylocal.ai).
+Aplikácia používa vlastného správcu SDK; spustenie samostatného servera CLI
+nenastaví koncový bod aplikácie.
 
-### 💬 **Chatovacia skúsenosť**
-- Indikátory písania v reálnom čase
-- Ukladanie histórie správ
-- Export chatových konverzácií
-- Vlastné systémové výzvy
-- Vetvenie a správa konverzácií
+## Nastavenie a spustenie
 
-### ⚡ **Výkonnostné funkcie**
-- Lazy loading a virtualizácia
-- Optimalizované vykresľovanie pre dlhé konverzácie
-- Predbežné načítanie modelov na pozadí
-- Efektívne spravovanie pamäte
-- Plynulé animácie a prechody
+Otvorte PowerShell v naklonovanom úložisku a prejdite do adresára ukážky.
+Nasledujúce príkazy spúšťajte v tomto adresári, aby používali manifest ukážky.
 
-## Architektúra
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Predpoklady
-
-### Systémové požiadavky
-- **OS**: Windows 11 (odporúčaný 22H2 alebo novší)
-- **RAM**: Minimálne 8GB, odporúčaných 16GB+ pre väčšie modely
-- **Úložisko**: 10GB+ voľného miesta pre modely
-- **GPU**: Voliteľné, ale odporúčané pre rýchlejšie spracovanie
-
-### Softvérové závislosti
-- **Node.js**: v18.0.0 alebo novší
-- **Foundry Local**: Najnovšia verzia od Microsoftu
-- **Git**: Na klonovanie a vývoj
-
-## Inštalácia
-
-### 1. Inštalácia Foundry Local
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Klonovanie a nastavenie
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Konfigurácia prostredia
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Spustenie aplikácie
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Štruktúra projektu
+`npm ci` nainštaluje presné verzie závislostí uvedené v `package-lock.json`. V
+manifeste je zaznamenané aj schválenie kontrolovaného natívneho inštalačného skriptu Foundry Local
+pre novšie vydania npm. Táto ukážka vytvára inštalačné balíky NSIS a prenosné
+spustiteľné súbory, preto nepotrebuje inštalačné balíky Squirrel z electron-builder.
+Nastavenie ukážky `.npmrc` nastavuje `legacy-peer-deps=true`, čím sa zabráni tomu, aby npm automaticky inštaloval
+tieto nepoužívané závislosti peer. Príkazy npm spúšťajte z tohto adresára,
+aby npm použil toto nastavenie.
 
-```
+Pri prvom spustení sa stiahne a načíta `qwen3-0.6b` ešte pred otvorením okna.
+Môže to trvať niekoľko minút. Dostupnosť v katalógu závisí od vášho hardvéru
+a môže sa meniť; uvedenie lokálneho modelu nezaručuje žiadne pravidlá životného cyklu
+ani ukončenia podpory v cloude.
+
+Vyberte **Lokálny model** a **Načítať model** na zmenu modelov. Zadajte otázku a
+vyberte **Odoslať správu**. Odpovede sa zobrazia po dokončení generovania (toto rozhranie
+nezobrazuje tokeny priebežne). **Nová konverzácia** vymaže kontext aktuálneho chatu.
+Zmena modelov tiež začne novú konverzáciu.
+
+### Verzie závislostí
+
+Súbor lockfile zaznamenáva nižšie uvedené testované verzie (skontrolované 13. decembra 2026).
+Electron a OpenAI v manifeste používajú rozsahy s caretom, ktoré umožňujú aktualizácie v rámci
+rovnakej hlavnej verzie pri zámernej aktualizácii súboru lockfile. `npm ci`
+naďalej používa testované verzie.
+
+| Balík | Testovaná verzia | Najnovšie overené stabilné vydanie |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+Najnovšie stabilné vydania Electron 45.7.0 a OpenAI 7.74.0 ešte neboli
+overené s touto ukážkou. Nie sú potrebné žiadne predbežné balíky. Aplikácia používa
+vstavaný modul Node.js `crypto.randomUUID()` namiesto samostatnej závislosti UUID.
+
+## Ako táto ukážka funguje
+
+Renderer je webová stránka zobrazená v Electron. Nemá priamy prístup k Node.js ani
+k modelu. Preload skript sprístupňuje malú súpravu metód na
+medziprocesovú komunikáciu (IPC) aby stránka mohla požiadať o načítanie modelu a chat.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Podrobný pohľad na kľúčové funkcie
+SDK vyrieši alias katalógu, stiahne a načíta vybraný model a
+spustí jeho vstavanú webovú službu. Hlavný proces odovzdá `model.id` klientovi OpenAI
+Modely zostávajú v hlavnom procese; cez most IPC prechádzajú iba serializovateľné
+informácie o modeloch.
 
-### Integrácia Windows 11
+SDK OpenAI stále podporuje `chat.completions.create()`, čo zodpovedá koncovému bodu
+Foundry Local `/v1/chat/completions` . Aktualizácia klienta nevyžaduje
+prepnúť túto ukážku na cloudové API. `electron-store` teraz sprístupňuje predvolený export modulu
+ES, ku ktorému sa pristupuje ako k `.default` z hlavného procesu CommonJS.
 
-**Fluent Design System**
-- Materiály pozadia Mica
-- Efekty transparentnosti Acrylic
-- Zaoblené rohy a moderné rozostupy
-- Natívna farebná paleta Windows 11
-- Semantické farebné tokeny pre prístupnosť
+## Vývoj a balenie
 
-**Natívne funkcie Windows**
-- Integrácia zoznamu skokov pre nedávne chaty
-- Notifikácie Windows pre nové správy
-- Pokrok na paneli úloh pre operácie modelov
-- Integrácia systémovej lišty s rýchlymi akciami
-- Podpora autentifikácie Windows Hello
+Vývojový režim otvorí vývojárske nástroje Electronu. Jednotkové testy používajú
+vstavaný testovací nástroj Node.js a nevyžadujú samostatný testovací framework.
 
-### Správa AI modelov
-
-**Lokálne modely**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Hybridná podpora cloudu/lokálneho režimu**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Funkcie chatovacieho rozhrania
-
-**Streamovanie v reálnom čase**
-- Zobrazenie odpovedí po tokenoch
-- Plynulé animácie písania
-- Možnosť zrušenia požiadaviek
-- Indikátory písania a stavu
-
-**Správa konverzácií**
-- Ukladanie histórie chatu
-- Export/import konverzácií
-- Vyhľadávanie a filtrovanie správ
-- Vetvenie konverzácií
-- Vlastné systémové výzvy pre každú konverzáciu
-
-**Prístupnosť**
-- Plná navigácia pomocou klávesnice
-- Kompatibilita so čítačkami obrazovky
-- Podpora režimu vysokého kontrastu
-- Prispôsobiteľné veľkosti písma
-- Integrácia hlasového vstupu
-
-## Príklady použitia
-
-### Základná integrácia chatu
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Správa modelov
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Nastavenia a prispôsobenie
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Možnosti konfigurácie
-
-### Nastavenia aplikácie
-- **Téma**: Automatický, svetlý, tmavý režim
-- **Model**: Predvolený výber modelu
-- **Výkon**: Nastavenia spracovania
-- **Súkromie**: Politiky uchovávania údajov
-- **Notifikácie**: Upozornenia na správy
-- **Skratky**: Klávesové skratky
-
-### Nastavenia chatu
-- **Streamovanie**: Povolenie/zakázanie odpovedí v reálnom čase
-- **Dĺžka kontextu**: Pamäť konverzácie
-- **Teplota**: Kreativita odpovedí
-- **Maximálny počet tokenov**: Limity dĺžky odpovedí
-- **Systémové výzvy**: Predvolené správanie asistenta
-
-### Nastavenia modelov
-- **Automatické sťahovanie**: Automatické aktualizácie modelov
-- **Veľkosť cache**: Limity úložiska lokálnych modelov
-- **Režim výkonu**: Preferencie CPU vs GPU
-- **Kontroly stavu**: Intervaly monitorovania
-
-## Vývoj
-
-### Vytvorenie zo zdroja
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Test smoke spustí skutočnú aplikáciu s dočasným profilom nastavení,
+načíta natívne SDK, skontroluje katalóg a most preload a ukončí sa. Model
+nesťahuje ani negeneruje odpoveď a uložené chaty zostávajú
+nezmenené. Jednotkové testy tiež odosielajú skutočnú požiadavku SDK OpenAI na lokálny testovací
+server; táto kontrola nie je testom odvodenia modelu. Nie je nakonfigurovaný žiadny
+príkaz na lintovanie JavaScriptu.
 
-# Create installer
+Zostavenie pre Windows vykonajte na Windows, pričom použite rovnakú architektúru ako na
+počítači, na ktorom ste nainštalovali závislosti (x64 na x64, ARM64 na ARM64). Krok
+inštalácie SDK pripraví natívne knižnice pre daný počítač; nepoužívajte znova jeho
+`node_modules` adresár pre inú architektúru. Používa sa predvolená ikona Electronu;
+nie sú potrebné vlastné ikony ani podklady inštalátora. Archív aplikácie Electron
+(ASAR) je v tejto ukážke vypnutý, aby cesty k natívnym knižniciam SDK ukazovali na
+skutočné súbory na disku.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Ladenie
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Výstup inštalátora nie je podpísaný a táto vzdelávacia ukážka nemá službu na publikovanie aktualizácií
+ani závislosť od automatického aktualizátora. Nejde o aplikáciu
+pripravenú na produkčné nasadenie.
 
-# View developer tools
-# Press F12 in the application
-```
+Vo Windows 11 x64 prešli čistá inštalácia, všetkých 10 jednotkových/testov API, test smoke Electronu,
+natívny koncový bod HTTP, `/v1/models` nezabalené zostavenie a balenie NSIS
+aj prenosnej verzie. Po aktualizácii závislosti nástroja na zostavovanie opísanej
+nižšie znova prešli čistá inštalácia, jednotkové/testy API, test smoke, nezabalené
+zostavenie a balenie NSIS aj prenosnej verzie. Nezabalené zostavenie
+obsahovalo rovnaké súbory ako pred aktualizáciou. Sťahovanie modelu a generovanie odpovedí
+modelom, inštalácia vygenerovaného spustiteľného súboru ani prevádzka ARM64 neboli
+overené.
 
-### Testovanie
-```bash
-# Run unit tests
-npm test
+### Prepisy závislostí nástrojov na zostavovanie
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, najnovšie stabilné vydanie, závisí od verzií
+`tar`, `glob` a `minimatch` s verejne známymi bezpečnostnými upozorneniami. Tieto balíky sa používajú iba
+v nástrojoch na zostavovanie, nie v spustenej aplikácii. Pole `overrides` v
+súbore `package.json` presunie zostavovač na novšie verzie, ktoré už používa nasledujúca hlavná
+verzia electron-builder:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Prepis | Účinok |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Nahrádza `glob` verziu 7 verziou `glob` 14.0.6 alebo novšou |
+| `@electron/universal` `^3.0.6` | Používa ASAR 4; potrebné iba pri univerzálnych zostaveniach macOS |
+| `minimatch` `^11.0.8` pre `app-builder-lib` | Nahrádza závislosť zostavovača `minimatch` 10 |
+| `tar` `^8.0.2` za `app-builder-lib` | Zostavovač rozbaľuje stiahnuté nástroje na zostavovanie pomocou `tar` |
 
-## Optimalizácia výkonu
+Položka `node-gyp` zachováva `node-gyp` vo verzii `tar` 7. node-gyp 12.4.0, ktorý používa
+`@electron/rebuild` 4.2.1, nedokáže stiahnuť hlavičkové súbory Node.js pomocou `tar` 8.
+node-gyp 13.2.0 pridáva podporu `tar` verzie 8. Keď bude táto verzia dostupná, pridajte prepis
+`node-gyp` `^13.2.0` , odstráňte položku `tar` 7 a zvýšte rozsah
+`engines.node` tak, aby zodpovedal node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Táto ukážka používa vopred zostavené natívne knižnice, takže balenie nespúšťa node-gyp.
 
-### Správa pamäte
-- Efektívna virtualizácia správ
-- Automatické zberanie odpadu
-- Monitorovanie pamäte modelov
-- Vyčistenie zdrojov pri ukončení
+Spustite `npm audit` na kontrolu bezpečnostných upozornení závislostí. Dňa 13. decembra 2026 úplný
+audit nahlásil **1 závažný** nález: `tar` 7.5.24, používaný iba `node-gyp`
+prostredníctvom `@electron/rebuild`. `npm audit --omit=dev` nahlásil **žiadne**. Nespúšťajte
+ho `npm audit fix --force` naslepo: môže zmeniť testovanú sadu nástrojov.
 
-### Optimalizácia vykresľovania
-- Virtuálne rolovanie pre dlhé konverzácie
-- Lazy loading histórie správ
-- Optimalizované aktualizácie React/DOM
-- Animácie akcelerované GPU
+## Riešenie problémov a ukladanie údajov
 
-### Optimalizácia siete
-- Pooling pripojení
-- Dávkovanie požiadaviek
-- Automatická logika opakovania
-- Podpora offline režimu
+Ak sa spustenie nepodarí, aplikácia zobrazí chybové dialógové okno. Skontrolujte správu,
+dostupné miesto na disku, sieťové pripojenie potrebné pri prvom sťahovaní a katalóg
+modelov. Dostupné aliasy si môžete prezrieť pomocou `foundry model list` ak je nainštalované
+voliteľné CLI. Ak predvolený alias nie je dostupný, pred prvým spustením zmeňte
+`model` predvolenú hodnotu v `electron.js` .
 
-## Bezpečnostné aspekty
+Nastavenia a história konverzácií sa ukladajú pomocou `electron-store` do používateľského
+adresára s údajmi aplikácie Electron. Toto úložisko nie je **šifrované**. Zatvorením
+aplikácie sa uvoľní aktuálny model a zruší sa správca SDK.
+Do tejto vzdelávacej ukážky nezadávajte citlivé informácie.
 
-### Ochrana údajov
-- Architektúra orientovaná na lokálne spracovanie
-- Žiadny prenos údajov do cloudu (lokálny režim)
-- Šifrované ukladanie konverzácií
-- Bezpečné spravovanie poverení
+Ak ste už spustili staršiu verziu, zmena predvolenej hodnoty v zdrojovom kóde nenahradí
+uložený výber modelu. Keď je aplikácia zatvorená, zálohujte a odstráňte jej
+súbor `config.json` z adresára `Foundry Local Chat` alebo
+`foundry-local-chat-windows11` priečinka v rámci `%APPDATA%` na obnovenie predvolených nastavení
+a histórie. Presný názov priečinka závisí od spôsobu spustenia Electronu.
 
-### Bezpečnosť aplikácie
-- Procesy rendereru v sandboxe
-- Politika bezpečnosti obsahu (CSP)
-- Žiadne vzdialené vykonávanie kódu
-- Bezpečná komunikácia IPC
+Prepínanie na cloud, export konverzácií, efekty Mica, automatické aktualizácie a
+testy typu end-to-end nie sú touto ukážkou implementované ani nakonfigurované. Jej
+zásady zabezpečenia obsahu blokujú sieťové pripojenia rendereru; požiadavky na model
+odosiela iba hlavný proces.
 
-## Riešenie problémov
+## Pokračujte v štúdiu
 
-### Bežné problémy
-
-**Foundry Local sa nespúšťa**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Zlyhanie načítania modelov**
-- Skontrolujte dostatok miesta na disku
-- Overte internetové pripojenie pre sťahovanie
-- Uistite sa, že ovládače GPU sú aktuálne
-- Vyskúšajte rôzne varianty modelov
-
-**Problémy s výkonom**
-- Monitorujte systémové zdroje
-- Upravte nastavenia modelov
-- Povolenie hardvérovej akcelerácie
-- Zatvorte iné aplikácie náročné na zdroje
-
-### Režim ladenia
-Povolenie logovania ladenia nastavením premenných prostredia:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Prispievanie
-
-### Nastavenie vývoja
-1. Forknite repozitár
-2. Vytvorte vetvu pre funkciu
-3. Nainštalujte závislosti: `npm install`
-4. Urobte zmeny a otestujte
-5. Podajte pull request
-
-### Štýl kódu
-- Poskytnutá konfigurácia ESLint
-- Prettier na formátovanie kódu
-- TypeScript pre typovú bezpečnosť
-- JSDoc komentáre pre dokumentáciu
-
-## Výsledky učenia
-
-Po dokončení tohto príkladu budete rozumieť:
-
-1. **Natívny vývoj pre Windows 11**
-   - Implementácia Fluent Design System
-   - Integrácia natívnych funkcií Windows
-   - Najlepšie praktiky bezpečnosti Electronu
-
-2. **Integrácia AI modelov**
-   - Architektúra služby Foundry Local
-   - Správa životného cyklu modelov
-   - Monitorovanie výkonu a optimalizácia
-
-3. **Systémy chatu v reálnom čase**
-   - Spracovanie odpovedí v reálnom čase
-   - Správa stavu konverzácie
-   - Vzory používateľskej skúsenosti
-
-4. **Vývoj produkčných aplikácií**
-   - Riešenie chýb a obnova
-   - Optimalizácia výkonu
-   - Bezpečnostné aspekty
-   - Testovacie stratégie
-
-## Ďalšie kroky
-
-- **Príklad 09**: Systém orchestrácie viacerých agentov
-- **Príklad 10**: Integrácia Foundry Local ako nástroja
-- **Pokročilé témy**: Jemné doladenie vlastných modelov
-- **Nasadenie**: Vzory nasadenia pre podniky
-
-## Licencia
-
-Tento príklad nasleduje rovnakú licenciu ako projekt Microsoft Foundry Local.
+Pozrite si [ukážku 09](../09/README.md) venovanú orchestrácii viacerých agentov alebo
+[ukážku 10](../10/README.md) venovanú integrácii nástrojov. Informácie o API SDK nájdete v dokumentácii
+[JavaScriptového SDK Foundry Local v2](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

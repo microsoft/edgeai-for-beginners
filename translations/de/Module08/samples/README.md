@@ -1,47 +1,54 @@
-# Modul 08 Beispiele: Leitfaden für die lokale Entwicklung mit Foundry
+# Modul 08: Beispiele – Leitfaden zur lokalen Entwicklung mit Foundry
 
-## Überblick
+## Übersicht
 
-Diese umfassende Sammlung zeigt sowohl Ansätze mit dem **Foundry Local SDK** als auch mit **Shell-Befehlen** zur Entwicklung von produktionsreifen KI-Anwendungen. Jedes Beispiel beleuchtet verschiedene Aspekte der Edge-KI-Entwicklung, von grundlegender REST-Integration bis hin zu fortgeschrittenen Multi-Agenten-Systemen.
+Diese umfassende Sammlung zeigt sowohl **Foundry Local SDK** als auch **Shell-Befehle** als Ansätze zum Erstellen produktionsreifer KI-Anwendungen. Jedes Beispiel veranschaulicht unterschiedliche Aspekte der Edge-KI-Entwicklung, von der einfachen REST-Integration bis hin zu fortgeschrittenen Multi-Agent-Systemen.
 
-## Entwicklungsansatz: SDK vs. Shell-Befehle
+Python-Beispiele verwenden Foundry Local Python SDK 2.5.0. Sie initialisieren
+`FoundryLocalManager`, laden explizit/ein Katalogmodell, starten den
+optionalen HTTP-Dienst und verwenden `manager.urls[0]` für OpenAI-kompatible Anfragen.
+Externe Clients können den von `foundry server status`.
 
-### Verwenden Sie das Foundry Local SDK, wenn:
+## Entwicklungsansatz: SDK oder Shell-Befehle
 
-- **Programmgesteuerte Kontrolle**: Sie benötigen vollständige Kontrolle über den Lebenszyklus von Agenten, Evaluierungs- oder Bereitstellungs-Workflows
-- **Individuelle Tools**: Automatisierung rund um Foundry Local erstellen (CI/CD-Integration, Multi-Agenten-Orchestrierung)
-- **Feingranularer Zugriff**: Detaillierte Agenten-Metadaten, Versionierung oder Kontrolle des Evaluierungsrunners erforderlich sind
-- **Python-Integration**: Arbeiten in Python-lastigen Umgebungen oder Einbettung von Foundry-Logik in umfassendere Anwendungen
-- **Unternehmens-Workflows**: Modulare Workflows und reproduzierbare Evaluierungspipelines implementieren, die mit Microsoft-Referenzarchitekturen übereinstimmen
+### Verwenden Sie Foundry Local SDK, wenn:
+
+- **Programmgesteuerte Steuerung**: Sie die vollständige Kontrolle über den Lebenszyklus von Agents, die Evaluierung oder Bereitstellungsworkflows benötigen
+- **Benutzerdefinierte Tools**: Sie Automatisierungen rund um Foundry Local erstellen (CI/CD-Integration und Multi-Agent-Orchestrierung)
+- **Detaillierter Zugriff**: Sie detaillierte Agent-Metadaten, Versionsverwaltung oder die Steuerung des Evaluierungs-Runner benötigen
+- **Python-Integration**: Sie in Python-lastigen Umgebungen arbeiten oder Foundry-Logik in umfassendere Anwendungen einbetten
+- **Unternehmensworkflows**: Sie modulare Workflows und reproduzierbare Evaluierungspipelines implementieren, die an Microsoft-Referenzarchitekturen ausgerichtet sind
 
 ### Verwenden Sie Shell-Befehle, wenn:
 
-- **Schnelles Testen**: Schnelle lokale Tests, manuelle Agentenstarts oder Überprüfung der Einrichtung durchführen
-- **CLI-Einfachheit**: Einfache CLI-Operationen benötigen, um Agenten zu starten/stoppen, Logs zu überprüfen oder grundlegende Evaluierungen durchzuführen
-- **Leichte Automatisierung**: Einfache Automatisierungsskripte ohne vollständige SDK-Integrationsanforderungen erstellen
-- **Schnelle Iteration**: Debugging- und Entwicklungszyklen, insbesondere in eingeschränkten Umgebungen oder bei Bereitstellungen auf Ressourcengruppenebene
-- **Einrichtung & Validierung**: Erste Konfiguration der Umgebung und schnelle Überprüfungsaufgaben durchführen
+- **Schnelle Tests**: Sie schnelle lokale Tests, manuelle Agent-Starts oder die Überprüfung der Einrichtung durchführen
+- **Einfache CLI-Bedienung**: Sie unkomplizierte CLI-Befehle zum Starten/und Beenden von Agents, Überprüfen von Protokollen oder Durchführen einfacher Evaluierungen benötigen
+- **Schlanke Automatisierung**: Sie einfache Automatisierungen skripten, ohne eine vollständige SDK-Integration zu benötigen
+- **Schnelle Iteration**: Sie Debugging- und Entwicklungszyklen durchführen, insbesondere in eingeschränkten Umgebungen oder bei Bereitstellungen auf Ressourcengruppenebene
+- **Einrichtung und Validierung**: Sie die anfängliche Umgebungskonfiguration und schnelle Überprüfungen durchführen
 
-## Best Practices & Empfohlener Workflow
+## Bewährte Methoden und empfohlener Workflow
 
-Basierend auf Prinzipien des Agenten-Lebenszyklusmanagements, der Abhängigkeitsverfolgung und der reproduzierbaren Nutzung mit minimalen Berechtigungen:
+Basierend auf den Prinzipien des Agent-Lebenszyklusmanagements, der Abhängigkeitsverfolgung und der reproduzierbaren Implementierung mit den geringstmöglichen Berechtigungen:
 
-### Phase 1: Grundlagen & Einrichtung
-1. **Beginnen Sie mit Shell-Befehlen** für die erste Einrichtung und schnelle Validierung
-2. **Überprüfen Sie die Umgebung** mit CLI-Tools und grundlegender Modellbereitstellung
-3. **Testen Sie die Konnektivität** mit einfachen REST-Aufrufen und Gesundheitschecks
+### Phase 1: Grundlagen und Einrichtung
+1. **Mit Shell-Befehlen beginnen** für die anfängliche Einrichtung und schnelle Validierung
+2. **Umgebung überprüfen** mithilfe von CLI-Tools und einer einfachen Modellbereitstellung
+3. **Konnektivität testen** mit einfachen REST-Aufrufen und Integritätsprüfungen
 
-### Phase 2: Entwicklung & Integration
-1. **Wechseln Sie zum SDK** für skalierbare und nachvollziehbare Workflows
-2. **Implementieren Sie programmgesteuerte Kontrolle** für komplexe Agenten-Interaktionen
-3. **Erstellen Sie individuelle Tools** für community-fähige Vorlagen und Azure OpenAI-Integration
+### Phase 2: Entwicklung und Integration
+1. **Zum SDK wechseln** für skalierbare, nachvollziehbare Workflows
+2. **Programmgesteuerte Steuerung implementieren** für komplexe Interaktionen mit Agents
+3. **Benutzerdefinierte Tools erstellen** für vorlagen, die für die Community geeignet sind, und die Integration mit Azure OpenAI
 
-### Phase 3: Produktion & Skalierung
-1. **Hybrider Ansatz**: Kombination von CLI für Betrieb und SDK für Anwendungslogik
-2. **Unternehmensintegration** mit Monitoring, Logging und Bereitstellungspipelines
-3. **Community-Beitrag** durch wiederverwendbare Vorlagen und Best Practices
+### Phase 3: Produktion und Skalierung
+1. **Hybrider Ansatz** mit CLI für den Betrieb und SDK für die Anwendungslogik
+2. **Unternehmensintegration** mit Überwachung, Protokollierung und Bereitstellungspipelines
+3. **Beiträge zur Community** durch wiederverwendbare Vorlagen und bewährte Methoden
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,25 +2,25 @@
 
 ## ကြိုတင်လိုအပ်ချက်များ
 
-### 1. Foundry Local ကိုထည့်သွင်းပါ
+### ၁။ Foundry Local ကို ထည့်သွင်းပါ
 
-တရားဝင်ထည့်သွင်းလမ်းညွှန်ကိုလိုက်နာပါ:
+တရားဝင် ထည့်သွင်းမှုလမ်းညွှန်ကို လိုက်နာပါ။
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Python Dependencies ကိုထည့်သွင်းပါ
+### ၂။ Python မှီခိုမှုများကို ထည့်သွင်းပါ
 
-Workshop directory မှာ:
+Workshop လမ်းညွှန်ထဲမှ:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,31 +36,31 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Workshop နမူနာများကိုအလုပ်လုပ်စေခြင်း
+## Workshop နမူနာများကို လုပ်ဆောင်ခြင်း
 
-### Session 01: အခြေခံ Chat
+### Session 01: အခြေခံ စကားပြော
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Environment Variables:**
+**ပတ်ဝန်းကျင် ကိန်းရှင်များ:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Session 02: RAG Pipeline
+### Session 02: RAG လုပ်ငန်းစဉ်ပိုက်လိုင်း
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Environment Variables:**
+**ပတ်ဝန်းကျင် ကိန်းရှင်များ:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,120 +72,120 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**မှတ်ချက်**: `requirements.txt` မှတစ်ဆင့်ထည့်သွင်းရမည့်အပို dependencies လိုအပ်သည်
+**မှတ်ချက်**: မှတစ်ဆင့် ထည့်သွင်းထားရန်လိုအပ်သော ထပ်ဆောင်းမှီခိုမှုများ လိုအပ်သည် `requirements.txt`
 
-### Session 03: Benchmarking
+### Session 03: စွမ်းဆောင်ရည်တိုင်းတာခြင်း
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Environment Variables:**
+**ပတ်ဝန်းကျင် ကိန်းရှင်များ:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Output**: latency, throughput, နှင့် first-token metrics ပါသော JSON
+**အထွက်**: တုံ့ပြန်ချိန်၊ လုပ်ဆောင်နှုန်းနှင့် ပထမဆုံးတိုကင် မက်ထရစ်များပါဝင်သော JSON
 
-### Session 04: Model နှိုင်းယှဉ်ခြင်း
+### Session 04: မော်ဒယ်နှိုင်းယှဉ်ခြင်း
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Environment Variables:**
+**ပတ်ဝန်းကျင် ကိန်းရှင်များ:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Session 05: Multi-Agent Orchestration
+### Session 05: အေးဂျင့်များစွာကို စီမံညှိနှိုင်းခြင်း
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Environment Variables:**
+**ပတ်ဝန်းကျင် ကိန်းရှင်များ:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Session 06: Model Router
+### Session 06: မော်ဒယ် ရွေးချယ်ပို့ဆောင်ကိရိယာ
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Tests routing logic** ကို intents များစွာ (code, summarize, classification) ဖြင့်စမ်းသပ်သည်
+**ပို့ဆောင်ရွေးချယ်မှု ယုတ္တိကို စမ်းသပ်သည်** ရည်ရွယ်ချက်များစွာဖြင့် (ကုဒ်၊ အကျဉ်းချုပ်၊ အမျိုးအစားခွဲခြားခြင်း)
 
-### Session 06: Pipeline
+### Session 06: လုပ်ငန်းစဉ်ပိုက်လိုင်း
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**စီစဉ်ခြင်း၊ အကောင်အထည်ဖော်ခြင်းနှင့် ပြန်လည်တိုးတက်အောင်လုပ်ခြင်းပါသော အဆင့်များစွာရှိသော pipeline**
+**ရှုပ်ထွေးသော အဆင့်များစွာပါ လုပ်ငန်းစဉ်ပိုက်လိုင်း** အစီအစဉ်ရေးဆွဲခြင်း၊ လုပ်ဆောင်ခြင်းနှင့် ပြန်လည်ပြင်ဆင်ခြင်းတို့ပါဝင်သော
 
-## Scripts
+## စခရစ်များ
 
-### Benchmark Report ကို Export လုပ်ပါ
+### စံနှုန်းတိုင်းတာမှု အစီရင်ခံစာ ထုတ်ယူရန်
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Output**: Markdown table + JSON metrics
+**အထွက်**: Markdown ဇယား + JSON မက်ထရစ်များ
 
-### Markdown CLI Patterns ကို Lint လုပ်ပါ
+### Markdown CLI ပုံစံများကို စစ်ဆေးရန်
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**ရည်ရွယ်ချက်**: documentation မှာ CLI patterns များမသုံးတော့ဘူးဆိုတာကိုရှာဖွေပါ
+**ရည်ရွယ်ချက်**: စာရွက်စာတမ်းများတွင် အသုံးမပြုရန် သတ်မှတ်ထားသော CLI ပုံစံများကို ရှာဖွေဖော်ထုတ်ရန်
 
 ## စမ်းသပ်ခြင်း
 
-### Smoke Tests
+### အခြေခံ လုပ်ဆောင်မှု စမ်းသပ်ချက်များ
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Tests**: အဓိကနမူနာများ၏ အခြေခံလုပ်ဆောင်မှုကိုစမ်းသပ်သည်
+**စမ်းသပ်ချက်များ**: အဓိက နမူနာများ၏ အခြေခံလုပ်ဆောင်ချက်များ
 
-## ပြဿနာများကိုဖြေရှင်းခြင်း
+## ပြဿနာဖြေရှင်းခြင်း
 
-### Service မအလုပ်လုပ်ခြင်း
+### ဝန်ဆောင်မှု လုပ်ဆောင်မနေပါ
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Module Import Errors
+### မော်ဂျူး တင်သွင်းမှု အမှားများ
 
 ```bash
 # Ensure virtual environment is activated
@@ -196,91 +196,93 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-### Connection Errors
+### ချိတ်ဆက်မှု အမှားများ
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Model မတွေ့ခြင်း
+### မော်ဒယ်ကို ရှာမတွေ့ပါ
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Environment Variable ကိုရည်ညွှန်းခြင်း
+## ပတ်ဝန်းကျင် ကိန်းရှင်များ ရည်ညွှန်းချက်
 
-### Core Configuration
-| Variable | Default | Description |
+### အဓိက ဖွဲ့စည်းသတ်မှတ်မှု
+| ကိန်းရှင် | မူလတန်ဖိုး | ဖော်ပြချက် |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | Varies | အသုံးပြုရန် Model alias |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | service endpoint ကို override လုပ်ပါ |
-| `SHOW_USAGE` | `0` | token usage stats ကိုပြပါ |
-| `RETRY_ON_FAIL` | `1` | retry logic ကို enable လုပ်ပါ |
-| `RETRY_BACKOFF` | `1.0` | အစပိုင်း retry နောက်ကျမှု (စက္ကန့်) |
+| `FOUNDRY_LOCAL_ALIAS` | ကွဲပြားနိုင်သည် | အသုံးပြုမည့် မော်ဒယ် အမည်ဝှက် |
+| `FOUNDRY_LOCAL_ENDPOINT` | (ဗလာ) | ရှိပြီးသား OpenAI နှင့် ကိုက်ညီသော ဝန်ဆောင်မှုတစ်ခုသို့ ချိတ်ဆက်ရန် |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | ရွေးချယ်နိုင်သော ဒေသတွင်း SDK ဝန်ဆောင်မှု ချိတ်ဆက်လိပ်စာ |
+| `SHOW_USAGE` | `0` | တိုကင် အသုံးပြုမှု စာရင်းအင်းများကို ပြသရန် |
+| `RETRY_ON_FAIL` | `1` | ပြန်လည်ကြိုးစားမှု ယုတ္တိကို ဖွင့်ရန် |
+| `RETRY_BACKOFF` | `1.0` | ပြန်လည်ကြိုးစားမှုအတွက် ကနဦး စောင့်ဆိုင်းချိန် (စက္ကန့်) |
 
-### Session-Specific
-| Variable | Default | Description |
+### Session အလိုက်
+| ကိန်းရှင် | မူလတန်ဖိုး | ဖော်ပြချက် |
 |----------|---------|-------------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding model |
-| `RAG_QUESTION` | See sample | RAG စမ်းသပ်မေးခွန်း |
-| `BENCH_MODELS` | Varies | Comma-separated models |
-| `BENCH_ROUNDS` | `3` | Benchmark iterations |
-| `BENCH_PROMPT` | See sample | Benchmark prompt |
-| `BENCH_STREAM` | `0` | first-token latency ကိုတိုင်းတာပါ |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primary agent model |
-| `AGENT_MODEL_EDITOR` | Primary | Editor agent model |
-| `SLM_ALIAS` | `phi-4-mini` | Small language model |
-| `LLM_ALIAS` | `qwen2.5-7b` | Large language model |
-| `COMPARE_PROMPT` | See sample | Comparison prompt |
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | မြှုပ်သွင်းမှု မော်ဒယ် |
+| `RAG_QUESTION` | နမူနာကို ကြည့်ပါ | RAG စမ်းသပ်မေးခွန်း |
+| `BENCH_MODELS` | ကွဲပြားနိုင်သည် | ကော်မာဖြင့် ခွဲထားသော မော်ဒယ်များ |
+| `BENCH_ROUNDS` | `3` | စံနှုန်းတိုင်းတာမှု ထပ်ခါတလဲလဲ လုပ်ဆောင်မှုများ |
+| `BENCH_PROMPT` | နမူနာကို ကြည့်ပါ | စံနှုန်းတိုင်းတာမှု အမှာစာ |
+| `BENCH_STREAM` | `0` | ပထမဆုံးတိုကင် ရောက်ရှိချိန်ကို တိုင်းတာရန် |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | အဓိက အေးဂျင့် မော်ဒယ် |
+| `AGENT_MODEL_EDITOR` | အဓိက | တည်းဖြတ်သူ အေးဂျင့် မော်ဒယ် |
+| `SLM_ALIAS` | `qwen3-0.6b` | သေးငယ်သော ဘာသာစကား မော်ဒယ် |
+| `LLM_ALIAS` | `qwen2.5-7b` | ကြီးမားသော ဘာသာစကား မော်ဒယ် |
+| `COMPARE_PROMPT` | နမူနာကို ကြည့်ပါ | နှိုင်းယှဉ်မှု အမှာစာ |
 
-## အကြံပြုထားသော Models
+## အကြံပြုထားသော မော်ဒယ်များ
 
-### Development & Testing
-- **phi-4-mini** - အရည်အသွေးနှင့်အမြန်နှုန်းကိုထိန်းညှိထားသည်
-- **qwen2.5-0.5b** - Classification အတွက်အလွန်မြန်ဆန်သည်
-- **gemma-2-2b** - အရည်အသွေးကောင်းပြီး အလယ်အလတ်မြန်နှုန်းရှိသည်
+### ဖွံ့ဖြိုးရေးနှင့် စမ်းသပ်ခြင်း
+- **qwen3-0.6b** - CPU ဖြင့် လုပ်ဆောင်နိုင်သည့် အရွယ်အစားသေးသော စတင်အသုံးပြုရန် ရွေးချယ်မှု
+- **phi-4-mini** - အရည်အသွေးနှင့် မြန်နှုန်း မျှတမှုရှိသည်
+- **qwen2.5-0.5b** - အမျိုးအစားခွဲခြားရာတွင် အလွန်မြန်သည်
+- **qwen3-1.7b** - ပိုကြီးသော Qwen 3 ရွေးချယ်မှု
 
-### Production Scenarios
-- **phi-4-mini** - အထွေထွေအသုံးပြုမှု
-- **deepseek-coder-1.3b** - Code generation
-- **qwen2.5-7b** - အရည်အသွေးမြင့်မားသောအဖြေများ
+### ထုတ်လုပ်ရေး အခြေအနေများ
+- **phi-4-mini** - အထွေထွေသုံး
+- **qwen2.5-coder-0.5b** - ကုဒ်ထုတ်လုပ်ခြင်း
+- **qwen2.5-7b** - အရည်အသွေးမြင့် တုံ့ပြန်မှုများ
 
-## SDK Documentation
+## SDK စာရွက်စာတမ်းများ
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## အကူအညီရယူခြင်း
+## အကူအညီ ရယူရန်
 
-1. Service status ကိုစစ်ဆေးပါ: `foundry service status`
-2. Logs ကိုကြည့်ပါ: Foundry Local service logs ကိုစစ်ဆေးပါ
-3. SDK docs ကိုကြည့်ပါ: https://github.com/microsoft/Foundry-Local
-4. နမူနာ code ကိုကြည့်ပါ: နမူနာအားလုံးမှာအသေးစိတ် docstrings ပါရှိသည်
+1. ဝန်ဆောင်မှု အခြေအနေကို စစ်ဆေးပါ: `foundry server status`
+2. မှတ်တမ်းများကို ကြည့်ပါ: Foundry Local ဝန်ဆောင်မှု မှတ်တမ်းများကို စစ်ဆေးပါ
+3. SDK စာရွက်စာတမ်းများကို စစ်ဆေးပါ: https://github.com/microsoft/Foundry-Local
+4. နမူနာကုဒ်ကို ပြန်လည်သုံးသပ်ပါ: နမူနာအားလုံးတွင် အသေးစိတ် docstring များ ပါရှိသည်
 
 ## နောက်တစ်ဆင့်များ
 
-1. Workshop session အားလုံးကိုအစဉ်လိုက်ပြီးမြောက်ပါ
-2. Model များကိုစမ်းသပ်ပါ
-3. သင့်အသုံးအဆောင်များအတွက်နမူနာများကိုပြင်ဆင်ပါ
+1. Workshop အစီအစဉ်များအားလုံးကို အစဉ်လိုက် ပြီးမြောက်အောင် လုပ်ဆောင်ပါ
+2. မတူညီသော မော်ဒယ်များဖြင့် စမ်းသပ်ကြည့်ပါ
+3. သင့်အသုံးပြုမှုအခြေအနေများအတွက် နမူနာများကို ပြင်ဆင်ပါ
 
 ---
 
-**နောက်ဆုံးအပ်ဒိတ်**: 2025-01-08  
-**Workshop Version**: နောက်ဆုံး  
-**SDK**: Foundry Local Python SDK
+**နောက်ဆုံး ပြင်ဆင်သည့်ရက်စွဲ**: 2025-01-08  
+**Workshop ဗားရှင်း**: နောက်ဆုံးထွက်  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

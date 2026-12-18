@@ -63,26 +63,23 @@
 ## តម្រូវការមុនពេលចាប់ផ្ដើម
 
 ### តម្រូវការរបស់ប្រព័ន្ធ
-- **Python**: 3.9+ មានគាំទ្រ asyncio
-- **Memory**: 16GB+ ទាមទារសម្រាប់ភ្នាក់ងារច្រើន
-- **Storage**: 15GB+ សម្រាប់ម៉ូដែលច្រើន
-- **CPU/GPU**: ប្រព័ន្ធដំណើរការ​មេញុបនិងកណ្តុរ, GPU ត្រូវបានណែនាំ
+- **Python**: 3.11–3.13 ដែលគាំទ្រ asyncio
+- **អង្គចងចាំ**: ណែនាំឱ្យមាន 16GB+ សម្រាប់ភ្នាក់ងារច្រើន
+- **ទំហំផ្ទុក**: 15GB+ សម្រាប់ម៉ូដែលច្រើន
+- **CPU/GPU**: ប្រព័ន្ធដំណើរការពហុស្នូល, ណែនាំឱ្យប្រើ GPU
 
 ### អាស្រ័យភាព
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### ការតំឡើង Foundry Local
 ```powershell
-# ដំឡើង និងផ្ទៀងផ្ទាត់ Foundry Local
+# Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# ទាញយកម៉ូដែលដែលបានណែនាំសម្រាប់ភ្នាក់ងារ
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## ចាប់ផ្តើមយ៉ាងរហ័ស
@@ -91,14 +88,14 @@ foundry model download phi-3.5-mini
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
-# ចាប់ផ្តើមកម្មវិធីសម្របសម្រួល
+# Initialize the orchestrator
 orchestrator = AgentOrchestrator()
 
-# បន្ថែមភ្នាក់ងារឯកទេស
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+# Add specialized agents
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
-# អនុវត្តភារៈកិច្ចស្មុគស្មាញ
+# Execute a complex task
 result = await orchestrator.execute_task(
     "Create a Python script that analyzes web traffic data and generates a report"
 )
@@ -323,7 +320,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ### លំនាំ Microsoft Foundry Local
 ```python
-# កំណត់ឧបករណ៍តាមរចនាសម្ព័ន្ធ​ការ​ហៅ​មុខងារ​របស់ Microsoft
+# Define tools following Microsoft's function calling schema
 def define_foundry_tools():
     return [
         {
@@ -355,25 +352,37 @@ def define_foundry_tools():
         }
     ]
 
-# ការរួមបញ្ចូលជាមួយ Foundry Local
+# Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # កំណត់ Foundry Local សម្រាប់ការហៅមុខងារ
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
-    # ប្រើឧបករណ៍ក្នុងសន្ទនា
+    # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## លក្ខណៈពិសេសសម្របសម្រួលកម្រិតខ្ពស់
@@ -427,12 +436,12 @@ class QualityController:
 
 ### 1. ការតុល្យភាពផ្ទុកម៉ូដែល
 ```python
-# ចែកចាយម៉ូដែលទៅកាន់ភ្នាក់ងារ ដើម្បីប្រើប្រាស់ធនធានឱ្យបានប្រសើរបំផុត
+# Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -471,13 +480,13 @@ orchestrator.configure_concurrency(concurrency_config)
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
-    # ចាប់ផ្តើម​អ្នករៀបចំជាមួយភ្នាក់ងារដែលមានជំនាញពិសេស
+    # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
-    # កំណត់ភារកិច្ចអភិវឌ្ឍន៍
+    # Define the development task
     task = """
     Create a web application that:
     1. Analyzes user behavior data
@@ -486,7 +495,7 @@ async def software_development_workflow():
     4. Has comprehensive tests
     """
     
-    # អនុវត្តដំណើរការការងារដែលបានសម្របសម្រួល
+    # Execute coordinated workflow
     result = await orchestrator.execute_workflow(
         task=task,
         workflow_type="software_development",
@@ -560,16 +569,16 @@ async def collaborative_problem_solving():
 
 ### ការកំណត់ភ្នាក់ងារ
 ```python
-# កំណត់រចនាសម្ព័ន្ធសម្រាប់ភ្នាក់ងារនីមួយៗ
+# Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -669,6 +678,6 @@ print(f"Completeness: {quality_report.completeness_score}")
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator). ខណៈពេលយើងខំប្រឹងសម្រាប់ភាពត្រឹមត្រូវ សូមយកចិត្តទុកដាក់ថាការបកប្រែដោយស្វ័យ​ប្រវត្តិ​អាច​មាន​កំហុស ឬ​មិន​ត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាដើមគួរត្រូវបានគេចាត់ទុកថាជាប្រភពផ្លូវការនៃព័ត៌មាន។ សម្រាប់ព័ត៌មានដែលសំខាន់ៗ យើងសូមផ្តល់អនុសាសន៍ឱ្យធ្វើការបកប្រែដោយអ្នកបកប្រែជាមនុស្សដែលមានវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសណាមួយដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

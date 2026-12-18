@@ -1,57 +1,57 @@
 # Chapter 06: SLM Agentic Systems: A Comprehensive Overview
 
-The field of artificial intelligence is undergoing a major shift, moving beyond simple chatbots to advanced AI agents powered by Small Language Models (SLMs). This guide provides an in-depth look at three key aspects of modern SLM agentic systems: foundational concepts and deployment strategies, function calling capabilities, and the groundbreaking integration of the Model Context Protocol (MCP).
+This chapter introduces AI agents and Small Language Models (SLMs) through three lessons: agent concepts and a documented local integration, function calling, and the Model Context Protocol (MCP). The examples distinguish runnable Python from conceptual comparisons so you can check each API against its current documentation.
 
 ## [Section 1: AI Agents and Small Language Models Foundation](./01.IntroduceAgent.md)
 
-This section lays the groundwork for understanding AI agents and Small Language Models, highlighting 2025 as the year of AI agents following the chatbot era of 2023 and the copilot surge in 2024. It introduces **agentic AI systems** that can think, reason, plan, use tools, and perform tasks with minimal human intervention.
+The first section introduces agent concepts, small models, and edge deployment trade-offs. It includes one documented Python example using Microsoft Agent Framework with Foundry Local. Comparisons with other runtimes are conceptual, not installation instructions or verified API samples.
 
 ### Key Concepts Covered:
-- **Agent Classification Framework**: A taxonomy ranging from simple reflex agents to learning agents, tailored for various computing scenarios
-- **SLM Fundamentals**: Defining Small Language Models as models with fewer than 10 billion parameters, capable of efficient inference on consumer devices
-- **Advanced Optimization Strategies**: Discussing deployment in GGUF format, quantization techniques (Q4_K_M, Q5_K_S, Q8_0), and edge-optimized frameworks like Llama.cpp and Apple MLX
-- **SLM vs LLM Trade-offs**: Highlighting 10-30× cost savings with SLMs while maintaining effectiveness for 70-80% of typical agent tasks
+- **Agent concepts**: How models, tools, and applications work together
+- **SLM fundamentals**: How local model size and capability affect device requirements
+- **Edge deployment trade-offs**: Considerations for model formats, hardware, and local inference
+- **Documented integration**: A Python example for connecting an agent to Foundry Local
 
-The section wraps up with practical deployment strategies using Ollama, VLLM, and Microsoft's edge solutions, positioning SLMs as the future of cost-effective, privacy-focused agentic AI systems.
+The lesson describes other runtime approaches at a conceptual level. It does not claim that local processing alone ensures privacy, security, or offline operation.
 
 ## [Section 2: Function Calling in Small Language Models](./02.FunctionCalling.md)
 
-This section explores **function calling capabilities**, which transform static language models into dynamic AI agents capable of interacting with the real world. It provides a detailed breakdown of the workflow, from intent detection to response integration.
+The second section delves deep into **function calling capabilities**, the mechanism that transforms static language models into dynamic AI agents capable of real-world interaction. This technical deep-dive covers the complete workflow from intent detection to response integration.
 
 ### Core Implementation Areas:
-- **Systematic Workflow**: A step-by-step guide to tool integration, function definition, intent detection, JSON output generation, and external execution
-- **Platform-Specific Implementations**: Detailed instructions for Phi-4-mini with Ollama, Qwen3 function calling, and Microsoft Foundry Local integration
-- **Advanced Examples**: Multi-agent collaboration systems, dynamic tool selection, and enterprise integration patterns with robust error handling
-- **Production Considerations**: Strategies for rate limiting, audit logging, security measures, and performance optimization
+- **Systematic Workflow**: Detailed exploration of tool integration, function definition, intent detection, JSON output generation, and external execution
+- **Foundry Local integration**: A Python example using the current SDK and OpenAI-compatible tool-calling request shape
+- **Conceptual patterns**: Examples of custom tools, multi-step workflows, and application-side validation
+- **Production Considerations**: Rate limiting, audit logging, security measures, and performance optimization strategies
 
-This section combines theoretical insights with practical implementation techniques, enabling developers to create reliable function-calling systems for tasks ranging from simple API calls to complex multi-step workflows in enterprise environments.
+The lesson distinguishes the runnable Foundry Local example from conceptual or externally hosted integrations that require their own current package and service setup.
 
 ## [Section 3: Model Context Protocol (MCP) Integration](./03.IntroduceMCP.md)
 
-The final section introduces the **Model Context Protocol (MCP)**, a groundbreaking framework that standardizes interactions between language models and external tools or systems. It explains how MCP bridges the gap between AI models and the real world through structured protocols.
+The final section introduces the **Model Context Protocol (MCP)**, an open standard for connecting AI applications with tools and data. Its examples use the official Python SDK `mcp` 2.3.0 and cover stdio and the current Streamable HTTP transport.
 
 ### Integration Highlights:
-- **Protocol Architecture**: A layered design encompassing application, LLM client, MCP client, and tool processing layers
-- **Multi-Backend Support**: Flexible implementation options for both Ollama (local development) and vLLM (production) backends
-- **Connection Protocols**: STDIO mode for direct process communication and SSE mode for HTTP-based streaming
-- **Real-World Applications**: Examples of web automation, data processing, and API integration with robust error handling
+- **Protocol architecture**: Hosts, clients, servers, and the tools, resources, and prompts they expose
+- **Current protocol flow**: Discovery metadata, stateless HTTP POST requests, and request-scoped responses
+- **Transports**: stdio for local subprocesses and Streamable HTTP for network access; the old GET stream is legacy
+- **Security**: Origin validation, local binding, authentication, untrusted tool output, and sandboxing
 
-MCP integration demonstrates how SLMs can be enhanced with external capabilities, compensating for their smaller size while retaining the advantages of local deployment and resource efficiency.
+MCP is independent of model size or provider. Connecting a server does not automatically make its tools safe; the host application must validate outputs and control permissions.
 
 ## Strategic Implications
 
-These three sections together provide a comprehensive framework for understanding and implementing SLM agentic systems. The progression from foundational concepts to function calling and MCP integration outlines a clear path toward democratized AI deployment, where:
+Together, these three sections build from agent fundamentals through function calling to MCP interoperability:
 
-- **Efficiency meets capability** through optimized small models
-- **Cost-effectiveness** drives widespread adoption
-- **Standardized protocols** ensure seamless interoperability
-- **Local deployment** enhances privacy and reduces latency
+- **Model choice** balances task quality with device constraints
+- **Application-controlled tools** can extend a model's capabilities
+- **MCP** provides a shared protocol for connecting clients and servers
+- **Security controls** remain the responsibility of the application and server
 
-This evolution represents not just a technological leap but a shift in how AI systems are designed—making them more accessible, efficient, and practical for resource-constrained environments while delivering advanced agentic capabilities.
-
-By combining SLMs with cutting-edge deployment strategies, robust function calling, and standardized tool integration protocols, these systems lay the groundwork for the next generation of AI agents. These agents are poised to revolutionize how we interact with and benefit from artificial intelligence across industries and applications.
+The lessons use a documented local integration where available and clearly mark unverified code patterns as conceptual. Confirm package versions, model capability, and security behavior before adapting examples to an application.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

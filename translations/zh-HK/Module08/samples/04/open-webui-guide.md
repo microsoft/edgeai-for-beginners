@@ -1,17 +1,17 @@
 # Open WebUI + Foundry Local 整合指南
 
-本指南展示如何將 Open WebUI 連接到 Microsoft Foundry Local，打造一個由本地 AI 模型驅動的專業 ChatGPT 介面。
+本指南說明如何將 Open WebUI 連接至 Microsoft Foundry Local，透過本機 AI 模型提供專業的 ChatGPT 風格介面。
 
-## 概述
+## 概覽
 
-Open WebUI 提供了一個現代化、易於使用的聊天介面，可連接到任何兼容 OpenAI 的 API。通過連接到 Foundry Local，您可以獲得以下功能：
+Open WebUI 提供現代化、易於使用的聊天介面，可連接任何與 OpenAI 相容的 API。將它連接至 Foundry Local，即可享有以下功能：
 
-- **專業介面**：類似 ChatGPT 的現代化設計
-- **本地隱私**：所有處理均在您的設備上進行
-- **模型切換**：輕鬆切換不同的本地模型
-- **對話歷史**：持久的聊天記錄和上下文
-- **文件上傳**：文檔分析和文件處理功能
-- **自定義角色**：系統提示和角色定制
+- <strong>專業介面</strong>: 採用現代化設計的 ChatGPT 風格介面
+- <strong>本機私隱</strong>: 所有處理程序均在你的裝置上進行
+- <strong>切換模型</strong>: 輕鬆切換不同的本機模型
+- <strong>對話記錄</strong>: 保留聊天記錄和上下文
+- <strong>上載檔案</strong>: 具備文件分析和檔案處理功能
+- <strong>自訂角色</strong>: 自訂系統提示和角色
 
 ## 先決條件
 
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### 加載模型
+### 載入模型
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## 快速設置（推薦）
+## 快速設定 (建議)
 
-### 步驟 1：使用 Docker 運行 Open WebUI
+### 步驟 1：使用 Docker 執行 Open WebUI
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,60 +53,60 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Windows PowerShell：**
+**Windows PowerShell:**
 ```powershell
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### 步驟 2：初始設置
+### 步驟 2：初始設定
 
-1. **打開瀏覽器**：導航到 `http://localhost:3000`
-2. **創建帳戶**：設置管理員用戶（第一個用戶將成為管理員）
-3. **驗證連接**：模型應自動出現在下拉菜單中
+1. <strong>開啟瀏覽器</strong>: 前往 `http://localhost:3000`
+2. <strong>建立帳戶</strong>: 設定管理員使用者 (第一位使用者會成為管理員)
+3. <strong>確認連線</strong>: 模型應會自動顯示在下拉式選單中
 
-### 步驟 3：測試連接
+### 步驟 3：測試連線
 
-1. 從下拉菜單中選擇您的模型（例如 "phi-4-mini"）
-2. 輸入測試消息："你好！可以介紹一下自己嗎？"
-3. 您應該能看到來自本地模型的流式響應
+1. 從下拉式選單選取你的模型 (例如，「qwen3-0.6b」)
+2. 輸入測試訊息：「你好! 可以介紹一下自己嗎？」
+3. 你應會看到本機模型以串流方式傳送回應
 
-## 高級配置
+## 進階設定
 
-### 環境變量
+### 環境變數
 
-| 變量 | 用途 | 默認值 | 示例 |
-|------|------|--------|------|
-| `OPENAI_API_BASE_URL` | Foundry Local 端點 | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API 密鑰（必需但本地未使用） | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | 會話加密密鑰 | 自動生成 | `your-secret-key` |
-| `ENABLE_SIGNUP` | 允許新用戶註冊 | `True` | `False` |
+| 變數 | 用途 | 預設值 | 範例 |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Foundry Local 端點 | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | API 金鑰 (必須提供，但在本機不會使用) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | 工作階段加密金鑰 | 自動產生 | `your-secret-key` |
+| `ENABLE_SIGNUP` | 允許新使用者註冊 | `True` | `False` |
 
-### 手動配置（替代方案）
+### 手動設定 (替代方法)
 
-如果環境變量無法正常工作，可手動配置：
+如果環境變數無法運作，請手動設定：
 
-1. **打開設置**：點擊設置（齒輪圖標）
-2. **導航到連接**：設置 → 連接 → OpenAI
-3. **設置 API 詳細信息**：
-   - API 基本 URL：`http://host.docker.internal:51211/v1`
-   - API 密鑰：`foundry-local-key`（任意值均可）
-4. **保存並測試**：點擊 "保存"，然後使用模型進行測試
+1. <strong>開啟設定</strong>: 按一下「設定」 (齒輪圖示)
+2. **前往「連線」**: 設定 → 連線 → OpenAI
+3. **設定 API 詳細資料**:
+   - API 基底 URL： `http://host.docker.internal:<port>/v1`
+   - API 金鑰： `foundry-local-key` (任何值均可)
+4. <strong>儲存並測試</strong>: 按一下「儲存」，然後使用模型進行測試
 
-### 持久化數據存儲
+### 持續保存資料
 
-要持久化保存對話和設置：
+如要保留對話和設定：
 
 ```cmd
 # Windows - Create data directory
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## 故障排除
+## 疑難排解
 
-### 連接問題
+### 連線問題
 
-**問題**："連接被拒絕" 或模型未加載
+<strong>問題</strong>: "連線遭拒」或模型未載入
 
-**解決方案**：
+<strong>解決方法</strong>:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,61 +146,61 @@ docker restart open-webui
 
 ### 模型未顯示
 
-**問題**：Open WebUI 的下拉菜單中未顯示模型
+<strong>問題</strong>: Open WebUI 的下拉式選單中沒有模型
 
-**調試步驟**：
+<strong>偵錯步驟</strong>:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**修復**：確保模型已正確加載：
+<strong>修正方法</strong>: 確保模型已正確載入：
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
 ### Docker 網絡問題
 
-**問題**：`host.docker.internal` 無法解析
+<strong>問題</strong>: `host.docker.internal` 無法解析
 
-**Windows 解決方案**：
+**Windows 解決方法**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**替代方案**：查找您的機器 IP：
+<strong>替代方法</strong>: 尋找你電腦的 IP：
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### 性能問題
+### 效能問題
 
-**響應速度慢**：
-1. 檢查模型是否使用 GPU 加速：`foundry service ps`
-2. 確保系統資源充足（RAM/GPU 記憶體）
-3. 考慮使用較小的模型進行測試
+<strong>回應緩慢</strong>:
+1. 檢查模型是否正使用 GPU 加速： `foundry model ls`
+2. 確認系統資源是否充足 (RAM/GPU 記憶體)
+3. 測試時可考慮使用較小型的模型
 
-**內存問題**：
+<strong>記憶體問題</strong>:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -213,56 +213,56 @@ docker restart open-webui
 
 ### 基本聊天
 
-1. **選擇模型**：從下拉菜單中選擇 Foundry Local 模型
-2. **輸入消息**：使用底部的文本輸入框
-3. **發送**：按 Enter 或點擊發送按鈕
-4. **查看響應**：實時查看流式響應
+1. <strong>選取模型</strong>: 從下拉式選單中選擇 (會顯示 Foundry Local 模型)
+2. <strong>輸入訊息</strong>: 使用底部的文字輸入欄
+3. <strong>傳送</strong>: 按 Enter 或按一下「傳送」按鈕
+4. <strong>查看回應</strong>: 即時查看串流回應
 
-### 高級功能
+### 進階功能
 
-**文件上傳**：
-1. 點擊回形針圖標
-2. 上傳文檔（PDF、TXT 等）
-3. 提問有關內容的問題
-4. 模型將根據文檔進行分析並響應
+<strong>上載檔案</strong>:
+1. 按一下迴紋針圖示
+2. 上載文件 (PDF、TXT 等)
+3. 就內容提問
+4. 模型會分析文件並根據內容作出回應
 
-**自定義系統提示**：
-1. 設置 → 個性化
-2. 設置自定義系統提示
-3. 創建一致的 AI 個性/行為
+<strong>自訂系統提示</strong>:
+1. 設定 → 個人化
+2. 設定自訂系統提示
+3. 建立一致的 AI 個性/和行為
 
-**對話管理**：
-- **新聊天**：點擊 "+" 開始新的對話
-- **聊天歷史**：從側邊欄訪問之前的對話
-- **導出**：以文本/JSON 格式下載聊天記錄
+<strong>對話管理</strong>:
+- <strong>新對話</strong>: 按一下「+」開始新對話
+- <strong>聊天記錄</strong>: 從側邊欄存取過往對話
+- <strong>匯出</strong>: 以文字格式下載聊天記錄/JSON
 
-**模型比較**：
-1. 在多個瀏覽器標籤中打開相同的 Open WebUI
-2. 在每個標籤中選擇不同的模型
-3. 比較相同提示的響應
+<strong>模型比較</strong>:
+1. 在多個瀏覽器分頁中開啟同一個 Open WebUI
+2. 在各個分頁中選取不同模型
+3. 比較模型對相同提示的回應
 
 ### 整合模式
 
-**開發工作流**：
+<strong>開發工作流程</strong>:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## 生產部署
+## 正式環境部署
 
-### 安全設置
+### 安全設定
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### 多用戶設置
+### 多使用者設定
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### 監控和日誌
+### 監察和記錄
 
 ```cmd
 # View real-time logs
@@ -325,28 +325,32 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## 下一步
+## 後續步驟
 
-### 增強建議
+### 改進構想
 
-1. **自定義模型**：向 Foundry Local 添加您自己的微調模型
-2. **API 整合**：通過 Open WebUI 功能連接外部 API
-3. **文檔處理**：設置高級 RAG 管道
-4. **多模態**：配置視覺模型進行圖像分析
+1. <strong>自訂模型</strong>: 將你自己的微調模型新增至 Foundry Local
+2. **API 整合**: 透過 Open WebUI 函式連接外部 API
+3. <strong>文件處理</strong>: 設定進階 RAG 管線
+4. <strong>多模態</strong>: 設定視覺模型以分析圖像
 
 ### 擴展考量
 
-- **負載均衡**：在反向代理後運行多個 Foundry Local 實例
-- **模型路由**：針對不同用例使用不同模型
-- **資源管理**：為並發用戶優化 GPU 記憶體
-- **備份策略**：定期備份對話數據和配置
+- <strong>負載平衡</strong>: 在反向代理後方部署多個 Foundry Local 執行個體
+- <strong>模型路由</strong>: 按不同用途使用不同模型
+- <strong>資源管理</strong>: 為並行使用者最佳化 GPU 記憶體
+- <strong>備份策略</strong>: 定期備份對話資料和設定
 
 ## 參考資料
 
-- [Open WebUI 文檔](https://docs.openwebui.com/)
+- [Open WebUI 文件](https://docs.openwebui.com/)
 - [Open WebUI GitHub 儲存庫](https://github.com/open-webui/open-webui)
-- [Foundry Local 文檔](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Foundry Local 文件](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [Docker 安裝指南](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

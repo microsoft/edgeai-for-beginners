@@ -1,38 +1,38 @@
-# Foundry Local như Công cụ Tích hợp
+# Foundry Local dưới dạng tích hợp công cụ
 
-Một khung toàn diện để tích hợp Microsoft Foundry Local như các công cụ có thể gọi trong các ứng dụng lớn hơn, tuân theo các mẫu chính thức của Microsoft về tích hợp AI dựa trên công cụ.
+Khung toàn diện để tích hợp Microsoft Foundry Local dưới dạng các công cụ có thể gọi trong những ứng dụng lớn hơn, theo các mẫu chính thức của Microsoft về tích hợp AI dựa trên công cụ.
 
 ## Tổng quan
 
-Ví dụ này minh họa cách đưa các mô hình Foundry Local thành các công cụ có thể tái sử dụng, tích hợp vào các ứng dụng, quy trình làm việc và môi trường phát triển hiện có. Nó trình bày các mẫu tích hợp công cụ và gọi hàm được Microsoft khuyến nghị.
+Mẫu này minh họa cách cung cấp các mô hình Foundry Local dưới dạng công cụ có thể tái sử dụng, tích hợp vào các ứng dụng, quy trình làm việc và môi trường phát triển hiện có. Mẫu cũng giới thiệu các mẫu được Microsoft khuyến nghị để tích hợp công cụ và gọi hàm.
 
 ## Các khái niệm chính
 
-### 🔧 **Kiến trúc Ưu tiên Công cụ**
-- Mô hình Foundry Local như các hàm có thể gọi
+### 🔧 **Kiến trúc ưu tiên công cụ**
+- Mô hình Foundry Local dưới dạng hàm có thể gọi
 - Giao diện và lược đồ công cụ được chuẩn hóa
-- Tích hợp mượt mà với các cơ sở mã hiện có
+- Tích hợp liền mạch với các cơ sở mã hiện có
 - Định nghĩa công cụ an toàn kiểu và xác thực
 
-### ⚡ **Mẫu Gọi Hàm**
-- Triển khai gọi hàm Microsoft Foundry Local
+### ⚡ **Các mẫu gọi hàm**
+- Triển khai tính năng gọi hàm của Microsoft Foundry Local
 - Định nghĩa công cụ tương thích với OpenAI
-- Xác thực và chuyển đổi tham số tự động
+- Tự động xác thực và chuyển đổi tham số
 - Xử lý lỗi và định dạng phản hồi
 
-### 🔌 **Khung Tích hợp**
-- **Tích hợp LangChain**: Hỗ trợ công cụ LangChain gốc
+### 🔌 **Các khung tích hợp**
+- **Tích hợp LangChain**: Hỗ trợ công cụ LangChain nguyên bản
 - **Semantic Kernel**: Các hàm Microsoft Semantic Kernel
 - **REST API**: Các điểm cuối công cụ dựa trên HTTP
 - **Công cụ CLI**: Tích hợp giao diện dòng lệnh
 - **Jupyter Notebooks**: Công cụ phát triển tương tác
 
-### 🎯 **Mẫu Trường Hợp Sử Dụng**
+### 🎯 **Các mẫu trường hợp sử dụng**
 - Công cụ phân tích và tạo mã
-- Xử lý nội dung và tóm tắt
+- Xử lý và tóm tắt nội dung
 - Phân tích và trực quan hóa dữ liệu
 - Nghiên cứu và truy xuất thông tin
-- Hệ thống hỗ trợ quyết định
+- Hệ thống hỗ trợ ra quyết định
 
 ## Kiến trúc
 
@@ -66,23 +66,23 @@ Ví dụ này minh họa cách đưa các mô hình Foundry Local thành các c�
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Yêu cầu trước
+## Điều kiện tiên quyết
 
 ### Yêu cầu hệ thống
-- **Python**: 3.9+ với hỗ trợ asyncio
-- **Node.js**: v18+ (cho tích hợp JavaScript)
-- **Bộ nhớ**: Khuyến nghị 12GB+
-- **Lưu trữ**: 10GB+ cho mô hình và công cụ
+- **Python**: 3.11–3.13 có hỗ trợ asyncio
+- **Node.js**: v18 trở lên (dành cho tích hợp JavaScript)
+- **Bộ nhớ**: Khuyến nghị từ 12 GB trở lên
+- **Dung lượng lưu trữ**: Từ 10 GB trở lên cho mô hình và công cụ
 
-### Các phụ thuộc cốt lõi
+### Các phần phụ thuộc cốt lõi
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Các phụ thuộc theo khung
+### Các phần phụ thuộc dành riêng cho khung
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## Bắt đầu nhanh
 
-### 1. Tạo Công cụ Cơ bản
+### 1. Tạo công cụ cơ bản
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. Tích hợp REST API
@@ -224,9 +228,9 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Mẫu Công cụ Cốt lõi
+## Các mẫu công cụ cốt lõi
 
-### 1. Công cụ Dựa trên Hàm
+### 1. Công cụ dựa trên hàm
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. Công cụ Dựa trên Lớp
+### 2. Công cụ dựa trên lớp
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Công cụ Streaming
+### 3. Công cụ truyền dữ liệu trực tuyến
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## Ví dụ Tích hợp
+## Ví dụ tích hợp
 
 ### Tích hợp LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Tích hợp Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Tích hợp Dòng lệnh
+### Tích hợp dòng lệnh
 ```python
 import typer
 from rich.console import Console
@@ -561,9 +556,9 @@ if __name__ == "__main__":
     app()
 ```
 
-## Mẫu Nâng cao
+## Các mẫu nâng cao
 
-### 1. Thành phần Công cụ
+### 1. Kết hợp công cụ
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Công cụ Nhận thức Ngữ cảnh
+### 2. Công cụ nhận biết ngữ cảnh
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Chuỗi Công cụ
+### 3. Chuỗi công cụ
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,9 +625,9 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## Tối ưu hóa Hiệu suất
+## Tối ưu hóa hiệu năng
 
-### 1. Chiến lược Bộ nhớ đệm
+### 1. Chiến lược lưu vào bộ nhớ đệm
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Quản lý Pool Mô hình
+### 2. Quản lý nhóm mô hình
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Xử lý Theo Lô
+### 3. Xử lý hàng loạt
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Giám sát và Quan sát
+## Giám sát và khả năng quan sát
 
-### 1. Số liệu Công cụ
+### 1. Chỉ số công cụ
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Giám sát Sức khỏe
+### 2. Giám sát tình trạng
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. Phân tích Sử dụng
+### 3. Phân tích mức sử dụng
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Kết quả Học tập
+## Kết quả học tập
 
-Sau khi hoàn thành ví dụ này, bạn sẽ hiểu:
+Sau khi hoàn thành mẫu này, bạn sẽ hiểu:
 
-1. **Mẫu Tích hợp Công cụ**
+1. **Các mẫu tích hợp công cụ**
    - Thiết kế công cụ dựa trên hàm và lớp
-   - Mẫu tích hợp Microsoft Foundry Local
+   - Các mẫu tích hợp Microsoft Foundry Local
    - Xác thực lược đồ và an toàn kiểu
-   - Xử lý lỗi và phục hồi
+   - Xử lý và khôi phục sau lỗi
 
-2. **Tích hợp Khung**
+2. **Tích hợp khung**
    - Phát triển công cụ LangChain
    - Tích hợp hàm Semantic Kernel
    - Tích hợp khung REST API
    - Phát triển ứng dụng CLI
 
-3. **Cân nhắc Sản xuất**
-   - Chiến lược tối ưu hóa hiệu suất
-   - Quản lý bộ nhớ đệm và tài nguyên
-   - Giám sát và quan sát
+3. **Các yếu tố cần cân nhắc khi đưa vào môi trường sản xuất**
+   - Chiến lược tối ưu hóa hiệu năng
+   - Lưu vào bộ nhớ đệm và quản lý tài nguyên
+   - Giám sát và khả năng quan sát
    - Bảo mật và xác thực
 
-4. **Mẫu Công cụ Nâng cao**
-   - Thành phần và chuỗi công cụ
-   - Xử lý nhận thức ngữ cảnh
-   - Hoạt động theo lô và streaming
+4. **Các mẫu công cụ nâng cao**
+   - Kết hợp và xâu chuỗi công cụ
+   - Xử lý nhận biết ngữ cảnh
+   - Thao tác hàng loạt và truyền dữ liệu trực tuyến
    - Phát triển tích hợp tùy chỉnh
 
-## Bước tiếp theo
+## Các bước tiếp theo
 
-- **Dự án Tích hợp**: Xây dựng tích hợp tùy chỉnh với các khung yêu thích của bạn
-- **Phát triển Công cụ**: Tạo công cụ chuyên biệt cho lĩnh vực của bạn
-- **Tối ưu hóa Hiệu suất**: Tối ưu hóa cho các trường hợp sử dụng cụ thể của bạn
-- **Triển khai Sản xuất**: Mở rộng công cụ cho sử dụng doanh nghiệp
+- **Dự án tích hợp**: Xây dựng tích hợp tùy chỉnh bằng các khung bạn muốn
+- **Phát triển công cụ**: Tạo công cụ chuyên biệt cho lĩnh vực của bạn
+- **Tinh chỉnh hiệu năng**: Tối ưu hóa cho các trường hợp sử dụng cụ thể
+- **Triển khai môi trường sản xuất**: Mở rộng quy mô công cụ để sử dụng trong doanh nghiệp
 
 ## Đóng góp
 
-Xem hướng dẫn kho chính để biết hướng dẫn đóng góp.
+Xem hướng dẫn trong kho lưu trữ chính để biết cách đóng góp.
 
 ## Giấy phép
 
-Ví dụ này tuân theo cùng giấy phép với dự án Microsoft Foundry Local.
+Mẫu này sử dụng cùng giấy phép với dự án Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

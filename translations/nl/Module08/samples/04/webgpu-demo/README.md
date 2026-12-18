@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime-demo
 
-Deze demo laat zien hoe je AI-modellen direct in de browser kunt uitvoeren met WebGPU voor hardwareversnelling en ONNX Runtime Web.
+Deze demo laat zien hoe je AI-modellen rechtstreeks in de browser uitvoert met WebGPU voor hardwareversnelling en ONNX Runtime Web.
 
-## Wat Deze Demo Laat Zien
+## Wat deze demo laat zien
 
 - **AI in de browser**: Voer modellen volledig in de browser uit
-- **WebGPU Versnelling**: Hardware-versnelde inferentie waar beschikbaar
-- **Privacy eerst**: Geen data verlaat je apparaat
-- **Geen installatie nodig**: Werkt in elke compatibele browser
-- **Vlotte terugval**: Valt terug op CPU als WebGPU niet beschikbaar is
+- **WebGPU-versnelling**: Hardwareversnelde inferentie indien beschikbaar
+- **Privacy voorop**: Er verlaat geen data je apparaat
+- **Geen installatie**: Werkt in elke compatibele browser
+- **Terugvaloptie**: Schakelt over op de CPU als WebGPU niet beschikbaar is
 
 ## Vereisten
 
 **Browsercompatibiliteit:**
 - Chrome/Edge 113+ met WebGPU ingeschakeld
-- Controleer WebGPU-status: `chrome://gpu`
+- WebGPU-status controleren: `chrome://gpu`
 - WebGPU inschakelen: `chrome://flags/#enable-unsafe-webgpu`
 
-## De Demo Uitvoeren
+## De demo uitvoeren
 
-### Optie 1: Lokale Server (Aanbevolen)
+### Optie 1: Lokale server (Aanbevolen)
 
 ```cmd
 # Navigate to the demo directory
@@ -33,81 +33,85 @@ python -m http.server 5173
 
 ### Optie 2: VS Code Live Server
 
-1. Installeer de "Live Server"-extensie in VS Code
-2. Klik met de rechtermuisknop op `index.html` → "Open met Live Server"
-3. De demo opent automatisch in de browser
+1. Installeer de extensie "Live Server" in VS Code
+2. Klik met de rechtermuisknop op `index.html` → "Openen met Live Server"
+3. De demo wordt automatisch in de browser geopend
 
-## Wat Je Zult Zien
+## Wat je te zien krijgt
 
-1. **WebGPU Detectie**: Controleert browsercompatibiliteit
-2. **Model Laden**: Downloadt en initialiseert MNIST-classificator
-3. **Inferentie Uitvoeren**: Voert voorspellingen uit op voorbeelddata
-4. **Prestatiemetrics**: Toont laadtijd en inferentiesnelheid
-5. **Resultaten Weergeven**: Voorspellingszekerheid en ruwe outputs
+1. **WebGPU-detectie**: Controleert de browsercompatibiliteit
+2. **Model laden**: Downloadt en initialiseert de MNIST-classifier
+3. **Inferentie uitvoeren**: Voert een voorspelling uit op voorbeeldgegevens
+4. **Prestatiestatistieken**: Toont de laadtijd en inferentiesnelheid
+5. **Resultaten weergeven**: Voorspellingszekerheid en ruwe uitvoer
 
-## Verwachte Prestaties
+## Verwachte prestaties
 
-| Execution Provider | Model Laden | Inferentie | Opmerkingen |
-|-------------------|------------|-----------|-------------|
-| **WebGPU** | ~2-5s | ~10-50ms | Hardware-versneld |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Software-terugval |
+| Uitvoeringsprovider | Model laden | Inferentie | Opmerkingen |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2-5 s | ~10-50 ms | Hardwareversneld |
+| **CPU (WASM)** | ~2-5 s | ~50-200 ms | Terugval op software |
 
-## Problemen Oplossen
+## Problemen oplossen
 
-**WebGPU Niet Beschikbaar:**
-- Update naar Chrome/Edge 113+
+**WebGPU niet beschikbaar:**
+- Werk Chrome bij naar/Edge 113+
 - Schakel WebGPU in via `chrome://flags`
-- Controleer of GPU-stuurprogramma's up-to-date zijn
-- Demo valt automatisch terug op CPU
+- Controleer of de GPU-stuurprogramma's up-to-date zijn
+- De demo schakelt automatisch over op de CPU
 
-**Laadfouten:**
-- Zorg ervoor dat je via HTTP serveert (niet file://)
-- Controleer netwerkverbinding voor modeldownload
-- Verifieer dat CORS de ONNX-model niet blokkeert
+**Laadproblemen:**
+- Zorg ervoor dat je de demo via HTTP serveert (niet via file://)
+- Controleer de netwerkverbinding voor het downloaden van het model
+- Controleer of CORS het ONNX-model niet blokkeert
 
 **Prestatieproblemen:**
-- WebGPU biedt aanzienlijke snelheidswinst ten opzichte van CPU
-- Eerste uitvoering kan trager zijn door modeldownload
-- Latere uitvoeringen gebruiken browsercache
+- WebGPU biedt aanzienlijke snelheidswinst ten opzichte van de CPU
+- De eerste uitvoering kan trager zijn doordat het model wordt gedownload
+- Bij volgende uitvoeringen wordt de browsercache gebruikt
 
 ## Integratie met Foundry Local
 
-Deze WebGPU-demo vult Foundry Local aan door te laten zien:
+Deze WebGPU-demo vormt een aanvulling op Foundry Local en laat het volgende zien:
 
-- **Client-side inferentie** voor ultieme privacy
-- **Offline mogelijkheden** wanneer internet niet beschikbaar is  
-- **Edge-deployment** voor omgevingen met beperkte middelen
-- **Hybride architecturen** die lokale en server-inferentie combineren
+- **Inferentie aan de clientzijde** voor maximale privacy
+- **Offline mogelijkheden** wanneer er geen internet beschikbaar is  
+- **Implementatie aan de rand** voor omgevingen met beperkte middelen
+- **Hybride architecturen** die lokale en serverinferentie combineren
 
-Voor productieapplicaties kun je overwegen:
-- Gebruik Foundry Local voor server-side inferentie
-- Gebruik WebGPU voor client-side preprocessing/postprocessing
-- Implementeer intelligente routing tussen lokale en externe inferentie
+Overweeg voor productieapplicaties het volgende:
+- Gebruik Foundry Local voor inferentie aan de serverzijde
+- Gebruik WebGPU voor voorbewerking aan de clientzijde/nabewerking
+- Implementeer intelligente routering tussen lokale/externe inferentie
 
-## Technische Details
+## Technische details
 
-**Gebruikt Model:**
-- MNIST cijferclassificator (ONNX-formaat)
-- Input: 28x28 grijswaardenafbeeldingen
-- Output: 10-klasse waarschijnlijkheidsverdeling
-- Grootte: ~500KB (snelle download)
+**Gebruikt model:**
+- MNIST-cijferclassifier (ONNX-indeling)
+- Invoer: grijswaardenafbeeldingen van 28x28 pixels
+- Uitvoer: kansverdeling over 10 klassen
+- Grootte: ~500 KB (snel te downloaden)
 
 **ONNX Runtime Web:**
-- WebGPU execution provider voor GPU-versnelling
-- WASM execution provider voor CPU-terugval
-- Automatische optimalisatie en grafoptimalisatie
+- WebGPU-uitvoeringsprovider voor GPU-versnelling
+- WASM-uitvoeringsprovider als terugvaloptie voor de CPU
+- Automatische optimalisatie en optimalisatie van de rekengrafiek
 
-**Browser API's:**
-- WebGPU voor hardwaretoegang
+**Browser-API's:**
+- WebGPU voor toegang tot hardware
 - Web Workers voor achtergrondverwerking (toekomstige verbetering)
 - WebAssembly voor efficiënte berekeningen
 
-## Volgende Stappen
+## Volgende stappen
 
-- Probeer met aangepaste ONNX-modellen
-- Implementeer echte afbeeldingsupload en classificatie
-- Voeg streaming-inferentie toe voor grotere modellen
-- Integreer met camera-/microfooningang
+- Probeer aangepaste ONNX-modellen uit
+- Implementeer het uploaden en classificeren van echte afbeeldingen
+- Voeg streaminginferentie toe voor grotere modellen
+- Integreer met camera-/en microfooningang
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

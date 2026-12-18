@@ -1,91 +1,93 @@
-# 5 skyrius: SLMOps - Išsamus mažų kalbos modelių operacijų vadovas
+# 05 skyrius: SLMOps – išsamus mažųjų kalbos modelių operacijų vadovas
 
 ## Apžvalga
 
-SLMOps (Small Language Model Operations) – tai revoliucinis požiūris į dirbtinio intelekto diegimą, kuris akcentuoja efektyvumą, ekonomiškumą ir galimybes naudoti kraštiniuose įrenginiuose. Šis išsamus vadovas apima visą SLM operacijų gyvavimo ciklą – nuo pagrindinių koncepcijų supratimo iki paruoštų diegimui sprendimų įgyvendinimo.
+SLMOps (mažųjų kalbos modelių operacijos) reiškia revoliucinį požiūrį į DI diegimą, kuriame pirmenybė teikiama efektyvumui, ekonomiškumui ir veikimui kraštiniuose įrenginiuose. Šiame išsamiame vadove aptariamas visas SLM operacijų ciklas – nuo pagrindinių sąvokų supratimo iki paruoštų naudoti diegimų įgyvendinimo.
 
 ---
 
 ## [1 skyrius: Įvadas į SLMOps](./01.IntroduceSLMOps.md)
 
-**Revoliucija AI operacijose kraštiniuose įrenginiuose**
+**DI operacijų revoliucija kraštiniuose įrenginiuose**
 
-Šiame pagrindiniame skyriuje pristatomas paradigmos pokytis nuo tradicinių didelio masto AI operacijų iki mažų kalbos modelių operacijų (SLMOps). Sužinosite, kaip SLMOps sprendžia pagrindinius AI diegimo masto iššūkius, išlaikant ekonomiškumą ir laikantis privatumo reikalavimų.
-
-**Ką sužinosite:**
-- SLMOps atsiradimą ir reikšmę šiuolaikinėje AI strategijoje
-- Kaip SLMs sujungia našumą ir išteklių efektyvumą
-- Pagrindinius operacinius principus, įskaitant išmanų išteklių valdymą ir privatumo pirmumo architektūrą
-- Praktinius diegimo iššūkius ir jų sprendimus
-- Strateginį verslo poveikį ir konkurencinius pranašumus
-
-**Pagrindinė mintis:** SLMOps demokratizuoja AI diegimą, suteikdamas pažangias kalbos apdorojimo galimybes organizacijoms, turinčioms ribotą techninę infrastruktūrą, leidžiant greičiau kurti ir numatyti operacines išlaidas.
-
----
-
-## [2 skyrius: Modelio distiliacija - nuo teorijos iki praktikos](./02.SLMOps-Distillation.md)
-
-**Efektyvių modelių kūrimas per žinių perdavimą**
-
-Modelio distiliacija yra pagrindinė technika, leidžianti sukurti mažesnius, efektyvesnius modelius, kurie išlaiko didesnių modelių našumą. Šiame skyriuje pateikiamas išsamus vadovas, kaip įgyvendinti distiliacijos procesus, perduodant žinias iš didelių mokytojų modelių mažiems studentų modeliams.
+Šiame įvadiniame skyriuje pristatomas perėjimas nuo tradicinių didelio masto DI operacijų prie mažųjų kalbos modelių operacijų (SLMOps). Sužinosite, kaip SLMOps padeda spręsti svarbiausius DI diegimo dideliu mastu iššūkius, kartu užtikrinant ekonomiškumą ir privatumo reikalavimų laikymąsi.
 
 **Ką sužinosite:**
-- Pagrindines modelio distiliacijos koncepcijas ir privalumus
-- Dviejų etapų distiliacijos procesą: sintetinės duomenų generavimas ir studentų modelio mokymas
-- Praktines įgyvendinimo strategijas naudojant pažangius modelius, tokius kaip DeepSeek V3 ir Phi-4-mini
-- Azure ML distiliacijos darbo eigas su praktiniais pavyzdžiais
-- Geriausią praktiką hiperparametrų derinimui ir vertinimo strategijoms
-- Realių atvejų analizės, parodančios reikšmingus kaštų ir našumo patobulinimus
+- SLMOps atsiradimas ir svarba šiuolaikinėje DI strategijoje
+- Kaip SLM užpildo našumo ir išteklių naudojimo efektyvumo spragą
+- Pagrindiniai veiklos principai, įskaitant išmanųjį išteklių valdymą ir architektūrą, kurioje privatumas yra prioritetas
+- Praktiniai įgyvendinimo iššūkiai ir jų sprendimai
+- Strateginis poveikis verslui ir konkurenciniai pranašumai
 
-**Pagrindinė mintis:** Modelio distiliacija leidžia organizacijoms pasiekti 85% sumažėjimą įžvalgų laike ir 95% sumažėjimą atminties poreikiuose, išlaikant 92% pradinio modelio tikslumo, todėl pažangios AI galimybės tampa praktiškai įgyvendinamos.
+**Svarbiausia mintis:** SLMOps demokratizuoja DI diegimą, suteikdama pažangias kalbos apdorojimo galimybes organizacijoms, turinčioms ribotą techninę infrastruktūrą, ir leidžia greičiau kurti sprendimus bei tiksliau numatyti veiklos sąnaudas.
 
 ---
 
-## [3 skyrius: Modelio pritaikymas - pritaikymas specifinėms užduotims](./03.SLMOps-Finetuing.md)
+## [2 skyrius: Modelių distiliavimas – nuo teorijos iki praktikos](./02.SLMOps-Distillation.md)
 
-**Iš anksto apmokytų modelių pritaikymas jūsų unikaliems poreikiams**
+**Efektyvių modelių kūrimas perduodant žinias**
 
-Modelio pritaikymas paverčia bendros paskirties modelius specializuotais sprendimais, pritaikytais jūsų specifiniams naudojimo atvejams ir sritims. Šiame skyriuje aptariama viskas – nuo pagrindinių parametrų koregavimo iki pažangių technikų, tokių kaip LoRA ir QLoRA, efektyviam modelio pritaikymui.
+Modelių distiliavimas yra pagrindinis metodas, leidžiantis kurti mažesnius ir efektyvesnius modelius, išlaikančius didesnių modelių našumą. Šiame skyriuje pateikiamas išsamus distiliavimo darbo procesų įgyvendinimo vadovas, paaiškinantis, kaip žinios perduodamos iš didelių mokytojų modelių kompaktiškiems mokinių modeliams.
 
 **Ką sužinosite:**
-- Išsamų modelio pritaikymo metodų apžvalgą ir jų taikymą
-- Skirtingus pritaikymo tipus: pilnas pritaikymas, efektyvus parametrų pritaikymas (PEFT) ir užduoties specifiniai metodai
-- Praktinį įgyvendinimą naudojant Microsoft Olive su praktiniais pavyzdžiais
-- Pažangias technikas, įskaitant daugiadapterinį mokymą ir hiperparametrų optimizavimą
-- Geriausią praktiką duomenų paruošimui, mokymo konfigūracijai ir išteklių valdymui
-- Dažniausi iššūkiai ir patikrinti sprendimai sėkmingiems pritaikymo projektams
+- Pagrindinės modelių distiliavimo sąvokos ir privalumai
+- Dviejų etapų distiliavimo procesas: sintetinių duomenų generavimas ir mokinio modelio mokymas
+- Praktinės įgyvendinimo strategijos, naudojant pažangiausius modelius, tokius kaip DeepSeek V3 ir Phi-4-mini
+- Azure ML distiliavimo darbo procesai su praktiniais pavyzdžiais
+- Geriausios hiperparametrų derinimo ir vertinimo strategijų praktikos
+- Praktiniai atvejų tyrimai, parodantys reikšmingą sąnaudų sumažėjimą ir našumo pagerėjimą
 
-**Pagrindinė mintis:** Modelio pritaikymas naudojant tokias priemones kaip Microsoft Olive leidžia organizacijoms efektyviai pritaikyti iš anksto apmokytus modelius specifiniams poreikiams, optimizuojant našumą ir išteklių naudojimą, todėl pažangus AI tampa prieinamas įvairiose srityse.
+**Svarbiausia mintis:** Modelių distiliavimas leidžia organizacijoms 85 % sutrumpinti išvadų generavimo laiką ir 95 % sumažinti atminties poreikį, išlaikant 92 % pradinio modelio tikslumo, todėl pažangias DI galimybes galima praktiškai įdiegti.
 
 ---
 
-## [4 skyrius: Diegimas - paruoštų modelių įgyvendinimas](./04.SLMOps.Deployment.md)
+## [3 skyrius: Tikslusis derinimas – modelių pritaikymas konkrečioms užduotims](./03.SLMOps-Finetuing.md)
 
-**Pritaikytų modelių diegimas naudojant Foundry Local**
+**Iš anksto paruoštų modelių pritaikymas jūsų unikaliems poreikiams**
 
-Paskutinis skyrius sutelktas į kritinę diegimo fazę, apimant modelio konvertavimą, kvantizaciją ir gamybos konfigūraciją. Sužinosite, kaip diegti pritaikytus kvantizuotus modelius naudojant Foundry Local, siekiant optimalaus našumo ir išteklių panaudojimo.
+Tikslusis derinimas bendrosios paskirties modelius paverčia specializuotais sprendimais, pritaikytais konkretiems jūsų naudojimo atvejams ir sritims. Šiame skyriuje aptariama viskas – nuo pagrindinio parametrų koregavimo iki pažangių metodų, tokių kaip LoRA ir QLoRA, skirtų efektyviam modelių pritaikymui.
 
 **Ką sužinosite:**
-- Pilną aplinkos nustatymo ir įrankių diegimo procedūrą
-- Modelio konvertavimo ir kvantizacijos technikas skirtingiems diegimo scenarijams
-- Foundry Local diegimo konfigūraciją su modelio specifinėmis optimizacijomis
-- Našumo testavimo ir kokybės vertinimo metodikas
-- Dažniausių diegimo problemų sprendimo ir optimizavimo strategijas
-- Gamybos stebėjimo ir priežiūros geriausią praktiką
+- Išsami tiksliojo derinimo metodikų ir jų taikymo apžvalga
+- Įvairūs tiksliojo derinimo tipai: visas tikslusis derinimas, parametrų požiūriu efektyvus tikslusis derinimas (PEFT), ir konkrečioms užduotims pritaikyti metodai
+- Praktinis įgyvendinimas naudojant Microsoft Olive ir praktinius pavyzdžius
+- Pažangūs metodai, įskaitant kelių adapterių mokymą ir hiperparametrų optimizavimą
+- Geriausios duomenų paruošimo, mokymo konfigūravimo ir išteklių valdymo praktikos
+- Dažniausi iššūkiai ir patikrinti sėkmingo tiksliojo derinimo projektų sprendimai
 
-**Pagrindinė mintis:** Tinkama diegimo konfigūracija su kvantizacijos technikomis gali pasiekti iki 75% dydžio sumažėjimą, išlaikant priimtiną modelio kokybę, leidžiant efektyviai diegti gamybos sprendimus įvairiose techninės įrangos konfigūracijose.
-
----
-
-## Pradėkite
-
-Šis vadovas skirtas padėti jums pereiti visą SLMOps kelionę – nuo pagrindinių koncepcijų supratimo iki paruoštų diegimui sprendimų įgyvendinimo. Kiekvienas skyrius remiasi ankstesniu, suteikdamas tiek teorinį supratimą, tiek praktinius įgyvendinimo įgūdžius.
-
-Nesvarbu, ar esate duomenų mokslininkas, siekiantis optimizuoti modelio diegimą, DevOps inžinierius, įgyvendinantis AI operacijas, ar techninis vadovas, vertinantis SLMOps savo organizacijai, šis išsamus vadovas suteikia žinių ir įrankių, reikalingų sėkmingai įgyvendinti mažų kalbos modelių operacijas.
-
-**Pasiruošę pradėti?** Pradėkite nuo 1 skyriaus, kad suprastumėte pagrindinius SLMOps principus ir sukurtumėte pagrindą pažangioms įgyvendinimo technikoms, aptartoms vėlesniuose skyriuose.
+**Svarbiausia mintis:** Tikslusis derinimas naudojant tokius įrankius kaip Microsoft Olive leidžia organizacijoms efektyviai pritaikyti iš anksto paruoštus modelius konkretiems poreikiams, optimizuojant našumą ir išteklių naudojimą, todėl pažangiausi DI sprendimai tampa prieinami įvairiose taikymo srityse.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+## [4 skyrius: Diegimas – paruoštų naudoti modelių įgyvendinimas](./04.SLMOps.Deployment.md)
+
+**Tiksliai suderintų modelių parengimas naudoti su Foundry Local**
+
+Paskutiniame skyriuje daugiausia dėmesio skiriama svarbiam diegimo etapui: aptariamas modelių konvertavimas, kvantavimas ir gamybinės aplinkos konfigūravimas. Sužinosite, kaip diegti tiksliai suderintus kvantuotus modelius naudojant Foundry Local, kad būtų užtikrintas optimalus našumas ir išteklių naudojimas.
+
+**Ką sužinosite:**
+- Išsamios aplinkos parengimo ir įrankių įdiegimo procedūros
+- Modelių konvertavimo ir kvantavimo metodai skirtingiems diegimo scenarijams
+- Foundry Local diegimo konfigūravimas su konkretiems modeliams pritaikytais optimizavimais
+- Našumo lyginamojo testavimo ir kokybės patvirtinimo metodikos
+- Dažniausių diegimo problemų šalinimas ir optimizavimo strategijos
+- Geriausios gamybinės aplinkos stebėjimo ir priežiūros praktikos
+
+**Svarbiausia mintis:** Tinkama diegimo konfigūracija ir kvantavimo metodai gali sumažinti modelio dydį iki 75 %, išlaikant priimtiną modelio kokybę, ir padėti efektyviai diegti sprendimus gamybinėje aplinkoje įvairiose aparatinės įrangos konfigūracijose.
+
+---
+
+## Pradžia
+
+Šis vadovas padės jums pereiti visą SLMOps kelią – nuo pagrindinių sąvokų supratimo iki paruoštų naudoti diegimų įgyvendinimo. Kiekvienas skyrius remiasi ankstesniu, suteikdamas tiek teorinių žinių, tiek praktinių įgyvendinimo įgūdžių.
+
+Nesvarbu, ar esate duomenų mokslininkas, norintis optimizuoti modelių diegimą, „DevOps“ inžinierius, diegiantis DI operacijas, ar techninis vadovas, vertinantis SLMOps taikymą savo organizacijoje – šiame išsamiame vadove rasite žinių ir įrankių, reikalingų sėkmingai įgyvendinti mažųjų kalbos modelių operacijas.
+
+**Pasirengę pradėti?** Pradėkite nuo 1 skyriaus, kuriame susipažinsite su pagrindiniais SLMOps principais ir pasirengsite pažangiems įgyvendinimo metodams, aptariamiems tolesniuose skyriuose.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

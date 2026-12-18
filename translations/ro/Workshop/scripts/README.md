@@ -1,39 +1,39 @@
-# Scripturi Workshop
+# Scripturi pentru atelier
 
-Acest director conține scripturi de automatizare și suport utilizate pentru a menține calitatea și consistența materialelor Workshop-ului.
+Acest director conține scripturi de automatizare și de asistență folosite pentru a menține calitatea și consecvența materialelor atelierului.
 
-## Conținut
+## Cuprins
 
 | Fișier | Scop |
-|--------|------|
-| `lint_markdown_cli.py` | Verifică blocurile de cod Markdown pentru a bloca modelele de comenzi CLI Foundry Local depreciate. |
-| `export_benchmark_markdown.py` | Rulează benchmark-uri de latență multi-model și generează rapoarte în format Markdown + JSON. |
+|------|---------|
+| `lint_markdown_cli.py` | Verifică blocurile de cod Markdown pentru a bloca tiparele depreciate de comenzi Foundry Local CLI. |
+| `export_benchmark_markdown.py` | Rulează un test de latență cu mai multe modele și generează rapoarte Markdown și JSON. |
 
-## 1. Linter pentru Modele CLI Markdown
+## 1. Verificator de tipare CLI în Markdown
 
-`lint_markdown_cli.py` scanează toate fișierele `.md` care nu sunt traduceri pentru modelele CLI Foundry Local nepermise **în interiorul blocurilor de cod delimitate** (``` ... ```). Proza informativă poate menționa în continuare comenzile depreciate pentru context istoric.
+`lint_markdown_cli.py` scanează toate fișierele care nu sunt traduceri `.md` în căutarea tiparelor Foundry Local CLI nepermise **în interiorul blocurilor de cod delimitate** (``` ... ```). Textul explicativ poate menționa în continuare comenzi depreciate, pentru context istoric.
 
-### Modele Depreciate (Blocate în Interiorul Blocurilor de Cod)
+### Tipare depreciate (Blocate în blocurile de cod delimitate)
 
-Linter-ul blochează modelele CLI depreciate. Utilizați alternativele moderne în locul acestora.
+Verificatorul blochează tiparele CLI depreciate. Folosiți în schimb alternative moderne.
 
-### Înlocuiri Necesare
-| Depreciat | Utilizați În Loc |
-|-----------|------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Script de benchmark + instrumente de sistem (`Task Manager`, `nvidia-smi`) |
+### Înlocuiri obligatorii
+| Depreciat | Folosiți în schimb |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Scriptul de benchmark și instrumentele de sistem (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Coduri de Ieșire
+### Coduri de ieșire
 | Cod | Semnificație |
-|-----|--------------|
-| 0 | Nicio încălcare detectată |
-| 1 | Unul sau mai multe modele depreciate găsite |
+|------|---------|
+| 0 | Nu au fost detectate încălcări |
+| 1 | A fost găsit unul sau mai multe tipare depreciate |
 
-### Rulare Locală
+### Rulare locală
 Din rădăcina depozitului (recomandat):
 
 Windows (PowerShell):
@@ -46,20 +46,20 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Hook Pre-Commit (Opțional)
+### Hook de pre-commit (Opțional)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Acest lucru blochează commit-urile care introduc modele depreciate.
+Astfel, sunt blocate commiturile care introduc tipare depreciate.
 
 ### Integrare CI
-Un workflow GitHub Action (`.github/workflows/markdown-cli-lint.yml`) rulează linter-ul la fiecare push și pull request către ramurile `main` și `Reactor`. Joburile eșuate trebuie rezolvate înainte de a fi integrate.
+Un flux de lucru GitHub Action (`.github/workflows/markdown-cli-lint.yml`) rulează verificatorul la fiecare push și solicitare de extragere către ramurile `main` și `Reactor` . Sarcinile eșuate trebuie remediate înainte de îmbinare.
 
-### Adăugarea de Noi Modele Depreciate
+### Adăugarea unor tipare depreciate noi
 1. Deschideți `lint_markdown_cli.py`.
-2. Adăugați un tuplu `(regex, suggestion)` la lista `DEPRECATED`. Utilizați un șir brut și includeți limite de cuvinte `\b` acolo unde este cazul.
-3. Rulați linter-ul local pentru a verifica detectarea.
+2. Adăugați un tuplu `(regex, suggestion)` la `DEPRECATED` listă. Folosiți un șir brut și includeți `\b` limite de cuvânt acolo unde este cazul.
+3. Rulați verificatorul local pentru a confirma detectarea.
 4. Faceți commit și push; CI va aplica noua regulă.
 
 Exemplu de adăugare:
@@ -67,28 +67,28 @@ Exemplu de adăugare:
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Permisiunea Menționării Explicative
-Deoarece doar blocurile de cod delimitate sunt verificate, puteți descrie în siguranță comenzile depreciate în text narativ. Dacă *trebuie* să le afișați într-un bloc delimitat pentru contrast, adăugați un bloc delimitat **fără** triple backticks (de exemplu, indentare sau citare) sau rescrieți într-o formă pseudo.
+### Permiterea mențiunilor explicative
+Deoarece sunt verificate doar blocurile de cod delimitate, puteți descrie în siguranță comenzile depreciate în textul narativ. Dacă *trebuie* să le afișați într-un bloc delimitat pentru contrast, adăugați un bloc de cod delimitat **fără** accente grave triple (de exemplu, prin indentare sau citare) sau reformulați folosind pseudocod.
 
-### Omiterea Fișierelor Specifice (Avansat)
-Dacă este necesar, înfășurați exemplele vechi într-un fișier separat în afara depozitului sau redenumiți-l cu o extensie diferită în timpul redactării. Omiterea intenționată pentru copii traduse este automată (căi care conțin `translations`).
+### Omiterea unor fișiere specifice (Avansat)
+Dacă este necesar, includeți exemplele vechi într-un fișier separat, în afara depozitului, sau schimbați-i extensia în timpul redactării. Omiterea intenționată a copiilor traduse se face automat pentru (căile care conțin `translations`).
 
 ### Depanare
 | Problemă | Cauză | Rezolvare |
-|----------|-------|----------|
-| Linter-ul semnalează o linie pe care ați actualizat-o | Regex prea general | Restrângeți modelul cu limite de cuvinte suplimentare (`\b`) sau ancore |
-| CI eșuează, dar local trece | Versiune Python diferită sau modificări necomise | Rulați din nou local, asigurați-vă că arborele de lucru este curat, verificați versiunea Python din workflow (3.11) |
-| Necesitatea de a ocoli temporar | Remediere urgentă | Aplicați remedierea imediat după; luați în considerare utilizarea unei ramuri temporare și a unui PR ulterior (evitați adăugarea de comutatoare de ocolire) |
+|-------|-------|-----------|
+| Verificatorul semnalează o linie pe care ați actualizat-o | Expresie regulată prea generală | Restrângeți tiparul adăugând o limită de cuvânt (`\b`) sau ancore |
+| CI eșuează, dar verificarea locală trece | Versiune Python diferită sau modificări neincluse în commit | Rulați din nou local, asigurați-vă că arborele de lucru este curat și verificați versiunea Python din fluxul de lucru (3.11) |
+| Trebuie ocolită temporar | Remediere urgentă | Aplicați remedierea imediat după aceea; luați în considerare folosirea unei ramuri temporare și trimiterea unei solicitări de extragere ulterioare (evitați adăugarea opțiunilor de ocolire) |
 
 ### Motivație
-Menținerea documentației aliniate cu suprafața CLI *actuală* stabilă previne fricțiunile în workshop, evită confuzia participanților și centralizează măsurarea performanței prin scripturi Python întreținute, în loc de subcomenzi CLI învechite.
+Menținerea documentației în concordanță cu *interfața CLI actuală și* stabilă previne dificultățile în atelier, evită confuzia cursanților și centralizează măsurarea performanței prin scripturi Python întreținute, în locul unor subcomenzi CLI care se modifică în timp.
 
 ---
-Întreținut ca parte a lanțului de instrumente pentru calitatea workshop-ului. Pentru îmbunătățiri (de exemplu, sugestii de auto-corectare sau generarea de rapoarte HTML), deschideți un issue sau trimiteți un PR.
+Întreținut ca parte a setului de instrumente pentru calitatea atelierului. Pentru îmbunătățiri (de exemplu, sugestii de remediere automată sau generarea de rapoarte HTML), deschideți o problemă sau trimiteți o solicitare de extragere.
 
-## 2. Script de Validare a Exemplarelor
+## 2. Script de validare a exemplelor
 
-`validate_samples.py` validează toate fișierele de exemplu Python pentru validitatea sintaxei, importuri și conformitatea cu cele mai bune practici.
+`validate_samples.py` validează toate fișierele Python cu exemple, verificând sintaxa, importurile și respectarea celor mai bune practici.
 
 ### Utilizare
 ```bash
@@ -108,22 +108,22 @@ python scripts/validate_samples.py --summary
 ### Ce verifică
 - ✅ Validitatea sintaxei Python
 - ✅ Prezența importurilor necesare
-- ✅ Implementarea gestionării erorilor (mod verbose)
-- ✅ Utilizarea tipurilor (mod verbose)
-- ✅ Docstrings pentru funcții (mod verbose)
-- ✅ Linkuri de referință SDK (mod verbose)
+- ✅ Implementarea gestionării erorilor (modul detaliat)
+- ✅ Utilizarea indicațiilor de tip (modul detaliat)
+- ✅ Docstringurile funcțiilor (modul detaliat)
+- ✅ Linkurile către referința SDK (modul detaliat)
 
-### Variabile de Mediu
-- `SKIP_IMPORT_CHECK=1` - Omiterea validării importurilor
-- `SKIP_SYNTAX_CHECK=1` - Omiterea validării sintaxei
+### Variabile de mediu
+- `SKIP_IMPORT_CHECK=1` - Omite validarea importurilor
+- `SKIP_SYNTAX_CHECK=1` - Omite validarea sintaxei
 
-### Coduri de Ieșire
-- `0` - Toate exemplarele au trecut validarea
-- `1` - Unul sau mai multe exemplare au eșuat
+### Coduri de ieșire
+- `0` - Toate exemplele au trecut validarea
+- `1` - Unul sau mai multe exemple nu au trecut validarea
 
-## 3. Runner de Testare a Exemplarelor
+## 3. Runner de teste pentru exemple
 
-`test_samples.py` rulează teste rapide pe toate exemplarele pentru a verifica dacă se execută fără erori.
+`test_samples.py` rulează teste rapide pentru toate exemplele, pentru a verifica dacă se execută fără erori.
 
 ### Utilizare
 ```bash
@@ -140,32 +140,32 @@ python scripts/test_samples.py --quick
 python scripts/test_samples.py --verbose
 ```
 
-### Cerințe Prealabile
-- Serviciul Foundry Local activ: `foundry service start`
-- Modele încărcate: `foundry model run phi-4-mini`
-- Dependențe instalate: `pip install -r requirements.txt`
+### Cerințe preliminare
+- Serviciul Foundry Local este pornit: `foundry server start`
+- Modelele sunt încărcate: `foundry run phi-4-mini`
+- Dependențele sunt instalate: `pip install -r requirements.txt`
 
 ### Ce testează
-- ✅ Exemplarul se poate executa fără erori de runtime
-- ✅ Se generează output-ul necesar
+- ✅ Exemplul se poate executa fără erori la rulare
+- ✅ Este generată ieșirea necesară
 - ✅ Gestionarea corectă a erorilor în caz de eșec
-- ✅ Performanță (timp de execuție)
+- ✅ Performanța (timpul de execuție)
 
-### Variabile de Mediu
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modelul utilizat pentru testare
-- `TEST_TIMEOUT=30` - Timeout per exemplu în secunde
+### Variabile de mediu
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modelul folosit pentru testare
+- `TEST_TIMEOUT=30` - Timpul-limită în secunde pentru fiecare exemplu
 
-### Eșecuri Așteptate
-Unele teste pot eșua dacă dependențele opționale nu sunt instalate (de exemplu, `ragas`, `sentence-transformers`). Instalați cu:
+### Eșecuri așteptate
+Unele teste pot eșua dacă nu sunt instalate dependențe opționale (de exemplu, `ragas`, `sentence-transformers`). Instalați cu:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Coduri de Ieșire
+### Coduri de ieșire
 - `0` - Toate testele au trecut
 - `1` - Unul sau mai multe teste au eșuat
 
-## 4. Exportator de Benchmark Markdown
+## 4. Exportator Markdown pentru benchmark
 
 Script: `export_benchmark_markdown.py`
 
@@ -176,30 +176,32 @@ Generează un tabel de performanță reproductibil pentru un set de modele.
 python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-### Output-uri
+### Ieșiri
 | Fișier | Descriere |
-|--------|-----------|
-| `benchmark_report.md` | Tabel Markdown (medie, p95, tokens/sec, opțional primul token) |
-| `benchmark_report.json` | Array de metrici brute pentru comparare & istoric |
+|------|-------------|
+| `benchmark_report.md` | Tabel Markdown (medie, p95, tokenuri/secunde, opțional, primul token) |
+| `benchmark_report.json` | Tablou cu valorile brute pentru comparare și istoric |
 
 ### Opțiuni
-| Flag | Descriere | Implicit |
-|------|-----------|----------|
-| `--models` | Alias-uri de modele separate prin virgulă | (obligatoriu) |
-| `--prompt` | Prompt utilizat la fiecare rundă | (obligatoriu) |
+| Indicator | Descriere | Implicit |
+|------|-------------|---------|
+| `--models` | Aliasuri de modele separate prin virgulă | (obligatoriu) |
+| `--prompt` | Solicitarea folosită la fiecare rundă | (obligatoriu) |
 | `--rounds` | Runde per model | 3 |
-| `--output` | Fișier de output Markdown | `benchmark_report.md` |
-| `--json` | Fișier de output JSON | `benchmark_report.json` |
-| `--fail-on-empty` | Ieșire non-zero dacă toate benchmark-urile eșuează | dezactivat |
+| `--output` | Fișierul de ieșire Markdown | `benchmark_report.md` |
+| `--json` | Fișierul de ieșire JSON | `benchmark_report.json` |
+| `--fail-on-empty` | Ieșire cu cod non-zero dacă toate benchmarkurile eșuează | dezactivat |
 
-Variabila de mediu `BENCH_STREAM=1` adaugă măsurarea latenței primului token.
+Variabila de mediu `BENCH_STREAM=1` adaugă măsurarea latenței până la primul token.
 
 ### Note
-- Reutilizează `workshop_utils` pentru bootstrap și caching consistent al modelelor.
-- Dacă este rulat dintr-un alt director de lucru, scriptul încearcă fallback-uri de cale pentru a localiza `workshop_utils`.
-- Pentru comparația GPU: rulați o dată, activați accelerarea prin configurarea CLI, rulați din nou și comparați JSON-ul.
+- Reutilizează `workshop_utils` pentru inițializarea consecventă a modelului și memorarea în cache.
+- Dacă este rulat dintr-un alt director de lucru, scriptul încearcă căi alternative pentru a localiza `workshop_utils`.
+- Pentru compararea GPU-urilor: rulați o dată, activați accelerarea prin configurația CLI, apoi rulați din nou și comparați fișierele JSON.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

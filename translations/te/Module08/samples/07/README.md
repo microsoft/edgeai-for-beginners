@@ -1,6 +1,6 @@
 # Foundry Local as API Sample
 
-ఈ నమూనా Microsoft Foundry Local ను OpenAI SDK పై ఆధారపడకుండా REST API సేవగా ఎలా ఉపయోగించాలో చూపిస్తుంది. ఇది గరిష్ట నియంత్రణ మరియు అనుకూలీకరణ కోసం ప్రత్యక్ష HTTP ఇంటిగ్రేషన్ నమూనాలను చూపిస్తుంది.
+ఈ నమూనా Foundry Local v2 Python SDKను ఉపయోగించి కేటలాగ్ మోడళ్లను లోడ్ చేసి, దాని ఐచ్ఛిక HTTP సేవను ప్రారంభిస్తుంది; ఆపై నేరుగా HTTPతో అనుసంధానించే పద్ధతులను ప్రదర్శిస్తుంది.
 
 ## అవలోకనం
 
@@ -15,14 +15,15 @@ Microsoft యొక్క అధికారిక Foundry Local నమూనా
 
 1. **Foundry Local ఇన్‌స్టాలేషన్**
    ```powershell
-   # GitHub విడుదలల నుండి ఇన్‌స్టాల్ చేయండి
+   # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **Python ఆధారాలు**
+2. **Python డిపెండెన్సీలు**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   భాగస్వామ్య Module08 requirements‌తో Python 3.11–3.13 ఉపయోగించండి.
 
 ## నిర్మాణం
 
@@ -62,28 +63,27 @@ Microsoft యొక్క అధికారిక Foundry Local నమూనా
 
 ### ప్రాథమిక API ఇంటిగ్రేషన్
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# API క్లయింట్‌ను ప్రారంభించండి
-client = FoundryAPIClient()
-
-# సాదా పూర్తి చేయడం
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### స్ట్రీమింగ్ ఇంటిగ్రేషన్
 ```python
-# రియల్-టైమ్ అప్లికేషన్ల కోసం స్ట్రీమ్ ప్రతిస్పందనలు
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+# Stream responses for real-time applications
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### ఆరోగ్య పర్యవేక్షణ
@@ -115,13 +115,13 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Microsoft Foundry Local ఇంటిగ్రేషన్
 
-ఈ నమూనా Microsoft అధికారిక నమూనాలను అనుసరిస్తుంది:
+ఈ నమూనా Foundry Local v2.5.0 Python SDK విధానాన్ని అనుసరిస్తుంది:
 
-1. **SDK ఇంటిగ్రేషన్**: సేవ నిర్వహణ కోసం `FoundryLocalManager` ఉపయోగిస్తుంది
-2. **REST ఎండ్‌పాయింట్లు**: `/v1/chat/completions` మరియు ఇతర ఎండ్‌పాయింట్లకు ప్రత్యక్ష కాల్స్
-3. **ప్రామాణీకరణ**: స్థానిక సేవల కోసం సరైన API కీ నిర్వహణ
-4. **మోడల్ నిర్వహణ**: క్యాటలాగ్ జాబితా, డౌన్లోడ్ మరియు లోడింగ్ నమూనాలు
-5. **లోప నిర్వహణ**: Microsoft సిఫార్సు చేసిన లోప కోడ్లు మరియు ప్రతిస్పందనలు
+1. **SDK ఇంటిగ్రేషన్**: ప్రారంభిస్తుంది `Configuration` మరియు ఉపయోగిస్తుంది `FoundryLocalManager` సింగిల్‌టన్
+2. **REST ఎండ్‌పాయింట్లు**: నేరుగా కాల్స్ `/v1/chat/completions` మరియు ఇతర ఎండ్‌పాయింట్లు
+3. **ప్రామాణీకరణ**: స్థానిక సేవ API కీ విలువను ఉపయోగిస్తుంది `none`
+4. **మోడల్ నిర్వహణ**: మోడల్ హ్యాండిల్స్ ద్వారా కేటలాగ్ శోధన, డౌన్‌లోడ్, లోడ్ చేయడం మరియు అన్‌లోడ్ చేయడం
+5. **లోపాల నిర్వహణ**: Microsoft సిఫార్సు చేసిన ఎర్రర్ కోడ్‌లు మరియు ప్రతిస్పందనలు
 
 ## ప్రారంభించడం
 
@@ -148,10 +148,10 @@ print(f"Memory Usage: {health.memory_usage}")
 ## కాన్ఫిగరేషన్
 
 అనుకూలీకరణ కోసం వాతావరణ చరాలు:
-- `FOUNDRY_MODEL`: ఉపయోగించాల్సిన డిఫాల్ట్ మోడల్ (డిఫాల్ట్: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: అభ్యర్థన టైమౌట్ సెకన్లలో (డిఫాల్ట్: 30)
-- `FOUNDRY_RETRIES`: రీట్రై ప్రయత్నాల సంఖ్య (డిఫాల్ట్: 3)
-- `FOUNDRY_LOG_LEVEL`: లాగింగ్ స్థాయి (డిఫాల్ట్: "INFO")
+- `FOUNDRY_MODEL`: ఉపయోగించాల్సిన డిఫాల్ట్ మోడల్ (default: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: సెకన్లలో అభ్యర్థన గడువు (default: 30)
+- `FOUNDRY_RETRIES`: మళ్లీ ప్రయత్నించే సార్ల సంఖ్య (default: 3)
+- `FOUNDRY_LOG_LEVEL`: లాగింగ్ స్థాయి (default: "INFO")
 
 ## ఉత్తమ ఆచారాలు
 
@@ -165,28 +165,20 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ### సాధారణ సమస్యలు
 
-**సేవ నడుస్తున్న లేదు**
+**సేవ స్పందించడం లేదు**
 ```bash
-# ఫౌండ్రీ లోకల్ స్థితిని తనిఖీ చేయండి
-foundry status
-
-# అవసరమైతే ప్రారంభించండి
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **మోడల్ లోడింగ్ సమస్యలు**
 ```bash
-# అందుబాటులో ఉన్న మోడల్స్ జాబితా
-foundry model list
-
-# నిర్దిష్ట మోడల్ డౌన్లోడ్ చేయండి
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **కనెక్షన్ లోపాలు**
-- Foundry Local సరైన పోర్ట్‌లో నడుస్తున్నదని నిర్ధారించుకోండి
-- ఫైర్వాల్ సెట్టింగులను తనిఖీ చేయండి
-- సరైన ప్రామాణీకరణ హెడ్డర్లు ఉన్నాయో చూసుకోండి
+- ఎంచుకున్న మోడల్ అలియాస్ SDK కేటలాగ్‌లో ఉందో లేదో తనిఖీ చేయండి
+- ఫైర్‌వాల్ సెట్టింగ్‌లను తనిఖీ చేయండి
+- సరైన ప్రామాణీకరణ హెడర్‌లను నిర్ధారించండి
 
 ## పనితీరు మెరుగుదల
 
@@ -213,6 +205,6 @@ foundry model download phi-4-mini
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. అసలు పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారుల కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

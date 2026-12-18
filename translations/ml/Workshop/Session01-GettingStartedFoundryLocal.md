@@ -1,36 +1,42 @@
-# സെഷൻ 1: ഫൗണ്ട്രി ലോക്കലുമായി ആരംഭിക്കൽ
+# സെഷൻ 1: Foundry Local ഉപയോഗിച്ച് തുടങ്ങാം
 
-## സംക്ഷേപം
+## സാരാംശം
 
-Microsoft Foundry Local ഉപയോഗിച്ച് നിങ്ങളുടെ ആദ്യ AI മോഡലുകൾ ഇൻസ്റ്റാൾ ചെയ്യാനും കോൺഫിഗർ ചെയ്യാനും പ്രവർത്തിപ്പിക്കാനും പഠിക്കുക. ഇൻസ്റ്റാളേഷനിൽ നിന്ന് Phi-4, Qwen, DeepSeek പോലുള്ള മോഡലുകൾ ഉപയോഗിച്ച് നിങ്ങളുടെ ആദ്യ ചാറ്റ് അപ്ലിക്കേഷൻ നിർമ്മിക്കുന്നതുവരെ ലൊക്കൽ ഇൻഫറൻസ് പരിചയപ്പെടുത്തുന്ന ഒരു കൈകൊണ്ട് നടത്തുന്ന സെഷൻ.
+Microsoft Foundry Local ഉപയോഗിച്ച് നിങ്ങളുടെ ആദ്യ AI മോഡലുകൾ ഇൻസ്റ്റാൾ ചെയ്യാനും കോൺഫിഗർ ചെയ്യാനും പ്രവർത്തിപ്പിക്കാനും പഠിക്കുക. ഇൻസ്റ്റാളേഷൻ മുതൽ Phi-4, Qwen, DeepSeek പോലുള്ള മോഡലുകൾ ഉപയോഗിച്ച് നിങ്ങളുടെ ആദ്യ ചാറ്റ് ആപ്ലിക്കേഷൻ നിർമ്മിക്കുന്നതുവരെ, ലോക്കൽ ഇൻഫറൻസിനുള്ള ഘട്ടംഘട്ടമായ പരിചയപ്പെടുത്തൽ ഈ പ്രായോഗിക സെഷൻ നൽകുന്നു.
+
+**റിലീസ് നില:** Foundry Local ഒരു GA ഉൽപ്പന്നമാണ്, എന്നാൽ നിലവിലെ Python SDK
+പാക്കേജ് PyPI-യിൽ Alpha ആയി വർഗ്ഗീകരിച്ചിരിക്കുന്നു; CLI Preview ആണ്. ഈ വർക്ക്‌ഷോപ്പ്
+ഉദാഹരണങ്ങൾക്കായി നിലവിലെ SDK പാക്കേജ് ഉപയോഗിക്കുന്നു; ഈ ഇന്റർഫേസുകൾ പ്രൊഡക്ഷനിൽ ഉപയോഗിക്കുന്നതിന് മുമ്പ് [പാക്കേജിന്റെ നില](https://pypi.org/project/foundry-local-sdk/)
+കൂടാതെ [CLI-യുടെ ലൈഫ്‌സൈക്കിൾ](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+പരിശോധിക്കുക.
 
 ## പഠന ലക്ഷ്യങ്ങൾ
 
-ഈ സെഷൻ അവസാനിക്കുമ്പോൾ, നിങ്ങൾക്ക് കഴിയും:
+ഈ സെഷന്റെ അവസാനത്തോടെ നിങ്ങൾക്ക്:
 
-- **ഇൻസ്റ്റാൾ ചെയ്യാനും കോൺഫിഗർ ചെയ്യാനും**: Foundry Local ശരിയായ ഇൻസ്റ്റാളേഷൻ സ്ഥിരീകരണത്തോടെ സജ്ജമാക്കുക
-- **CLI പ്രവർത്തനങ്ങളിൽ നിപുണത നേടുക**: മോഡൽ മാനേജ്മെന്റിനും ഡിപ്ലോയ്മെന്റിനും Foundry Local CLI ഉപയോഗിക്കുക
-- **നിങ്ങളുടെ ആദ്യ മോഡൽ പ്രവർത്തിപ്പിക്കുക**: ലൊക്കൽ AI മോഡൽ വിജയകരമായി ഡിപ്ലോയ് ചെയ്ത് ഇടപഴകുക
-- **ചാറ്റ് അപ്ലിക്കേഷൻ നിർമ്മിക്കുക**: Foundry Local Python SDK ഉപയോഗിച്ച് അടിസ്ഥാന ചാറ്റ് അപ്ലിക്കേഷൻ സൃഷ്ടിക്കുക
-- **ലൊക്കൽ AI മനസിലാക്കുക**: ലൊക്കൽ ഇൻഫറൻസ്, മോഡൽ മാനേജ്മെന്റിന്റെ അടിസ്ഥാനങ്ങൾ ഗ്രഹിക്കുക
+- **ഇൻസ്റ്റാൾ ചെയ്ത് കോൺഫിഗർ ചെയ്യുക**: ശരിയായ ഇൻസ്റ്റാളേഷൻ പരിശോധനയോടെ Foundry Local സജ്ജീകരിക്കുക
+- **CLI പ്രവർത്തനങ്ങളിൽ പ്രാവീണ്യം നേടുക**: മോഡൽ മാനേജ്മെന്റിനും വിന്യാസത്തിനുമായി Foundry Local CLI ഉപയോഗിക്കുക
+- **ആദ്യ മോഡൽ പ്രവർത്തിപ്പിക്കുക**: ഒരു ലോക്കൽ AI മോഡൽ വിജയകരമായി വിന്യസിച്ച് അതുമായി സംവദിക്കുക
+- **ഒരു ചാറ്റ് ആപ്പ് നിർമ്മിക്കുക**: Foundry Local Python SDK ഉപയോഗിച്ച് അടിസ്ഥാന ചാറ്റ് ആപ്ലിക്കേഷൻ സൃഷ്ടിക്കുക
+- **ലോക്കൽ AI മനസ്സിലാക്കുക**: ലോക്കൽ ഇൻഫറൻസിന്റെയും മോഡൽ മാനേജ്മെന്റിന്റെയും അടിസ്ഥാനകാര്യങ്ങൾ മനസ്സിലാക്കുക
 
-## മുൻകൂട്ടി ആവശ്യങ്ങൾ
+## മുൻവ്യവസ്ഥകൾ
 
 ### സിസ്റ്റം ആവശ്യകതകൾ
 
-- **Windows**: Windows 11 (22H2 അല്ലെങ്കിൽ പിന്നീട്) അല്ലെങ്കിൽ **macOS**: macOS 11+ (പരിമിത പിന്തുണ)
-- **RAM**: കുറഞ്ഞത് 8GB, 16GB+ ശുപാർശ ചെയ്യുന്നു
-- **സ്റ്റോറേജ്**: മോഡലുകൾക്കായി 10GB+ ഫ്രീ സ്പേസ്
-- **Python**: 3.10 അല്ലെങ്കിൽ പിന്നീട് ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം
-- **അഡ്മിൻ ആക്‌സസ്**: ഇൻസ്റ്റാളേഷനിനായി അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങൾ
+- **Windows**: Windows 11 (22H2 അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ്) അല്ലെങ്കിൽ **macOS**: macOS 11+ (പരിമിതമായ പിന്തുണ)
+- **RAM**: കുറഞ്ഞത് 8GB; 16GB+ ശുപാർശ ചെയ്യുന്നു
+- **സ്റ്റോറേജ്**: മോഡലുകൾക്കായി 10GB+ ഒഴിവുള്ള സ്ഥലം
+- **Python**: 3.11 അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം
+- **അഡ്മിൻ ആക്സസ്**: ഇൻസ്റ്റാളേഷനായി അഡ്മിനിസ്ട്രേറ്റർ അനുമതികൾ
 
-### ഡെവലപ്പ്മെന്റ് പരിസ്ഥിതി
+### വികസന പരിസരം
 
-- Python എക്സ്റ്റൻഷൻ ഉള്ള Visual Studio Code (ശുപാർശ)
-- കമാൻഡ് ലൈൻ ആക്‌സസ് (Windows-ൽ PowerShell, macOS-ൽ Terminal)
-- Git റിപോസിറ്ററികൾ ക്ലോൺ ചെയ്യാൻ (ഐച്ഛികം)
+- Python എക്സ്റ്റൻഷനോടുകൂടിയ Visual Studio Code (ശുപാർശ ചെയ്യുന്നു)
+- കമാൻഡ് ലൈൻ ആക്സസ് (Windows-ൽ PowerShell, macOS-ൽ Terminal)
+- റിപ്പോസിറ്ററികൾ ക്ലോൺ ചെയ്യാൻ Git (ഐച്ഛികം)
 
-## വർക്ക്‌ഷോപ്പ് പ്രവാഹം (30 മിനിറ്റ്)
+## വർക്ക്‌ഷോപ്പ് ക്രമം (30 മിനിറ്റ്)
 
 ### ഘട്ടം 1: Foundry Local ഇൻസ്റ്റാൾ ചെയ്യുക (5 മിനിറ്റ്)
 
@@ -39,181 +45,188 @@ Microsoft Foundry Local ഉപയോഗിച്ച് നിങ്ങളുട�
 Windows പാക്കേജ് മാനേജർ ഉപയോഗിച്ച് Foundry Local ഇൻസ്റ്റാൾ ചെയ്യുക:
 
 ```powershell
-# winget വഴി ഇൻസ്റ്റാൾ ചെയ്യുക (ശുപാർശ ചെയ്യുന്നു)
+# Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-മാറ്റുവഴി: [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install) ൽ നിന്ന് നേരിട്ട് ഡൗൺലോഡ് ചെയ്യുക
+മറ്റൊരു മാർഗം: നേരിട്ട് ഡൗൺലോഡ് ചെയ്യുക [Microsoft Learn-ൽ നിന്ന്](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### macOS ഇൻസ്റ്റാളേഷൻ (പരിമിത പിന്തുണ)
+#### macOS ഇൻസ്റ്റാളേഷൻ (പരിമിതമായ പിന്തുണ)
 
-> [!NOTE]  
-> macOS പിന്തുണ ഇപ്പോൾ പ്രിവ്യൂ ഘട്ടത്തിലാണ്. ഏറ്റവും പുതിയ ലഭ്യതക്കായി ഔദ്യോഗിക ഡോക്യുമെന്റേഷൻ പരിശോധിക്കുക.
+> [!NOTE]
+> macOS പിന്തുണ നിലവിൽ പ്രിവ്യൂ ഘട്ടത്തിലാണ്. ഏറ്റവും പുതിയ ലഭ്യതയ്ക്കായി ഔദ്യോഗിക ഡോക്യുമെന്റേഷൻ പരിശോധിക്കുക.
 
-ലഭ്യമായാൽ Homebrew ഉപയോഗിച്ച് ഇൻസ്റ്റാൾ ചെയ്യുക:
+ലഭ്യമാണെങ്കിൽ, Homebrew ഉപയോഗിച്ച് ഇൻസ്റ്റാൾ ചെയ്യുക:
 
 ```bash
-# ഹോംബ്രൂ ഫോർമുല ലഭ്യമായാൽ
+# If Homebrew formula is available
 brew update
 brew install foundry-local
 
-# അല്ലെങ്കിൽ മാനുവൽ ഡൗൺലോഡ് (അവസാന പതിപ്പിനായി ഔദ്യോഗിക ഡോക്യുമെന്റുകൾ പരിശോധിക്കുക)
+# Or manual download (check official docs for latest)
 curl -L -o foundry-local.tar.gz "https://download.microsoft.com/foundry-local/latest/macos/foundry-local.tar.gz"
 tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**macOS ഉപയോക്താക്കൾക്കുള്ള മാറ്റുവഴി:**  
-- Windows 11 VM (Parallels/UTM) ഉപയോഗിച്ച് Windows ഘട്ടങ്ങൾ പിന്തുടരുക  
-- ലഭ്യമായെങ്കിൽ കണ്ടെയ്‌നർ വഴി പ്രവർത്തിപ്പിച്ച് `FOUNDRY_LOCAL_ENDPOINT` കോൺഫിഗർ ചെയ്യുക
+**macOS ഉപയോക്താക്കൾക്കുള്ള മറ്റൊരു മാർഗം:**
+- Windows 11 VM ഉപയോഗിക്കുക (Parallels/UTM) കൂടാതെ Windows ഘട്ടങ്ങൾ പിന്തുടരുക
+- ലഭ്യമെങ്കിൽ കണ്ടെയ്‌നർ വഴി പ്രവർത്തിപ്പിച്ച് കോൺഫിഗർ ചെയ്യുക `FOUNDRY_LOCAL_ENDPOINT`
 
-### ഘട്ടം 2: ഇൻസ്റ്റാളേഷൻ സ്ഥിരീകരിക്കുക (3 മിനിറ്റ്)
+### ഘട്ടം 2: ഇൻസ്റ്റാളേഷൻ പരിശോധിക്കുക (3 മിനിറ്റ്)
 
-ഇൻസ്റ്റാളേഷനിനു ശേഷം, നിങ്ങളുടെ ടെർമിനൽ റീസ്റ്റാർട്ട് ചെയ്ത് Foundry Local പ്രവർത്തിക്കുന്നുണ്ടെന്ന് സ്ഥിരീകരിക്കുക:
+ഇൻസ്റ്റാളേഷനുശേഷം, നിങ്ങളുടെ ടെർമിനൽ പുനരാരംഭിച്ച് Foundry Local ശരിയായി പ്രവർത്തിക്കുന്നുണ്ടെന്ന് പരിശോധിക്കുക:
 
 ```powershell
-# ഫൗണ്ട്രി ലോക്കൽ ശരിയായി ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക
+# Check if Foundry Local is installed correctly
 foundry --version
 
-# ലഭ്യമായ കമാൻഡുകൾ കാണുക
+# View available commands
 foundry --help
 ```
-  
-പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ട് പതിപ്പ് വിവരങ്ങളും ലഭ്യമായ കമാൻഡുകളും കാണിക്കും.
 
-### ഘട്ടം 3: Python പരിസ്ഥിതി സജ്ജമാക്കുക (5 മിനിറ്റ്)
+പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ടിൽ പതിപ്പ് വിവരങ്ങളും ലഭ്യമായ കമാൻഡുകളും കാണിക്കണം.
 
-ഈ വർക്ക്‌ഷോപ്പിനായി പ്രത്യേക Python പരിസ്ഥിതി സൃഷ്ടിക്കുക:
+### ഘട്ടം 3: Python പരിസരം സജ്ജീകരിക്കുക (5 മിനിറ്റ്)
 
-**Windows:**  
+ഈ വർക്ക്‌ഷോപ്പിനായി പ്രത്യേക Python പരിസരം സൃഷ്ടിക്കുക:
+
+**Windows:**
 ```powershell
-# വെർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക
+# Create virtual environment
 py -m venv .venv
 
-# എൻവയോൺമെന്റ് സജീവമാക്കുക
+# Activate environment
 .\.venv\Scripts\Activate.ps1
 
-# പിപ്പ് അപ്ഗ്രേഡ് ചെയ്ത് ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+# Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
-**macOS/Linux:**  
+
+**macOS/Linux:**
 ```bash
-# വെർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക
+# Create virtual environment
 python3 -m venv .venv
 
-# എൻവയോൺമെന്റ് സജീവമാക്കുക
+# Activate environment
 source .venv/bin/activate
 
-# പിപ്പ് അപ്ഗ്രേഡ് ചെയ്ത് ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+# Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-
 
 ### ഘട്ടം 4: നിങ്ങളുടെ ആദ്യ മോഡൽ പ്രവർത്തിപ്പിക്കുക (7 മിനിറ്റ്)
 
-ഇപ്പോൾ നമുക്ക് ആദ്യ AI മോഡൽ ലൊക്കലായി പ്രവർത്തിപ്പിക്കാം!
+ഇപ്പോൾ നമ്മുടെ ആദ്യ AI മോഡൽ ലോക്കലായി പ്രവർത്തിപ്പിക്കാം!
 
-#### Phi-4 Mini-യിൽ നിന്ന് ആരംഭിക്കുക (ശുപാർശ ചെയ്ത ആദ്യ മോഡൽ)
+#### Phi-4 Mini ഉപയോഗിച്ച് തുടങ്ങുക (ആദ്യമായി ഉപയോഗിക്കാൻ ശുപാർശ ചെയ്യുന്ന മോഡൽ)
 
 ```powershell
-# ഡൗൺലോഡ് ചെയ്ത് phi-4-mini (ലഘുവും വേഗവുമുള്ളത്) ആരംഭിക്കുക
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
-# ഒരു ലളിതമായ പ്രോംപ്റ്റ് ഉപയോഗിച്ച് മോഡൽ പരീക്ഷിക്കുക
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+# Test the model with a simple prompt
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
-  
-> [!TIP]  
-> ഈ കമാൻഡ് മോഡൽ (ആദ്യ തവണ) ഡൗൺലോഡ് ചെയ്ത് Foundry Local സർവീസ് സ്വയം ആരംഭിക്കും.
 
-#### എന്ത് പ്രവർത്തിക്കുന്നു എന്ന് പരിശോധിക്കുക
+> [!TIP]
+> ഈ കമാൻഡ് മോഡൽ ഡൗൺലോഡ് ചെയ്യുകയും (ആദ്യ തവണ) Foundry Local സേവനം സ്വയമേവ ആരംഭിക്കുകയും ചെയ്യും.
+
+#### എന്താണ് പ്രവർത്തിക്കുന്നതെന്ന് പരിശോധിക്കുക
 
 ```powershell
-# ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക (ഡൗൺലോഡ് ചെയ്ത മോഡലുകൾ കാണിക്കുന്നു)
+# List available models (shows downloaded models)
 foundry model list
 
-# സേവന നില പരിശോധിക്കുക
-foundry service status
+# Check service status
+foundry server status
 
-# ഏത് മോഡലുകൾ ലോക്കലായി കാഷ് ചെയ്തിട്ടുള്ളതെന്ന് കാണുക
+# See what models are cached locally
 foundry cache list
 ```
-  
-#### വ്യത്യസ്ത മോഡലുകൾ പരീക്ഷിക്കുക
 
-phi-4-mini പ്രവർത്തിക്കുന്നതിനു ശേഷം, മറ്റ് മോഡലുകൾ പരീക്ഷിക്കുക:
+#### മറ്റു മോഡലുകൾ പരീക്ഷിക്കുക
+
+phi-4-mini പ്രവർത്തിക്കുന്നുവെന്ന് ഉറപ്പാക്കിയാൽ, മറ്റ് മോഡലുകൾ പരീക്ഷിക്കുക:
 
 ```powershell
-# മെച്ചപ്പെട്ട കഴിവുകളുള്ള വലിയ മോഡൽ
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+# Larger model with better capabilities
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
-# വേഗതയുള്ള, കാര്യക്ഷമമായ മോഡൽ
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+# Fast, efficient model
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
+### ഘട്ടം 5: നിങ്ങളുടെ ആദ്യ ചാറ്റ് ആപ്ലിക്കേഷൻ നിർമ്മിക്കുക (10 മിനിറ്റ്)
 
-### ഘട്ടം 5: നിങ്ങളുടെ ആദ്യ ചാറ്റ് അപ്ലിക്കേഷൻ നിർമ്മിക്കുക (10 മിനിറ്റ്)
-
-ഇപ്പോൾ നമുക്ക് നമുക്ക് ആരംഭിച്ച മോഡലുകൾ ഉപയോഗിക്കുന്ന Python അപ്ലിക്കേഷൻ സൃഷ്ടിക്കാം.
+ഇപ്പോൾ നാം ഇപ്പോൾ ആരംഭിച്ച മോഡലുകൾ ഉപയോഗിക്കുന്ന ഒരു Python ആപ്ലിക്കേഷൻ സൃഷ്ടിക്കാം.
 
 #### ചാറ്റ് സ്ക്രിപ്റ്റ് സൃഷ്ടിക്കുക
 
-`my_first_chat.py` എന്ന പുതിയ ഫയൽ സൃഷ്ടിക്കുക (അല്ലെങ്കിൽ നൽകിയ സാമ്പിൾ ഉപയോഗിക്കുക):
+പുതിയൊരു ഫയൽ സൃഷ്ടിച്ച് അതിന് ഈ പേര് നൽകുക `my_first_chat.py` (അല്ലെങ്കിൽ നൽകിയിരിക്കുന്ന ഉദാഹരണം ഉപയോഗിക്കുക):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
-    # പരിസ്ഥിതിയിൽ നിന്നോ ഡിഫോൾട്ടായി ഉപയോഗിക്കുന്ന മോഡൽ അലിയാസ് നേടുക
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    # Get model alias from environment or use default
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # ഫൗണ്ട്രി ലോക്കൽ മാനേജർ ആരംഭിക്കുക (സേവനം സ്വയം ആരംഭിക്കുന്നു, മോഡൽ ഡൗൺലോഡ് ചെയ്യുന്നു)
-        manager = FoundryLocalManager(alias)
-        
-        # ലോക്കൽ എൻഡ്‌പോയിന്റിലേക്ക് സൂചിപ്പിക്കുന്ന OpenAI ക്ലയന്റ് സൃഷ്ടിക്കുക
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # ഈ അലിയാസിനുള്ള യഥാർത്ഥ മോഡൽ ഐഡി നേടുക
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
-        # ഉപയോക്തൃ ഇൻപുട്ട് നേടുക
+        # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
-            # സന്ദേശം ലോക്കൽ AI മോഡലിലേക്ക് അയയ്ക്കുക
+            # Send message to local AI model
             response = client.chat.completions.create(
                 model=model_id,
                 messages=[
@@ -223,224 +236,224 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
-            # പ്രതികരണം പ്രദർശിപ്പിക്കുക
+
+            # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
-  
-> [!TIP]  
-> **ബന്ധപ്പെട്ട ഉദാഹരണങ്ങൾ**: കൂടുതൽ പുരോഗമന ഉപയോഗത്തിനായി കാണുക:  
->  
-> - **Python സാമ്പിൾ**: `Workshop/samples/session01/chat_bootstrap.py` - സ്ട്രീമിംഗ് പ്രതികരണങ്ങളും പിശക് കൈകാര്യം ചെയ്യലും ഉൾപ്പെടുന്നു  
-> - **Jupyter നോട്ട്‌ബുക്ക്**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - വിശദമായ വിശദീകരണങ്ങളോടെയുള്ള ഇന്ററാക്ടീവ് പതിപ്പ്
 
-#### നിങ്ങളുടെ ചാറ്റ് അപ്ലിക്കേഷൻ പരീക്ഷിക്കുക
+> [!TIP]
+> **ബന്ധപ്പെട്ട ഉദാഹരണങ്ങൾ**: കൂടുതൽ വിപുലമായ ഉപയോഗത്തിന്, ഇവ കാണുക:
+>
+> - **Python ഉദാഹരണം**: `Workshop/samples/session01/chat_bootstrap.py` - സ്ട്രീമിംഗ് പ്രതികരണങ്ങളും പിശക് കൈകാര്യം ചെയ്യലും ഉൾപ്പെടുന്നു
+> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - വിശദമായ വിശദീകരണങ്ങളോടുകൂടിയ ഇന്ററാക്ടീവ് പതിപ്പ്
+
+#### നിങ്ങളുടെ ചാറ്റ് ആപ്ലിക്കേഷൻ പരിശോധിക്കുക
 
 ```powershell
-# മോഡലുകൾ കൈയോടെ ആരംഭിക്കേണ്ടതില്ല - FoundryLocalManager ഇത് കൈകാര്യം ചെയ്യുന്നു!
-# നിങ്ങളുടെ ചാറ്റ് അപ്ലിക്കേഷൻ ഓടിക്കുക
+# The SDK initializes Foundry Local and loads the catalog model.
+# Just run your chat application
 python my_first_chat.py
 ```
-  
-മാറ്റുവഴി: നൽകിയ സാമ്പിളുകൾ നേരിട്ട് ഉപയോഗിക്കുക
+
+മറ്റൊരു മാർഗം: നൽകിയിരിക്കുന്ന ഉദാഹരണങ്ങൾ നേരിട്ട് ഉപയോഗിക്കുക
 
 ```powershell
-# സ്ട്രീമിംഗ് പിന്തുണയോടെ പൂർണ്ണ സാമ്പിൾ പരീക്ഷിക്കുക
+# Try the complete sample with streaming support
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
-  
-അല്ലെങ്കിൽ ഇന്ററാക്ടീവ് നോട്ട്‌ബുക്ക് പരിശോധിക്കുക  
-VS Code-ൽ Workshop/notebooks/session01_chat_bootstrap.ipynb തുറക്കുക
+
+അല്ലെങ്കിൽ ഇന്ററാക്ടീവ് നോട്ട്ബുക്ക് പരിശോധിക്കുക
+വർക്ക്‌ഷോപ്പ്/നോട്ട്ബുക്കുകൾ/session01_chat_bootstrap.ipynb ഫയൽ VS Code-ൽ തുറക്കുക
 
 ഈ ഉദാഹരണ സംഭാഷണങ്ങൾ പരീക്ഷിക്കുക:
 
 - "Microsoft Foundry Local എന്താണ്?"
-- "AI മോഡലുകൾ ലൊക്കലായി പ്രവർത്തിപ്പിക്കുന്നതിന്റെ 3 ഗുണങ്ങൾ പറയൂ"
-- "എനിക്ക് എഡ്ജ് AI മനസിലാക്കാൻ സഹായിക്കൂ"
+- "AI മോഡലുകൾ ലോക്കലായി പ്രവർത്തിപ്പിക്കുന്നതിന്റെ 3 നേട്ടങ്ങൾ പട്ടികപ്പെടുത്തുക"
+- "എഡ്ജ് AI മനസ്സിലാക്കാൻ എന്നെ സഹായിക്കുക"
 
-## നിങ്ങൾ നേടിയതെന്താണ്
+## നിങ്ങൾ പൂർത്തിയാക്കിയത്
 
 അഭിനന്ദനങ്ങൾ! നിങ്ങൾ വിജയകരമായി:
 
-1. ✅ **Foundry Local ഇൻസ്റ്റാൾ ചെയ്ത്** പ്രവർത്തനക്ഷമമാണെന്ന് സ്ഥിരീകരിച്ചു  
-2. ✅ **നിങ്ങളുടെ ആദ്യ AI മോഡൽ** (phi-4-mini) ലൊക്കലായി ആരംഭിച്ചു  
-3. ✅ **വ്യത്യസ്ത മോഡലുകൾ** കമാൻഡ് ലൈൻ വഴി പരീക്ഷിച്ചു  
-4. ✅ **ലൊക്കൽ AI-യുമായി ബന്ധിപ്പിച്ച** ചാറ്റ് അപ്ലിക്കേഷൻ നിർമ്മിച്ചു  
-5. ✅ **ക്ലൗഡ് ആശ്രിതത്വമില്ലാതെ** ലൊക്കൽ AI ഇൻഫറൻസ് അനുഭവിച്ചു
+1. ✅ **Foundry Local ഇൻസ്റ്റാൾ ചെയ്തു** അത് പ്രവർത്തിക്കുന്നുണ്ടെന്ന് സ്ഥിരീകരിച്ചു
+2. ✅ **നിങ്ങളുടെ ആദ്യ AI മോഡൽ ആരംഭിച്ചു** (qwen3-0.6b) ലോക്കലായി
+3. ✅ **വ്യത്യസ്ത മോഡലുകൾ പരീക്ഷിച്ചു** കമാൻഡ് ലൈനിലൂടെ
+4. ✅ **ഒരു ചാറ്റ് ആപ്ലിക്കേഷൻ നിർമ്മിച്ചു** അത് നിങ്ങളുടെ ലോക്കൽ AI-യുമായി ബന്ധിപ്പിച്ചു
+5. ✅ **ലോക്കൽ AI ഇൻഫറൻസ് അനുഭവിച്ചു** ക്ലൗഡ് ആശ്രയമില്ലാതെ
 
-## സംഭവിച്ചതെന്താണെന്ന് മനസിലാക്കുക
+## എന്താണ് സംഭവിച്ചതെന്ന് മനസ്സിലാക്കുക
 
-### ലൊക്കൽ AI ഇൻഫറൻസ്
+### ലോക്കൽ AI ഇൻഫറൻസ്
 
-- നിങ്ങളുടെ AI മോഡലുകൾ പൂർണ്ണമായും നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ പ്രവർത്തിക്കുന്നു  
-- ഡാറ്റ ക്ലൗഡിലേക്ക് അയയ്ക്കുന്നില്ല  
-- CPU/GPU ഉപയോഗിച്ച് ലൊക്കലായി പ്രതികരണങ്ങൾ സൃഷ്ടിക്കുന്നു  
-- സ്വകാര്യതയും സുരക്ഷയും ഉറപ്പാക്കുന്നു
+- നിങ്ങളുടെ AI മോഡലുകൾ പൂർണമായും നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ പ്രവർത്തിക്കുന്നു
+- ഡാറ്റയൊന്നും ക്ലൗഡിലേക്ക് അയയ്ക്കില്ല
+- നിങ്ങളുടെ CPU ഉപയോഗിച്ച് പ്രതികരണങ്ങൾ ലോക്കലായി സൃഷ്ടിക്കുന്നു/GPU
+- സ്വകാര്യതയും സുരക്ഷയും നിലനിർത്തുന്നു
 
 ### മോഡൽ മാനേജ്മെന്റ്
 
-- `foundry model run` മോഡലുകൾ ഡൗൺലോഡ് ചെയ്ത് ആരംഭിക്കുന്നു  
-- **FoundryLocalManager SDK** സർവീസ് സ്റ്റാർട്ടും മോഡൽ ലോഡിംഗും സ്വയം കൈകാര്യം ചെയ്യുന്നു  
-- മോഡലുകൾ ഭാവിയിൽ ഉപയോഗിക്കാൻ ലൊക്കലായി കാഷ് ചെയ്യുന്നു  
-- പല മോഡലുകളും ഡൗൺലോഡ് ചെയ്യാം, എന്നാൽ സാധാരണയായി ഒരേ സമയം ഒന്ന് പ്രവർത്തിക്കും  
-- സർവീസ് മോഡൽ ലൈഫ്‌സൈക്കിൾ സ്വയം നിയന്ത്രിക്കുന്നു
+- `foundry run` മോഡലുകൾ ഡൗൺലോഡ് ചെയ്ത് ആരംഭിക്കുന്നു
+- **Foundry Local SDK 2.5.0** മാനേജർ, ഐച്ഛിക വെബ് സേവനം, കാറ്റലോഗ് മോഡൽ എന്നിവ ആരംഭിക്കുന്നു
+- ഭാവിയിലെ ഉപയോഗത്തിനായി മോഡലുകൾ ലോക്കലായി കാഷെ ചെയ്യുന്നു
+- ഒന്നിലധികം മോഡലുകൾ ഡൗൺലോഡ് ചെയ്യാമെങ്കിലും സാധാരണയായി ഒരേസമയം ഒന്ന് മാത്രമേ പ്രവർത്തിക്കൂ
+- സേവനം മോഡലിന്റെ ലൈഫ്‌സൈക്കിൾ സ്വയമേവ കൈകാര്യം ചെയ്യുന്നു
 
-### SDK vs CLI സമീപനങ്ങൾ
+### SDK, CLI സമീപനങ്ങൾ
 
-- **CLI സമീപനം**: `foundry model run <model>` ഉപയോഗിച്ച് മാനുവൽ മോഡൽ മാനേജ്മെന്റ്  
-- **SDK സമീപനം**: `FoundryLocalManager(alias)` ഉപയോഗിച്ച് സർവീസ് + മോഡൽ മാനേജ്മെന്റ് സ്വയം  
-- **ശുപാർശ**: അപ്ലിക്കേഷനുകൾക്കായി SDK, പരീക്ഷണത്തിനും അന്വേഷണത്തിനും CLI ഉപയോഗിക്കുക
+- **CLI സമീപനം**: ഇതുപയോഗിച്ച് മാനുവലായി മോഡലുകൾ കൈകാര്യം ചെയ്യുക `foundry run <model>`
+- **SDK സമീപനം**: ഇത് ആരംഭിക്കുക `FoundryLocalManager` ഉപയോഗിച്ച് `Configuration`, തുടർന്ന് ഡൗൺലോഡ് ചെയ്യുക/കാറ്റലോഗ് മോഡൽ ലോഡ് ചെയ്യുക
+- **ശുപാർശ**: ആപ്ലിക്കേഷനുകൾക്കായി SDK-യും പരിശോധനയ്ക്കും പര്യവേക്ഷണത്തിനും CLI-യും ഉപയോഗിക്കുക
 
-## സാധാരണ കമാൻഡുകൾ റഫറൻസ്
+## സാധാരണ കമാൻഡുകളുടെ അവലംബം
 
-### അനിവാര്യ CLI കമാൻഡുകൾ
+### അത്യാവശ്യ CLI കമാൻഡുകൾ
 
 ```powershell
-# ഇൻസ്റ്റലേഷൻ & സെറ്റപ്പ്
-foundry --version              # ഇൻസ്റ്റലേഷൻ പരിശോധിക്കുക
-foundry --help                 # എല്ലാ കമാൻഡുകളും കാണുക
+# Installation & Setup
+foundry --version              # Check installation
+foundry --help                 # View all commands
 
-# മോഡൽ മാനേജ്മെന്റ്
-foundry model list             # ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model run <model>      # ഒരു മോഡൽ ഡൗൺലോഡ് ചെയ്ത് ആരംഭിക്കുക
-foundry model run <model> --prompt "text"  # ഒന്ന്-ഷോട്ട് പ്രോംപ്റ്റ്
-foundry cache list             # ഡൗൺലോഡ് ചെയ്ത മോഡലുകൾ കാണിക്കുക
+# Model Management
+foundry model list             # List available models
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
+foundry cache list             # Show downloaded models
 
-# സർവീസ് മാനേജ്മെന്റ്
-foundry service status         # സർവീസ് പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
-foundry service start          # സർവീസ് മാനുവലായി ആരംഭിക്കുക
-foundry service stop           # സർവീസ് നിർത്തുക
+# Service Management
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
-  
+
 ### മോഡൽ ശുപാർശകൾ
 
-- **phi-4-mini**: മികച്ച തുടക്ക മോഡൽ - വേഗം, ലഘുവായ, നല്ല ഗുണമേന്മ  
-- **qwen2.5-0.5b**: ഏറ്റവും വേഗത്തിലുള്ള ഇൻഫറൻസ്, കുറഞ്ഞ മെമ്മറി ഉപയോഗം  
-- **gpt-oss-20b**: ഉയർന്ന ഗുണമേന്മയുള്ള പ്രതികരണങ്ങൾ, കൂടുതൽ റിസോഴ്‌സുകൾ ആവശ്യമാണ്  
-- **deepseek-coder-1.3b**: പ്രോഗ്രാമിംഗ്, കോഡ് ടാസ്കുകൾക്കായി ഒപ്റ്റിമൈസ് ചെയ്ത മോഡൽ
+- **qwen3-0.6b**: CPU-യിൽ പ്രവർത്തിക്കാവുന്ന ചെറിയ തുടക്ക മോഡൽ
+- **phi-4-mini**: കൂടുതൽ വലുപ്പമുള്ള, പൊതുവായ ആവശ്യങ്ങൾക്കുള്ള മോഡൽ
+- **qwen2.5-0.5b**: ഏറ്റവും വേഗത്തിലുള്ള ഇൻഫറൻസ്, കുറഞ്ഞ മെമ്മറി ഉപയോഗം
+- **gpt-oss-20b**: കൂടുതൽ ഗുണമേന്മയുള്ള പ്രതികരണങ്ങൾ; കൂടുതൽ വിഭവങ്ങൾ ആവശ്യമാണ്
+- **qwen2.5-coder-0.5b**: പ്രോഗ്രാമിംഗിനും കോഡ് ജോലികൾക്കുമായി ഒപ്റ്റിമൈസ് ചെയ്തത്
 
 ## പ്രശ്നപരിഹാരം
 
-### "Foundry കമാൻഡ് കണ്ടെത്തിയില്ല"
+### "Foundry കമാൻഡ് കണ്ടെത്താനായില്ല"
 
 **പരിഹാരം:**
 
 ```powershell
-# ഇൻസ്റ്റലേഷൻ കഴിഞ്ഞ് നിങ്ങളുടെ ടെർമിനൽ പുനരാരംഭിക്കുക
-# അല്ലെങ്കിൽ PATH-ലേക്ക് കൈമാറി ചേർക്കുക (Windows)
+# Restart your terminal after installation
+# Or manually add to PATH (Windows)
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
-  
-### "മോഡൽ ലോഡ് ചെയ്യാൻ പരാജയപ്പെട്ടു"
+
+### "മോഡൽ ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
 **പരിഹാരം:**
 
 ```powershell
-# ലഭ്യമായ സിസ്റ്റം മെമ്മറി പരിശോധിക്കുക
-foundry service status
+# Check available system memory
+foundry server status
 
-# ആദ്യം ചെറിയ മോഡൽ ശ്രമിക്കുക
-foundry model run phi-4-mini
+# Try a smaller model first
+foundry run qwen3-0.6b
 
-# മോഡൽ ഡൗൺലോഡുകൾക്കായി ഡിസ്ക് സ്ഥലം പരിശോധിക്കുക
-# മോഡലുകൾ ഇവിടെ സൂക്ഷിച്ചിരിക്കുന്നു: %USERPROFILE%\.foundry\models (Windows)
+# Check disk space for model downloads
+# Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
-  
+
 ### "localhost-ൽ കണക്ഷൻ നിരസിച്ചു"
 
 **പരിഹാരം:**
 
 ```powershell
-# സേവനം പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
-foundry service status
+# Check if service is running
+foundry server status
 
-# ആവശ്യമായാൽ സേവനം ആരംഭിക്കുക
-foundry service start
+# Start service if needed
+foundry server start
 
-# പോർട്ട് പരിശോധിക്കുക (ഡീഫോൾട്ട് 5273 ആണ്)
-# പോർട്ട് സംഘർഷങ്ങൾ പരിശോധിക്കാൻ: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
-
 
 ## അടുത്ത ഘട്ടങ്ങൾ
 
-### ഉടൻ ചെയ്യേണ്ട പ്രവർത്തനങ്ങൾ
+### ഉടൻ ചെയ്യേണ്ട അടുത്ത കാര്യങ്ങൾ
 
-1. **വ്യത്യസ്ത മോഡലുകളും പ്രോംപ്റ്റുകളും പരീക്ഷിക്കുക**  
-2. **നിങ്ങളുടെ ചാറ്റ് അപ്ലിക്കേഷൻ മാറ്റി വ്യത്യസ്ത മോഡലുകൾ പരീക്ഷിക്കുക**  
-3. **സ്വന്തം പ്രോംപ്റ്റുകൾ സൃഷ്ടിച്ച് പ്രതികരണങ്ങൾ പരിശോധിക്കുക**  
-4. **സെഷൻ 2: RAG അപ്ലിക്കേഷനുകൾ നിർമ്മിക്കൽ** പഠിക്കുക
+1. **പരീക്ഷിക്കുക** വ്യത്യസ്ത മോഡലുകളും പ്രോംപ്റ്റുകളും
+2. **മാറ്റം വരുത്തുക** വ്യത്യസ്ത മോഡലുകൾ പരീക്ഷിക്കാൻ നിങ്ങളുടെ ചാറ്റ് ആപ്ലിക്കേഷനിൽ
+3. **സൃഷ്ടിക്കുക** നിങ്ങളുടെ സ്വന്തം പ്രോംപ്റ്റുകൾ; പ്രതികരണങ്ങൾ പരിശോധിക്കുക
+4. **പര്യവേക്ഷണം ചെയ്യുക** സെഷൻ 2: RAG ആപ്ലിക്കേഷനുകൾ നിർമ്മിക്കൽ
 
-### പുരോഗമന പഠന പാത
+### വിപുലമായ പഠനപാത
 
-1. **സെഷൻ 2**: RAG (Retrieval-Augmented Generation) ഉപയോഗിച്ച് AI പരിഹാരങ്ങൾ നിർമ്മിക്കുക  
-2. **സെഷൻ 3**: വ്യത്യസ്ത ഓപ്പൺ സോഴ്‌സ് മോഡലുകൾ താരതമ്യം ചെയ്യുക  
-3. **സെഷൻ 4**: ഏറ്റവും പുതിയ മോഡലുകളുമായി പ്രവർത്തിക്കുക  
-4. **സെഷൻ 5**: മൾട്ടി-ഏജന്റ് AI സിസ്റ്റങ്ങൾ നിർമ്മിക്കുക
+1. **സെഷൻ 2**: RAG ഉപയോഗിച്ച് AI പരിഹാരങ്ങൾ നിർമ്മിക്കുക (റിട്രീവൽ-ഓഗ്മെന്റഡ് ജനറേഷൻ)
+2. **സെഷൻ 3**: വ്യത്യസ്ത ഓപ്പൺ സോഴ്‌സ് മോഡലുകൾ താരതമ്യം ചെയ്യുക
+3. **സെഷൻ 4**: ഏറ്റവും പുതിയ മോഡലുകളുമായി പ്രവർത്തിക്കുക
+4. **സെഷൻ 5**: മൾട്ടി-ഏജന്റ് AI സംവിധാനങ്ങൾ നിർമ്മിക്കുക
 
 ## പരിസ്ഥിതി വേരിയബിളുകൾ (ഐച്ഛികം)
 
-കൂടുതൽ പുരോഗമന ഉപയോഗത്തിനായി, ഈ പരിസ്ഥിതി വേരിയബിളുകൾ സജ്ജമാക്കാം:
+കൂടുതൽ വിപുലമായ ഉപയോഗത്തിനായി, ഈ പരിസ്ഥിതി വേരിയബിളുകൾ സജ്ജീകരിക്കാം:
 
-| വേരിയബിള്‍ | ഉദ്ദേശ്യം | ഉദാഹരണം |
-|------------|----------|----------|
-| `FOUNDRY_LOCAL_ALIAS` | ഡിഫോൾട്ട് ഉപയോഗിക്കാനുള്ള മോഡൽ | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | എൻഡ്‌പോയിന്റ് URL ഓവർറൈഡ് ചെയ്യുക | `http://localhost:5273/v1` |
+| വേരിയബിൾ | ഉദ്ദേശ്യം | ഉദാഹരണം |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | ഉപയോഗിക്കേണ്ട ഡിഫോൾട്ട് മോഡൽ | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | എൻഡ്‌പോയിന്റ് URL അസാധുവാക്കുക | `http://localhost:<port>/v1` |
 
-നിങ്ങളുടെ പ്രോജക്ട് ഡയറക്ടറിയിൽ `.env` ഫയൽ സൃഷ്ടിക്കുക:  
+ഒരു `.env` ഫയൽ നിങ്ങളുടെ പ്രോജക്റ്റ് ഡയറക്ടറിയിൽ സൃഷ്ടിക്കുക:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
 
+ഇത് മാറ്റിസ്ഥാപിക്കുക `<port>` ഇതുപയോഗിച്ച് കാണിക്കുന്ന പോർട്ടിന്റെ മൂല്യം `foundry server status`.
 
-## അധിക വിഭവങ്ങൾ
+## കൂടുതൽ വിഭവങ്ങൾ
 
 ### ഡോക്യുമെന്റേഷൻ
 
-- [Foundry Local Python SDK റഫറൻസ്](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)  
-- [Foundry Local ഇൻസ്റ്റാളേഷൻ ഗൈഡ്](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)  
+- [Foundry Local Python SDK റഫറൻസ്](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Local ഇൻസ്റ്റാളേഷൻ ഗൈഡ്](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [മോഡൽ കാറ്റലോഗ്](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### സാമ്പിൾ കോഡ്
 
-- **Session01 Python സാമ്പിൾ**: `Workshop/samples/session01/chat_bootstrap.py` - സ്ട്രീമിംഗ് ഉൾപ്പെടുന്ന പൂർണ്ണ ചാറ്റ് അപ്ലിക്കേഷൻ  
-- **Session01 നോട്ട്‌ബുക്ക്**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - ഇന്ററാക്ടീവ് ട്യൂട്ടോറിയൽ  
-- [Module08 സാമ്പിൾ 01](../Module08/samples/01/README.md) - REST ചാറ്റ് ക്വിക്ക്‌സ്റ്റാർട്ട്  
-- [Module08 സാമ്പിൾ 02](../Module08/samples/02/README.md) - OpenAI SDK ഇന്റഗ്രേഷൻ  
-- [Module08 സാമ്പിൾ 03](../Module08/samples/03/README.md) - മോഡൽ കണ്ടെത്തൽ & ബെഞ്ച്മാർക്കിംഗ്
+- **Session01 Python സാമ്പിൾ**: `Workshop/samples/session01/chat_bootstrap.py` സ്ട്രീമിംഗോടുകൂടിയ സമ്പൂർണ ചാറ്റ് ആപ്പ്
+- **Session01 നോട്ട്ബുക്ക്**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` ഇന്ററാക്ടീവ് ട്യൂട്ടോറിയൽ
+- [Module08 സാമ്പിൾ 01](../Module08/samples/01/README.md) REST ചാറ്റ് ക്വിക്ക്‌സ്റ്റാർട്ട്
+- [Module08 സാമ്പിൾ 02](../Module08/samples/02/README.md) OpenAI SDK ഇന്റഗ്രേഷൻ
+- [Module08 സാമ്പിൾ 03](../Module08/samples/03/README.md) മോഡൽ കണ്ടെത്തലും ബെഞ്ച്മാർക്കിങ്ങും
 
 ### കമ്മ്യൂണിറ്റി
 
-- [Foundry Local GitHub ചർച്ചകൾ](https://github.com/microsoft/Foundry-Local/discussions)  
+- [Foundry Local GitHub ചർച്ചകൾ](https://github.com/microsoft/Foundry-Local/discussions)
 - [Azure AI കമ്മ്യൂണിറ്റി](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**സെഷൻ ദൈർഘ്യം**: 30 മിനിറ്റ് കൈകൊണ്ട് + 15 മിനിറ്റ് Q&A  
-**പ്രയാസനിലവ്**: തുടക്കക്കാരൻ  
-**മുൻകൂട്ടി ആവശ്യങ്ങൾ**: Windows 11/macOS 11+, Python 3.10+, അഡ്മിൻ ആക്‌സസ്
+**സെഷൻ ദൈർഘ്യം**: 30 മിനിറ്റ് പ്രായോഗിക പരിശീലനം + 15 മിനിറ്റ് ചോദ്യോത്തരങ്ങൾ
+**പ്രയാസനില**: തുടക്കക്കാർ
+**മുൻവ്യവസ്ഥകൾ**: Windows 11/macOS 11+, Python 3.11+, അഡ്മിൻ ആക്സസ്
 
-## വർക്ക്‌ഷോപ്പ് ഉദാഹരണ സാഹചര്യങ്ങൾ
+## വർക്ക്‌ഷോപ്പ് ഉദാഹരണ സാഹചര്യം
 
-### യഥാർത്ഥ ലോക സാഹചര്യങ്ങൾ
+### യഥാർത്ഥ ലോക പശ്ചാത്തലം
 
-**സാഹചര്യം**: ഒരു എന്റർപ്രൈസ് IT ടീം, ഡാറ്റ പുറത്തുള്ള സേവനങ്ങളിലേക്ക് അയക്കാതെ സങ്കീർണ്ണമായ ജീവനക്കാരുടെ പ്രതികരണങ്ങൾ പ്രോസസ്സ് ചെയ്യുന്നതിനായി ഓൺ-ഡിവൈസ് AI ഇൻഫറൻസ് വിലയിരുത്തണം.
+**സാഹചര്യം**: സെൻസിറ്റീവ് ജീവനക്കാരുടെ പ്രതികരണങ്ങൾ ബാഹ്യ സേവനങ്ങളിലേക്ക് ഡാറ്റ അയയ്ക്കാതെ പ്രോസസ്സ് ചെയ്യുന്നതിനായി, ഉപകരണത്തിൽ AI ഇൻഫറൻസ് നടത്തുന്നത് വിലയിരുത്തേണ്ടതുണ്ട് ഒരു എന്റർപ്രൈസ് IT ടീമിന്.
 
-**നിങ്ങളുടെ ലക്ഷ്യം**: ലൊക്കൽ AI മോഡലുകൾ സബ്-സെക്കൻഡ് ലാറ്റൻസിയോടെ ഗുണമേന്മയുള്ള പ്രതികരണങ്ങൾ നൽകാമെന്ന് പ്രദർശിപ്പിക്കുക, പൂർണ്ണ ഡാറ്റ സ്വകാര്യത ഉറപ്പാക്കിക്കൊണ്ട്.
+**നിങ്ങളുടെ ലക്ഷ്യം**: പൂർണമായ ഡാറ്റാ സ്വകാര്യത നിലനിർത്തിക്കൊണ്ട്, ലോക്കൽ AI മോഡലുകൾക്ക് ഒരു സെക്കൻഡിൽ താഴെയുള്ള ലേറ്റൻസിയിൽ ഗുണമേന്മയുള്ള പ്രതികരണങ്ങൾ നൽകാനാകുമെന്ന് തെളിയിക്കുക.
 
-### ടെസ്റ്റ് പ്രോംപ്റ്റുകൾ
+### പരിശോധനാ പ്രോംപ്റ്റുകൾ
 
-നിങ്ങളുടെ സജ്ജീകരണം പരിശോധിക്കാൻ ഈ പ്രോംപ്റ്റുകൾ ഉപയോഗിക്കുക:
+നിങ്ങളുടെ സജ്ജീകരണം സാധൂകരിക്കാൻ ഈ പ്രോംപ്റ്റുകൾ ഉപയോഗിക്കുക:
 
 ```json
 [
@@ -450,19 +463,18 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 ]
 ```
 
-
 ### വിജയ മാനദണ്ഡങ്ങൾ
 
-- ✅ എല്ലാ പ്രോംപ്റ്റുകൾക്കും 2 സെക്കൻഡിനുള്ളിൽ പ്രതികരണം ലഭിക്കുക  
-- ✅ ഡാറ്റ നിങ്ങളുടെ ലൊക്കൽ മെഷീൻ വിട്ട് പോവരുത്  
-- ✅ പ്രതികരണങ്ങൾ പ്രസക്തവും സഹായകരവുമാകണം  
-- ✅ നിങ്ങളുടെ ചാറ്റ് അപ്ലിക്കേഷൻ സുതാര്യമായി പ്രവർത്തിക്കണം
+- ✅ എല്ലാ പ്രോംപ്റ്റുകൾക്കും 2 സെക്കൻഡിനുള്ളിൽ പ്രതികരണങ്ങൾ ലഭിക്കുന്നു
+- ✅ ഡാറ്റയൊന്നും നിങ്ങളുടെ ലോക്കൽ മെഷീനിൽ നിന്ന് പുറത്തുപോകുന്നില്ല
+- ✅ പ്രതികരണങ്ങൾ പ്രസക്തവും സഹായകരവുമാണ്
+- ✅ നിങ്ങളുടെ ചാറ്റ് ആപ്ലിക്കേഷൻ സുഗമമായി പ്രവർത്തിക്കുന്നു
 
-ഈ പരിശോധന നിങ്ങളുടെ Foundry Local സജ്ജീകരണം സെഷനുകൾ 2-6 ലെ പുരോഗമന വർക്ക്‌ഷോപ്പുകൾക്കായി തയ്യാറാണെന്ന് ഉറപ്പാക്കും.
+ഈ സാധൂകരണം, സെഷനുകൾ 2–6-ലെ വിപുലമായ വർക്ക്‌ഷോപ്പുകൾക്കായി നിങ്ങളുടെ Foundry Local സജ്ജീകരണം തയ്യാറാണെന്ന് ഉറപ്പാക്കുന്നു.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കപ്പെടണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

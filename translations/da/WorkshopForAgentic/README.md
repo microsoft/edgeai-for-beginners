@@ -43,10 +43,10 @@ Denne workshop understøtter forskellige hardwaremiljøer:
 ## Hvad Du Skal Bruge
 
 ### Software Tjekliste ✅
-- **Python 3.10+** (Dit programmeringssprog)
+- **Python 3.11+** (Dit programmeringssprog)
 - **Ollama** (Kører AI-modeller på din maskine)
 - **VS Code** (Din kodeeditor)
-- **Python Extension** (Gør VS Code klogere)
+- **Python-udvidelsen** (Gør VS Code smartere)
 - **Git** (Til at hente kode)
 
 ### Hardware Tjek 💻
@@ -58,11 +58,11 @@ Denne workshop understøtter forskellige hardwaremiljøer:
 
 ### Trin 1: Python Power-Up
 
-Sørg for, at du har Python 3.10 eller nyere:
+Sørg for, at du har Python 3.11 eller nyere:
 
 ```bash
 python --version
-# Skal vise Python 3.10.x eller højere
+# Should show Python 3.11.x or higher
 ```
 
 Ingen Python? Hent det fra [python.org](https://python.org) — det er gratis!
@@ -107,10 +107,19 @@ Seriøst, du er klar til at rocke. Lad os bygge noget AI-magik!
 Installer alle nødvendige afhængigheder til workshoppen:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Dette installerer Microsoft Agent Framework og alle nødvendige pakker. Tag en kop kaffe — første opsætning kan tage et par minutter! ☕*
+
+Kør denne kommando fra repositoryets rod. Kravene fastlåser kompatible versioner af Agent Framework
+og Ollama til Python; DevUI og Ollama-integrationen er forhåndsvisningspakker.
+Kopiér `WorkshopForAgentic/code/.env.example` til `WorkshopForAgentic/code/.env`
+og indstil `OLLAMA_CHAT_MODEL_ID` til `qwen3:8b`, som er angivet i
+[Ollamas modelbibliotek](https://ollama.com/library/qwen3). Søgeeksemplerne
+kræver også en Ollama API-nøgle i `OLLAMA_API_KEY`: websøgning er en hostet
+tjeneste og sender søgeforespørgsler til Ollama, selvom chatten kører lokalt.
+Commit aldrig din nøgle. Start Ollama-serveren, før du kører eksemplerne.
 
 ## Workshop Instruktioner
 
@@ -144,6 +153,6 @@ Fandt du en fejl? Har du en idé? Smid en Issue eller PR! Vi elsker fællesskabs
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiske oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på dets modersmål bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

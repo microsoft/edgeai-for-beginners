@@ -1,74 +1,76 @@
-# Capitolul 03: Implementarea Modelelor de Limbaj Mic (SLMs)
+# Capitolul 03: Implementarea modelelor lingvistice mici (SLM-uri)
 
-Acest capitol cuprinzător explorează întregul ciclu de viață al implementării Modelelor de Limbaj Mic (SLMs), acoperind fundamentele teoretice, strategiile practice de implementare și soluțiile containerizate pregătite pentru producție. Capitolul este structurat în trei secțiuni progresive care îi conduc pe cititori de la concepte fundamentale la scenarii avansate de implementare.
+Acest capitol cuprinzător explorează întregul ciclu de viață al modelelor lingvistice mici (SLM-uri) de la implementare, acoperind fundamentele teoretice, strategiile practice de implementare și soluțiile containerizate pregătite pentru producție. Capitolul este structurat în trei secțiuni progresive, care îi conduc pe cititori de la concepte fundamentale la scenarii avansate de implementare.
 
-## Structura Capitolului și Parcursul de Învățare
+## Structura capitolului și parcursul de învățare
 
-### **[Secțiunea 1: Învățare Avansată SLM - Fundamente și Optimizare](./01.SLMAdvancedLearning.md)**
-Secțiunea de deschidere stabilește baza teoretică pentru înțelegerea Modelelor de Limbaj Mic și importanța lor strategică în implementările AI la margine. Această secțiune acoperă:
+### **[Secțiunea 1: Învățarea avansată a SLM-urilor – fundamente și optimizare](./01.SLMAdvancedLearning.md)**
+Secțiunea introductivă stabilește baza teoretică necesară pentru înțelegerea modelelor lingvistice mici și a importanței lor strategice în implementările de inteligență artificială la marginea rețelei. Această secțiune cuprinde:
 
-- **Cadru de Clasificare a Parametrilor**: Explorare detaliată a categoriilor SLM, de la Micro SLMs (100M-1.4B parametri) la Medium SLMs (14B-30B parametri), cu accent specific pe modele precum Phi-4-mini-3.8B, seria Qwen3 și Google Gemma3, inclusiv cerințele hardware și analiza amprentei de memorie pentru fiecare nivel de model
-- **Tehnici Avansate de Optimizare**: Acoperire cuprinzătoare a metodelor de cuantizare utilizând cadrele Llama.cpp, Microsoft Olive și Apple MLX, inclusiv cuantizarea de ultimă generație BitNET 1-bit, cu exemple practice de cod care arată fluxurile de lucru pentru cuantizare și rezultatele de benchmarking
-- **Strategii de Achiziție a Modelului**: Analiză aprofundată a ecosistemului Hugging Face și Catalogul de Modele Azure AI Foundry pentru implementarea SLM la nivel de întreprindere, cu exemple de cod pentru descărcarea programatică a modelelor, validare și conversie de format
-- **APIs pentru Dezvoltatori**: Exemple de cod în Python, C++ și C# care arată cum să încarci modele, să efectuezi inferențe și să integrezi cu cadre populare precum PyTorch, TensorFlow și ONNX Runtime
+- **Cadrul de clasificare a parametrilor**: Analiză detaliată a categoriilor de SLM-uri, de la SLM-uri micro (100M–1,4B de parametri) la SLM-uri medii (14B–30B de parametri), cu accent deosebit pe modele precum Phi-4-mini-3.8B, seria Qwen3 și Google Gemma3, incluzând cerințele hardware și analiza amprentei de memorie pentru fiecare categorie de modele
+- **Tehnici avansate de optimizare**: Prezentare cuprinzătoare a metodelor de cuantizare folosind cadrele Llama.cpp, Microsoft Olive și Apple MLX, inclusiv cuantizarea BitNET pe 1 bit, de ultimă generație, cu exemple practice de cod care ilustrează fluxurile de cuantizare și rezultatele evaluărilor comparative
+- **Strategii de achiziție a modelelor**: Analiză aprofundată a ecosistemului Hugging Face și a catalogului de modele Azure AI Foundry pentru implementarea SLM-urilor la nivel de întreprindere, cu exemple de cod pentru descărcarea, validarea și conversia programatică a modelelor
+- **API-uri pentru dezvoltatori**: Exemple de cod în Python, C++ și C# care arată cum să încarci modele, să execuți inferențe și să integrezi cu cadre populare precum PyTorch, TensorFlow și ONNX Runtime
 
-Această secțiune fundamentală subliniază echilibrul dintre eficiența operațională, flexibilitatea implementării și rentabilitatea care face ca SLM-urile să fie ideale pentru scenarii de calcul la margine, cu exemple practice de cod pe care dezvoltatorii le pot implementa direct în proiectele lor.
+Această secțiune fundamentală subliniază echilibrul dintre eficiența operațională, flexibilitatea implementării și rentabilitate, datorită căruia SLM-urile sunt ideale pentru scenariile de calcul la marginea rețelei; ea oferă și exemple practice de cod pe care dezvoltatorii le pot implementa direct în proiectele lor.
 
-### **[Secțiunea 2: Implementare în Mediu Local - Soluții Centrate pe Confidențialitate](./02.DeployingSLMinLocalEnv.md)**
-A doua secțiune face tranziția de la teorie la implementare practică, concentrându-se pe strategii de implementare locală care prioritizează suveranitatea datelor și independența operațională. Zonele cheie includ:
+### **[Secțiunea 2: Implementarea în mediul local – soluții care pun confidențialitatea pe primul loc](./02.DeployingSLMinLocalEnv.md)**
+A doua secțiune trece de la teorie la implementarea practică, concentrându-se pe strategiile de implementare locală care prioritizează suveranitatea datelor și independența operațională. Printre domeniile-cheie se numără:
 
-- **Platforma Universală Ollama**: Explorare cuprinzătoare a implementării cross-platform, cu accent pe fluxuri de lucru prietenoase pentru dezvoltatori, gestionarea ciclului de viață al modelului și personalizare prin Modelfiles, inclusiv exemple complete de integrare REST API și scripturi de automatizare CLI
-- **Microsoft Foundry Local**: Soluții de implementare la nivel de întreprindere cu optimizare bazată pe ONNX, integrare Windows ML și caracteristici de securitate cuprinzătoare, cu exemple de cod în C# și Python pentru integrarea aplicațiilor native
-- **Analiză Comparativă**: Comparare detaliată a cadrelor, acoperind arhitectura tehnică, caracteristicile de performanță și ghiduri de optimizare a cazurilor de utilizare, cu cod de benchmark pentru evaluarea vitezei de inferență și utilizării memoriei pe diferite hardware-uri
-- **Integrare API**: Aplicații exemplu care arată cum să construiești servicii web, aplicații de chat și fluxuri de procesare a datelor utilizând implementări SLM locale, cu exemple de cod în Node.js, Python Flask/FastAPI și ASP.NET Core
-- **Cadre de Testare**: Abordări automate de testare pentru asigurarea calității modelului, inclusiv exemple de teste unitare și de integrare pentru implementările SLM
+- **Platforma universală Ollama**: Analiză cuprinzătoare a implementării multiplatformă, cu accent pe fluxuri de lucru ușor de utilizat de către dezvoltatori, gestionarea ciclului de viață al modelelor și personalizarea prin Modelfiles, incluzând exemple complete de integrare cu REST API și scripturi de automatizare CLI
+- **Microsoft Foundry Local**: Soluții de implementare la nivel de întreprindere, cu optimizare bazată pe ONNX, integrare Windows ML și funcții complete de securitate, cu exemple de cod C# și Python pentru integrarea în aplicații native
+- **Analiză comparativă**: Comparație detaliată a cadrelor, care acoperă arhitectura tehnică, caracteristicile de performanță și recomandări pentru optimizarea cazurilor de utilizare, cu cod de evaluare comparativă pentru măsurarea vitezei de inferență și a utilizării memoriei pe diferite echipamente hardware
+- **Integrarea API-urilor**: Aplicații demonstrative care arată cum se pot crea servicii web, aplicații de chat și fluxuri de prelucrare a datelor folosind implementări locale de SLM-uri, cu exemple de cod în Node.js și Python Flask/FastAPI și ASP.NET Core
+- **Cadre de testare**: Abordări de testare automată pentru asigurarea calității modelelor, inclusiv exemple de teste unitare și de integrare pentru implementările SLM
 
-Această secțiune oferă îndrumări practice pentru organizațiile care doresc să implementeze soluții AI care protejează confidențialitatea, menținând în același timp controlul complet asupra mediului lor de implementare, cu exemple de cod gata de utilizare pe care dezvoltatorii le pot adapta la cerințele lor specifice.
+Această secțiune oferă îndrumări practice organizațiilor care doresc să implementeze soluții de inteligență artificială care protejează confidențialitatea, păstrând în același timp controlul deplin asupra mediului de implementare, precum și exemple de cod gata de utilizare, pe care dezvoltatorii le pot adapta cerințelor specifice.
 
-### **[Secțiunea 3: Implementare Containerizată în Cloud - Soluții la Scară de Producție](./03.DeployingSLMinCloud.md)**
-Secțiunea finală culminează cu strategii avansate de implementare containerizată, având ca studiu de caz principal modelul Phi-4-mini-instruct de la Microsoft. Această secțiune acoperă:
+### **[Secțiunea 3: Implementarea în cloud cu containere – soluții la scară de producție](./03.DeployingSLMinCloud.md)**
+Secțiunea finală încununează capitolul cu strategii avansate de implementare cu containere, prezentând modelul Phi-4-mini-instruct de la Microsoft drept studiu de caz principal. Această secțiune cuprinde:
 
-- **Implementare vLLM**: Optimizare de inferență de înaltă performanță cu API-uri compatibile OpenAI, accelerare avansată GPU și configurare pregătită pentru producție, inclusiv Dockerfiles complete, manifesturi Kubernetes și parametri de ajustare a performanței
-- **Orchestrare Container Ollama**: Fluxuri de lucru simplificate de implementare cu Docker Compose, variante de optimizare a modelului și integrare UI web, cu exemple de pipeline CI/CD pentru implementare și testare automate
-- **Implementare ONNX Runtime**: Implementare optimizată pentru margine cu conversie cuprinzătoare a modelului, strategii de cuantizare și compatibilitate cross-platform, inclusiv exemple detaliate de cod pentru optimizarea și implementarea modelului
-- **Monitorizare și Observabilitate**: Implementarea tablourilor de bord Prometheus/Grafana cu metrici personalizate pentru monitorizarea performanței SLM, inclusiv configurații de alertare și agregare de loguri
-- **Echilibrare și Scalare**: Exemple practice de strategii de scalare orizontală și verticală cu configurații de autoscalare bazate pe utilizarea CPU/GPU și modele de cerere
-- **Întărirea Securității**: Cele mai bune practici de securitate pentru containere, inclusiv reducerea privilegiilor, politici de rețea și gestionarea secretelor pentru cheile API și acreditivele de acces la model
+- **Implementarea vLLM**: Optimizarea inferenței de înaltă performanță cu API-uri compatibile cu OpenAI, accelerare GPU avansată și configurare de nivel de producție, inclusiv fișiere Dockerfile complete, manifesturi Kubernetes și parametri de reglare a performanței
+- **Orchestrarea containerelor Ollama**: Fluxuri de lucru simplificate pentru implementare cu Docker Compose, variante de optimizare a modelelor și integrare cu interfețe web, cu exemple de pipeline-uri CI/CD pentru implementare și testare automată
+- **Implementarea ONNX Runtime**: Implementare optimizată pentru edge, cu conversie completă a modelelor, strategii de cuantizare și compatibilitate multiplatformă, inclusiv exemple detaliate de cod pentru optimizarea și implementarea modelelor
+- **Monitorizare și observabilitate**: Implementarea Prometheus/Tablouri de bord Grafana cu metrici personalizate pentru monitorizarea performanței SLM-urilor, inclusiv configurări pentru alerte și agregarea jurnalelor
+- **Echilibrarea încărcării și scalarea**: Exemple practice de strategii de scalare orizontală și verticală, cu configurări de scalare automată bazate pe utilizarea CPU/utilizarea GPU și tiparele cererilor
+- **Consolidarea securității**: Cele mai bune practici pentru securitatea containerelor, inclusiv reducerea privilegiilor, politicile de rețea și gestionarea secretelor pentru cheile API și acreditările de acces la modele
 
-Fiecare abordare de implementare este prezentată cu exemple complete de configurare, proceduri de testare, liste de verificare pentru pregătirea producției și șabloane de infrastructură ca cod pe care dezvoltatorii le pot aplica direct în fluxurile lor de lucru de implementare.
+Fiecare abordare de implementare este prezentată cu exemple complete de configurare, proceduri de testare, liste de verificare pentru pregătirea producției și șabloane de infrastructură ca cod, pe care dezvoltatorii le pot aplica direct fluxurilor lor de lucru pentru implementare.
 
-## Rezultate Cheie ale Învățării
+## Principalele rezultate ale învățării
 
-Prin finalizarea acestui capitol, cititorii vor stăpâni:
+La finalizarea acestui capitol, cititorii vor stăpâni:
 
-1. **Selecția Strategică a Modelului**: Înțelegerea limitelor parametrilor și selectarea SLM-urilor adecvate pe baza constrângerilor de resurse și cerințelor de performanță
-2. **Măiestria Optimizării**: Implementarea tehnicilor avansate de cuantizare în diferite cadre pentru a obține un echilibru optim între performanță și eficiență
-3. **Flexibilitatea Implementării**: Alegerea între soluții locale centrate pe confidențialitate și implementări containerizate scalabile, în funcție de nevoile organizaționale
-4. **Pregătirea pentru Producție**: Configurarea sistemelor de monitorizare, securitate și scalare pentru implementări SLM la nivel de întreprindere
+1. **Selectarea strategică a modelelor**: Înțelegerea limitelor parametrilor și selectarea SLM-urilor potrivite în funcție de constrângerile de resurse și cerințele de performanță
+2. **Stăpânirea optimizării**: Implementarea tehnicilor avansate de cuantizare în diferite cadre pentru a obține un echilibru optim între performanță și eficiență
+3. **Flexibilitatea implementării**: Alegerea între soluții locale axate pe confidențialitate și implementări containerizate scalabile, în funcție de nevoile organizației
+4. **Pregătirea pentru producție**: Configurarea sistemelor de monitorizare, securitate și scalare pentru implementări SLM la nivel de întreprindere
 
-## Orientare Practică și Aplicații în Lumea Reală
+## Abordare practică și aplicații din lumea reală
 
-Capitolul menține o orientare practică puternică pe tot parcursul, incluzând:
+Capitolul păstrează pe tot parcursul o puternică orientare practică și include:
 
-- **Exemple Practice**: Fișiere de configurare complete, proceduri de testare API și scripturi de implementare
-- **Benchmarking de Performanță**: Comparări detaliate ale vitezei de inferență, utilizării memoriei și cerințelor de resurse
-- **Considerații de Securitate**: Practici de securitate la nivel de întreprindere, cadre de conformitate și strategii de protecție a datelor
-- **Cele Mai Bune Practici**: Ghiduri dovedite în producție pentru monitorizare, scalare și întreținere
+- **Exemple practice**: Fișiere complete de configurare, proceduri de testare a API-urilor și scripturi de implementare
+- **Evaluarea comparativă a performanței**: Comparații detaliate ale vitezei de inferență, utilizării memoriei și cerințelor de resurse
+- **Considerații de securitate**: Practici de securitate la nivel de întreprindere, cadre de conformitate și strategii de protecție a datelor
+- **Cele mai bune practici**: Recomandări validate în producție pentru monitorizare, scalare și întreținere
 
-## Perspectivă Pregătită pentru Viitor
+## O perspectivă pregătită pentru viitor
 
 Capitolul se încheie cu perspective orientate spre viitor asupra tendințelor emergente, inclusiv:
 
-- Arhitecturi avansate de modele cu rapoarte de eficiență îmbunătățite
-- Integrare mai profundă cu hardware specializat pentru acceleratori AI
+- Arhitecturi avansate de modele, cu rapoarte de eficiență îmbunătățite
+- Integrare hardware mai profundă cu acceleratoare specializate pentru inteligență artificială
 - Evoluția ecosistemului către standardizare și interoperabilitate
-- Modele de adoptare la nivel de întreprindere conduse de confidențialitate și cerințe de conformitate
+- Tipare de adoptare la nivel de întreprindere, determinate de cerințele de confidențialitate și conformitate
 
-Această abordare cuprinzătoare asigură că cititorii sunt bine pregătiți să navigheze atât provocările actuale ale implementării SLM, cât și dezvoltările tehnologice viitoare, luând decizii informate care se aliniază cu cerințele și constrângerile specifice ale organizației lor.
+Această abordare cuprinzătoare îi pregătește pe cititori să facă față atât provocărilor actuale legate de implementarea SLM-urilor, cât și evoluțiilor tehnologice viitoare, luând decizii informate, aliniate cerințelor și constrângerilor specifice organizației lor.
 
-Capitolul servește atât ca ghid practic pentru implementare imediată, cât și ca resursă strategică pentru planificarea pe termen lung a implementării AI, subliniind echilibrul critic dintre capacitate, eficiență și excelență operațională care definește implementările SLM de succes.
+Capitolul este atât un ghid practic pentru implementarea imediată, cât și o resursă strategică pentru planificarea pe termen lung a implementării inteligenței artificiale. El subliniază echilibrul esențial dintre capabilități, eficiență și excelență operațională, care definește implementările SLM de succes.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

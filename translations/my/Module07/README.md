@@ -1,171 +1,175 @@
-# အခန်း ၀၇ : EdgeAI နမူနာများ
+# အခန်း 07 : EdgeAI နမူနာများ
 
-Edge AI သည် အတန်းမြင့် ဉာဏ်ရည်တုကို edge computing နှင့် ပေါင်းစပ်ထားသော နည်းပညာဖြစ်ပြီး၊ cloud ချိတ်ဆက်မှုမရှိဘဲ စက်ပစ္စည်းပေါ်တွင် တိုက်ရိုက် အဆင့်မြင့် အချက်အလက်များကို ဆောင်ရွက်နိုင်စေသည်။ ဤအခန်းတွင် အခြားအခြားသော ပလက်ဖောင်းများနှင့် framework များပေါ်တွင် EdgeAI ကို အကောင်အထည်ဖော်ထားသော နမူနာ ၅ ခုကို လေ့လာမည်ဖြစ်ပြီး၊ AI မော်ဒယ်များကို edge တွင် အကောင်အထည်ဖော်နိုင်စေရန်ရှိသော အခွင့်အလမ်းများနှင့် စွမ်းရည်များကို ပြသထားသည်။
+Edge AI သည် ဉာဏ်ရည်တုနှင့် edge computing ပေါင်းစည်းမှုကို ကိုယ်စားပြုပြီး cloud ချိတ်ဆက်မှုကို အားကိုးစရာမလိုဘဲ စက်များပေါ်တွင် တိုက်ရိုက် ဉာဏ်ရည်ထက်မြက်စွာ လုပ်ဆောင်နိုင်စေသည်။ ဤအခန်းတွင် ပလက်ဖောင်းနှင့် framework များအမျိုးမျိုးပေါ်ရှိ ထူးခြားသော EdgeAI အကောင်အထည်ဖော်မှု ငါးမျိုးကို လေ့လာပြီး edge ပေါ်တွင် AI မော်ဒယ်များကို လုပ်ဆောင်ခြင်း၏ ဘက်စုံအသုံးဝင်မှုနှင့် စွမ်းအားကို ဖော်ပြထားသည်။
 
-## ၁။ NVIDIA Jetson Orin Nano တွင် EdgeAI
+## 1. NVIDIA Jetson Orin Nano တွင် EdgeAI
 
-NVIDIA Jetson Orin Nano သည် edge AI computing အတွက် အရေးပါသော တိုးတက်မှုတစ်ခုဖြစ်ပြီး၊ 67 TOPS အထိ AI စွမ်းဆောင်ရည်ကို credit-card အရွယ်အစားဖြင့် ပေးစွမ်းနိုင်သည်။ ဤစွမ်းဆောင်ရည်မြင့် edge AI ပလက်ဖောင်းသည် hobbyists, ကျောင်းသားများနှင့် professional developers များအတွက် generative AI ဖွံ့ဖြိုးတိုးတက်မှုကို ပိုမိုလွယ်ကူစေသည်။
+NVIDIA Jetson Orin Nano သည် ခရက်ဒစ်ကတ်အရွယ်အစားရှိ ကျစ်လျစ်သောပုံစံဖြင့် AI စွမ်းဆောင်ရည် 67 TOPS အထိ ပေးစွမ်းပြီး အလွယ်တကူရရှိနိုင်သော edge AI ကွန်ပျူတာစနစ်တွင် အရေးပါသော တိုးတက်မှုတစ်ရပ်ကို ကိုယ်စားပြုသည်။ ဤအစွမ်းထက်သော edge AI ပလက်ဖောင်းသည် ဝါသနာရှင်များ၊ ကျောင်းသားများနှင့် ပရော်ဖက်ရှင်နယ် developer များအတွက် generative AI ဖွံ့ဖြိုးရေးကို လူတိုင်းလက်လှမ်းမီစေသည်။
 
-### အဓိက အင်္ဂါရပ်များ
-- 67 TOPS အထိ AI စွမ်းဆောင်ရည်ကို ပေးစွမ်းနိုင်ခြင်း—ယခင်မော်ဒယ်ထက် 1.7X တိုးတက်မှု
-- AI ဆောင်ရွက်မှုအတွက် 1024 CUDA cores နှင့် 32 Tensor Cores အထိ
-- 6-core Arm Cortex-A78AE v8.2 64-bit CPU (1.5 GHz အမြင့်ဆုံး frequency)
-- $249 သာရှိသော စျေးနှုန်းဖြင့် developer, ကျောင်းသားများနှင့် maker များအတွက် အလွယ်တကူရရှိနိုင်သော ပလက်ဖောင်း
-
-### အသုံးချမှုများ
-Jetson Orin Nano သည် vision transformers, large language models, vision-language models အပါအဝင် ယနေ့ခေတ် generative AI မော်ဒယ်များကို အကောင်းဆုံး ဆောင်ရွက်နိုင်သည်။ GenAI အသုံးချမှုများအတွက် အထူးဒီဇိုင်းပြုလုပ်ထားပြီး၊ palm device ပေါ်တွင် LLM များစွာကို အလွယ်တကူ run လို့ရနိုင်ပါပြီ။ အသုံးချမှုများတွင် AI-powered robotics, smart drones, intelligent cameras, autonomous edge devices အပါအဝင် အများအပြားပါဝင်သည်။
-
-**ပိုမိုလေ့လာရန်**: [NVIDIA's Jetson Orin Nano SuperComputer: The Next Big Thing in EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
-
-## ၂။ .NET MAUI နှင့် ONNX Runtime GenAI ဖြင့် Mobile Applications တွင် EdgeAI
-
-ဤနည်းလမ်းသည် Generative AI နှင့် Large Language Models (LLMs) ကို .NET MAUI (Multi-platform App UI) နှင့် ONNX Runtime GenAI ကို အသုံးပြု၍ cross-platform mobile applications တွင် ပေါင်းစပ်ထားပုံကို ပြသသည်။ ဤနည်းလမ်းသည် Android နှင့် iOS စက်ပစ္စည်းများပေါ်တွင် native အနေဖြင့် run လို့ရသော AI-powered mobile applications များကို ဖန်တီးရန် .NET developer များအတွက် အခွင့်အလမ်းပေးသည်။
-
-### အဓိက အင်္ဂါရပ်များ
-- .NET MAUI framework ပေါ်တွင် တည်ဆောက်ထားပြီး၊ Android နှင့် iOS applications များအတွက် single codebase ပေးစွမ်း
-- ONNX Runtime GenAI ပေါင်းစပ်မှုသည် mobile devices ပေါ်တွင် generative AI မော်ဒယ်များကို run လို့ရစေသည်
-- CPU, GPU နှင့် mobile AI processors အထူးပြု hardware accelerators များကို ပံ့ပိုး
-- ONNX Runtime မှတဆင့် iOS အတွက် CoreML နှင့် Android အတွက် NNAPI ကဲ့သို့သော platform-specific optimizations
-- Generative AI loop အပြည့်အစုံကို ဆောင်ရွက်နိုင်ခြင်း (pre/post processing, inference, logits processing, search and sampling, KV cache management အပါအဝင်)
-
-### ဖွံ့ဖြိုးတိုးတက်မှု အကျိုးကျေးဇူးများ
-.NET MAUI နည်းလမ်းသည် developer များကို C# နှင့် .NET ကျွမ်းကျင်မှုများကို အသုံးပြု၍ cross-platform AI applications များကို ဖန်တီးနိုင်စေသည်။ ONNX Runtime GenAI framework သည် Llama, Mistral, Phi, Gemma အပါအဝင် မော်ဒယ် architecture များစွာကို ပံ့ပိုးသည်။ Optimized ARM64 kernels သည် INT4 quantized matrix multiplication ကို မြန်ဆန်စွာ ဆောင်ရွက်နိုင်စေပြီး၊ mobile hardware ပေါ်တွင် စွမ်းဆောင်ရည်မြင့်စွာ ဆောင်ရွက်နိုင်စေသည်။
+### အဓိကအင်္ဂါရပ်များ
+- AI စွမ်းဆောင်ရည် 67 TOPS အထိ ပေးစွမ်းပြီး ယခင်မျိုးဆက်ထက် 1.7 ဆ တိုးတက်မှုရှိသည်
+- AI လုပ်ဆောင်မှုအတွက် CUDA core 1024 ခုနှင့် Tensor Core 32 ခုအထိ ပါဝင်သည်
+- အမြင့်ဆုံးကြိမ်နှုန်း 1.5 GHz ရှိသော 6-core Arm Cortex-A78AE v8.2 64-bit CPU
+- ဈေးနှုန်းမှာ $249 သာဖြစ်ပြီး developer များ၊ ကျောင်းသားများနှင့် ဖန်တီးသူများအတွက် ဈေးနှုန်းအသက်သာဆုံးနှင့် အလွယ်ကူဆုံး လက်လှမ်းမီနိုင်သော ပလက်ဖောင်းကို ပေးစွမ်းသည်
 
 ### အသုံးချမှုများ
-ဤနည်းလမ်းသည် .NET နည်းပညာများကို အသုံးပြု၍ AI-powered mobile applications များကို ဖန်တီးလိုသော developer များအတွက် အထူးသင့်လျော်သည်။ intelligent chatbots, image recognition apps, language translation tools, personalized recommendation systems ကဲ့သို့သော applications များကို privacy မြင့်မားပြီး offline အနေဖြင့် run လို့ရစေသည်။
+Jetson Orin Nano သည် vision transformer များ၊ large language model များနှင့် vision-language model များအပါအဝင် ခေတ်မီ generative AI မော်ဒယ်များကို လုပ်ဆောင်ရာတွင် ထူးချွန်သည်။ ၎င်းကို GenAI အသုံးပြုမှုများအတွက် အထူးဒီဇိုင်းထုတ်ထားပြီး ယခုအခါ လက်ဖဝါးအရွယ် စက်ပေါ်တွင် LLM အများအပြားကို လုပ်ဆောင်နိုင်သည်။ လူကြိုက်များသော အသုံးချမှုများတွင် AI ဖြင့် မောင်းနှင်သည့် စက်ရုပ်များ၊ စမတ်ဒရုန်းများ၊ ဉာဏ်ရည်ထက်မြက်သော ကင်မရာများနှင့် ကိုယ်တိုင်လုပ်ဆောင်နိုင်သော edge စက်များ ပါဝင်သည်။
 
-**ပိုမိုလေ့လာရန်**: [.NET MAUI ONNX Runtime GenAI Example](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
+**ပိုမိုလေ့လာရန်**: [NVIDIA ၏ Jetson Orin Nano SuperComputer: EdgeAI တွင် နောက်ထပ် ကြီးမားသောအရာ](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## ၃။ Azure EdgeAI နှင့် Small Language Models Engine
+## 2. .NET MAUI နှင့် ONNX Runtime GenAI ကို အသုံးပြုသည့် မိုဘိုင်းအက်ပ်များတွင် EdgeAI
 
-Microsoft ၏ Azure-based EdgeAI နည်းလမ်းသည် Small Language Models (SLMs) များကို cloud-edge hybrid ပတ်ဝန်းကျင်များတွင် ထိရောက်စွာ deploy လုပ်နိုင်ရန် အာရုံစိုက်ထားသည်။ ဤနည်းလမ်းသည် cloud-scale AI services နှင့် edge deployment လိုအပ်ချက်များအကြား ချိတ်ဆက်မှုကို ပံ့ပိုးသည်။
+ဤဖြေရှင်းချက်သည် Generative AI နှင့် Large Language Model များကို (LLM များ) .NET MAUI ကို အသုံးပြု၍ မိုဘိုင်းပလက်ဖောင်းစုံ အက်ပ်များထဲသို့ ပေါင်းစပ်ထည့်သွင်းနည်းကို ပြသထားသည်။ (ပလက်ဖောင်းစုံ App UI) နှင့် ONNX Runtime GenAI တို့ကို အသုံးပြုထားသည်။ ဤနည်းလမ်းဖြင့် .NET developer များသည် Android နှင့် iOS စက်များပေါ်တွင် မူရင်းအတိုင်း လုပ်ဆောင်နိုင်သော၊ AI ဖြင့် မောင်းနှင်သည့် အဆင့်မြင့် မိုဘိုင်းအက်ပ်များကို တည်ဆောက်နိုင်သည်။
 
-### Architecture အကျိုးကျေးဇူးများ
-- Azure AI services နှင့် seamless integration
-- ONNX Runtime ဖြင့် SLMs/LLMs နှင့် multi-modal models များကို စက်ပစ္စည်းပေါ်တွင်နှင့် cloud တွင် run လို့ရ
-- Enterprise-scale deployment အတွက် optimize လုပ်ထား
-- မော်ဒယ်များကို ဆက်လက် update နှင့် စီမံခန့်ခွဲမှုကို ပံ့ပိုး
+### အဓိကအင်္ဂါရပ်များ
+- .NET MAUI framework ပေါ်တွင် တည်ဆောက်ထားသဖြင့် Android နှင့် iOS အက်ပ်နှစ်မျိုးစလုံးအတွက် codebase တစ်ခုတည်းကို ပေးစွမ်းသည်
+- ONNX Runtime GenAI ပေါင်းစည်းမှုကြောင့် generative AI မော်ဒယ်များကို မိုဘိုင်းစက်များပေါ်တွင် တိုက်ရိုက်လုပ်ဆောင်နိုင်သည်
+- CPU၊ GPU နှင့် မိုဘိုင်း AI အထူးပြုပရိုဆက်ဆာများအပါအဝင် မိုဘိုင်းစက်များအတွက် အံဝင်ခွင်ကျဖြစ်သော ဟာ့ဒ်ဝဲအရှိန်မြှင့်စက် အမျိုးမျိုးကို ပံ့ပိုးသည်
+- ONNX Runtime မှတစ်ဆင့် iOS အတွက် CoreML နှင့် Android အတွက် NNAPI ကဲ့သို့ ပလက်ဖောင်းသီးသန့် အကောင်းဆုံးပြုလုပ်မှုများ ပါဝင်သည်
+- ကြိုတင်နှင့် နောက်ဆက်တွဲလုပ်ဆောင်မှု၊ inference၊ logits လုပ်ဆောင်မှု၊ ရှာဖွေမှုနှင့် sampling၊ KV cache စီမံခန့်ခွဲမှုတို့အပါအဝင် generative AI လုပ်ဆောင်မှုအဆင့်စုံကို အကောင်အထည်ဖော်ထားသည်
 
-### အသုံးချမှုများ
-Azure EdgeAI implementation သည် enterprise-grade AI deployment ကို cloud management capabilities ဖြင့် ပံ့ပိုးရန် အထူးသင့်လျော်သည်။ intelligent document processing, real-time analytics, hybrid AI workflows ကဲ့သို့သော အသုံးချမှုများတွင် cloud နှင့် edge computing resources ကို ပေါင်းစပ်အသုံးပြုသည်။
+### ဖွံ့ဖြိုးရေးဆိုင်ရာ အကျိုးကျေးဇူးများ
+.NET MAUI နည်းလမ်းသည် developer များအား ၎င်းတို့၏ ရှိပြီးသား C# နှင့် .NET ကျွမ်းကျင်မှုများကို အသုံးချရင်း ပလက်ဖောင်းစုံ AI အက်ပ်များ တည်ဆောက်နိုင်စေသည်။ ONNX Runtime GenAI framework သည် Llama၊ Mistral၊ Phi၊ Gemma နှင့် အခြားများစွာသော မော်ဒယ်ဗိသုကာများကို ပံ့ပိုးသည်။ အကောင်းဆုံးပြုလုပ်ထားသော ARM64 kernel များသည် INT4 quantized matrix multiplication ကို အရှိန်မြှင့်ပေးသဖြင့် ရင်းနှီးပြီးသား .NET ဖွံ့ဖြိုးရေးအတွေ့အကြုံကို ဆက်လက်ထိန်းသိမ်းထားရင်း မိုဘိုင်းဟာ့ဒ်ဝဲတွင် ထိရောက်စွာ လုပ်ဆောင်နိုင်သည်။
+
+### အသုံးပြုမှုများ
+.NET နည်းပညာများကို အသုံးပြု၍ ဉာဏ်ရည်ထက်မြက်သော chatbot များ၊ ရုပ်ပုံမှတ်မိသည့် အက်ပ်များ၊ ဘာသာပြန်ကိရိယာများနှင့် ကိုယ်ပိုင်အကြံပြုစနစ်များအပါအဝင် စက်ပေါ်တွင်သာ လုံးဝလုပ်ဆောင်ပြီး ကိုယ်ရေးလုံခြုံမှုနှင့် အင်တာနက်မရှိချိန် အသုံးပြုနိုင်မှုကို မြှင့်တင်ပေးသည့် AI အက်ပ်များကို တည်ဆောက်လိုသော developer များအတွက် ဤဖြေရှင်းချက်သည် အထူးသင့်လျော်သည်။
+
+**ပိုမိုလေ့လာရန်**: [.NET MAUI ONNX Runtime GenAI နမူနာ](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
+
+## 3. Small Language Models Engine ဖြင့် Azure တွင် EdgeAI
+
+Microsoft ၏ Azure အခြေပြု EdgeAI ဖြေရှင်းချက်သည် Small Language Model များကို (SLM များ) cloud-edge ပေါင်းစပ်ပတ်ဝန်းကျင်များတွင် ထိရောက်စွာ ဖြန့်ကျက်အသုံးပြုခြင်းကို အာရုံစိုက်ထားသည်။ ဤနည်းလမ်းသည် cloud အရွယ်အစားကြီး AI ဝန်ဆောင်မှုများနှင့် edge ဖြန့်ကျက်မှုလိုအပ်ချက်များကြားရှိ ကွာဟချက်ကို ပေါင်းကူးပေးသည်။
+
+### ဗိသုကာဆိုင်ရာ အားသာချက်များ
+- Azure AI ဝန်ဆောင်မှုများနှင့် ချောမွေ့စွာ ပေါင်းစည်းနိုင်ခြင်း
+- SLM များကို လုပ်ဆောင်ပါ/ONNX Runtime ဖြင့် စက်ပေါ်နှင့် cloud တွင် LLM များနှင့် multimodal မော်ဒယ်များကို လုပ်ဆောင်ပါ
+- လုပ်ငန်းအဆင့်အကြီးစား ဖြန့်ကျက်မှုအတွက် အကောင်းဆုံးပြုလုပ်ထားသည်
+- မော်ဒယ်များကို စဉ်ဆက်မပြတ် အပ်ဒိတ်လုပ်ခြင်းနှင့် စီမံခန့်ခွဲခြင်းကို ပံ့ပိုးသည်
+
+### အသုံးပြုမှုများ
+Azure EdgeAI အကောင်အထည်ဖော်မှုသည် cloud စီမံခန့်ခွဲမှုစွမ်းရည်များနှင့်အတူ လုပ်ငန်းအဆင့် AI ဖြန့်ကျက်မှုလိုအပ်သော အခြေအနေများတွင် ထူးချွန်သည်။ ၎င်းတွင် ဉာဏ်ရည်ထက်မြက်သော စာရွက်စာတမ်းလုပ်ဆောင်မှု၊ အချိန်နှင့်တပြေးညီ ခွဲခြမ်းစိတ်ဖြာမှုနှင့် cloud နှင့် edge ကွန်ပျူတာအရင်းအမြစ် နှစ်မျိုးစလုံးကို အသုံးချသည့် ပေါင်းစပ် AI လုပ်ငန်းစဉ်များ ပါဝင်သည်။
 
 **ပိုမိုလေ့လာရန်**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
-## [၄။ Windows ML ဖြင့် EdgeAI](./windowdeveloper.md)
+## [4. Windows ML ဖြင့် EdgeAI](./windowdeveloper.md)
 
-Windows ML သည် Microsoft ၏ cutting-edge runtime ဖြစ်ပြီး၊ on-device model inference ကို ထိရောက်စွာ ဆောင်ရွက်နိုင်စေသည်။ Windows AI Foundry ၏ အခြေခံအနေဖြင့် AI-powered Windows applications များကို ဖန်တီးရန် developer များအတွက် အခွင့်အလမ်းပေးသည်။
+Windows ML သည် စက်ပေါ်ရှိ မော်ဒယ် inference ကို မြန်ဆန်ထိရောက်စေရန်နှင့် ဖြန့်ကျက်မှုကို ရိုးရှင်းစေရန် အကောင်းဆုံးပြုလုပ်ထားသော Microsoft ၏ ခေတ်မီ runtime ဖြစ်ပြီး Windows AI Foundry ၏ အခြေခံအုတ်မြစ်အဖြစ် ဆောင်ရွက်သည်။ ဤပလက်ဖောင်းသည် PC ဟာ့ဒ်ဝဲစွမ်းရည်အပြည့်ကို အသုံးချနိုင်သည့် AI အက်ပ်များကို Windows အတွက် တည်ဆောက်ရန် developer များကို ကူညီပေးသည်။
 
-### Platform စွမ်းရည်များ
-- Windows 11 PCs (version 24H2 build 26100) အထက်ရှိသော PCs များတွင် အလုပ်လုပ်နိုင်
-- x64 နှင့် ARM64 PC hardware အားလုံးတွင် အလုပ်လုပ်နိုင်၊ NPU/GPU မရှိသော PCs များတွင်ပါ အလုပ်လုပ်နိုင်
-- Developer များကို မော်ဒယ်များကို ကိုယ်တိုင် ယူဆောင်လာပြီး၊ AMD, Intel, NVIDIA, Qualcomm စသည်တို့၏ silicon partner ecosystem အတွင်း အလွယ်တကူ deploy လုပ်နိုင်စေသည်
-- Infrastructure APIs ကို အသုံးပြု၍ silicon မတူကွဲပြားမှုများအတွက် app build များစွာ ဖန်တီးရန် မလိုအပ်တော့
+### ပလက်ဖောင်းစွမ်းရည်များ
+- ဗားရှင်း 24H2 အသုံးပြုသော Windows 11 PC အားလုံးတွင် အလုပ်လုပ်သည် (build 26100) သို့မဟုတ် ထို့ထက်မြင့်သည်
+- NPU သို့မဟုတ် GPU မပါသော PC များအပါအဝင် x64 နှင့် ARM64 PC ဟာ့ဒ်ဝဲအားလုံးတွင် အလုပ်လုပ်သည်
+- developer များသည် ကိုယ်ပိုင်မော်ဒယ်များ ယူဆောင်လာကာ CPU၊ GPU၊ NPU အပါအဝင် AMD၊ Intel၊ NVIDIA နှင့် Qualcomm တို့၏ ဆီလီကွန်မိတ်ဖက်ဂေဟစနစ်တစ်လျှောက် ထိရောက်စွာ ဖြန့်ကျက်အသုံးပြုနိုင်သည်
+- အခြေခံအဆောက်အအုံ API များကို အသုံးချခြင်းဖြင့် ဆီလီကွန်အမျိုးအစားမတူညီမှုအလိုက် မိမိတို့အက်ပ်ကို build အမျိုးမျိုး ဖန်တီးရန် မလိုတော့ပါ
 
-### Developer အကျိုးကျေးဇူးများ
-Windows ML သည် hardware နှင့် execution providers ကို abstract လုပ်ထားပြီး၊ developer များကို ကိုယ်ပိုင် code ရေးသားရန် အာရုံစိုက်နိုင်စေသည်။ Windows ML သည် NPU, GPU, CPU များကို အဆင့်မြှင့်တင်ပြီး၊ AI development အတွက် Windows hardware ecosystem အတွင်း unified framework ကို ပံ့ပိုးသည်။
+### Developer များအတွက် အကျိုးကျေးဇူးများ
+Windows ML သည် ဟာ့ဒ်ဝဲနှင့် execution provider များ၏ ရှုပ်ထွေးမှုကို ဖယ်ရှားပေးသဖြင့် သင်သည် code ရေးသားခြင်းကိုသာ အာရုံစိုက်နိုင်သည်။ ထို့အပြင် Windows ML သည် အသစ်ထွက်လာသည့် NPU၊ GPU နှင့် CPU များကို ပံ့ပိုးရန် အလိုအလျောက် အပ်ဒိတ်လုပ်သည်။ ဤပလက်ဖောင်းသည် မတူကွဲပြားသော Windows ဟာ့ဒ်ဝဲဂေဟစနစ်တစ်လျှောက် AI ဖွံ့ဖြိုးရေးအတွက် တစ်စုတစ်စည်းတည်းသော framework ကို ပေးစွမ်းသည်။
 
 **ပိုမိုလေ့လာရန်**: 
-- [Windows ML Overview](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI Development Guide](./windowdeveloper.md) - Windows Edge AI ဖွံ့ဖြိုးတိုးတက်မှုအတွက် လမ်းညွှန်ချက်
+- [Windows ML ခြုံငုံဖော်ပြချက်](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
+- [Windows EdgeAI ဖွံ့ဖြိုးရေးလမ်းညွှန်](./windowdeveloper.md) - Windows Edge AI ဖွံ့ဖြိုးရေးအတွက် ပြည့်စုံသောလမ်းညွှန်
 
-## [၅။ Foundry Local Applications ဖြင့် EdgeAI](./foundrylocal.md)
+## [5. Foundry Local အက်ပ်များဖြင့် EdgeAI](./foundrylocal.md)
 
-Foundry Local သည် Windows နှင့် Mac developer များကို Retrieval Augmented Generation (RAG) applications များကို .NET ဖြင့် local resources အသုံးပြု၍ ဖန်တီးနိုင်စေသည်။ ဤနည်းလမ်းသည် local language models နှင့် semantic search capabilities ကို ပေါင်းစပ်ထားပြီး privacy အထူးပြု AI ဖြေရှင်းချက်များကို ပံ့ပိုးသည်။
+Foundry Local သည် Windows နှင့် Mac developer များအား Retrieval Augmented Generation (RAG) အက်ပ်များကို .NET တွင် ဒေသတွင်းအရင်းအမြစ်များ အသုံးပြု၍ တည်ဆောက်နိုင်စေပြီး ဒေသတွင်းဘာသာစကားမော်ဒယ်များကို semantic search စွမ်းရည်များနှင့် ပေါင်းစပ်ပေးသည်။ ဤနည်းလမ်းသည် ဒေသတွင်းအခြေခံအဆောက်အအုံပေါ်တွင်သာ လုံးဝလည်ပတ်သော ကိုယ်ရေးလုံခြုံမှုကို အလေးထားသည့် AI ဖြေရှင်းချက်များကို ပေးစွမ်းသည်။
 
-### Technical Architecture
-- Phi language model, Local Embeddings, Semantic Kernel ကို ပေါင်းစပ်ထားပြီး RAG scenario ဖန်တီး
-- Embeddings ကို floating-point values (vectors) အဖြစ် အသုံးပြု၍ content နှင့် semantic meaning ကို ကိုယ်စားပြု
-- Semantic Kernel သည် Phi နှင့် Smart Components ကို ပေါင်းစပ်ထားပြီး seamless RAG pipeline ဖန်တီး
-- SQLite နှင့် Qdrant ကဲ့သို့သော local vector databases များကို ပံ့ပိုး
+### နည်းပညာဆိုင်ရာ ဗိသုကာ
+- RAG အခြေအနေတစ်ခု ဖန်တီးရန် Phi ဘာသာစကားမော်ဒယ်၊ Local Embeddings နှင့် Semantic Kernel တို့ကို ပေါင်းစပ်ထားသည်
+- embeddings များကို vector (array များ) အဖြစ် အသုံးပြုပြီး အကြောင်းအရာနှင့် ၎င်း၏ အဓိပ္ပာယ်ဆိုင်ရာ သဘောတရားကို ကိုယ်စားပြုသော floating-point တန်ဖိုးများ ဖြစ်သည်
+- Semantic Kernel သည် အဓိကညှိနှိုင်းလုပ်ဆောင်သူအဖြစ် ဆောင်ရွက်ကာ Phi နှင့် Smart Components တို့ကို ပေါင်းစည်း၍ ချောမွေ့သော RAG လုပ်ငန်းစဉ်ကို ဖန်တီးသည်
+- SQLite နှင့် Qdrant အပါအဝင် ဒေသတွင်း vector database များကို ပံ့ပိုးသည်
 
-### Implementation အကျိုးကျေးဇူးများ
-RAG သည် "အချက်အလက်များကို ရှာဖွေပြီး prompt ထဲသို့ ထည့်ခြင်း" ကို ရိုးရှင်းစွာ ဆိုလိုသည်။ ဤ local implementation သည် data privacy ကို အထူးပြုထားပြီး၊ custom knowledge bases အပေါ် အခြေခံထားသော intelligent responses ကို ပေးစွမ်းသည်။ ဤနည်းလမ်းသည် data sovereignty နှင့် offline operation capabilities လိုအပ်သော enterprise scenarios များအတွက် အထူးသင့်လျော်သည်။
+### အကောင်အထည်ဖော်မှုဆိုင်ရာ အကျိုးကျေးဇူးများ
+RAG သို့မဟုတ် Retrieval Augmented Generation ဆိုသည်မှာ “အချက်အလက်အချို့ကို ရှာပြီး prompt ထဲ ထည့်လိုက်ခြင်း” ကို အဆန်းတကြယ်ခေါ်ဆိုထားခြင်းသာ ဖြစ်သည်။ ဤဒေသတွင်းအကောင်အထည်ဖော်မှုသည် ကိုယ်ပိုင်အသိပညာအခြေခံများအပေါ် အခြေခံသည့် ဉာဏ်ရည်ထက်မြက်သော တုံ့ပြန်မှုများကို ပေးစွမ်းရင်း ဒေတာကိုယ်ရေးလုံခြုံမှုကို သေချာစေသည်။ ဒေတာအချုပ်အခြာအာဏာနှင့် အင်တာနက်မရှိချိန် လုပ်ဆောင်နိုင်မှုလိုအပ်သည့် လုပ်ငန်းအခြေအနေများတွင် ဤနည်းလမ်းသည် အထူးတန်ဖိုးရှိသည်။
 
 **ပိုမိုလေ့လာရန်**: 
 - [Foundry Local](./foundrylocal.md)
-- [Foundry Local RAG Samples](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
+- [Foundry Local RAG နမူနာများ](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local သည် ONNX Runtime powered OpenAI-compatible REST server ကို Windows ပေါ်တွင် local မော်ဒယ်များ run လုပ်ရန် ပံ့ပိုးသည်။ အောက်တွင် validated အကျဉ်းချုပ်ကို ဖော်ပြထားပြီး၊ အပြည့်အစုံကို official docs တွင် ကြည့်ရှုနိုင်သည်။
+Microsoft Foundry Local သည် Windows တွင် မော်ဒယ်များကို ဒေသတွင်းလုပ်ဆောင်ရန် ONNX Runtime ဖြင့် မောင်းနှင်ထားသော OpenAI နှင့် ကိုက်ညီသည့် REST server ကို ပေးစွမ်းသည်။ အောက်တွင် အမြန်စစ်ဆေးအတည်ပြုထားသော အကျဉ်းချုပ်ကို ဖော်ပြထားပြီး အသေးစိတ်အပြည့်အစုံအတွက် တရားဝင်စာရွက်စာတမ်းများကို ကြည့်ပါ။
 
-- စတင်အသုံးပြုရန်: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
-- Architecture: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI reference: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- ဤ repo တွင် Windows guide အပြည့်အစုံ: [foundrylocal.md](./foundrylocal.md)
+- စတင်ရန်: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- ဗိသုကာ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
+- CLI ရည်ညွှန်းချက်: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- ဤ repo ရှိ Windows လမ်းညွှန်အပြည့်အစုံ: [foundrylocal.md](./foundrylocal.md)
 
-Windows (cmd.exe) တွင် install သို့မဟုတ် upgrade:
+Windows တွင် ထည့်သွင်းခြင်း သို့မဟုတ် အဆင့်မြှင့်ခြင်း (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-CLI categories ကို explore:
+CLI အမျိုးအစားများကို လေ့လာရန်:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-မော်ဒယ် run လုပ်ပြီး dynamic endpoint ကို ရှာဖွေ:
+မော်ဒယ်တစ်ခုကို လုပ်ဆောင်ပြီး dynamic endpoint ကို ရှာဖွေရန်:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-REST check ကို models list လုပ်ရန် (status မှ PORT ကို အစားထိုးပါ):
+Windows Foundry Local v2.5.0 နမူနာအတွက်၊ `qwen3-0.6b` သည် CLI alias ဖြစ်သည်။ မော်ဒယ်နှင့် variant ရရှိနိုင်မှုသည် ပစ်မှတ်စက်ပေါ် မူတည်နိုင်သောကြောင့် [Foundry Local လမ်းညွှန်](./foundrylocal.md) ရှိ catalog အသေးစိတ်ကို ကြည့်ပါ။
+
+မော်ဒယ်များစာရင်းကို ကြည့်ရန် REST ကို အမြန်စစ်ဆေးခြင်း (status မှ PORT ကို အစားထိုးပါ):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
-Tips:
-- SDK integration: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- ကိုယ်ပိုင်မော်ဒယ် (compile): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+အကြံပြုချက်များ:
+- SDK ပေါင်းစည်းမှု: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- ကိုယ်ပိုင်မော်ဒယ်ကို ယူဆောင်လာရန် (compile): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## Windows EdgeAI Development Resources
+## Windows EdgeAI ဖွံ့ဖြိုးရေးအရင်းအမြစ်များ
 
-Windows platform ကို အထူးပစ်မှတ်ထားသော developer များအတွက် Windows EdgeAI ecosystem အပြည့်အစုံကို ဖော်ပြထားသော လမ်းညွှန်ချက်ကို ဖန်တီးထားသည်။ ဤ resource သည် Windows AI Foundry အပါအဝင် EdgeAI ဖွံ့ဖြိုးတိုးတက်မှုအတွက် APIs, tools, best practices များကို အသေးစိတ်ဖော်ပြထားသည်။
+Windows ပလက်ဖောင်းကို အထူးရည်ရွယ်လုပ်ဆောင်နေသော developer များအတွက် Windows EdgeAI ဂေဟစနစ်တစ်ခုလုံးကို လွှမ်းခြုံထားသည့် ပြည့်စုံသောလမ်းညွှန်ကို ကျွန်ုပ်တို့ ဖန်တီးထားသည်။ ဤအရင်းအမြစ်တွင် Windows AI Foundry ဆိုင်ရာ API များ၊ ကိရိယာများနှင့် Windows ပေါ်ရှိ EdgeAI ဖွံ့ဖြိုးရေးအတွက် အကောင်းဆုံးနည်းလမ်းများအပါအဝင် အသေးစိတ်အချက်အလက်များ ပါဝင်သည်။
 
-### Windows AI Foundry Platform
-Windows AI Foundry platform သည် Windows စက်ပစ္စည်းများပေါ်တွင် Edge AI ဖွံ့ဖြိုးတိုးတက်မှုအတွက် အထူးဒီဇိုင်းပြုလုပ်ထားသော tools နှင့် APIs များကို ပေးစွမ်းသည်။ NPU-accelerated hardware, Windows ML integration, platform-specific optimization techniques အပါအဝင် အထူးပံ့ပိုးမှုများပါဝင်သည်။
+### Windows AI Foundry ပလက်ဖောင်း
+Windows AI Foundry ပလက်ဖောင်းသည် Windows စက်များတွင် Edge AI ဖွံ့ဖြိုးရေးအတွက် အထူးဒီဇိုင်းထုတ်ထားသော ကိရိယာများနှင့် API များကို ပြည့်စုံစွာ ပေးစွမ်းသည်။ ၎င်းတွင် NPU ဖြင့် အရှိန်မြှင့်ထားသော ဟာ့ဒ်ဝဲအတွက် အထူးပံ့ပိုးမှု၊ Windows ML ပေါင်းစည်းမှုနှင့် ပလက်ဖောင်းအလိုက် အကောင်းဆုံးပြုလုပ်နည်းများ ပါဝင်သည်။
 
-**Comprehensive Guide**: [Windows EdgeAI Development Guide](../windowdeveloper.md)
+**ပြည့်စုံသောလမ်းညွှန်**: [Windows EdgeAI ဖွံ့ဖြိုးရေးလမ်းညွှန်](./windowdeveloper.md)
 
-ဤလမ်းညွှန်ချက်တွင် ပါဝင်သည်-
-- Windows AI Foundry platform overview နှင့် components
-- NPU hardware ပေါ်တွင် ထိရောက်စွာ inference ဆောင်ရွက်ရန် Phi Silica API
-- Computer Vision APIs (image processing နှင့် OCR)
-- Windows ML runtime integration နှင့် optimization
-- Foundry Local CLI (local development နှင့် testing)
-- Windows devices အတွက် hardware optimization strategies
-- Practical implementation examples နှင့် best practices
+ဤလမ်းညွှန်တွင် ပါဝင်သည်များ:
+- Windows AI Foundry ပလက်ဖောင်း၏ ခြုံငုံဖော်ပြချက်နှင့် အစိတ်အပိုင်းများ
+- NPU ဟာ့ဒ်ဝဲတွင် ထိရောက်သော inference အတွက် Phi Silica API
+- ရုပ်ပုံလုပ်ဆောင်မှုနှင့် OCR အတွက် Computer Vision API များ
+- Windows ML runtime ပေါင်းစည်းမှုနှင့် အကောင်းဆုံးပြုလုပ်မှု
+- ဒေသတွင်းဖွံ့ဖြိုးရေးနှင့် စမ်းသပ်မှုအတွက် Foundry Local CLI
+- Windows စက်များအတွက် ဟာ့ဒ်ဝဲအကောင်းဆုံးပြုလုပ်ရေး မဟာဗျူဟာများ
+- လက်တွေ့အကောင်အထည်ဖော်မှုနမူနာများနှင့် အကောင်းဆုံးနည်းလမ်းများ
 
-### [AI Toolkit for Edge AI Development](./aitoolkit.md)
-Visual Studio Code ကို အသုံးပြုသော developer များအတွက် AI Toolkit extension သည် Edge AI applications များကို ဖန်တီး, စမ်းသပ်, deploy လုပ်ရန် အထူးဒီဇိုင်းပြုလုပ်ထားသော development environment ကို ပေးစွမ်းသည်။ ဤ toolkit သည် Edge AI development workflow အားလုံးကို VS Code အတွင်း streamline လုပ်ပေးသည်။
+### [Edge AI ဖွံ့ဖြိုးရေးအတွက် AI Toolkit](./aitoolkit.md)
+Visual Studio Code ကို အသုံးပြုသော developer များအတွက် AI Toolkit extension သည် Edge AI အက်ပ်များ တည်ဆောက်ခြင်း၊ စမ်းသပ်ခြင်းနှင့် ဖြန့်ကျက်ခြင်းအတွက် အထူးဒီဇိုင်းထုတ်ထားသော ပြည့်စုံသည့် ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်ကို ပေးစွမ်းသည်။ ဤ toolkit သည် VS Code အတွင်း Edge AI ဖွံ့ဖြိုးရေးလုပ်ငန်းစဉ်တစ်ခုလုံးကို ပိုမိုချောမွေ့စေသည်။
 
-**Development Guide**: [AI Toolkit for Edge AI Development](./aitoolkit.md)
+**ဖွံ့ဖြိုးရေးလမ်းညွှန်**: [Edge AI ဖွံ့ဖြိုးရေးအတွက် AI Toolkit](./aitoolkit.md)
 
-AI Toolkit လမ်းညွှန်ချက်တွင် ပါဝင်သည်-
-- Edge deployment အတွက် မော်ဒယ် ရှာဖွေမှုနှင့် ရွေးချယ်မှု
-- Local testing နှင့် optimization workflows
-- Edge မော်ဒယ်များအတွက် ONNX နှင့် Ollama integration
-- မော်ဒယ် conversion နှင့် quantization techniques
-- Edge scenarios အတွက် agent development
-- စွမ်းဆောင်ရည် အကဲဖြတ်မှုနှင့် monitoring
-- Deployment ပြင်ဆင်မှုနှင့် best practices
+AI Toolkit လမ်းညွှန်တွင် ပါဝင်သည်များ:
+- edge ဖြန့်ကျက်မှုအတွက် မော်ဒယ်များ ရှာဖွေခြင်းနှင့် ရွေးချယ်ခြင်း
+- ဒေသတွင်းစမ်းသပ်ခြင်းနှင့် အကောင်းဆုံးပြုလုပ်ခြင်း လုပ်ငန်းစဉ်များ
+- edge မော်ဒယ်များအတွက် ONNX နှင့် Ollama ပေါင်းစည်းမှု
+- မော်ဒယ်ပြောင်းလဲခြင်းနှင့် quantization နည်းစနစ်များ
+- edge အခြေအနေများအတွက် agent ဖွံ့ဖြိုးရေး
+- စွမ်းဆောင်ရည် အကဲဖြတ်ခြင်းနှင့် စောင့်ကြည့်ခြင်း
+- ဖြန့်ကျက်ရန် ပြင်ဆင်ခြင်းနှင့် အကောင်းဆုံးနည်းလမ်းများ
 
-## နိဂုံး
+## နိဂုံးချုပ်
 
-ဤ EdgeAI implementations ၅ ခုသည် ယနေ့ခေတ် Edge AI ဖြေရှင်းချက်များ၏ အဆင့်မြင့်မှုနှင့် အမျိုးမျိုးသောမျိုးစုံကို ပြသသည်။ Jetson Orin Nano ကဲ့သို့ hardware-accelerated edge devices မှ ONNX Runtime GenAI နှင့် Windows ML ကဲ့သို့ software frameworks အထိ၊ developer များအတွက် edge တွင် intelligent applications များကို deploy လုပ်ရန် မတူကွဲပြားသော အခွင့်အလမ်းများကို ပေးစွမ်းသည်။
+ဤ EdgeAI အကောင်အထည်ဖော်မှု ငါးမျိုးသည် ယနေ့ရရှိနိုင်သော edge AI ဖြေရှင်းချက်များ၏ ရင့်ကျက်မှုနှင့် ကွဲပြားစုံလင်မှုကို ပြသသည်။ Jetson Orin Nano ကဲ့သို့ ဟာ့ဒ်ဝဲအရှိန်မြှင့် edge စက်များမှ ONNX Runtime GenAI နှင့် Windows ML ကဲ့သို့ ဆော့ဖ်ဝဲ framework များအထိ developer များသည် edge တွင် ဉာဏ်ရည်ထက်မြက်သော အက်ပ်များ ဖြန့်ကျက်ရန် ယခင်ကထက် ရွေးချယ်စရာများ ပိုမိုရရှိနေပြီဖြစ်သည်။ 
 
-ဤ platform များအားလုံးတွင် AI စွမ်းရည်များကို democratize လုပ်ထားခြင်းသည်共通အချက်ဖြစ်ပြီး၊ developer များအတွက် skill level များနှင့် use case များအမျိုးမျိုးအတွက် sophisticated machine learning ကို လွယ်ကူစွာ အသုံးပြုနိုင်စေသည်။ Mobile applications, desktop software, embedded systems များကို ဖန်တီးခြင်းဖြင့်၊ EdgeAI solutions များသည် edge တွင် ထိရောက်စွာနှင့် privacy အထူးပြု intelligent applications များကို ဖန်တီးရန် အခြေခံအနေဖြင့် ပံ့ပိုးသည်။
+ဤပလက်ဖောင်းအားလုံးတွင် တူညီသောအချက်မှာ AI စွမ်းရည်များကို လူတိုင်းလက်လှမ်းမီစေခြင်းဖြစ်ပြီး မတူညီသော ကျွမ်းကျင်မှုအဆင့်နှင့် အသုံးပြုမှုအခြေအနေများရှိ developer များအတွက် အဆင့်မြင့် machine learning ကို အသုံးပြုနိုင်စေသည်။ မိုဘိုင်းအက်ပ်၊ desktop ဆော့ဖ်ဝဲ သို့မဟုတ် embedded စနစ်များ တည်ဆောက်သည်ဖြစ်စေ ဤ EdgeAI ဖြေရှင်းချက်များသည် edge တွင် ထိရောက်ပြီး ကိုယ်ရေးလုံခြုံမှုရှိစွာ လုပ်ဆောင်နိုင်မည့် ဉာဏ်ရည်ထက်မြက်သော အက်ပ်မျိုးဆက်သစ်အတွက် အခြေခံအုတ်မြစ်ကို ပေးစွမ်းသည်။
 
-Jetson Orin Nano သည် hardware-accelerated edge computing အတွက် အထူးသင့်လျော်ပြီး၊ ONNX Runtime GenAI သည် cross-platform mobile development အတွက် အထူးသင့်လျော်သည်။ Azure EdgeAI သည် enterprise cloud-edge integration အတွက် အထူးသင့်လျော်ပြီး၊ Windows ML သည် Windows-native applications အတွက် အထူးသင့်လျော်သည်။ Foundry Local သည် privacy-focused RAG implementations အတွက် အထူးသင့်လျော်သည်။ ဤ platform များသည် EdgeAI development အတွက် comprehensive ecosystem ကို ဖော်ဆောင်ပေးသည်။
+ပလက်ဖောင်းတစ်ခုစီတွင် ထူးခြားသောအားသာချက်များရှိသည်။ Jetson Orin Nano သည် ဟာ့ဒ်ဝဲအရှိန်မြှင့် edge computing အတွက်၊ ONNX Runtime GenAI သည် ပလက်ဖောင်းစုံ မိုဘိုင်းဖွံ့ဖြိုးရေးအတွက်၊ Azure EdgeAI သည် လုပ်ငန်းသုံး cloud-edge ပေါင်းစည်းမှုအတွက်၊ Windows ML သည် Windows မူရင်းအက်ပ်များအတွက်၊ Foundry Local သည် ကိုယ်ရေးလုံခြုံမှုကို အလေးထားသည့် RAG အကောင်အထည်ဖော်မှုများအတွက် ဖြစ်သည်။ ၎င်းတို့အားလုံးပေါင်းစည်းကာ EdgeAI ဖွံ့ဖြိုးရေးအတွက် ပြည့်စုံသော ဂေဟစနစ်တစ်ခုကို ကိုယ်စားပြုသည်။
 
-[Next AI Toolkit](aitoolkit.md)
+[နောက်တစ်ခု: AI Toolkit](aitoolkit.md)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

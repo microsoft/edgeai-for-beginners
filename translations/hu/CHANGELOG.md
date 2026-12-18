@@ -1,313 +1,341 @@
 # Változásnapló
 
-Az EdgeAI for Beginners összes jelentős változását itt dokumentáljuk. Ez a projekt dátumalapú bejegyzéseket és a Keep a Changelog stílust használja (Hozzáadva, Módosítva, Javítva, Eltávolítva, Dokumentáció, Áthelyezve).
+Az EdgeAI for Beginners összes jelentős változását itt dokumentáljuk. A projekt dátum szerinti bejegyzéseket és a Keep a Changelog stílust használja (Hozzáadva, Módosítva, Javítva, Eltávolítva, Dokumentáció, Áthelyezve).
+
+## 2026-12-13
+
+### Módosítva
+- Az Azure-felhőpéldákat átállítottuk a dátumozott `2024-08-01-preview` végpontról az általánosan elérhető Microsoft Foundry Models v1 API-ra `/openai/v1/`.
+- A Python OpenAI SDK minimális verzióját 3.68.0-ra emeltük a kurzuskövetelményekben és a telepítési példákban.
+- Dokumentáltuk, hogy a Foundry Local általánosan elérhető termék, miközben a jelenlegi Python SDK-csomagja továbbra is Alpha állapotú a PyPI-n, a CLI-je pedig Preview állapotú; a kurzus a legújabb Python-csomag verzióját rögzíti, mert nem igazolható GA Python SDK-kiadás.
+- A Workshop függőségeinek verzióit a Python 3.11-es kurzuskövetelményt támogató legújabb kiadásokra frissítettük: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1 és Rich 15.0.0. A NumPy 2.5 és a scikit-learn 1.10 használatához Python 3.12 szükséges.
+- Frissítettük a Module08 `requests` verzióját 2.34.2-re.
+- A Workshop Session 2 RAGAS-példáját és jegyzetfüzetét átállítottuk az elavult `ragas.metrics` példányokról és a `evaluate()` hívásról a `ragas.metrics.collections` használatára, `llm_factory`.
+- Frissítettük a Module08 10. mintájának LangChain- és Semantic Kernel-példáit LangChain 1.x-re `create_agent` és a Semantic Kernel `async_client` , valamint kulcsszó `kernel.invoke` argumentumaira, továbbá megemeltük a hozzájuk tartozó minimális követelményverziókat.
+
+### Eltávolítva
+- Eltávolítottuk az elavult `asyncio` PyPI-backportot a Module08 09. és 10. mintájából; a `asyncio` a Pythonnal együtt érkezik.
+- Eltávolítottuk a nem használt `langchain-community` függőséget a Module08 10. mintájából.
+
+## 2026-12-12
+
+### Módosítva
+- A Foundry Local CLI-példákat a jelenlegi `foundry run`, `foundry server`-, illetve modell/gyorsítótár-parancsok használatára frissítettük.
+- Pontosítottuk, hogy a Foundry Local dinamikus portot rendel hozzá, és a mintáknak a következő által megjelenített végpontot kell használniuk: `foundry server status`.
+- Eltávolítottuk a kurzus teljes időtartamára és a Phi Silica teljesítményére vonatkozó, nem alátámasztott állításokat.
+- Frissítettük a Gemmára és a Qwenre vonatkozó útmutatást, hogy különbséget tegyen az elérhető modell-súlyok és a licencfeltételek között, és az aktuális modellkártyákra hivatkozzon.
+
+### Javítva
+- Javítottuk a Workshop validációs szkriptjének importillesztését és egy Python-szintaktikai hibát.
+- Frissítettük a Workshop füstteszt-futtatóját, hogy a mintákat modulokként indítsa, és a Foundry Local aktuális állapotparancsait használja.
+- Javítottuk a Markdown CLI-lintert, hogy engedélyezze a támogatott `foundry model info`, `download`és `unload` parancsokat; visszaállítottuk azok angol nyelvű példáit, és regressziós tesztekkel egészítettük ki őket.
+- A Module08 chatmintájának Chainlit-függőségét aktuális, javításokat tartalmazó kiadásra frissítettük.
 
 ## 2025-10-30
 
-### Hozzáadva - Module06 AI Ügynökök Átfogó Fejlesztése
-- **Microsoft Agent Framework Integráció** (`Module06/01.IntroduceAgent.md`):
-  - Teljes szakasz a Microsoft Agent Frameworkről termelésre kész ügynökfejlesztéshez
-  - Részletes integrációs minták a Foundry Local-al élszéli telepítéshez
-  - Többügynökös összehangolási példák speciális SLM modellekkel
-  - Vállalati telepítési minták erőforrás-menedzsmenttel és monitorozással
-  - Biztonsági és megfelelőségi funkciók élszéli ügynökrendszerekhez
-  - Valódi megvalósítási példák (kiskereskedelem, egészségügy, ügyfélszolgálat)
+### Hozzáadva – Module06 AI Agents átfogó fejlesztése
+- **Microsoft Agent Framework-integráció** (`Module06/01.IntroduceAgent.md`):
+  - Teljes fejezet a Microsoft Agent Frameworkről éles használatra kész ügynökök fejlesztéséhez
+  - Részletes integrációs minták a Foundry Local használatához peremhálózati telepítéshez
+  - Többügynökös vezénylési példák specializált SLM-modellekkel
+  - Vállalati telepítési minták erőforrás-kezeléssel és felügyelettel
+  - Biztonsági és megfelelőségi funkciók peremhálózati ügynökrendszerekhez
+  - Valós megvalósítási példák (kiskereskedelem, egészségügy, ügyfélszolgálat)
 
-- **Termelési SLM Ügynök Telepítési Stratégiák**:
-  - **Foundry Local**: Teljes vállalati szintű élszéli AI futtatókörnyezet dokumentáció telepítéssel, konfigurálással és termelési mintákkal
-  - **Ollama**: Fejlesztett közösségközpontú telepítés átfogó monitorozással és modell menedzsmenttel
-  - **VLLM**: Nagyteljesítményű következtető motor fejlett optimalizációs technikákkal és vállalati funkciókkal
-  - Termelési telepítési ellenőrzőlisták és összehasonlító táblázatok mindhárom platformra
+- **Éles SLM-ügynökök telepítési stratégiái**:
+  - **Foundry Local**: A vállalati szintű peremhálózati AI-futtatókörnyezet teljes dokumentációja telepítéssel, konfigurációval és éles használati mintákkal
+  - **Ollama**: Közösségközpontú telepítés továbbfejlesztve átfogó felügyelettel és modellkezeléssel
+  - **VLLM**: Nagy teljesítményű következtetési motor fejlett optimalizálási technikákkal és vállalati funkciókkal
+  - Éles telepítési ellenőrzőlisták és összehasonlító táblázatok mindhárom platformhoz
 
-- **Élszéli-optimalizált SLM Keretrendszerek Fejlesztése**:
-  - **ONNX Runtime**: Új átfogó szakasz többplatformos SLM ügynök telepítéshez
+- **Peremhálózatra optimalizált SLM-keretrendszerek fejlesztése**:
+  - **ONNX Runtime**: Új, átfogó fejezet a többplatformos SLM-ügynökök telepítéséről
   - Univerzális telepítési minták Windows, Linux, macOS, iOS és Android rendszerekhez
   - Hardveres gyorsítási lehetőségek (CPU, GPU, NPU) automatikus felismeréssel
-  - Termelésre kész funkciók és ügynökspecifikus optimalizálások
-  - Teljes megvalósítási példák Microsoft Agent Framework integrációval
+  - Éles használatra kész funkciók és ügynökspecifikus optimalizálások
+  - Teljes megvalósítási példák Microsoft Agent Framework-integrációval
 
-- **Hivatkozások és További Olvasmányok**:
-  - Átfogó forráskönyvtár 100+ hiteles forrással
-  - Alapkutatási cikkek AI ügynökökről és Kis Nyelvi Modellekről
-  - Hivatalos dokumentáció minden fontosabb keretrendszerről és eszközről
-  - Iparági jelentések, piaci elemzések és technikai teljesítménymutatók
+- **Hivatkozások és további olvasnivalók**:
+  - Átfogó forrásgyűjtemény több mint 100 hiteles hivatkozással
+  - Alapvető kutatási publikációk az AI-ügynökökről és a kis nyelvi modellekről
+  - Hivatalos dokumentáció az összes jelentős keretrendszerhez és eszközhöz
+  - Iparági jelentések, piaci elemzések és technikai teljesítménymérések
   - Oktatási anyagok, konferenciák és közösségi fórumok
   - Szabványok, specifikációk és megfelelőségi keretrendszerek
 
-### Módosítva - Module06 Tartalom Modernizálása
-- **Fejlesztett Tanulási Célok**: Hozzáadva Microsoft Agent Framework elsajátítása és élszéli telepítési képességek
-- **Termelési fókusz**: Elmozdulás a koncepcionálistól megvalósítás-kész útmutató felé termelési példákkal
-- **Kódpéldák**: Minden példa frissítve modern SDK minták és legjobb gyakorlatok szerint
-- **Architektúra minták**: Hozzáadva hierarchikus ügynök architektúrák és élszéli-felhő koordináció
-- **Teljesítményoptimalizálás**: Fejlesztve erőforrás menedzsmenttel és automatikus skálázási ajánlásokkal
+### Módosítva – Module06 tartalmának korszerűsítése
+- **Fejlesztett tanulási célok**: Kiegészítve a Microsoft Agent Framework magas szintű ismeretével és a peremhálózati telepítési képességekkel
+- **Éles használatra összpontosítva**: A hangsúlyt az elméleti ismertetésről a megvalósításra kész útmutatásra és éles használati példákra helyeztük át
+- **Kódpéldák**: Minden példát korszerű SDK-minták és bevált gyakorlatok használatára frissítettünk
+- **Architektúraminták**: Hierarchikus ügynökarchitektúrákkal és peremhálózati–felhő-koordinációval bővítettük
+- **Teljesítményoptimalizálás**: Erőforrás-kezelési és automatikus skálázási javaslatokkal bővítettük
 
-### Dokumentáció - Module06 Szerkezet Fejlesztése
-- **Átfogó Ügynök Keretrendszer Lefedettség**: Az alapfogalmaktól a vállalati telepítésig
-- **Termelési Telepítési Stratégiák**: Teljes útmutatók Foundry Local, Ollama és VLLM számára
-- **Többplatformos Optimalizálás**: Hozzáadva ONNX Runtime az univerzális telepítéshez
-- **Forráskönyvtár**: Kiterjedt hivatkozások a további tanuláshoz és megvalósításhoz
+### Dokumentáció – a Module06 szerkezetének fejlesztése
+- **Átfogó Agent Framework-ismertetés**: Az alapfogalmaktól a vállalati telepítésig
+- **Éles telepítési stratégiák**: Teljes útmutatók a Foundry Localhoz, az Ollamához és a VLLM-hez
+- **Többplatformos optimalizálás**: Az univerzális telepítés támogatására hozzáadtuk az ONNX Runtime-ot
+- **Forrásgyűjtemény**: Bőséges hivatkozások a további tanuláshoz és megvalósításhoz
 
-### Hozzáadva - Module06 Model Context Protocol (MCP) Dokumentáció Frissítés
-- **MCP Bemutató Modernizálása** (`Module06/03.IntroduceMCP.md`):
-  - Frissítve a legújabb MCP specifikációkkal a modelcontextprotocol.io oldalról (2025-06-18 verzió)
-  - Hozzáadva hivatalos USB-C analógia a szabványosított AI alkalmazáskapcsolatokhoz
-  - Frissített architektúra szakasz hivatalos kétszintű dizájnnal (Adatréteg + Szállítóréteg)
-  - Fejlesztett alapvető primitívek dokumentáció szerver primitívekkel (Eszközök, Erőforrások, Kérések) és kliens primitívekkel (Mintavétel, Kiváltás, Naplózás)
+### Hozzáadva – Module06 Model Context Protocol (MCP) dokumentációfrissítés
+- **Az MCP bevezetőjének korszerűsítése** (`Module06/03.IntroduceMCP.md`):
+  - Frissítve a modelcontextprotocol.io legújabb MCP-specifikációival (2025-06-18-as verzió)
+  - Hozzáadtuk a hivatalos USB-C-hasonlatot a szabványosított AI-alkalmazáskapcsolatok szemléltetéséhez
+  - A hivatalos, kétrétegű kialakítással frissítettük az architektúráról szóló fejezetet (Adatréteg + átviteli réteg)
+  - Kiegészítettük az alapvető primitívek dokumentációját a szerverprimitívekkel (Eszközök, erőforrások, promptok) és kliensprimitívekkel (mintavételezés, információkérés, naplózás)
 
-- **Átfogó MCP Hivatkozások és Források**:
-  - Hozzáadva **MCP kezdőknek** link (https://aka.ms/mcp-for-beginners)
-  - Hivatalos MCP dokumentáció és specifikációk (modelcontextprotocol.io)
-  - Fejlesztési források beleértve MCP Inspector és referenciamegvalósításokat
+- **Átfogó MCP-hivatkozások és források**:
+  - Hozzáadtuk a **Kezdő útmutató az MCP-hez** hivatkozást (https://aka.ms/mcp-for-beginners) 
+  - Hivatalos MCP-dokumentáció és -specifikációk (modelcontextprotocol.io)
+  - Fejlesztési források, többek között az MCP Inspector és a referenciamegvalósítások
   - Technikai szabványok (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
 
 
-### Hozzáadva - Module04 Qualcomm QNN Integráció
-- **Új 7. szakasz: Qualcomm QNN Optimalizációs Csomag** (`Module04/05.QualcommQNN.md`):
-  - Átfogó, 400+ soros útmutató Qualcomm egységes AI következtető keretrendszeréről
-  - Részletes fedezet a heterogén számításról (Hexagon NPU, Adreno GPU, Kryo CPU)
-  - Hardver-tudatos optimalizáció Snapdragon platformokra intelligens munkaterhelés elosztással
-  - Fejlett kvantálási technikák (INT8, INT16, vegyes pontosság) mobil telepítéshez
-  - Energihatékony következtetés optimalizálás akkumulátoros eszközökre és valós idejű alkalmazásokra
-  - Teljes telepítési útmutató QNN SDK beállításával és környezetkonfigurációval
-  - Gyakorlati példák: PyTorch-ból QNN konverzió, több hátsó vég optimalizáció, kontextus bináris generálás
-  - Fejlett használati minták: egyedi hátsó vég konfiguráció, dinamikus kvantálás, teljesítmény profilozás
-  - Átfogó hibakeresési szakasz és közösségi források
+### Hozzáadva – Module04 Qualcomm QNN-integráció
+- **Új 7. fejezet: Qualcomm QNN optimalizálási csomag** (`Module04/05.QualcommQNN.md`):
+  - Átfogó, több mint 400 soros útmutató a Qualcomm egységes AI-következtetési keretrendszeréről
+  - A heterogén számítástechnika részletes ismertetése (Hexagon NPU, Adreno GPU, Kryo CPU)
+  - Snapdragon-platformok hardvertudatos optimalizálása intelligens munkaterhelés-elosztással
+  - Fejlett kvantálási technikák (INT8, INT16, vegyes pontosság) mobilos telepítéshez
+  - Energiahatékony következtetésoptimalizálás akkumulátorról működő eszközökhöz és valós idejű alkalmazásokhoz
+  - Teljes telepítési útmutató a QNN SDK beállításával és a környezet konfigurálásával
+  - Gyakorlati példák: PyTorch–QNN-konverzió, több háttérmotoros optimalizálás, környezetifájl-generálás
+  - Fejlett használati minták: egyéni háttérmotor-konfiguráció, dinamikus kvantálás, teljesítményprofilozás
+  - Átfogó hibaelhárítási fejezet és közösségi források
 
-- **Module04 szerkezet fejlesztése**:
-  - README.md frissítve 7 progresszív szakaszra (korábban 6)
-  - Hozzáadva Qualcomm QNN a teljesítmény összehasonlító táblázathoz (5-15x sebességnövelés, 50-80% memória csökkenés)
-  - Átfogó tanulási eredmények mobil AI telepítésről és energiaoptimalizálásról
+- **A Module04 szerkezetének fejlesztése**:
+  - A README.md frissítése 7 fokozatosan felépülő fejezetre (korábban 6 volt)
+  - A Qualcomm QNN hozzáadása a teljesítmény-összehasonlító táblázathoz (5–15-szörös sebességnövekedés, 50–80%-os memóriacsökkenés)
+  - Átfogó tanulási eredmények a mobilos AI-telepítésről és az energiaoptimalizálásról
 
-### Módosítva - Module04 Dokumentáció Frissítések
-- **Microsoft Olive dokumentáció fejlesztése** (`Module04/03.MicrosoftOlive.md`):
-  - Hozzáadva átfogó "Olive Receptek Gyűjteménye" szakasz 100+ előre elkészített optimalizációs recepten keresztül
-  - Részletes áttekintés a támogatott modell családokról (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
-  - Gyakorlati használati példák recepttestreszabáshoz és közösségi hozzájárulásokhoz
-  - Fejlesztve teljesítmény mérésekkel és integrációs útmutatással
+### Módosítva – Module04 dokumentációfrissítések
+- **A Microsoft Olive dokumentációjának bővítése** (`Module04/03.MicrosoftOlive.md`):
+  - Hozzáadtuk az átfogó „Olive Recipes Repository” fejezetet, amely több mint 100 előre elkészített optimalizálási receptet mutat be
+  - A támogatott modellcsaládok részletes ismertetése (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
+  - Gyakorlati példák a receptek testreszabására és a közösségi közreműködésre
+  - Teljesítménymérésekkel és integrációs útmutatással bővítve
 
-- **Szakasz átrendezések a Module04-ben**:
-  - Apple MLX áthelyezve az 5. szakaszba (korábban 6.)
-  - Munkafolyamat szintézis áthelyezve a 6. szakaszba (korábban 7.)
-  - Qualcomm QNN elhelyezve a 7. szakaszként (specializált mobil/élszéli fókusz)
-  - Minden fájlreferenciát és navigációs linket ennek megfelelően frissítve
+- **A Module04 fejezeteinek átrendezése**:
+  - Az Apple MLX áthelyezése az 5. fejezetbe (korábban a 6. fejezetben volt)
+  - A munkafolyamatok szintézisének áthelyezése a 6. fejezetbe (korábban a 7. fejezetben volt)  
+  - A Qualcomm QNN a 7. fejezetbe került (specializált mobilos/peremhálózati fókusz)
+  - Ennek megfelelően frissítettük az összes fájlhivatkozást és navigációs hivatkozást
 
-### Javítva - Workshop Minták Érvényesítése
-- **chat_bootstrap.py érvényesítés és javítás**:
-  - Hibás import utasítás javítva (`util.util.workshop_utils` → `util.workshop_utils`)
-  - Hiányzó `__init__.py` létrehozása a util csomagban a megfelelő Python modul feloldáshoz
-  - Szükséges függőségek telepítve (openai, foundry-local-sdk) conda környezetben
-  - Minták futtatása sikeresen érvényesítve alapértelmezett és egyedi promptokkal
-  - Integráció megerősítve a Foundry Local szolgáltatással és modell betöltéssel (phi-4-mini CUDA optimalizációval)
+### Javítva – Workshop-minták ellenőrzése
+- **chat_bootstrap.py ellenőrzése és javítása**:
+  - Javítottunk egy sérült importutasítást (`util.util.workshop_utils` → `util.workshop_utils`)
+  - Létrehoztuk a hiányzó `__init__.py` elemet a util csomagban a Python-modulok megfelelő feloldásához
+  - Telepítettük a szükséges függőségeket (openai, foundry-local-sdk) a conda-környezetbe
+  - Sikeresen ellenőriztük a minták futását alapértelmezett és egyéni promptokkal is
+  - Megerősítettük az integrációt a Foundry Local szolgáltatással és a modellbetöltéssel (phi-4-mini CUDA-optimalizálással)
 
-### Dokumentáció - Átfogó Útmutató Frissítések
-- **Module04 README.md teljes átalakítása**:
-  - Hozzáadva Qualcomm QNN mint jelentős optimalizációs keretrendszer OpenVINO, Olive, MLX mellett
-  - Frissített fejezet tanulási eredmények mobil AI telepítés és energiaoptimalizálás témában
-  - Fejlesztett teljesítmény összehasonlító táblázat QNN mutatókkal és mobil/élszéli használati esetekkel
-  - Megőrizve a logikus előrehaladás a vállalati megoldásoktól a platform-specifikus optimalizációkig
+### Dokumentáció – átfogó útmutató frissítései
+- **A Module04 README.md teljes átszervezése**:
+  - A Qualcomm QNN-t jelentős optimalizálási keretrendszerként adtuk hozzá az OpenVINO, az Olive és az MLX mellé
+  - A fejezet tanulási eredményeit kibővítettük a mobilos AI-telepítéssel és az energiaoptimalizálással
+  - A teljesítmény-összehasonlító táblázat bővítése QNN-mutatókkal és mobilos/peremhálózati felhasználási esetekkel
+  - Megőriztük a logikus haladást a vállalati megoldásoktól a platformspecifikus optimalizálásig
 
-- **Kereszt-hivatkozások és navigáció**:
-  - Minden belső link és fájlreferencia frissítve az új szakaszszámozás szerint
-  - Munkafolyamat szintézis kifejtése bővítve mobil, asztali és felhő környezetekre
-  - Átfogó erőforrás linkek Qualcomm fejlesztői ökoszisztémához hozzáadva
+- **Kereszthivatkozások és navigáció**:
+  - Frissítettük az összes belső hivatkozást és fájlhivatkozást az új fejezetszámozáshoz
+  - Kibővítettük a munkafolyamatok szintéziséről szóló leírást, hogy a mobilos, asztali és felhőkörnyezeteket is lefedje
+  - Átfogó forráshivatkozásokat adtunk hozzá a Qualcomm fejlesztői ökoszisztémájához
 
 ## 2025-10-08
 
-### Hozzáadva - Workshop Átfogó Frissítés
-- **Workshop README.md teljes átírása**:
-  - Átfogó bevezető hozzáadva az Edge AI értékajánlatáról (adatvédelem, teljesítmény, költség)
-  - 6 fő tanulási cél létrehozva részletes kompetenciákkal
-  - Tanulási eredmények táblázat a szállítmányokkal és kompetenciamátrixszal
-  - Karrierkészség szekció az ipari relevancia érdekében
-  - Gyors kezdési útmutató előfeltételekkel és 3 lépéses beállítással
-  - Forrás táblázatok Python mintákhoz (8 fájl futási időkkel)
-  - Jupyter notebookok táblázata (8 notebook nehézségi szintekkel)
-  - Dokumentációs táblázat (7 kulcs dokumentum "Használat mikor" útmutatóval)
-  - Tanulási út ajánlások különböző szintű készségekhez
+### Hozzáadva – Workshop átfogó frissítése
+- **A Workshop README.md teljes újraírása**:
+  - Átfogó bevezetővel ismertettük az Edge AI értékajánlatát (adatvédelem, teljesítmény, költség)
+  - Létrehoztunk 6 alapvető tanulási célt részletes kompetencialeírásokkal
+  - Hozzáadtunk egy tanulási eredményeket bemutató táblázatot a teljesítendő feladatokkal és a kompetenciamátrixszal
+  - Az iparági relevancia érdekében hozzáadtunk egy karrierre felkészítő készségekről szóló fejezetet
+  - Hozzáadtunk egy gyors üzembe helyezési útmutatót az előfeltételekkel és a háromlépéses beállítással
+  - Erőforrástáblázatokat készítettünk a Python-mintákhoz (8 fájl futásidőkkel)
+  - Hozzáadtunk egy Jupyter-jegyzetfüzeteket felsoroló táblázatot (8 jegyzetfüzet nehézségi besorolással)
+  - Dokumentációs táblázatot készítettünk (7 fontos dokumentum „Mikor használd” útmutatással)
+  - Tanulási útvonalakat javasoltunk a különböző tudásszintekhez
 
-- **Workshop validáció és tesztelési infrastruktúra**:
-  - `scripts/validate_samples.py` létrehozva – Átfogó validációs eszköz szintaxisra, importokra és legjobb gyakorlatokra
-  - `scripts/test_samples.py` létrehozva – Füstteszt futtató minden Python mintához
-  - Validációs dokumentáció hozzáadva a `scripts/README.md`-hez
+- **Workshop-validációs és tesztelési infrastruktúra**:
+  - Létrehoztuk a következőt: `scripts/validate_samples.py` – átfogó eszköz a szintaxis, az importok és a bevált gyakorlatok ellenőrzéséhez
+  - Létrehoztuk a következőt: `scripts/test_samples.py` – füstteszt-futtató az összes Python-mintához
+  - Hozzáadtuk a validáció dokumentációját a `scripts/README.md`
 
 - **Átfogó dokumentáció**:
-  - `SAMPLES_UPDATE_SUMMARY.md` létrehozva – 400+ soros részletes útmutató minden fejlesztéshez
-  - `UPDATE_COMPLETE.md` létrehozva – Vezetői összefoglaló a frissítés befejezéséről
-  - `QUICK_REFERENCE.md` létrehozva – Gyorsreferencia kártya a Workshophoz
+  - Létrehoztuk a következőt: `SAMPLES_UPDATE_SUMMARY.md` – több mint 400 soros, részletes útmutató az összes fejlesztésről
+  - Létrehoztuk a következőt: `UPDATE_COMPLETE.md` – a frissítés befejezésének vezetői összefoglalója
+  - Létrehoztuk a következőt: `QUICK_REFERENCE.md` – gyorsreferencia-kártya a Workshophoz
 
-### Módosítva - Workshop Python Minta Modernizáció
-- **Mind a 8 Python minta frissítve legjobb gyakorlatokkal**:
-  - Hibakezelés fejlesztve try-except blokkokkal minden I/O művelet körül
-  - Típusmegjegyzések és átfogó docstringek hozzáadva
-  - Egységes [INFO]/[ERROR]/[RESULT] naplózási minta megvalósítva
-  - Opcionális importok védelme telepítési tippekkel
-  - Felhasználói visszajelzés javítva minden mintában
+### Módosítva – a Workshop Python-mintáinak korszerűsítése
+- **Mind a 8 Python-mintát frissítettük a bevált gyakorlatoknak megfelelően**:
+  - Fejlesztett hibakezelés try-except blokkokkal az összes I/O-művelet körül
+  - Típusannotációkat és átfogó docstringeket adtunk hozzá
+  - Egységes [INFO]/[ERROR]/[RESULT] naplózási mintát vezettünk be
+  - A nem kötelező importokat telepítési útmutatással védtük
+  - A mintákban mindenütt javítottuk a felhasználói visszajelzéseket
 
 - **session01/chat_bootstrap.py**:
-  - Vevő inicializáció fejlesztve átfogó hibaüzenetekkel
-  - Streaming hibakezelés javítva szelet validációval
-  - Jobb kivételkezelés hozzáadva szolgáltatás elérhetetlenség esetére
+  - Továbbfejlesztettük a kliens inicializálását átfogó hibaüzenetekkel
+  - Javítottuk a streamelés hibakezelését a darabok ellenőrzésével
+  - Jobb kivételkezelést adtunk hozzá a szolgáltatás elérhetetlensége esetére
 
 - **session02/rag_pipeline.py**:
-  - Importvédők hozzáadva sentence-transformers-hez telepítési tippekkel
-  - Hibakezelés fejlesztve beágyazási és generálási műveleteknél
-  - Kimenet formázás javítva strukturált eredményekkel
+  - Importvédelmet adtunk a sentence-transformers csomaghoz telepítési útmutatással
+  - Fejlesztettük a beágyazási és generálási műveletek hibakezelését
+  - Javítottuk a kimenet formázását strukturált eredményekkel
 
 - **session02/rag_eval_ragas.py**:
-  - Opcionális importok védve (ragas, datasets) felhasználóbarát hibaüzenetekkel
-  - Hibakezelés hozzáadva értékelési mutatókhoz
-  - Kimenet formázás fejlesztve az értékelési eredményekhez
+  - Védelmet adtunk a nem kötelező importokhoz (ragas, datasets) felhasználóbarát hibaüzenetekkel
+  - Hibakezelést adtunk hozzá az értékelési metrikákhoz
+  - Fejlesztettük az értékelési eredmények kimenetének formázását
 
 - **session03/benchmark_oss_models.py**:
-  - Kecses hibakezelés megvalósítva (modell hibák esetén folytatódik)
-  - Részletes előrehaladás-jelentés és modellenkénti hibakezelés hozzáadva
-  - Statisztika számítás fejlesztve átfogó hibajavítással
+  - Bevezettük a működés elegáns visszafogását (modellhiba esetén is folytatódik)
+  - Részletes folyamatjelentést és modellenkénti hibakezelést adtunk hozzá
+  - Fejlesztettük a statisztikák számítását átfogó helyreállítási mechanizmussal
 
 - **session04/model_compare.py**:
-  - Típusmegjegyzések hozzáadva (Tuple visszatérési típusok)
-  - Kimenet formázás javítva strukturált JSON eredményekkel
-  - Modellenkénti hibakezelés megvalósítva javítással
+  - Típusannotációkat adtunk hozzá (Tuple visszatérési típusok)
+  - Fejlesztettük a kimenet formázását strukturált JSON-eredményekkel
+  - Modellenkénti hibakezelést és helyreállítást vezettünk be
 
 - **session05/agents_orchestrator.py**:
-  - Agent.act() fejlesztve átfogó docstringekkel
-  - Pipeline hibakezelés hozzáadva szakaszonkénti naplózással
-  - Memóriakezelés és állapotkövetés javítva
+  - Fejlesztettük az Agent.act metódust() átfogó docstringekkel
+  - Folyamatábránkénti naplózással bővítettük a folyamat hibakezelését
+  - Javítottuk a memóriakezelést és az állapotkövetést
 
 - **session06/models_router.py**:
-  - Függvény dokumentáció fejlesztve minden útválasztó komponenshez
-  - Részletes naplózás hozzáadva a route() függvényben
-  - Teszt kimenet javítva strukturált eredményekkel
+  - Fejlesztettük az összes útválasztási összetevő függvénydokumentációját
+  - Részletes naplózást adtunk a route() függvényhez
+  - Javítottuk a tesztkimenetet strukturált eredményekkel
 
 - **session06/models_pipeline.py**:
-  - Hibakezelés hozzáadva a chat() segédfüggvényhez
-  - Pipeline() fejlesztve szakaszos naplózással és előrehaladás-jelentéssel
-  - Main() fejlesztve átfogó hibakezeléssel
+  - Hibakezelést adtunk a chat() segédfüggvényhez
+  - Fejlesztettük a folyamatot() szakaszonkénti naplózással és folyamatjelentéssel
+  - Fejlesztettük a fő() függvényt átfogó hibakezeléssel
 
-### Dokumentáció - Workshop Dokumentáció Fejlesztése
-- Fő README.md frissítve Workshop szekcióval, amely kiemeli a gyakorlati tanulási útvonalat
-- STUDY_GUIDE.md fejlesztve átfogó Workshop szakasz hozzáadásával, amely tartalmazza:
-  - Tanulási célokat és tanulmányi fókuszterületeket
-  - Önértékelő kérdéseket
-  - Gyakorlati feladatokat időbecsléssel
-  - Időallokáció koncentrált és részmunkaidős tanulásra
-  - Workshop hozzáadva előrehaladás követés sablonhoz
-- Időallokációs útmutató frissítve 20 óráról 30 órára (beleértve a Workshopot)
-- Workshop minták leírásai és tanulási eredmények hozzáadva a README-hez
+### Dokumentáció – a Workshop dokumentációjának fejlesztése
+- Frissítettük a fő README.md fájlt a Workshop szekcióval, amely kiemeli a gyakorlati tanulási útvonalat
+- Bővítettük a STUDY_GUIDE.md fájlt átfogó Workshop-szekcióval, amely a következőket tartalmazza:
+  - Tanulási célok és tanulmányi fókuszterületek
+  - Önértékelő kérdések
+  - Gyakorlati feladatok becsült időtartammal
+  - A koncentrált és részmunkaidős tanulásra fordítandó idő
+  - Hozzáadtuk a Workshopot az előrehaladást követő sablonhoz
+- A javasolt időkeretet 20 óráról 30 órára módosítottuk (a Workshoppal együtt)
+- Workshop-mintaleírásokkal és tanulási eredményekkel bővítettük a README-t
 
 ### Javítva
-- Egyenetlen hibakezelési minták megszüntetése a Workshop mintákban
-- Opcionális függőség import hibák javítása megfelelő védőhálókkal
-- Hiányzó típusmegjegyzések javítása kritikus függvényekben
-- Nem elegendő felhasználói visszajelzés kezelése hibás esetekben
-- Érvényesítési problémák javítása átfogó tesztelési infrastruktúrával
+- Megszüntettük a Workshop-minták közötti következetlen hibakezelési mintákat
+- Megjavítottuk a nem kötelező függőségek importálási hibáit megfelelő védelmekkel
+- Pótoltuk a kritikus függvények hiányzó típusannotációit
+- Javítottuk a felhasználói visszajelzés hiányosságait a hibás esetekben
+- Átfogó tesztelési infrastruktúrával javítottuk a validációs problémákat
 
 ---
 
 ## 2025-09-23
 
-### Módosítva - Jelentős Module 08 Modernizáció
-- **Teljes összehangolás a Microsoft Foundry-Local adattár mintáival**
-  - Minden kódpélda frissítve a modern `FoundryLocalManager` és OpenAI SDK integráció használatára
-  - Megszűntetve az elavult manuális `requests` hívások, helyettük SDK használat
-  - Megfelelőség az implementációs mintákkal a hivatalos Microsoft dokumentáció és minták szerint
+### Módosítások – a 08-as modul jelentős modernizálása
+- **Átfogó összehangolás a Microsoft Foundry-Local tárház mintáival**
+  - Az összes kódpélda frissítése a korszerű `FoundryLocalManager` és az OpenAI SDK-integráció használatára
+  - Az elavult, kézi `requests` hívások lecserélése az SDK megfelelő használatára
+  - A megvalósítási minták összehangolása a Microsoft hivatalos dokumentációjával és példáival
 
-- **05.AIPoweredAgents.md modernizáció**:
-  - Többügynökös összehangolás frissítve modern SDK mintákkal
-  - Fejlesztett koordinátor implementáció haladó funkciókkal (visszacsatolási hurkok, teljesítmény monitorozás)
-  - Átfogó hibakezelés és szolgáltatás egészségellenőrzés hozzáadva
-  - Helyi mintákra való megfelelő hivatkozás (`samples/05/multi_agent_orchestration.ipynb`)
-  - Függvényhívási példák frissítve modern `tools` paraméter használatára az elavult `functions` helyett
-  - Termelésre kész minták monitorozással és statisztika követéssel
+- **A 05.AIPoweredAgents.md korszerűsítése**:
+  - A többügynökös vezénylés frissítése a korszerű SDK-minták használatára
+  - A koordinátor megvalósításának továbbfejlesztése fejlett funkciókkal (visszacsatolási ciklusok, teljesítményfigyelés)
+  - Átfogó hibakezelés és szolgáltatásállapot-ellenőrzés hozzáadása
+  - Megfelelő hivatkozások beépítése a helyi példákra (`samples/05/multi_agent_orchestration.ipynb`)
+  - A függvényhívási példák frissítése a korszerű `tools` paraméter használatára az elavult helyett `functions`
+  - Éles környezetben használatra kész minták hozzáadása figyeléssel és statisztikakövetéssel
 
-- **06.ModelsAsTools.md teljes átírása**:
-  - Alap eszköztár helyett intelligens modell útválasztó megvalósítás
-  - Kulcsszó-alapú modellválasztás különféle feladat típusokhoz (általános, érvelés, kód, kreatív)
-  - Környezetalapú konfiguráció integrálva rugalmas modell hozzárendeléssel
-  - Átfogó szolgáltatás egészség monitorozás és hibakezelés hozzáadva
-  - Termelési telepítési minták hozzáadva kérések monitorozásával és teljesítmény követéssel
-  - Összhangban a helyi megvalósítással `samples/06/router.py` és `samples/06/model_router.ipynb`
+- **A 06.ModelsAsTools.md teljes átdolgozása**:
+  - Az alapvető eszközregiszter lecserélése intelligens modellirányító megvalósítására
+  - Kulcsszóalapú modellválasztás hozzáadása különböző feladattípusokhoz (általános, érvelési, kódolási, kreatív)
+  - Környezeti változókon alapuló konfiguráció beépítése rugalmas modellhozzárendeléssel
+  - Kiegészítés átfogó szolgáltatásállapot-figyeléssel és hibakezeléssel
+  - Éles környezetbe történő telepítési minták hozzáadása kérések figyelésével és teljesítménykövetéssel
+  - Összehangolás a helyi megvalósítással a következőben: `samples/06/router.py` és `samples/06/model_router.ipynb`
 
-- **Dokumentációs szerkezet fejlesztések**:
-  - Áttekintő szakaszok hozzáadva, kiemelve modernizálás és SDK összehangolás
-  - Kidolgozott emoji-k és jobb formázás a jobb olvashatóság érdekében
-  - Helyi minta fájlokra való megfelelő hivatkozások a teljes dokumentációban
-  - Termelésre kész megvalósítási útmutatás és legjobb gyakorlatok beillesztése
+- **A dokumentáció szerkezetének fejlesztése**:
+  - Áttekintő szakaszok hozzáadása, amelyek kiemelik a korszerűsítést és az SDK-hoz való igazodást
+  - Emojikkal és jobb formázással való kiegészítés az olvashatóság javítása érdekében
+  - Megfelelő hivatkozások hozzáadása a helyi mintafájlokra a dokumentáció egészében
+  - Éles környezetben használatra kész megvalósítási útmutatás és bevált módszerek beillesztése
 
 ### Hozzáadva
-- Átfogó áttekintő szakaszok a Module 08 fájlokban, kiemelve a modern SDK integrációt
-- Architektúra kiemelések haladó funkciókról (többügynökös rendszerek, intelligens útválasztás)
-- Közvetlen hivatkozások a helyi minta megvalósításokra gyakorlati tapasztalatokhoz
-- Termelési telepítési útmutatás monitorozással és hibakezelési mintákkal
-- Interaktív Jupyter notebook példák haladó funkciókkal és teljesítménytesztekkel
+- Átfogó áttekintő szakaszok a 08-as modul fájljaiban, amelyek kiemelik a korszerű SDK-integrációt
+- Az architektúra főbb jellemzői, köztük a fejlett funkciók (többügynökös rendszerek, intelligens útválasztás)
+- Közvetlen hivatkozások a helyi mintamegvalósításokra a gyakorlati kipróbáláshoz
+- Éles környezetbe történő telepítési útmutató figyelési és hibakezelési mintákkal
+- Interaktív Jupyter-notebook-példák fejlett funkciókkal és teljesítménytesztekkel
 
 ### Javítva
-- Dokumentáció és tényleges minta megvalósítások közötti eltérések összehangolása
-- Elavult SDK használati minták javítása Module 08 egészén
-- Hiányzó hivatkozások a teljes helyi minta könyvtárra
-- Inkonzisztens implementációs megközelítések eltávolítása különböző szakaszok között
+- A dokumentáció és a tényleges mintamegvalósítások közötti eltérések
+- Elavult SDK-használati minták a 08-as modulban
+- Az átfogó helyi mintakönyvtárra mutató hivatkozások hiánya
+- Következetlen megvalósítási módszerek a különböző szakaszokban
 
 ---
 
 ## 2025-09-18
 
 ### Hozzáadva
-- Module 08: Microsoft Foundry Local – Teljes Fejlesztői Eszköztár
-  - Hat szekció: beállítás, Azure AI Foundry integráció, nyílt forráskódú modellek, élvonalbeli demók, ügynökök, és modellek mint eszközök
-  - Futtatható minták `Module08/samples/01`–`06` könyvtárban Windows parancssori utasításokkal
-    - `01` REST gyors chat (`chat_quickstart.py`)
+- 08-as modul: Microsoft Foundry Local – teljes fejlesztői eszköztár
+  - Hat alkalom: beállítás, Azure AI Foundry-integráció, nyílt forráskódú modellek, élvonalbeli bemutatók, ügynökök és eszközként használt modellek
+  - Futtatható példák itt: `Module08/samples/01`–`06` Windows cmd-utasításokkal
+    - `01` Gyors REST-csevegés (`chat_quickstart.py`)
+    - `02` Gyors SDK-kezdőútmutató az OpenAI-val/Foundry Local- és Azure OpenAI-támogatás (`sdk_quickstart.py`)
+    - `03` CLI-listázás és teljesítményteszt (`list_and_bench.cmd`)
+    - `04` Chainlit-bemutató (`app.py`)
+    - `05` Többügynökös vezénylés (`python -m samples.05.agents.coordinator`)
+    - `06` Eszközként használt modellek irányítója (`router.py`)
+- Azure OpenAI-támogatás a 2. alkalom SDK-példájában, környezeti változókon alapuló konfigurációval
+- `.vscode/settings.json` hogy erre mutasson `Module08/.venv` és javítsa a Python-elemzés feloldását
+- `.env` a következővel: `PYTHONPATH` útmutatás a VS Code-hoz/a Pylance felismeréséhez
 
-    - `02` SDK gyors kezdés OpenAI/Foundry Local és Azure OpenAI támogatással (`sdk_quickstart.py`)
-    - `03` CLI lista és teljesítményteszt (`list_and_bench.cmd`)
-    - `04` Chainlit bemutató (`app.py`)
-    - `05` Többügynökös koordináció (`python -m samples.05.agents.coordinator`)
-    - `06` Modellek eszközként router (`router.py`)
-- Azure OpenAI támogatás a Session 2 SDK mintában környezeti változó konfigurációval
-- `.vscode/settings.json` a `Module08/.venv` irányításával és a Python elemzés feloldásának javításával
-- `.env` `PYTHONPATH` jelzéssel a VS Code/Pylance értesüléshez
-
-### Változtatva
-- Az alapértelmezett modell frissítve `phi-4-mini`-re a Module 08 dokumentációban és mintákban; a maradék `phi-3.5` hivatkozások eltávolítva a Module 08-ban
-- Router (`Module08/samples/06/router.py`) fejlesztések:
-  - Végpont felfedezés `foundry service status` segítségével regex elemzéssel
-  - `/v1/models` állapotellenőrzés induláskor
-  - Környezeti konfigurálható modellregiszter (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
-- Frissített követelmények: `Module08/requirements.txt` immár tartalmazza az `openai` csomagot (a `requests` és `chainlit` mellett)
-- Chainlit minta útmutató tisztázva és hibakeresés hozzáadva; importok feloldása munkaterület beállításai által
+### Módosítva
+- Az alapértelmezett modell frissítve erre: `phi-4-mini` a 08-as modul dokumentációjában és példáiban; a fennmaradó `phi-3.5` említések eltávolítva a 08-as modulból
+- Az irányító (`Module08/samples/06/router.py`) fejlesztései:
+  - Végpontok felderítése a következőn keresztül: `foundry service status` reguláris kifejezésekkel végzett elemzéssel
+  - `/v1/models` indításkori állapotellenőrzés
+  - Környezeti változókkal konfigurálható modellregiszter (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
+- A követelmények frissítve: `Module08/requirements.txt` most már tartalmazza a következőt: `openai` (a következő mellett: `requests`, `chainlit`)
+- A Chainlit-minta útmutatójának pontosítása és hibaelhárítás hozzáadása; az importok feloldása munkaterület-beállításokon keresztül
 
 ### Javítva
-- Import problémák megoldva:
-  - A router már nem támaszkodik nem létező `utils` modulra; a funkciók be vannak ágyazva
-  - A koordinátor relatív importot használ (`from .specialists import ...`) és modul útvonalon keresztül indítható
-  - VS Code/Pylance konfigurációk a `chainlit` és csomag importok feloldásához
-- Hibás írásjel javítása az `STUDY_GUIDE.md`-ben és Module 08 lefedettség hozzáadva
+- Importálási problémák megoldva:
+  - Az irányító többé nem függ egy nem létező `utils` modultól; a függvények közvetlenül szerepelnek benne
+  - A koordinátor relatív importot használ (`from .specialists import ...`) és modulkénti útvonalon keresztül futtatható
+  - VS Code/Pylance-konfiguráció a következők feloldásához: `chainlit` és csomagimportok
+- Kisebb elírás javítása ebben: `STUDY_GUIDE.md` és a 08-as modul lefedettségének hozzáadása
 
 ### Eltávolítva
-- Nem használt `Module08/infra/obs.py` törölve és az üres `infra/` könyvtár eltávolítva; megfigyelési minták opcionálisan megőrizve a dokumentációban
+- A nem használt `Module08/infra/obs.py` törlése és az üres `infra/` könyvtár eltávolítása; a megfigyelhetőségi minták opcionálisként megmaradtak a dokumentációban
 
 ### Áthelyezve
-- Module 08 demók összevonva a `Module08/samples` könyvtárba szekciószámozott mappákkal
-  - Chainlit app áthelyezve a `samples/04`-be
-  - Ügynökök áthelyezve a `samples/05`-be és `__init__.py` fájlok hozzáadva a csomagfeloldáshoz
+- A 08-as modul bemutatóinak összevonása ide: `Module08/samples` alkalomszámokkal ellátott mappákkal
+  - A Chainlit-alkalmazás áthelyezve ide: `samples/04`
+  - Az ügynökök áthelyezve ide: `samples/05` és hozzáadva a következő: `__init__.py` fájlokat a csomagok feloldásához
 
 ### Dokumentáció
-- Module 08 szekció dokumentáció és összes minta README-je bővítve Microsoft Learn és megbízható szállítói hivatkozásokkal
-- `Module08/README.md` frissítve a Minták áttekintésével, router konfigurációval és validálási tippekkel
-- `Module07/README.md` Windows Foundry Local szekció validálva a Learn dokumentumok alapján
+- A 08-as modul alkalmaihoz tartozó dokumentáció és az összes minta README-fájlja bővült Microsoft Learn- és megbízható gyártói hivatkozásokkal
+- `Module08/README.md` frissítve: minták áttekintése, irányítókonfiguráció és ellenőrzési tippek
+- `Module07/README.md` A Windows Foundry Local című szakasz ellenőrizve a Learn dokumentációja alapján
 - `STUDY_GUIDE.md` frissítve:
-  - Hozzáadva a Module 08 áttekintéshez, ütemezésekhez, előrehaladási nyomonkövetőhöz
-  - Hozzáadva átfogó Referencia szekció (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
+  - A 08-as modul hozzáadva az áttekintéshez, az ütemtervekhez és a haladáskövetőhöz
+  - Átfogó Hivatkozások szakasz hozzáadva (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
 
 ---
 
-## Történeti áttekintés (összefoglaló)
-- A tanfolyam architektúrája és moduljai kialakítva (01–07 modulok)
-- Iteratív tartalom korszerűsítés, formázási szabványosítás és esettanulmányok hozzáadása
-- Kiterjesztett optimalizációs keretrendszer lefedettség (Llama.cpp, Olive, OpenVINO, Apple MLX)
+## Korábbi (összefoglaló)
+- A kurzus felépítésének és moduljainak kialakítása (01–07. modul)
+- A tartalom fokozatos korszerűsítése, a formázás egységesítése és esettanulmányok hozzáadása
+- Az optimalizálási keretrendszerek ismertetésének bővítése (Llama.cpp, Olive, OpenVINO, Apple MLX)
 
-## Nem kiadott / Hátralék (javaslatok)
-- Opcionális mintánkénti gyors tesztek a Foundry Local elérhetőség validálásához
-- Fordítások felülvizsgálata a modell hivatkozások (pl. `phi-4-mini`) összehangolásához, ahol megfelelő
-- Minimális pyright konfiguráció hozzáadása, ha a csapatok munkaterület szintű szigorúságot preferálnak
+## Még ki nem adott / Teendők (javaslatok)
+- Opcionális, mintánkénti gyorsellenőrzések a Foundry Local elérhetőségének ellenőrzésére
+- A fordítások áttekintése a modellhivatkozások összehangolása érdekében (például `phi-4-mini`) ahol indokolt
+- Minimális pyright-konfiguráció hozzáadása, ha a csapatok a teljes munkaterületre érvényes szigorú ellenőrzést részesítik előnyben
 
 ---
 

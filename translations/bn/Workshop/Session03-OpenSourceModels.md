@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS থেকে Windows হোস্ট সার্ভিসে বেঞ্চমার্কিং করার সময় সেট করুন:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## ডেমো ফ্লো (৩০ মিনিট)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### ২. চালনা ও দ্রুত প্রোব (৫ মিনিট)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### ৩. বেঞ্চমার্ক স্ক্রিপ্ট (৮ মিনিট)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### ৪. পারফরম্যান্স তুলনা (৫ মিনিট)
 
 লোড টাইম, মেমোরি ফুটপ্রিন্ট (Task Manager / `nvidia-smi` / OS রিসোর্স মনিটর পর্যবেক্ষণ করুন), আউটপুট গুণমান বনাম গতি নিয়ে আলোচনা করুন। Python বেঞ্চমার্ক স্ক্রিপ্ট (সেশন ৩) ব্যবহার করে লেটেন্সি ও থ্রুপুট পরীক্ষা করুন; GPU অ্যাক্সিলারেশন সক্রিয় করার পর পুনরায় চালান।
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 সব লক্ষ্য মডেল উপস্থিত থাকা উচিত এবং প্রোব চ্যাট অনুরোধে সাড়া দেওয়া উচিত।
@@ -224,9 +220,9 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | সমস্যা | কারণ | সমাধান |
 |-------|-------|-----|
-| OOM on mistral-7b | পর্যাপ্ত RAM/GPU নেই | অন্যান্য মডেল বন্ধ করুন; ছোট ভ্যারিয়েন্ট চেষ্টা করুন |
-| প্রথম সাড়া ধীর | ঠান্ডা লোড | একটি পর্যায়ক্রমিক লাইটওয়েট প্রম্পট দিয়ে উষ্ণ রাখুন |
-| ডাউনলোড স্থগিত | নেটওয়ার্ক অস্থিতিশীলতা | পুনরায় চেষ্টা করুন; অফ-পিক সময়ে প্রিফেচ করুন |
+| mistral-7b-v0.2-এ OOM | অপর্যাপ্ত RAM/GPU | অন্য মডেলগুলো বন্ধ করুন; ছোট সংস্করণটি চেষ্টা করুন |
+| প্রথম প্রতিক্রিয়া ধীর | কোল্ড লোড | নিয়মিত হালকা প্রম্পট দিয়ে উষ্ণ রাখুন |
+| ডাউনলোড আটকে যায় | নেটওয়ার্কের অস্থিতিশীলতা | আবার চেষ্টা করুন; অফ-পিক সময়ে আগে থেকে ডাউনলোড করুন |
 
 ## রেফারেন্স
 
@@ -262,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### ডিটারমিনিস্টিক প্রম্পট সেট উদাহরণ
 
 ```json
@@ -278,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**অস্বীকৃতি**:  
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। আমরা যথাসাধ্য সঠিকতার জন্য চেষ্টা করি, তবে অনুগ্রহ করে সচেতন থাকুন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল ভাষায় থাকা নথিটিকে প্রামাণিক উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদ ব্যবহারের ফলে কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়ী থাকব না।
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

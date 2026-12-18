@@ -2,312 +2,311 @@
 
 ## Įvadas
 
-Sveiki atvykę į „Windows Edge AI“ kūrimą – jūsų visapusišką vadovą kuriant intelektualias programas, kurios naudoja įrenginyje vykdomą AI galias naudodamos „Microsoft“ „Windows AI Foundry“ platformą. Šis vadovas skirtas būtent „Windows“ kūrėjams, kurie nori integruoti pažangias Edge AI galimybes į savo programas, panaudodami visą „Windows“ aparatinės įrangos spartinimo spektrą.
+Sveiki atvykę į „Windows Edge AI“ kūrimo vadovą – išsamų vadovą, kaip kurti išmaniąsias programas, išnaudojančias įrenginyje veikiančio DI galimybes naudojant „Microsoft Windows AI Foundry“ platformą. Šis vadovas skirtas „Windows“ kūrėjams, norintiems į savo programas integruoti pažangiausias „Edge AI“ galimybes ir išnaudoti visą „Windows“ aparatinės įrangos spartinimo potencialą.
 
-### „Windows AI“ pranašumas
+### „Windows AI“ pranašumai
 
-„Windows AI Foundry“ yra vieninga, patikima ir saugi platforma, palaikanti visą AI kūrėjo gyvenimo ciklą – nuo modelio pasirinkimo ir tikslinimo iki optimizavimo ir diegimo per CPU, GPU, NPU bei hibridinės debesijos architektūras. Ši platforma demokratizuoja AI kūrimą, siūlydama:
+„Windows AI Foundry“ – tai vieninga, patikima ir saugi platforma, palaikanti visą DI kūrimo ciklą: nuo modelio pasirinkimo ir tikslinimo iki optimizavimo bei diegimo CPU, GPU, NPU ir hibridinėse debesijos architektūrose. Ši platforma daro DI kūrimą prieinamą visiems, nes suteikia:
 
-- **Aparatinės įrangos abstrakcija**: sklandi diegimo galimybė per AMD, Intel, NVIDIA ir Qualcomm lustus
-- **Įrenginyje vykdoma intelektualumas**: privatumą saugantis AI, kuris veikia visiškai lokaliai
-- **Optimizuotas našumas**: modeliai iš anksto optimizuoti „Windows“ aparatūros konfigūracijoms
-- **Paruošta įmonėms**: gamybinio lygio saugumo ir atitikties funkcijos
+- **Aparatinės įrangos abstrakcija**: Sklandų diegimą AMD, Intel, NVIDIA ir Qualcomm lustuose
+- **Įrenginyje veikiantis intelektas**: Privatumą užtikrinantį DI, veikiantį tik vietinėje aparatinėje įrangoje
+- **Optimizuotas našumas**: Modelius, iš anksto optimizuotus „Windows“ aparatinės įrangos konfigūracijoms
+- **Parengtis įmonėms**: Gamybinio lygio saugos ir atitikties funkcijas
 
-### Windows ML
-„Windows Machine Learning“ (ML) leidžia C#, C++ ir Python kūrėjams vietoje „Windows“ PC paleisti ONNX AI modelius per ONNX Runtime, automatiškai valdant vykdymo teikėjus skirtingai aparatinei įrangai (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) galima naudoti su modeliais iš PyTorch, Tensorflow/Keras, TFLite, scikit-learn ir kitų sistemų.
+### „Windows ML“ 
+„Windows Machine Learning“ (ML) leidžia C#, C++ ir Python kūrėjams vietoje, „Windows“ kompiuteriuose, paleisti ONNX DI modelius per „ONNX Runtime“, automatiškai valdant skirtingos aparatinės įrangos vykdymo teikėjus (CPU, GPU ir NPU). [„ONNX Runtime“](https://onnxruntime.ai/docs/) galima naudoti su modeliais iš PyTorch, Tensorflow/Keras, TFLite, scikit-learn ir kitų karkasų.
 
 
-![WindowsML Schema, iliustruojanti ONNX modelį einantį per Windows ML pasiekti NPU, GPU ir CPU.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![„WindowsML“ diagrama, kurioje pavaizduota, kaip ONNX modelis apdorojamas per „Windows ML“, o tada perduodamas NPU, GPU ir CPU.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-„Windows ML“ suteikia bendrą visos Windows ekosistemos ONNX Runtime kopiją ir galimybę dinamiškai atsisiųsti vykdymo teikėjus (EP).
+„Windows ML“ suteikia visoje „Windows“ sistemoje bendrinamą „ONNX Runtime“ kopiją ir galimybę dinamiškai atsisiųsti vykdymo teikėjus (EP).
 
-### Kodėl Windows Edge AI?
+### Kodėl verta rinktis „Windows“ kraštiniam DI?
 
-**Universalus aparatūros palaikymas**
-„Windows ML“ automatiškai optimizuoja aparatūrą visoje Windows ekosistemoje, užtikrindama, kad jūsų AI programos veiktų optimaliai, nepaisant naudojamo lustų architektūros.
+**Universalus aparatinės įrangos palaikymas**
+„Windows ML“ automatiškai optimizuoja aparatinę įrangą visoje „Windows“ ekosistemoje, todėl jūsų DI programos veikia optimaliai, nepaisant pagrindinės lusto architektūros.
 
-**Integruota AI vykdymo sistema**
-Integruotas „Windows ML“ infersijos variklis pašalina sudėtingą diegimo procesą, leidžiant kūrėjams daugiausia dėmesio skirti programų logikai, o ne infrastruktūros klausimams.
+**Integruota DI vykdymo aplinka**
+Integruotas „Windows ML“ išvadų variklis panaikina sudėtingos sąrankos poreikį ir leidžia kūrėjams susitelkti į programos logiką, o ne infrastruktūrą.
 
-**Copilot+ PC optimizavimas**
-Tiksliai sukurtos API specialiai naujos kartos „Windows“ įrenginiams su integruotais neuroninio apdorojimo vienetais (NPU), užtikrinantys išskirtinį našumą vienam vatui.
+**Optimizavimas „Copilot+ PC“ kompiuteriams**
+Specialiai naujos kartos „Windows“ įrenginiams su dedikuotais neuroniniais procesoriais sukurtos API (NPU) užtikrina išskirtinį našumą vienam vatui.
 
 **Kūrėjų ekosistema**
-Turtingi įrankiai įskaitant Visual Studio integraciją, išsamią dokumentaciją ir pavyzdines programas, kurios greitina kūrimo ciklus.
+Platus įrankių rinkinys, įskaitant „Visual Studio“ integraciją, išsamią dokumentaciją ir pavyzdines programas, spartinančias kūrimo ciklus.
 
 ## Mokymosi tikslai
 
-Baigę šį „Windows Edge AI“ kūrimo vadovą, įvaldysite svarbiausius įgūdžius kuriant gamybai paruoštas AI programas „Windows“ platformoje.
+Baigę šį „Windows Edge AI“ kūrimo vadovą, įvaldysite svarbiausius įgūdžius, reikalingus gamybai parengtoms DI programoms „Windows“ platformoje kurti.
 
 ### Pagrindinės techninės kompetencijos
 
-**„Windows AI Foundry“ išmanymas**
+**„Windows AI Foundry“ įvaldymas**
 - Suprasti „Windows AI Foundry“ platformos architektūrą ir komponentus
-- Naršyti visą AI kūrimo gyvenimo ciklą „Windows“ ekosistemoje
-- Įgyvendinti saugumo geriausias praktikas įrenginyje vykdomoms AI programoms
-- Optimizuoti programas skirtingoms „Windows“ aparatūros konfigūracijoms
+- Išmanyti visą DI kūrimo ciklą „Windows“ ekosistemoje
+- Taikyti įrenginyje veikiančių DI programų saugos geriausią praktiką
+- Optimizuoti programas skirtingoms „Windows“ aparatinės įrangos konfigūracijoms
 
-**API integracijos ekspertizė**
-- Įvaldyti „Windows AI“ API tekstui, vizijai ir multimodalinėms programoms
-- Įgyvendinti Phi Silica kalbos modelio integraciją teksto generavimui ir samprotavimui
-- Diegti kompiuterinės vizijos galimybes naudojant įmontuotas vaizdo apdorojimo API
-- Koreguoti iš anksto apmokytus modelius naudojant LoRA (žemo laipsnio adaptaciją) metodus
+**API integravimo įgūdžiai**
+- Įvaldyti „Windows AI“ API, skirtas tekstui, vaizdams ir multimodalinėms programoms
+- Integruoti „Phi Silica“ kalbos modelį tekstui generuoti ir samprotauti
+- Diegti kompiuterinės regos galimybes naudojant integruotas vaizdų apdorojimo API
+- Tinkinti iš anksto parengtus modelius naudojant LoRA (mažo rango adaptavimo) metodus
 
-**Foundry Local įgyvendinimas**
-- Naršyti, vertinti ir diegti atvirojo kodo kalbos modelius naudojant Foundry Local CLI
-- Suprasti modelių optimizavimą ir kvantizaciją vietiniam diegimui
-- Įgyvendinti neprisijungus veikiančias AI funkcijas, veikiančias be interneto prieigos
-- Valdyti modelių gyvavimo ciklus ir atnaujinimus gamybos aplinkose
+**„Foundry Local“ įgyvendinimas**
+- Naršyti, vertinti ir diegti atvirojo kodo kalbos modelius naudojant „Foundry Local CLI“
+- Suprasti modelių optimizavimą ir kvantavimą vietiniam diegimui
+- Įgyvendinti neprisijungus veikiančias DI galimybes, kurioms nereikia interneto ryšio
+- Valdyti modelių gyvavimo ciklus ir naujinimus gamybinėje aplinkoje
 
 **„Windows ML“ diegimas**
-- Pristatyti pasirinktinius ONNX modelius „Windows“ programoms naudojant „Windows ML“
-- Pasinaudoti automatine aparatūros akseleracija CPU, GPU ir NPU architektūrose
-- Įgyvendinti realaus laiko infersiją su optimaliu resursų naudojimu
-- Kurti mastelio keičiamas AI programas įvairioms „Windows“ įrenginių kategorijoms
+- Įtraukti pasirinktinius ONNX modelius į „Windows“ programas naudojant „Windows ML“
+- Išnaudoti automatinį aparatinės įrangos spartinimą CPU, GPU ir NPU architektūrose
+- Įgyvendinti išvadas realiuoju laiku ir optimaliai naudoti išteklius
+- Kurti keičiamo masto DI programas įvairių kategorijų „Windows“ įrenginiams
 
 ### Programų kūrimo įgūdžiai
 
-**Kryžminės platformos „Windows“ kūrimas**
-- Kurti AI valdomas programas naudojant .NET MAUI universaliam „Windows“ diegimui
-- Integruoti AI galimybes į Win32, UWP ir pažangias interneto programas
-- Įgyvendinti reaguojančius vartotojo sąsajos dizainus, kurie prisitaiko prie AI apdorojimo būsenų
-- Tvarkyti asinchroninius AI procesus naudojant tinkamus vartotojo patirties modelius
+**Kelių platformų „Windows“ kūrimas**
+- Kurti DI pagrįstas programas su .NET MAUI, skirtas universaliam diegimui „Windows“ sistemoje
+- Integruoti DI galimybes į Win32, UWP ir progresyvias žiniatinklio programas
+- Kurti adaptyvias vartotojo sąsajas, prisitaikančias prie DI apdorojimo būsenų
+- Tinkamai apdoroti asinchronines DI operacijas, atsižvelgiant į naudotojo patirtį
 
 **Našumo optimizavimas**
-- Profiluoti ir optimizuoti AI infersijos našumą skirtingoms aparatūros konfigūracijoms
-- Įgyvendinti efektyvų didelių kalbos modelių atminties valdymą
-- Kurti programas, kurios sklandžiai prastėja, atsižvelgiant į turimą aparatūros galimybes
-- Taikyti talpyklavimo strategijas dažnai naudojamoms AI operacijoms
+- Profiliuoti ir optimizuoti DI išvadų našumą naudojant skirtingas aparatinės įrangos konfigūracijas
+- Efektyviai valdyti didelių kalbos modelių atmintį
+- Kurti programas, kurios sklandžiai prisitaiko prie turimų aparatinės įrangos galimybių
+- Taikyti dažnai naudojamų DI operacijų podėliavimo strategijas
 
-**Gamybos paruošimas**
-- Įgyvendinti išsamų klaidų valdymą ir atsarginius mechanizmus
-- Kurti telemetriją ir stebėseną AI programų našumui
-- Taikyti saugumo geriausias praktikas vietinių AI modelių saugojimui ir vykdymui
+**Parengtis gamybinei aplinkai**
+- Įgyvendinti išsamų klaidų apdorojimą ir atsarginius mechanizmus
+- Kurti DI programų našumo telemetriją ir stebėseną
+- Taikyti vietinių DI modelių saugojimo ir vykdymo saugos geriausią praktiką
 - Planuoti diegimo strategijas įmonių ir vartotojų programoms
 
-### Verslo ir strateginis suvokimas
+### Verslo ir strateginis supratimas
 
-**AI programų architektūra**
-- Kurti hibridines architektūras, optimizuojančias vietinį ir debesijos AI apdorojimą
-- Įvertinti kompromisus tarp modelio dydžio, tikslumo ir infersijos greičio
-- Planuoti duomenų srauto architektūras, kurias išlaiko privatumą ir leidžiančias intelektualumą
-- Įgyvendinti ekonomiškas AI sprendimų, kurie gali augti pagal vartotojų poreikius
+**DI programų architektūra**
+- Kurti hibridines architektūras, optimizuojančias vietinio ir debesijos DI apdorojimo santykį
+- Įvertinti modelio dydžio, tikslumo ir išvadų spartos kompromisus
+- Planuoti duomenų srautų architektūras, užtikrinančias privatumą ir kartu suteikiančias išmaniųjų funkcijų
+- Įgyvendinti ekonomiškai efektyvius DI sprendimus, kurie plečiasi pagal naudotojų poreikius
 
-**Rinkos pozicionavimas**
-- Suprasti „Windows“ gimtųjų AI programų konkurencinius pranašumus
-- Nustatyti atvejus, kai įrenginyje vykdoma AI suteikia geresnę vartotojo patirtį
-- Kurti į rinką orientuotas strategijas AI patobulintoms „Windows“ programoms
-- Pozicionuoti programas pasinaudojant „Windows“ ekosistemos privalumais
+**Pozicionavimas rinkoje**
+- Suprasti savųjų „Windows“ DI programų konkurencinius pranašumus
+- Nustatyti atvejus, kai įrenginyje veikiantis DI užtikrina geresnę naudotojo patirtį
+- Kurti DI patobulintų „Windows“ programų pateikimo rinkai strategijas
+- Pozicionuoti programas taip, kad jos išnaudotų „Windows“ ekosistemos pranašumus
 
-## „Windows App SDK“ AI pavyzdžiai
+## „Windows App SDK“ DI pavyzdžiai
 
-„Windows App SDK“ pateikia išsamius pavyzdžius, iliustruojančius AI integravimą per kelis karkasus ir diegimo scenarijus. Šie pavyzdžiai yra esminiai šablonai norint suprasti „Windows AI“ kūrimo modelius.
+„Windows App SDK“ pateikia išsamius pavyzdžius, kuriuose demonstruojama DI integracija su įvairiais karkasais ir diegimo scenarijais. Šie pavyzdžiai yra svarbios nuorodos, padedančios suprasti „Windows“ DI kūrimo šablonus.
 
 ### „Windows AI Foundry“ pavyzdžiai
 
-| Pavyzdys | Karkasas | Dėmesio sritis | Pagrindinės savybės |
+| Pavyzdys | Karkasas | Pagrindinė sritis | Pagrindinės funkcijos |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | „Windows AI“ API integracija | Pilna WinUI programa demonstruojanti „Windows AI“ API, ARM64 optimizacija, supakuotas diegimas |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | „Windows AI“ API integravimas | Išsami „WinUI“ programa, demonstruojanti „Windows AI“ API, ARM64 optimizavimą ir paketinį diegimą |
 
 **Pagrindinės technologijos:**
 - „Windows AI“ API
-- WinUI 3 karkasas
+- „WinUI 3“ karkasas
 - ARM64 platformos optimizavimas
-- Suderinamumas su Copilot+ PC
-- Supakuotos programos diegimas
+- Suderinamumas su „Copilot+ PC“
+- Paketinis programos diegimas
 
-**Reikalavimai:**
-- Rekomenduojama „Windows 11“ su Copilot+ PC
-- Visual Studio 2022
-- ARM64 binarų konfigūracija
-- „Windows App SDK“ 1.8.1 ar naujesnė versija
+**Būtinosios sąlygos:**
+- Rekomenduojama „Windows 11“ sistema su „Copilot+ PC“
+- „Visual Studio 2022“
+- ARM64 komponavimo konfigūracija
+- „Windows App SDK“ 1.8.1+
 
 ### „Windows ML“ pavyzdžiai
 
 #### C++ pavyzdžiai
 
-| Pavyzdys | Tipas | Dėmesio sritis | Pagrindinės savybės |
+| Pavyzdys | Tipas | Pagrindinė sritis | Pagrindinės funkcijos |
 |--------|------|------------|-------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolinė programa | Pagrindinis Windows ML | EP aptikimas, komandų eilutės parinktys, modelių kompiliavimas |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolinė programa | Karkaso diegimas | Bendrinamas vykdymas, mažesnis diegimo dydis |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolinė programa | Savarankiškas diegimas | Nepriklausomas diegimas, be vykdymo laikotarpio priklausomybių |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Bibliotekos naudojimas | WindowsML bendroje bibliotekoje, atminties valdymas |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demonstracija | ResNet pamoka | Modelio konvertavimas, EP kompiliavimas, Build 2025 pamoka |
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolinė programa | „Windows ML“ pagrindai | EP aptikimas, komandų eilutės parinktys, modelio kompiliavimas |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolinė programa | Karkaso diegimas | Bendrinama vykdymo aplinka, mažesnė diegimo apimtis |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsolinė programa | Savarankiškas diegimas | Savarankiškas diegimas be vykdymo aplinkos priklausomybių |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Bibliotekos naudojimas | „WindowsML“ bendrinamojoje bibliotekoje, atminties valdymas |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demonstracinė versija | „ResNet“ mokomoji medžiaga | Modelio konvertavimas, EP kompiliavimas, „Build 2025“ mokomoji medžiaga |
 
 #### C# pavyzdžiai
 
 **Konsolinės programos**
 
-| Pavyzdys | Tipas | Dėmesio sritis | Pagrindinės savybės |
+| Pavyzdys | Tipas | Pagrindinė sritis | Pagrindinės funkcijos |
 |--------|------|------------|-------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konsolinė programa | Pagrindinė C# integracija | Bendrinamų pagalbinių funkcijų naudojimas, komandų eilutės sąsaja |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demonstracija | ResNet pamoka | Modelio konvertavimas, EP kompiliavimas, Build 2025 pamoka |
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konsolinė programa | C# integravimas | Bendrinamos pagalbinės funkcijos naudojimas, komandų eilutės sąsaja |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demonstracinė versija | „ResNet“ mokomoji medžiaga | Modelio konvertavimas, EP kompiliavimas, „Build 2025“ mokomoji medžiaga |
 
-**GUI programos**
+**Grafinės sąsajos programos**
 
-| Pavyzdys | Karkasas | Dėmesio sritis | Pagrindinės savybės |
+| Pavyzdys | Karkasas | Pagrindinė sritis | Pagrindinės funkcijos |
 |--------|-----------|------------|-------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Darbalaukio GUI | Vaizdų klasifikavimas su WPF sąsaja |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Tradicinė GUI | Vaizdų klasifikavimas su Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Moderni GUI | Vaizdų klasifikavimas su WinUI 3 sąsaja |
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Darbalaukio grafinė sąsaja | Vaizdų klasifikavimas naudojant WPF sąsają |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | „Windows Forms“ | Tradicinė grafinė sąsaja | Vaizdų klasifikavimas naudojant „Windows Forms“ |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Šiuolaikinė grafinė sąsaja | Vaizdų klasifikavimas naudojant „WinUI 3“ sąsają |
 
 #### Python pavyzdžiai
 
-| Pavyzdys | Kalba | Dėmesio sritis | Pagrindinės savybės |
+| Pavyzdys | Kalba | Pagrindinė sritis | Pagrindinės funkcijos |
 |--------|----------|------------|-------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Vaizdų klasifikacija | WinML Python saitai, partijinis vaizdų apdorojimas |
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Vaizdų klasifikavimas | „WinML“ Python susiejimai, paketinis vaizdų apdorojimas |
 
-### Pavyzdžių reikalavimai
+### Pavyzdžių būtinosios sąlygos
 
 **Sistemos reikalavimai:**
-- „Windows 11“ PC su versija 24H2 (build 26100) arba naujesnė
-- Visual Studio 2022 su C++ ir .NET darbo krūviais
-- „Windows App SDK“ 1.8.1 ar naujesnė versija
-- Python 3.10-3.13 Python pavyzdžiams x64 ir ARM64 įrenginiuose
+- „Windows 11“ kompiuteris su 24H2 versija (versijos komponavimo numeris 26100) arba naujesne
+- „Visual Studio 2022“ su C++ ir .NET darbo krūviais
+- „Windows App SDK“ 1.8.1 arba naujesnė versija
+- Python 3.10–3.13 Python pavyzdžiams x64 ir ARM64 įrenginiuose
 
-**Specifiniai „Windows AI Foundry“ reikalavimai:**
-- Rekomenduojama Copilot+ PC optimaliam veikimui
-- ARM64 binarų konfigūracija „Windows AI“ pavyzdžiams
-- Reikalinga paketo tapatybė (nepaketuotos programos nebepalaikomos)
+**„Windows AI Foundry“ specifiniai reikalavimai:**
+- Optimaliam našumui rekomenduojamas „Copilot+ PC“
+- ARM64 komponavimo konfigūracija „Windows AI“ pavyzdžiams
+- Reikalinga paketo tapatybė (nebepakuojamos programos nebepalaikomos)
 
-### Dažnas pavyzdžių darbo eiga
+### Įprasta pavyzdžio darbo eiga
 
-Dauguma „Windows ML“ pavyzdžių naudoja šį standartinį modelį:
+Dauguma „Windows ML“ pavyzdžių veikia pagal šį standartinį šabloną:
 
-1. **Aplinkos inicijavimas** – sukurti ONNX Runtime aplinką
-2. **Vykdymo teikėjų registracija** – aptikti ir registruoti turimus aparatūros akseleratorius (CPU, GPU, NPU)
-3. **Modelio įkėlimas** – įkelti ONNX modelį, opcionaliai kompiliuoti tikslinei aparatūrai
-4. **Įvesties išankstinis apdorojimas** – konvertuoti vaizdus/duomenis į modelio įvesties formatą
-5. **Inferences vykdymas** – paleisti modelį ir gauti prognozes
-6. **Rezultatų apdorojimas** – pritaikyti softmax ir parodyti pagrindines prognozes
+1. **Inicijuoti aplinką** - Sukurti ONNX Runtime aplinką
+2. **Užregistruoti vykdymo teikėjus** - Aptikti ir užregistruoti galimus aparatinės įrangos spartintuvus (CPU, GPU ir NPU)
+3. **Įkelti modelį** - Įkelti ONNX modelį ir, jei reikia, sukompiliuoti jį tikslinei aparatinei įrangai
+4. **Iš anksto apdoroti įvestį** - Konvertuoti vaizdų/duomenis į modelio įvesties formatą
+5. **Vykdyti išvadas** - Paleisti modelį ir gauti prognozes
+6. **Apdoroti rezultatus** - Taikyti softmax funkciją ir rodyti geriausias prognozes
 
 ### Naudojami modelių failai
 
 | Modelis | Paskirtis | Įtrauktas | Pastabos |
 |-------|---------|----------|-------|
-| SqueezeNet | Lengvas vaizdų klasifikavimas | ✅ Įtrauktas | Iš anksto apmokytas, paruoštas naudoti |
-| ResNet-50 | Aukšto tikslumo vaizdų klasifikavimas | ❌ Reikalauja konvertavimo | Naudoti [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) konvertavimui |
+| SqueezeNet | Lengvas vaizdų klasifikavimas | ✅ Įtrauktas | Iš anksto parengtas, galima naudoti iškart |
+| ResNet-50 | Didelio tikslumo vaizdų klasifikavimas | ❌ Reikia konvertuoti | Naudokite [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) konvertavimui |
 
-### Aparatūros palaikymas
+### Aparatinės įrangos palaikymas
 
-Visos pavyzdys automatiškai aptinka ir naudoja turimą aparatūrą:
-- **CPU** – universali parama visiems „Windows“ įrenginiams
-- **GPU** – automatinis aptikimas ir optimizavimas turimai grafinei aparatūrai
-- **NPU** – naudojami neuroninio apdorojimo vienetai palaikomuose įrenginiuose (Copilot+ PC)
+Visi pavyzdžiai automatiškai aptinka ir naudoja prieinamą aparatinę įrangą:
+- **CPU** - Universalus palaikymas visuose „Windows“ įrenginiuose
+- **GPU** - Automatinis aptikimas ir optimizavimas pagal prieinamą grafinę aparatinę įrangą
+- **NPU** - Panaudojami palaikomuose įrenginiuose esantys neuroniniai procesoriai („Copilot+ PC“ kompiuteriai)
 
 ## „Windows AI Foundry“ platformos komponentai
 
 ### 1. „Windows AI“ API
 
-„Windows AI“ API suteikia paruoštas naudoti AI galimybes, varomas įrenginyje veikiančių modelių, optimizuotų efektyvumui ir našumui „Copilot+ PC“ įrenginiuose, reikalaujant minimalaus nustatymo.
+„Windows AI“ API suteikia parengtas naudoti DI galimybes, kurias palaiko įrenginyje veikiantys modeliai, optimizuoti efektyvumui ir našumui „Copilot+ PC“ įrenginiuose, o sąrankos reikia minimaliai.
 
 #### Pagrindinės API kategorijos
 
-**Phi Silica kalbos modelis**
-- Mažas, bet galingas kalbos modelis tekstų generavimui ir samprotavimui
-- Optimizuotas realaus laiko infersijai su minimalia elektros energijos sąnauda
-- Pagalba individualiam tikslinimui naudojant LoRA metodus
-- Integracija su „Windows“ semantiniu paieškos ir žinių gavimu
+**„Phi Silica“ kalbos modelis**
+- Nedidelis, bet galingas kalbos modelis tekstui generuoti ir samprotauti
+- Optimizuotas išvadoms realiuoju laiku ir minimaliam energijos suvartojimui
+- Palaikomas individualus tikslinimas naudojant LoRA metodus
+- Integracija su „Windows“ semantine paieška ir žinių gavimu
 
-**Kompiuterinės vizijos API**
-- **Teksto atpažinimas (OCR)**: tekstų išgavimas iš vaizdų su dideliu tikslumu
-- **Vaizdo super raiška**: vaizdų padidinimas naudojant vietinius AI modelius
-- **Vaizdo segmentavimas**: specifinių objektų identifikavimas ir atskyrimas vaizduose
-- **Vaizdo aprašymas**: generuoti detalius tekstinius aprašymus vizualiai informacijai
-- **Objektų šalinimas**: pašalinti nepageidaujamus objektus iš vaizdų AI pagrįstu užpildymu
+**Kompiuterinės regos API**
+- **Teksto atpažinimas (OCR)**: Dideliu tikslumu išgauti tekstą iš vaizdų
+- **Vaizdo raiškos didinimas**: Didinti vaizdų raišką naudojant vietinius DI modelius
+- **Vaizdų segmentavimas**: Atpažinti ir atskirti konkrečius objektus vaizduose
+- **Vaizdo aprašymas**: Generuoti išsamius vaizdinio turinio tekstinius aprašymus
+- **Objektų šalinimas**: Pašalinti nepageidaujamus objektus iš vaizdų naudojant DI pagrįstą užpildymą
 
 **Multimodalinės galimybės**
-- **Vizijos ir kalbos integracija**: derinti teksto ir vaizdo supratimą
-- **Semantinė paieška**: leisti natūralios kalbos užklausas per daugialypį turinį
-- **Žinių gavimas**: kurti intelektualias paieškos patirtis su vietiniais duomenimis
+- **Regos ir kalbos integracija**: Sujungti teksto ir vaizdų supratimą
+- **Semantinė paieška**: Įgalinti natūralios kalbos užklausas multimedijos turinyje
+- **Žinių gavimas**: Kurti išmaniąsias paieškos funkcijas naudojant vietinius duomenis
 
-### 2. Foundry Local
+### 2. „Foundry Local“
 
-„Foundry Local“ suteikia kūrėjams greitą prieigą prie paruoštų naudoti atvirojo kodo kalbos modelių „Windows“ lustų platformoje, siūlydama galimybę naršyti, testuoti, sąveikauti ir diegti modelius vietinėse programose.
+„Foundry Local“ suteikia kūrėjams greitą prieigą prie parengtų naudoti atvirojo kodo kalbos modelių „Windows“ silicyje, leidžia juos naršyti, išbandyti, naudoti ir diegti vietinėse programose.
 
-#### Foundry Local pavyzdinės programos
+#### „Foundry Local“ pavyzdinės programos
 
-[Foundry Local saugykla](https://github.com/microsoft/Foundry-Local/tree/main/samples) pateikia išsamius pavyzdžius keliomis programavimo kalbomis ir karkasais, rodydama įvairius integracijos šablonus ir naudojimo atvejus.
+„ [Foundry Local“ saugykloje](https://github.com/microsoft/Foundry-Local/tree/main/samples) pateikiami išsamūs pavyzdžiai, apimantys kelias programavimo kalbas ir karkasus bei demonstruojantys įvairius integravimo šablonus ir naudojimo atvejus.
 
-| Pavyzdys | Kalba/Karkasas | Dėmesio sritis | Pagrindinės savybės |
+| Pavyzdys | Kalba/Karkasas | Pagrindinė sritis | Pagrindinės funkcijos |
 |--------|-------------------|------------|-------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG įgyvendinimas | Semantinis branduolys, Qdrant vektorių saugykla, JINA įterpimai, dokumentų įsisavinimas, srautinės pokalbių funkcijos |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Darbalaukio pokalbių programa | Kryžminės platformos pokalbiai, vietinių/debesijos modelių perjungimas, OpenAI SDK integracija, realaus laiko srautinimas |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Pagrindinė integracija | Paprastas SDK naudojimas, modelio inicijavimas, bazinės pokalbių funkcijos |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Pagrindinė integracija | Python SDK naudojimas, srautiniai atsakymai, OpenAI suderinamas API |
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG įgyvendinimas | „Semantic Kernel“ integracija, „Qdrant“ vektorių saugykla, JINA įterpiniai, dokumentų įtraukimas, srautinis pokalbis |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Darbalaukio pokalbių programa | Kelių platformų pokalbiai, vietinio ir/debesijos modelio perjungimas, „OpenAI SDK“ integracija, srautinis perdavimas realiuoju laiku |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Pagrindinė integracija | Paprastas SDK naudojimas, modelio inicijavimas, pagrindinės pokalbių funkcijos |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Pagrindinė integracija | Python SDK naudojimas, srautiniai atsakymai, su „OpenAI“ suderinama API |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Sistemų integracija | Žemo lygio SDK naudojimas, asinchroninės operacijos, „reqwest“ HTTP klientas |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Sistemų integracija | Žemo lygio SDK naudojimas, asinchroninės operacijos, reqwest HTTP klientas |
+#### Pavyzdžių kategorijos pagal naudojimo atvejus
 
-#### Pavyzdžių kategorijos pagal naudojimo atvejį
-
-**RAG (Retrieval-Augmented Generation)**
-- **dotNET/rag**: Pilnas RAG įgyvendinimas naudojant Semantic Kernel, Qdrant vektorinę bazę ir JINA įterpimus
-- **Architektūra**: Dokumentų įvedimas → Teksto skaidymas → Vektorinių įterpimų kūrimas → Panašumo paieška → Konteksto suprantantys atsakymai
-- **Technologijos**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX įterpimai, srauto pokalbių užbaigimas
+**RAG (Gavimu papildytas generavimas)**
+- **dotNET/rag**: Visapusiškas RAG įgyvendinimas naudojant „Semantic Kernel“, „Qdrant“ vektorių duomenų bazę ir JINA įterpinius
+- **Architektūra**: Dokumentų įtraukimas → Teksto skaidymas → Vektoriniai įterpiniai → Panašumo paieška → Kontekstą atitinkantys atsakymai
+- **Technologijos**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX įterpiniai, srautinis pokalbio užbaigimas
 
 **Darbalaukio programos**
-- **electron/foundry-chat**: Gamybai paruošta pokalbių programa su vietinių/debesų modelių perjungimu
-- **Savybės**: Modelių pasirinkėjas, srautiniai atsakymai, klaidų tvarkymas, daugiaplatforminis diegimas
-- **Architektūra**: Electron pagrindinis procesas, IPC komunikacija, saugūs įkėlimo scenarijai
+- **electron/foundry-chat**: Gamybai parengta pokalbių programa su vietinio ir/debesijos modelio perjungimu
+- **Funkcijos**: Modelio parinkiklis, srautiniai atsakymai, klaidų apdorojimas, kelių platformų diegimas
+- **Architektūra**: Electron pagrindinis procesas, IPC ryšys, saugūs išankstinio įkėlimo scenarijai
 
-**SDK integracijos pavyzdžiai**
-- **JavaScript (Node.js)**: Pagrindinis modeliavimo sąveikos ir srautinių atsakymų pavyzdys
-- **Python**: OpenAI suderinamo API naudojimas su asinchroniniu srautu
+**SDK integravimo pavyzdžiai**
+- **JavaScript (Node.js)**: Pagrindinė sąveika su modeliu ir srautiniai atsakymai
+- **Python**: Su „OpenAI“ suderinamos API naudojimas su asinchroniniu srautiniu perdavimu
 - **Rust**: Žemo lygio integracija su reqwest ir tokio asinchroninėms operacijoms
 
-#### Reikalavimai Foundry Local pavyzdžiams
+#### „Foundry Local“ pavyzdžių būtinosios sąlygos
 
 **Sistemos reikalavimai:**
-- Windows 11 su įdiegta Foundry Local
-- Node.js v16+ JavaScript/Electron pavyzdžiams
-- .NET 8.0+ C# pavyzdžiams
+- „Windows 11“ su įdiegta „Foundry Local“
+- Node.js v16+ JavaScript pavyzdžiams/Electron pavyzdžiams
+- .NET 8.0+ C# pavyzdžiai
 - Python 3.10+ Python pavyzdžiams
 - Rust 1.70+ Rust pavyzdžiams
 
-**Įdiegimas:**
+**Diegimas:**
 ```powershell
-# Įdiekite Foundry vietoje
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# Patikrinkite diegimą
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### Pavyzdžiams skirtas paruošimas
+#### Konkretaus pavyzdžio paruošimas
 
 **dotNET RAG pavyzdys:**
 ```powershell
-# Įdiekite reikalingas paketo per NuGet
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Paleiskite Qdrant vektorinę duomenų bazę
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Vykdyti Jupyter užrašų knygelę
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Electron pokalbių pavyzdys:**
+**Electron pokalbio pavyzdys:**
 ```powershell
-# Nustatyti aplinkos kintamuosius debesies atsarginėms kopijoms
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# Įdiegti priklausomybes ir paleisti
+# Install dependencies and run
 npm install
 npm start
 ```
 
 **JavaScript/Python/Rust pavyzdžiai:**
 ```powershell
-# Atsisiųsti modelį (pavyzdys su phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# Vykdyti atitinkamą pavyzdį
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
@@ -316,340 +315,339 @@ cargo run               # Rust
 #### Pagrindinės funkcijos
 
 **Modelių katalogas**
-- Išsamus atviro kodo optimizuotų modelių rinkinys
-- Modeliai optimizuoti CPU, GPU ir NPU greitam diegimui
-- Palaikymas populiarioms modeliavimo šeimoms, įskaitant Llama, Mistral, Phi ir specializuotus domenų modelius
+- Plati iš anksto optimizuotų atvirojo kodo modelių kolekcija
+- Modeliai, optimizuoti CPU, GPU ir NPU, paruošti naudoti iškart
+- Populiarių modelių šeimų, įskaitant Llama, Mistral, Phi, ir specializuotų sričių modelių palaikymas
 
 **CLI integracija**
-- Komandų eilutės sąsaja modelių valdymui ir diegimui
-- Automatizuoti optimizavimo ir kiekinio sumažinimo procesai
-- Integracija su populiariomis kūrimo aplinkomis ir CI/CD sistemomis
+- Komandų eilutės sąsaja modeliams valdyti ir diegti
+- Automatizuotos optimizavimo ir kvantavimo darbo eigos
+- Integracija su populiariomis kūrimo aplinkomis ir CI/CD konvejeriais
 
 **Vietinis diegimas**
-- Visiškai nepriklausomas darbas be debesijos priklausomybių
-- Palaikymas individualiems modelių formatams ir konfigūracijoms
-- Efektyvus modelių talpinimas su automatinėmis aparatūros optimizacijomis
+- Visiškas veikimas neprisijungus, be priklausomybės nuo debesijos
+- Pasirinktinių modelių formatų ir konfigūracijų palaikymas
+- Efektyvus modelių aptarnavimas su automatiniu aparatinės įrangos optimizavimu
 
 ### 3. Windows ML
 
-Windows ML tarnauja kaip pagrindinė AI platforma ir integruota spėjimų vykdymo aplinka Windows sistemoje, leidžianti kūrėjams efektyviai diegti pasirinktinius modelius plačioje Windows aparatinės įrangos ekosistemoje.
+Windows ML yra pagrindinė AI platforma ir integruota išvadų vykdymo aplinka sistemoje Windows, leidžianti kūrėjams efektyviai diegti pasirinktinius modelius įvairioje Windows aparatinės įrangos ekosistemoje.
 
 #### Architektūros privalumai
 
-**Universalus aparatūros palaikymas**
-- Automatinė optimizacija AMD, Intel, NVIDIA ir Qualcomm lustams
-- Palaikymas CPU, GPU ir NPU vykdymui su skaidriu perjungimu
-- Aparatūros abstrakcija, pašalinanti platformai būdingus optimizavimo darbus
+**Universalus aparatinės įrangos palaikymas**
+- Automatinis AMD, Intel, NVIDIA ir Qualcomm lustų optimizavimas
+- CPU, GPU ir NPU vykdymo palaikymas su skaidriu perjungimu
+- Aparatinės įrangos abstrakcija, panaikinanti platformai būtiną optimizavimo darbą
 
 **Modelių lankstumas**
-- Palaikymas ONNX modelių formatui su automatiniu konvertavimu iš populiarių karkasų
-- Pasirinktinis modelių diegimas su gamybinės kokybės našumu
-- Integracija į esamas Windows programų architektūras
+- ONNX modelio formato palaikymas su automatiniu konvertavimu iš populiarių karkasų
+- Pasirinktinių modelių diegimas su gamybinei aplinkai tinkamu našumu
+- Integracija su esamomis Windows programų architektūromis
 
-**Įmonių integracija**
-- Suderinamas su Windows saugos ir atitikties sistemomis
-- Palaikymas įmonių diegimo ir valdymo įrankiams
+**Integracija įmonėje**
+- Suderinamumas su Windows saugos ir atitikties karkasais
+- Įmonių diegimo ir valdymo įrankių palaikymas
 - Integracija su Windows įrenginių valdymo ir stebėjimo sistemomis
 
 ## Kūrimo darbo eiga
 
-### 1 etapas: Aplinkos paruošimas ir įrankių konfigūracija
+### 1 etapas: aplinkos paruošimas ir įrankių konfigūravimas
 
 **Kūrimo aplinkos paruošimas**
 1. Įdiekite Visual Studio 2022 su C++ ir .NET darbo krūviais
 2. Įdiekite Windows App SDK 1.8.1 arba naujesnę versiją
-3. Suveskite Windows AI Foundry CLI įrankius
-4. Įdiekite AI Toolkit priedą Visual Studio Code
-5. Įdiekite našumo profiliavimo ir stebėjimo įrankius
-6. Užtikrinkite ARM64 kompiliavimo konfigūraciją Copilot+ PC optimizavimui
+3. Sukonfigūruokite Windows AI Foundry CLI įrankius
+4. Nustatykite AI Toolkit plėtinį, skirtą Visual Studio Code
+5. Paruoškite našumo profiliavimo ir stebėjimo įrankius
+6. Užtikrinkite ARM64 komponavimo konfigūraciją Copilot+ PC optimizavimui
 
 **Pavyzdžių saugyklos paruošimas**
-1. Nubraukite [Windows App SDK pavyzdžių saugyklą](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Naršykite į `Samples/WindowsAIFoundry/cs-winui` Windows AI API pavyzdžiams
-3. Naršykite į `Samples/WindowsML` išsamiesiems Windows ML pavyzdžiams
-4. Peržiūrėkite [sistemos reikalavimus](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) tikslinėms platformoms
+1. Klonuokite [Windows App SDK Samples saugyklą](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Pereikite į `Samples/WindowsAIFoundry/cs-winui` Windows AI API pavyzdžius
+3. Pereikite į `Samples/WindowsML` išsamius Windows ML pavyzdžius
+4. Peržiūrėkite [komponavimo reikalavimus](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) tikslinėms platformoms
 
-**AI kūrimo galerijos tyrinėjimas**
-- Tyrinėkite pavyzdžių programas ir referencinius įgyvendinimus
-- Testuokite Windows AI API su interaktyviais demonstravimais
-- Peržiūrėkite šaltinio kodą dėl geriausių praktikų ir modelių
-- Identifikuokite tinkamus pavyzdžius pagal savo naudojimo atvejį
+**AI Dev Gallery tyrinėjimas**
+- Tyrinėkite pavyzdines programas ir etalonines realizacijas
+- Išbandykite Windows AI API naudodami interaktyvias demonstracijas
+- Peržiūrėkite išeities kodą, kad susipažintumėte su geriausiomis praktikomis ir šablonais
+- Nustatykite jūsų konkrečiam atvejui aktualius pavyzdžius
 
-### 2 etapas: Modelių pasirinkimas ir integracija
+### 2 etapas: modelio pasirinkimas ir integravimas
 
 **Reikalavimų analizė**
-- Apibrėžkite funkcinius AI galimybių reikalavimus
+- Apibrėžkite AI galimybių funkcinius reikalavimus
 - Nustatykite našumo apribojimus ir optimizavimo tikslus
 - Įvertinkite privatumo ir saugumo reikalavimus
-- Suplanuokite diegimo architektūrą ir mastelio taikymo strategijas
+- Suplanuokite diegimo architektūrą ir mastelio keitimo strategijas
 
-**Modelių vertinimas**
-- Naudokite Foundry Local atviro kodo modelių testavimui savo naudojimo atvejui
-- Įvertinkite Windows AI API našumą pagal pasirinktinius modelių reikalavimus
-- Įvertinkite kompromisus tarp modelio dydžio, tikslumo ir spėjimų greičio
-- Prototipuokite integracijos būdus su pasirinktais modeliais
+**Modelio vertinimas**
+- Naudokite Foundry Local, kad išbandytumėte atvirojo kodo modelius savo naudojimo atvejui
+- Palyginkite Windows AI API su pasirinktinio modelio reikalavimais
+- Įvertinkite modelio dydžio, tikslumo ir išvadų vykdymo spartos kompromisus
+- Sukurkite pasirinktų modelių integravimo būdų prototipus
 
-### 3 etapas: Programų kūrimas
+### 3 etapas: programų kūrimas
 
 **Pagrindinė integracija**
-- Įgyvendinkite Windows AI API integraciją su tinkamu klaidų tvarkymu
-- Kurkite vartotojo sąsajas, pritaikytas AI apdorojimo srautams
-- Implementuokite talpyklų ir optimizavimo strategijas modelių spėjimui
-- Pridėkite telemetriją ir stebėseną AI operacijų našumui
+- Įgyvendinkite Windows AI API integraciją su tinkamu klaidų apdorojimu
+- Kurkite naudotojo sąsajas, pritaikytas AI apdorojimo darbo eigoms
+- Įgyvendinkite modelio išvadų vykdymo spartinančiosios atminties ir optimizavimo strategijas
+- Pridėkite AI operacijų našumo telemetriją ir stebėjimą
 
-**Testavimas ir patvirtinimas**
-- Testuokite programas skirtingose Windows aparatinės įrangos konfiguracijose
-- Patvirtinkite našumo rodiklius esant įvairioms apkrovos sąlygoms
-- Įgyvendinkite automatizuotą testavimą AI funkcionalumo patikimumui
-- Vykdykite naudotojo patirties testavimą su AI patobulintomis funkcijomis
+**Testavimas ir tikrinimas**
+- Testuokite programas įvairiose Windows aparatinės įrangos konfigūracijose
+- Patikrinkite našumo metrikas esant įvairioms apkrovoms
+- Įgyvendinkite automatizuotą AI funkcijų patikimumo testavimą
+- Atlikite naudotojų patirties bandymus su AI patobulintomis funkcijomis
 
-### 4 etapas: Optimizavimas ir diegimas
+### 4 etapas: optimizavimas ir diegimas
 
-**Našumo optimizacija**
-- Profilizuokite programos našumą skirtingose aparatinės įrangos konfiguracijose
-- Optimizuokite atminties naudojimą ir modeliavimo krovimo strategijas
-- Įgyvendinkite adaptacines elgesio funkcijas pagal turimą aparatūrą
-- Koreguokite naudotojo patirtį skirtingiems našumo scenarijams
+**Našumo optimizavimas**
+- Profiliuokite programos našumą tikslinėse aparatinės įrangos konfigūracijose
+- Optimizuokite atminties naudojimą ir modelių įkėlimo strategijas
+- Įgyvendinkite adaptyvų veikimą pagal turimos aparatinės įrangos galimybes
+- Tiksliai suderinkite naudotojo patirtį skirtingiems našumo scenarijams
 
-**Gamybinis diegimas**
-- Supakuokite programas su reikalingomis AI modelių priklausomybėmis
+**Diegimas gamybinėje aplinkoje**
+- Supakuokite programas su reikiamomis AI modelių priklausomybėmis
 - Įgyvendinkite modelių ir programos logikos atnaujinimo mechanizmus
-- Konfigūruokite stebėsenos ir analizės priemones gamybos aplinkoms
+- Sukonfigūruokite stebėjimą ir analizę gamybinėje aplinkoje
 - Suplanuokite diegimo strategijas įmonėms ir vartotojams
 
-## Praktiniai įgyvendinimo pavyzdžiai
+## Praktinio įgyvendinimo pavyzdžiai
 
-### Pavyzdys 1: Intelektuali dokumentų apdorojimo programa
+### 1 pavyzdys: išmanioji dokumentų apdorojimo programa
 
-Sukurkite Windows programą, apdorojančią dokumentus naudodama kelias AI galimybes:
+Sukurkite Windows programą, kuri apdoroja dokumentus pasitelkdama kelias AI galimybes:
 
 **Naudojamos technologijos:**
-- Phi Silica dokumentų suvestinės ir klausimų atsakymo funkcijoms
+- Phi Silica dokumentams apibendrinti ir į klausimus atsakyti
 - OCR API tekstui iš nuskaitytų dokumentų išgauti
-- Vaizdo aprašymo API diagramų ir grafikų analizei
-- Pasirinktini ONNX modeliai dokumentų klasifikavimui
+- Vaizdų aprašymo API diagramoms ir schemoms analizuoti
+- Pasirinktiniai ONNX modeliai dokumentams klasifikuoti
 
-**Įgyvendinimo metodika:**
-- Sukurkite modulinę architektūrą su keičiamais AI komponentais
-- Įgyvendinkite asinchroninį didelių dokumentų partijų apdorojimą
-- Pridėkite pažangos indikatorius ir atšaukimo palaikymą ilgoms operacijoms
-- Užtikrinkite veikimą neprisijungus jautrių dokumentų apdorojimui
+**Įgyvendinimo būdas:**
+- Sukurkite modulinę architektūrą su prijungiamais AI komponentais
+- Įgyvendinkite asinchroninį didelių dokumentų paketų apdorojimą
+- Pridėkite eigos indikatorius ir ilgai trunkančių operacijų atšaukimo palaikymą
+- Įtraukite galimybę apdoroti jautrius dokumentus neprisijungus
 
-### Pavyzdys 2: Mažmeninės prekybos inventoriaus valdymo sistema
+### 2 pavyzdys: mažmeninės prekybos atsargų valdymo sistema
 
-Sukurkite AI paremta inventoriaus valdymo sistemą mažmeniniam verslui:
-
-**Naudojamos technologijos:**
-- Vaizdo segmentacija produktų atpažinimui
-- Pasirinktini matymo modeliai prekės ženklų ir kategorijų klasifikacijai
-- Foundry Local diegimas specializuotiems mažmeninės kalbos modeliams
-- Integracija su esamomis POS ir inventoriaus sistemomis
-
-**Įgyvendinimo metodika:**
-- Sukurkite kameros integraciją realaus laiko produktų nuskaitymui
-- Įgyvendinkite brūkšninių kodų ir vaizdų atpažinimą
-- Pridėkite natūralios kalbos užklausas naudojant vietinius kalbos modelius
-- Sukurkite keičiamą architektūrą daugia parduotuvių diegimui
-
-### Pavyzdys 3: Sveikatos priežiūros dokumentacijos asistentas
-
-Sukurkite privatumą saugantį sveikatos priežiūros dokumentacijos įrankį:
+Sukurkite mažmeninei prekybai skirtą AI pagrįstą atsargų sistemą:
 
 **Naudojamos technologijos:**
-- Phi Silica medicininių pastabų kūrimui ir klinikinių sprendimų palaikymui
-- OCR rašytinių medicininių įrašų skaitmeninimui
-- Pasirinktini medicininiai kalbos modeliai diegiami per Windows ML
-- Vietinis vektorinės saugyklos naudojimas medicinos žinių paieškai
+- Vaizdų segmentavimas produktams atpažinti
+- Pasirinktiniai kompiuterinės regos modeliai prekių ženklams ir kategorijoms klasifikuoti
+- Specializuotų mažmeninės prekybos kalbos modelių diegimas naudojant Foundry Local
+- Integracija su esamomis POS ir atsargų sistemomis
 
-**Įgyvendinimo metodika:**
-- Užtikrinkite visišką neprisijungus veikimą pacientų privatumui
-- Įgyvendinkite medicininių terminų patikrinimą ir siūlymus
-- Pridėkite audito registraciją atitikties reikalavimams
-- Sukurkite integraciją su esamomis Elektroninėmis sveikatos įrašų sistemomis
+**Įgyvendinimo būdas:**
+- Įgyvendinkite kameros integraciją produktams realiuoju laiku nuskaityti
+- Įgyvendinkite brūkšninių kodų ir vizualinį produktų atpažinimą
+- Pridėkite natūralios kalbos atsargų užklausas naudodami vietinius kalbos modelius
+- Sukurkite mastelį keičiančią architektūrą, skirtą diegti keliose parduotuvėse
+
+### 3 pavyzdys: sveikatos priežiūros dokumentavimo asistentas
+
+Sukurkite privatumą užtikrinantį sveikatos priežiūros dokumentavimo įrankį:
+
+**Naudojamos technologijos:**
+- Phi Silica medicininių įrašų generavimui ir klinikinių sprendimų palaikymui
+- OCR ranka rašytiems medicininiams įrašams skaitmeninti
+- Pasirinktiniai medicininiai kalbos modeliai, diegiami naudojant Windows ML
+- Vietinė vektorinė saugykla medicinos žinioms gauti
+
+**Įgyvendinimo būdas:**
+- Užtikrinkite visišką veikimą neprisijungus, kad būtų apsaugotas pacientų privatumas
+- Įgyvendinkite medicinos terminijos tikrinimą ir siūlymus
+- Pridėkite audito žurnalus, kad būtų užtikrinta atitiktis reglamentams
+- Sukurkite integraciją su esamomis elektroninių sveikatos įrašų sistemomis
 
 ## Našumo optimizavimo strategijos
 
-### Aparatūros suvokimas kūrime
+### Aparatinę įrangą atitinkantis kūrimas
 
-**NPU optimizacija**
-- Projektuokite programas, kad išnaudotų NPU galimybes Copilot+ PC
-- Įgyvendinkite tvarkingą atsitraukimą į GPU/CPU įrenginiuose be NPU
-- Optimizuokite modelių formatus NPU specifiniam pagreičiui
-- Stebėkite NPU naudojimą ir šilumos parametrus
+**NPU optimizavimas**
+- Kurkite programas taip, kad jos išnaudotų Copilot+ PC įrenginių NPU galimybes
+- Įgyvendinkite sklandų perėjimą prie GPU/CPU įrenginiuose be NPU
+- Optimizuokite modelių formatus NPU specifiniam spartinimui
+- Stebėkite NPU naudojimą ir šilumines charakteristikas
 
 **Atminties valdymas**
-- Įgyvendinkite efektyvų modelių krovimą ir talpyklų strategijas
-- Naudokite atminties žemėlapiavimą dideliems modeliams sumažinti paleidimo laiką
-- Kurkite atminties taupančias programas ribotos aparatinės įrangos įrenginiams
-- Įgyvendinkite modelio kiekinį sumažinimą atminties optimizacijai
+- Įgyvendinkite efektyvias modelių įkėlimo ir spartinančiosios atminties strategijas
+- Naudokite atminties susiejimą dideliems modeliams, kad sutrumpintumėte paleidimo laiką
+- Kurkite programas, taupiai naudojančias atmintį, ribotų išteklių įrenginiams
+- Įgyvendinkite modelių kvantavimą atminties naudojimui optimizuoti
 
-**Baterijos efektyvumas**
-- Optimizuokite AI operacijas maksimaliai mažam energijos suvartojimui
-- Įgyvendinkite adaptacinį apdorojimą pagal baterijos būseną
-- Kurkite efektyvų foninį apdorojimą nuolatiniam AI veikimui
-- Naudokite energijos profiliavimo įrankius optimizacijai
+**Energijos taupymas**
+- Optimizuokite AI operacijas, kad būtų sunaudojama kuo mažiau energijos
+- Įgyvendinkite adaptyvų apdorojimą pagal akumuliatoriaus būseną
+- Kurkite efektyvų foninį nuolatinių AI operacijų apdorojimą
+- Naudokite energijos profiliavimo įrankius energijos sąnaudoms optimizuoti
 
-### Skalės svarstymai
+### Mastelio keitimo aspektai
 
-**Daugiagyslumas**
-- Kurkite siūlus apsaugančias AI operacijas lygiagreičiam apdorojimui
-- Įgyvendinkite efektyvų darbo paskirstymą tarp turimų branduolių
-- Naudokite asinchroninius/await modelius neblokuojančioms AI operacijoms
-- Planuokite siūlų baseino optimizaciją skirtingoms aparatinės įrangos konfigūracijoms
+**Daugiagijiškumas**
+- Kurkite gijų saugias AI operacijas lygiagrečiam apdorojimui
+- Įgyvendinkite efektyvų darbo paskirstymą turimiems branduoliams
+- Naudokite async/await šablonus neblokuojančioms AI operacijoms
+- Suplanuokite gijų telkinio optimizavimą įvairioms aparatinės įrangos konfigūracijoms
 
-**Talpyklų strategijos**
-- Įgyvendinkite protingą talpyklų laikymą dažnai naudojamoms AI operacijoms
-- Kurkite talpyklos nebegaliojimo strategijas modelių atnaujinimams
-- Naudokite nuolatinę talpyklą brangiems išankstiniams apdorojimams
-- Įgyvendinkite paskirstytą talpyklą daugnaudotojų scenarijams
+**Spartinančiosios atminties strategijos**
+- Įgyvendinkite išmaniąją dažnai naudojamų AI operacijų spartinančiąją atmintį
+- Kurkite modelių atnaujinimams skirtas spartinančiosios atminties negaliojimo strategijas
+- Naudokite nuolatinę spartinančiąją atmintį brangioms išankstinio apdorojimo operacijoms
+- Įgyvendinkite paskirstytąją spartinančiąją atmintį kelių naudotojų scenarijams
 
-## Saugumo ir privatumo gerosios praktikos
+## Geriausios saugumo ir privatumo praktikos
 
 ### Duomenų apsauga
 
 **Vietinis apdorojimas**
 - Užtikrinkite, kad jautrūs duomenys niekada nepaliktų vietinio įrenginio
-- Įgyvendinkite saugią saugyklą AI modeliams ir laikiniems duomenims
-- Naudokite Windows saugumo funkcijas programos izoliuotumui
-- Taikykite šifravimą saugomiems modeliams ir tarpinėms apdorojimo rezultatams
+- Įgyvendinkite saugią AI modelių ir laikinųjų duomenų saugyklą
+- Naudokite Windows saugos funkcijas programų smėliadėžei izoliuoti
+- Šifruokite saugomus modelius ir tarpinius apdorojimo rezultatus
 
 **Modelių saugumas**
-- Patikrinkite modelių vientisumą prieš kraunant ir vykdant
+- Prieš įkeldami ir vykdydami patikrinkite modelio vientisumą
 - Įgyvendinkite saugius modelių atnaujinimo mechanizmus
-- Naudokite pasirašytus modelius, kad išvengtumėte klastojimo
-- Taikykite prieigos valdymą modelių failams ir konfigūracijoms
+- Naudokite pasirašytus modelius, kad būtų išvengta klastojimo
+- Taikykite modelių failų ir konfigūracijos prieigos valdiklius
 
-### Atitikties svarstymai
+### Atitikties aspektai
 
-**Reguliacinė atitiktis**
-- Kurkite programas, atitinkančias GDPR, HIPAA ir kitus reglamentus
-- Įgyvendinkite audito registraciją AI sprendimų procesams
-- Užtikrinkite skaidrumo funkcijas AI generuotiems rezultatams
-- Leidykite vartotojui valdyti AI duomenų apdorojimą
+**Atitiktis reglamentams**
+- Kurkite programas, atitinkančias BDAR, HIPAA ir kitus teisės aktų reikalavimus
+- Įgyvendinkite AI sprendimų priėmimo procesų audito žurnalus
+- Užtikrinkite AI sugeneruotų rezultatų skaidrumą
+- Suteikite naudotojams galimybę valdyti AI atliekamą duomenų apdorojimą
 
 **Įmonių saugumas**
-- Integruokite su Windows įmonių saugumo politikomis
-- Palaikykite valdomą diegimą per įmonių valdymo įrankius
-- Įgyvendinkite vaidmenų pagrindu veikiančius prieigos valdymus AI funkcijoms
-- Suteikite administravimo valdymus AI funkcionalumui
+- Integruokite Windows įmonių saugos strategijas
+- Palaikykite valdomą diegimą naudojant įmonių valdymo įrankius
+- Įgyvendinkite AI funkcijų vaidmenimis pagrįstą prieigos valdymą
+- Suteikite administravimo valdiklius AI funkcijoms
 
-## Gedimų šalinimas ir derinimas
+## Trikčių šalinimas ir derinimas
 
-### Dažniausios kūrimo problemos
+### Dažnos kūrimo problemos
 
-**Kompiliavimo konfigūracijos problemos**
+**Komponavimo konfigūracijos problemos**
 - Užtikrinkite ARM64 platformos konfigūraciją Windows AI API pavyzdžiams
-- Patikrinkite Windows App SDK versijos suderinamumą (reikalinga 1.8.1+)
-- Patikrinkite, kad paketo identitetas tinkamai sukonfigūruotas (reikalinga Windows AI API)
-- Patvirtinkite, kad kūrimo įrankiai palaiko tikslinį karkasą
+- Patikrinkite Windows App SDK versijos suderinamumą (Reikalinga 1.8.1 arba naujesnė versija)
+- Patikrinkite, ar tinkamai sukonfigūruota paketo tapatybė (reikalinga Windows AI API)
+- Patikrinkite, ar komponavimo įrankiai palaiko tikslinę karkaso versiją
 
-**Modelių krovimo problemos**
-- Patikrinkite ONNX modelių suderinamumą su Windows ML
-- Patikrinkite modelio failų vientisumą ir formato reikalavimus
-- Patikrinkite aparatūros palaikymo reikalavimus konkretiems modeliams
-- Derinkite atminties paskirstymo problemas modeliui kraunant
-- Užtikrinkite vykdymo teikėjo registraciją aparatūros pagreičiui
+**Modelių įkėlimo problemos**
+- Patikrinkite ONNX modelio suderinamumą su Windows ML
+- Patikrinkite modelio failo vientisumą ir formato reikalavimus
+- Patikrinkite konkretiems modeliams keliamus aparatinės įrangos reikalavimus
+- Derinkite atminties paskirstymo problemas įkeliant modelius
+- Užtikrinkite, kad aparatinės įrangos spartinimui būtų užregistruotas vykdymo teikėjas
 
-**Diegimo režimo svarstymai**
-- **Savęs turinčio režimas**: Visiškai palaikomas su didesniu diegimo dydžiu
-- **Priklausomas nuo karkaso režimas**: Mažesnis pėdsakas, bet reikia bendro vykdymo laiko
-- **Neapipakuotos programos**: Nebepalaikomos Windows AI API
-- Naudokite `dotnet run -p:Platform=ARM64 -p:SelfContained=true` savęs turinčio ARM64 diegimui
+**Diegimo režimo aspektai**
+- **Savarankiškas režimas**: Visiškai palaikomas, tačiau diegimo dydis didesnis
+- **Nuo karkaso priklausantis režimas**: Mažesnė apimtis, tačiau būtina bendra vykdymo aplinka
+- **Nepakuotos programos**: Nebepalaikoma Windows AI API
+- Naudokite `dotnet run -p:Platform=ARM64 -p:SelfContained=true` savarankiškam ARM64 diegimui
 
 **Našumo problemos**
-- Profilizuokite programos našumą skirtingose aparatinės įrangos konfigūracijose
-- Identifikuokite AI apdorojimo siūlų užstrigimus
-- Optimizuokite duomenų išankstinį ir galutinį apdorojimą
+- Profiliuokite programos našumą įvairiose aparatinės įrangos konfigūracijose
+- Nustatykite AI apdorojimo konvejerių siaurąsias vietas
+- Optimizuokite duomenų išankstinio ir vėlesnio apdorojimo operacijas
 - Įgyvendinkite našumo stebėjimą ir įspėjimus
 
-**Integracijos sunkumai**
-- Derinkite API integracijos problemas su tinkamu klaidų tvarkymu
+**Integravimo sunkumai**
+- Derinkite API integravimo problemas taikydami tinkamą klaidų apdorojimą
 - Patikrinkite įvesties duomenų formatus ir išankstinio apdorojimo reikalavimus
-- Kruopščiai testuokite ribines situacijas ir klaidų scenarijus
-- Įgyvendinkite išsamią registraciją gamybos gedimų derinimui
+- Kruopščiai testuokite kraštinius atvejus ir klaidų sąlygas
+- Įgyvendinkite išsamų žurnalų registravimą gamybinės aplinkos problemoms derinti
 
 ### Derinimo įrankiai ir metodai
 
 **Visual Studio integracija**
-- Naudokite AI Toolkit derintuvą modeliavimo vykdymo analizei
-- Įgyvendinkite AI našumo profiliavimą
-- Derinkite asinchronines AI operacijas su tinkamu klaidų valdymu
-- Naudokite atminties profiliavimo įrankius optimizavimui
+- Naudokite AI Toolkit derintuvą modelio vykdymui analizuoti
+- Profiliuokite AI operacijų našumą
+- Derinkite asinchronines AI operacijas tinkamai apdorodami išimtis
+- Optimizuodami naudokite atminties profiliavimo įrankius
 
 **Windows AI Foundry įrankiai**
-- Naudokite Foundry Local CLI modelių testavimui ir tikrinimui
-- Naudokite Windows AI API testavimo įrankius integracijos patikrai
-- Įgyvendinkite pasirinktinius įrašus AI veiklos stebėjimui
-- Kurkite automatizuotus testus AI funkcionalumo patikimumui
+- Naudokite Foundry Local CLI modeliams testuoti ir tikrinti
+- Naudokite Windows AI API testavimo įrankius integracijai patikrinti
+- Įgyvendinkite pasirinktinį žurnalų registravimą AI operacijoms stebėti
+- Sukurkite automatizuotą AI funkcijų patikimumo testavimą
 
-## Ateities garantijos jūsų programoms
+## Programų paruošimas ateičiai
 
-### Naujausios technologijos
+### Naujos technologijos
 
-**Naujos kartos aparatūra**
-- Projektuokite programas, kad išnaudotų būsimą NPU galimybes
-- Rinkitės didesnius modelius ir sudėtingumą
-- Įgyvendinkite adaptacines architektūras besikeičiančiai aparatūrai
-- Apsvarstykite kvantiniam skaičiavimui suderinamus algoritmus ateičiai
+**Naujos kartos aparatinė įranga**
+- Kurkite programas taip, kad jos išnaudotų būsimas NPU galimybes
+- Numatykite didesnius modelius ir didesnį jų sudėtingumą
+- Įgyvendinkite adaptyvias architektūras, pritaikomas besikeičiančiai aparatinei įrangai
+- Apsvarstykite kvantiniams kompiuteriams pritaikytus algoritmus suderinamumui ateityje
 
 **Pažangios AI galimybės**
-- Ruoškite multimodalinę AI integraciją platesniems duomenų tipams
-- Planuokite realaus laiko bendradarbiavimą AI tarp kelių įrenginių
-- Projektuokite federuoto mokymosi galimybes
-- Apsvarstykite ribinės ir debesijos hibridinės intelekto architektūras
+- Pasiruoškite multimodalinei AI integracijai su daugiau duomenų tipų
+- Numatykite kelių įrenginių bendradarbiavimą naudojant AI realiuoju laiku
+- Kurkite federacinio mokymosi galimybėms
+- Apsvarstykite mišrias išmaniąsias architektūras, veikiančias įrenginiuose ir debesijoje
 
-### Nuolatinis mokymasis ir adaptacija
+### Nuolatinis mokymasis ir prisitaikymas
 
 **Modelių atnaujinimai**
 - Įgyvendinkite sklandžius modelių atnaujinimo mechanizmus
 - Kurkite programas, prisitaikančias prie patobulintų modelių galimybių
-- Planuokite atgalinį suderinamumą su esamais modeliais
-- Įgyvendinkite A/B testavimą modelių našumo vertinimui
+- Numatykite atgalinį suderinamumą su esamais modeliais
+- Įgyvendinkite A/B testavimą modelių našumui įvertinti
 
-**Funkcijų vystymas**
-- Kurkite modulinę architektūrą, palaikančią naujas AI galimybes
-- Planuokite naujų Windows AI API integraciją
-- Įgyvendinkite funkcijų žymes palaipsniui diegimui
-- Kurkite vartotojo sąsajas, prisitaikančias prie patobulintų AI funkcijų
+**Funkcijų plėtra**
+- Kurkite modulines architektūras, pritaikomas naujoms AI galimybėms
+- Numatykite naujų Windows AI API integravimą
+- Įgyvendinkite funkcijų vėliavėles, kad galimybes būtų galima diegti palaipsniui
+- Kurkite naudotojo sąsajas, prisitaikančias prie patobulintų AI funkcijų
 
-## Išvados
+## Išvada
 
-Windows Edge AI kūrimas reiškia galingų AI galimybių sujungimą su patikima, saugia ir masteliuojama Windows platforma. Įvaldę Windows AI Foundry ekosistemą, kūrėjai gali kurti išmanias programas, kurios suteikia išskirtinę naudotojo patirtį, išlaikant aukščiausius privatumo, saugumo ir našumo standartus.
+Windows Edge AI kūrimas sujungia galingas AI galimybes su patikima, saugia ir mastelį keičiančia Windows platforma. Įvaldę Windows AI Foundry ekosistemą, kūrėjai gali kurti išmaniąsias programas, užtikrinančias išskirtinę naudotojo patirtį ir kartu atitinkančias aukščiausius privatumo, saugumo bei našumo standartus.
 
-Windows AI API, Foundry Local ir Windows ML derinys suteikia neprilygstamą pagrindą kuriant naujos kartos išmanias Windows programas. AI tobulėjant, Windows platforma užtikrina, kad jūsų programos išliks suderinamos ir našios įvairioje Windows aparatūroje, palaikydamos naujausias technologijas.
+Windows AI API, Foundry Local ir Windows ML derinys suteikia neprilygstamą pagrindą naujos kartos išmaniosioms Windows programoms kurti. AI toliau tobulėjant, Windows platforma užtikrina, kad jūsų programos galės prisitaikyti prie naujų technologijų ir išlaikys suderinamumą bei našumą įvairioje Windows aparatinės įrangos ekosistemoje.
 
-Nesvarbu ar kuriate vartotojų programas, įmonių sprendimus ar specializuotus pramonės įrankius, Windows Edge AI kūrimas suteikia galimybę kurti išmanias, jautrias ir giliai integruotas patirtis, išnaudojančias šiuolaikinių Windows įrenginių pilną potencialą.
+Nesvarbu, ar kuriate vartotojams skirtas programas, įmonių sprendimus, ar specializuotus pramonės įrankius, Windows Edge AI kūrimas suteikia galimybę kurti išmaniąsias, greitai reaguojančias ir glaudžiai integruotas funkcijas, išnaudojančias visą šiuolaikinių Windows įrenginių potencialą.
 
 ## Papildomi ištekliai
 
 ### Dokumentacija ir mokymasis
 - [Windows AI Foundry dokumentacija](https://learn.microsoft.com/windows/ai/)
 - [Windows AI API nuoroda](https://learn.microsoft.com/windows/ai/apis/)
-- [Pradėkite kurti programą su Windows AI API](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local pradžia](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Pradėkite kurti programą naudodami Windows AI API](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Darbo su Foundry Local pradžia](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Windows ML apžvalga](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
 - [Windows App SDK sistemos reikalavimai](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
-- [Windows programų SDK kūrimo aplinkos nustatymas](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Windows App SDK kūrimo aplinkos paruošimas](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
 ### Pavyzdžių saugyklos ir kodas
-- [Windows programų SDK pavyzdžiai - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Windows programų SDK pavyzdžiai - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
-- [ONNX Runtime spėjimo pavyzdžiai](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Windows programų SDK pavyzdžių saugykla](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Windows App SDK Samples – Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples – Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+- [ONNX Runtime išvadų vykdymo pavyzdžiai](https://github.com/microsoft/onnxruntime-inference-examples)
+- [Windows App SDK Samples saugykla](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### Kūrimo įrankiai
-- [AI įrankių rinkinys Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [AI kūrėjų galerija](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [AI Toolkit, skirtas Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
 - [Windows AI pavyzdžiai](https://learn.microsoft.com/windows/ai/samples/)
 - [Modelių konvertavimo įrankiai](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
 ### Techninė pagalba
 - [Windows ML dokumentacija](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [ONNX Runtime dokumentacija](https://onnxruntime.ai/docs/)
-- [Windows programų SDK dokumentacija](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Pranešti apie problemas - Windows programų SDK pavyzdžiai](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Windows App SDK dokumentacija](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
+- [Pranešti apie problemas – Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Bendruomenė ir palaikymas
 - [Windows kūrėjų bendruomenė](https://developer.microsoft.com/en-us/windows/)
@@ -658,9 +656,9 @@ Nesvarbu ar kuriate vartotojų programas, įmonių sprendimus ar specializuotus 
 
 ---
 
-*Ši gidas kuriamas kartu su sparčiai besivystančia Windows AI ekosistema. Reguliarūs atnaujinimai užtikrina suderinamumą su naujausiomis platformos galimybėmis ir geriausiomis kūrimo praktikomis.*
+*Šis vadovas skirtas tobulėti kartu su sparčiai besivystančia Windows AI ekosistema. Reguliarūs atnaujinimai užtikrina atitiktį naujausioms platformos galimybėms ir geriausioms kūrimo praktikoms.*
 
-[08. Praktika su Microsoft Foundry Local - Pilnas kūrėjo įrankių rinkinys](../Module08/README.md)
+[08. Praktinis darbas su Microsoft Foundry Local – išsamus kūrėjų įrankių rinkinys](../Module08/README.md)
 
 ---
 

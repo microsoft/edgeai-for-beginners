@@ -10,7 +10,7 @@ Hướng dẫn này sẽ dẫn bạn qua những khái niệm thiết yếu, cô
 
 ## Tổng Quan
 
-Bộ Công Cụ AI cho Visual Studio Code là một tiện ích mở rộng mạnh mẽ, giúp đơn giản hóa việc phát triển tác nhân và tạo ứng dụng AI. Bộ công cụ cung cấp khả năng toàn diện để khám phá, đánh giá và triển khai các mô hình AI từ nhiều nhà cung cấp khác nhau — bao gồm Anthropic, OpenAI, GitHub, Google — đồng thời hỗ trợ thực thi mô hình cục bộ sử dụng ONNX và Ollama.
+AI Toolkit for Visual Studio Code là một tiện ích mở rộng mạnh mẽ giúp đơn giản hóa việc phát triển tác tử và tạo ứng dụng AI. Bộ công cụ cung cấp các khả năng toàn diện để khám phá, đánh giá và triển khai mô hình AI từ các nhà cung cấp như Microsoft Foundry Models, Anthropic, OpenAI và Google, đồng thời hỗ trợ chạy mô hình cục bộ bằng ONNX và Ollama.
 
 Điểm nổi bật của Bộ Công Cụ AI là cách tiếp cận toàn diện trong vòng đời phát triển AI. Không giống các công cụ phát triển AI truyền thống tập trung vào từng khía cạnh đơn lẻ, Bộ Công Cụ AI cung cấp một môi trường tích hợp, bao phủ phát hiện mô hình, thử nghiệm, phát triển tác nhân, đánh giá, và triển khai — tất cả đều trong môi trường VS Code quen thuộc.
 
@@ -53,10 +53,10 @@ Nền tảng này được thiết kế riêng cho việc tạo mẫu nhanh và 
 ## Tính Năng Chính cho Phát Triển AI Biên
 
 ### 1. Danh Mục Mô Hình và Khám Phá
-- **Hỗ trợ đa nhà cung cấp**: Duyệt và truy cập các mô hình AI từ Anthropic, OpenAI, GitHub, Google và các nhà cung cấp khác
-- **Tích hợp mô hình cục bộ**: Khám phá đơn giản các mô hình ONNX và Ollama cho triển khai biên
-- **Mô hình GitHub**: Tích hợp trực tiếp với lưu trữ mô hình của GitHub để truy cập thuận tiện
-- **So sánh mô hình**: So sánh mô hình cạnh nhau để tìm sự cân bằng tối ưu cho giới hạn thiết bị biên
+- **Hỗ trợ nhiều nhà cung cấp**: Duyệt và truy cập các mô hình AI từ Microsoft Foundry Models, Anthropic, OpenAI, Google và các nhà cung cấp khác
+- **Tích hợp mô hình cục bộ**: Đơn giản hóa việc tìm kiếm các mô hình ONNX và Ollama để triển khai ở biên
+- **Microsoft Foundry Models**: Kết nối với các mô hình đã triển khai bằng điểm cuối dự án Foundry và khóa API hoặc xác thực Microsoft Entra
+- **So sánh mô hình**: So sánh các mô hình cạnh nhau để tìm ra sự cân bằng tối ưu cho các giới hạn của thiết bị biên
 
 ### 2. Playground Tương Tác
 - **Môi trường thử nghiệm tương tác**: Thử nghiệm nhanh với khả năng mô hình trong môi trường kiểm soát
@@ -190,10 +190,10 @@ Cài đặt tiện ích mở rộng AI Toolkit trực tiếp từ Visual Studio 
 - **Công cụ tăng tốc phần cứng**: CUDA, OpenVINO, hoặc bộ tăng tốc chuyên biệt nền tảng
 
 ### Cấu Hình Ban Đầu
-1. **Kích hoạt tiện ích mở rộng**: Mở VS Code và xác nhận AI Toolkit xuất hiện trên Thanh Hoạt Động
-2. **Thiết lập nhà cung cấp mô hình**: Cấu hình truy cập GitHub, OpenAI, Anthropic hoặc các nhà cung cấp mô hình khác
+1. **Kích hoạt tiện ích mở rộng**: Mở VS Code và xác minh AI Toolkit xuất hiện trên Thanh Hoạt động
+2. **Thiết lập nhà cung cấp mô hình**: Cấu hình quyền truy cập vào Microsoft Foundry Models, OpenAI, Anthropic hoặc các nhà cung cấp mô hình khác
 3. **Môi trường cục bộ**: Thiết lập môi trường Python và cài đặt các gói cần thiết
-4. **Tăng tốc phần cứng**: Cấu hình tăng tốc GPU/NPU nếu có
+4. **Tăng tốc phần cứng**: Cấu hình GPU/Tăng tốc NPU nếu có
 5. **Tích hợp MCP**: Thiết lập máy chủ Model Context Protocol nếu cần
 
 ### Danh Sách Kiểm Tra Cấu Hình Lần Đầu
@@ -208,27 +208,64 @@ Cài đặt tiện ích mở rộng AI Toolkit trực tiếp từ Visual Studio 
 
 ### Hướng Dẫn Khởi Đầu Nhanh
 
-Chúng tôi khuyên bạn nên bắt đầu với các mô hình lưu trữ bởi GitHub để có trải nghiệm mượt mà nhất:
+Microsoft Foundry Models là lựa chọn được khuyến nghị để sử dụng mô hình đám mây trong hướng dẫn này. GitHub Models đã ngừng hoạt động vào ngày 30 tháng 7 năm 2026, vì vậy playground, danh mục và API suy luận của dịch vụ này không còn khả dụng. Thay vào đó, hãy sử dụng endpoint của dự án Foundry cùng với khóa API hoặc phương thức xác thực Microsoft Entra.
 
-1. **Cài đặt**: Thực hiện theo [hướng dẫn cài đặt](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) để thiết lập Bộ Công Cụ AI cho thiết bị của bạn
-2. **Khám phá mô hình**: Từ cây tiện ích mở rộng, chọn **CATALOG > Models** để khám phá các mô hình có sẵn
-3. **Mô hình GitHub**: Bắt đầu với mô hình do GitHub lưu trữ để tích hợp tối ưu
-4. **Thử nghiệm Playground**: Từ bất kỳ thẻ mô hình nào, chọn **Try in Playground** để bắt đầu thử nghiệm khả năng mô hình
+1. **Cài đặt**: Làm theo [hướng dẫn cài đặt](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) để thiết lập AI Toolkit cho thiết bị của bạn
+2. **Khám phá mô hình**: Trong chế độ xem cây tiện ích mở rộng, chọn **DANH MỤC > Mô hình** để khám phá các mô hình hiện có
+3. **Kết nối với Foundry**: Trong chế độ xem Chat, chọn **Quản lý mô hình ngôn ngữ**, chọn **Thêm mô hình** > **Azure**, và nhập điểm cuối dự án Foundry cùng khóa API như được mô tả trong hướng dẫn di chuyển.
+4. **Thử nghiệm Playground**: Từ bất kỳ thẻ mô hình nào, chọn **Thử trong Playground** để bắt đầu thử nghiệm các khả năng của mô hình
+
+Điểm cuối dự án Foundry và điểm cuối tài nguyên tương thích với OpenAI là các URL khác nhau. Điểm cuối dự án có dạng `https://<resource>.services.ai.azure.com/api/projects/<project>` và được sử dụng với SDK dự án Foundry. Thay vào đó, SDK OpenAI kết nối với `https://<resource>.openai.azure.com/openai/v1/`.
+
+Ví dụ: SDK dự án Foundry có thể sử dụng xác thực Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Đối với các ứng dụng sử dụng trực tiếp OpenAI SDK, hãy đặt `model` thành tên triển khai. Đặt `AZURE_INFERENCE_CREDENTIAL` thành khóa API Foundry, hoặc thay vào đó hãy sử dụng nhà cung cấp mã thông báo Microsoft Entra.
+
+**Chính sách rà soát triển khai:** Quy trình rà soát này yêu cầu thời gian vận hành còn lại ít nhất tám tháng kể từ ngày 12 tháng 12 năm 2026. Chỉ triển khai một mô hình Microsoft Foundry GA chính xác/phiên bản/gói cung cấp/khu vực khi bằng chứng chính thức về vòng đời cho thấy mô hình sẽ không bị ngừng cung cấp trước ngày 12 tháng 8 năm 2027. Kiểm tra trực tiếp [lịch ngừng cung cấp mô hình Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) và [tình trạng khả dụng theo khu vực](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Ngày ngừng cung cấp sau mốc thời hạn không chứng minh được rằng ngày ngừng hỗ trợ muộn hơn. Nếu các nguồn không chứng minh được thời gian vận hành còn lại theo yêu cầu, hãy để nguyên triển khai dưới dạng chỗ dành sẵn và không tuyên bố là tuân thủ.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Điều này giữ nguyên quy trình làm việc quen thuộc của OpenAI SDK: endpoint tài nguyên xác định tài nguyên Foundry, biến môi trường cung cấp khóa, còn `model` là tên bản triển khai. Để biết chi tiết về quá trình di chuyển, hãy xem [Di chuyển từ GitHub Models sang Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Bắt đầu với Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), và [Di chuyển sang OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Phát Triển AI Biên Từng Bước
 
 #### Bước 1: Khám phá và Lựa chọn Mô hình
-1. Mở giao diện AI Toolkit trong Thanh Hoạt Động VS Code
-2. Duyệt Danh Mục Mô Hình để tìm mô hình phù hợp cho triển khai biên
-3. Lọc theo nhà cung cấp (GitHub, ONNX, Ollama) dựa trên yêu cầu biên của bạn
-4. Sử dụng **Try in Playground** để thử ngay khả năng mô hình
+1. Mở chế độ xem AI Toolkit trong Thanh hoạt động của VS Code
+2. Duyệt Danh mục mô hình để tìm các mô hình phù hợp cho triển khai biên
+3. Lọc theo nhà cung cấp (Microsoft Foundry Models, ONNX, Ollama) dựa trên yêu cầu về thiết bị biên của bạn
+4. Sử dụng **Dùng thử trong Playground** để kiểm tra ngay các khả năng của mô hình
 
 #### Bước 2: Phát Triển Tác Nhân
 1. Sử dụng **Prompt (Agent) Builder** để tạo các tác nhân AI tối ưu cho biên
 2. Sinh prompt khởi đầu dựa trên mô tả ngôn ngữ tự nhiên
 3. Lặp lại và tinh chỉnh prompt dựa trên phản hồi mô hình
 4. Tích hợp các công cụ MCP để nâng cao khả năng của tác nhân
-
 
 #### Bước 3: Kiểm thử và Đánh giá
 1. Sử dụng **Bulk Run** để kiểm thử nhiều prompt trên các mô hình được chọn
@@ -260,8 +297,9 @@ Tài liệu: Hướng dẫn và bài học giúp người dùng hiểu các tín
 Điều kiện tiên quyết
 
 - Visual Studio Code
-- AI Toolkit cho Visual Studio Code
-- Token truy cập cá nhân (PAT) có quyền truy cập chi tiết trên GitHub
+- AI Toolkit for Visual Studio Code
+- Điểm cuối dự án Microsoft Foundry
+- Khóa API Foundry hoặc xác thực Microsoft Entra
 - Foundry Local
 
 ## Các Thực hành Tốt nhất cho Phát triển Edge AI
@@ -359,10 +397,15 @@ Tài liệu: Hướng dẫn và bài học giúp người dùng hiểu các tín
 ## Tài nguyên và Bước tiếp theo
 
 ### Tài liệu chính thức
-- [Tài liệu phát triển AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Tài liệu dành cho nhà phát triển AI Toolkit](https://aka.ms/AIToolkit/doc)
 - [Hướng dẫn cài đặt và thiết lập](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [Tài liệu VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
-- [Tài liệu Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
+- [Tài liệu về Ứng dụng thông minh trong VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Di chuyển từ GitHub Models sang Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Các điểm cuối của Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Lịch ngừng hoạt động của các mô hình Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Di chuyển từ Azure AI Inference SDK sang OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Bắt đầu với Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Giao thức ngữ cảnh mô hình (MCP) Tài liệu](https://modelcontextprotocol.io/)
 
 ### Cộng đồng và Hỗ trợ
 - [Kho lưu trữ AI Toolkit trên GitHub](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ Tài liệu: Hướng dẫn và bài học giúp người dùng hiểu các tín
 
 ## Kết luận
 
-AI Toolkit cho Visual Studio Code đại diện cho một nền tảng toàn diện cho phát triển AI hiện đại, cung cấp khả năng phát triển agent đơn giản hóa đặc biệt hữu ích cho các ứng dụng Edge AI. Với danh mục mô hình rộng lớn hỗ trợ các nhà cung cấp như Anthropic, OpenAI, GitHub và Google, cùng với việc thực thi cục bộ qua ONNX và Ollama, bộ công cụ cung cấp sự linh hoạt cần thiết cho các kịch bản triển khai tại edge đa dạng.
+AI Toolkit for Visual Studio Code là một nền tảng toàn diện cho hoạt động phát triển AI hiện đại, cung cấp các khả năng phát triển tác nhân được tinh giản, đặc biệt hữu ích cho các ứng dụng AI biên. Với danh mục mô hình hỗ trợ các nhà cung cấp như Microsoft Foundry Models, Anthropic, OpenAI và Google, kết hợp với khả năng thực thi cục bộ thông qua ONNX và Ollama, bộ công cụ này mang đến sự linh hoạt cần thiết cho nhiều kịch bản triển khai ở biên.
 
 Sức mạnh của toolkit nằm ở cách tiếp cận tích hợp — từ khám phá mô hình và thử nghiệm trên Playground đến phát triển agent chuyên sâu với Prompt Builder, khả năng đánh giá toàn diện và tích hợp mượt mà với công cụ MCP. Đối với các nhà phát triển Edge AI, điều này có nghĩa là có thể tạo mẫu nhanh và kiểm thử các agent AI trước khi triển khai edge, với khả năng lặp nhanh và tối ưu cho môi trường giới hạn tài nguyên.
 

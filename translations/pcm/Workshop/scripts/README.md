@@ -1,40 +1,40 @@
 # Workshop Scripts
 
-Dis folder get automation and support scripts wey dem dey use to keep quality and consistency for Workshop materials.
+Dis directory get automation and support scripts wey dem dey use to maintain quality and consistency for all the Workshop materials.
 
-## Contents
+## Wetin Dey Inside
 
-| File | Purpose |
+| File | Wetin E Dey Do |
 |------|---------|
-| `lint_markdown_cli.py` | E dey check markdown code fences to block old Foundry Local CLI command patterns wey no dey use again. |
-| `export_benchmark_markdown.py` | E dey run multi-model latency benchmark and e go create Markdown + JSON reports. |
+| `lint_markdown_cli.py` | E check Markdown code fences to block old Foundry Local CLI command patterns wey dem don stop to use. |
+| `export_benchmark_markdown.py` | E run latency benchmark for plenty models, then produce Markdown + JSON reports. |
 
 ## 1. Markdown CLI Pattern Linter
 
-`lint_markdown_cli.py` dey scan all `.md` files wey no be translation for Foundry Local CLI patterns wey no dey allowed **inside fenced code blocks** (``` ... ```). You fit still mention old commands for normal text for historical reasons.
+`lint_markdown_cli.py` e dey scan all files wey no be translation `.md` for Foundry Local CLI patterns wey no dey allowed **inside code blocks wey fence cover** (``` ... ```). Informational prose still fit mention old commands wey dem don stop to use, to explain history.
 
-### Deprecated Patterns (Blocked Inside Code Fences)
+### Old Patterns (Wey Dem Dey Block Inside Code Fences)
 
-Dis linter dey block old CLI patterns. Make you use the new ones instead.
+The linter dey block old CLI patterns. Use modern alternatives instead.
 
-### Required Replacements
-| Deprecated | Use Instead |
+### Wetin You Must Replace Am With
+| Old | Use Dis One Instead |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
 | `foundry model stats` | Benchmark script + system tools (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Exit Codes
 | Code | Meaning |
 |------|---------|
-| 0 | No bad patterns dey |
-| 1 | One or more bad patterns dey |
+| 0 | No problem dey |
+| 1 | Dem find one or more old patterns |
 
-### Running Locally
-From di repository root (na di best way):
+### How to Run Am for Your Computer
+From the repository root (na wetin dem recommend):
 
 Windows (PowerShell):
 ```powershell
@@ -51,46 +51,46 @@ python Workshop/scripts/lint_markdown_cli.py --verbose
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Dis one go block commits wey dey add old patterns.
+Dis one go block commits wey add old patterns.
 
 ### CI Integration
-GitHub Action workflow (`.github/workflows/markdown-cli-lint.yml`) dey run di linter anytime person push or make pull request to `main` and `Reactor` branches. If e fail, you must fix am before you go fit merge.
+A GitHub Action workflow (`.github/workflows/markdown-cli-lint.yml`) dey run the linter every time person push or open pull request to `main` and `Reactor` branches. You must fix any job wey fail before you merge.
 
-### Adding New Deprecated Patterns
+### How to Add New Old Patterns
 1. Open `lint_markdown_cli.py`.
-2. Add tuple `(regex, suggestion)` to di `DEPRECATED` list. Use raw string and add `\b` word boundaries if e dey necessary.
-3. Run di linter for your computer to make sure e dey detect am.
-4. Commit and push; CI go enforce di new rule.
+2. Add one tuple `(regex, suggestion)` to the `DEPRECATED` list. Use raw string and include `\b` word boundaries where e make sense.
+3. Run the linter for your computer to confirm say e detect am.
+4. Commit and push; CI go enforce the new rule.
 
-Example addition:
+Example of wetin to add:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Allowing Explanatory Mentions
-Because na only fenced code blocks dem dey check, you fit talk about old commands for normal text. If you *must* show dem inside fence for comparison, use fenced block wey no get triple backticks (e.g., indent or quote) or rewrite am to pseudo form.
+### How to Allow Explanatory Mentions
+Because enforcement only dey happen for code blocks wey fence cover, you fit safely describe old commands for normal text. If you *must* show dem inside code fence to compare, add code block wey get fence **without** triple backticks (for example, indent or quote am) or rewrite am as pseudo form.
 
-### Skipping Specific Files (Advanced)
-If e dey necessary, put old examples for separate file outside di repo or change di extension while you dey draft. Files wey dem translate go skip automatically (paths wey get `translations`).
+### How to Skip Specific Files (Advanced)
+If e necessary, put old examples inside separate file wey dey outside the repo, or change the extension while you dey draft. Dem automatically skip translated copies wey (paths contain `translations`).
 
-### Troubleshooting
-| Issue | Cause | Resolution |
+### How to Fix Problems
+| Problem | Cause | Solution |
 |-------|-------|-----------|
-| Linter dey flag line wey you update | Regex too broad | Make di pattern more specific with extra word boundary (`\b`) or anchors |
-| CI dey fail but e dey pass for your computer | Different Python version or uncommitted changes | Run am again for your computer, make sure your working tree clean, check di workflow Python version (3.11) |
-| You need bypass am for now | Emergency hotfix | Fix am immediately after; you fit use temporary branch and follow-up PR (no add bypass switches) |
+| Linter mark one line wey you update | Regex too broad | Make the pattern narrower with extra word boundary (`\b`) or anchors |
+| CI fail but local run pass | Different Python version or changes wey you never commit | Run am again locally, make sure say working tree clean, check Python version for the workflow (3.11) |
+| Need to bypass am for small time | Emergency hotfix | Apply the fix immediately after; think about using temporary branch and follow-up PR (avoid adding bypass switches) |
 
-### Rationale
-To keep di documentation aligned with di *current* stable CLI surface, e go help avoid wahala for workshop, learners no go confuse, and e go centralize performance measurement through Python scripts wey dem dey maintain instead of CLI subcommands wey dey change anyhow.
+### Why We Do Am
+Keeping documentation in line with *the current* stable CLI surface dey prevent workshop wahala, stop learners from getting confused, and put performance measurement for one place through Python scripts wey dem dey maintain instead of CLI subcommands wey dey change anyhow.
 
 ---
-Dem dey maintain dis one as part of di workshop quality toolchain. If you wan add new features (e.g., auto-fixing suggestions or HTML report generation), open issue or submit PR.
+Dem dey maintain am as part of the workshop quality toolchain. To suggest improvements (for example, suggestions to fix things automatically or HTML report generation), open an issue or submit a PR.
 
 ## 2. Sample Validation Script
 
-`validate_samples.py` dey check all Python sample files for syntax, imports, and best practices compliance.
+`validate_samples.py` e dey check all Python sample files for syntax, imports, and whether dem follow best practices.
 
-### Usage
+### How to Use Am
 ```bash
 # Validate all samples
 python scripts/validate_samples.py
@@ -105,13 +105,13 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Wetin e dey check
-- ✅ Python syntax dey correct
-- ✅ Required imports dey
-- ✅ Error handling dey (verbose mode)
-- ✅ Type hints dey (verbose mode)
-- ✅ Function docstrings dey (verbose mode)
-- ✅ SDK reference links dey (verbose mode)
+### Wetin E Dey Check
+- ✅ Python syntax dey valid
+- ✅ Required imports dey present
+- ✅ Error handling dey implemented (verbose mode)
+- ✅ Dem dey use type hints (verbose mode)
+- ✅ Function docstrings dey present (verbose mode)
+- ✅ SDK reference links dey present (verbose mode)
 
 ### Environment Variables
 - `SKIP_IMPORT_CHECK=1` - Skip import validation
@@ -123,9 +123,9 @@ python scripts/validate_samples.py --summary
 
 ## 3. Sample Test Runner
 
-`test_samples.py` dey run smoke tests for all samples to make sure dem dey work without errors.
+`test_samples.py` e dey run smoke tests for all samples to make sure say dem fit run without errors.
 
-### Usage
+### How to Use Am
 ```bash
 # Test all samples
 python scripts/test_samples.py
@@ -140,25 +140,25 @@ python scripts/test_samples.py --quick
 python scripts/test_samples.py --verbose
 ```
 
-### Prerequisites
-- Foundry Local service dey run: `foundry service start`
-- Models dey loaded: `foundry model run phi-4-mini`
-- Dependencies dey installed: `pip install -r requirements.txt`
+### Wetin You Need First
+- Foundry Local service dey run: `foundry server start`
+- Models don load: `foundry run phi-4-mini`
+- Dependencies don install: `pip install -r requirements.txt`
 
-### Wetin e dey test
+### Wetin E Dey Test
 - ✅ Sample fit run without runtime errors
-- ✅ Required output dey show
-- ✅ Proper error handling dey if e fail
-- ✅ Performance (execution time)
+- ✅ E dey generate the output wey dem need
+- ✅ E dey handle errors well when e fail
+- ✅ Performance (time wey e take to run)
 
 ### Environment Variables
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model wey dem go use for testing
-- `TEST_TIMEOUT=30` - Timeout per sample in seconds
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model wey you wan use for testing
+- `TEST_TIMEOUT=30` - Timeout for each sample, for seconds
 
-### Expected Failures
-Some tests fit fail if optional dependencies no dey installed (e.g., `ragas`, `sentence-transformers`). Install dem with:
+### Failures Wey You Fit Expect
+Some tests fit fail if dem never install optional dependencies (for example, `ragas`, `sentence-transformers`). Install am with:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Exit Codes
@@ -169,39 +169,39 @@ pip install sentence-transformers ragas datasets
 
 Script: `export_benchmark_markdown.py`
 
-E dey create reproducible performance table for di models.
+E dey generate performance table wey people fit reproduce for a set of models.
 
-### Usage
+### How to Use Am
 ```powershell
 python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-### Outputs
+### Wetin E Dey Output
 | File | Description |
 |------|-------------|
 | `benchmark_report.md` | Markdown table (avg, p95, tokens/sec, optional first token) |
-| `benchmark_report.json` | Raw metrics array for diffing & history |
+| `benchmark_report.json` | Raw metrics array for diffing and history |
 
 ### Options
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--models` | Comma-separated model aliases | (required) |
-| `--prompt` | Prompt wey dem go use each round | (required) |
-| `--rounds` | Rounds per model | 3 |
+| `--models` | Model aliases wey comma separate | (na compulsory) |
+| `--prompt` | Prompt wey e use each round | (na compulsory) |
+| `--rounds` | Rounds for each model | 3 |
 | `--output` | Markdown output file | `benchmark_report.md` |
 | `--json` | JSON output file | `benchmark_report.json` |
 | `--fail-on-empty` | Non-zero exit if all benchmarks fail | off |
 
-Environment variable `BENCH_STREAM=1` go add first token latency measurement.
+Environment variable `BENCH_STREAM=1` e dey add first token latency measurement.
 
 ### Notes
-- E dey reuse `workshop_utils` to make sure model bootstrap & caching dey consistent.
-- If you run am from different working directory, script go try locate `workshop_utils` with path fallbacks.
-- For GPU comparison: run am once, enable acceleration via CLI config, run am again and compare di JSON.
+- E reuse `workshop_utils` so model bootstrap and caching go consistent.
+- If you run am from another working directory, script go try path fallbacks to find `workshop_utils`.
+- For GPU comparison: run am once, turn on acceleration through CLI config, run am again, then diff the JSON.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important informate, e better make professional human transleto do am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

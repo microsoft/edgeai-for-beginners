@@ -1,17 +1,21 @@
 # Vítejte v Chainlit! 🚀🤖
 
-Ahoj, vývojáři! 👋 Jsme nadšeni, že jste s námi. Chainlit je výkonný nástroj navržený tak, aby vám pomohl prototypovat, ladit a sdílet aplikace postavené na LLMs.
+Ahoj, vývojáři! 👋 Těší nás, že jste tady. Chainlit je výkonný nástroj, který vám pomůže vytvářet prototypy, ladit a sdílet aplikace založené na LLM.
 
 ## Užitečné odkazy 🔗
 
-- **Dokumentace:** Začněte s naší podrobnou [dokumentací Chainlit](https://docs.chainlit.io) 📚
-- **Komunita na Discordu:** Připojte se k naší přátelské [komunitě na Discordu Chainlit](https://discord.gg/k73SQ3FyUh), kde můžete klást otázky, sdílet své projekty a spojit se s dalšími vývojáři! 💬
+- **Dokumentace:** Začněte s naší obsáhlou [dokumentací Chainlit](https://docs.chainlit.io) 📚
+- **Komunita na Discordu:** Připojte se k naší přátelské [komunitě Chainlit na Discordu](https://discord.gg/k73SQ3FyUh) a ptejte se, sdílejte své projekty a seznamujte se s ostatními vývojáři! 💬
 
-Nemůžeme se dočkat, až uvidíme, co vytvoříte s Chainlit! Přejeme vám příjemné programování! 💻😊
+Už se těšíme, co pomocí Chainlit vytvoříte! Hodně štěstí při programování! 💻😊
 
 ## Úvodní obrazovka
 
-Chcete-li upravit úvodní obrazovku, upravte soubor `chainlit.md` v kořenovém adresáři vašeho projektu. Pokud úvodní obrazovku nechcete, stačí tento soubor ponechat prázdný.
+Chcete-li upravit úvodní obrazovku, upravte `chainlit.md` soubor v kořeni projektu. Pokud úvodní obrazovku nechcete, nechte tento soubor prázdný.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

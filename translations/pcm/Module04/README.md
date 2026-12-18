@@ -1,27 +1,27 @@
-# Chapter 04 : Model Format Conversion and Quantization - Chapter Overview
+# Chapter 04: Model Format Conversion and Quantization - Chapter Overview
 
-Di way wey EdgeAI don dey grow don make model format conversion and quantization become important technology wey go help deploy advanced machine learning for devices wey no get plenty resources. Dis chapter go give full guide on how to sabi, implement, and optimize models for edge deployment.
+As EdgeAI don show face, model format conversion and quantization don become important technologies to deploy strong machine learning abilities for devices wey get limited resources. This complete chapter na guide wey go help you understand, implement, and optimize models for edge deployment situations.
 
 ## 📚 Chapter Structure and Learning Path
 
-Dis chapter get seven sections wey dey follow each other step by step, so you go fit understand model optimization for edge computing well well:
+This chapter get seven sections wey dey follow one another, and each one build on top the one before am to help you understand model optimization for edge computing well:
 
 ---
 
 ## [Section 1: Model Format Conversion and Quantization Foundations](./01.Introduce.md)
 
 ### 🎯 Overview
-Dis section na di base wey go explain di theory behind model optimization for edge computing. E go cover quantization levels from 1-bit to 8-bit precision and di main strategies for format conversion.
+This basic section set the theory wey dey behind model optimization for edge computing environments. E cover quantization levels from 1-bit to 8-bit precision and important format conversion strategies.
 
-**Key Topics:**
+**Important Topics:**
 - Precision classification framework (ultra-low, low, medium precision)
-- GGUF and ONNX format advantages and how dem dey use am
-- Benefits of quantization for better efficiency and deployment flexibility
+- Benefits and use cases of GGUF and ONNX formats
+- Benefits of quantization for work efficiency and deployment flexibility
 - Performance benchmarks and memory footprint comparisons
 
-**Learning Outcomes:**
-- Sabi di boundaries and classifications for quantization
-- Know di correct format conversion techniques
+**Wetín You Go Learn:**
+- Understand quantization levels and classifications
+- Identify the correct format conversion techniques
 - Learn advanced optimization strategies for edge deployment
 
 ---
@@ -29,148 +29,152 @@ Dis section na di base wey go explain di theory behind model optimization for ed
 ## [Section 2: Llama.cpp Implementation Guide](./02.Llamacpp.md)
 
 ### 🎯 Overview
-Dis na full tutorial wey go show how to use Llama.cpp, one strong C++ framework wey dey make Large Language Model inference easy with small setup for different hardware.
+Complete tutorial on how to implement Llama.cpp, a powerful C++ framework wey make Large Language Model inference work well with small setup across different hardware configurations.
 
-**Key Topics:**
-- How to install for Windows, macOS, and Linux
-- GGUF format conversion and different quantization levels (Q2_K to Q8_0)
+**Important Topics:**
+- How to install am for Windows, macOS, and Linux platforms
+- GGUF format conversion and different quantization levels (Q2_K go reach Q8_0)
 - Hardware acceleration with CUDA, Metal, OpenCL, and Vulkan
-- Python integration and production deployment strategies
+- Python integration and strategies for production deployment
 
-**Learning Outcomes:**
-- Sabi how to install and build from source for different platforms
+**Wetín You Go Learn:**
+- Get good at installation across platforms and building from source
 - Implement model quantization and optimization techniques
-- Deploy models in server mode with REST API integration
+- Deploy models for server mode with REST API integration
 
 ---
 
 ## [Section 3: Microsoft Olive Optimization Suite](./03.MicrosoftOlive.md)
 
 ### 🎯 Overview
-Dis section go talk about Microsoft Olive, one toolkit wey sabi optimize models for different hardware platforms, e get over 40 built-in optimization components.
+Learn about Microsoft Olive, a hardware-aware model optimization toolkit wey get more than 40 built-in optimization components, and wey dem design for enterprise-level model deployment across different hardware platforms.
 
-**Key Topics:**
-- Auto-optimization features with dynamic and static quantization
+**Important Topics:**
+- Automatic optimization features with dynamic and static quantization
 - Hardware-aware intelligence for CPU, GPU, and NPU deployment
-- Popular model support (Llama, Phi, Qwen, Gemma) wey dey work straight
+- Popular models wey e support (Llama, Phi, Qwen, Gemma) wey ready to use
 - Enterprise integration with Azure ML and production workflows
 
-**Learning Outcomes:**
-- Use automated optimization for different model architectures
-- Implement deployment strategies for different platforms
-- Build enterprise-ready optimization pipelines
+**Wetín You Go Learn:**
+- Use automatic optimization for different model architectures
+- Implement deployment strategies wey work across platforms
+- Set up optimization pipelines wey ready for enterprise use
 
 ---
 
 ## [Section 4: OpenVINO Toolkit Optimization Suite](./04.openvino.md)
 
 ### 🎯 Overview
-Dis section go explain Intel's OpenVINO toolkit, one open-source platform wey dey help deploy AI solutions for cloud, on-premises, and edge environments with advanced Neural Network Compression Framework (NNCF).
+Complete look at Intel's OpenVINO toolkit, an open-source platform for deploying AI solutions wey perform well across cloud, on-premises, and edge environments, with advanced Neural Network Compression Framework (NNCF) features.
 
-**Key Topics:**
-- Deployment for different platforms with hardware acceleration (CPU, GPU, VPU, AI accelerators)
-- Neural Network Compression Framework (NNCF) for quantization and pruning
-- OpenVINO GenAI for optimizing and deploying large language models
-- Enterprise-grade model server capabilities and scalable deployment strategies
+**Important Topics:**
+- Deployment across platforms with hardware acceleration (CPU, GPU, VPU, AI accelerators)
+- Neural Network Compression Framework (NNCF) for advanced quantization and pruning
+- OpenVINO GenAI for large language model optimization and deployment
+- Model server features wey meet enterprise standards and strategies for deployment wey fit scale
 
-**Learning Outcomes:**
-- Sabi OpenVINO model conversion and optimization workflows
-- Use advanced quantization techniques with NNCF
-- Deploy optimized models for different hardware platforms with Model Server
+**Wetín You Go Learn:**
+- Get good at OpenVINO model conversion and optimization workflows
+- Implement advanced quantization techniques with NNCF
+- Deploy optimized models across different hardware platforms with Model Server
 
 ---
 
 ## [Section 5: Apple MLX Framework Deep Dive](./05.AppleMLX.md)
 
 ### 🎯 Overview
-Dis section go explain Apple MLX, one framework wey dey make machine learning efficient for Apple Silicon, especially for Large Language Models and local deployment.
+Full explanation of Apple MLX, a new framework wey dem design specially for efficient machine learning on Apple Silicon, with focus on Large Language Model abilities and local deployment.
 
-**Key Topics:**
-- Unified memory architecture advantages and Metal Performance Shaders
+**Important Topics:**
+- Benefits of unified memory architecture and Metal Performance Shaders
 - Support for LLaMA, Mistral, Phi-3, Qwen, and Code Llama models
-- LoRA fine-tuning for model customization
+- LoRA fine-tuning for model customization wey no waste resources
 - Hugging Face integration and quantization support (4-bit and 8-bit)
 
-**Learning Outcomes:**
-- Optimize Apple Silicon for LLM deployment
+**Wetín You Go Learn:**
+- Get good at Apple Silicon optimization for LLM deployment
 - Implement fine-tuning and model customization techniques
-- Build enterprise AI applications with better privacy features
+- Build enterprise AI applications with stronger privacy features
 
 ---
 
 ## [Section 6: Edge AI Development Workflow Synthesis](./06.workflow-synthesis.md)
 
 ### 🎯 Overview
-Dis section go join all di optimization frameworks together into workflows, decision matrices, and best practices for Edge AI deployment for mobile, desktop, and cloud environments.
+Complete combination of all optimization frameworks into workflows wey work together, decision matrices, and best practices for Edge AI deployment wey ready for production across different platforms and use cases, including mobile, desktop, and cloud environments.
 
-**Key Topics:**
-- Unified workflow architecture wey join multiple optimization frameworks
-- Framework selection decision trees and performance trade-off analysis
-- Validation for production readiness and deployment strategies
-- Future-proofing strategies for new hardware and model architectures
+**Important Topics:**
+- Unified workflow architecture wey connect different optimization frameworks
+- Decision trees to choose framework and analysis of performance trade-offs
+- Check say e ready for production and use complete deployment strategies
+- Strategies to prepare for new hardware and model architectures wey go come later
 
-**Learning Outcomes:**
-- Sabi how to choose frameworks based on requirements and constraints
-- Implement production-grade Edge AI pipelines with monitoring
-- Design workflows wey go fit adapt to new technologies and requirements
+**Wetín You Go Learn:**
+- Get good at choosing framework in an organized way based on requirements and limits
+- Implement Edge AI pipelines wey ready for production, with complete monitoring
+- Design workflows wey fit change as new technologies and requirements dey come
 
 ---
 
 ## [Section 7: Qualcomm QNN Optimization Suite](./07.QualcommQNN.md)
 
 ### 🎯 Overview
-Dis section go explain Qualcomm QNN (Qualcomm Neural Network), one AI inference framework wey dey use Qualcomm's heterogeneous computing architecture like Hexagon NPU, Adreno GPU, and Kryo CPU for better performance and energy efficiency.
+Complete look at Qualcomm QNN (Qualcomm Neural Network), one AI inference framework wey dey use Qualcomm's different computing architecture, including Hexagon NPU, Adreno GPU, and Kryo CPU, to get the best performance and save energy for mobile and edge devices.
 
-**Key Topics:**
-- Heterogeneous computing with access to NPU, GPU, and CPU
-- Hardware-aware optimization for Snapdragon platforms with workload distribution
+**Important Topics:**
+- Different types of computing with one way to access NPU, GPU, and CPU
+- Hardware-aware optimization for Snapdragon platforms, with smart distribution of workloads
 - Advanced quantization techniques (INT8, INT16, mixed-precision) for mobile deployment
-- Power-efficient inference for battery-powered devices and real-time applications
+- Inference wey save power, optimized for battery-powered devices and real-time applications
 
-**Learning Outcomes:**
-- Use Qualcomm hardware acceleration for mobile AI deployment
-- Implement power-efficient optimization strategies for edge computing
-- Deploy production-ready models for Qualcomm's ecosystem with better performance
+**Wetín You Go Learn:**
+- Get good at Qualcomm hardware acceleration for mobile AI deployment
+- Implement strategies to save power for edge computing
+- Deploy models wey ready for production across Qualcomm's ecosystem and get the best performance
 
 ---
 
-## 🎯 Chapter Learning Outcomes
+## 🎯 Wetín You Go Learn for This Chapter
 
-When you finish dis chapter, you go get:
+When you finish this complete chapter, you go get:
 
 ### **Technical Mastery**
-- Deep understanding of quantization boundaries and how to use am
-- Hands-on experience with different optimization frameworks
-- Skills to deploy models for edge computing environments
+- Deep understanding of quantization levels and how to use dem for real situations
+- Practical experience with different optimization frameworks
+- Skills to deploy for production in edge computing environments
 
 ### **Strategic Understanding**
-- Sabi how to choose hardware-aware optimization
-- Make better decisions on performance trade-offs
-- Build enterprise-ready deployment and monitoring strategies
+- Ability to choose optimization based on hardware
+- Make informed decisions about performance trade-offs
+- Deployment and monitoring strategies wey ready for enterprise use
 
 ### **Performance Benchmarks**
 
 | Framework | Quantization | Memory Usage | Speed Improvement | Use Case |
 |-----------|-------------|--------------|-------------------|----------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Cross-platform deployment |
+| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Deployment across platforms |
 | Olive | INT4 | 60-75% reduction | 2-6x | Enterprise workflows |
 | OpenVINO | INT8/INT4 | 50-75% reduction | 2-5x | Intel hardware optimization |
 | QNN | INT8/INT4 | 50-80% reduction | 5-15x | Qualcomm mobile/edge |
 | MLX | 4-bit | ~4GB | 2-4x | Apple Silicon optimization |
 
-## 🚀 Next Steps and Advanced Applications
+## 🚀 Wetín to Do Next and Advanced Applications
 
-Dis chapter go give you di foundation for:
-- Custom model development for specific domains
-- Research for edge AI optimization
-- Commercial AI application development
-- Large-scale enterprise edge AI deployments
+- [Optional lab: Run quantized language models on the NXP FRDM-i.MX95](./examples/frdm-imx95/README.md)
+  Run a quantized GGUF model on the ARM64 CPU with llama.cpp and try one
+  separate ONNX benchmark with the CPU and Neutron provider settings.
 
-Di knowledge wey dey dis seven sections go give you di tools wey you need to handle di fast-changing world of edge AI model optimization and deployment.
+This chapter give you the complete foundation to do:
+- Develop custom models for specific areas
+- Do research on edge AI optimization
+- Develop commercial AI applications
+- Deploy edge AI for large enterprise projects
+
+The knowledge from these seven sections give you a complete set of tools to work with the fast-changing world of edge AI model optimization and deployment.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg make you sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important informate, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

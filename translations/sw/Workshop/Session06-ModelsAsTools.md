@@ -1,30 +1,30 @@
-# Kipindi cha 6: Foundry Local – Miundo kama Zana
+# Kikao cha 6: Foundry Local – Miundo kama Zana
 
 ## Muhtasari
 
-Tumia miundo kama zana zinazoweza kuunganishwa ndani ya safu ya uendeshaji ya AI ya ndani. Kipindi hiki kinaonyesha jinsi ya kuunganisha miito mingi ya SLM/LLM maalum, kuelekeza majukumu kwa kuchagua, na kufichua uso wa SDK uliounganishwa kwa programu. Utajenga router nyepesi ya modeli + mpangaji wa majukumu, kuunganisha kwenye script ya programu, na kuelezea njia ya kupanua hadi Azure AI Foundry kwa mzigo wa kazi wa uzalishaji.
+Chukulia miundo kama zana zinazoweza kuunganishwa ndani ya tabaka la uendeshaji la AI la ndani. Kikao hiki kinaonyesha jinsi ya kuunganisha SLM nyingi maalumu/na miito ya LLM, kuelekeza kazi kwa kuchagua, na kuweka uso wa SDK uliounganishwa wazi kwa programu. Utaunda kipanga njia chepesi cha modeli + mpangaji wa kazi, kukiunganisha kwenye hati ya programu, na kueleza njia ya kuongeza hadi Azure AI Foundry kwa mizigo ya kazi ya uzalishaji.
 
 ## Malengo ya Kujifunza
 
-- **Fikiria** miundo kama zana za atomiki zenye uwezo ulioelezwa
-- **Elekeza** maombi kulingana na nia / alama za heuristiki
-- **Unganisha** matokeo katika majukumu ya hatua nyingi (gawanya → suluhisha → rekebisha)
-- **Unganisha** API ya mteja iliyounganishwa kwa programu za chini
-- **Panua** muundo hadi wingu (mkataba sawa unaoendana na OpenAI)
+- **Dhana** miundo kama zana za msingi zenye uwezo uliotangazwa
+- **Elekeza** maombi kulingana na nia / ukadiriaji wa kihisia
+- **Unganisha** matokeo katika kazi za hatua nyingi (gawanya → tekeleza → boresha)
+- **Unganisha** API ya mteja iliyounganishwa kwa programu zinazotumia huduma hizi
+- **Panua** muundo hadi kwenye wingu (mkataba uleule unaoendana na OpenAI)
 
 ## Mahitaji ya Awali
 
-- Vipindi 1–5 vimekamilika
-- Miundo mingi ya ndani imehifadhiwa (mfano, `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Vikao vya 1–5 vimekamilika
+- Miundo mingi ya ndani imehifadhiwa kwenye akiba (kwa mfano, `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Kipande cha Mazingira ya Msalaba Jukwaa
+### Kipande cha Mazingira cha Majukwaa Mbalimbali
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,18 +32,17 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Huduma ya ufikiaji wa mbali/VM kutoka macOS:
+ya mbali/ufikiaji wa huduma ya VM kutoka macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Mtiririko wa Onyesho (dakika 30)
 
-## Mtiririko wa Demo (Dakika 30)
-
-### 1. Tamko la Uwezo wa Zana (Dakika 5)
+### 1. Kutangaza Uwezo wa Zana (dakika 5)
 
 Unda `samples/06-tools/models_catalog.py`:
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Kugundua Nia & Uelekezaji (Dakika 8)
+### 2. Utambuzi wa Nia na Uelekezaji (dakika 8)
 
 Unda `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Kuunganisha Majukumu ya Hatua Nyingi (Dakika 7)
+### 3. Kuunganisha Kazi za Hatua Nyingi (dakika 7)
 
 Unda `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Unda `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Mradi wa Kuanza: Badilisha `06-models-as-tools` (Dakika 5)
+### 4. Mradi wa Kuanzia: Rekebisha `06-models-as-tools` (dakika 5)
 
 Maboresho:
-- Ongeza msaada wa tokeni za kutiririsha (sasisho la UI la maendeleo)
-- Ongeza alama za kujiamini: kufanana kwa leksika au rubriki ya maelezo
-- Hamisha JSON ya ufuatiliaji (nia → modeli → ucheleweshaji → matumizi ya tokeni)
-- Tekeleza matumizi ya cache kwa hatua ndogo zinazojirudia
+- Ongeza uwezo wa kutiririsha tokeni (sasisho la UI hatua kwa hatua)
+- Ongeza ukadiriaji wa uaminifu: ulinganifu wa maneno au vigezo vya prompt
+- Hamisha JSON ya ufuatiliaji (nia → modeli → muda wa kusubiri → matumizi ya tokeni)
+- Tekeleza matumizi tena ya akiba kwa hatua ndogo zinazojirudia
 
-### 5. Njia ya Kupanua hadi Azure (Dakika 5)
+### 5. Njia ya Kupanua hadi Azure (dakika 5)
 
-| Safu | Local (Foundry) | Cloud (Azure AI Foundry) | Mkakati wa Mpito |
-|------|-----------------|--------------------------|------------------|
-| Uelekezaji | Heuristiki Python | Huduma ndogo ya kudumu | Fanya kontena & peleka API |
-| Miundo | SLMs imehifadhiwa | Utekelezaji unaosimamiwa | Panga majina ya ndani kwa vitambulisho vya utekelezaji |
-| Ufuatiliaji | Takwimu za CLI/mwongozo | Kumbukumbu kuu & vipimo | Ongeza matukio ya ufuatiliaji yaliyopangwa |
-| Usalama | Mwenyeji wa ndani pekee | Uthibitisho wa Azure / mtandao | Tumia hifadhi ya funguo kwa siri |
-| Gharama | Rasilimali ya kifaa | Malipo ya matumizi | Ongeza vizuizi vya bajeti |
+| Tabaka | Ya ndani (Foundry) | Wingu (Azure AI Foundry) | Mkakati wa Uhamishaji |
+|-------|-----------------|--------------------------|---------------------|
+| Uelekezaji | Python ya kihisia | Huduma ndogo endelevu | Weka API kwenye kontena na uitumie |
+| Miundo | SLM zilizohifadhiwa kwenye akiba | Matumizi yaliyosimamiwa | Linganisha majina ya ndani na vitambulisho vya matumizi |
+| Uwezo wa Kuangalia | Takwimu za CLI/ya mkono | Uwekaji wa kumbukumbu na vipimo vya kati | Ongeza matukio ya ufuatiliaji yenye muundo |
+| Usalama | Mwenyeji wa ndani pekee | Uthibitishaji wa Azure / mitandao | Tumia hifadhi ya funguo kwa siri |
+| Gharama | Rasilimali za kifaa | Malipo kulingana na matumizi | Ongeza vidhibiti vya bajeti |
 
 ## Orodha ya Ukaguzi wa Uthibitishaji
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Tegemea uteuzi wa modeli kulingana na nia na matokeo ya mwisho yaliyorekebishwa.
+Tarajia uteuzi wa modeli unaotegemea nia na matokeo ya mwisho yaliyoboreshwa.
 
 ## Utatuzi wa Matatizo
 
 | Tatizo | Sababu | Suluhisho |
-|--------|--------|----------|
-| Majukumu yote yanaelekezwa kwa modeli moja | Sheria dhaifu | Boresha seti ya regex ya INTENT_RULES |
-| Njia ya kazi inashindwa katikati ya hatua | Hakuna modeli iliyopakiwa | Endesha `foundry model run <model>` |
-| Ushirikiano wa matokeo mdogo | Hakuna awamu ya kurekebisha | Ongeza hatua ya muhtasari/kuthibitisha |
+|---------|-------|-----|
+| Kazi zote zimeelekezwa kwa modeli ileile | Kanuni dhaifu | Boresha INTENT_RULES seti ya regex |
+| Mchakato unashindwa katikati ya hatua | Modeli haijapakiwa | Tekeleza `foundry run <model>` |
+| Mshikamano hafifu wa matokeo | Hakuna awamu ya uboreshaji | Ongeza ufupishaji/hatua ya uthibitishaji |
 
 ## Marejeleo
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry Docs: https://learn.microsoft.com/azure/ai-foundry
-- Mifumo ya Ubora wa Maelezo: Tazama Kipindi cha 2
+- SDK ya Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- Nyaraka za Azure AI Foundry: https://learn.microsoft.com/azure/ai-foundry
+- Miundo ya Ubora wa Prompt: Tazama Kikao cha 2
 
 ---
 
-**Muda wa Kipindi**: Dakika 30  
+**Muda wa Kikao**: dakika 30  
 **Ugumu**: Mtaalamu
 
-## Mfano wa Hali & Ulinganisho wa Warsha
+## Mfano wa Hali na Ulinganifu wa Warsha
 
-| Script za Warsha / Notebooks | Hali | Lengo | Chanzo cha Dataset / Katalogi |
-|------------------------------|------|-------|-------------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Msaidizi wa msanidi programu anayeshughulikia maelezo ya nia mchanganyiko (rekebisha, muhtasari, weka daraja) | Nia ya heuristiki → uelekezaji wa alias ya modeli na matumizi ya tokeni | `CATALOG` ya ndani + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Mipango ya hatua nyingi & marekebisho kwa kazi ngumu ya msaada wa usimbaji | Gawanya → utekelezaji maalum → hatua ya muhtasari wa kurekebisha | `CATALOG` ile ile; hatua zinatokana na matokeo ya mpango |
+| Hati za Warsha / Daftari za Msimbo | Mfano wa Hali | Lengo | Seti ya Data / Chanzo cha Katalogi |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Msaidizi wa msanidi anayeshughulikia prompt zenye nia mchanganyiko (rekebisha msimbo, fupisha, ainisha) | Uelekezaji wa nia ya kihisia → lakabu ya modeli kwa kutumia tokeni | Ndani ya mstari `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Upangaji na uboreshaji wa hatua nyingi kwa kazi changamano ya usaidizi wa uandishi wa msimbo | Gawanya → utekelezaji maalumu → hatua ya uboreshaji kwa ufupishaji | Sawa `CATALOG`; hatua zinazotokana na matokeo ya mpango |
 
-### Maelezo ya Hali
-Zana ya uzalishaji wa uhandisi inapokea majukumu mchanganyiko: rekebisha msimbo, fupisha maelezo ya usanifu, weka daraja maoni. Ili kupunguza ucheleweshaji & matumizi ya rasilimali, modeli ndogo ya jumla inapanga na kufupisha, modeli maalum ya msimbo inashughulikia marekebisho, na modeli nyepesi inayoweza kuainisha inaweka daraja maoni. Script ya njia inaonyesha kuunganisha + kurekebisha; script ya router inatenga uelekezaji wa nia moja.
+### Simulizi la Mfano wa Hali
+Zana ya kuongeza tija ya uhandisi hupokea kazi za aina mbalimbali: kurekebisha msimbo, kufupisha maelezo ya usanifu, na kuainisha maoni. Ili kupunguza muda wa kusubiri na matumizi ya rasilimali, modeli ndogo ya jumla hupanga na kufupisha, modeli iliyobobea kwenye msimbo hushughulikia urekebishaji, na modeli nyepesi yenye uwezo wa kuainisha huweka lebo kwenye maoni. Hati ya mchakato inaonyesha kuunganisha hatua pamoja na uboreshaji; hati ya kipanga njia hutenga uelekezaji unaobadilika wa prompt moja.
 
 ### Muhtasari wa Katalogi
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Mfano wa Maelezo ya Mtihani
+### Prompt za Jaribio za Mfano
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Ugani wa Ufuatiliaji (Hiari)
-Ongeza mistari ya JSON ya ufuatiliaji kwa kila hatua kwa `models_pipeline.py`:
+### Upanuzi wa Ufuatiliaji (Hiari)
+Ongeza mistari ya JSON ya ufuatiliaji kwa kila hatua kwa ajili ya `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,24 +265,23 @@ trace.append({
 })
 ```
 
-
-### Heuristiki ya Kupandisha (Wazo)
-Ikiwa mpango una maneno muhimu kama "boresha", "usalama", au urefu wa hatua > herufi 280 → pandisha hadi modeli kubwa (mfano, `gpt-oss-20b`) kwa hatua hiyo pekee.
+### Heuristiki ya Kupandisha Kiwango (Wazo)
+Ikiwa mpango una maneno muhimu kama "optimize", "security", au urefu wa hatua > herufi 280 → elekeza kwa modeli kubwa zaidi (kwa mfano, `gpt-oss-20b`) kwa hatua hiyo pekee.
 
 ### Maboresho ya Hiari
 
-| Eneo | Uboreshaji | Thamani | Kidokezo |
-|------|------------|---------|----------|
-| Kuhifadhi | Tumia meneja + vitu vya mteja | Ucheleweshaji mdogo, mzigo mdogo | Tumia `workshop_utils.get_client` |
-| Vipimo vya Matumizi | Kamatia tokeni & ucheleweshaji wa kila hatua | Uboreshaji wa wasifu | Pima kila mwito uliotumwa; hifadhi kwenye orodha ya ufuatiliaji |
-| Uelekezaji wa Adaptive | Uelewa wa kujiamini / gharama | Usawa bora wa ubora-gharama | Ongeza alama: ikiwa maelezo > herufi N au regex inalingana na uwanja → pandisha hadi modeli kubwa |
-| Usajili wa Uwezo wa Kielezo | Pakia katalogi bila kuzima | Hakuna kuanzisha upya tena | Pakia `catalog.json` wakati wa kukimbia; angalia timestamp ya faili |
-| Mkakati wa Kurejea | Uimara chini ya kushindwa | Upatikanaji wa juu | Jaribu msingi → kwenye ubaguzi alias ya kurejea |
-| Njia ya Kutiririsha | Maoni ya mapema | Uboreshaji wa UX | Tuma kila hatua na weka akiba ya pembejeo la mwisho la kurekebisha |
-| Uwekaji wa Nia ya Vector | Uelekezaji wa kina zaidi | Usahihi wa juu wa nia | Weka maelezo, cluster & panga centroid → uwezo |
-| Hamisha Ufuatiliaji | Mnyororo unaoweza kukaguliwa | Uzingatiaji/kuripoti | Tuma mistari ya JSON: hatua, nia, modeli, latency_ms, tokeni |
-| Simulizi ya Gharama | Makadirio ya kabla ya wingu | Mipango ya bajeti | Weka gharama ya dhahania/tokeni kwa modeli & jumlisha kwa kila kazi |
-| Hali ya Kiamua | Urejeleaji wa kurudia | Upimaji thabiti | Mazingira: `temperature=0`, idadi ya hatua zilizowekwa |
+| Eneo | Uboreshaji | Thamani | Dokezo |
+|------|-------------|-------|------|
+| Kuweka Akiba | Tumia tena objekti za kidhibiti + mteja | Muda mfupi wa kusubiri, gharama ndogo za ziada | Tumia `workshop_utils.get_client` |
+| Vipimo vya Matumizi | Nasa tokeni na muda wa kusubiri kwa kila hatua | Uchambuzi wa utendaji na uboreshaji | Pima muda wa kila mwito ulioelekezwa; hifadhi kwenye orodha ya ufuatiliaji |
+| Uelekezaji Unaobadilika | Uaminifu / unaotambua gharama | Usawazisho bora wa ubora na gharama | Ongeza ukadiriaji: ikiwa prompt ina > N herufi au regex inalingana na kikoa → elekeza kwa modeli kubwa zaidi |
+| Sajili ya Uwezo Inayobadilika | Pakia upya katalogi bila kusimamisha huduma | Hakuna kuwasha upya wala kusambaza tena | Pakia `catalog.json` wakati wa utekelezaji; fuatilia muhuri wa muda wa faili |
+| Mkakati wa Akiba | Ustahimilivu wakati wa hitilafu | Upatikanaji wa juu zaidi | Jaribu ya msingi → hitilafu ikitokea, tumia lakabu ya akiba |
+| Mchakato wa Utiririshaji | Maoni ya mapema | Uboreshaji wa UX | Tiririsha kila hatua na uhifadhi ingizo la mwisho la uboreshaji |
+| Mifano ya Vekta za Nia | Uelekezaji wa kina zaidi | Usahihi wa juu zaidi wa nia | Pachika prompt, kusanya katika vikundi na ulinganishe kitovu → uwezo |
+| Uhamishaji wa Ufuatiliaji | Mnyororo unaoweza kukaguliwa | Uzingatiaji/utoaji wa ripoti | Toa mistari ya JSON: hatua, nia, modeli, latency_ms, tokeni |
+| Uigaji wa Gharama | Makadirio kabla ya kuhamia wingu | Upangaji wa bajeti | Weka gharama ya kukadiria/kwa tokeni kwa kila modeli na jumla kwa kila kazi |
+| Hali ya Utekelezaji Usio na Mabadiliko | Uzalishikaji unaoweza kurudiwa | Ulinganishaji thabiti | Mazingira: `temperature=0`, idadi ya hatua isiyobadilika |
 
 #### Mfano wa Muundo wa Ufuatiliaji
 
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Mchoro wa Kupandisha Adaptive
+#### Mchoro wa Kupandisha Kiwango Unaobadilika
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Upakiaji wa Katalogi ya Modeli
+#### Kupakia Upya Katalogi ya Miundo Bila Kusimamisha Huduma
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

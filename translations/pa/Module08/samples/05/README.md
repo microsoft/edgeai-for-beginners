@@ -1,29 +1,29 @@
-# ਸੈਸ਼ਨ 5 ਨਮੂਨਾ: ਮਲਟੀ-ਏਜੰਟ ਆਰਕਸਟ੍ਰੇਸ਼ਨ
+# ਸੈਸ਼ਨ 5 ਨਮੂਨਾ: ਬਹੁ-ਏਜੰਟ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ
 
-ਇਹ ਨਮੂਨਾ Foundry Local ਦੇ OpenAI-ਅਨੁਕੂਲ ਐਂਡਪੌਇੰਟ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ ਇੱਕ ਕੋਆਰਡੀਨੇਟਰ + ਸਪੈਸ਼ਲਿਸਟ ਪੈਟਰਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।
+ਇਹ ਨਮੂਨਾ Foundry Local ਦੇ OpenAI-ਅਨੁਕੂਲ ਐਂਡਪੌਇੰਟ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੋਆਰਡੀਨੇਟਰ + ਮਾਹਿਰਾਂ ਦੇ ਪੈਟਰਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।
 
 ## ਚਲਾਓ (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry model run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
-## ਵੈਧਤਾ
-```cmd
-curl http://localhost:8000/v1/models
-```
+SDK ਡਿਫੌਲਟ `qwen3-0.6b` ਮਾਡਲ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ ਅਤੇ ਲੋਡ ਕਰਦਾ ਹੈ, ਫਿਰ ਆਪਣੀ ਵਿਕਲਪਿਕ HTTP ਸੇਵਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।
 
-## ਸਮੱਸਿਆ ਹੱਲ
-- ਜੇ VS Code `import specialists` ਨੂੰ `coordinator.py` ਵਿੱਚ ਅਣਸੁਲਝਿਆ ਦਿਖਾਉਂਦਾ ਹੈ, ਤਾਂ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਮੌਡਿਊਲ ਵਜੋਂ ਚਲਾ ਰਹੇ ਹੋ ਅਤੇ ਇੰਟਰਪ੍ਰੀਟਰ `Module08/.venv` ਨੂੰ ਪੋਇੰਟ ਕਰਦਾ ਹੈ:
+## ਸਮੱਸਿਆ-ਨਿਵਾਰਣ
+- ਜੇਕਰ VS Code `import specialists` ਨੂੰ ਅਣ-ਹੱਲਿਆ ਦਰਸਾਉਂਦਾ ਹੈ `coordinator.py`ਵਿੱਚ, ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਮੋਡੀਊਲ ਵਜੋਂ ਚਲਾਉਂਦੇ ਹੋ ਅਤੇ ਇੰਟਰਪ੍ਰੀਟਰ ਇਸ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ `Module08/.venv`:
 	- ਚਲਾਓ: `python -m samples.05.agents.coordinator`
 	- ਇੰਟਰਪ੍ਰੀਟਰ ਚੁਣੋ: `Module08/.venv/Scripts/python.exe` (Ctrl+Shift+P → Python: Select Interpreter)
 
 ## ਹਵਾਲੇ
 - Foundry Local (ਸਿੱਖੋ): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Azure AI Agents ਝਲਕ: https://learn.microsoft.com/azure/ai-services/agents/overview
-- ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਨਮੂਨਾ (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
+- Azure AI Agents ਬਾਰੇ ਜਾਣਕਾਰੀ: https://learn.microsoft.com/azure/ai-services/agents/overview
+- ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦਾ ਨਮੂਨਾ (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

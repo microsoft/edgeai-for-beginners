@@ -1,47 +1,54 @@
-# Modul 08 Contoh: Panduan Pengembangan Lokal Foundry
+# Modul 08 Contoh: Panduan Pengembangan Foundry Local
 
-## Ikhtisar
+## Ringkasan
 
-Koleksi ini memberikan demonstrasi lengkap tentang pendekatan **Foundry Local SDK** dan **Perintah Shell** untuk membangun aplikasi AI siap produksi. Setiap contoh menampilkan berbagai aspek pengembangan AI di edge, mulai dari integrasi REST dasar hingga sistem multi-agen yang canggih.
+Kumpulan komprehensif ini menunjukkan pendekatan **Foundry Local SDK** dan **Perintah Shell** untuk membangun aplikasi AI siap produksi. Setiap contoh menampilkan berbagai aspek pengembangan AI edge, mulai dari integrasi REST dasar hingga sistem multi-agen tingkat lanjut.
+
+Contoh Python menggunakan Foundry Local Python SDK 2.5.0. Contoh-contoh ini menginisialisasi
+`FoundryLocalManager`, mengunduh secara eksplisit/dan memuat model katalog, memulai
+layanan HTTP opsional, dan menggunakan `manager.urls[0]` untuk permintaan yang kompatibel dengan OpenAI.
+Klien eksternal dapat menggunakan titik akhir yang dilaporkan oleh `foundry server status`.
 
 ## Pendekatan Pengembangan: SDK vs Perintah Shell
 
-### Gunakan Foundry Local SDK Ketika:
+### Gunakan Foundry Local SDK jika:
 
-- **Kontrol Programatik**: Anda membutuhkan kontrol penuh atas siklus hidup agen, evaluasi, atau alur kerja penerapan
-- **Alat Kustom**: Membangun otomatisasi di sekitar Foundry Local (integrasi CI/CD, orkestrasi multi-agen)
-- **Akses Mendetail**: Memerlukan metadata agen yang rinci, versi, atau kontrol evaluasi runner
+- **Kontrol Terprogram**: Anda memerlukan kendali penuh atas siklus hidup agen, evaluasi, atau alur kerja penerapan
+- **Perangkat Kustom**: Membangun otomatisasi di sekitar Foundry Local (integrasi CI/dan orkestrasi multi-agen)
+- **Akses Terperinci**: Memerlukan metadata agen, pembuatan versi, atau kendali runner evaluasi yang terperinci
 - **Integrasi Python**: Bekerja di lingkungan yang banyak menggunakan Python atau menyematkan logika Foundry ke dalam aplikasi yang lebih luas
-- **Alur Kerja Perusahaan**: Mengimplementasikan alur kerja modular dan pipeline evaluasi yang dapat direproduksi sesuai dengan arsitektur referensi Microsoft
+- **Alur Kerja Perusahaan**: Menerapkan alur kerja modular dan pipeline evaluasi yang dapat direproduksi, selaras dengan arsitektur referensi Microsoft
 
-### Gunakan Perintah Shell Ketika:
+### Gunakan Perintah Shell jika:
 
-- **Pengujian Cepat**: Melakukan pengujian lokal cepat, peluncuran agen manual, atau verifikasi pengaturan
-- **Kesederhanaan CLI**: Membutuhkan operasi CLI yang sederhana untuk memulai/menghentikan agen, memeriksa log, atau evaluasi dasar
-- **Otomatisasi Ringan**: Menyusun skrip otomatisasi sederhana tanpa kebutuhan integrasi SDK penuh
-- **Iterasi Cepat**: Siklus debugging dan pengembangan, terutama di lingkungan yang terbatas atau penerapan tingkat grup sumber daya
-- **Pengaturan & Validasi**: Konfigurasi awal lingkungan dan tugas verifikasi cepat
+- **Pengujian Cepat**: Melakukan pengujian lokal secara cepat, peluncuran agen manual, atau verifikasi penyiapan
+- **Kesederhanaan CLI**: Memerlukan operasi CLI yang sederhana untuk memulai/dan menghentikan agen, memeriksa log, atau melakukan evaluasi dasar
+- **Otomatisasi Ringan**: Membuat skrip otomatisasi sederhana tanpa memerlukan integrasi SDK sepenuhnya
+- **Iterasi Cepat**: Siklus debug dan pengembangan, terutama di lingkungan terbatas atau penerapan tingkat grup sumber daya
+- **Penyiapan & Validasi**: Konfigurasi lingkungan awal dan tugas verifikasi cepat
 
 ## Praktik Terbaik & Alur Kerja yang Direkomendasikan
 
-Berdasarkan prinsip manajemen siklus hidup agen, pelacakan dependensi, dan reproduktibilitas dengan hak akses minimal:
+Berdasarkan prinsip pengelolaan siklus hidup agen, pelacakan dependensi, dan reproduktibilitas dengan hak akses minimum:
 
-### Fase 1: Dasar & Pengaturan
-1. **Mulai dengan Perintah Shell** untuk pengaturan awal dan validasi cepat
+### Fase 1: Fondasi & Penyiapan
+1. **Mulai dengan Perintah Shell** untuk penyiapan awal dan validasi cepat
 2. **Verifikasi Lingkungan** menggunakan alat CLI dan penerapan model dasar
 3. **Uji Konektivitas** dengan panggilan REST sederhana dan pemeriksaan kesehatan
 
 ### Fase 2: Pengembangan & Integrasi
-1. **Beralih ke SDK** untuk alur kerja yang skalabel dan dapat dilacak
-2. **Implementasikan Kontrol Programatik** untuk interaksi agen yang kompleks
-3. **Bangun Alat Kustom** untuk template siap komunitas dan integrasi Azure OpenAI
+1. **Beralih ke SDK** untuk alur kerja yang dapat diskalakan dan dilacak
+2. **Terapkan Kontrol Terprogram** untuk interaksi agen yang kompleks
+3. **Bangun Alat Kustom** untuk templat siap komunitas dan integrasi Azure OpenAI
 
-### Fase 3: Produksi & Skalabilitas
-1. **Pendekatan Hibrid** yang menggabungkan CLI untuk operasi dan SDK untuk logika aplikasi
-2. **Integrasi Perusahaan** dengan pemantauan, pencatatan, dan pipeline penerapan
-3. **Kontribusi Komunitas** melalui template yang dapat digunakan kembali dan praktik terbaik
+### Fase 3: Produksi & Skala
+1. **Pendekatan Hibrida** dengan menggabungkan CLI untuk operasi dan SDK untuk logika aplikasi
+2. **Integrasi Perusahaan** dengan pemantauan, pencatatan log, dan pipeline penerapan
+3. **Kontribusi Komunitas** melalui templat yang dapat digunakan kembali dan praktik terbaik
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

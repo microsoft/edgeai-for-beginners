@@ -1,62 +1,58 @@
-# 範例 02: OpenAI SDK 整合
+# 範例 02：OpenAI SDK 整合
 
-展示如何進行高級整合，使用 OpenAI Python SDK 支援 Microsoft Foundry Local 和 Azure OpenAI，並提供串流回應及完善的錯誤處理。
+示範如何進階整合 OpenAI Python SDK，支援 Microsoft Foundry Local 和 Azure OpenAI，並提供串流回應及妥善的錯誤處理。
 
-## 概述
+## 概覽
 
 此範例展示：
-- 無縫切換 Foundry Local 和 Azure OpenAI
-- 串流聊天完成，提升用戶體驗
+- 在 Foundry Local 和 Azure OpenAI 之間無縫切換
+- 串流聊天完成內容，提升使用體驗
 - 正確使用 FoundryLocalManager SDK
-- 強大的錯誤處理及備援機制
-- 適合生產環境的代碼模式
+- 穩健的錯誤處理及後備機制
+- 適用於正式環境的程式碼模式
+
+Azure 雲端路徑使用 GA 版 Microsoft Foundry Models v1 API。請設定
+不含路徑的資源端點；此範例會附加 `/openai/v1/` 而且不會
+要求設定 `api-version` 。
 
 ## 先決條件
 
-- **Foundry Local**：已安裝並運行（用於本地推理）
-- **Python**：3.8 或更高版本，並安裝 OpenAI SDK
-- **Azure OpenAI**：有效的端點和 API 金鑰（用於雲端推理）
+- **Foundry Local**: 已安裝 (SDK 會載入所選模型，並可啟動選用的 HTTP 服務)
+- **Python**: 3.11–3.13，並安裝共用的 Module08 需求套件及 OpenAI SDK
+- **Azure OpenAI**: 有效的端點和 API 金鑰 (用於雲端推理)
 
 ## 安裝
 
-1. **設置 Python 環境：**
+1. **設定 Python 環境:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **安裝依賴項：**
+2. **安裝相依項目:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **啟動 Foundry Local（本地模式）：**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **選擇本機模型 (選用):** 將 `MODEL` 設為目錄別名；預設值為 `qwen3-0.6b`.
 
+串流範例會在模型沒有傳回可見文字，或達到其輸出上限時發出警告。
+HTTP 成功回應並不一定代表答案已完整。
+使用預設的 Foundry Local Qwen3 模型時，快速入門會加入文件所述的
+`/no_think` 切換選項，並使用至少 512 個輸出 token，讓簡短示範有足夠空間
+顯示可見文字。其他提供者和模型別名則會沿用其現有設定。
 
-## 使用場景
+## 使用情境
 
-### Foundry Local（預設）
+### Foundry Local (預設)
 
-**選項 1：使用 FoundryLocalManager（推薦）**
+**選項 1：使用 FoundryLocalManager (建議)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
-
-**選項 2：手動配置**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
-python samples\02\sdk_quickstart.py
-```
-
 
 ### Azure OpenAI
 
@@ -64,42 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
+## 程式碼架構
 
-## 代碼架構
+### 用戶端工廠模式
 
-### 客戶端工廠模式
-
-此範例使用工廠模式來創建適合的客戶端：
+此範例使用工廠模式來建立合適的用戶端：
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
-
 ### 串流回應
 
-此範例展示如何進行串流以生成即時回應：
+此範例展示如何使用串流即時產生回應：
 
 ```python
 stream = client.chat.completions.create(
@@ -113,111 +110,103 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-
 ## 環境變數
 
-### Foundry Local 配置
+### Foundry Local 設定
 
-| 變數         | 描述                  | 預設值          | 必需 |
-|--------------|-----------------------|-----------------|------|
-| `MODEL`      | 使用的模型別名        | `phi-4-mini`    | 否   |
-| `BASE_URL`   | Foundry Local 端點    | `http://localhost:8000` | 否   |
-| `API_KEY`    | API 金鑰（本地可選）  | `""`            | 否   |
+| 變數 | 描述 | 預設值 | 必需 |
+|----------|-------------|---------|----------|
+| `MODEL` | Foundry Local 別名或 Azure 部署名稱 | `qwen3-0.6b` | 否 |
 
-### Azure OpenAI 配置
+### Azure OpenAI 設定
 
-| 變數                   | 描述                        | 預設值                | 必需 |
-|------------------------|-----------------------------|-----------------------|------|
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI 資源端點       | -                     | 是   |
-| `AZURE_OPENAI_API_KEY`  | Azure OpenAI API 金鑰       | -                     | 是   |
-| `AZURE_OPENAI_API_VERSION` | API 版本                 | `2024-08-01-preview`  | 否   |
-| `MODEL`                | Azure 部署名稱              | `your-deployment-name` | 是   |
+| 變數 | 描述 | 預設值 | 必需 |
+|----------|-------------|---------|----------|
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI 資源端點 | - | 是 |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API 金鑰 | - | 是 |
+| `MODEL` | Azure 部署名稱 | `your-deployment-name` | 是 |
 
-## 高級功能
+## 進階功能
 
-### 自動服務檢測
+### 自動服務探索
 
-此範例根據環境變數自動檢測適合的服務：
+此範例會根據環境變數自動偵測合適的服務：
 
-1. **Azure 模式**：若設置了 `AZURE_OPENAI_ENDPOINT` 和 `AZURE_OPENAI_API_KEY`
-2. **Foundry SDK 模式**：若 Foundry Local SDK 可用
-3. **手動模式**：回退至手動配置
+1. **Azure 模式**: 如果已設定 `AZURE_OPENAI_ENDPOINT` 和 `AZURE_OPENAI_API_KEY` ，
+2. **Foundry Local**: 若未設定 Azure 認證，預設會使用
 
 ### 錯誤處理
 
-- 從 SDK 回退至手動配置
-- 清晰的錯誤信息以便排查問題
-- 對網絡問題進行適當的異常處理
-- 驗證必需的環境變數
+- 提供清晰的錯誤訊息，方便疑難排解
+- 提供清晰的錯誤訊息，方便疑難排解
+- 妥善處理網絡問題的例外狀況
+- 驗證必要的環境變數
 
-## 性能考量
+## 效能考量
 
-### 本地與雲端的取捨
+### 本機與雲端的取捨
 
-**Foundry Local 優勢：**
-- ✅ 無 API 成本
-- ✅ 數據隱私（數據不離開設備）
-- ✅ 支援模型的低延遲
-- ✅ 可離線運行
+**Foundry Local 的優點:**
+- ✅ 無 API 費用
+- ✅ 資料私隱 (資料不會離開裝置)
+- ✅ 支援的模型延遲低
+- ✅ 可離線使用
 
-**Azure OpenAI 優勢：**
+**Azure OpenAI 的優點:**
 - ✅ 可使用最新的大型模型
-- ✅ 更高的吞吐量
-- ✅ 無需本地計算資源
+- ✅ 更高的輸送量
+- ✅ 無需本機運算資源
 - ✅ 企業級 SLA
 
 ## 疑難排解
 
 ### 常見問題
 
-1. **"無法使用 Foundry SDK" 警告：**
+1. **SDK 匯入錯誤:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Azure 認證錯誤：**
+2. **Azure 驗證錯誤:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
    # Should be: https://your-resource.openai.azure.com
    ```
 
-3. **模型不可用：**
+3. **模型無法使用:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-
-### 健康檢查
+### 健康狀態檢查
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
+## 後續步驟
 
-## 下一步
-
-- **範例 03**：模型檢測與基準測試
-- **範例 04**：構建 Chainlit RAG 應用
-- **範例 05**：多代理協作
-- **範例 06**：模型作為工具的路由
+- **範例 03**: 模型探索和效能基準測試
+- **範例 04**: 建構 Chainlit RAG 應用程式
+- **範例 05**: 多代理協調
+- **範例 06**: 以模型作為工具的路由
 
 ## 參考資料
 
 - [Azure OpenAI 文件](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK 參考](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Microsoft Foundry Models v1 API 生命週期](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Foundry Local SDK 參考資料](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK 文件](https://github.com/openai/openai-python)
-- [串流完成指南](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [串流完成內容指南](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

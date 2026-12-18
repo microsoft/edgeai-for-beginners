@@ -1,38 +1,38 @@
-# ادغام Foundry Local به عنوان ابزارها
+# Foundry Local به‌عنوان یکپارچه‌سازی ابزارها
 
-یک چارچوب جامع برای ادغام Microsoft Foundry Local به عنوان ابزارهای قابل فراخوانی در برنامه‌های بزرگ‌تر، مطابق با الگوهای رسمی مایکروسافت برای ادغام هوش مصنوعی مبتنی بر ابزار.
+چارچوبی جامع برای یکپارچه‌سازی Foundry Local مایکروسافت به‌عنوان ابزارهای قابل‌فراخوانی در برنامه‌های بزرگ‌تر، با پیروی از الگوهای رسمی مایکروسافت برای یکپارچه‌سازی هوش مصنوعی مبتنی بر ابزار.
 
 ## مرور کلی
 
-این نمونه نشان می‌دهد که چگونه می‌توان مدل‌های Foundry Local را به عنوان ابزارهای قابل استفاده مجدد ارائه کرد که می‌توانند در برنامه‌ها، جریان‌های کاری و محیط‌های توسعه موجود ادغام شوند. این نمونه الگوهای پیشنهادی مایکروسافت برای ادغام ابزارها و فراخوانی توابع را به نمایش می‌گذارد.
+این نمونه نشان می‌دهد چگونه مدل‌های Foundry Local را به‌صورت ابزارهای قابل‌استفادهٔ مجدد در معرض استفاده قرار دهید تا در برنامه‌ها، گردش‌کارها و محیط‌های توسعهٔ موجود یکپارچه شوند. همچنین الگوهای پیشنهادی مایکروسافت برای یکپارچه‌سازی ابزارها و فراخوانی تابع را نمایش می‌دهد.
 
 ## مفاهیم کلیدی
 
-### 🔧 **معماری مبتنی بر ابزار**
-- مدل‌های Foundry Local به عنوان توابع قابل فراخوانی
-- رابط‌ها و طرح‌های استاندارد ابزار
-- ادغام بی‌دردسر با کدهای موجود
-- تعریف و اعتبارسنجی ابزارهای نوع-ایمن
+### 🔧 **معماری ابزارمحور**
+- مدل‌های Foundry Local به‌عنوان توابع قابل‌فراخوانی
+- رابط‌ها و شِمای استاندارد ابزارها
+- یکپارچه‌سازی بی‌وقفه با پایگاه‌های کد موجود
+- تعریف و اعتبارسنجی نوع‌امن ابزارها
 
-### ⚡ **الگوهای فراخوانی توابع**
-- پیاده‌سازی فراخوانی توابع Microsoft Foundry Local
+### ⚡ **الگوهای فراخوانی تابع**
+- پیاده‌سازی فراخوانی تابع در Microsoft Foundry Local
 - تعریف ابزارهای سازگار با OpenAI
 - اعتبارسنجی و تبدیل خودکار پارامترها
-- مدیریت خطا و قالب‌بندی پاسخ‌ها
+- مدیریت خطا و قالب‌بندی پاسخ
 
-### 🔌 **چارچوب‌های ادغام**
-- **ادغام LangChain**: پشتیبانی ابزار بومی LangChain
+### 🔌 **چارچوب‌های یکپارچه‌سازی**
+- **یکپارچه‌سازی LangChain**: پشتیبانی بومی از ابزارهای LangChain
 - **Semantic Kernel**: توابع Microsoft Semantic Kernel
 - **REST API**: نقاط پایانی ابزار مبتنی بر HTTP
-- **ابزارهای CLI**: ادغام رابط خط فرمان
-- **دفترچه‌های Jupyter**: ابزارهای توسعه تعاملی
+- **ابزارهای CLI**: یکپارچه‌سازی رابط خط فرمان
+- **دفترچه‌های Jupyter**: ابزارهای توسعهٔ تعاملی
 
-### 🎯 **الگوهای موارد استفاده**
+### 🎯 **الگوهای موارد کاربرد**
 - ابزارهای تحلیل و تولید کد
 - پردازش و خلاصه‌سازی محتوا
-- تحلیل و مصورسازی داده‌ها
-- تحقیق و بازیابی اطلاعات
-- سیستم‌های پشتیبانی تصمیم‌گیری
+- تحلیل و مصورسازی داده
+- پژوهش و بازیابی اطلاعات
+- سامانه‌های پشتیبان تصمیم‌گیری
 
 ## معماری
 
@@ -68,21 +68,21 @@
 
 ## پیش‌نیازها
 
-### الزامات سیستم
-- **پایتون**: نسخه 3.9+ با پشتیبانی از asyncio
-- **Node.js**: نسخه v18+ (برای ادغام‌های جاوااسکریپت)
-- **حافظه**: توصیه شده 12 گیگابایت یا بیشتر
-- **فضای ذخیره‌سازی**: 10 گیگابایت یا بیشتر برای مدل‌ها و ابزارها
+### نیازمندی‌های سیستم
+- **Python**: نسخه‌های 3.11 تا 3.13 با پشتیبانی از asyncio
+- **Node.js**: نسخهٔ 18 به بالا (برای یکپارچه‌سازی‌های JavaScript)
+- **حافظه**: حداقل 12GB توصیه می‌شود
+- **فضای ذخیره‌سازی**: حداقل 10GB برای مدل‌ها و ابزارها
 
 ### وابستگی‌های اصلی
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### وابستگی‌های خاص چارچوب
+### وابستگی‌های ویژهٔ چارچوب
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## شروع سریع
 
-### 1. ایجاد ابزار پایه
+### ۱. ایجاد ابزار پایه
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. ادغام LangChain
+### ۲. یکپارچه‌سازی LangChain
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. ادغام REST API
+### ۳. یکپارچه‌سازی REST API
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -226,7 +230,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 
 ## الگوهای اصلی ابزار
 
-### 1. ابزارهای مبتنی بر توابع
+### ۱. ابزارهای مبتنی بر تابع
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. ابزارهای مبتنی بر کلاس
+### ۲. ابزارهای مبتنی بر کلاس
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. ابزارهای جریان‌سازی
+### ۳. ابزارهای جریانی
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## نمونه‌های ادغام
+## نمونه‌های یکپارچه‌سازی
 
-### ادغام LangChain
+### یکپارچه‌سازی LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### ادغام Semantic Kernel
+### یکپارچه‌سازی Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### ادغام FastAPI
+### یکپارچه‌سازی FastAPI
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### ادغام خط فرمان
+### یکپارچه‌سازی خط فرمان
 ```python
 import typer
 from rich.console import Console
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## الگوهای پیشرفته
 
-### 1. ترکیب ابزارها
+### ۱. ترکیب ابزارها
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. ابزارهای آگاه به زمینه
+### ۲. ابزارهای آگاه از زمینه
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. زنجیره‌سازی ابزارها
+### ۳. زنجیره‌سازی ابزارها
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -632,7 +627,7 @@ result = await doc_processing_chain.execute({
 
 ## بهینه‌سازی عملکرد
 
-### 1. استراتژی‌های کشینگ
+### ۱. راهبردهای ذخیره‌سازی نهان
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. مدیریت استخر مدل‌ها
+### ۲. مدیریت مجموعهٔ مدل‌ها
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. پردازش دسته‌ای
+### ۳. پردازش دسته‌ای
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## نظارت و مشاهده‌پذیری
+## پایش و مشاهده‌پذیری
 
-### 1. معیارهای ابزار
+### ۱. سنجه‌های ابزار
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. نظارت بر سلامت
+### ۲. پایش سلامت
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. تحلیل استفاده
+### ۳. تحلیل کاربرد
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## نتایج یادگیری
+## دستاوردهای یادگیری
 
-پس از تکمیل این نمونه، شما موارد زیر را درک خواهید کرد:
+پس از تکمیل این نمونه، با موارد زیر آشنا خواهید شد:
 
-1. **الگوهای ادغام ابزار**
-   - طراحی ابزارهای مبتنی بر توابع و کلاس‌ها
-   - الگوهای ادغام Microsoft Foundry Local
-   - اعتبارسنجی طرح و ایمنی نوع
+1. **الگوهای یکپارچه‌سازی ابزارها**
+   - طراحی ابزارهای مبتنی بر تابع و کلاس
+   - الگوهای یکپارچه‌سازی Microsoft Foundry Local
+   - اعتبارسنجی شِما و ایمنی نوع
    - مدیریت خطا و بازیابی
 
-2. **ادغام چارچوب‌ها**
-   - توسعه ابزارهای LangChain
-   - ادغام توابع Semantic Kernel
-   - ادغام چارچوب REST API
-   - توسعه برنامه‌های CLI
+2. **یکپارچه‌سازی چارچوب‌ها**
+   - توسعهٔ ابزارهای LangChain
+   - یکپارچه‌سازی توابع Semantic Kernel
+   - یکپارچه‌سازی چارچوب REST API
+   - توسعهٔ برنامه‌های CLI
 
-3. **ملاحظات تولید**
-   - استراتژی‌های بهینه‌سازی عملکرد
-   - مدیریت کشینگ و منابع
-   - نظارت و مشاهده‌پذیری
+3. **ملاحظات محیط عملیاتی**
+   - راهبردهای بهینه‌سازی عملکرد
+   - ذخیره‌سازی نهان و مدیریت منابع
+   - پایش و مشاهده‌پذیری
    - امنیت و اعتبارسنجی
 
-4. **الگوهای پیشرفته ابزار**
+4. **الگوهای پیشرفتهٔ ابزار**
    - ترکیب و زنجیره‌سازی ابزارها
-   - پردازش آگاه به زمینه
-   - عملیات دسته‌ای و جریان‌سازی
-   - توسعه ادغام‌های سفارشی
+   - پردازش آگاه از زمینه
+   - عملیات دسته‌ای و جریانی
+   - توسعهٔ یکپارچه‌سازی سفارشی
 
-## مراحل بعدی
+## گام‌های بعدی
 
-- **پروژه‌های ادغام**: ادغام‌های سفارشی با چارچوب‌های مورد علاقه خود ایجاد کنید
-- **توسعه ابزار**: ابزارهای تخصصی برای حوزه خود ایجاد کنید
-- **تنظیم عملکرد**: برای موارد استفاده خاص خود بهینه‌سازی کنید
-- **استقرار تولید**: ابزارها را برای استفاده در سطح سازمانی مقیاس دهید
+- **پروژه‌های یکپارچه‌سازی**: با چارچوب‌های دلخواه خود یکپارچه‌سازی‌های سفارشی بسازید
+- **توسعهٔ ابزار**: ابزارهای تخصصی متناسب با حوزهٔ خود ایجاد کنید
+- **تنظیم عملکرد**: عملکرد را برای موارد کاربرد خاص خود بهینه کنید
+- **استقرار در محیط عملیاتی**: ابزارها را برای استفادهٔ سازمانی مقیاس‌پذیر کنید
 
 ## مشارکت
 
-راهنمایی‌های مخزن اصلی را برای دستورالعمل‌های مشارکت مشاهده کنید.
+برای آگاهی از دستورالعمل‌های مشارکت، به راهنمای مخزن اصلی مراجعه کنید.
 
 ## مجوز
 
-این نمونه از همان مجوز پروژه Microsoft Foundry Local پیروی می‌کند.
+این نمونه از همان مجوز پروژهٔ Microsoft Foundry Local پیروی می‌کند.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **មគ_GRAPH ដំណើរការអ្នកអភិវឌ្ឍសម្រាប់ការរួមរបស់ EdgeAI សម្រាប់អ្នកចាប់ផ្តើម**
+> **មគ្គុទ្ទេសក៍អ្នកអភិវឌ្ឍន៍សម្រាប់ការរួមចំណែកដល់ EdgeAI for Beginners**
 > 
-> ឯកសារនេះផ្តល់ព័ត៌មានលម្អិតសម្រាប់អ្នកអភិវឌ្ឍន៍, បំណងAI, និងអ្នករួមចំណែកដែលបានធ្វើការជាមួយrepository នេះ។ វាផ្តោតលើការតំឡើង វីធានការអភិវឌ្ឍ, ការតេស្ត, និងការអនុវត្តល្អបំផុត។
+> ឯកសារនេះផ្តល់ព័ត៌មានលម្អិតសម្រាប់អ្នកអភិវឌ្ឍន៍ ភ្នាក់ងារ AI និងអ្នករួមចំណែកដែលធ្វើការជាមួយឃ្លាំងនេះ។ វាគ្របដណ្តប់លើការរៀបចំ ដំណើរការអភិវឌ្ឍន៍ ការធ្វើតេស្ត និងការអនុវត្តល្អបំផុត។
 > 
-> **បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ**៖ តុលា 30, 2025 | **កំណែឯកសារ**៖ 3.0
+> **ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ**: ថ្ងៃទី 12 ខែធ្នូ ឆ្នាំ 2026 | **កំណែឯកសារ**: 3.1
 
 ## តារាងមាតិកា
 
-- [ទិដ្ឋភាពជុំវិញគម្រោង](#ទិដ្ឋភាពជុំវិញគម្រោង)
-- [រចនាសម្ព័ន្ធRepository](#រចនាសម្ព័ន្ធrepository)
-- [លក្ខខណ្ឌជាមុន](#លក្ខខណ្ឌជាមុន)
-- [ពាក្យបញ្ជាតំឡើង](#ពាក្យបញ្ជាតំឡើង)
-- [ដំណើរការអភិវឌ្ឍ](#ដំណើរការអភិវឌ្ឍ)
-- [ការណែនាំស្តីពីការតេស្ត](#ការណែនាំស្តីពីការតេស្ត)
-- [ការណែនាំនៃរចនាសម្ព័ន្ធកូដ](#ការណែនាំនៃរចនាសម្ព័ន្ធកូដ)
-- [ការណែនាំស្តីពីការផ្ញើ Pull Request](#ការណែនាំស្តីពីការផ្ញើ-pull-request)
-- [ប្រព័ន្ធបកប្រែ](#ប្រព័ន្ធបកប្រែ)
-- [ការតភ្ជាប់ Foundry Local](#ការតភ្ជាប់-foundry-local)
-- [ការសាងសង់ និងការបញ្ជូន](#ការសាងសង់-និងការបញ្ជូន)
-- [បញ្ហាធម្មតា និងវិធីដោះស្រាយ](#បញ្ហាធម្មតា-និងវិធីដោះស្រាយ)
-- [ធនធានបន្ថែម](#ធនធានបន្ថែម)
-- [កំណត់សម្គាល់ជាក់លាក់កម្មវិធី](#កំណត់សម្គាល់ជាក់លាក់កម្មវិធី)
-- [ការជួយទទួលបានជំនួយ](#លទ្ធភាពទទួលជំនួយ)
+- [ទិដ្ឋភាពទូទៅនៃគម្រោង](#project-overview)
+- [រចនាសម្ព័ន្ធឃ្លាំង](#repository-structure)
+- [តម្រូវការជាមុន](#prerequisites)
+- [ពាក្យបញ្ជារៀបចំ](#setup-commands)
+- [ដំណើរការអភិវឌ្ឍន៍](#development-workflow)
+- [ការណែនាំអំពីការធ្វើតេស្ត](#testing-instructions)
+- [គោលការណ៍ណែនាំអំពីរចនាប័ទ្មកូដ](#code-style-guidelines)
+- [គោលការណ៍ណែនាំអំពី Pull Request](#pull-request-guidelines)
+- [ប្រព័ន្ធបកប្រែ](#translation-system)
+- [ការរួមបញ្ចូល Foundry Local](#foundry-local-integration)
+- [ការបង្កើត និងដាក់ឱ្យប្រើប្រាស់](#build-and-deployment)
+- [បញ្ហាទូទៅ និងការដោះស្រាយបញ្ហា](#common-issues-and-troubleshooting)
+- [ធនធានបន្ថែម](#additional-resources)
+- [កំណត់ចំណាំជាក់លាក់របស់គម្រោង](#project-specific-notes)
+- [ស្វែងរកជំនួយ](#getting-help)
 
-## ទិដ្ឋភាពជុំវិញគម្រោង
+## ទិដ្ឋភាពទូទៅនៃគម្រោង
 
-EdgeAI សម្រាប់អ្នកចាប់ផ្តើមគឺជាគ្រប់គ្រងព័ត៌មានសិក្សាធម្មតាដែលបង្រៀនអភិវឌ្ឍន៍ Edge AI ជាមួយម៉ូដែលភាសាតិច (SLMs)។ វគ្គបណ្តុះបណ្តាលគឺប្រហែលដល់មូលដ្ឋានEdgeAI, ការបំពេញម៉ូដែល, បច្ចេកវិទ្យាថែមទ្រីក, និងការអនុវត្តផលិតកម្មប្រើ Microsoft Foundry Local និងវេទិកា AI ផ្សេងៗ។
+EdgeAI for Beginners គឺជាឃ្លាំងសិក្សាដ៏ទូលំទូលាយមួយដែលបង្រៀនអំពីការអភិវឌ្ឍ Edge AI ដោយប្រើ Small Language Models (SLMs)។ វគ្គសិក្សានេះគ្របដណ្តប់លើមូលដ្ឋានគ្រឹះ EdgeAI ការដាក់ឱ្យប្រើប្រាស់ម៉ូដែល បច្ចេកទេសបង្កើនប្រសិទ្ធភាព និងការអនុវត្តដែលត្រៀមរួចជាស្រេចសម្រាប់បរិស្ថានផលិតកម្ម ដោយប្រើ Microsoft Foundry Local និងក្របខណ្ឌ AI ផ្សេងៗ។
 
-**បច្ចេកវិទ្យាផ្លូវការ៖**
-- Python 3.8+ (ភាសាផ្នែកសំខាន់សម្រាប់គំរូ AI/ML)
-- .NET C# (គំរូ AI/ML)
-- JavaScript/Node.js ជាមួយ Electron (សម្រាប់កម្មវិធីតុ)
+**បច្ចេកវិទ្យាសំខាន់ៗ:**
+- Python 3.8+ សម្រាប់ឧទាហរណ៍ទូទៅ; Python 3.11+ សម្រាប់ឧទាហរណ៍ Foundry Local SDK
+- .NET C# (AI/គំរូ ML)
+- JavaScript/Node.js ជាមួយ Electron (សម្រាប់កម្មវិធីកុំព្យូទ័រ)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- វេទិកា AI: LangChain, Semantic Kernel, Chainlit
-- ការបញ្ជូលម៉ូដែល៖ Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- ក្របខណ្ឌ AI៖ LangChain, Semantic Kernel, Chainlit
+- ការបង្កើនប្រសិទ្ធភាពម៉ូដែល៖ Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**ប្រភេទ Repository:** ការសិក្សា ដែលមានមេរៀនទាំង 8 និងកម្មវិធីគំរូទាំង 10។
+**ប្រភេទឃ្លាំង:** ឃ្លាំងមាតិកាអប់រំដែលមាន 8 ម៉ូឌុល និងកម្មវិធីគំរូទូលំទូលាយចំនួន 10
 
-**វីធីសាស្ត្រអាគារណ៍**៖ ផ្លូវការសម្រាប់ការសិក្សាច្រើនជំហានជាមួយគំរូដែលបង្ហាញពីរចនាប័ទ្មការបញ្ចូលEdge AI
+**ស្ថាបត្យកម្ម:** ផ្លូវសិក្សាពហុម៉ូឌុលដែលមានគំរូអនុវត្តជាក់ស្តែង បង្ហាញពីលំនាំនៃការដាក់ឱ្យប្រើប្រាស់ edge AI
 
-## រចនាសម្ព័ន្ធRepository
+## រចនាសម្ព័ន្ធឃ្លាំង
 
 ```
 edgeai-for-beginners/
@@ -66,128 +66,143 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## លក្ខខណ្ឌជាមុន
+## តម្រូវការជាមុន
 
-### ឧបករណ៍ចាំបាច់
+### ឧបករណ៍ដែលត្រូវការ
 
-- **Python 3.8+** - សម្រាប់គំរូ AI/ML និងសៀវភៅកំណត់ត្រា
+- **Python 3.11+** - សម្រាប់គំរូ Foundry Local SDK 2.5.0; ឧទាហរណ៍ផ្សេងទៀតអាចមានតម្រូវការផ្ទាល់ខ្លួន
 - **Node.js 16+** - សម្រាប់កម្មវិធីគំរូ Electron
-- **Git** - សម្រាប់គ្រប់គ្រងកំណែ
-- **Microsoft Foundry Local** - សម្រាប់រត់ម៉ូដែល AI ដោយផ្ទាល់
+- **Git** - សម្រាប់ការគ្រប់គ្រងកំណែ
+- **Microsoft Foundry Local** - សម្រាប់ដំណើរការម៉ូដែល AI ក្នុងម៉ាស៊ីន
 
-### ឧបករណ៍ដែលបានណែនាំ
+### ឧបករណ៍ដែលណែនាំ
 
-- **Visual Studio Code** - ជាមួយបន្ថែម Python, Jupyter, និង Pylance
-- **Windows Terminal** - សម្រាប់បទពិសោធន៍បន្ទាត់ពាក្យប្រសើរ (សម្រាប់អ្នកប្រើWindows)
-- **Docker** - សម្រាប់ការអភិវឌ្ឍតាម container (ចំណង់ចំណូលចិត្ត)
+- **Visual Studio Code** - ជាមួយផ្នែកបន្ថែម Python, Jupyter និង Pylance
+- **Windows Terminal** - សម្រាប់បទពិសោធន៍ប្រើបន្ទាត់ពាក្យបញ្ជាកាន់តែប្រសើរ (អ្នកប្រើ Windows)
+- **Docker** - សម្រាប់ការអភិវឌ្ឍក្នុងកុងតឺន័រ (ជាជម្រើស)
 
 ### តម្រូវការប្រព័ន្ធ
 
-- **RAM**: អប្បបរមា 8GB, 16GB+ រៀបចំសម្រាប់សេណារីយ៉ូម៉ូដែលច្រើន
-- **ផ្ទុកទិន្នន័យ**: ចោលទទេ 10GB+ សម្រាប់ម៉ូដែល និងការគាំទ្រ
-- **ប្រព័ន្ធប្រតិបត្តិការ**: Windows 10/11, macOS 11+, ឬ Linux (Ubuntu 20.04+)
-- **មជ្ឈមណ្ឌលឧបករណ៍**: CPU ដែលគាំទ្រ AVX2; GPU (CUDA, Qualcomm NPU) ជាជម្រើសប៉ុន្តែណែនាំ
+- **RAM**: យ៉ាងតិច 8GB; ណែនាំ 16GB+ សម្រាប់សេណារីយ៉ូដែលប្រើម៉ូដែលច្រើន
+- **ទំហំផ្ទុក**: ទំហំទំនេរ 10GB+ សម្រាប់ម៉ូដែល និងភាពអាស្រ័យ
+- **ប្រព័ន្ធប្រតិបត្តិការ**: Windows 10/11, macOS 11+ ឬ Linux (Ubuntu 20.04+)
+- **ផ្នែករឹង**: CPU ដែលគាំទ្រ AVX2; GPU (CUDA, Qualcomm NPU) ជាជម្រើស ប៉ុន្តែណែនាំឱ្យប្រើ
 
-### ចំណេះដឹងជាមុន
+### ចំណេះដឹងដែលត្រូវមានជាមុន
 
-- យល់ដឹងមូលដ្ឋានពីកម្មវិធី Python
-- ជំនាញប្រើប្រាស់បន្ទាត់ពាក្យ
-- យល់ដឹងពីមូលដ្ឋាន AI/ML (សម្រាប់ការអភិវឌ្ឍគំរូ)
-- ការងារជាមួយ Git និងដំណើរការបញ្ចូន pull request
+- ការយល់ដឹងជាមូលដ្ឋានអំពីការសរសេរកម្មវិធី Python
+- ស្គាល់ការប្រើប្រាស់ចំណុចប្រទាក់បន្ទាត់ពាក្យបញ្ជា
+- ការយល់ដឹងអំពីគោលគំនិត/AI/ML (សម្រាប់ការអភិវឌ្ឍគំរូ)
+- ដំណើរការ Git និងការដាក់ស្នើ pull request
 
-## ពាក្យបញ្ជាតំឡើង
+## ពាក្យបញ្ជារៀបចំ
 
-### ការតំឡើង Repository
+### ការរៀបចំឃ្លាំង
 
 ```bash
-# ប្នក់ប្តូរផ្ទាំងផ្ទុក
+# Clone the repository
 git clone https://github.com/microsoft/edgeai-for-beginners.git
 cd edgeai-for-beginners
 
-# មិនចាំបាច់មានដំណាក់កាលសាងសង់ទេ - នេះគឺជាផ្ទាំងផ្ទុកខ្លឹមសារអប់រំមូលដ្ឋាន
+# No build step required - this is primarily an educational content repository
 ```
 
-### ការតំឡើងគំរូ Python (Module08 និងគំរូ Workshop)
+### ការរៀបចំគំរូ Python (គំរូ Module08 និង Workshop)
 
 ```bash
-# បង្កើត និងសកម្មបរិយាកាសវីរុស្ស
+# Create and activate virtual environment
 python -m venv .venv
-# នៅលើ Windows
+# On Windows
 .venv\Scripts\activate
-# នៅលើ macOS/Linux
+# On macOS/Linux
 source .venv/bin/activate
 
-# ដំឡើង Foundry Local SDK និងកាលបរិច្ឆេទពឹងផ្អែក
-pip install foundry-local-sdk openai
+# Install Foundry Local SDK and dependencies
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# ដំឡើងកាលបរិច្ឆេទពឹងផ្អែកបន្ថែមសម្រាប់ម៉ូឌុល08 ឧទាហរណ៍
+# Install additional dependencies for Module08 samples
 cd Module08
 pip install -r requirements.txt
 
-# ដំឡើងកាលបរិច្ឆេទពឹងផ្អែកសិក្ខាសាលា
+# Install Workshop dependencies
 cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### ការតំឡើងគំរូ Node.js (គំរូ 08 - កម្មវិធីជជែក Windows)
+### ការរៀបចំគំរូ Node.js (គំរូ 08 - កម្មវិធីជជែកសម្រាប់ Windows)
 
 ```bash
 cd Module08/samples/08
 npm install
 
-# ចាប់ផ្តើមក្នុងរបៀបអភិវឌ្ឍន៍
+# Start in development mode
 npm run dev
 
-# សាងសង់សម្រាប់ការផលិត
+# Build for production
 npm run build
 
-# បង្កើតកម្មវិធីដំឡើង
+# Create installer
 npm run dist
 ```
 
-### ការតំឡើង Foundry Local
+### ការរៀបចំ Foundry Local
 
-Foundry Local ត្រូវការសម្រាប់រត់គំរូ។ ទាញយកនិងដំឡើងពី repository ផ្លូវការ៖
+ត្រូវមាន Foundry Local ដើម្បីដំណើរការគំរូ។ ទាញយក និងដំឡើងពីឃ្លាំងផ្លូវការ៖
 
 **ការដំឡើង:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **ដំឡើងដោយដៃ**: ទាញយកពី [releases page](https://github.com/microsoft/Foundry-Local/releases)
+- **ដោយដៃ**: ទាញយកពី [ទំព័រ releases](https://github.com/microsoft/Foundry-Local/releases)
 
 **ចាប់ផ្តើមរហ័ស:**
 ```bash
-# បើកដំណើរការម៉ូដែលដំបូងរបស់អ្នក (ទាញយកដោយស្វ័យប្រវត្តិយើលតាមការត្រូវការ)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
-# បញ្ជីម៉ូដែលដែលមាន
-foundry model ls
+# List available models
+foundry model list
 
-# ពិនិត្យស្ថានភាពសេវា
-foundry service status
+# Check service status
+foundry server status
 ```
 
-**ចំណាំ**: Foundry Local ជ្រើសរើសម៉ូដែលល្អបំផុតសម្រាប់ឧបករណ៍របស់អ្នកស្វ័យប្រវត្តិ (GPU CUDA, Qualcomm NPU, ឬ CPU)។
+**ចំណាំ**: Foundry Local ជ្រើសរើសវ៉ារ្យ៉ង់ម៉ូដែលដែលសមស្របបំផុតដោយស្វ័យប្រវត្តិសម្រាប់ផ្នែករឹងរបស់អ្នក (CUDA GPU, Qualcomm NPU ឬ CPU).
 
-## ដំណើរការអភិវឌ្ឍ
+### ស្ថានភាព GA និងការណែនាំអំពី API
+
+- Microsoft បានប្រកាសថា Foundry Local មានស្ថានភាពអាចប្រើជាទូទៅបាន (GA) ប៉ុន្តែកុំសន្មតថា SDK ឬឧបករណ៍នីមួយៗមានវដ្តជីវិតដូចគ្នានោះទេ។ គិតត្រឹម 2026-12-13 កញ្ចប់ Python ចុងក្រោយបំផុត `foundry-local-sdk` 2.5.0 ត្រូវបានចាត់ថ្នាក់ជា Alpha នៅលើ PyPI; កញ្ចប់មុន 1.2.4 ក៏ត្រូវបានចាត់ថ្នាក់ជា Alpha ដែរ។ ប្រើកញ្ចប់ 2.5.0 ដែលបានកំណត់កំណែសម្រាប់គំរូទាំងនេះ ប៉ុន្តែពិពណ៌នា Python API របស់វាថា Alpha រហូតដល់ទិន្នន័យមេតាកញ្ចប់ផ្លូវការបញ្ជាក់ថាមានកំណែ GA។
+- Foundry Local CLI មានស្ថានភាព Preview នៅក្នុង Microsoft Learn។ កំណែ CLI ចុងក្រោយបំផុតគឺ `cli-preview-0.14.0`; ពិពណ៌នាការណែនាំអំពី CLI ថា Preview មិនមែន GA ទេ។
+- ឧទាហរណ៍ Azure cloud របស់វគ្គសិក្សាប្រើ Microsoft Foundry Models v1 OpenAI-compatible API ដែលមានស្ថានភាព GA។ កំណត់ base URL ទៅ `<resource-endpoint>/openai/v1/`; កុំបន្ថែមប៉ារ៉ាម៉ែត្រ `api-version` ។ បច្ចុប្បន្នវគ្គសិក្សាមិនប្រើ `azure-ai-projects`ទេ ដូច្នេះកុំបន្ថែមវាជាភាពអាស្រ័យដែលមិនបានប្រើ។
+- កំណែអប្បបរមារបស់ Python OpenAI client នៅក្នុងបរិស្ថានវគ្គសិក្សាគឺ `3.68.0`។ រក្សាកំណែអប្បបរមានេះឱ្យដូចគ្នានៅក្នុងឯកសារ requirements និងក្រឡាដំឡើងក្នុង notebook។
+
+ឯកសារយោងស្ថានភាពផ្លូវការ៖
+
+- [សេចក្តីប្រកាស Foundry Local GA](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK នៅលើ PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [ឯកសារយោង Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [វដ្តជីវិត Microsoft Foundry Models v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK នៅលើ PyPI](https://pypi.org/project/openai/)
+
+## ដំណើរការអភិវឌ្ឍន៍
 
 ### ការអភិវឌ្ឍមាតិកា
 
-Repository នេះមានមេរៀននៅក្នុង **មាតិកា Markdown** ជាគ្រប់គ្រាន់។ នៅពេលធ្វើបំលាស់បំរួល៖
+ឃ្លាំងនេះមានជាចម្បងនូវ **មាតិកាអប់រំជា Markdown**. នៅពេលធ្វើការផ្លាស់ប្តូរ៖
 
-1. កែសម្រួលឯកសារ `.md` នៅក្នុងថតមេរៀនសមរម្យ
-2. តាមដានគំរូទ្រង់ទ្រាយដែលមានស្រាប់
-3. ធ្វើឲ្យប្រាកដថាគំរូកូដត្រឹមត្រូវ និងបានតេស្ត
-4. ផ្សំយកមាតិកាបកប្រែដែលអាចត្រូវបានអាប់ដេត (ឬអនុញ្ញាតឲ្យប្រព័ន្ធស្វ័យប្រវត្តិរៀបចំ)
+1. កែសម្រួលឯកសារ `.md` នៅក្នុងថតម៉ូឌុលដែលសមស្រប
+2. អនុវត្តតាមទម្រង់ដែលមានស្រាប់
+3. ធានាថាឧទាហរណ៍កូដត្រឹមត្រូវ និងបានធ្វើតេស្ត
+4. ធ្វើបច្ចុប្បន្នភាពមាតិកាដែលបានបកប្រែដែលពាក់ព័ន្ធ បើចាំបាច់ (ឬទុកឱ្យស្វ័យប្រវត្តិកម្មដោះស្រាយ)
 
 ### ការអភិវឌ្ឍកម្មវិធីគំរូ
 
-សម្រាប់គំរូ Python Module08 (គំរូ 01-07, 09-10):
+សម្រាប់គំរូ Python របស់ Module08 (គំរូ 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-សម្រាប់គំរូ Python Workshop:
+សម្រាប់គំរូ Python របស់ Workshop៖
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
@@ -196,135 +211,135 @@ python chat_bootstrap.py "Test message"
 សម្រាប់គំរូ Electron (គំរូ 08):
 ```bash
 cd Module08/samples/08
-npm run dev  # ការអភិវឌ្ឍន៍ជាមួយការផ្ទុកឡើងវិញរហ័ស
+npm run dev  # Development with hot reload
 ```
 
-### ការតេស្តកម្មវិធីគំរូ
+### ការធ្វើតេស្តកម្មវិធីគំរូ
 
-គំរូ Python មិនមានតេស្តស្វ័យប្រវត្តិទេ ប៉ុន្តែអាចតេស្តបានដោយរត់វា៖
+គំរូ Python មិនមានការធ្វើតេស្តស្វ័យប្រវត្តិទេ ប៉ុន្តែអាចផ្ទៀងផ្ទាត់ដោយដំណើរការវា៖
 ```bash
-# សាកល្បងមុខងារជជែកមូលដ្ឋាន
+# Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
 
-# សាកល្បងជាមួយគំរូជាក់លាក់
+# Test with specific model
 set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-គំរូ Electron មានវេដិកាតេស្ត៖
+គំរូ Electron មានហេដ្ឋារចនាសម្ព័ន្ធសម្រាប់ធ្វើតេស្ត៖
 ```bash
 cd Module08/samples/08
-npm test           # បញ្ជា​តេស្ត​ឯកតា
-npm run test:e2e   # បញ្ជា​តេស្ត​ពី​ផុត​ផ្សេង​ទៅ​ផុត
-npm run lint       # ពិនិត្យ​រចនា​កូដ
+npm test           # Run unit tests
+npm run test:e2e   # Run end-to-end tests
+npm run lint       # Check code style
 ```
 
-## ការណែនាំស្តីពីការតេស្ត
+## ការណែនាំអំពីការធ្វើតេស្ត
 
-### ធ្វើតេស្តមាតិកា
+### ការផ្ទៀងផ្ទាត់មាតិកា
 
-Repository ប្រើការជំនួយបកប្រែស្វ័យប្រវត្តិ។ មិនត្រូវធ្វើតេស្តដោយដៃសម្រាប់ការបកប្រែទេ។
+ឃ្លាំងនេះប្រើដំណើរការបកប្រែស្វ័យប្រវត្តិ។ មិនចាំបាច់ធ្វើតេស្តដោយដៃសម្រាប់ការបកប្រែទេ។
 
-**ការធ្វើតេស្តដោយដៃសម្រាប់បំលាស់បំរួលមាតិកា:**
-1. ពិនិត្យមើលការបង្ហាញ Markdown ដោយមើលបង្ហាញ`preview` ឯកសារ .md
-2. ពិនិត្យតំណភ្ជាប់ទាំងអស់ តាមកន្លែងគោលដៅត្រឹមត្រូវ
-3. តេស្តឯកសារកូដណាមួយដែលបានបញ្ចូលក្នុងឯកសារ
-4. ពិនិត្យថារូបភាពផ្ទុកបានត្រឹមត្រូវ
+**ការផ្ទៀងផ្ទាត់ដោយដៃសម្រាប់ការផ្លាស់ប្តូរមាតិកា:**
+1. ពិនិត្យមើលការបង្ហាញ Markdown ដោយមើលជាមុននូវឯកសារ `.md` ឯកសារ
+2. ផ្ទៀងផ្ទាត់ថាតំណភ្ជាប់ទាំងអស់ចង្អុលទៅគោលដៅត្រឹមត្រូវ
+3. ធ្វើតេស្តកូដខ្លីៗណាមួយដែលមាននៅក្នុងឯកសារ
+4. ពិនិត្យថារូបភាពបង្ហាញបានត្រឹមត្រូវ
 
-### ការតេស្តកម្មវិធីគំរូ
+### ការធ្វើតេស្តកម្មវិធីគំរូ
 
-**គំរូ Module08/samples/08 (កម្មវិធី Electron) មានការតេស្តគ្រប់គ្រាន់:**
+**គំរូ/Module08/08 (មានការធ្វើតេស្តទូលំទូលាយ) Electron app:**
 ```bash
 cd Module08/samples/08
 
-# ប្រតិបត្តិការប្រលងទាំងអស់
+# Run all tests
 npm test
 
-# ប្រតិបត្តិការប្រលងឯកតាតែប៉ុណ្ណោះ
+# Run unit tests only
 npm test -- --testPathPattern=unit
 
-# ប្រតិបត្តិការប្រលងបញ្ចូលគ្នា
+# Run integration tests
 npm run test:integration
 
-# ប្រតិបត្តិការប្រលងចាប់ពីចំបងដល់ចុង
+# Run E2E tests
 npm run test:e2e
 
-# ពិនិត្យការគ្របដណ្តប់នៃការប្រលង
+# Check test coverage
 npm test -- --coverage
 ```
 
-**គំរូ Python ត្រូវតែតេស្តដោយដៃ:**
+**គំរូ Python គួរត្រូវបានធ្វើតេស្តដោយដៃ:**
 ```bash
-# ឧទាហរណ៍ Module08
+# Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
 python samples/04/chainlit_rag.py
 python samples/09/multi_agent_system.py
 
-# ឧទាហរណ៍សិក្ខាសាលា
+# Workshop samples
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test prompt"
 
-# ប្រើឧបករណ៍ផ្ទៀងផ្ទាត់សិក្ខាសាលា
+# Use Workshop validation tools
 cd Workshop/scripts
-python validate_samples.py  # ផ្ទៀងផ្ទាត់វេយ្យាករណ៍ និងការនាំចូល
-python test_samples.py      # រត់តេស្តផ្សែង
+python validate_samples.py  # Validate syntax and imports
+python test_samples.py      # Run smoke tests
 ```
 
-## ការណែនាំនៃរចនាសម្ព័ន្ធកូដ
+## គោលការណ៍ណែនាំអំពីរចនាប័ទ្មកូដ
 
 ### មាតិកា Markdown
 
-- ប្រើជំពូកមានដំណាក់កាលនៅល្អ (# សម្រាប់ចំណងជើង, ## សម្រាប់ផ្នែកសំខាន់, ### សម្រាប់ផ្នែករង)
-- បញ្ចូលគម្លាត កូដជាមួយភាសាកំណត់ `python`, `bash`, `javascript`
-- តាមដានដំណើរការបច្ចុប្បន្នសម្រាប់តារាង, បញ្ជី, និងការតម្រង់
-- រក្សាទុកបន្ទាត់អានបានងាយ (ប្រមាណ 80-100 តួអក្សរ ក្នុងមួយបន្ទាត់ ប៉ុន្តែមិនតឹងរឹង)
-- ប្រើតំណភ្ជាប់ទាក់ទងសម្រាប់ឯកសារផ្ទៃក្នុង
+- ប្រើលំដាប់ក្បាលចំណងជើងឱ្យស៊ីសង្វាក់គ្នា (# សម្រាប់ចំណងជើង ## សម្រាប់ផ្នែកសំខាន់ៗ ### សម្រាប់ផ្នែករង)
+- បញ្ចូលប្លុកកូដដែលមានការបញ្ជាក់ភាសា៖ ```python, ```bash, ```javascript
+- អនុវត្តតាមទម្រង់ដែលមានស្រាប់សម្រាប់តារាង បញ្ជី និងការបន្លិច
+- ធ្វើឱ្យបន្ទាត់អត្ថបទងាយអាន (ព្យាយាមកំណត់ប្រវែង ~80-100 តួអក្សរ ប៉ុន្តែមិនតឹងរ៉ឹងទេ)
+- ប្រើតំណភ្ជាប់ទាក់ទងសម្រាប់ឯកសារយោងក្នុងឃ្លាំង
 
-### រចនាសម្ព័ន្ធកូដ Python
+### រចនាប័ទ្មកូដ Python
 
-- តាម PEP 8
-- ប្រើភាពចំរូងប្រភេទ (type hints) នៅកន្លែងត្រូវការ
-- បញ្ចូល docstrings សម្រាប់មុខងារ និងថ្នាក់
-- ប្រើឈ្មោះអថេរមានន័យច្បាស់
-- រក្សាមុខងារឲ្យផ្តោត និងខ្លី
+- អនុវត្តតាមអនុសញ្ញា PEP 8
+- ប្រើ type hints តាមភាពសមស្រប
+- ដាក់ docstrings សម្រាប់មុខងារ និងថ្នាក់
+- ប្រើឈ្មោះអថេរដែលមានន័យច្បាស់
+- ធ្វើឱ្យមុខងារនីមួយៗមានគោលបំណងច្បាស់ និងសង្ខេប
 
-### រចនាសម្ព័ន្ធកូដ JavaScript/Node.js
+### JavaScript/រចនាប័ទ្មកូដ Node.js
 
 ```bash
-# គំរូ Electron អនុវត្តតាមការកំណត់ ESLint
+# Electron sample follows ESLint configuration
 cd Module08/samples/08
-npm run lint        # ពិនិត្យរកបញ្ហា​រចនាប័ទ្ម
-npm run lint:fix    # ជួសជុលបញ្ហារចនាប័ទ្មដោយស្វ័យប្រវត្តិ
-npm run format      # បំលែងទ្រង់ទ្រាយជាមួយ Prettier
+npm run lint        # Check for style issues
+npm run lint:fix    # Auto-fix style issues
+npm run format      # Format with Prettier
 ```
 
-**ប្រព័ន្ធសំខាន់:**
-- ការកំណត់ ESLint មាននៅគំរូ 08
-- Prettier សម្រាប់រៀបចំកូដ
-- ប្រើវចនានុក្រម ES6+
-- តាមដានគំរូដែលមានស្រាប់នៅក្នុងកូដ
+**អនុសញ្ញាសំខាន់ៗ:**
+- មានការកំណត់ ESLint សម្រាប់គំរូ 08
+- ប្រើ Prettier ដើម្បីរៀបចំទម្រង់កូដ
+- ប្រើវាក្យសម្ព័ន្ធ ES6+ ទំនើប
+- អនុវត្តតាមលំនាំដែលមានស្រាប់ក្នុងមូលដ្ឋានកូដ
 
-## ការណែនាំស្តីពីការផ្ញើ Pull Request
+## គោលការណ៍ណែនាំអំពី Pull Request
 
 ### ដំណើរការរួមចំណែក
 
-1. **Fork repository** និងបង្កើតសាខាថ្មីពី `main`
-2. **ធ្វើការកែប្រែ** យកតាមរចនាបថកូដ
-3. **តេស្តយ៉ាងល្អ** ប្រើការណែនាំក្នុងផ្នែកតេស្តខាងលើ
-4. **Commit ជាមួយសារ​​ច្បាស់លាស់** តាមបែបបទ Conventional Commits
-5. **Push ទៅ fork របស់អ្នក** ហើយបង្កើត pull request
-6. **ឆ្លើយតបនឹងមតិយោបល់** ពីអ្នកគ្រប់គ្រងពេលពិនិត្យ
+1. **Fork ឃ្លាំង** ហើយបង្កើត branch ថ្មីពី `main`
+2. **ធ្វើការផ្លាស់ប្តូររបស់អ្នក** ដោយអនុវត្តតាមគោលការណ៍ណែនាំអំពីរចនាប័ទ្មកូដ
+3. **ធ្វើតេស្តឱ្យបានហ្មត់ចត់** ដោយប្រើការណែនាំអំពីការធ្វើតេស្តខាងលើ
+4. **Commit ដោយប្រើសារច្បាស់លាស់** តាមទម្រង់ conventional commits
+5. **Push ទៅកាន់ fork របស់អ្នក** ហើយបង្កើត pull request
+6. **ឆ្លើយតបនឹងមតិយោបល់** ពីអ្នកថែទាំគម្រោងក្នុងអំឡុងពេលពិនិត្យ
 
-### ការផ្តល់ឈ្មោះសាខា
+### អនុសញ្ញាដាក់ឈ្មោះ Branch
 
-- `feature/<module>-<description>` - សម្រាប់មុខងារថ្មី ឬមាតិកា
-- `fix/<module>-<description>` - សម្រាប់កែតម្រូវកំហុស
-- `docs/<description>` - សម្រាប់កែលម្អឯកសារ
-- `refactor/<description>` - សម្រាប់ផ្លាស់ប្តូរកូដ
+- `feature/<module>-<description>` - សម្រាប់មុខងារថ្មី ឬមាតិកាថ្មី
+- `fix/<module>-<description>` - សម្រាប់ការកែបញ្ហា
+- `docs/<description>` - សម្រាប់ការកែលម្អឯកសារ
+- `refactor/<description>` - សម្រាប់ការរៀបចំកូដឡើងវិញ
 
-### រូបមន្តសារ Commit
+### ទម្រង់សាររបស់ Commit
 
-តាម [Conventional Commits](https://www.conventionalcommits.org/):
+អនុវត្តតាម [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,362 +356,365 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### ទ្រង់ទ្រាយចំណងជើង
+### ទម្រង់ចំណងជើង
 ```
 [ModuleXX] Brief description of change
 ```
-or
+ឬ
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### ច្បាប់ក្រមសីលធម៌
+### ក្រមសីលធម៌
 
-អ្នករួមចំណែកទាំងអស់ត្រូវតែអនុវត្តតាម [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). សូមពិនិត្យមើល [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) មុនពេលរួមចំណែក។
+អ្នករួមចំណែកទាំងអស់ត្រូវអនុវត្តតាម [ក្រមសីលធម៌ប្រភពបើកចំហរបស់ Microsoft](https://opensource.microsoft.com/codeofconduct/)។ សូមអាន [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) មុនពេលរួមចំណែក។
 
-### មុនដាក់ស្នើ
+### មុនពេលដាក់ស្នើ
 
-**សម្រាប់ការបំលាស់បំរួលមាតិកា:**
-- មើលមុនឯកសារ Markdown ដែលបានកែប្រែ
-- ពិនិត្យតំណភ្ជាប់ និងរូបភាព
-- ជួសជុលកំហុសអក្ខរកម្ម និងវេយ្យាករណ៍
+**សម្រាប់ការផ្លាស់ប្តូរមាតិកា:**
+- មើលជាមុនឯកសារ Markdown ទាំងអស់ដែលបានកែប្រែ
+- ផ្ទៀងផ្ទាត់ថាតំណភ្ជាប់ និងរូបភាពដំណើរការ
+- ពិនិត្យកំហុសអក្ខរាវិរុទ្ធ និងវេយ្យាករណ៍
 
-**សម្រាប់ការកែប្រែកូដគំរូ (Module08/samples/08):**
+**សម្រាប់ការផ្លាស់ប្តូរកូដគំរូ (គំរូ/Module08/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**សម្រាប់ការកែប្រែកូដ Python:**
-- តេស្តថាគំរូរត់បានជោគជ័យ
-- ពិនិត្យឲ្យប្រាកដថាការគ្រប់គ្រងកំហុសបានត្រឹមត្រូវ
-- ត្រួតពិនិត្យឲ្យប្រាកដថាគួរត្រូវជាមួយ Foundry Local
+**សម្រាប់ការផ្លាស់ប្តូរគំរូ Python:**
+- ធ្វើតេស្តថាគំរូដំណើរការបានជោគជ័យ
+- ផ្ទៀងផ្ទាត់ថាការដោះស្រាយកំហុសដំណើរការ
+- ពិនិត្យភាពឆបគ្នាជាមួយ Foundry Local
 
 ### ដំណើរការពិនិត្យ
 
-- ការផ្លាស់ប្ដូរមាតិកាសិក្សាត្រូវបានពិនិត្យសម្រាប់ភាពត្រឹមត្រូវ និងច្បាស់លាស់
-- គំរូកូដត្រូវបានតេស្តសម្រាប់មុខងារ
-- ការអាប់ដេតបកប្រែដោយស្វ័យប្រវត្តិកម្មវិធី GitHub Actions
+- ការផ្លាស់ប្តូរមាតិកាអប់រំត្រូវបានពិនិត្យលើភាពត្រឹមត្រូវ និងភាពច្បាស់លាស់
+- កូដគំរូត្រូវបានធ្វើតេស្តលើមុខងារ
+- ការធ្វើបច្ចុប្បន្នភាពការបកប្រែត្រូវបានគ្រប់គ្រងដោយស្វ័យប្រវត្តិតាមរយៈ GitHub Actions
 
 ## ប្រព័ន្ធបកប្រែ
 
-**សំខាន់**៖ Repository នេះប្រើប្រព័ន្ធបកប្រែស្វ័យប្រវត្តិកម្មវិធី GitHub Actions។
+**សំខាន់:** ឃ្លាំងនេះប្រើការបកប្រែស្វ័យប្រវត្តិតាមរយៈ GitHub Actions។
 
-- បកប្រែរក្សាទុកក្នុងថត `/translations/` (ជាង ៥០ភាសា)
-- ប្រើការងារ `co-op-translator.yml` ដើម្បីបកប្រែស្វ័យប្រវត្តិ
-- **កុំកែប្រែផ្ទាល់គ្រប់ឯកសារបកប្រែ** ពួកវានឹងត្រូវបានលុបចោល
-- ត្រូវកែតែឯកសារប្រែភាសាអង់គ្លេសនៅថតគេហដ្ឋាន និងថតម៉ូឌុល
-- ការបកប្រែរកើតឡើងដោយស្វ័យប្រវត្តិពេល push ទៅសាខា `main`
+- ការបកប្រែស្ថិតនៅក្នុងថត `/translations/` ថត (ជាង 50 ភាសា)
+- ដំណើរការដោយស្វ័យប្រវត្តិតាមរយៈ `co-op-translator.yml` workflow
+- **កុំកែសម្រួលឯកសារបកប្រែដោយដៃ** - ព្រោះវានឹងត្រូវបានសរសេរជាន់
+- កែសម្រួលតែឯកសារប្រភពជាភាសាអង់គ្លេសនៅថត root និងថតម៉ូឌុលប៉ុណ្ណោះ
+- ការបកប្រែត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិនៅពេល push ទៅកាន់ branch `main` branch
 
-## ការតភ្ជាប់ Foundry Local
+## ការរួមបញ្ចូល Foundry Local
 
-គំរូ Module08 ភាគច្រើនត្រូវការកម្មវិធី Microsoft Foundry Local ដើម្បីជួយជំរុញ។
+គំរូភាគច្រើនរបស់ Module08 ត្រូវការឱ្យ Microsoft Foundry Local កំពុងដំណើរការ។
 
-### ការដំឡើង និងតំឡើង
+### ការដំឡើង និងរៀបចំ
 
-**តំឡើង Foundry Local:**
+**ដំឡើង Foundry Local:**
 ```bash
-# វីនដូរ
+# Windows
 winget install Microsoft.FoundryLocal
 
-# ម៉ាេកអូស៍
+# macOS
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**តំឡើង Python SDK:**
+**ដំឡើង Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### ចាប់ផ្តើម Foundry Local
 ```bash
-# ចាប់ផ្តើមសេវា និងរត់ម៉ូដែល (ទាញយកដោយស្វ័យប្រវត្តិប្រសិនបើត្រូវការ)
-foundry model run phi-3.5-mini
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
-# ឬប្រើឈ្មោះដូចគ្នារបស់ម៉ូដែលសម្រាប់ការបង្កើតប្រសិទ្ធភាពរបស់ឧបករណ៍ដោយស្វ័យប្រវត្តិ
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Check service status
+foundry server status
 
-# ពិនិត្យสถานភាពសេវា
-foundry service status
-
-# បញ្ជីម៉ូដែលដែលមានស្រាប់
-foundry model ls
+# List available models
+foundry model list
 ```
 
 ### ការប្រើប្រាស់ SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# ប្រើនាមតំណាងម៉ូដែលសម្រាប់ការរចនាផ្គាប់រឹងស្វ័យប្រវត្តិ
-alias = "phi-4-mini"
-
-# បង្កើតអ្នកគ្រប់គ្រង (ចាប់ផ្តើមសេវាកម្មស្វ័យប្រវត្តិ និងផ្ទុកម៉ូដែល)
-manager = FoundryLocalManager(alias)
-
-# កំណត់រចនាសម្ព័ន្ធអតិថិជន OpenAI សម្រាប់សេវាកម្ម Foundry ក្នុងតំបន់
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# ប្រើម៉ូដែល
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### បញ្ជាក់ការដំណើរការ Foundry Local
+### ផ្ទៀងផ្ទាត់ Foundry Local
 ```bash
-# ស្ថានភាពសេវាកម្ម និងចំណុចបញ្ចប់
-foundry service status
+# Service status and endpoint
+foundry server status
 
-# បញ្ជីម៉ូដែលដែលបានផ្ទុក (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# កំណត់ចំណាំ: ព័រត្រូវបានបង្ហាញនៅពេលបើកដំណើរការ 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### អថេរបរិស្ថិតសម្រាប់គំរូ
+### អថេរបរិស្ថានសម្រាប់គំរូ
 
-សំភារៈភាគច្រើនប្រើអថេរបរិស្ថិតខាងក្រោម:
+គំរូភាគច្រើនប្រើអថេរបរិស្ថានទាំងនេះ៖
 ```bash
-# ការកំណត់ Foundry ទីន់់
-# សម្គាល់៖ SDK (FoundryLocalManager) ស្វ័យប្រវត្តិរកឃើញចំណុចផុតកំណត់
-set MODEL=phi-4-mini  # ឬ phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # មិនទាមទារសម្រាប់ការប្រើប្រាស់ក្នុងតំបន់
+# Foundry Local configuration
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# ចំណុចផុតកំណត់ដោយដៃ (បើមិនប្រើ SDK)
-# លេខផតផ្តល់តាមរយៈ 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# សម្រាប់ Azure OpenAI fallback (ជាជម្រើស)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**ចំណាំ**: នៅពេលប្រើ `FoundryLocalManager`, SDK នឹងរៀបចំស្វ័យប្រវត្តិត្រូវការណ៍សេវាកម្ម និងបង្ហោះម៉ូដែល។ ឈ្មោះកាត់ម៉ូដែល (ដូចជា `phi-3.5-mini`) ជួយធានាថាម៉ូដែលល្អបំផុតត្រូវបានជ្រើសរើសសម្រាប់ឧបករណ៍របស់អ្នក។
+**ចំណាំ**: Foundry Local SDK 2.5.0 ដំណើរការ inference នៅក្នុងដំណើរការកម្មវិធីតាមលំនាំដើម។ គំរូដែលប្រើ HTTP ឆបគ្នាជាមួយ OpenAI ត្រូវចាប់ផ្តើមសេវា web ជាជម្រើសដោយច្បាស់ ហើយប្រើ URL ដែលសេវានោះរាយការណ៍។ ឈ្មោះកាត់តាមកាតាឡុក និងវ៉ារ្យ៉ង់ដែលមានអាស្រ័យលើផ្នែករឹង ហើយអាចប្រែប្រួលតាមពេលវេលា។ កញ្ចប់ Python ត្រូវបានចាត់ថ្នាក់ជា Alpha; CLI មានស្ថានភាព Preview។
 
-## ការសាងសង់ និងការបញ្ជូន
+## ការបង្កើត និងដាក់ឱ្យប្រើប្រាស់
 
-### ការបញ្ជូនមាតិកា
+### ការដាក់ឱ្យប្រើប្រាស់មាតិកា
 
-Repository នេះគឺមានតែឯកសារព័ត៌មាន ហើយមិនចាំបាច់មានដំណើរការសាងសង់សម្រាប់មាតិកា៕
+ឃ្លាំងនេះជាចម្បងជាឯកសារប៉ុណ្ណោះ - មិនចាំបាច់មានដំណើរការបង្កើតសម្រាប់មាតិកាទេ។
 
-### ការសាងសង់កម្មវិធីគំរូ
+### ការបង្កើតកម្មវិធីគំរូ
 
-**កម្មវិធី Electron (Module08/samples/08):**
+**កម្មវិធី Electron (គំរូ/Module08/08):**
 ```bash
 cd Module08/samples/08
 
-# រចនាសម្ព័ន្ធអភិវឌ្ឍន៍
+# Development build
 npm run dev
 
-# រចនាសម្ព័ន្ធផលិតកម្ម
+# Production build
 npm run build
 
-# បង្កើតកម្មវិធីដំឡើង Windows
+# Create Windows installer
 npm run dist
 
-# បង្កើតកម្មវិធីអាចចល័តបាន
+# Create portable executable
 npm run pack
 ```
 
 **គំរូ Python:**
-គ្មានដំណើរការសាងសង់ - គំរូរត្រូវបានរត់ដោយផ្ទាល់ជាមួយ Python interpreter។
+មិនចាំបាច់មានដំណើរការបង្កើតទេ - ដំណើរការគំរូដោយផ្ទាល់ជាមួយកម្មវិធីបកប្រែ Python។
 
-## បញ្ហាធម្មតា និងវិធីដោះស្រាយ
+## បញ្ហាទូទៅ និងការដោះស្រាយបញ្ហា
 
-> **គន្លឹះ**: ពិនិត្យ [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) សម្រាប់បញ្ហាទូទៅ និងដំណោះស្រាយ។
+> **គន្លឹះ**: ពិនិត្យ [បញ្ហា GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) សម្រាប់បញ្ហា និងដំណោះស្រាយដែលគេស្គាល់។
 
-### បញ្ហាសំខាន់ (បិទខ្សែ)
+### បញ្ហាធ្ងន់ធ្ងរ (រារាំងការងារ)
 
-#### Foundry Local មិនដំណើរការ
-**បញ្ហា:** គំរូបរាជ័យដោយកំហុសភ្ជាប់
+#### Foundry Local មិនកំពុងដំណើរការ
+**បញ្ហា:** គំរូបរាជ័យដោយសារកំហុសការតភ្ជាប់
 
 **ដំណោះស្រាយ:**
 ```bash
-# ពិនិត្យមើលថា សេវាកម្មកំពុងដំណើរការឬទេ
-foundry service status
+# Check if service is running
+foundry server status
 
-# ចាប់ផ្ដើមសេវាកម្មជាមួយម៉ូដែលមួយ
-foundry model run phi-4-mini
+# Start service with a model
+foundry run qwen3-0.6b
 
-# ឬចាប់ផ្ដើមសេវាកម្មដោយច្បាស់លាស់
-foundry service start
+# Or explicitly start service
+foundry server start
 
-# រាយបញ្ជីម៉ូដែលដែលបានបញ្ចូល
-foundry model ls
+# List loaded models
+foundry model list
 
-# ធ្វើការផ្ទៀងផ្ទាត់តាមរយៈ REST API (ព្រិលត្រូវបានបង្ហាញនៅក្នុង 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### បញ្ហាទូទៅ (មធ្យម)
+### បញ្ហាទូទៅ (កម្រិតមធ្យម)
 
-#### បញ្ហាពី Python Virtual Environment
+#### បញ្ហាបរិស្ថាននិម្មិត Python
 **បញ្ហា:** កំហុសនាំចូលម៉ូឌុល
 
 **ដំណោះស្រាយ:**
 ```bash
-# ប្រាកដថាបរិយាកាសវីរុជួបបានបើកដំណើរការ
-# វីនដូស
+# Ensure virtual environment is activated
+# Windows
 .venv\Scripts\activate
 # macOS/Linux
 source .venv/bin/activate
 
-# ធ្វើបច្ចុប្បន្នភាពការពឹងផ្អែកឡើងវិញ
+# Reinstall dependencies
 pip install -r requirements.txt
 ```
 
-#### បញ្ហាសាងសង់ Electron
-**បញ្ហា:** npm install ឬ build បរាជ័យ
+#### បញ្ហាការបង្កើត Electron
+**បញ្ហា:** ការបរាជ័យ npm install ឬ build
 
 **ដំណោះស្រាយ:**
 ```bash
 cd Module08/samples/08
-# ដំឡើងស្អាត
+# Clean install
 npm run clean
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### បញ្ហាដំណើរការអភិវឌ្ឍ (តិចតួច)
+### បញ្ហា Workflow (តិចតួច)
 
-#### បញ្ហាសង្គ្រាមការបកប្រែ
-**បញ្ហា:** Pull request បកប្រែជួបបញ្ហាជំហរប់ពាក់ព័ន្ធ
+#### ជម្លោះក្នុងដំណើរការបកប្រែ
+**បញ្ហា:** Pull request បកប្រែមានជម្លោះជាមួយការផ្លាស់ប្តូររបស់អ្នក
 
 **ដំណោះស្រាយ:**
-- កែទាំងអស់នៅក្នុងមាតិកាភាសាអង់គ្លេស
-- អនុញ្ញាតឲ្យប្រព័ន្ធបកប្រែស្វ័យប្រវត្តិត្រូវតែដោះស្រាយ
-- ប្រសិនបើមានបញ្ហា សូម merges `main` តាមសាខារបស់អ្នកបន្ទាប់ពីបញ្ចូលការបកប្រែ
+- កែសម្រួលតែឯកសារប្រភពជាភាសាអង់គ្លេសប៉ុណ្ណោះ
+- ទុកឱ្យដំណើរការបកប្រែស្វ័យប្រវត្តិដោះស្រាយការបកប្រែ
+- ប្រសិនបើមានជម្លោះ សូមបញ្ចូល `main` ទៅក្នុង branch របស់អ្នក បន្ទាប់ពីការបកប្រែត្រូវបានបញ្ចូលរួច
 
-#### បញ្ហាទាញយកម៉ូដែល
+#### ការទាញយកម៉ូដែលបរាជ័យ
 **បញ្ហា:** Foundry Local បរាជ័យក្នុងការទាញយកម៉ូដែល
 
 **ដំណោះស្រាយ:**
 ```bash
-# សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត
-# ដកចេញផ្ទុកម៉ូឌែល ហើយព្យាយាមម្តងទៀត
-foundry model remove <model-alias>
-foundry model run <model-alias>
+# Check internet connectivity
+# Clear model cache and retry
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
-# ពិនិត្យកន្លែងទំនេរក្នុងឌីស្ក์ (ម៉ូឌែល​អាចមានទំហំនៅចន្លោះ 2-16GB)
-# ដាក់ពិនិត្យការកំណត់Firewall ដើម្បីអនុញ្ញាតឲ្យទាញយក.Documents_Userok now translate to vietnamese (vi)
+# Check available disk space (models can be 2-16GB)
+# Verify firewall settings allow downloads
 ```
 
 ## ធនធានបន្ថែម
 
-### ផ្លូវការសិក្សា
-- **ផ្លូវអ្នកចាប់ផ្តើម:** Module01-02 (៧-៩ ម៉ោង)
-- **ផ្លូវកម្រិតមធ្យម:** Module03-04 (៩-១១ ម៉ោង)
-- **ផ្លូវកម្រិតខ្ពស់:** Module05-07 (១២-១៥ ម៉ោង)
-- **ផ្លូវអ្នកជំនាញ:** Module08 (៨-១០ ម៉ោង)
-- **សិក្ខាសាលាដោយដៃ:** សម្ភារៈវគ្គសិក្សា (៦-៨ ម៉ោង)
+### ផ្លូវសិក្សា
+- **ផ្លូវអ្នកចាប់ផ្តើម:** ម៉ូឌុល 01-02 (7-9 ម៉ោង)
+- **ផ្លូវកម្រិតមធ្យម:** ម៉ូឌុល 03-04 (9-11 ម៉ោង)
+- **ផ្លូវកម្រិតខ្ពស់:** ម៉ូឌុល 05-07 (12-15 ម៉ោង)
+- **ផ្លូវអ្នកជំនាញ:** ម៉ូឌុល 08 (8-10 ម៉ោង)
+- **សិក្ខាសាលាអនុវត្តផ្ទាល់:** សម្ភារៈសិក្ខាសាលា (6-8 ម៉ោង)
 
-### មាតិកាមេរៀនសំខាន់
-- **Module01:** មូលដ្ឋាន EdgeAI និងករណីរៀនជាក់ស្តែង
-- **Module02:** គ្រួសារម៉ូដែលភាសាទឹកចិត្ត (SLM) និងរចនា
-- **Module03:** យុទ្ធសាស្ត្របំពេញនៅលើដីឡូក និងមេឃ
-- **Module04:** ការបញ្ជូលម៉ូដែលជាមួយវេទិកាច្រើន (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - ប្រតិបត្តិការផលិតកម្ម
-- **Module06:** បំណង AI និងហៅមុខងារ
-- **Module07:** ការអនុវត្តលើវេទិកាពិសេស
-- **Module08:** សំណុំឧបករណ៍ Foundry Local ជាមួយគំរូទាំង 10
+### មាតិកាម៉ូឌុលសំខាន់ៗ
+- **Module01:** មូលដ្ឋានគ្រឹះ EdgeAI និងករណីសិក្សាពីពិភពពិត
+- **Module02:** ម៉ូដែលភាសាតូច (SLM) គ្រួសារ និងស្ថាបត្យកម្ម
+- **Module03:** យុទ្ធសាស្ត្រដាក់ឱ្យប្រើប្រាស់ក្នុងម៉ាស៊ីន និងលើ cloud
+- **Module04:** ការបង្កើនប្រសិទ្ធភាពម៉ូដែលដោយប្រើក្របខ័ណ្ឌច្រើន (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - ប្រតិបត្តិការសម្រាប់បរិស្ថានផលិតកម្ម
+- **Module06:** ភ្នាក់ងារ AI និងការហៅមុខងារ
+- **Module07:** ការអនុវត្តជាក់លាក់តាមវេទិកា
+- **Module08:** ប្រអប់ឧបករណ៍ Foundry Local ជាមួយគំរូទូលំទូលាយចំនួន 10
 
-### ភាពផ្អែកខាងក្រៅ
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - ម៉ូដែល AI ដំណើរការផ្ទាល់ជាមួយ OpenAI-compatible API
-  - [ឯកសារព័ត៌មាន](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+### ភាពអាស្រ័យខាងក្រៅ
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - បរិយាកាសដំណើរការម៉ូដែល AI ក្នុងមូលដ្ឋាន ជាមួយ API ដែលឆបគ្នានឹង OpenAI
+  - [ឯកសារណែនាំ](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - វេទិកាបញ្ជូលម៉ូដែល
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - សំណុំឧបករណ៍បញ្ជូលម៉ូដែល
-- [OpenVINO](https://docs.openvino.ai/) - វេទិកាបញ្ជូលដែល Intel ផ្តល់ជូន
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - ក្របខ័ណ្ឌបង្កើនប្រសិទ្ធភាព
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - ប្រអប់ឧបករណ៍បង្កើនប្រសិទ្ធភាពម៉ូដែល
+- [OpenVINO](https://docs.openvino.ai/) - ប្រអប់ឧបករណ៍បង្កើនប្រសិទ្ធភាពរបស់ Intel
 
-## កំណត់សម្គាល់ជាក់លាក់កម្មវិធី
+## កំណត់ចំណាំជាក់លាក់តាមគម្រោង
 
 ### កម្មវិធីគំរូ Module08
 
-Repository មានកម្មវិធីគំរូ 10 ផ្តល់ជូនដោយពេញលេញ៖
+ឃ្លាំងផ្ទុកនេះមានកម្មវិធីគំរូទូលំទូលាយចំនួន 10៖
 
-1. **01-REST Chat Quickstart** - ការបញ្ចូល OpenAI SDK មូលដ្ឋាន
-2. **02-OpenAI SDK Integration** - លក្ខណៈប្រើប្រាស់ SDK ជាដំណាក់កាលខ្ពស់
-3. **03-Model Discovery & Benchmarking** - ឧបករណ៍ប្រៀបធៀបម៉ូដែល
-4. **04-Chainlit RAG Application** - ការបង្កើតតាមការទាញយកបន្ថែម
-5. **05-Multi-Agent Orchestration** - ការត្រួតត្រាបុគ្គលអាជ្ញា
-6. **06-Models-as-Tools Router** - ការបញ្ជូនម៉ូដែលឆ្លាតវៃ
-7. **07-Direct API Client** - ការបញ្ចូល API ផ្ទាល់
-8. **08-Windows 11 Chat App** - កម្មវិធីតុ Electron ដំណើរការលើ Windows
-9. **09-Advanced Multi-Agent System** - ប្រព័ន្ធបុគ្គលជាច្រើនដំណើរការ
-10. **10-Foundry Tools Framework** - ការបញ្ចូល LangChain/Semantic Kernel
+1. **01-ចាប់ផ្តើមរហ័សជជែកតាម REST** - ការរួមបញ្ចូល OpenAI SDK កម្រិតមូលដ្ឋាន
+2. **02-ការរួមបញ្ចូល OpenAI SDK** - មុខងារ SDK កម្រិតខ្ពស់
+3. **03-ការស្វែងរក និងការវាយតម្លៃសមត្ថភាពម៉ូដែល** - ឧបករណ៍ប្រៀបធៀបម៉ូដែល
+4. **04-កម្មវិធី RAG ជាមួយ Chainlit** - ការបង្កើតដែលបន្ថែមព័ត៌មានពីការស្វែងរក
+5. **05-ការរៀបចំភ្នាក់ងារច្រើន** - ការសម្របសម្រួលភ្នាក់ងារកម្រិតមូលដ្ឋាន
+6. **06-រ៉ោតទ័រម៉ូដែលជាឧបករណ៍** - ការកំណត់ទិសដៅម៉ូដែលដោយឆ្លាតវៃ
+7. **07-កម្មវិធីភ្ញៀវ API ផ្ទាល់** - ការរួមបញ្ចូល API កម្រិតទាប
+8. **08-កម្មវិធីជជែក Windows 11** - កម្មវិធីកុំព្យូទ័រលើតុ Electron ដើម
+9. **09-ប្រព័ន្ធភ្នាក់ងារច្រើនកម្រិតខ្ពស់** - ការរៀបចំភ្នាក់ងារស្មុគស្មាញ
+10. **10-ក្របខ័ណ្ឌ Foundry Tools** - LangChain/ការរួមបញ្ចូល Semantic Kernel
 
-### កម្មវិធីគំរូ Workshop
+### កម្មវិធីគំរូសម្រាប់សិក្ខាសាលា
 
+សិក្ខាសាលានេះរួមមានវគ្គបន្តបន្ទាប់គ្នាចំនួន 6 ដែលមានការអនុវត្តជាក់ស្តែង៖
 
-កម្មវិធីហ្វឹកហ្វឺនរួមមានវគ្គសិក្សាចំនួន៦ ដែលមានការអនុវត្តជាក់ស្តែង៖
+1. **វគ្គ 01** - ការចាប់ផ្តើមជជែកជាមួយការរួមបញ្ចូល Foundry Local
+2. **វគ្គ 02** - បំពង់ដំណើរការ RAG និងការវាយតម្លៃដោយប្រើ RAGAS
+3. **វគ្គ 03** - ការវាយតម្លៃសមត្ថភាពម៉ូដែលប្រភពបើកចំហ
+4. **វគ្គ 04** - ការប្រៀបធៀប និងជ្រើសរើសម៉ូដែល
+5. **វគ្គ 05** - ប្រព័ន្ធរៀបចំភ្នាក់ងារច្រើន
+6. **វគ្គ 06** - ការកំណត់ទិសដៅម៉ូដែល និងការគ្រប់គ្រងបំពង់ដំណើរការ
 
-1. **វគ្គសិក្សា ០១** - ការចាប់ផ្តើមជជែកជាមួយការរួមបញ្ចូល Foundry Local
-2. **វគ្គសិក្សា ០២** - ខ្សែបណ្តាញ RAG និងការវាយតម្លៃជាមួយ RAGAS
-3. **វគ្គសិក្សា ០៣** - ការប្រៀបធៀបទ្រព្យសម្បត្តិ open-source
-4. **វគ្គសិក្សា ០៤** - ការប្រៀបធៀបទ្រព្យសម្បត្តិ និងការជ្រើសរើស
-5. **វគ្គសិក្សា ០៥** - ប្រព័ន្ធច្រកចេញអ្នកតំណាងច្រើន
-6. **វគ្គសិក្សា ០៦** - ការបញ្ជូនម៉ូដែល និងការគ្រប់គ្រងខ្សែបណ្តាញ
+គំរូនីមួយៗបង្ហាញពីទិដ្ឋភាពផ្សេងៗនៃការអភិវឌ្ឍ AI លើឧបករណ៍គែម ដោយប្រើ Foundry Local។
 
-គំរូនីមួយៗបង្ហាញពីផ្នែកផ្សេងៗនៃការអភិវឌ្ឍ Edge AI ជាមួយ Foundry Local។
+### ការពិចារណាអំពីប្រសិទ្ធភាព
 
-### ការពិចារណាពីការអនុវត្តន៍
-
-- SLMs មានការបង្កើតសម្រាប់ការដំឡើងនៅតំបន់ edge (RAM ២-១៦GB)
-- ការទាយថ្នាក់ជាលokal ផ្តល់ម៉ោងឆ្លើយតប ៥០-៥០០ms
-- វិធីសាស្ត្របំលែងទំហំទទួលបានការចុះតម្លៃ ៧៥% ដោយរក្សាទុកកម្រិតប្រសិទ្ធភាព ៨៥%
-- មានសមត្ថភាពជជែកពេលវេលាពិតជាមួយម៉ូដែលក្នុងស្រុក
+- SLM ត្រូវបានបង្កើនប្រសិទ្ធភាពសម្រាប់ការដាក់ឱ្យប្រើលើឧបករណ៍គែម (RAM 2-16GB)
+- ការសន្និដ្ឋានក្នុងមូលដ្ឋានផ្តល់ពេលឆ្លើយតប 50-500ms
+- បច្ចេកទេសបង្រួមទំហំម៉ូដែលអាចកាត់បន្ថយទំហំបាន 75% ខណៈរក្សាប្រសិទ្ធភាពបាន 85%
+- សមត្ថភាពសន្ទនាតាមពេលវេលាជាក់ស្តែងជាមួយម៉ូដែលក្នុងមូលដ្ឋាន
 
 ### សុវត្ថិភាព និងភាពឯកជន
 
-- ការបញ្ចូលទិន្នន័យទាំងអស់កើតមានក្នុងស្រុក - គ្មានទិន្នន័យផ្ញើទៅពពក
-- សមស្របសម្រាប់កម្មវិធីដែលមានសុវត្ថិភាពខ្ពស់ (សុខាភិបាល, ហិរញ្ញវត្ថុ)
-- បំពេញតម្រូវការកម្មសិទ្ធិទិន្នន័យ
-- Foundry Local ដំណើរការជាស្ថានអង្គភាពក្នុងផ្នែកក្នុងស្រុក
+- ការដំណើរការទាំងអស់ធ្វើឡើងក្នុងមូលដ្ឋាន - គ្មានទិន្នន័យត្រូវបានផ្ញើទៅក្លោដទេ
+- សមស្របសម្រាប់កម្មវិធីដែលមានតម្រូវការការពារភាពឯកជនខ្ពស់ (សុខាភិបាល ហិរញ្ញវត្ថុ)
+- បំពេញតាមតម្រូវការអធិបតេយ្យភាពទិន្នន័យ
+- Foundry Local ដំណើរការទាំងស្រុងលើផ្នែករឹងក្នុងមូលដ្ឋាន
 
-## លទ្ធភាពទទួលជំនួយ
+## ស្វែងរកជំនួយ
 
-### ឯកសារ
+### ឯកសារណែនាំ
 
-- **README សំខាន់**: [README.md](README.md) - សង្ខេបរ៉ែប៉ូស៊ីទូរី និងផ្លូវកំណត់ការសិក្សា
-- **មេរៀនសិក្សា**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - ធនធានសិក្សា និងពេលវេលា
-- **ការគាំទ្រ**: [SUPPORT.md](SUPPORT.md) - របៀបទទួលបានជំនួយ
-- **សុវត្ថិភាព**: [SECURITY.md](SECURITY.md) - របាយការណ៍បញ្ហាសុវត្ថិភាព
+- **README ចម្បង**: [README.md](README.md) - ទិដ្ឋភាពទូទៅនៃឃ្លាំងផ្ទុក និងផ្លូវសិក្សា
+- **សៀវភៅណែនាំការសិក្សា**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - ធនធានសិក្សា និងកាលវិភាគ
+- **ជំនួយ**: [SUPPORT.md](SUPPORT.md) - របៀបទទួលបានជំនួយ
+- **សុវត្ថិភាព**: [SECURITY.md](SECURITY.md) - រាយការណ៍បញ្ហាសុវត្ថិភាព
 
-### គាំទ្រសហគមន៍
+### ជំនួយពីសហគមន៍
 
-- **បញ្ហា GitHub**: [រាយការណ៍កំហុស ឬសំណូមពរពិសេស](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **ការពិភាក្សា GitHub**: [សួរបញ្ហា និងចែករំលែកគំនិត](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **បញ្ហានៅ GitHub**: [រាយការណ៍កំហុស ឬស្នើសុំមុខងារ](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **ការពិភាក្សានៅ GitHub**: [សួរសំណួរ និងចែករំលែកគំនិត](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - **បញ្ហា Foundry Local**: [បញ្ហាបច្ចេកទេសជាមួយ Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
-### ព័ត៌មានទំនាក់ទំនង
+### ទំនាក់ទំនង
 
-- **អ្នកថែទាំ**: មើល [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **បញ្ហាសុវត្ថិភាព**: តាមដានការបញ្ចេញព័ត៌មានដោយទំនួលខុសត្រូវក្នុង [SECURITY.md](SECURITY.md)
-- **ការគាំទ្រពី Microsoft**: សម្រាប់ការគាំទ្រអាជីវកម្ម សូមទំនាក់ទំនងសេវាអតិថិជន Microsoft
+- **អ្នកថែទាំគម្រោង**: មើល [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **បញ្ហាសុវត្ថិភាព**: អនុវត្តតាមការបង្ហាញព័ត៌មានដោយទទួលខុសត្រូវនៅក្នុង [SECURITY.md](SECURITY.md)
+- **ជំនួយពី Microsoft**: សម្រាប់ជំនួយកម្រិតសហគ្រាស សូមទាក់ទងសេវាអតិថិជន Microsoft
 
 ### ធនធានបន្ថែម
 
-- **Microsoft Learn**: [ផ្លូវកំណត់សិក្សា AI និងការសិក្សា ម៉ាស៊ីនរៀន](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **ឯកសារ Foundry Local**: [ឯកសារផ្លូវការជាផ្លូវការ](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **គំរូសហគមន៍**: ពិនិត្យមើល [ការពិភាក្សា GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) សម្រាប់ការបរិច្ចាកពីសហគមន៍
+- **Microsoft Learn**: [ផ្លូវសិក្សា AI និង Machine Learning](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **ឯកសារ Foundry Local**: [ឯកសារផ្លូវការ](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **គំរូពីសហគមន៍**: ពិនិត្យមើល [ការពិភាក្សានៅ GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) សម្រាប់ការចូលរួមពីសហគមន៍
 
 ---
 
-**នេះគឺជារូបិយភាពសិក្សាដើម្បីបង្រៀនអំពីការអភិវឌ្ឍ Edge AI។ ទឹកប្រាក់ចម្បង​គឺធ្វើឲ្យខ្លួនអប់រំកាន់តែល្អ និងបន្ថែម/បំលែងកម្មវិធីគំរូដែលបង្ហាញគំនិត Edge AI។**
+**នេះជាឃ្លាំងផ្ទុកសម្រាប់ការអប់រំ ដែលផ្តោតលើការបង្រៀនការអភិវឌ្ឍ AI លើឧបករណ៍គែម។ របៀបរួមចំណែកចម្បងគឺការកែលម្អខ្លឹមសារអប់រំ និងការបន្ថែម/និងការកែលម្អកម្មវិធីគំរូដែលបង្ហាញពីគោលគំនិត AI លើឧបករណ៍គែម.**
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះបីយើងខិតខំផ្តល់ភាពត្រឹមត្រូវ ក៏សូមយល់ឱ្យបានថាការបកប្រែដោយស្វ័យប្រវត្តិ​អាចមានកំហុស ឬ ខុសប្រក្រតីខ្លះៗ។ ឯកសារដើមក្នុងភាសាដើមត្រូវបានគេចាត់ទុកថាជាមួយប្រភពដែលមានសិទ្ធិ។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែដោយមនុស្សជំនាញត្រូវបានផ្តល់អនុសាសន៍។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬ ការបកអក្សរខុសៗដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

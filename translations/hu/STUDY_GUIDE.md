@@ -1,194 +1,135 @@
-# EdgeAI kezdőknek: Tanulási útvonalak és tanulmányi ütemterv
+# EdgeAI kezdőknek: tanulási útvonalak és tanulási ütemterv
 
-### Koncentrált tanulási útvonal (1 hét)
+A tananyag egy bevezetőből és a 01–08. modulból áll. Az alábbi útvonalak segítségével
+válassz a céljaidnak megfelelő sorrendet, majd válaszd ki a kapcsolódó gyakorlatokat és
+példákat.
 
-| Nap | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 0. nap | 0. modul: Bevezetés az EdgeAI-ba | 1-2 óra |
-| 1. nap | 1. modul: EdgeAI alapjai | 3 óra |
-| 2. nap | 2. modul: SLM alapok | 3 óra |
-| 3. nap | 3. modul: SLM telepítés | 2 óra |
-| 4-5. nap | 4. modul: Modelloptimalizálás (6 keretrendszer) | 4 óra |
-| 6. nap | 5. modul: SLMOps | 3 óra |
-| 7. nap | 6-7. modul: AI ügynökök és fejlesztői eszközök | 4 óra |
-| 8. nap | 8. modul: Foundry Local Toolkit (modern megvalósítás) | 1 óra |
-
-### Koncentrált tanulási útvonal (2 hét)
-
-| Nap | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 1-2. nap | 1. modul: EdgeAI alapjai | 3 óra |
-| 3-4. nap | 2. modul: SLM alapok | 3 óra |
-| 5-6. nap | 3. modul: SLM telepítés | 2 óra |
-| 7-8. nap | 4. modul: Modelloptimalizálás | 4 óra |
-| 9-10. nap | 5. modul: SLMOps | 3 óra |
-| 11-12. nap | 6. modul: AI ügynökök | 2 óra |
-| 13-14. nap | 7. modul: Fejlesztői eszközök | 3 óra |
-
-### Részmunkaidős tanulás (4 hét)
-
-| Hét | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 1. hét | 1-2. modul: Alapok és SLM alapok | 6 óra |
-| 2. hét | 3-4. modul: Telepítés és optimalizálás | 6 óra |
-| 3. hét | 5-6. modul: SLMOps és AI ügynökök | 5 óra |
-| 4. hét | 7. modul: Fejlesztői eszközök és integráció | 3 óra |
-
-| Nap | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 0. nap | 0. modul: Bevezetés az EdgeAI-ba | 1-2 óra |
-| 1-2. nap | 1. modul: EdgeAI alapjai | 3 óra |
-| 3-4. nap | 2. modul: SLM alapok | 3 óra |
-| 5-6. nap | 3. modul: SLM telepítés | 2 óra |
-| 7-8. nap | 4. modul: Modelloptimalizálás | 4 óra |
-| 9-10. nap | 5. modul: SLMOps | 3 óra |
-| 11-12. nap | 6. modul: SLM ügynöki rendszerek | 2 óra |
-| 13-14. nap | 7. modul: EdgeAI megvalósítási minták | 2 óra |
-
-| Modul | Befejezés dátuma | Ráfordított órák | Fő tanulságok |
-|--------|----------------|-------------|--------------|
-| 0. modul: Bevezetés az EdgeAI-ba | | | |
-| 1. modul: EdgeAI alapjai | | | |
-| 2. modul: SLM alapok | | | |
-| 3. modul: SLM telepítés | | | |
-| 4. modul: Modelloptimalizálás (6 keretrendszer) | | | |
-| 5. modul: SLMOps | | | |
-| 6. modul: SLM ügynöki rendszerek | | | |
-| 7. modul: EdgeAI megvalósítási minták | | | |
-| Gyakorlati feladatok | | | |
-| Mini-projekt | | | |
-
-### Részmunkaidős tanulás (4 hét)
-
-| Hét | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 1. hét | 1-2. modul: Alapok és SLM alapok | 6 óra |
-| 2. hét | 3-4. modul: Telepítés és optimalizálás | 6 óra |
-| 3. hét | 5-6. modul: SLMOps és AI ügynökök | 5 óra |
-| 4. hét | 7. modul: Fejlesztői eszközök és integráció | 3 óra |
+A tárház nem határoz meg egyetlen ellenőrzött teljes időtartamot. A 08. modul szakaszonkénti
+becsléseket tartalmaz, de egyes szakaszok ugyanazokat a példákat használják. Ezeket a
+becsléseket az egyes szakaszokra vonatkozó útmutatásként kezeld, ne pedig egy egyedi, elejétől
+végéig tartó tanfolyam elvégzéséhez szükséges időként.
 
 ## Bevezetés
 
-Üdvözöljük az EdgeAI kezdőknek tanulmányi útmutatójában! Ez a dokumentum azért készült, hogy hatékonyan segítsen eligazodni a tananyagon és maximalizálni tanulási élményét. Strukturált tanulási útvonalakat, javasolt tanulmányi ütemezést, kulcsfontosságú fogalmak összefoglalását és kiegészítő forrásokat kínál az Edge AI technológiák mélyebb megértéséhez.
+Üdvözlünk az EdgeAI kezdőknek szóló tanulási útmutatójában! Ez a dokumentum azért készült, hogy segítsen hatékonyan eligazodni a tananyagban, és a lehető legtöbbet hozd ki a tanulásból. Strukturált tanulási útvonalakat, javasolt ütemterveket, a legfontosabb fogalmak összefoglalóit és kiegészítő forrásokat kínál az Edge AI-technológiák mélyebb megismeréséhez.
 
-Ez egy tömör, 20 órás kurzus, amely az EdgeAI alapvető ismereteit időhatékony formátumban nyújtja, így ideális elfoglalt szakembereknek és hallgatóknak, akik gyorsan szeretnének gyakorlati készségekre szert tenni ebben a fejlődő területben.
+Ezt az útmutatót a tanulás megtervezésére használd, ne rögzített időtartamú kurzusként. A szükséges
+idő attól függ, hogy mely modulokat, választható példákat és gyakorlatokat
+végzed el.
 
-## Kurzus áttekintése
+## A kurzus áttekintése
 
-A tanfolyam nyolc átfogó modulra épül:
+A kurzus egy bevezetőből, majd nyolc modulból áll:
 
-0. **Bevezetés az EdgeAI-ba** – Alapok és kontextus az ipari alkalmazásokkal és tanulási célokkal
-1. **EdgeAI alapok és átalakulás** – Az alapfogalmak és technológiai váltás megértése
-2. **Small Language Model alapok** – Különböző SLM családok és architektúráik vizsgálata
-3. **Small Language Model telepítés** – Gyakorlati telepítési stratégiák megvalósítása
-4. **Modellformátum-konverzió és kvantálás** – Haladó optimalizálás 6 keretrendszerrel, köztük az OpenVINO-val
-5. **SLMOps - Small Language Model műveletek** – Termelési életciklus kezelése és telepítés
-6. **SLM ügynöki rendszerek** – AI ügynökök, funkcióhívás, és Model Context Protocol
-7. **EdgeAI megvalósítási minták** – AI eszköztár, Windows fejlesztés és platform-specifikus megoldások
-8. **Microsoft Foundry Local – Teljes fejlesztői eszköztár** – Helyi fejlesztés hibrid Azure integrációval (8. modul)
+0. **Bevezetés az EdgeAI világába** - Alapozás és kontextus megteremtése iparági alkalmazásokkal és tanulási célokkal
+1. **Az EdgeAI alapjai és átalakulása** - Az alapfogalmak és a technológiai váltás megismerése
+2. **A kis nyelvi modellek alapjai** - Különböző SLM-családok és architektúráik áttekintése
+3. **Kis nyelvi modellek üzembe helyezése** - Gyakorlati üzembehelyezési stratégiák megvalósítása
+4. **Modellformátumok átalakítása és kvantálás** - Haladó optimalizálás 6 keretrendszerrel, köztük az OpenVINO-val
+5. **SLMOps – kis nyelvi modellek üzemeltetése** - Az éles környezet teljes életciklusának kezelése és üzembe helyezés
+6. **SLM-alapú ágensrendszerek** - AI-ügynökök, függvényhívás és Model Context Protocol
+7. **EdgeAI-megvalósítási példák** - AI Toolkit, Windows-fejlesztés és platformfüggő megvalósítások
+8. **Microsoft Foundry Local – teljes fejlesztői eszköztár** - Helyi fejlesztés hibrid Azure-integrációval (08. modul)
 
-## Hogyan használja ezt a tanulmányi útmutatót
+## Az útmutató használata
 
-- **Fokozatos tanulás**: Kövesse a modulokat sorrendben a legkoherensebb tanulási élmény érdekében
-- **Tudásellenőrzés**: Használja az önértékelő kérdéseket minden szakasz után
-- **Gyakorlati feladatok**: Végezze el a javasolt gyakorlatokat az elméleti fogalmak megerősítéséhez
-- **Kiegészítő források**: Fedezzen fel további anyagokat az érdeklődő témákhoz
+- **Fokozatos tanulás**: A legátfogóbb tanulási élményért haladj sorrendben a modulokon
+- **Tudásellenőrző pontok**: Használd az önellenőrző kérdéseket minden szakasz után
+- **Gyakorlati feladatok**: Végezd el a javasolt gyakorlatokat az elméleti fogalmak megerősítésére
+- **Kiegészítő források**: Nézz utána az téged leginkább érdeklő témák további anyagainak
 
-## Tanulmányi ütemterv ajánlások
+## Javasolt tanulási ütemtervek
 
-### Koncentrált tanulási útvonal (1 hét)
+### Intenzív tanulási útvonal
 
-| Nap | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 0. nap | 0. modul: Bevezetés az EdgeAI-ba | 1-2 óra |
-| 1-2. nap | 1. modul: EdgeAI alapjai | 6 óra |
-| 3-4. nap | 2. modul: SLM alapok | 8 óra |
-| 5. nap | 3. modul: SLM telepítés | 3 óra |
-| 6. nap | 8. modul: Foundry Local Toolkit | 3 óra |
+Haladj sorrendben a bevezetőn és a 01–08. modulon. Összpontosíts az egyes
+modulok tanulási céljaira, majd válaszd ki a tapasztalatodnak és a rendelkezésedre álló
+környezetnek megfelelő gyakorlatokat.
 
-### Részmunkaidős tanulás (3 hét)
+### Részidős tanulási útvonal
 
-| Hét | Fókuszpont | Becsült óraszám |
-|------|-------|------------------|
-| 1. hét | 0. modul: Bevezetés + 1. modul: EdgeAI alapjai | 7-9 óra |
-| 2. hét | 2. modul: SLM alapok | 7-8 óra |
-| 3. hét | 3. modul: SLM telepítés (3 óra) + 8. modul: Foundry Local Toolkit (2-3 óra) | 5-6 óra |
+| Tanulási blokk | Fókusz |
+|-------------|-------|
+| 1 | 01–02. modul: az Edge AI alapjai és az SLM-modellcsaládok |
+| 2 | 03–04. modul: helyi és felhőalapú üzembe helyezés, valamint modelloptimalizálás |
+| 3 | 05–07. modul: SLMOps, AI-ügynökök és platformmegvalósítás |
+| 4 | 08. modul: Foundry Local-példák és választható haladó témák |
 
-## 0. modul: Bevezetés az EdgeAI-ba
+## 0. modul: Bevezetés az EdgeAI világába
 
 ### Fő tanulási célok
 
-- Megérteni, mi az Edge AI, és miért fontos a mai technológiai környezetben
-- Azonosítani a fő iparágakat, amelyeket az Edge AI átalakít, és azok speciális felhasználási eseteit
-- Felfogni a Kis Nyelvi Modellek (SLM-ek) előnyeit az edge telepítéshez
-- Egyértelmű tanulási elvárásokat és eredményeket megfogalmazni az egész kurzusra
-- Felismerni a karrierlehetőségeket és készségkövetelményeket az Edge AI területén
+- Értsd meg, mi az Edge AI, és miért fontos a mai technológiai környezetben
+- Azonosítsd az Edge AI által átalakított főbb iparágakat és azok konkrét felhasználási eseteit
+- Értsd meg a kis nyelvi modellek előnyeit (SLM-ek) peremhálózati üzembe helyezés esetén
+- Határozz meg világos tanulási elvárásokat és eredményeket a teljes kurzusra vonatkozóan
+- Ismerd meg az Edge AI területén elérhető karrierlehetőségeket és a szükséges készségeket
 
 ### Tanulási fókuszterületek
 
-#### 1. szakasz: Edge AI paradigma és definíció
+#### 1. szakasz: Az Edge AI szemléletmódja és meghatározása
 - **Kiemelt fogalmak**: 
-  - Edge AI kontra hagyományos felhőalapú AI feldolgozás
-  - A hardver, modelloptimalizálás és üzleti igények összeolvadása
-  - Valós idejű, adatvédelmi szempontból megbízható és költséghatékony AI telepítés
+  - Edge AI és hagyományos, felhőalapú AI-feldolgozás összehasonlítása
+  - A hardver, a modelloptimalizálás és az üzleti igények összefonódása
+  - Valós idejű, adatvédelmet biztosító és költséghatékony AI-üzembe helyezés
 
 #### 2. szakasz: Iparági alkalmazások
 - **Kiemelt fogalmak**: 
-  - Gyártás és Ipar 4.0: Prediktív karbantartás és minőségellenőrzés
-  - Egészségügy: Diagnosztikai képalkotás és betegmegfigyelés
-  - Autonóm rendszerek: Önjáró járművek és közlekedés
-  - Okos városok: Forgalomkezelés és közbiztonság
-  - Fogyasztói technológia: Okostelefonok, viselhető eszközök és okos otthonok
+  - Gyártás és Ipar 4.0: prediktív karbantartás és minőség-ellenőrzés
+  - Egészségügy: diagnosztikai képalkotás és betegmegfigyelés
+  - Autonóm rendszerek: önvezető járművek és közlekedés
+  - Okos városok: forgalomirányítás és közbiztonság
+  - Fogyasztói technológia: okostelefonok, viselhető eszközök és okosotthonok
 
-#### 3. szakasz: Kis Nyelvi Modellek alapjai
+#### 3. szakasz: A kis nyelvi modellek alapjai
 - **Kiemelt fogalmak**: 
-  - SLM jellemzők és teljesítmény összehasonlítások
-  - Paraméterhatékonyság és képességek közötti kompromisszumok
-  - Edge telepítési korlátok és optimalizálási stratégiák
+  - Az SLM-ek jellemzői és teljesítményük összehasonlítása
+  - A paraméterhatékonyság és a képességek közötti kompromisszumok
+  - Peremhálózati üzembe helyezési korlátok és optimalizálási stratégiák
 
 #### 4. szakasz: Tanulási keretrendszer és karrierút
 - **Kiemelt fogalmak**: 
-  - A kurzus felépítése és a fokozatos elsajátítás megközelítése
-  - Műszaki készségek és gyakorlati megvalósítási célok
-  - Karrierfejlesztési lehetőségek és iparági alkalmazások
+  - A kurzus felépítése és a fokozatos készségfejlesztés megközelítése
+  - Technikai készségek és gyakorlati megvalósítási célok
+  - Karrierépítési lehetőségek és iparági alkalmazások
 
-### Önképzési kérdések
+### Önellenőrző kérdések
 
-1. Melyek a három fő technológiai trend, amelyek lehetővé tették az Edge AI-t?
-2. Hasonlítsa össze az Edge AI és a felhőalapú AI előnyeit és kihívásait.
-3. Nevezzen meg három iparágat, ahol az Edge AI kritikus üzleti értéket nyújt, és magyarázza meg, miért.
-4. Hogyan teszi a Kis Nyelvi Modellek az Edge AI-t gyakorlattá a valós telepítéshez?
-5. Melyek a kulcsfontosságú műszaki készségek, amelyeket a kurzus során fejleszt?
-6. Írja le a kurzusban alkalmazott négyfázisú tanulási megközelítést.
+1. Melyik az a három fő technológiai trend, amely lehetővé tette az Edge AI-t?
+2. Hasonlítsd össze az Edge AI és a felhőalapú AI előnyeit és kihívásait.
+3. Nevezz meg három iparágat, ahol az Edge AI jelentős üzleti értéket teremt, és magyarázd meg, miért.
+4. Hogyan teszik a kis nyelvi modellek praktikussá az Edge AI valós környezetben történő üzembe helyezését?
+5. Milyen fontos technikai készségeket sajátítasz el a kurzus során?
+6. Ismertesd a kurzusban alkalmazott négyfázisú tanulási megközelítést.
 
 ### Gyakorlati feladatok
 
-1. **Iparági kutatás**: Válasszon egy iparági alkalmazást, és kutasson fel egy valós Edge AI megvalósítást (30 perc)
-2. **Modellfeltárás**: Böngéssze a Hugging Face-en elérhető Kis Nyelvi Modelleket, és hasonlítsa össze paraméterszámukat és képességeiket (30 perc)
-3. **Tanulási terv készítése**: Tekintse át a teljes kurzus struktúráját, és készítse el személyes tanulási ütemtervét (15 perc)
+1. **Iparági kutatás**: Válassz ki egy iparági alkalmazást, és kutass fel egy valós Edge AI-megvalósítást (30 perc)
+2. **Modellek felfedezése**: Böngéssz a Hugging Face-en elérhető kis nyelvi modellek között, és hasonlítsd össze paraméterszámukat és képességeiket (30 perc)
+3. **Tanulástervezés**: Tekintsd át a kurzus teljes felépítését, és készíts személyes tanulási ütemtervet (15 perc)
 
 ### Kiegészítő anyagok
 
-- [Edge AI piac áttekintése - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
-- [Small Language Models áttekintés - Hugging Face](https://huggingface.co/blog/small-language-models)
-- [Edge Computing Alapítvány](https://www.edgecomputing.org/)
+- [Az Edge AI piacának áttekintése – McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [A kis nyelvi modellek áttekintése – Hugging Face](https://huggingface.co/blog/small-language-models)
+- [Edge Computing Foundation](https://www.edgecomputing.org/)
 
-## 1. modul: EdgeAI alapok és átalakulás
+## 1. modul: Az EdgeAI alapjai és átalakulása
 
 ### Fő tanulási célok
 
-- Megérteni a felhőalapú és edge-alapú AI közötti különbségeket
-- Elsajátítani az alapvető optimalizálási technikákat korlátozott erőforrású környezetekben
-- Elemezni az EdgeAI technológiák valós alkalmazásait
-- Felállítani egy fejlesztői környezetet EdgeAI projektekhez
+- Értsd meg a felhőalapú és az edge-alapú AI közötti különbségeket
+- Sajátítsd el az erőforrás-korlátozott környezetek alapvető optimalizálási technikáit
+- Elemezd az EdgeAI-technológiák valós alkalmazásait
+- Állíts be fejlesztői környezetet EdgeAI-projektekhez
 
 ### Tanulási fókuszterületek
 
-#### 1. szakasz: EdgeAI alapok
+#### 1. szakasz: Az EdgeAI alapjai
 - **Kiemelt fogalmak**: 
-  - Edge vs. felhő számítási paradigmák
-  - Modell kvantálási technikák
-  - Hardvergyorsítási lehetőségek (NPU-k, GPU-k, CPU-k)
+  - Az edge- és felhőalapú számítástechnika szemléletmódjai
+  - Modellkvantálási technikák
+  - Hardveres gyorsítási lehetőségek (NPU-k, GPU-k, CPU-k)
   - Adatvédelmi és biztonsági előnyök
 
 - **Kiegészítő anyagok**:
@@ -198,76 +139,76 @@ A tanfolyam nyolc átfogó modulra épül:
 
 #### 2. szakasz: Valós esettanulmányok
 - **Kiemelt fogalmak**: 
-  - Microsoft Phi és Mu modell ökoszisztéma
-  - Gyakorlati megvalósítások iparágakon át
-  - Telepítési szempontok
+  - A Microsoft Phi és Mu modellökoszisztémája
+  - Gyakorlati megvalósítások különböző iparágakban
+  - Üzembe helyezési szempontok
 
 #### 3. szakasz: Gyakorlati megvalósítási útmutató
 - **Kiemelt fogalmak**: 
   - Fejlesztői környezet beállítása
   - Kvantálási és optimalizálási eszközök
-  - EdgeAI implementációk értékelési módszerei
+  - EdgeAI-megvalósítások értékelési módszerei
 
-#### 4. szakasz: Edge telepítési hardver
+#### 4. szakasz: Peremhálózati üzembe helyezéshez használható hardver
 - **Kiemelt fogalmak**: 
-  - Hardver platform összehasonlítások
-  - Optimalizálási stratégiák adott hardverhez
-  - Telepítési megfontolások
+  - Hardverplatformok összehasonlítása
+  - Hardverspecifikus optimalizálási stratégiák
+  - Üzembe helyezési szempontok
 
-### Önképzési kérdések
+### Önellenőrző kérdések
 
-1. Hasonlítsa össze a felhőalapú AI és az edge-alapú AI megvalósításokat.
-2. Ismertessen három kulcsfontosságú technikát a modellek edge telepítéshez való optimalizálására.
-3. Mik az AI modellek edge-en való futtatásának fő előnyei?
-4. Írja le a modell kvantálásának folyamatát, és hogyan befolyásolja a teljesítményt.
-5. Magyarázza el, hogyan befolyásolják az eltérő hardvergyorsítók (NPU-k, GPU-k, CPU-k) az EdgeAI telepítést.
+1. Hasonlítsd össze a felhőalapú és az edge-alapú AI-megvalósításokat.
+2. Magyarázz el három fontos technikát a modellek peremhálózati üzembe helyezéshez történő optimalizálására.
+3. Melyek az AI-modellek peremhálózati futtatásának fő előnyei?
+4. Ismertesd a modell kvantálásának folyamatát és annak teljesítményre gyakorolt hatását.
+5. Magyarázd el, hogyan befolyásolják a különböző hardveres gyorsítók (az NPU-k, GPU-k és CPU-k) az EdgeAI üzembe helyezését.
 
 ### Gyakorlati feladatok
 
-1. **Gyors környezetbeállítás**: Állítson be egy minimális fejlesztői környezetet az alapcsomagokkal (30 perc)
-2. **Modellfeltárás**: Töltsön le és vizsgáljon meg egy előre betanított kis nyelvi modellt (1 óra)
-3. **Alap kvantálás**: Próbáljon ki egyszerű kvantálást egy kis modellen (1 óra)
+1. **Gyors környezetbeállítás**: Állíts be minimális fejlesztői környezetet az alapvető csomagokkal (30 perc)
+2. **Modellek felfedezése**: Tölts le és vizsgálj meg egy előre betanított kis nyelvi modellt (1 óra)
+3. **Alapszintű kvantálás**: Próbálj ki egyszerű kvantálást egy kis modellen (1 óra)
 
-## 2. modul: Kis nyelvi modellek alapjai
+## 2. modul: A kis nyelvi modellek alapjai
 
 ### Fő tanulási célok
 
-- Megérteni a különböző SLM családok architekturális alapelveit
-- Összehasonlítani a modellek képességeit különböző paraméterméretek mentén
-- Értékelni a modelleket hatékonyság, képesség és telepítési követelmények alapján
-- Felismerni a különböző modellcsaládok megfelelő alkalmazási eseteit
+- Értsd meg a különböző SLM-családok architekturális alapelveit
+- Hasonlítsd össze a modellek képességeit különböző paraméterméretek mellett
+- Értékeld a modelleket hatékonyságuk, képességeik és üzembe helyezési követelményeik alapján
+- Ismerd fel, mely modellcsaládok megfelelőek az egyes felhasználási esetekhez
 
 ### Tanulási fókuszterületek
 
-#### 1. szakasz: Microsoft Phi modellcsalád
+#### 1. szakasz: A Microsoft Phi modellcsalád
 - **Kiemelt fogalmak**: 
-  - Tervezési filozófia fejlődése
-  - Hatékonyság-központú architektúra
+  - A tervezési filozófia fejlődése
+  - Hatékonyságközpontú architektúra
   - Specializált képességek
 
-#### 2. szakasz: Qwen család
+#### 2. szakasz: A Qwen család
 - **Kiemelt fogalmak**: 
   - Nyílt forráskódú hozzájárulások
-  - Skálázható telepítési lehetőségek
-  - Haladó következtetési architektúra
+  - Skálázható üzembehelyezési lehetőségek
+  - Fejlett következtetési architektúra
 
-#### 3. szakasz: Gemma család
+#### 3. szakasz: A Gemma család
 - **Kiemelt fogalmak**: 
   - Kutatásvezérelt innováció
   - Multimodális képességek
-  - Mobiloptimalizálás
+  - Mobil eszközökre optimalizálás
 
-#### 4. szakasz: BitNET család
+#### 4. szakasz: A BitNET család
 - **Kiemelt fogalmak**: 
-  - 1-bites kvantálási technológia
-  - Következtetési optimalizációs keretrendszer
-  - Fenntarthatósági megfontolások
+  - 1 bites kvantálási technológia
+  - Következtetés-optimalizálási keretrendszer
+  - Fenntarthatósági szempontok
 
-#### 5. szakasz: Microsoft Mu modell
+#### 5. szakasz: A Microsoft Mu modell
 - **Kiemelt fogalmak**: 
-  - Eszköz-központú architektúra
-  - Rendszerintegráció Windows alatt
-  - Adatvédelmi szempontból megbízható működés
+  - Eszközközpontú architektúra
+  - Rendszerintegráció a Windowszal
+  - Adatvédelmet biztosító működés
 
 #### 6. szakasz: Phi-Silica
 - **Kiemelt fogalmak**: 
@@ -275,547 +216,541 @@ A tanfolyam nyolc átfogó modulra épül:
   - Teljesítménymutatók
   - Fejlesztői integráció
 
-### Önképzési kérdések
+### Önellenőrző kérdések
 
-1. Hasonlítsa össze a Phi és Qwen modellcsaládok architekturális megközelítéseit.
-2. Magyarázza el, hogyan különbözik a BitNET kvantálási technológiája a hagyományos kvantálástól.
-3. Mik a Mu modell egyedi előnyei a Windows integrációban?
-4. Írja le, hogyan használja ki a Phi-Silica az NPU hardvert a teljesítményoptimalizáláshoz.
-
-5. Egy korlátozott kapcsolattal rendelkező mobilalkalmazás esetén melyik modelfamília lenne a legmegfelelőbb, és miért?
+1. Hasonlítsd össze a Phi és a Qwen modellcsalád architekturális megközelítéseit.
+2. Magyarázd el, miben különbözik a BitNET kvantálási technológiája a hagyományos kvantálástól.
+3. Milyen egyedi előnyei vannak a Mu modellnek a Windows-integráció szempontjából?
+4. Ismertesd, hogyan használja ki a Phi-Silica az NPU-hardvert a teljesítmény optimalizálásához.
+5. Korlátozott kapcsolódású mobilalkalmazáshoz melyik modellcsalád lenne a legmegfelelőbb, és miért?
 
 ### Gyakorlati feladatok
 
-1. **Model Összehasonlítás**: Két különböző SLM modell gyors összehasonlítása (1 óra)
-2. **Egyszerű szöveg generálás**: Alapszintű szöveg generálás egy kis modellel (1 óra)
-3. **Gyors optimalizáció**: Egy optimalizációs technika alkalmazása az inference sebesség javítására (1 óra)
+1. **Modellek összehasonlítása**: Két különböző SLM gyors teljesítménytesztje (1 óra)
+2. **Egyszerű szöveggenerálás**: Szöveggenerálás alapszintű megvalósítása egy kis modellel (1 óra)
+3. **Gyors optimalizálás**: Alkalmazz egy optimalizálási technikát a következtetés sebességének javítására (1 óra)
 
-## 3. modul: Kis nyelvi modellek telepítése
+## 3. modul: Kis nyelvi modellek üzembe helyezése
 
 ### Fő tanulási célok
 
-- Megfelelő modellek kiválasztása a telepítési korlátok alapján
-- Optimalizációs technikák elsajátítása különböző telepítési forgatókönyvekhez
-- SLM-ek bevezetése helyi és felhő alapú környezetekben
-- Termelésre kész konfigurációk tervezése EdgeAI alkalmazásokhoz
+- Válassz megfelelő modelleket az üzembe helyezési korlátok alapján
+- Sajátítsd el a különböző üzembehelyezési helyzetekhez szükséges optimalizálási technikákat
+- Valósíts meg SLM-eket helyi és felhőkörnyezetben egyaránt
+- Tervezz éles használatra kész konfigurációkat EdgeAI-alkalmazásokhoz
 
-### Tanulmányi fókuszterületek
+### Tanulási fókuszterületek
 
-#### 1. rész: SLM fejlett tanulás
+#### 1. szakasz: Haladó SLM-tanulás
 - **Kiemelt fogalmak**: 
-  - Paraméter-osztályozási keretrendszer
-  - Fejlett optimalizációs technikák
-  - Modell beszerzési stratégiák
+  - Paraméterbesorolási keretrendszer
+  - Fejlett optimalizálási technikák
+  - Modellbeszerzési stratégiák
 
-#### 2. rész: Helyi környezetben történő telepítés
+#### 2. szakasz: Üzembe helyezés helyi környezetben
 - **Kiemelt fogalmak**: 
-  - Ollama platform telepítés
-  - Microsoft Foundry helyi megoldások
-  - Keretrendszer összehasonlító elemzése
+  - Üzembe helyezés az Ollama platformmal
+  - Helyi megoldások a Microsoft Foundry használatával
+  - Keretrendszerek összehasonlító elemzése
 
-#### 3. rész: Konténerizált felhői telepítés
+#### 3. szakasz: Konténeres felhőalapú üzembe helyezés
 - **Kiemelt fogalmak**: 
-  - vLLM nagy teljesítményű inference
-  - Konténer-orchestration
-  - ONNX Runtime megvalósítás
+  - Nagy teljesítményű következtetés vLLM-mel
+  - Konténervezénylés
+  - Megvalósítás ONNX Runtime-mal
 
 ### Önellenőrző kérdések
 
-1. Milyen tényezőket kell figyelembe venni a helyi és a felhő alapú telepítés kiválasztásakor?
-2. Hasonlítsa össze az Ollama és a Microsoft Foundry Local telepítési opciókat.
-3. Magyarázza el a konténerizáció előnyeit az SLM telepítésnél.
-4. Melyek a legfontosabb teljesítménymutatók, amelyeket egy élre telepített SLM esetében monitorozni kell?
-5. Ismertessen egy teljes telepítési munkafolyamatot a modell kiválasztásától a termelési bevezetésig.
+1. Milyen tényezőket kell figyelembe venni a helyi és a felhőalapú üzembe helyezés közötti választáskor?
+2. Hasonlítsd össze az Ollamát és a Microsoft Foundry Local szolgáltatást üzembehelyezési lehetőségként.
+3. Magyarázd el a konténerizáció előnyeit az SLM-ek üzembe helyezésekor.
+4. Melyek a peremhálózaton üzembe helyezett SLM-ek legfontosabb, figyelemmel kísérendő teljesítménymutatói?
+5. Ismertesd a modell kiválasztásától az éles környezetben történő megvalósításig tartó teljes üzembehelyezési folyamatot.
 
 ### Gyakorlati feladatok
 
-1. **Alapvető helyi telepítés**: Egy egyszerű SLM telepítése az Ollama segítségével (1 óra)
-2. **Teljesítményellenőrzés**: Gyors benchmark futtatása a telepített modellen (30 perc)
-3. **Egyszerű integráció**: Minimális alkalmazás létrehozása, amely a telepített modellt használja (1 óra)
+1. **Alapszintű helyi üzembe helyezés**: Helyezz üzembe egy egyszerű SLM-et az Ollama használatával (1 óra)
+2. **Teljesítmény-ellenőrzés**: Futtass gyors teljesítménytesztet az üzembe helyezett modellen (30 perc)
+3. **Egyszerű integráció**: Készíts minimális alkalmazást, amely az üzembe helyezett modelledet használja (1 óra)
 
-## 4. modul: Modellformátum átalakítás és kvantálás
+## 4. modul: Modellformátumok átalakítása és kvantálás
 
 ### Fő tanulási célok
 
-- Fejlett kvantálási technikák elsajátítása 1-bites és 8-bites precizitásig
-- Formátumátalakítási stratégiák megértése (GGUF, ONNX)
-- Optimalizáció megvalósítása hat keretrendszeren keresztül (Llama.cpp, Olive, OpenVINO, MLX, munkafolyamat szintézis)
-- Optimalizált modellek telepítése termelési élkörnyezetben Intel, Apple és többplatformos hardverek számára
+- Sajátítsd el a fejlett, 1 bites és 8 bites pontosság közötti kvantálási technikákat
+- Értsd meg a formátumátalakítási stratégiákat (GGUF, ONNX)
+- Valósíts meg optimalizálást hat keretrendszerben (Llama.cpp, Olive, OpenVINO, MLX, munkafolyamat-szintézis)
+- Helyezz üzembe optimalizált modelleket éles peremhálózati környezetekben Intel-, Apple- és platformfüggetlen hardvereken
 
-### Tanulmányi fókuszterületek
+### Tanulási fókuszterületek
 
-#### 1. rész: Kvantálás alapjai
+#### 1. szakasz: A kvantálás alapjai
 - **Kiemelt fogalmak**: 
-  - Precizitás-osztályozási keretrendszer
-  - Teljesítmény és pontosság közötti kompromisszumok
-  - Memóriafoglalás optimalizációja
+  - Pontossági szintek osztályozási keretrendszere
+  - Kompromisszumok a teljesítmény és a pontosság között
+  - Memóriaigény optimalizálása
 
-#### 2. rész: Llama.cpp megvalósítás
+#### 2. szakasz: Megvalósítás Llama.cpp-vel
 - **Kiemelt fogalmak**: 
-  - Többplatformos telepítés
-  - GGUF formátum optimalizáció
+  - Platformfüggetlen üzembe helyezés
+  - A GGUF-formátum optimalizálása
   - Hardveres gyorsítási technikák
 
-#### 3. rész: Microsoft Olive Suite
+#### 3. szakasz: Microsoft Olive-csomag
 - **Kiemelt fogalmak**: 
-  - Hardver-érzékeny optimalizáció
-  - Vállalati szintű telepítés
-  - Automatikus optimalizációs munkafolyamatok
+  - Hardverfigyelembe vevő optimalizálás
+  - Vállalati szintű üzembe helyezés
+  - Automatizált optimalizálási munkafolyamatok
 
-#### 4. rész: OpenVINO eszközkészlet
+#### 4. szakasz: OpenVINO Toolkit
 - **Kiemelt fogalmak**: 
-  - Intel hardver optimalizáció
-  - Neurális háló tömörítési keretrendszer (NNCF)
-  - Többplatformos inference telepítés
-  - OpenVINO GenAI LLM telepítéshez
+  - Intel-hardverek optimalizálása
+  - Neurális hálózatok tömörítési keretrendszere (NNCF)
+  - Platformfüggetlen következtetés-üzembe helyezés
+  - OpenVINO GenAI LLM-ek üzembe helyezéséhez
 
-#### 5. rész: Apple MLX keretrendszer
+#### 5. szakasz: Apple MLX keretrendszer
 - **Kiemelt fogalmak**: 
-  - Apple Silicon optimalizáció
-  - Egységes memóriaarchitektúra
-  - LoRA finomhangolási lehetőségek
+  - Optimalizálás Apple Siliconra
+  - Egységesített memóriarchitektúra
+  - LoRA finomhangolási képességek
 
-#### 6. rész: Edge AI fejlesztési munkafolyamat szintézis
+#### 6. szakasz: Edge AI-fejlesztési munkafolyamatok összeállítása
 - **Kiemelt fogalmak**: 
-  - Egységes munkafolyamat architektúra
-  - Keretrendszer kiválasztási döntési fák
-  - Termelésre való alkalmasság validációja
-  - Jövőbiztos stratégiák
+  - Egységesített munkafolyamat-architektúra
+  - Döntési fák a keretrendszer kiválasztásához
+  - Az éles használatra való alkalmasság ellenőrzése
+  - Jövőbiztossági stratégiák
 
 ### Önellenőrző kérdések
 
-1. Hasonlítsa össze a kvantálási stratégiákat különböző precizitási szinteken (1-bitestől 8-bitesig).
-2. Magyarázza el a GGUF formátum előnyeit élkörnyezetbe történő telepítés esetén.
-3. Hogyan javítja a Microsoft Olive hardver-érzékeny optimalizációja a telepítési hatékonyságot?
-4. Melyek az OpenVINO NNCF modell tömörítésének kulcsfontosságú előnyei?
-5. Ismertesse, hogyan használja az Apple MLX egységes memóriaarchitektúráját az optimalizációhoz.
-6. Hogyan segít a munkafolyamat szintézis az optimális optimalizációs keretrendszerek kiválasztásában?
+1. Hasonlítsd össze a különböző pontossági szintekhez tartozó kvantálási stratégiákat (1 bittől 8 bitig).
+2. Magyarázd el a GGUF-formátum előnyeit a peremhálózati üzembe helyezéshez.
+3. Hogyan javítja a Microsoft Olive hardverfigyelembe vevő optimalizálása az üzembe helyezés hatékonyságát?
+4. Milyen fő előnyei vannak az OpenVINO NNCF-eszközének a modellek tömörítésében?
+5. Ismertesd, hogyan használja ki az Apple MLX az egységesített memóriarchitektúrát az optimalizáláshoz.
+6. Hogyan segíti a munkafolyamatok összeállítása az optimális optimalizálási keretrendszerek kiválasztását?
 
 ### Gyakorlati feladatok
 
-1. **Modell kvantálás**: Alkalmazzon különböző kvantálási szinteket egy modellen, és hasonlítsa össze az eredményeket (1 óra)
-2. **OpenVINO optimalizáció**: Használja az NNCF-et egy modell tömörítésére Intel hardverhez (1 óra)
-3. **Keretrendszer összehasonlítás**: Tesztelje ugyanazt a modellt három különböző optimalizációs keretrendszerben (1 óra)
-4. **Teljesítmény mérés**: Mérje az optimalizáció hatását az inference sebességre és memóriahasználatra (1 óra)
+1. **Modellkvantálás**: Alkalmazz különböző kvantálási szinteket egy modellen, és hasonlítsd össze az eredményeket (1 óra)
+2. **OpenVINO-optimalizálás**: Tömöríts egy modellt az NNCF használatával Intel-hardverhez (1 óra)
+3. **Keretrendszerek összehasonlítása**: Ugyanazt a modellt teszteld három különböző optimalizálási keretrendszerben (1 óra)
+4. **Teljesítménytesztelés**: Mérd meg az optimalizálás hatását a következtetés sebességére és a memóriahasználatra (1 óra)
 
-## 5. modul: SLMOps - Kis nyelvi modell műveletek
+## 5&#46; modul&#58; SLMOps – kis nyelvi modellek üzemeltetése
 
 ### Fő tanulási célok
 
-- Értse meg az SLMOps életciklus-kezelési alapelveit
-- Sajátítsa el az desztillációs és finomhangolási technikákat élkörnyezetre
-- Valósítson meg termelési telepítési stratégiákat monitorozással
-- Építsen vállalati szintű SLM üzemeltetési és karbantartási munkafolyamatokat
+- Az SLMOps életciklus&#45;kezelési alapelveinek megértése
+- A desztillációs és finomhangolási technikák elsajátítása peremhálózati telepítéshez
+- Éles környezetű telepítési stratégiák megvalósítása monitorozással
+- Vállalati szintű SLM&#45;üzemeltetési és karbantartási munkafolyamatok kialakítása
 
-### Tanulmányi fókuszterületek
+### Vizsgálati fókuszterületek
 
-#### 1. rész: Bevezetés az SLMOps-be
+#### 1&#46; szakasz&#58; Bevezetés az SLMOps működésébe
 - **Kiemelt fogalmak**: 
-  - SLMOps paradigmaváltás az AI üzemeltetésben
-  - Költséghatékonyság és adatvédelem központú architektúra
+  - Az SLMOps paradigmaváltása a mesterségesintelligencia&#45;műveletekben
+  - Költséghatékonyság és adatvédelem&#45;központú architektúra
   - Stratégiai üzleti hatás és versenyelőnyök
 
-#### 2. rész: Modell desztilláció
+#### 2&#46; szakasz&#58; Modell&#45;desztilláció
 - **Kiemelt fogalmak**: 
   - Tudásátadási technikák
-  - Kétlépcsős desztillációs folyamat megvalósítása
+  - A kétlépcsős desztillációs folyamat megvalósítása
   - Azure ML desztillációs munkafolyamatok
 
-#### 3. rész: Finomhangolási stratégiák
+#### 3&#46; szakasz&#58; Finomhangolási stratégiák
 - **Kiemelt fogalmak**: 
-  - Paraméter-hatékony finomhangolás (PEFT)
-  - LoRA és QLoRA fejlett módszerek
-  - Többadapteres tanítás és hiperparaméter-optimalizáció
+  - Paraméterhatékony finomhangolás (PEFT)
+  - Fejlett LoRA&#45; és QLoRA&#45;módszerek
+  - Többadapteres tanítás és hiperparaméter&#45;optimalizálás
 
-#### 4. rész: Termelési telepítés
+#### 4&#46; szakasz&#58; Éles környezetű telepítés
 - **Kiemelt fogalmak**: 
-  - Modell konverzió és kvantálás termeléshez
-  - Foundry Local telepítési konfigurációk
-  - Teljesítmény mérés és minőség ellenőrzés
-
-### Önellenőrző kérdések
-
-1. Miben különbözik az SLMOps a hagyományos MLOps-tól?
-2. Magyarázza el a modell desztilláció előnyeit élkörnyezetben történő telepítéshez.
-3. Melyek a finomhangolás fő szempontjai korlátozott erőforrású környezetben?
-4. Ismertessen egy teljes termelési telepítési folyamatot él AI alkalmazásokhoz.
-
-### Gyakorlati feladatok
-
-1. **Alap desztilláció**: Készítsen egy kisebb modellt egy nagyobb tanítómodell alapján (1 óra)
-2. **Finomhangolási kísérlet**: Finomhangoljon egy modellt egy adott doménre (1 óra)
-3. **Telepítési folyamat**: Állítson be egy alapvető CI/CD folyamatot modell telepítésére (1 óra)
-
-## 6. modul: SLM ágens rendszerek - AI ágens és függvényhívás
-
-### Fő tanulási célok
-
-- Építsen intelligens AI ágenseket él környezetekhez kis nyelvi modellek segítségével
-- Valósítson meg függvényhívási képességeket rendszerezett munkafolyamatokkal
-- Sajátítsa el a Model Context Protocol (MCP) integrációt szabványosított eszközinterakcióhoz
-- Hozzon létre kifinomult ágens rendszereket minimális emberi beavatkozással
-
-### Tanulmányi fókuszterületek
-
-#### 1. rész: AI ágensek és SLM alapok
-- **Kiemelt fogalmak**: 
-  - Ágens osztályozási keretrendszer (reflex, modell alapú, célorientált, tanuló ágensek)
-  - SLM és LLM közötti kompromisszumok elemzése
-  - Élspecifikus ágens tervezési minták
-  - Erőforrás optimalizáció az ágensek számára
-
-#### 2. rész: Függvényhívás Kis Nyelvi Modellekben
-- **Kiemelt fogalmak**: 
-  - Rendszeres munkafolyamat megvalósítás (szándék felismerés, JSON kimenet, külső végrehajtás)
-  - Platform specifikus megvalósítások (Phi-4-mini, kiválasztott Qwen modellek, Microsoft Foundry Local)
-  - Fejlett példák (több-ágens együttműködés, dinamikus eszközválasztás)
-  - Termelési megfontolások (korlátozás, audit naplózás, biztonsági intézkedések)
-
-#### 3. rész: Model Context Protocol (MCP) integráció
-- **Kiemelt fogalmak**: 
-  - Protokoll architektúra és rétegzett rendszertervezés
-  - Több backend támogatás (Ollama fejlesztéshez, vLLM termeléshez)
-  - Kapcsolódási protokollok (STDIO és SSE módok)
-  - Valós alkalmazások (web automatizáció, adatfeldolgozás, API integráció)
-
-### Önellenőrző kérdések
-
-1. Melyek az él AI ágensek kulcsfontosságú architekturális szempontjai?
-2. Hogyan növeli a függvényhívás az ágensek képességeit?
-3. Magyarázza el a Model Context Protocol szerepét az ágens kommunikációban.
-
-### Gyakorlati feladatok
-
-1. **Egyszerű ágens**: Készítsen egy alapvető AI ágenst függvényhívással (1 óra)
-2. **MCP integráció**: Valósítson meg MCP-t egy ágens alkalmazásban (30 perc)
-
-## Műhelymunka: Gyakorlati tanulási út
-
-### Fő tanulási célok
-
-- Építsen termelésre kész AI alkalmazásokat a Foundry Local SDK és bevált gyakorlatok segítségével
-- Valósítson meg átfogó hibakezelést és felhasználói visszajelzési mintákat
-- Hozzon létre RAG folyamatokat minőségértékeléssel és teljesítmény monitorozással
-- Fejlesszen több-ügynökös rendszereket koordinátor mintákkal
-- Sajátítsa el az intelligens modell útválasztást feladatalapú modellkiválasztáshoz
-- Telepítsen helyi prioritású AI megoldásokat adatvédelmi architektúrákkal
-
-### Tanulmányi fókuszterületek
-
-#### 1. szekció: Kezdés a Foundry Local-lal
-- **Kiemelt fogalmak**:
-  - FoundryLocalManager SDK integráció és automatikus szolgáltatás felfedezés
-  - Alapvető és streaming chat megvalósítások
-  - Hibakezelési minták és felhasználói visszajelzés
-  - Környezet alapú konfiguráció
-
-#### 2. szekció: AI megoldások építése RAG-gal
-- **Kiemelt fogalmak**:
-  - Memórián belüli vektor beágyazások sentence-transformers használatával
-  - RAG folyamat megvalósítás (kikeresés → generálás)
-  - Minőségértékelés RAGAS mutatókkal
-  - Beimportálási biztonság opcionális függőségekhez
-
-#### 3. szekció: Nyílt forráskódú modellek
-- **Kiemelt fogalmak**:
-  - Több modell benchmark stratégia
-  - Késleltetés és áteresztőképesség mérése
-  - Kecses leépülés és hibahelyreállítás
-  - Teljesítmény összehasonlítás modelfamilia szerint
-
-#### 4. szekció: Korszerű modellek
-- **Kiemelt fogalmak**:
-  - SLM és LLM összehasonlító módszertan
-  - Típusjelölések és átfogó kimenetformázás
-  - Modell-specifikus hibakezelés
-  - Strukturált eredmények elemzéshez
-
-#### 5. szekció: AI-vezérelt ágensek
-- **Kiemelt fogalmak**:
-  - Több ágens együttműködés koordinátor mintával
-  - Ágens memória-kezelés és állapotkövetés
-  - Hibakezelés és naplózás a folyamatban
-  - Teljesítmény monitorozás és statisztikák
-
-#### 6. szekció: Modellek mint eszközök
-- **Kiemelt fogalmak**:
-  - Szándék felismerés és mintaillesztés
-  - Kulcsszavas modell útválasztási algoritmusok
-  - Többlépcsős folyamatok (tervezés → végrehajtás → finomítás)
-  - Átfogó függvény dokumentáció
-
-### Önellenőrző kérdések
-
-1. Hogyan egyszerűsíti a FoundryLocalManager a szolgáltatás menedzsmentet kézi REST hívásokhoz képest?
-2. Magyarázza el az importőrök fontosságát opcionális függőségek, mint a sentence-transformers esetén.
-3. Milyen stratégiák biztosítják a kecses leépülést több modell benchmark során?
-4. Hogyan koordinálja a koordinátor minta a több szakértői ágenst?
-5. Ismertesse az intelligens modell útválasztó alkotóelemeit.
-6. Melyek a termelésre kész hibakezelés kulcselemei?
-
-### Gyakorlati feladatok
-
-1. **Csevegő alkalmazás**: Streaming chat megvalósítása hibakezeléssel (45 perc)
-2. **RAG folyamat**: Minimális RAG megépítése minőségellenőrzéssel (1 óra)
-3. **Modell benchmark**: 3 vagy több modell összehasonlítása teljesítmény alapján (1 óra)
-4. **Több-ágens rendszer**: Koordinátor létrehozása 2 szakértői ágenssel (1,5 óra)
-5. **Intelligens útválasztó**: Feladatalapú modell kiválasztás megépítése (1 óra)
-6. **Termelési telepítés**: Monitorozás és átfogó hibakezelés hozzáadása (45 perc)
-
-### Időbeosztás
-
-**Koncentrált tanulás (1 hét)**:
-- 1. nap: 01-02 szekció (Chat + RAG) - 3 óra
-- 2. nap: 03-04 szekció (Benchmark + Összehasonlítás) - 3 óra
-- 3. nap: 05-06 szekció (Ágensek + Útválasztás) - 3 óra
-- 4. nap: Gyakorlati feladatok és validáció - 2 óra
-
-**Részmunkaidős tanulás (2 hét)**:
-- 1. hét: 01-03 szekciók (összesen 6 óra)
-- 2. hét: 04-06 szekciók + gyakorlatok (összesen 5 óra)
-
-## 7. modul: EdgeAI megvalósítási minták
-
-### Fő tanulási célok
-
-- Sajátítsa el az AI Toolkit for Visual Studio Code használatát átfogó EdgeAI fejlesztési munkafolyamatokhoz
-- Szerezzen szakértelmet a Windows AI Foundry platformban és az NPU optimalizációs stratégiákban
-- Valósítson meg EdgeAI-t több hardverplatformon és telepítési forgatókönyvben
-- Építsen termelésre kész EdgeAI alkalmazásokat platform specifikus optimalizációkkal
-
-### Tanulmányi fókuszterületek
-
-#### 1. rész: AI Toolkit for Visual Studio Code
-- **Kiemelt fogalmak**: 
-  - Átfogó Edge AI fejlesztői környezet a VS Code-ban
-  - Modell katalógus és felfedezés él telepítéshez
-  - Helyi tesztelés, optimalizáció és ágens fejlesztési munkafolyamatok
-  - Teljesítmény monitorozás és értékelés él scenáriókhoz
-
-#### 2. rész: Windows EdgeAI fejlesztési útmutató
-- **Kiemelt fogalmak**: 
-  - Windows AI Foundry platform átfogó áttekintése
-  - Phi Silica API hatékony NPU inference-hez
-  - Számítógépes látás API-k képfeldolgozáshoz és OCR-hez
-  - Foundry Local CLI helyi fejlesztéshez és teszteléshez
-
-#### 3. rész: Platform specifikus megvalósítások
-- **Kiemelt fogalmak**: 
-  - NVIDIA Jetson Orin Nano telepítés (67 TOPS AI teljesítmény)
-  - Mobilalkalmazások .NET MAUI és ONNX Runtime GenAI használatával
-  - Azure EdgeAI megoldások felhő-él hibrid architektúrával
-  - Windows ML optimalizáció univerzális hardvertámogatással
-  - Foundry Local alkalmazások, adatvédelmi szempontú RAG megvalósítással
-
-### Önellenőrző kérdések
-
-1. Hogyan egyszerűsíti az AI Toolkit az EdgeAI fejlesztési munkafolyamatot?
-2. Hasonlítsa össze a telepítési stratégiákat különböző hardverplatformokon.
-3. Melyek a Windows AI Foundry előnyei él fejlesztés esetén?
-4. Magyarázza el az NPU optimalizáció szerepét a korszerű él AI alkalmazásokban.
-5. Hogyan használja ki a Phi Silica API az NPU hardvert a teljesítmény optimalizáláshoz?
-6. Hasonlítsa össze a helyi és a felhő alapú telepítés előnyeit adatvédelmi szempontból.
-
-### Gyakorlati feladatok
-
-1. **AI Toolkit beállítása**: Konfigurálja az AI Toolkit-et és optimalizáljon egy modellt (1 óra)
-
-2. **Windows AI Foundry**: Készítsünk egy egyszerű Windows AI alkalmazást a Phi Silica API használatával (1 óra)
-3. **Többplatformos telepítés**: Telepítsük ugyanazt a modellt két különböző platformon (1 óra)
-4. **NPU optimalizáció**: Teszteljük az NPU teljesítményét a Windows AI Foundry eszközökkel (30 perc)
-
-## 8. modul: Microsoft Foundry Local – Teljes fejlesztői eszköztár (modernizált)
-
-### Fő tanulási célok
-
-- Telepítsük és konfiguráljuk a Foundry Local-t modern SDK integrációval
-- Alkalmazzunk fejlett többügynökös rendszereket koordinátor mintákkal
-- Építsünk intelligens modellroutereket automatikus feladatalapú kiválasztással
-- Telepítsünk gyártásra alkalmas AI megoldásokat átfogó monitorozással
-- Integráljunk Azure AI Foundry-val hibrid telepítési forgatókönyvekhez
-- Sajátítsuk el a modern SDK mintákat FoundryLocalManagerrel és OpenAI klienssel
-
-### Tanulmányi fókuszterületek
-
-#### 1. szakasz: Modern telepítés és konfiguráció
-- **Kiemelt fogalmak**: 
-  - FoundryLocalManager SDK integráció
-  - Automatikus szolgáltatásfelismerés és állapotfigyelés
-  - Környezet alapú konfigurációs minták
-  - Gyártásba telepítés szempontjai
-
-#### 2. szakasz: Fejlett többügynökös rendszerek
-- **Kiemelt fogalmak**: 
-  - Koordinátor minta szakterület-specialista ügynökökkel
-  - Lekérdezés, következtetés és végrehajtás ügynök specializáció
-  - Visszacsatolási hurkok finomítási mechanizmusokkal
-  - Teljesítmény monitorozás és statisztikák követése
-
-#### 3. szakasz: Intelligens modell routing
-- **Kiemelt fogalmak**: 
-  - Kulcsszó-alapú modell választó algoritmusok
-  - Több modell támogatása (általános, következtető, kód, kreatív)
-  - Rugalmasság környezeti változó konfigurációval
-  - Szolgáltatás állapot ellenőrzés és hibakezelés
-
-#### 4. szakasz: Gyártásra kész megvalósítás
-- **Kiemelt fogalmak**: 
-  - Átfogó hibakezelés és vészhelyzeti mechanizmusok
-  - Kérések monitorozása és teljesítmény követés
-  - Interaktív Jupyter notebook példák benchmarkokkal
-  - Integráció meglévő alkalmazásokkal
+  - Modellkonverzió és kvantálás éles környezethez
+  - A Foundry Local telepítésének konfigurálása
+  - Teljesítménytesztelés és minőségellenőrzés
 
 ### Önértékelő kérdések
 
-1. Miben tér el a modern FoundryLocalManager megközelítés a manuális REST hívásoktól?
-2. Magyarázd el a koordinátor mintát és azt, hogyan szervezi az ügynökök együttműködését.
-3. Hogyan választja ki az intelligens router a megfelelő modelleket a lekérdezés tartalma alapján?
-4. Mik a gyártásra kész AI ügynök rendszer kulcsfontosságú összetevői?
-5. Hogyan valósítod meg az átfogó állapotfigyelést a Foundry Local szolgáltatásokhoz?
-6. Hasonlítsd össze a modernizált megközelítés előnyeit a hagyományos mintákkal.
+1. Miben különbözik az SLMOps a hagyományos MLOps&#45;tól?
+2. Ismertesd a modell&#45;desztilláció előnyeit peremhálózati telepítés esetén&#46;
+3. Melyek az SLM&#45;ek erőforrás&#45;korlátozott környezetben történő finomhangolásának legfontosabb szempontjai?
+4. Mutass be egy teljes, éles környezetű telepítési folyamatot peremhálózati AI&#45;alkalmazásokhoz&#46;
 
 ### Gyakorlati feladatok
 
-1. **Modern SDK beállítás**: Konfiguráld a FoundryLocalManagert automatikus szolgáltatásfelismeréssel (30 perc)
-2. **Többügynökös rendszer**: Futtasd a fejlett koordinátort szakértő ügynökökkel (30 perc)
-3. **Intelligens routing**: Teszteld a modell routert különböző lekérdezéstípusokkal (30 perc)
-4. **Interaktív felfedezés**: Használd a Jupyter notebookokat fejlett funkciók felfedezésére (45 perc)
-5. **Gyártásra telepítés**: Valósítsd meg a monitorozási és hibakezelési mintákat (30 perc)
-6. **Hibrid integráció**: Konfiguráld az Azure AI Foundry visszaesési forgatókönyveket (30 perc)
+1. **Alapvető desztilláció**: Készíts kisebb modellt egy nagyobb tanármodellből (1 óra)
+2. **Finomhangolási kísérlet**: Hangolj finomra egy modellt egy adott szakterülethez (1 óra)
+3. **Telepítési folyamat**: Állíts be egy alapvető CI/CD&#45;folyamatot modelltelepítéshez (1 óra)
+
+## 6&#46; modul&#58; SLM&#45;alapú ágensrendszerek – AI&#45;ágensek és függvényhívás
+
+### Fő tanulási célok
+
+- Intelligens AI&#45;ágensek létrehozása peremhálózati környezetekhez kis nyelvi modellek használatával
+- Függvényhívási képességek megvalósítása rendszerezett munkafolyamatokkal
+- A Model Context Protocol elsajátítása (MCP) integráció szabványosított eszközhasználathoz
+- Kifinomult ágensrendszerek létrehozása minimális emberi beavatkozással
+
+### Vizsgálati fókuszterületek
+
+#### 1&#46; szakasz&#58; AI&#45;ágensek és az SLM&#45;ek alapjai
+- **Kiemelt fogalmak**: 
+  - Ágensosztályozási keretrendszer (reflexalapú, modellalapú, célalapú és tanuló ágensek)
+  - Az SLM&#45;ek és LLM&#45;ek közötti kompromisszumok elemzése
+  - Peremhálózati környezetekre szabott ágens&#45;tervezési minták
+  - Az ágensek erőforrás&#45;felhasználásának optimalizálása
+
+#### 2&#46; szakasz&#58; Függvényhívás kis nyelvi modellekben
+- **Kiemelt fogalmak**: 
+  - Rendszerezett munkafolyamat megvalósítása (szándékfelismerés, JSON&#45;kimenet, külső végrehajtás)
+  - Platformspecifikus megvalósítások (Phi&#45;4&#45;mini, egyes Qwen&#45;modellek, Microsoft Foundry Local)
+  - Fejlett példák (többágenses együttműködés, dinamikus eszközválasztás)
+  - Éles környezeti szempontok (sebességkorlátozás, auditnaplózás, biztonsági intézkedések)
+
+#### 3&#46; szakasz&#58; Model Context Protocol (MCP) integráció
+- **Kiemelt fogalmak**: 
+  - Protokoll&#45;architektúra és rétegzett rendszertervezés
+  - Több háttérrendszer támogatása (Ollama fejlesztéshez, vLLM éles környezethez)
+  - Kapcsolati protokollok (STDIO&#45; és SSE&#45;módok)
+  - Valós alkalmazások (webautomatizálás, adatfeldolgozás, API&#45;integráció)
+
+### Önértékelő kérdések
+
+1. Melyek a peremhálózati AI&#45;ágensek legfontosabb architekturális szempontjai?
+2. Hogyan bővíti a függvényhívás az ágensek képességeit?
+3. Ismertesd a Model Context Protocol szerepét az ágensek közötti kommunikációban&#46;
+
+### Gyakorlati feladatok
+
+1. **Egyszerű ágens**: Készíts alapvető, függvényhívásra képes AI&#45;ág vonst (1 óra)
+2. **MCP&#45;integráció**: Valósítsd meg az MCP&#45;t egy ágensalkalmazásban (30 perc)
+
+## Műhelymunka&#58; gyakorlati tanulási útvonal
+
+### Fő tanulási célok
+
+- Éles használatra kész AI&#45;alkalmazások létrehozása a Foundry Local SDK&#45;val és bevált gyakorlatokkal
+- Átfogó hibakezelési és felhasználói visszajelzési minták megvalósítása
+- RAG&#45;folyamatok létrehozása minőségértékeléssel és teljesítmény&#45;monitorozással
+- Többágenses rendszerek fejlesztése koordinátormintával
+- Az intelligens modellirányítás elsajátítása feladatalapú modellválasztáshoz
+- Helyi elsődlegességű AI&#45;megoldások telepítése adatvédelmet biztosító architektúrákkal
+
+### Vizsgálati fókuszterületek
+
+#### 01&#46; alkalom&#58; Ismerkedés a Foundry Local szolgáltatással
+- **Kiemelt fogalmak**:
+  - A FoundryLocalManager SDK integrációja és automatikus szolgáltatásfelderítés
+  - Alapvető és streamelt csevegési megvalósítások
+  - Hibakezelési minták és felhasználói visszajelzés
+  - Környezeti változókon alapuló konfiguráció
+
+#### 02&#46; alkalom&#58; AI&#45;megoldások létrehozása RAG használatával
+- **Kiemelt fogalmak**:
+  - Memóriabeli vektorbeágyazások sentence&#45;transformers használatával
+  - RAG&#45;folyamat megvalósítása (visszakeresés → generálás)
+  - Minőségértékelés RAGAS&#45;metrikákkal
+  - Opcionális függőségek biztonságos importálása
+
+#### 03&#46; alkalom&#58; Nyílt forráskódú modellek
+- **Kiemelt fogalmak**:
+  - Többmodellű teljesítménytesztelési stratégiák
+  - Késleltetés&#45; és átviteli sebességmérések
+  - Fokozatos működésromlás és hibák utáni helyreállítás
+  - Teljesítmény&#45;összehasonlítás modellcsaládok között
+
+#### 04&#46; alkalom&#58; Korszerű modellek
+- **Kiemelt fogalmak**:
+  - Az SLM&#45;ek és LLM&#45;ek összehasonlításának módszertana
+  - Típusannotációk és átfogó kimenetformázás
+  - Modellenkénti hibakezelés
+  - Strukturált eredmények elemzéshez
+
+#### 05&#46; alkalom&#58; AI&#45;alapú ágensek
+- **Kiemelt fogalmak**:
+  - Többágenses vezérlés koordinátormintával
+  - Ágensmemória kezelése és az állapot követése
+  - Folyamatok hibakezelése és a szakaszok naplózása
+  - Teljesítmény&#45;monitorozás és statisztikák
+
+#### 06&#46; alkalom&#58; Modellek eszközként
+- **Kiemelt fogalmak**:
+  - Szándékfelismerés és mintázatillesztés
+  - Kulcsszóalapú modellirányítási algoritmusok
+  - Többlépéses folyamatok (tervezés → végrehajtás → finomítás)
+  - Átfogó függvénydokumentáció
+
+### Önértékelő kérdések
+
+1. Hogyan egyszerűsíti a FoundryLocalManager a szolgáltatáskezelést a manuális REST&#45;hívásokhoz képest?
+2. Ismertesd az olyan opcionális függőségek importvédelmének fontosságát, mint a sentence&#45;transformers&#46;
+3. Milyen stratégiák biztosítják a fokozatos működésromlást többmodellű teljesítményteszteléskor?
+4. Hogyan hangol össze a koordinátorminta több specialista ágenst?
+5. Ismertesd az intelligens modellirányító összetevőit&#46;
+6. Melyek az éles használatra kész hibakezelés legfontosabb elemei?
+
+### Gyakorlati feladatok
+
+1. **Csevegőalkalmazás**: Valósíts meg streamelt csevegést hibakezeléssel (45 perc)
+2. **RAG&#45;folyamat**: Készíts minimális RAG&#45;megoldást minőségértékeléssel (1 óra)
+3. **Modell&#45;teljesítménytesztelés**: Hasonlíts össze legalább 3 modellt teljesítmény alapján (1 óra)
+4. **Többágenses rendszer**: Hozz létre koordinátort 2 specialista ágenssel (1,5 óra)
+5. **Intelligens modellirányító**: Építs feladatalapú modellválasztást (1 óra)
+6. **Éles környezetű telepítés**: Adj hozzá monitorozást és átfogó hibakezelést (45 perc)
+
+### Időbeosztás
+
+**Intenzív tanulás (1 hét)**:
+- 1&#46; nap&#58; 01–02&#46; alkalom (Csevegés &#43; RAG) &#45; 3 óra
+- 2&#46; nap&#58; 03–04&#46; alkalom (Teljesítménytesztelés &#43; összehasonlítás) &#45; 3 óra
+- 3&#46; nap&#58; 05–06&#46; alkalom (Ágensek &#43; modellirányítás) &#45; 3 óra
+- 4&#46; nap&#58; gyakorlati feladatok és ellenőrzés – 2 óra
+
+**Részidős tanulás (2 hét)**:
+- 1&#46; hét&#58; 01–03&#46; alkalom
+- 2&#46; hét&#58; 04–06&#46; alkalom és kiválasztott feladatok
+
+## 7&#46; modul&#58; EdgeAI&#45;megvalósítási példák
+
+### Fő tanulási célok
+
+- Az AI Toolkit for Visual Studio Code elsajátítása az átfogó EdgeAI&#45;fejlesztési munkafolyamatokhoz
+- Jártasság szerzése a Windows AI Foundry platformban és az NPU&#45;optimalizálási stratégiákban
+- Az EdgeAI megvalósítása több hardverplatformon és telepítési forgatókönyvben
+- Éles használatra kész EdgeAI&#45;alkalmazások létrehozása platformspecifikus optimalizálásokkal
+
+### Vizsgálati fókuszterületek
+
+#### 1&#46; szakasz&#58; AI Toolkit for Visual Studio Code
+- **Kiemelt fogalmak**: 
+  - Átfogó Edge AI&#45;fejlesztési környezet a VS Code&#45;on belül
+  - Modellkatalógus és &#45;felderítés peremhálózati telepítéshez
+  - Helyi tesztelési, optimalizálási és ágensfejlesztési munkafolyamatok
+  - Teljesítmény&#45;monitorozás és &#45;értékelés peremhálózati esetekhez
+
+#### 2&#46; szakasz&#58; Windows EdgeAI&#45;fejlesztési útmutató
+- **Kiemelt fogalmak**: 
+  - A Windows AI Foundry platform átfogó áttekintése
+  - Phi Silica API a hatékony NPU&#45;következtetéshez
+  - Számítógépes látási API&#45;k képfeldolgozáshoz és OCR&#45;hez
+  - Foundry Local CLI helyi fejlesztéshez és teszteléshez
+
+#### 3&#46; szakasz&#58; Platformspecifikus megvalósítások
+- **Kiemelt fogalmak**: 
+  - Telepítés NVIDIA Jetson Orin Nano eszközre (67 TOPS AI&#45;teljesítmény)
+  - Mobilalkalmazások &#46;NET MAUI és ONNX Runtime GenAI használatával
+  - Azure EdgeAI&#45;megoldások felhő&#45;peremhálózat hibrid architektúrával
+  - Windows ML&#45;optimalizálás univerzális hardvertámogatással
+  - Foundry Local&#45;alkalmazások adatvédelem&#45;központú RAG&#45;megvalósítással
+
+### Önértékelő kérdések
+
+1. Hogyan egyszerűsíti az AI Toolkit az EdgeAI&#45;fejlesztési munkafolyamatot?
+2. Hasonlítsd össze a különböző hardverplatformok telepítési stratégiáit&#46;
+3. Milyen előnyei vannak a Windows AI Foundrynak a peremhálózati fejlesztésben?
+4. Ismertesd az NPU&#45;optimalizálás szerepét a modern peremhálózati AI&#45;alkalmazásokban&#46;
+5. Hogyan használja ki a Phi Silica API az NPU&#45;hardvert a teljesítmény optimalizálására?
+6. Hasonlítsd össze a helyi és a felhőalapú telepítés előnyeit az adatvédelemre érzékeny alkalmazásoknál&#46;
+
+### Gyakorlati feladatok
+
+1. **AI Toolkit beállítása**: Konfiguráld az AI Toolkitet, és optimalizálj egy modellt (1 óra)
+2. **Windows AI Foundry**: Készíts egyszerű Windows AI&#45;alkalmazást a Phi Silica API használatával (1 óra)
+3. **Platformfüggetlen telepítés**: Telepítsd ugyanazt a modellt két különböző platformon (1 óra)
+4. **NPU&#45;optimalizálás**: Teszteld az NPU teljesítményét a Windows AI Foundry eszközeivel (30 perc)
+
+## 8&#46; modul&#58; Microsoft Foundry Local – teljes fejlesztői eszköztár (Korszerűsített)
+
+### Fő tanulási célok
+
+- A Foundry Local telepítése és konfigurálása korszerű SDK&#45;integrációval
+- Fejlett többágenses rendszerek megvalósítása koordinátormintákkal
+- Intelligens modellirányítók létrehozása automatikus, feladatalapú kiválasztással
+- Éles használatra kész AI&#45;megoldások telepítése átfogó monitorozással
+- Integráció az Azure AI Foundryval hibrid telepítési forgatókönyvekhez
+- Korszerű SDK&#45;minták elsajátítása a FoundryLocalManagerrel és az OpenAI&#45;klienssel
+
+### Vizsgálati fókuszterületek
+
+#### 1&#46; szakasz&#58; Korszerű telepítés és konfigurálás
+- **Kiemelt fogalmak**: 
+  - FoundryLocalManager SDK&#45;integráció
+  - Automatikus szolgáltatásfelderítés és állapotmonitorozás
+  - Környezeti változókon alapuló konfigurációs minták
+  - Éles környezetű telepítési szempontok
+
+#### 2&#46; szakasz&#58; Fejlett többágenses rendszerek
+- **Kiemelt fogalmak**: 
+  - Koordinátorminta specialista ágensekkel
+  - Visszakeresésre, érvelésre és végrehajtásra szakosodott ágensek
+  - Visszacsatolási mechanizmusok a finomításhoz
+  - Teljesítmény&#45;monitorozás és statisztikakövetés
+
+#### 3&#46; szakasz&#58; Intelligens modellirányítás
+- **Kiemelt fogalmak**: 
+  - Kulcsszóalapú modellválasztási algoritmusok
+  - Több modell támogatása (általános, érvelés, kód, kreatív)
+  - Rugalmas konfiguráció környezeti változókkal
+  - Szolgáltatásállapot&#45;ellenőrzés és hibakezelés
+
+#### 4&#46; szakasz&#58; Éles használatra kész megvalósítás
+- **Kiemelt fogalmak**: 
+  - Átfogó hibakezelés és tartalékmechanizmusok
+  - Kérések monitorozása és teljesítménykövetés
+  - Interaktív Jupyter&#45;notebook&#45;példák teljesítménymérésekkel
+  - Integrációs minták meglévő alkalmazásokhoz
+
+### Önértékelő kérdések
+
+1. Miben különbözik a FoundryLocalManager korszerű megközelítése a manuális REST&#45;hívásoktól?
+2. Ismertesd a koordinátormintát, és azt, hogyan hangolja össze a specialista ágenseket&#46;
+3. Hogyan választ ki az intelligens modellirányító a lekérdezés tartalma alapján megfelelő modelleket?
+4. Melyek az éles használatra kész AI&#45;ágensrendszer fő összetevői?
+5. Hogyan valósítható meg a Foundry Local&#45;szolgáltatások átfogó állapotmonitorozása?
+6. Hasonlítsd össze a korszerűsített megközelítés és a hagyományos megvalósítási minták előnyeit&#46;
+
+### Gyakorlati feladatok
+
+1. **Korszerű SDK beállítása**: Konfiguráld a FoundryLocalManagert automatikus szolgáltatásfelderítéssel (30 perc)
+2. **Többágenses rendszer**: Futtasd a fejlett koordinátort specialista ágensekkel (30 perc)
+3. **Intelligens modellirányítás**: Teszteld a modellirányítót különböző lekérdezéstípusokkal (30 perc)
+4. **Interaktív felfedezés**: Fedezd fel a fejlett funkciókat a Jupyter&#45;notebookokkal (45 perc)
+5. **Éles környezetű telepítés**: Valósíts meg monitorozási és hibakezelési mintákat (30 perc)
+6. **Hibrid integráció**: Konfiguráld az Azure AI Foundry tartalékforgatókönyveit (30 perc)
 
 
 ## Időbeosztási útmutató
 
-Hogy minél jobban kihasználhasd a bővített 30 órás tanfolyam időkeretét (műhelymunkát is beleértve), itt egy javasolt bontás az időd beosztására:
+Az idődet az általad kiválasztott témák és gyakorlati feladatok köré tervezd&#46; A tárház
+nem ad meg ellenőrzött összidőt a kurzus és a műhelymunka együttes elvégzésére&#46;
 
-| Tevékenység | Időbeosztás | Leírás |
-|----------|----------------|-------------|
-| Alapanyagok olvasása | 12 óra | Minden modul alapvető fogalmainak tanulmányozása |
-| Gyakorlati feladatok | 10 óra | Kulcstechnikák gyakorlati alkalmazása (műhellyel együtt) |
-| Önértékelés | 3 óra | Megértés tesztelése kérdésekkel és önreflexióval |
-| Mini-projekt | 5 óra | Tudás alkalmazása egy kisebb gyakorlati projektben |
+| Tevékenység | Javasolt fókusz |
+|----------|-----------------|
+| Alapanyagok | Olvasd el a tanulási céljaidhoz illő modulokat&#46; |
+| Gyakorlati feladatok | Válassz az általad használt futtatókörnyezethez és rendelkezésre álló hardverhez illő feladatokat&#46; |
+| Önértékelés | Az egyes szakaszok utáni kérdésekkel ellenőrizd a tudásodat&#46; |
+| Mini projekt | Alkalmazd a kurzus egy vagy több fogalmát egy kisebb gyakorlati projektben&#46; |
 
-### Fő fókuszterületek időkeret szerint
+### Válassz tanulási terjedelmet
 
-**Ha csak 10 órád van:**
-- Teljesítsd a 0. modult (Bevezetés) és az 1., 2., 3. modulokat (alapvető EdgeAI fogalmak)
-- Legalább egy gyakorlati feladat minden modulból
-- Koncentrálj az alapvető fogalmak megértésére a részletek helyett
+**Rövid bevezetéshez:**
+- Olvasd el a bevezetőt, és válaszd ki az 01–03&#46; modulok alapvető fogalmait&#46;
+- Végezz el egy, a rendelkezésedre álló környezetben futtatható feladatot&#46;
 
-**Ha a teljes 20 órát szánod rá:**
-- Teljesítsd mind a nyolc modult (beleértve a Bevezetőt is)
-- Végezz kulcsfontosságú gyakorlati feladatokat minden modulból
-- Teljesíts legalább egy mini-projektet a 7. modulból
-- Fedezz fel legalább 2-3 kiegészítő forrást
+**A kurzus áttekintéséhez:**
+- Haladj végig a 01–08&#46; modul tanulási céljain&#46;
+- Érdeklődésed alapján válassz gyakorlati feladatokat és mini projektet&#46;
 
-**Ha több mint 20 órád van:**
-- Teljesítsd az összes modult (beleértve a Bevezetőt) részletes gyakorlatokkal
-- Építs több mini-projektet
-- Ismerd meg az 4. modul fejlett optimalizációs technikáit
-- Valósítsd meg a gyártásra telepítést az 5. modulból
+**Alaposabb gyakorláshoz:**
+- A modulok leckéi mellett végezd el az opcionális példákat és notebookokat is&#46;
+- Szükség szerint foglald bele a Workshop vagy WorkshopForAgentic anyagokat is&#46;
 
-## Fontos források
+## Alapvető források
 
-Ezek a gondosan kiválasztott források biztosítják a legtöbb értéket az időkorlátos tanuláshoz:
+Ezek a gondosan kiválasztott források kínálják a legtöbb értéket a korlátozott tanulási idő alatt&#58;
 
-### Kötelező dokumentációk
-- [ONNX Runtime kezdőknek](https://onnxruntime.ai/docs/get-started/with-python.html) - A leghatékonyabb modell optimalizáló eszköz
-- [Ollama gyors kezdés](https://github.com/ollama/ollama#get-started) - A leggyorsabb mód SLM-ek helyi telepítésére
-- [Microsoft Phi Modellkártya](https://huggingface.co/microsoft/phi-2) - Referencia élenjáró éloptimalizált modellhez
-- [OpenVINO dokumentáció](https://docs.openvino.ai/2025/index.html) - Intel átfogó optimalizációs eszköztár
-- [AI Toolkit VS Code-hoz](https://code.visualstudio.com/docs/intelligentapps/overview) - Integrált EdgeAI fejlesztői környezet
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows-specifikus EdgeAI fejlesztői platform
+### Elolvasandó dokumentáció
+- [Az ONNX Runtime használatának első lépései](https://onnxruntime.ai/docs/get-started/with-python.html) &#45; A leghatékonyabb modelloptimalizáló eszköz
+- [Ollama – gyors kezdés](https://github.com/ollama/ollama#get-started) &#45; Az SLM&#45;ek helyi telepítésének leggyorsabb módja
+- [Microsoft Phi modellek](https://ai.azure.com/explore/models?q=phi) - A Phi-modellek aktuális katalógusának böngészése
+- [OpenVINO-dokumentáció](https://docs.openvino.ai/2025/index.html) - Az Intel átfogó optimalizálási eszközkészlete
+- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integrált EdgeAI-fejlesztői környezet
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Kifejezetten Windowsra készült EdgeAI-fejlesztői platform
 
-### Időmegtakarító eszközök
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Gyors modell hozzáférés és telepítés
-- [Gradio](https://www.gradio.app/docs/interface) - Gyors UI fejlesztés AI demókhoz
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Egyszerűsített modell optimalizáció
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Hatékony CPU-s lekérdezés
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Neurális hálózat tömörítési keretrendszer
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Nagy nyelvi modell telepítő eszköztár
+### Időtakarékos eszközök
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Gyors hozzáférés a modellekhez és üzembe helyezésük
+- [Gradio](https://www.gradio.app/docs/interface) - MI-demók felhasználói felületének gyors fejlesztése
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Egyszerűsített modelloptimalizálás
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Hatékony CPU-s következtetés
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Neurálishálózat-tömörítési keretrendszer
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Nagy nyelvi modellek üzembe helyezésére szolgáló eszközkészlet
 
-## Haladás követési sablon
+## Haladáskövetési sablon
 
-Használd ezt az egyszerűsített sablont, hogy nyomon követhesd tanulási előrehaladásodat a 20 órás tanfolyamon:
+Ezzel a sablonnal nyomon követheted a tanulási előrehaladásodat:
 
-| Modul | Befejezés dátuma | Elköltött órák | Fő tanulságok |
+| Modul | Befejezés dátuma | Ráfordított órák | Legfontosabb tanulságok |
 |--------|----------------|-------------|---------------|
 | 0. modul: Bevezetés az EdgeAI-ba | | | |
-| 1. modul: EdgeAI alapok | | | |
-| 2. modul: SLM alapok | | | |
-| 3. modul: SLM telepítés | | | |
-| 4. modul: Modell optimalizáció | | | |
+| 1. modul: Az EdgeAI alapjai | | | |
+| 2. modul: Az SLM-ek alapjai | | | |
+| 3. modul: SLM-ek üzembe helyezése | | | |
+| 4. modul: Modelloptimalizálás | | | |
 | 5. modul: SLMOps | | | |
-| 6. modul: AI ügynökök | | | |
-| 7. modul: Fejlesztői eszközök | | | |
-| Műhelymunka: Gyakorlati tanulás | | | |
-| 8. modul: Foundry Local eszköztár | | | |
+| 6. modul: MI-ügynökök | | | |
+| 7. modul: Fejlesztőeszközök | | | |
+| Workshop: Gyakorlati tanulás | | | |
+| 8. modul: Foundry Local eszközkészlet | | | |
 | Gyakorlati feladatok | | | |
-| Mini-projekt | | | |
+| Miniprojekt | | | |
 
-## Mini projekt ötletek
+## Miniprojekt-ötletek
 
-Fontold meg ezeknek a projekteknek az egyikét az EdgeAI fogalmak gyakorlására (mindegyik 2-4 órát vesz igénybe):
+Az EdgeAI-fogalmak gyakorlásához valósítsd meg az alábbi projektek egyikét (mindegyik 2–4 órát vesz igénybe):
 
-### Kezdő projektek (2-3 óra mindegyik)
-1. **Edge szöveg asszisztens**: Készíts egyszerű offline szövegkiegészítő eszközt egy kis nyelvi modell segítségével
-2. **Modell összehasonlító irányítópult**: Építs egy alapvető teljesítménymutatók vizualizációját különböző SLM-ek között
-3. **Optimalizációs kísérlet**: Mérd fel a különböző kvantálási szintek hatását ugyanazon alapmodellre
+### Kezdő projektek (egyenként 2–3 óra)
+1. **Edge-eszközön futó szöveges asszisztens**: Készíts egy kis nyelvi modellt használó, egyszerű, offline szövegkiegészítő eszközt
+2. **Modell-összehasonlító irányítópult**: Készíts egyszerű vizualizációt a különböző SLM-ek teljesítménymutatóiról
+3. **Optimalizálási kísérlet**: Mérd meg, hogyan befolyásolják a különböző kvantálási szintek ugyanazt az alapmodellt
 
-### Középhaladó projektek (3-4 óra mindegyik)
-4. **AI Toolkit munkafolyamat**: Használd a VS Code AI Toolkit-et a modell végig optimalizálására és telepítésére
-5. **Windows AI Foundry alkalmazás**: Készíts Windows alkalmazást Phi Silica API-val és NPU optimalizációval
-6. **Többplatformos telepítés**: Telepítsd ugyanazt az optimalizált modellt Windows-on (OpenVINO) és mobilon (.NET MAUI)
-7. **Funkcióhívó ügynök**: Építs AI ügynököt, amely funkcióhívó képességekkel rendelkezik edge-esetekhez
+### Középhaladó projektek (egyenként 3–4 óra)
+4. **AI Toolkit-munkafolyamat**: Optimalizálj és helyezz üzembe egy modellt az AI Toolkit for VS Code használatával, az elejétől a végéig
+5. **Windows AI Foundry-alkalmazás**: Készíts Windows-alkalmazást a Phi Silica API és az NPU-optimalizálás használatával
+6. **Többplatformos üzembe helyezés**: Helyezd üzembe ugyanazt az optimalizált modellt Windows rendszeren (OpenVINO) és mobileszközön (.NET MAUI)
+7. **Függvényhívásra képes ügynök**: Készíts függvényhívásra képes MI-ügynököt peremhálózati használatra
 
-### Haladó integrációs projektek (4-5 óra mindegyik)
-8. **OpenVINO optimalizációs pipeline**: Valósíts meg teljes modell optimalizációt NNCF és GenAI eszköztárral
-9. **SLMOps pipeline**: Vidd végig a modell életciklusát a tanulástól az edge telepítésig
-10. **Többmodellű edge rendszer**: Telepíts több specializált modellt, amelyek együttműködnek edge hardveren
-11. **MCP integrációs rendszer**: Építs ügynöki rendszert Model Context Protocol használatával eszköz együttműködéshez
+### Haladó integrációs projektek (egyenként 4–5 óra)
+8. **OpenVINO-optimalizálási folyamat**: Valósíts meg teljes modelloptimalizálást az NNCF és a GenAI eszközkészlet használatával
+9. **SLMOps-folyamat**: Valósítsd meg a modell teljes életciklusát a tanítástól a peremhálózati üzembe helyezésig
+10. **Többmodelles peremhálózati rendszer**: Helyezz üzembe több, egymással együttműködő, specializált modellt peremhálózati hardveren
+11. **MCP-integrációs rendszer**: Készíts eszközökkel való interakcióra képes, ügynöki rendszert a Model Context Protocol használatával
 
 ## Hivatkozások
 
 - Microsoft Learn (Foundry Local)
   - Áttekintés: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
-  - Kezdés: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
-  - CLI referencia: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
-  - Integráció inference SDK-kkal: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-  - Open WebUI használata: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
-  - Hugging Face modellek fordítása: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+  - Első lépések: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
+  - CLI-referencia: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
+  - Integráció következtetési SDK-kkal: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - Útmutató az Open WebUI használatához: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Hugging Face-modellek fordítása: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 - Azure AI Foundry
   - Áttekintés: https://learn.microsoft.com/en-us/azure/ai-foundry/
-  - Ügynökök (áttekintés): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
-- Optimalizációs és lekérdező eszközök
+  - Ügynökök (áttekintése): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Optimalizálási és következtetési eszközök
   - Microsoft Olive (dokumentáció): https://microsoft.github.io/Olive/
   - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
-  - ONNX Runtime (kezdőknek): https://onnxruntime.ai/docs/get-started/with-python.html
-  - ONNX Runtime Olive integráció: https://onnxruntime.ai/docs/performance/olive.html
+  - ONNX Runtime (első lépések): https://onnxruntime.ai/docs/get-started/with-python.html
+  - ONNX Runtime Olive-integráció: https://onnxruntime.ai/docs/performance/olive.html
   - OpenVINO (dokumentáció): https://docs.openvino.ai/2025/index.html
   - Apple MLX (dokumentáció): https://ml-explore.github.io/mlx/build/html/index.html
-- Telepítési keretrendszerek és modellek
+- Üzembe helyezési keretrendszerek és modellek
   - Llama.cpp: https://github.com/ggml-ai/llama.cpp
   - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
   - vLLM (dokumentáció): https://docs.vllm.ai/
   - Ollama (gyors kezdés): https://github.com/ollama/ollama#get-started
 - Fejlesztői eszközök (Windows és VS Code)
-  - AI Toolkit VS Code-hoz: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - AI Toolkit for VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
   - Windows ML (áttekintés): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
 ## Tanulói közösség
 
-Csatlakozz a vitákhoz és kapcsolódj a többi tanulóhoz:
-- GitHub viták az [EdgeAI for Beginners tárolón](https://github.com/microsoft/edgeai-for-beginners/discussions)
+Csatlakozz a beszélgetéshez, és lépj kapcsolatba a többi tanulóval:
+- GitHub-beszélgetések a következőben: [EdgeAI for Beginners-adattár](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - [Microsoft Tech Community](https://techcommunity.microsoft.com/)
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
 ## Összegzés
 
-Az EdgeAI az mesterséges intelligencia megvalósításának élvonalát képviseli, erőteljes képességeket hoz közvetlenül az eszközökre, miközben alapvető kérdéseket kezel a magánélet, késleltetés és kapcsolódás területén. Ez a 20 órás tanfolyam alapvető tudást és gyakorlati képességeket nyújt, hogy azonnal elkezdhess dolgozni az EdgeAI technológiákkal.
+Az EdgeAI közelebb viszi az MI-képességeket az azokat használó eszközökhöz és szolgáltatásokhoz. Ez az útmutató segít lefektetni az alapokat, gyakorolni válogatott példákon, és a saját tempódban felfedezni a haladó témákat.
 
-A tanfolyam szándékosan tömör és a legfontosabb fogalmakra koncentrál, lehetővé téve, hogy gyorsan szerezz értékes szakértelmet anélkül, hogy túlzott időráfordítást igényelne. Ne feledd, hogy a gyakorlati tapasztalat, még egyszerű példákkal is, a tanultak megerősítésének kulcsa.
+A kurzus szándékosan tömör, és a legfontosabb fogalmakra összpontosít, így rövid idő alatt értékes szakértelemre tehetsz szert anélkül, hogy túl sok időt kellene rászánnod. Ne feledd: a gyakorlati tapasztalatszerzés – akár egyszerű példákon keresztül is – kulcsfontosságú a tanultak megszilárdításához.
 
-Jó tanulást kívánunk!
+Sikeres tanulást!
 
 ---
 

@@ -1,12 +1,12 @@
 # Įvadas į Edge AI pradedantiesiems
 
-![Edge AI Įvadas](../../translated_images/lt/cover.eb18d1b9605d754b.webp)
+![Įvadas į Edge AI](../../translated_images/lt/cover.eb18d1b9605d754b.webp)
 
-Sveiki atvykę į savo kelionę po **Edge dirbtinį intelektą** – revoliucinį požiūrį, kuris perkelia AI galią tiesiai ten, kur kuriami duomenys ir priimami sprendimai. Šis įvadas padės suprasti, kodėl Edge AI yra ateities intelektualaus skaičiavimo kryptis ir kaip galite įvaldyti jo įgyvendinimą.
+Sveiki atvykę į jūsų kelionę po **kraštinį dirbtinį intelektą** – revoliucinį metodą, kuris suteikia DI galią ten, kur kuriami duomenys ir reikia priimti sprendimus. Šiame įvade padėsite pagrindus, padėsiančius suprasti, kodėl Edge AI yra išmaniosios kompiuterijos ateitis ir kaip išmokti jį įgyvendinti.
 
 ## Kas yra Edge AI?
 
-Edge AI reiškia esminį pokytį nuo tradicinio debesų pagrindu veikiančio AI apdorojimo prie **vietinio, įrenginyje veikiančio intelekto**. Vietoj duomenų siuntimo į tolimus serverius, Edge AI apdoroja informaciją tiesiogiai kraštiniuose įrenginiuose – išmaniuosiuose telefonuose, IoT jutikliuose, pramoninėje įrangoje, autonominiuose transporto priemonėse ir įterptinėse sistemose.
+Edge AI iš esmės keičia tradicinį debesija pagrįstą DI apdorojimą ir pereina prie **vietinio intelekto įrenginyje**. Užuot siuntęs duomenis į tolimus serverius, Edge AI apdoroja informaciją tiesiogiai kraštiniuose įrenginiuose – išmaniuosiuose telefonuose, daiktų interneto jutikliuose, pramonės įrangoje, autonominėse transporto priemonėse ir įterptosiose sistemose.
 
 ### Edge AI paradigma
 
@@ -15,196 +15,197 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Šis paradigmos pokytis pašalina kelionę į debesį, suteikdamas:
-- **Momentinius atsakymus** (submilisekundinis vėlavimas)
-- **Pagerintą privatumą** (duomenys niekada nepalieka įrenginio)
-- **Patikimą veikimą** (veikia be interneto ryšio)
-- **Sumažintas išlaidas** (minimalus pralaidumo ir debesų kompiuterijos naudojimas)
+Kai programa išvadas generuoja vietoje, užuot kreipusis į debesijos paslaugą, ji gali išvengti tinklo delsos:
+- **Mažesnė delsa** kai modelis ir reikiami duomenys pasiekiami vietoje; tikrasis atsako laikas priklauso nuo įrenginio ir darbo krūvio
+- **Didesnė duomenų kontrolė** nes programa gali apdoroti duomenis vietoje, o ne siųsti juos į debesijos paslaugą
+- **Veikimas neprisijungus** kai programai, modeliui ir jo priklausomybėms nereikia tinklo ryšio
+- **Mažiau perduodamų duomenų** ir galimai mažesnis debesijos skaičiavimo išteklių naudojimas, atsižvelgiant į vietinės aparatinės įrangos, energijos ir priežiūros sąnaudas
 
 ## Kodėl Edge AI svarbus dabar
 
 ### Tobula inovacijų audra
 
-Trys technologinės tendencijos susijungė, kad Edge AI taptų ne tik įmanomas, bet ir būtinas:
+Trys technologinės tendencijos susiliejo ir pavertė Edge AI ne tik įmanomu, bet ir būtinu:
 
-1. **Aparatūros revoliucija**: Modernūs lustai (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) dabar turi AI pagreitį kompaktiškuose, energiją taupančiuose paketuose
-2. **Modelių optimizavimas**: Maži kalbos modeliai (SLM), tokie kaip Phi-4, Gemma ir Mistral, pasiekia 80-90% didelių modelių našumo, būdami 10-20% jų dydžio
-3. **Realių poreikių augimas**: Pramonės sektoriai reikalauja momentinio, privataus ir patikimo AI, kurio debesų sprendimai negali suteikti
+1. **Aparatinės įrangos revoliucija**: Šiuolaikiniai mikroschemų rinkiniai (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) dabar turi DI spartinimo funkcijas kompaktiškuose ir energiją taupančiuose įrenginiuose
+2. **Modelių optimizavimas**: Mažieji kalbos modeliai (SLM) gali sumažinti diegimo reikalavimus, tačiau kokybė ir išteklių naudojimas priklauso nuo modelio, užduoties, aparatinės įrangos ir optimizavimo metodo
+3. **Realaus pasaulio poreikiai**: Pramonės šakoms reikia momentinio, privataus ir patikimo DI, kurio debesijos sprendimai negali užtikrinti
 
-### Kritiniai verslo veiksniai
+### Svarbiausi verslo veiksniai
 
-**Privatumas ir atitiktis**
-- Sveikatos apsauga: Pacientų duomenys turi likti vietoje (HIPAA atitiktis)
-- Finansai: Operacijų apdorojimas reikalauja duomenų suvereniteto
-- Gamyba: Nuosavi procesai turi būti apsaugoti nuo atskleidimo
+**Privatumas ir atitiktis reikalavimams**
+- Sveikatos priežiūra: apsaugoti pacientų informaciją ir laikytis organizacijai bei diegimui taikomų reikalavimų
+- Finansai: taikyti duomenų valdymo ir jų saugojimo vietos reikalavimus operacijų apdorojimui
+- Gamyba: apsaugoti veiklos ir nuosavybės teise saugomus duomenis nuo neteisėtos prieigos
 
 **Našumo reikalavimai**
-- Autonominės transporto priemonės: Gyvybiškai svarbūs sprendimai per milisekundes
-- Pramoninė automatizacija: Realaus laiko kokybės kontrolė ir saugumo stebėjimas
-- Žaidimai ir AR/VR: Įtraukiančios patirtys reikalauja nulio pastebimo vėlavimo
+- Autonominės transporto priemonės: gyvybiškai svarbūs sprendimai per milisekundes
+- Pramonės automatizavimas: kokybės kontrolė ir saugos stebėjimas realiuoju laiku
+- Žaidimai ir AR/VR: įtraukiančiai patirčiai būtina, kad delsa būtų nepastebima
 
 **Ekonominis efektyvumas**
-- Telekomunikacijos: Vietinis milijonų IoT jutiklių duomenų apdorojimas
-- Mažmeninė prekyba: Parduotuvės analizė be didelių pralaidumo išlaidų
-- Išmanieji miestai: Paskirstytas intelektas per tūkstančius įrenginių
+- Telekomunikacijos: milijonų daiktų interneto jutiklių rodmenų apdorojimas vietoje
+- Mažmeninė prekyba: parduotuvių analizė be didelių pralaidumo sąnaudų
+- Išmanieji miestai: paskirstytasis intelektas tūkstančiuose įrenginių
 
-## Pramonės sektoriai, kuriuos transformuoja Edge AI
+## Edge AI keičiamos pramonės šakos
 
 ### 🏭 **Gamyba ir Pramonė 4.0**
-- **Prognozuojama priežiūra**: AI modeliai pramoninėje įrangoje numato gedimus prieš jiems įvykstant
-- **Kokybės kontrolė**: Realaus laiko defektų aptikimas gamybos linijose
-- **Saugumo stebėjimas**: Momentinis pavojų aptikimas ir reagavimas
-- **Tiekimo grandinė**: Intelektualus inventoriaus valdymas kiekviename mazge
+- **Nuspėjamoji priežiūra**: Pramonės įrangos DI modeliai numato gedimus dar prieš jiems įvykstant
+- **Kokybės kontrolė**: Defektų aptikimas gamybos linijose realiuoju laiku
+- **Saugos stebėjimas**: Momentinis pavojų aptikimas ir reagavimas į juos
+- **Tiekimo grandinė**: Išmanus atsargų valdymas kiekviename grandinės taške
 
-**Reali įtaka**: Siemens naudoja Edge AI prognozuojamai priežiūrai, sumažindama prastovas 30-50% ir priežiūros išlaidas 25%.
+**Pavyzdinis naudojimo atvejis**: Vietinis modelis gali analizuoti įrangos jutiklių duomenis ir padėti aptikti sąlygas, kurias turėtų ištirti priežiūros komanda.
 
-### 🏥 **Sveikatos apsauga ir medicinos prietaisai**
-- **Diagnostinis vaizdavimas**: AI pagrindu veikianti rentgeno ir MRT analizė tiesiogiai priežiūros vietoje
-- **Pacientų stebėjimas**: Nuolatinis sveikatos vertinimas per nešiojamus prietaisus
-- **Chirurginė pagalba**: Realaus laiko vadovavimas procedūrų metu
-- **Vaistų kūrimas**: Vietinis molekulinių simuliacijų apdorojimas
+### 🏥 **Sveikatos priežiūra ir medicinos prietaisai**
+- **Diagnostinis vaizdinimas**: DI paremta rentgeno ir MRT vaizdų analizė priežiūros vietoje
+- **Pacientų stebėjimas**: Nuolatinis sveikatos būklės vertinimas naudojant nešiojamuosius įrenginius
+- **Pagalba atliekant operacijas**: Realaus laiko rekomendacijos procedūrų metu
+- **Vaistų kūrimas**: Molekulinių simuliacijų apdorojimas vietoje
 
-**Reali įtaka**: Philips Edge AI sprendimai leidžia radiologams diagnozuoti būkles 40% greičiau, išlaikant 99% tikslumą.
+**Pavyzdinis naudojimo atvejis**: Vaizdinimo darbo eiga gali vykdyti modelį netoli įrenginio, kad padėtų teikti vaizdus pirmenybine tvarka klinikinei peržiūrai. Bet kokiam klinikiniam naudojimui būtinas tinkamas patvirtinimas ir priežiūra.
 
 ### 🚗 **Autonominės sistemos ir transportas**
-- **Savaeigės transporto priemonės**: Momentinis sprendimų priėmimas navigacijai ir saugumui
-- **Eismo valdymas**: Intelektualus sankryžų kontrolė ir srauto optimizavimas
-- **Transporto priemonių parkų valdymas**: Realaus laiko maršrutų optimizavimas ir transporto priemonių sveikatos stebėjimas
+- **Savaeigės transporto priemonės**: Per sekundės dalis priimami navigacijos ir saugos sprendimai
+- **Eismo valdymas**: Išmanus sankryžų valdymas ir eismo srautų optimizavimas
+- **Transporto parkų veikla**: Maršrutų optimizavimas ir transporto priemonių būklės stebėjimas realiuoju laiku
 - **Logistika**: Autonominiai sandėlių robotai ir pristatymo sistemos
 
-**Reali įtaka**: Tesla Full Self-Driving sistema vietoje apdoroja jutiklių duomenis, priimdama 40+ sprendimų per sekundę saugiam autonominiam navigavimui.
+**Pavyzdinis naudojimo atvejis**: Transporto priemonė gali vietoje apdoroti jutiklių duomenis, kad palaikytų navigacijos ir vairuotojo pagalbos funkcijas. Svarbioms saugai sistemoms būtinas griežtas patvirtinimas.
 
 ### 🏙️ **Išmanieji miestai ir infrastruktūra**
-- **Viešasis saugumas**: Realaus laiko grėsmių aptikimas ir skubus reagavimas
-- **Energijos valdymas**: Išmaniojo tinklo optimizavimas ir atsinaujinančios energijos integracija
+- **Visuomenės saugumas**: Grėsmių aptikimas ir reagavimas į ekstremalias situacijas realiuoju laiku
+- **Energijos valdymas**: Išmaniojo elektros tinklo optimizavimas ir atsinaujinančiosios energijos integravimas
 - **Aplinkos stebėjimas**: Oro kokybės, triukšmo taršos ir klimato stebėjimas
-- **Urbanistinis planavimas**: Eismo srauto analizė ir infrastruktūros optimizavimas
+- **Miesto planavimas**: Eismo srautų analizė ir infrastruktūros optimizavimas
 
-**Reali įtaka**: Singapūro išmaniojo miesto iniciatyva naudoja 100,000+ Edge AI jutiklių eismo valdymui, sumažindama kelionės laiką 25%.
+**Pavyzdinis naudojimo atvejis**: Eismo sistema gali vietoje apdoroti kamerų arba jutiklių duomenis ir bendrinti tik eismo valdymui reikalingą informaciją.
 
 ### 📱 **Vartotojų technologijos ir mobilieji įrenginiai**
-- **Išmanusis telefonas AI**: Patobulinta fotografija, balso asistentai ir personalizacija
-- **Išmanieji namai**: Intelektuali automatizacija ir saugumo sistemos
-- **Nešiojami įrenginiai**: Sveikatos stebėjimas ir fizinio aktyvumo optimizavimas
-- **Žaidimai**: Realaus laiko grafikos patobulinimas ir žaidimo optimizavimas
+- **Išmaniųjų telefonų DI**: Geresnė fotografija, balso asistentai ir personalizavimas
+- **Išmanieji namai**: Išmaniosios automatizavimo ir apsaugos sistemos
+- **Nešiojamieji įrenginiai**: Sveikatos stebėjimas ir fizinio pasirengimo optimizavimas
+- **Žaidimai**: Grafikos tobulinimas ir žaidimo eigos optimizavimas realiuoju laiku
 
-**Reali įtaka**: Apple Neural Engine vietoje apdoroja 15.8 trilijonus operacijų per sekundę, suteikdamas tokias funkcijas kaip realaus laiko kalbos vertimas ir kompiuterinė fotografija.
+**Pavyzdinis naudojimo atvejis**: Telefonuose ir kompiuteriuose vaizdų bei kalbos modeliai gali veikti vietoje, pavyzdžiui, vaizdams pagerinti ar tekstui versti.
 
-## Maži kalbos modeliai: Edge AI variklis
+## Mažieji kalbos modeliai: Edge AI varomoji jėga
 
-### Kas yra maži kalbos modeliai (SLM)?
+### Kas yra mažieji kalbos modeliai (SLM)?
 
-SLM yra **suspaustos, optimizuotos versijos** didelių kalbos modelių, specialiai sukurtos kraštiniam diegimui:
+Mažieji kalbos modeliai (SLM) yra kalbos modeliai, sukurti arba pritaikyti naudoti mažiau išteklių nei daugelis didžiųjų kalbos modelių. Jų dydis ir galimybės skiriasi priklausomai nuo modelio:
 
-- **Phi-4**: 14B parametrų, optimizuotas logikai ir kodo generavimui
-- **Gemma 2B/7B**: Google efektyvūs modeliai įvairioms NLP užduotims
-- **Mistral-7B**: Aukštos kokybės modelis su komercijai draugiška licencija
-- **Qwen serija**: Alibaba daugiakalbiai modeliai, optimizuoti mobiliesiems įrenginiams
+- **Phi-4**: 14B parametrų modelių šeimos narys, skirtas samprotavimo ir kalbos užduotims
+- **Gemma 3**: Google modelių šeima; jos variantai skiriasi dydžiu ir galimybėmis
+- **Mistral**: Kalbos modelių šeima; patikrinkite pasirinkto modelio licenciją ir diegimo reikalavimus
+- **Qwen**: Daugiakalbių modelių šeima; galimybės ir licencijos skiriasi priklausomai nuo versijos
 
-### SLM privalumai
+### SLM pranašumas
 
-| Galimybė | Dideli kalbos modeliai | Maži kalbos modeliai |
-|----------|------------------------|----------------------|
-| **Dydis** | 70B-405B parametrų | 1B-14B parametrų |
-| **Atmintis** | 40-200GB RAM | 2-16GB RAM |
-| **Apdorojimo greitis** | 2-10 sekundžių | 50-500ms |
-| **Diegimas** | Aukštos klasės serveriai | Išmanieji telefonai, įterptiniai įrenginiai |
-| **Kaina** | $1000s/mėn | Vienkartinė aparatūros kaina |
-| **Privatumas** | Duomenys siunčiami į debesį | Apdorojimas lieka vietinis |
+| Savybė | Didieji kalbos modeliai | Mažieji kalbos modeliai |
+|------------|----------------------|----------------------|
+| **Dydis** | Dažnai dideli, tačiau priklauso nuo modelio | Dažnai mažesni, tačiau priklauso nuo modelio |
+| **Atmintis** | Priklauso nuo modelio, konteksto ir aptarnavimo sąrankos | Priklauso nuo modelio, kvantavimo, konteksto ir vykdymo aplinkos |
+| **Išvadų generavimo sparta** | Išmatuokite ją pasirinktam modeliui ir darbo krūviui | Išmatuokite ją tiksliniame įrenginyje ir darbo krūviui |
+| **Diegimas** | Dažniausiai talpinami serveriuose | Gali veikti kompiuteriuose, telefonuose ar įterptuosiuose įrenginiuose, atitinkančiuose jų reikalavimus |
+| **Kaina** | Gali būti nuolatinių talpinimo ir naudojimo išlaidų | Padeda išvengti dalies debesijos išvadų generavimo išlaidų, bet vis tiek naudojama vietinė aparatinė įranga ir energija |
+| **Privatumas** | Duomenų tvarkymas priklauso nuo paslaugos ir jos konfigūracijos | Tinkamai sukonfigūravus programą, apdorojant duomenis vietoje jie gali likti įrenginyje |
 
-### Našumo realybė
+### Realaus našumo įvertinimas
 
-Modernūs SLM pasiekia įspūdingus gebėjimus:
-- **90% GPT-3.5 našumo** daugelyje užduočių
-- **Realaus laiko pokalbių** galimybės
-- **Kodo generavimas ir derinimas**
-- **Daugiakalbė vertimas**
-- **Dokumentų analizė ir santrauka**
+SLM gali atlikti naudingas užduotis ribotų išteklių aparatinėje įrangoje, tačiau nėra vieno našumo rodiklio, tinkančio visiems modeliams ir užduotims. Palyginkite kandidatus naudodami reprezentatyvias užklausas ir išmatuokite delsą, kokybę bei išteklių naudojimą aparatinėje įrangoje, kurioje planuojate juos diegti.
+
+Priklausomai nuo modelio ir vykdymo aplinkos, SLM pagrįstos programos gali palaikyti pokalbius, programavimo pagalbą, vertimą ir dokumentų santraukų rengimą.
 
 ## Mokymosi tikslai
 
-Baigę EdgeAI pradedantiesiems kursą, jūs:
+Baigę šį pradedantiesiems skirtą EdgeAI kursą, galėsite:
 
 ### 🎯 **Pagrindinės žinios**
-- Suprasite techninius ir verslo veiksnius, skatinančius Edge AI pritaikymą
-- Palyginsite kraštinius ir debesų AI architektūras bei jų tinkamus naudojimo atvejus
-- Identifikuosite skirtingų SLM šeimų savybes ir galimybes
-- Analizuosite aparatūros reikalavimus Edge AI diegimui
+- Suprasti techninius ir verslo veiksnius, skatinančius Edge AI diegimą
+- Palyginti kraštinio ir debesijos DI architektūras bei tinkamus jų naudojimo atvejus
+- Nustatyti skirtingų SLM šeimų ypatybes ir galimybes
+- Išanalizuoti Edge AI diegimo aparatinės įrangos reikalavimus
 
 ### 🛠️ **Techniniai įgūdžiai**
-- Diegsite SLM įvairiose platformose (Windows, mobilieji, įterptiniai, debesų-kraštų hibridai)
-- Optimizuosite modelius kraštiniams apribojimams naudodami kvantizaciją, genėjimą ir suspaudimą
-- Įgyvendinsite paruoštas gamybai Edge AI programas su stebėjimu ir mastelio keitimu
-- Kursite daugiaveiksnius sistemas ir funkcijų kvietimo struktūras sudėtingiems darbo procesams
+- Diegti SLM įvairiose platformose (Windows, mobiliosios, įterptosios ir mišrios debesijos bei kraštinės platformos)
+- Optimizuoti modelius kraštinės aplinkos apribojimams taikant kvantavimą, genėjimą ir glaudinimą
+- Kurti paruoštas naudoti Edge AI programas su stebėjimo ir mastelio keitimo funkcijomis
+- Kurti kelių agentų sistemas ir funkcijų iškvietimo sistemas sudėtingoms darbo eigoms
 
 ### 🏗️ **Praktinis įgyvendinimas**
-- Kursite pokalbių programas su vietiniu modelių perjungimu ir pokalbių valdymu
-- Plėtosite RAG (Retrieval-Augmented Generation) sistemas su vietiniu dokumentų apdorojimu
-- Kursite modelių maršrutizatorius, kurie protingai pasirenka tarp specializuotų AI modelių
-- Projektuosite API struktūras su srautu, sveikatos stebėjimu ir klaidų valdymu
+- Kurti pokalbių programas su vietinių modelių perjungimu ir pokalbių valdymu
+- Kurti RAG (paieška papildyto generavimo) sistemas su vietiniu dokumentų apdorojimu
+- Kurti modelių parinkiklius, kurie sumaniai pasirenka tinkamiausius specializuotus DI modelius
+- Kurti API sistemas su duomenų srautu, veikimo būklės stebėjimu ir klaidų apdorojimu
 
-### 🚀 **Gamybos diegimas**
-- Sukursite SLMOps procesus modelių versijavimui, testavimui ir diegimui
-- Įgyvendinsite saugumo geriausią praktiką Edge AI programoms
-- Projektuosite mastelio keičiamas architektūras, subalansuojančias kraštų ir debesų apdorojimą
-- Kursite stebėjimo ir priežiūros strategijas gamybos Edge AI sistemoms
+### 🚀 **Diegimas gamybinėje aplinkoje**
+- Kurti SLMOps procesus modelių versijoms valdyti, testuoti ir diegti
+- Taikyti geriausią saugos praktiką Edge AI programose
+- Kurti keičiamo mastelio architektūras, kuriose subalansuotas kraštinis ir debesijos apdorojimas
+- Kurti gamybinėje aplinkoje veikiančių Edge AI sistemų stebėjimo ir priežiūros strategijas
 
 ## Mokymosi rezultatai
 
-Baigę kursą, jūs būsite pasiruošę:
+Baigę kursą, galėsite:
 
 ### **Techninis meistriškumas**
-✅ **Diegti paruoštus gamybai Edge AI sprendimus** Windows, mobiliose ir įterptinėse platformose  
-✅ **Optimizuoti AI modelius kraštiniams apribojimams**, pasiekiant 75% dydžio sumažinimą su 85% našumo išlaikymu  
-✅ **Kurti intelektualias agentų sistemas** su funkcijų kvietimu ir daugiamodelių koordinavimu  
-✅ **Projektuoti mastelio keičiamas kraštų-debesų hibridines architektūras** verslo programoms
+✅ **Diegti gamybinei aplinkai paruoštus Edge AI sprendimus** Windows, mobiliųjų ir įterptųjų įrenginių platformose  
+✅ **Įvertinti modelių optimizavimą pagal kraštinės aplinkos apribojimus**, įskaitant poveikį dydžiui, delsai ir užduoties kokybei
+✅ **Kurti išmaniąsias agentų sistemas** su funkcijų iškvietimu ir kelių modelių orkestravimu  
+✅ **Kurti keičiamo mastelio hibridines kraštines ir debesijos architektūras** įmonių programoms
 
-### **Pramonės pritaikymas**
-✅ **Projektuoti gamybos sprendimus** prognozuojamai priežiūrai ir kokybės kontrolei  
-✅ **Plėtoti sveikatos apsaugos programas** su privatumo reikalavimus atitinkančiu pacientų duomenų apdorojimu  
-✅ **Kurti automobilių sistemas** realaus laiko sprendimų priėmimui ir saugumui  
-✅ **Kurti išmaniojo miesto infrastruktūrą** eismo, saugumo ir aplinkos stebėjimui
+### **Taikymas pramonės šakose**
+✅ **Projektuoti gamybos sprendimus** nuspėjamajai priežiūrai ir kokybės kontrolei  
+✅ **Kurti sveikatos priežiūros programas** su privatumo reikalavimus atitinkančiu pacientų duomenų apdorojimu  
+✅ **Kurti automobilių sistemas** sprendimams realiuoju laiku priimti ir saugai užtikrinti  
+✅ **Kurti išmaniųjų miestų infrastruktūrą** eismui, saugumui ir aplinkai stebėti
 
-### **Karjeros pažanga**
-✅ **EdgeAI sprendimų architektas**: Projektuoti išsamias Edge AI strategijas  
-✅ **ML inžinierius (Edge specializacija)**: Optimizuoti ir diegti modelius kraštinėse aplinkose  
-✅ **IoT AI kūrėjas**: Kurti intelektualias IoT sistemas su vietiniu apdorojimu  
-✅ **Mobiliojo AI kūrėjas**: Kurti AI pagrindu veikiančias mobilias programas su vietiniu apdorojimu
+### **Karjeros galimybės**
+✅ **EdgeAI sprendimų architektas**: Kurti išsamias Edge AI strategijas  
+✅ **ML inžinierius (specializacija – Edge)**: Optimizuoti ir diegti modelius kraštinėje aplinkoje  
+✅ **Daiktų interneto DI kūrėjas**: Kurti išmaniąsias daiktų interneto sistemas su vietiniu apdorojimu  
+✅ **Mobiliųjų DI programų kūrėjas**: Kurti DI pagrįstas mobiliąsias programas su vietiniu išvadų generavimu
 
 ## Kurso struktūra
 
-Šis kursas seka **progresyvaus meistriškumo metodą**:
+Šiame kurse taikomas **nuoseklaus meistriškumo ugdymo metodas**:
 
-### **1 fazė: Pagrindai** (01-02 moduliai)
-Sukurkite konceptualų supratimą ir tyrinėkite modelių šeimas
+### **1 etapas: pagrindai** (01–02 moduliai)
+Įgykite koncepcinių žinių ir susipažinkite su modelių šeimomis
 
-### **2 fazė: Įgyvendinimas** (03-04 moduliai)
-Įvaldykite diegimo ir optimizavimo technikas
+### **2 etapas: įgyvendinimas** (03–04 moduliai) 
+Išmokite diegimo ir optimizavimo metodų
 
-### **3 fazė: Gamyba** (05-06 moduliai)
-Išmokite SLMOps ir pažangias agentų struktūras
+### **3 etapas: gamybinė aplinka** (05–06 moduliai)
+Sužinokite apie SLMOps ir pažangias agentų sistemas
 
-### **4 fazė: Specializacija** (07-08 moduliai)
-Platformai specifinis įgyvendinimas ir išsamūs pavyzdžiai
+### **4 etapas: specializacija** (07–08 moduliai)
+Konkrečioms platformoms pritaikytas įgyvendinimas ir išsamūs pavyzdžiai
 
 ## Sėkmės rodikliai
 
-Sekite savo pažangą pagal šiuos konkrečius rezultatus:
+Stebėkite pažangą pagal šiuos konkrečius rezultatus:
 
-- **Portfelio projektai**: 10+ paruoštų gamybai programų, apimančių įvairias pramonės šakas
-- **Našumo rodikliai**: Modeliai, veikiantys su <500ms apdorojimo laiku kraštiniuose įrenginiuose
-- **Diegimo tikslai**: Programos, veikiančios Windows, mobiliose ir įterptinėse platformose
-- **Verslo pasirengimas**: Sprendimai su stebėjimo, mastelio keitimo ir saugumo struktūromis
+- **Projektai aplankui**: Užbaikite ir dokumentuokite vieną ar kelias pavyzdines programas
+- **Našumo palyginimai**: Išmatuokite modelio delsą ir išteklių naudojimą pasirinktame kraštiniame įrenginyje
+- **Diegimo tikslai**: Programos, veikiančios Windows, mobiliųjų ir įterptųjų įrenginių platformose
+- **Parengtis įmonės poreikiams**: Sprendimai su stebėjimo, mastelio keitimo ir saugos sistemomis
 
-## Pradžia
+## Pradėkite
 
-Pasiruošę transformuoti savo AI diegimo supratimą? Jūsų kelionė prasideda nuo **[01 modulio: EdgeAI pagrindai](./Module01/README.md)**, kur tyrinėsite techninius pagrindus, kurie daro Edge AI įmanomą, ir nagrinėsite realius pramonės lyderių atvejus.
+Pasiruošę pagilinti supratimą apie DI diegimą? Jūsų kelionė prasideda nuo **[01 modulio: EdgeAI pagrindai](./Module01/README.md)**, kuriame susipažinsite su techniniais pagrindais, leidžiančiais naudoti Edge AI, ir nagrinėsite pirmaujančių pramonės įmonių realius atvejus.
 
-**Kitas žingsnis**: [📚 01 modulis - EdgeAI pagrindai →](./Module01/README.md)
-
----
-
-**AI ateitis yra vietinė, momentinė ir privati. Įvaldykite Edge AI, kad kurtumėte naujos kartos intelektualias programas.**
+**Kitas žingsnis**: [📚 01 modulis – EdgeAI pagrindai →](./Module01/README.md)
 
 ---
 
+**DI ateitis yra vietinė, momentinė ir privati. Įvaldykite Edge AI, kad kurtumėte naujos kartos išmaniąsias programas.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

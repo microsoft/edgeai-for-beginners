@@ -1,174 +1,180 @@
-# Kapittel 04: Konvertering av modellformat og kvantisering - Kapitteloversikt
+# Kapittel 04: Konvertering av modellformater og kvantisering – kapitteloversikt
 
-Fremveksten av EdgeAI har gjort konvertering av modellformat og kvantisering til essensielle teknologier for å implementere avanserte maskinlæringsfunksjoner på enheter med begrensede ressurser. Dette omfattende kapittelet gir en komplett guide til å forstå, implementere og optimalisere modeller for bruk i edge-miljøer.
+Fremveksten av EdgeAI har gjort konvertering av modellformater og kvantisering til viktige teknologier for å distribuere avanserte maskinlæringsfunksjoner på enheter med begrensede ressurser. Dette omfattende kapittelet gir en komplett veiledning i hvordan modeller forstås, implementeres og optimaliseres for distribusjon i randmiljøer.
 
-## 📚 Kapittelstruktur og læringsvei
+## 📚 Kapittelstruktur og læringsløp
 
-Kapittelet er organisert i syv progressive seksjoner, der hver bygger på den forrige for å skape en helhetlig forståelse av modelloptimalisering for edge computing:
+Kapittelet er organisert i sju trinnvise deler. Hver del bygger på den forrige og gir en helhetlig forståelse av modelloptimalisering for randprosessering:
 
 ---
 
-## [Seksjon 1: Grunnleggende om konvertering av modellformat og kvantisering](./01.Introduce.md)
+## [Del 1: Grunnleggende om konvertering av modellformater og kvantisering](./01.Introduce.md)
 
 ### 🎯 Oversikt
-Denne grunnleggende seksjonen etablerer det teoretiske rammeverket for modelloptimalisering i edge computing-miljøer, og dekker kvantiseringsnivåer fra 1-bit til 8-bit presisjon samt viktige strategier for formatkonvertering.
+Denne grunnleggende delen etablerer det teoretiske rammeverket for modelloptimalisering i randmiljøer. Den dekker kvantiseringsnivåer fra 1-bits til 8-bits presisjon og sentrale strategier for formatkonvertering.
 
 **Hovedtemaer:**
-- Rammeverk for presisjonsklassifisering (ultralav, lav, middels presisjon)
-- Fordeler og bruksområder for GGUF- og ONNX-format
-- Fordeler med kvantisering for operasjonell effektivitet og fleksibilitet ved implementering
-- Ytelsesbenchmarking og sammenligning av minnebruk
+- Rammeverk for klassifisering av presisjon (ekstremt lav, lav og middels presisjon)
+- Fordeler og bruksområder for GGUF- og ONNX-formatene
+- Fordeler med kvantisering for driftseffektivitet og fleksibilitet ved distribusjon
+- Ytelsessammenligninger og sammenligninger av minnebruk
 
-**Læringsmål:**
+**Læringsutbytte:**
 - Forstå kvantiseringsnivåer og klassifiseringer
-- Identifisere passende teknikker for formatkonvertering
-- Lære avanserte optimaliseringsstrategier for edge-implementering
+- Identifisere egnede teknikker for formatkonvertering
+- Lære avanserte optimaliseringsstrategier for distribusjon i randmiljøer
 
 ---
 
-## [Seksjon 2: Veiledning for implementering av Llama.cpp](./02.Llamacpp.md)
+## [Del 2: Veiledning i implementering av Llama.cpp](./02.Llamacpp.md)
 
 ### 🎯 Oversikt
-En omfattende veiledning for implementering av Llama.cpp, et kraftig C++-rammeverk som muliggjør effektiv inferens for store språkmodeller med minimal oppsett på ulike maskinvarekonfigurasjoner.
+En omfattende veiledning i implementering av Llama.cpp, et kraftig C++-rammeverk som muliggjør effektiv inferens med store språkmodeller, med minimalt oppsett på tvers av ulike maskinvarekonfigurasjoner.
 
 **Hovedtemaer:**
-- Installasjon på Windows, macOS og Linux
-- GGUF-formatkonvertering og ulike kvantiseringsnivåer (Q2_K til Q8_0)
+- Installasjon på Windows-, macOS- og Linux-plattformer
+- Konvertering til GGUF-format og ulike kvantiseringsnivåer (Q2_K til Q8_0)
 - Maskinvareakselerasjon med CUDA, Metal, OpenCL og Vulkan
-- Python-integrasjon og strategier for produksjonsimplementering
+- Python-integrasjon og strategier for produksjonsdistribusjon
 
-**Læringsmål:**
-- Mestre plattformuavhengig installasjon og bygging fra kilde
-- Implementere modellkvantisering og optimaliseringsteknikker
-- Implementere modeller i servermodus med REST API-integrasjon
+**Læringsutbytte:**
+- Beherske installasjon på tvers av plattformer og bygging fra kildekode
+- Implementere teknikker for modellkvantisering og -optimalisering
+- Distribuere modeller i servermodus med REST API-integrasjon
 
 ---
 
-## [Seksjon 3: Microsoft Olive Optimaliseringssuite](./03.MicrosoftOlive.md)
+## [Del 3: Microsoft Olive-optimaliseringspakken](./03.MicrosoftOlive.md)
 
 ### 🎯 Oversikt
-Utforskning av Microsoft Olive, et maskinvarebevisst verktøy for modelloptimalisering med over 40 innebygde optimaliseringskomponenter, designet for implementering av modeller i bedriftsmiljøer på ulike maskinvareplattformer.
+Utforskning av Microsoft Olive, et maskinvarebevisst verktøysett for modelloptimalisering med over 40 innebygde optimaliseringskomponenter, utviklet for distribusjon av modeller i bedriftsklassen på ulike maskinvareplattformer.
 
 **Hovedtemaer:**
-- Auto-optimaliseringsfunksjoner med dynamisk og statisk kvantisering
-- Maskinvarebevisst intelligens for implementering på CPU, GPU og NPU
-- Støtte for populære modeller (Llama, Phi, Qwen, Gemma) rett ut av boksen
+- Funksjoner for automatisk optimalisering med dynamisk og statisk kvantisering
+- Maskinvarebevisst intelligens for distribusjon på CPU, GPU og NPU
+- Støtte for populære modeller (Llama, Phi, Qwen, Gemma) ferdig konfigurert
 - Bedriftsintegrasjon med Azure ML og produksjonsarbeidsflyter
 
-**Læringsmål:**
+**Læringsutbytte:**
 - Utnytte automatisert optimalisering for ulike modellarkitekturer
-- Implementere plattformuavhengige implementeringsstrategier
-- Etablere bedriftsklare optimaliseringspipelines
+- Implementere strategier for distribusjon på tvers av plattformer
+- Etablere optimaliseringspipelines klare for bedriftsbruk
 
 ---
 
-## [Seksjon 4: OpenVINO Toolkit Optimaliseringssuite](./04.openvino.md)
+## [Del 4: Optimaliseringspakken OpenVINO Toolkit](./04.openvino.md)
 
 ### 🎯 Oversikt
-Omfattende utforskning av Intels OpenVINO-verktøysett, en åpen kildekodeplattform for implementering av høyytelses AI-løsninger på tvers av sky, lokale og edge-miljøer med avanserte funksjoner for Neural Network Compression Framework (NNCF).
+Omfattende utforskning av Intels OpenVINO-verktøysett, en åpen kildekode-plattform for distribusjon av AI-løsninger med høy ytelse i skyen, lokalt og i randmiljøer, med avansert komprimering av nevrale nettverk (NNCF) funksjoner.
 
 **Hovedtemaer:**
-- Plattformuavhengig implementering med maskinvareakselerasjon (CPU, GPU, VPU, AI-akseleratorer)
-- Neural Network Compression Framework (NNCF) for avansert kvantisering og pruning
-- OpenVINO GenAI for optimalisering og implementering av store språkmodeller
-- Bedriftsklare modellserverfunksjoner og skalerbare implementeringsstrategier
+- Distribusjon på tvers av plattformer med maskinvareakselerasjon (CPU, GPU, VPU, AI-akseleratorer)
+- Rammeverk for komprimering av nevrale nettverk (NNCF) for avansert kvantisering og beskjæring
+- OpenVINO GenAI for optimalisering og distribusjon av store språkmodeller
+- Modellserverfunksjoner i bedriftsklassen og skalerbare distribusjonsstrategier
 
-**Læringsmål:**
-- Mestre OpenVINO-modellkonvertering og optimaliseringsarbeidsflyter
+**Læringsutbytte:**
+- Beherske arbeidsflyter for konvertering og optimalisering av OpenVINO-modeller
 - Implementere avanserte kvantiseringsteknikker med NNCF
-- Implementere optimaliserte modeller på tvers av ulike maskinvareplattformer med Model Server
+- Distribuere optimaliserte modeller på ulike maskinvareplattformer med Model Server
 
 ---
 
-## [Seksjon 5: Apple MLX Framework Dypdykk](./05.AppleMLX.md)
+## [Del 5: Fordypning i Apple MLX-rammeverket](./05.AppleMLX.md)
 
 ### 🎯 Oversikt
-Omfattende dekning av Apple MLX, et revolusjonerende rammeverk spesifikt designet for effektiv maskinlæring på Apple Silicon, med fokus på store språkmodeller og lokal implementering.
+Omfattende gjennomgang av Apple MLX, et banebrytende rammeverk utviklet spesielt for effektiv maskinlæring på Apple Silicon, med vekt på funksjoner for store språkmodeller og lokal distribusjon.
 
 **Hovedtemaer:**
 - Fordeler med enhetlig minnearkitektur og Metal Performance Shaders
-- Støtte for LLaMA, Mistral, Phi-3, Qwen og Code Llama-modeller
-- LoRA finjustering for effektiv modelltilpasning
-- Hugging Face-integrasjon og kvantiseringsstøtte (4-bit og 8-bit)
+- Støtte for modellene LLaMA, Mistral, Phi-3, Qwen og Code Llama
+- LoRA-finjustering for effektiv tilpasning av modeller
+- Hugging Face-integrasjon og støtte for kvantisering (4-biters og 8-biters)
 
-**Læringsmål:**
-- Mestre optimalisering for Apple Silicon for implementering av store språkmodeller
-- Implementere finjustering og teknikker for modelltilpasning
-- Bygge bedrifts-AI-applikasjoner med forbedrede personvernfunksjoner
+**Læringsutbytte:**
+- Beherske optimalisering for Apple Silicon ved distribusjon av LLM-er
+- Implementere teknikker for finjustering og tilpasning av modeller
+- Bygge AI-applikasjoner for bedrifter med forbedrede personvernfunksjoner
 
 ---
 
-## [Seksjon 6: Syntese av Edge AI utviklingsarbeidsflyt](./06.workflow-synthesis.md)
+## [Del 6: Sammenstilling av arbeidsflyter for utvikling av Edge AI](./06.workflow-synthesis.md)
 
 ### 🎯 Oversikt
-Omfattende syntese av alle optimaliseringsrammeverk til enhetlige arbeidsflyter, beslutningsmatriser og beste praksis for produksjonsklare Edge AI-implementeringer på tvers av ulike plattformer og bruksområder, inkludert mobil, desktop og sky.
+En omfattende sammenstilling av alle optimaliseringsrammeverk til enhetlige arbeidsflyter, beslutningsmatriser og beste praksis for produksjonsklar distribusjon av Edge AI på ulike plattformer og for forskjellige bruksområder, inkludert mobil, datamaskin og sky.
 
 **Hovedtemaer:**
 - Enhetlig arbeidsflytarkitektur som integrerer flere optimaliseringsrammeverk
-- Beslutningstrær for rammeverksvalg og analyse av ytelseskonsekvenser
-- Validering av produksjonsklarhet og omfattende implementeringsstrategier
-- Fremtidssikring for nye maskinvare- og modellarkitekturer
+- Beslutningstrær for valg av rammeverk og analyse av ytelsesavveininger
+- Validering av produksjonsberedskap og omfattende distribusjonsstrategier
+- Strategier for fremtidssikring for ny maskinvare og nye modellarkitekturer
 
-**Læringsmål:**
-- Mestre systematisk rammeverksvalg basert på krav og begrensninger
-- Implementere produksjonsklare Edge AI-pipelines med omfattende overvåking
-- Designe tilpasningsdyktige arbeidsflyter som utvikler seg med nye teknologier og krav
+**Læringsutbytte:**
+- Beherske systematisk valg av rammeverk basert på krav og begrensninger
+- Implementere Edge AI-pipelines i produksjonsklassen med omfattende overvåking
+- Utforme tilpasningsdyktige arbeidsflyter som utvikler seg i takt med ny teknologi og nye krav
 
 ---
 
-## [Seksjon 7: Qualcomm QNN Optimaliseringssuite](./07.QualcommQNN.md)
+## [Del 7: Qualcomm QNN-optimaliseringspakken](./07.QualcommQNN.md)
 
 ### 🎯 Oversikt
-Omfattende utforskning av Qualcomm QNN (Qualcomm Neural Network), et enhetlig AI-inferensrammeverk designet for å utnytte Qualcomms heterogene databehandlingsarkitektur, inkludert Hexagon NPU, Adreno GPU og Kryo CPU, for maksimal ytelse og energieffektivitet på mobile og edge-enheter.
+Omfattende utforskning av Qualcomm QNN (Qualcomm Neural Network), et enhetlig rammeverk for AI-inferens utviklet for å utnytte Qualcomms heterogene dataarkitektur, inkludert Hexagon NPU, Adreno GPU og Kryo CPU, for maksimal ytelse og energieffektivitet på mobile enheter og rand-enheter.
 
 **Hovedtemaer:**
 - Heterogen databehandling med enhetlig tilgang til NPU, GPU og CPU
 - Maskinvarebevisst optimalisering for Snapdragon-plattformer med intelligent arbeidsfordeling
-- Avanserte kvantiseringsteknikker (INT8, INT16, blandet presisjon) for mobil implementering
-- Energieffektiv inferens optimalisert for batteridrevne enheter og sanntidsapplikasjoner
+- Avanserte kvantiseringsteknikker (INT8, INT16, blandet presisjon) for mobil distribusjon
+- Strømeffektiv inferens optimalisert for batteridrevne enheter og sanntidsapplikasjoner
 
-**Læringsmål:**
-- Mestre Qualcomm maskinvareakselerasjon for mobil AI-implementering
-- Implementere energieffektive optimaliseringsstrategier for edge computing
-- Implementere produksjonsklare modeller på tvers av Qualcomms økosystem med optimal ytelse
+**Læringsutbytte:**
+- Beherske maskinvareakselerasjon fra Qualcomm for distribusjon av AI på mobile enheter
+- Implementere strategier for strømeffektiv optimalisering innen randprosessering
+- Distribuere produksjonsklare modeller på tvers av Qualcomms økosystem med optimal ytelse
 
 ---
 
-## 🎯 Kapittel Læringsmål
+## 🎯 Læringsutbytte for kapittelet
 
-Etter å ha fullført dette omfattende kapittelet, vil leserne oppnå:
+Når leserne har fullført dette omfattende kapittelet, vil de oppnå følgende:
 
-### **Teknisk Mestring**
-- Dyp forståelse av kvantiseringsnivåer og praktiske anvendelser
+### **Teknisk kompetanse**
+- Dyp forståelse av kvantiseringsnivåer og praktiske bruksområder
 - Praktisk erfaring med flere optimaliseringsrammeverk
-- Ferdigheter i produksjonsimplementering for edge computing-miljøer
+- Ferdigheter i produksjonsdistribusjon for randmiljøer
 
-### **Strategisk Forståelse**
-- Evne til å velge maskinvarebevisste optimaliseringer
-- Informert beslutningstaking om ytelseskonsekvenser
-- Bedriftsklare implementerings- og overvåkingsstrategier
+### **Strategisk forståelse**
+- Evne til å velge maskinvarebevisst optimalisering
+- Velbegrunnede beslutninger om ytelsesavveininger
+- Strategier for distribusjon og overvåking tilpasset bedriftsbruk
 
-### **Ytelsesbenchmarking**
+### **Ytelsesmålinger**
 
-| Rammeverk | Kvantisering | Minnebruk | Hastighetsforbedring | Bruksområde |
-|-----------|-------------|-----------|----------------------|-------------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Plattformuavhengig implementering |
-| Olive | INT4 | 60-75% reduksjon | 2-6x | Bedriftsarbeidsflyter |
-| OpenVINO | INT8/INT4 | 50-75% reduksjon | 2-5x | Intel maskinvareoptimalisering |
-| QNN | INT8/INT4 | 50-80% reduksjon | 5-15x | Qualcomm mobil/edge |
-| MLX | 4-bit | ~4GB | 2-4x | Apple Silicon optimalisering |
+| Rammeverk | Kvantisering | Minnebruk | Ytelsesforbedring | Bruksområde |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~4 GB | 2–3x | Distribusjon på tvers av plattformer |
+| Olive | INT4 | 60–75 % reduksjon | 2–6x | Arbeidsflyter for bedrifter |
+| OpenVINO | INT8/INT4 | 50–75 % reduksjon | 2–5x | Optimalisering for Intel-maskinvare |
+| QNN | INT8/INT4 | 50–80 % reduksjon | 5–15x | Qualcomm-mobil/rand |
+| MLX | 4-bits | ~4 GB | 2–4x | Optimalisering for Apple Silicon |
 
-## 🚀 Neste Steg og Avanserte Applikasjoner
+## 🚀 Neste steg og avanserte bruksområder
 
-Dette kapittelet gir et komplett grunnlag for:
-- Utvikling av tilpassede modeller for spesifikke domener
-- Forskning innen edge AI-optimalisering
+- [Valgfri lab: Kjør kvantiserte språkmodeller på NXP FRDM-i.MX95](./examples/frdm-imx95/README.md)
+  Kjør en kvantisert GGUF-modell på ARM64-CPU-en med llama.cpp, og prøv en
+  separat ONNX-benchmark med innstillingene for CPU og Neutron-leverandøren.
+
+Dette kapittelet gir et solid grunnlag for:
+- Utvikling av tilpassede modeller for bestemte fagområder
+- Forskning på optimalisering av kant-AI
 - Utvikling av kommersielle AI-applikasjoner
-- Storskala bedriftsimplementeringer av edge AI
+- Storskala distribusjon av kant-AI i bedrifter
 
-Kunnskapen fra disse syv seksjonene gir et omfattende verktøysett for å navigere i det raskt utviklende landskapet av edge AI-modelloptimalisering og implementering.
+Kunnskapen fra disse sju delene gir et omfattende verktøysett for å navigere i det raskt skiftende landskapet for optimalisering og distribusjon av kant-AI-modeller.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på dets opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

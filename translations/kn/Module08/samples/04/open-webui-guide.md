@@ -25,20 +25,20 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### ಮಾದರಿ ಲೋಡ್ ಮಾಡುವುದು
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
 ## ತ್ವರಿತ ಸೆಟ್‌ಅಪ್ (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -78,9 +78,9 @@ docker run -d `
 
 ### ಹಂತ 3: ಸಂಪರ್ಕವನ್ನು ಪರೀಕ್ಷಿಸಿ
 
-1. ಡ್ರಾಪ್‌ಡೌನ್‌ನಿಂದ ನಿಮ್ಮ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಉದಾ: "phi-4-mini")
-2. ಪರೀಕ್ಷಾ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ: "ನಮಸ್ಕಾರ! ನೀವು ನಿಮ್ಮ ಪರಿಚಯ ನೀಡಬಹುದುವೇ?"
-3. ನಿಮ್ಮ ಸ್ಥಳೀಯ ಮಾದರಿಯಿಂದ ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ನೀವು ನೋಡಬಹುದು
+1. ಡ್ರಾಪ್‌ಡೌನ್‌ನಿಂದ ನಿಮ್ಮ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಉದಾ., "qwen3-0.6b")
+2. ಪರೀಕ್ಷಾ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ: "ನಮಸ್ಕಾರ! ನಿಮ್ಮನ್ನು ಪರಿಚಯಿಸಿಕೊಳ್ಳಬಹುದೇ?"
+3. ನಿಮ್ಮ ಸ್ಥಳೀಯ ಮಾದರಿಯಿಂದ ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆ ಕಾಣಿಸಬೇಕು
 
 ## ಉನ್ನತ ಸಂರಚನೆ
 
@@ -88,21 +88,21 @@ docker run -d `
 
 | ಚರ | ಉದ್ದೇಶ | ಡೀಫಾಲ್ಟ್ | ಉದಾಹರಣೆ |
 |----------|---------|---------|----------|
-| `OPENAI_API_BASE_URL` | Foundry Local ಎಂಡ್‌ಪಾಯಿಂಟ್ | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API ಕೀ (ಸ್ಥಳೀಯವಾಗಿ ಬಳಸಲಾಗುವುದಿಲ್ಲ) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | ಸೆಷನ್ ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಕೀ | ಸ್ವಯಂ-ಉತ್ಪಾದಿತ | `your-secret-key` |
-| `ENABLE_SIGNUP` | ಹೊಸ ಬಳಕೆದಾರ ನೋಂದಣಿಗೆ ಅನುಮತಿ | `True` | `False` |
+| `OPENAI_API_BASE_URL` | Foundry Local ಎಂಡ್‌ಪಾಯಿಂಟ್ | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | API ಕೀಲಿ (ಅಗತ್ಯವಿದೆ ಆದರೆ ಸ್ಥಳೀಯವಾಗಿ ಬಳಸಲಾಗುವುದಿಲ್ಲ) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | ಸೆಷನ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಕೀಲಿ | ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾಗಿದೆ | `your-secret-key` |
+| `ENABLE_SIGNUP` | ಹೊಸ ಬಳಕೆದಾರರ ನೋಂದಣಿಗೆ ಅನುಮತಿಸಿ | `True` | `False` |
 
 ### ಕೈಯಿಂದ ಸಂರಚನೆ (ವೈಕಲ್ಪಿಕ)
 
 ಪರಿಸರ ಚರಗಳು ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ಕೈಯಿಂದ ಸಂರಚಿಸಿ:
 
-1. **ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ**: ಸೆಟ್ಟಿಂಗ್ಸ್ (ಗಿಯರ್ ಐಕಾನ್) ಕ್ಲಿಕ್ ಮಾಡಿ
-2. **ಸಂಪರ್ಕಗಳಿಗೆ ಹೋಗಿ**: ಸೆಟ್ಟಿಂಗ್ಸ್ → ಸಂಪರ್ಕಗಳು → OpenAI
-3. **API ವಿವರಗಳನ್ನು ಸೆಟ್ ಮಾಡಿ**:
-   - API ಬೇಸ್ URL: `http://host.docker.internal:51211/v1`
-   - API ಕೀ: `foundry-local-key` (ಯಾವುದೇ ಮೌಲ್ಯ ಕೆಲಸ ಮಾಡುತ್ತದೆ)
-4. **ಉಳಿಸಿ ಮತ್ತು ಪರೀಕ್ಷಿಸಿ**: "ಉಳಿಸಿ" ಕ್ಲಿಕ್ ಮಾಡಿ ನಂತರ ಮಾದರಿಯೊಂದಿಗೆ ಪರೀಕ್ಷಿಸಿ
+1. **ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ**: ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ (ಗೇರ್ ಐಕಾನ್)
+2. **ಸಂಪರ್ಕಗಳಿಗೆ ಹೋಗಿ**: ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಗಳು → OpenAI
+3. **API ವಿವರಗಳನ್ನು ಹೊಂದಿಸಿ**:
+   - API ಮೂಲ URL: `http://host.docker.internal:<port>/v1`
+   - API ಕೀ: `foundry-local-key` (ಯಾವುದೇ ಮೌಲ್ಯವೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ)
+4. **ಉಳಿಸಿ ಮತ್ತು ಪರೀಕ್ಷಿಸಿ**: "ಉಳಿಸಿ" ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ ಒಂದು ಮಾದರಿಯೊಂದಿಗೆ ಪರೀಕ್ಷಿಸಿ
 
 ### ಸ್ಥಿರ ಡೇಟಾ ಸಂಗ್ರಹಣೆ
 
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -131,11 +131,11 @@ docker run -d \
 **ಪರಿಹಾರಗಳು**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -151,21 +151,21 @@ docker restart open-webui
 **ಡಿಬಗ್ ಹಂತಗಳು**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
 **ಪರಿಹಾರ**: ಮಾದರಿ ಸರಿಯಾಗಿ ಲೋಡ್ ಆಗಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿ:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
@@ -181,7 +181,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -190,15 +190,15 @@ docker run -d \
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### ಕಾರ್ಯಕ್ಷಮತೆ ಸಮಸ್ಯೆಗಳು
 
 **ಮಂದ ಪ್ರತಿಕ್ರಿಯೆಗಳು**:
-1. ಮಾದರಿ GPU ವೇಗವರ್ಧನೆ ಬಳಸುತ್ತಿರುವುದನ್ನು ಪರಿಶೀಲಿಸಿ: `foundry service ps`
-2. ಸಾಕಷ್ಟು ಸಿಸ್ಟಮ್ ಸಂಪನ್ಮೂಲಗಳು (RAM/GPU ಮೆಮೊರಿ) ಇದ್ದಾರೆ ಎಂದು ಖಚಿತಪಡಿಸಿ
-3. ಪರೀಕ್ಷೆಗೆ ಸಣ್ಣ ಮಾದರಿಯನ್ನು ಬಳಸುವುದನ್ನು ಪರಿಗಣಿಸಿ
+1. ಮಾದರಿಯು GPU ವೇಗವರ್ಧನೆಯನ್ನು ಬಳಸುತ್ತಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ: `foundry model ls`
+2. ಸಾಕಷ್ಟು ಸಿಸ್ಟಮ್ ಸಂಪನ್ಮೂಲಗಳಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ (RAM/GPU ಮೆಮೊರಿ)
+3. ಪರೀಕ್ಷೆಗಾಗಿ ಚಿಕ್ಕ ಮಾದರಿಯನ್ನು ಬಳಸುವುದನ್ನು ಪರಿಗಣಿಸಿ
 
 **ಮೆಮೊರಿ ಸಮಸ್ಯೆಗಳು**:
 ```cmd
@@ -246,18 +246,18 @@ docker restart open-webui
 **ವಿಕಸನ ಕಾರ್ಯಪ್ರವಾಹ**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## ಉತ್ಪಾದನಾ ನಿಯೋಜನೆ
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -288,7 +288,7 @@ docker run -d \
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -351,6 +351,6 @@ docker rmi ghcr.io/open-webui/open-webui:main
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು [Co-op Translator](https://github.com/Azure/co-op-translator) ಎಂಬ AI ಅನುವಾದ ಸೇವೆಯನ್ನು ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ಶುದ್ಧತೆಯತ್ತ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ತಪ್ಪುಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂಬುದನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

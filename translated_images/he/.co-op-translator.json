@@ -1,44 +1,51 @@
 {
   "arch.5965fe504e4a3a93.webp": {
-    "original_hash": "157b0a0a8c476735ba005e8340447a9a",
-    "translation_date": "2026-01-16T06:11:34+00:00",
+    "original_hash": "f951ea8dbbc8f4843fc18a5317bb28d16394a4e1a7af4ee090de4b95e2113cdd",
+    "translation_date": "2026-12-16T22:16:51+00:00",
     "source_file": "WorkshopForAgentic/imgs/arch.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   },
   "cover.eb18d1b9605d754b.webp": {
-    "original_hash": "4804188453fec29302da6d7c6c9527dd",
-    "translation_date": "2026-01-16T06:10:18+00:00",
+    "original_hash": "0ad15073dcf74514e9ce599aabcc3c72d55f426bf7b64e1ef8e38b48edb0a93b",
+    "translation_date": "2026-12-16T22:14:11+00:00",
     "source_file": "imgs/cover.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   },
   "cover1.eb9b8af9fcabd178.webp": {
-    "original_hash": "4d9ab90dd27a06422c275a536283c03c",
-    "translation_date": "2026-01-16T06:10:21+00:00",
+    "original_hash": "c587c307afb18fd01a2f012d10c1652b3b0bf323277797548b503355dc40424b",
+    "translation_date": "2026-12-16T22:14:22+00:00",
     "source_file": "imgs/cover1.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   },
   "lab1.1dd5210a7d114e2e.webp": {
-    "original_hash": "d05e762f0ff8a2a99ffc3f2a795b5b60",
-    "translation_date": "2026-01-16T06:10:33+00:00",
+    "original_hash": "8df392c35f2c88bbfdf0139eeb88f60a9db4dd69ad8a339d5e0eb1c2ce1a908a",
+    "translation_date": "2026-12-16T22:18:17+00:00",
     "source_file": "WorkshopForAgentic/imgs/lab1.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   },
   "lab2.48444b9d549e7863.webp": {
-    "original_hash": "5584ae639526515ce33f1b0ba571c51b",
-    "translation_date": "2026-01-16T06:11:57+00:00",
+    "original_hash": "f6fee9da70c7f8d6f86aa4f0b86b5d56e7ee90351746c4dee272918eaa90892d",
+    "translation_date": "2026-12-16T22:17:38+00:00",
     "source_file": "WorkshopForAgentic/imgs/lab2.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   },
   "lab3.b009c55c4442250b.webp": {
-    "original_hash": "493e8ee10950d9ad87456d5523999b0c",
-    "translation_date": "2026-01-16T06:11:10+00:00",
+    "original_hash": "83657224bbe47481b2152035775054516409740f62526e117de99f61b0b5caa0",
+    "translation_date": "2026-12-16T22:15:44+00:00",
     "source_file": "WorkshopForAgentic/imgs/lab3.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   },
   "logo.8711e39dc8257d7b.webp": {
-    "original_hash": "de29efe0eba393377b6bd45ef56f89c1",
-    "translation_date": "2026-01-16T06:10:52+00:00",
+    "original_hash": "c91acd7f3565c4a68a3923e0e6ce513bbee985c1f908d5723f642e768a0b7d1e",
+    "translation_date": "2026-12-16T22:14:51+00:00",
     "source_file": "WorkshopForAgentic/imgs/logo.png",
-    "language_code": "he"
+    "language_code": "he",
+    "status": "succeeded"
   }
 }

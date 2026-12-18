@@ -1,21 +1,21 @@
-# ونڈوز اور میک پر Foundry Local
+# Windows اور Mac پر Foundry Local
 
-یہ گائیڈ آپ کو ونڈوز اور میک پر Microsoft Foundry Local انسٹال، چلانے اور انٹیگریٹ کرنے میں مدد دیتی ہے۔ تمام مراحل اور کمانڈز Microsoft Learn ڈاکیومنٹس کے مطابق تصدیق شدہ ہیں۔
+یہ رہنما آپ کو Windows اور Mac پر Microsoft Foundry Local انسٹال کرنے، چلانے اور اس کے ساتھ انضمام کرنے میں مدد دیتا ہے۔ تمام مراحل اور کمانڈز کی Microsoft Learn دستاویزات کے مطابق توثیق کی گئی ہے۔
 
 - شروع کریں: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - آرکیٹیکچر: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI حوالہ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- SDKs انٹیگریٹ کریں: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- HF ماڈلز کمپائل کریں (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- ونڈوز AI: لوکل بمقابلہ کلاؤڈ: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- SDKs کے ساتھ انضمام: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- HF ماڈلز مرتب کریں (اپنا ماڈل لائیں): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: مقامی بمقابلہ کلاؤڈ: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) ونڈوز پر انسٹال / اپگریڈ کریں
+## 1) انسٹال کریں / Windows پر اپ گریڈ کریں
 
-- انسٹال:
+- انسٹال کریں:
 ```cmd
 winget install Microsoft.FoundryLocal
 ```
-- اپگریڈ:
+- اپ گریڈ کریں:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
@@ -24,28 +24,28 @@ winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
      
-**انسٹال / میک**
+**انسٹال کریں / Mac**
 
-**MacOS**: 
+**macOS**: 
 ٹرمینل کھولیں اور درج ذیل کمانڈ چلائیں:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
 ```
 
-## 2) CLI بنیادی باتیں (تین کیٹیگریز)
+## 2) CLI کی بنیادی باتیں (تین زمرے)
 
 - ماڈل:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - سروس:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
 - کیش:
 ```cmd
@@ -54,18 +54,20 @@ foundry cache list
 ```
 
 نوٹس:
-- سروس OpenAI-compatible REST API کو ظاہر کرتی ہے۔ اینڈ پوائنٹ پورٹ ڈائنامک طور پر الاٹ کیا جاتا ہے؛ اسے دریافت کرنے کے لیے `foundry service status` استعمال کریں۔
-- سہولت کے لیے SDKs استعمال کریں؛ یہ اینڈ پوائنٹ دریافت کو خودکار طور پر ہینڈل کرتے ہیں جہاں سپورٹ ہو۔
+- سروس OpenAI کے ساتھ مطابقت رکھنے والا REST API فراہم کرتی ہے۔ اینڈپوائنٹ پورٹ متحرک طور پر مختص ہوتا ہے؛ اسے دریافت کرنے کے لیے `foundry server status` استعمال کریں۔
+- سہولت کے لیے SDKs استعمال کریں؛ جہاں معاونت دستیاب ہو، وہ خودکار طور پر اینڈپوائنٹ دریافت کرتے ہیں۔
+- Windows کے لیے Foundry Local v2.5.0 میں، small-chat عرف `qwen3-0.6b` میں تبدیل ہوتا ہے `qwen3-0.6b-generic-cpu:4`. CLI کے ساتھ عرف اور OpenAI کے ساتھ مطابقت رکھنے والی درخواستوں میں تبدیل شدہ variant ID استعمال کریں۔ کیٹلاگ کے اندراجات اور قابلِ استعمال variants کا انحصار ڈیوائس، ہارڈویئر اور کیٹلاگ کی دستیابی پر ہوتا ہے؛ ہدف مشین پر `foundry model list` دیکھیں۔
+- ملاحظہ کریں [Foundry Local v2.5.0 کے ریلیز نوٹس](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [v2.5.0 SDK کی فوری رہنما کتابیں](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md)، اور [SDK کا موجودہ حوالہ](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) لوکل اینڈ پوائنٹ دریافت کریں (ڈائنامک پورٹ)
+## 3) مقامی اینڈپوائنٹ دریافت کریں (متحرک پورٹ)
 
-Foundry Local ہر بار سروس شروع ہونے پر ایک ڈائنامک پورٹ الاٹ کرتا ہے:
+Foundry Local ہر بار سروس شروع ہونے پر ایک متحرک پورٹ مختص کرتا ہے:
 ```cmd
-foundry service status
+foundry server status
 ```
-رپورٹ شدہ `http://localhost:<PORT>` کو OpenAI-compatible راستوں کے ساتھ اپنے `base_url` کے طور پر استعمال کریں (مثال کے طور پر، `/v1/chat/completions`)۔
+رپورٹ کردہ `http://localhost:<PORT>` کو اپنے `base_url` کے طور پر، OpenAI کے ساتھ مطابقت رکھنے والے راستوں کے ساتھ استعمال کریں (مثلاً، `/v1/chat/completions`).
 
-## 4) OpenAI Python SDK کے ذریعے فوری ٹیسٹ
+## 4) OpenAI Python SDK کے ذریعے فوری آزمائش
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -81,49 +83,51 @@ print(resp.choices[0].message.content)
 PY
 ```
 حوالہ جات:
-- SDK انٹیگریشن: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- SDK انضمام: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) اپنا ماڈل لائیں (Olive کے ساتھ کمپائل کریں)
+## 5) اپنا ماڈل لائیں (Olive کے ساتھ مرتب کریں)
 
-اگر آپ کو کیٹلاگ میں موجود ماڈل کی ضرورت نہیں ہے، تو اسے Olive کے ذریعے Foundry Local کے لیے ONNX میں کمپائل کریں۔
+اگر آپ کو ایسا ماڈل درکار ہے جو کیٹلاگ میں موجود نہیں، تو Olive استعمال کرتے ہوئے اسے Foundry Local کے لیے ONNX میں مرتب کریں۔
 
-اعلی سطحی فلو (مراحل کے لیے ڈاکیومنٹس دیکھیں):
+اعلیٰ سطحی طریقۂ کار (مراحل کے لیے دستاویزات دیکھیں):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
-ڈاکیومنٹس:
-- BYOM کمپائل: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+دستاویزات:
+- اپنا ماڈل لانے کی تالیف: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) خرابیوں کا پتہ لگانا
+## 6) مسائل کا ازالہ
 
-- سروس اسٹیٹس اور لاگز چیک کریں:
+- سروس کی حالت اور لاگز چیک کریں:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- کیش صاف کریں یا منتقل کریں:
+- کیش صاف کریں یا اسے منتقل کریں:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- تازہ ترین پریویو پر اپڈیٹ کریں:
+- تازہ ترین پیش نظارہ ورژن پر اپ ڈیٹ کریں:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) متعلقہ ونڈوز ڈویلپر تجربہ
+## 7) Windows کے ڈویلپر تجربے سے متعلق
 
-- ونڈوز لوکل بمقابلہ کلاؤڈ AI کے انتخاب، بشمول Foundry Local اور Windows ML:
+- Windows میں مقامی بمقابلہ کلاؤڈ AI کے انتخاب، بشمول Foundry Local اور Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- VS Code AI Toolkit کے ساتھ Foundry Local (چیٹ اینڈ پوائنٹ URL حاصل کرنے کے لیے `foundry service status` استعمال کریں):
+- Foundry Local کے ساتھ VS Code AI Toolkit (استعمال کریں `foundry server status` چیٹ اینڈپوائنٹ URL حاصل کرنے کے لیے):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[اگلا ونڈوز ڈویلپر](./windowdeveloper.md)
+[اگلا Windows ڈویلپر](./windowdeveloper.md)
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

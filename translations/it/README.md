@@ -1,37 +1,35 @@
-# EdgeAI per Principianti 
+# EdgeAI per principianti 
 
 
-![Course cover image](../../translated_images/it/cover.eb18d1b9605d754b.webp)
+![Immagine di copertina del corso](../../translated_images/it/cover.eb18d1b9605d754b.webp)
 
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Collaboratori su GitHub](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
+[![Problemi GitHub](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
+[![Richieste pull di GitHub](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
+[![Le PR sono benvenute](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
+[![Fork GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
 
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord di Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 Segui questi passaggi per iniziare a utilizzare queste risorse:
 
-1. **Forka il Repository**: Clicca [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-2. **Clona il Repository**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
-3. [**Unisciti al Discord Azure AI Foundry e incontra esperti e sviluppatori**](https://discord.com/invite/ByRwuEEgH4)
+1. **Crea un fork del repository**: Fai clic su [![Fork GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
+2. **Clona il repository**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
+3. [**Unisciti a Discord di Azure AI Foundry e incontra esperti e altri sviluppatori**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 Supporto Multilingue
+### 🌐 Supporto multilingue
 
-#### Supportato tramite GitHub Action (Automatizzato e Sempre Aggiornato)
+#### Traduzioni gestite con [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](./README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arabo](../ar/README.md) | [Bengalese](../bn/README.md) | [Bulgaro](../bg/README.md) | [Birmano (Myanmar)](../my/README.md) | [Cinese (Semplificato)](../zh-CN/README.md) | [Cinese (Tradizionale, Hong Kong)](../zh-HK/README.md) | [Cinese (Tradizionale, Macao)](../zh-MO/README.md) | [Cinese (Tradizionale, Taiwan)](../zh-TW/README.md) | [Croato](../hr/README.md) | [Ceco](../cs/README.md) | [Danese](../da/README.md) | [Olandese](../nl/README.md) | [Estone](../et/README.md) | [Finlandese](../fi/README.md) | [Francese](../fr/README.md) | [Tedesco](../de/README.md) | [Greco](../el/README.md) | [Ebraico](../he/README.md) | [Hindi](../hi/README.md) | [Ungherese](../hu/README.md) | [Indonesiano](../id/README.md) | [Italiano](./README.md) | [Giapponese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Coreano](../ko/README.md) | [Lituano](../lt/README.md) | [Malese](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalese](../ne/README.md) | [Pidgin nigeriano](../pcm/README.md) | [Norvegese](../no/README.md) | [Persiano (Farsi)](../fa/README.md) | [Polacco](../pl/README.md) | [Portoghese (Brasile)](../pt-BR/README.md) | [Portoghese (Portogallo)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumeno](../ro/README.md) | [Russo](../ru/README.md) | [Serbo (Cirillico)](../sr/README.md) | [Slovacco](../sk/README.md) | [Sloveno](../sl/README.md) | [Spagnolo](../es/README.md) | [Swahili](../sw/README.md) | [Svedese](../sv/README.md) | [Tagalog (Filippino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thailandese](../th/README.md) | [Turco](../tr/README.md) | [Ucraino](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamita](../vi/README.md)
 
-> **Preferisci clonare localmente?**
+> **Preferisci clonare in locale?**
 >
-> Questo repository include traduzioni in oltre 50 lingue, il che aumenta significativamente la dimensione del download. Per clonare senza traduzioni, usa sparse checkout:
+> Questo repository include oltre 50 traduzioni, che aumentano notevolmente le dimensioni del download. Per clonarlo senza le traduzioni, usa sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -47,187 +45,187 @@ Segui questi passaggi per iniziare a utilizzare queste risorse:
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Questo ti dà tutto il necessario per completare il corso con un download molto più veloce.
+> In questo modo avrai tutto ciò che ti serve per completare il corso, con un download molto più rapido.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Se desideri avere ulteriori lingue di traduzione supportate sono elencate [qui](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**Se desideri altre lingue, quelle supportate sono elencate [qui](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 ## Introduzione
 
-Benvenuto a **EdgeAI per Principianti** – il tuo percorso completo nel mondo trasformativo dell'Intelligenza Artificiale Edge. Questo corso colma il divario tra potenti capacità di AI e il deployment pratico e reale su dispositivi edge, permettendoti di sfruttare il potenziale dell'AI direttamente dove i dati vengono generati e le decisioni devono essere prese.
+Benvenuto in **EdgeAI per principianti** – il tuo percorso completo nel mondo trasformativo dell'intelligenza artificiale edge. Questo corso colma il divario tra le potenti capacità dell'IA e la sua implementazione pratica nel mondo reale sui dispositivi edge, consentendoti di sfruttare il potenziale dell'IA direttamente nel luogo in cui vengono generati i dati e devono essere prese le decisioni.
 
-### Cosa Imparerai
+### Cosa imparerai
 
-Questo corso ti porta dai concetti fondamentali fino alle implementazioni pronte per la produzione, trattando:
-- **Modelli di Linguaggio Piccoli (SLM)** ottimizzati per il deployment edge
+Questo corso ti guiderà dai concetti fondamentali alle implementazioni pronte per la produzione, trattando:
+- **Modelli linguistici di piccole dimensioni (SLM)** ottimizzati per l'implementazione edge
 - **Ottimizzazione consapevole dell'hardware** su piattaforme diverse
-- **Inferenza in tempo reale** con capacità di preservazione della privacy
-- **Strategie di deployment in produzione** per applicazioni aziendali
+- **Inferenza in tempo reale** con funzionalità che tutelano la privacy
+- **Distribuzione in produzione** strategie per applicazioni aziendali
 
-### Perché EdgeAI è Importante
+### Perché l'EdgeAI è importante
 
-Edge AI rappresenta un cambio di paradigma che risolve sfide moderne critiche:
-- **Privacy & Sicurezza**: Elabora dati sensibili localmente senza esposizione al cloud
-- **Prestazioni in Tempo Reale**: Elimina la latenza di rete per applicazioni critiche
-- **Efficienza dei Costi**: Riduce l'uso di banda e le spese del cloud
-- **Operazioni Resilienti**: Mantiene la funzionalità durante interruzioni di rete
-- **Conformità Regolatoria**: Soddisfa i requisiti di sovranità dei dati
+L'IA edge rappresenta un cambiamento di paradigma che affronta sfide moderne fondamentali:
+- **Privacy e sicurezza**: Elabora localmente i dati sensibili senza esporli al cloud
+- **Prestazioni in tempo reale**: Elimina la latenza di rete per le applicazioni sensibili ai tempi
+- **Efficienza dei costi**: Riduci le spese per la larghezza di banda e il calcolo nel cloud
+- **Operazioni resilienti**: Mantieni le funzionalità durante le interruzioni di rete
+- **Conformità normativa**: Rispetta i requisiti di sovranità dei dati
 
-### Edge AI
+### IA edge
 
-Edge AI si riferisce all'esecuzione di algoritmi AI e modelli di linguaggio localmente sull'hardware, vicino al luogo dove i dati sono generati, senza affidarsi alle risorse cloud per l'inferenza. Riduce la latenza, aumenta la privacy e permette decisioni in tempo reale.
+L'IA edge consiste nell'eseguire algoritmi di IA e modelli linguistici localmente sull'hardware, vicino al punto in cui vengono generati i dati, senza affidarsi alle risorse cloud per l'inferenza. Riduce la latenza, migliora la privacy e consente di prendere decisioni in tempo reale.
 
-### Principi Fondamentali:
-- **Inferenza sul dispositivo**: modelli AI eseguiti sui dispositivi edge (telefoni, router, microcontrollori, PC industriali)
-- **Capacità offline**: funziona senza connessione internet persistente
-- **Bassa latenza**: risposte immediate adatte a sistemi in tempo reale
-- **Sovranità dei dati**: mantiene i dati sensibili localmente, migliorando sicurezza e conformità
+### Principi fondamentali:
+- **Inferenza sul dispositivo**: I modelli di IA vengono eseguiti sui dispositivi edge (telefoni, router, microcontrollori, PC industriali)
+- **Funzionamento offline**: Funziona senza una connessione Internet permanente
+- **Bassa latenza**: Risposte immediate adatte ai sistemi in tempo reale
+- **Sovranità dei dati**: Mantiene localmente i dati sensibili, migliorando sicurezza e conformità
 
-### Modelli di Linguaggio Piccoli (SLM)
+### Modelli linguistici di piccole dimensioni (SLM)
 
-SLM come Phi-4, Mistral-7B e Gemma sono versioni ottimizzate di LLM più grandi—addestrati o distillati per:
-- **Riduzione dell'uso della memoria**: uso efficiente della memoria limitata dei dispositivi edge
-- **Minore richiesta computazionale**: ottimizzati per CPU e GPU edge
-- **Tempi di avvio più rapidi**: inizializzazione veloce per applicazioni reattive
+Gli SLM come Phi-4, Mistral-7B e Gemma sono versioni ottimizzate di LLM più grandi, addestrate o distillate per offrire:
+- **Ingombro di memoria ridotto**: Uso efficiente della memoria limitata dei dispositivi edge
+- **Minore fabbisogno computazionale**: Ottimizzazione per le prestazioni di CPU e GPU edge
+- **Avvio più rapido**: Inizializzazione rapida per applicazioni reattive
 
-Sbloccano potenti capacità NLP rispettando i vincoli di:
-- **Sistemi embedded**: dispositivi IoT e controllori industriali
-- **Dispositivi mobili**: smartphone e tablet con funzionalità offline
-- **Dispositivi IoT**: sensori e dispositivi smart con risorse limitate
-- **Server edge**: unità di elaborazione locale con risorse GPU limitate
-- **Personal Computer**: scenari di deployment desktop e laptop
+Consentono funzionalità NLP avanzate rispettando i vincoli di:
+- **Sistemi embedded**: Dispositivi IoT e controller industriali
+- **Dispositivi mobili**: Smartphone e tablet con funzionalità offline
+- **Dispositivi IoT**: Sensori e dispositivi intelligenti con risorse limitate
+- **Server edge**: Unità di elaborazione locali con risorse GPU limitate
+- **Computer personali**: Scenari di distribuzione su computer desktop e portatili
 
-## Moduli del Corso & Navigazione
+## Moduli del corso e navigazione
 
-| Modulo | Argomento | Area di interesse | Contenuti Chiave | Livello | Durata |
+| Modulo | Argomento | Area di interesse | Contenuti principali | Livello | Durata |
 |--------|-------|------------|-------------|--------|----------|
-| [📖 00 ](./introduction.md) | [Introduzione a EdgeAI](./introduction.md) | Fondamenti & Contesto | Panoramica EdgeAI • Applicazioni industriali • Introduzione SLM • Obiettivi di apprendimento | Principiante | 1-2 ore |
-| [📚 01](../../Module01) | [Fondamenti di EdgeAI](./Module01/README.md) | Confronto Cloud vs Edge AI | Fondamenti EdgeAI • Casi di studio reali • Guida all'implementazione • Deployment edge | Principiante | 3-4 ore |
-| [🧠 02](../../Module02) | [Fondamenti Modelli SLM](./Module02/README.md) | Famiglie e architetture di modelli | Famiglia Phi • Famiglia Qwen • Famiglia Gemma • BitNET • μModel • Phi-Silica | Principiante | 4-5 ore |
-| [🚀 03](../../Module03) | [Pratica di Deployment SLM](./Module03/README.md) | Deployment locale e cloud | Apprendimento avanzato • Ambiente locale • Deployment su cloud | Intermedio | 4-5 ore |
-| [⚙️ 04](../../Module04) | [Toolkit di Ottimizzazione Modelli](./Module04/README.md) | Ottimizzazione cross-platform | Introduzione • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Sintesi del flusso di lavoro | Intermedio | 5-6 ore |
-| [🔧 05](../../Module05) | [Produzione SLMOps](./Module05/README.md) | Operazioni di produzione | Introduzione a SLMOps • Distillazione modelli • Fine-tuning • Deployment in produzione | Avanzato | 5-6 ore |
-| [🤖 06](../../Module06) | [Agenti AI & Function Calling](./Module06/README.md) | Framework agenti & MCP | Introduzione agenti • Function Calling • Protocollo contesto modello | Avanzato | 4-5 ore |
-| [💻 07](../../Module07) | [Implementazione Piattaforma](./Module07/README.md) | Esempi cross-platform | Toolkit AI • Foundry Local • Sviluppo Windows | Avanzato | 3-4 ore |
-| [🏭 08](../../Module08) | [Toolkit Foundry Local](./Module08/README.md) | Esempi pronti per produzione | Applicazioni di esempio (vedi dettagli sotto) | Esperto | 8-10 ore |
+| [📖 00 ](./introduction.md) | [Introduzione all'EdgeAI](./introduction.md) | Fondamenti e contesto | Panoramica sull'EdgeAI • Applicazioni industriali • Introduzione agli SLM • Obiettivi di apprendimento | Principiante | 1-2 ore |
+| [📚 01](../../Module01) | [Fondamenti di EdgeAI](./Module01/README.md) | Confronto tra IA cloud e IA edge | Fondamenti di EdgeAI • Casi di studio reali • Guida all'implementazione • Distribuzione edge | Principiante | 3-4 ore |
+| [🧠 02](../../Module02) | [Fondamenti dei modelli SLM](./Module02/README.md) | Famiglie di modelli e architettura | Famiglia Phi • Famiglia Qwen • Famiglia Gemma • BitNET • μModel • Phi-Silica | Principiante | 4-5 ore |
+| [🚀 03](../../Module03) | [Esercitazioni sulla distribuzione degli SLM](./Module03/README.md) | Distribuzione locale e cloud | Approfondimento • Ambiente locale • Distribuzione nel cloud | Intermedio | 4-5 ore |
+| [⚙️ 04](../../Module04) | [Kit di strumenti per l'ottimizzazione dei modelli](./Module04/README.md) | Ottimizzazione multipiattaforma | Introduzione • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Sintesi del flusso di lavoro | Intermedio | 5-6 ore |
+| [🔧 05](../../Module05) | [SLMOps in produzione](./Module05/README.md) | Operazioni in produzione | Introduzione a SLMOps • Distillazione dei modelli • Fine-tuning • Distribuzione in produzione | Avanzato | 5-6 ore |
+| [🤖 06](../../Module06) | [Agenti IA e chiamate di funzioni](./Module06/README.md) | Framework per agenti e MCP | Introduzione agli agenti • Chiamate di funzioni • Model Context Protocol | Avanzato | 4-5 ore |
+| [💻 07](../../Module07) | [Implementazione su piattaforme](./Module07/README.md) | Esempi multipiattaforma | AI Toolkit • Foundry Local • Sviluppo per Windows | Avanzato | 3-4 ore |
+| [🏭 08](../../Module08) | [Kit di strumenti Foundry Local](./Module08/README.md) | Esempi pronti per la produzione | Applicazioni di esempio (vedi i dettagli qui sotto) | Esperto | Variabile; consulta le stime per sezione |
 
-### 🏭 **Modulo 08: Applicazioni di Esempio**
+### 🏭 **Modulo 08: Applicazioni di esempio**
 
-- [01: REST Chat Quickstart](./Module08/samples/01/README.md)
-- [02: Integrazione OpenAI SDK](./Module08/samples/02/README.md)
-- [03: Scoperta Modelli & Benchmarking](./Module08/samples/03/README.md)
-- [04: Applicazione Chainlit RAG](./Module08/samples/04/README.md)
-- [05: Orchestrazione Multi-Agente](./Module08/samples/05/README.md)
-- [06: Router Modelli-come-Strumenti](./Module08/samples/06/README.md)
-- [07: Client API Diretto](./Module08/samples/07/README.md)
-- [08: App Chat Windows 11](./Module08/samples/08/README.md)
-- [09: Sistema Multi-Agente Avanzato](./Module08/samples/09/README.md)
-- [10: Framework Strumenti Foundry](./Module08/samples/10/README.md)
+- [01: Avvio rapido di chat REST](./Module08/samples/01/README.md)
+- [02: Integrazione con OpenAI SDK](./Module08/samples/02/README.md)
+- [03: Individuazione e benchmarking dei modelli](./Module08/samples/03/README.md)
+- [04: Applicazione RAG con Chainlit](./Module08/samples/04/README.md)
+- [05: Orchestrazione multi-agente](./Module08/samples/05/README.md)
+- [06: Router di modelli come strumenti](./Module08/samples/06/README.md)
+- [07: Client API diretto](./Module08/samples/07/README.md)
+- [08: App di chat per Windows 11](./Module08/samples/08/README.md)
+- [09: Sistema multi-agente avanzato](./Module08/samples/09/README.md)
+- [10: Framework Foundry Tools](./Module08/samples/10/README.md)
 
-### 🎓 **Workshop: Percorso di Apprendimento Pratico**
+### 🎓 **Workshop: percorso di apprendimento pratico**
 
-Materiali completi per workshop pratici con implementazioni pronte per la produzione:
+Materiali completi per un workshop pratico con implementazioni pronte per la produzione:
 
-- **[Guida Workshop](./Workshop/Readme.md)** - Obiettivi di apprendimento completi, risultati e navigazione risorse
-- **Esempi Python** (6 sessioni) - Aggiornati con migliori pratiche, gestione errori e documentazione completa
-- **Jupyter Notebooks** (8 interattivi) - Tutorial passo-passo con benchmark e monitoraggio prestazioni
-- **Guide Sessione** - Guide dettagliate in markdown per ogni sessione del workshop
-- **Strumenti di Validazione** - Script per verificare la qualità del codice e eseguire test di base
+- **[Guida al workshop](./Workshop/Readme.md)** - Obiettivi e risultati di apprendimento completi e guida alle risorse
+- **Esempi Python** (6 sessioni) - Aggiornati con best practice, gestione degli errori e documentazione completa
+- **Notebook Jupyter** (8 interattivi) - Tutorial passo passo con benchmark e monitoraggio delle prestazioni
+- **Guide alle sessioni** - Guide dettagliate in Markdown per ogni sessione del workshop
+- **Strumenti di convalida** - Script per verificare la qualità del codice ed eseguire smoke test
 
-**Cosa Costruirai:**
-- Applicazioni AI chat locali con supporto streaming
+**Cosa realizzerai:**
+- Applicazioni di chat IA locali con supporto allo streaming
 - Pipeline RAG con valutazione della qualità (RAGAS)
 - Strumenti di benchmarking e confronto multi-modello
 - Sistemi di orchestrazione multi-agente
-- Routing intelligente di modelli con selezione basata su task
+- Instradamento intelligente dei modelli con selezione basata sulle attività
 
-### 🎙️ **Workshop per Agentic: Hands-On - Lo Studio Podcast AI**
-Costruisci una pipeline di produzione podcast potenziata dall’intelligenza artificiale da zero! Questo workshop immersivo ti insegna a creare un sistema multi-agente completo che trasforma le idee in episodi di podcast professionali.
+### 🎙️ **Workshop Agentic pratico: lo studio podcast IA**
 
-**[🎬 Inizia il Workshop AI Podcast Studio](./WorkshopForAgentic/README.md)**
+Crea da zero una pipeline di produzione podcast basata sull'IA! Questo workshop immersivo ti insegna a creare un sistema multi-agente completo che trasforma le idee in episodi podcast professionali.
 
-**La Tua Missione**: Lancia "Future Bytes" — un podcast tecnologico interamente alimentato da agenti AI che costruirai tu stesso. Nessuna dipendenza dal cloud, nessun costo API — tutto gira localmente sulla tua macchina.
+**[🎬 Inizia il workshop dello studio podcast IA](./WorkshopForAgentic/README.md)**
 
-**Cosa Rende Questo Unico:**
-- **🤖 Autentica Orchestrazione Multi-Agente** - Costruisci agenti AI specializzati che ricercano, scrivono e producono audio
-- **🎯 Pipeline di Produzione Completa** - Dalla selezione del tema alla produzione finale dell’audio del podcast
-- **💻 Distribuzione 100% Locale** - Usa Ollama e modelli locali (Qwen-3-8B) per privacy e controllo totali
-- **🎤 Integrazione Text-to-Speech** - Trasforma i copioni in conversazioni naturali multi-speaker
-- **✋ Flussi di Lavoro Human-in-the-Loop** - Passaggi di approvazione per garantire qualità mantenendo l’automazione
+**La tua missione**: Lancia «Future Bytes», un podcast tecnologico interamente basato su agenti IA che costruirai tu stesso. Nessuna dipendenza dal cloud, nessun costo API: tutto viene eseguito localmente sul tuo computer.
 
-**Percorso di Apprendimento in Tre Atti:**
+**Cosa lo rende unico:**
+- **🤖 Orchestrazione multi-agente reale** - Crea agenti IA specializzati che svolgono ricerche, scrivono e producono audio
+- **🎯 Pipeline di produzione completa** - Dalla scelta dell'argomento all'audio finale del podcast
+- **💻 Distribuzione interamente locale** - Utilizza Ollama e modelli locali (Qwen-3-8B) per garantire privacy e controllo completi
+- **🎤 Integrazione della sintesi vocale** - Trasforma gli script in conversazioni naturali con più interlocutori
+- **✋ Flussi di lavoro con intervento umano** - I passaggi di approvazione garantiscono la qualità mantenendo l'automazione
 
-| Atto | Focus | Competenze Chiave | Durata |
-|-----|-------|-------------------|----------|
-| **[Atto 1: Incontra i Tuoi Assistenti AI](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Costruisci il tuo primo agente AI | Integrazione strumenti • Ricerca web • Risoluzione problemi • Ragionamento agentico | 2-3 ore |
-| **[Atto 2: Assembla il Tuo Team di Produzione](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Orchestra più agenti | Coordinamento team • Flussi di approvazione • Interfaccia DevUI • Supervisione umana | 3-4 ore |
-| **[Atto 3: Porta il Tuo Podcast alla Vita](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Genera audio podcast | Text-to-speech • Sintesi multi-speaker • Audio long-form • Automazione completa | 2-3 ore |
+**Percorso di apprendimento in tre atti:**
 
-**Tecnologie Utilizzate:**
+| Atto | Obiettivo | Competenze chiave | Durata |
+|-----|-------|------------|----------|
+| **[Atto 1: incontra i tuoi assistenti IA](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Crea il tuo primo agente IA | Integrazione di strumenti • Ricerca sul Web • Risoluzione dei problemi • Ragionamento agentico | 2-3 ore |
+| **[Atto 2: assembla il tuo team di produzione](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Orchestra più agenti | Coordinamento del team • Flussi di approvazione • Interfaccia DevUI • Supervisione umana | 3-4 ore |
+| **[Atto 3: dai vita al tuo podcast](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Genera l'audio del podcast | Sintesi vocale • Sintesi con più interlocutori • Audio di lunga durata • Automazione completa | 2-3 ore |
+
+**Tecnologie utilizzate:**
 - **Microsoft Agent Framework** - Orchestrazione e coordinamento multi-agente
-- **Ollama** - Runtime locale per modelli AI (senza cloud)
-- **Qwen-3-8B** - Modello linguistico open-source ottimizzato per compiti agentici
-- **API Text-to-Speech** - Sintesi vocale naturale per la generazione del podcast
+- **Ollama** - Ambiente di esecuzione locale dei modelli IA (non richiede il cloud)
+- **Qwen-3-8B** - Modello linguistico open source ottimizzato per attività agentiche
+- **API di sintesi vocale** - Sintesi vocale naturale per la generazione di podcast
 
-**Supporto Hardware:**
-- ✅ **Modalità CPU** - Funziona su qualsiasi computer moderno (RAM consigliata 8GB+)
-- 🚀 **Accelerazione GPU** - Inferenza significativamente più veloce con GPU NVIDIA/AMD
-- ⚡ **Supporto NPU** - Accelerazione con unità di elaborazione neurale di nuova generazione
+**Supporto hardware:**
+- ✅ **Modalità CPU** - Funziona su qualsiasi computer moderno (Sono consigliati almeno 8 GB di RAM)
+- 🚀 **Accelerazione GPU** - Inferenza notevolmente più veloce con GPU NVIDIA/e AMD
+- ⚡ **Supporto NPU** - Accelerazione di nuova generazione tramite unità di elaborazione neurale
 
-**Perfetto Per:**
-- Sviluppatori che imparano sistemi AI multi-agente
-- Chiunque sia interessato all’automazione AI e ai flussi di lavoro
-- Creatori di contenuti che esplorano la produzione assistita da AI
-- Studenti che studiano modelli pratici di orchestrazione AI
+**Ideale per:**
+- Sviluppatori che imparano a usare i sistemi IA multi-agente
+- Chiunque sia interessato all'automazione e ai flussi di lavoro con l'IA
+- Creatori di contenuti interessati alla produzione assistita dall'IA
+- Studenti che approfondiscono modelli pratici di orchestrazione dell'IA
 
-**Inizia a Costruire**: [🎙️ Workshop AI Podcast Studio →](./WorkshopForAgentic/README.md)
+**Inizia a creare**: [🎙️ Workshop AI Podcast Studio →](./WorkshopForAgentic/README.md)
 
-### 📊 **Riassunto del Percorso di Apprendimento**
-- **Durata Totale**: 36-45 ore
-- **Percorso Principiante**: Moduli 01-02 (7-9 ore)  
-- **Percorso Intermedio**: Moduli 03-04 (9-11 ore)
-- **Percorso Avanzato**: Moduli 05-07 (12-15 ore)
-- **Percorso Esperto**: Modulo 08 (8-10 ore)
+### 📊 **Riepilogo del percorso di apprendimento**
+- **Percorso per principianti**: Moduli 01-02, dedicati ai fondamenti dell'Edge AI e alle famiglie di modelli SLM
+- **Percorso intermedio**: Moduli 03-04, dedicati alla distribuzione locale e nel cloud e all'ottimizzazione dei modelli
+- **Percorso avanzato**: Moduli 05-07, dedicati a SLMOps, agli agenti IA e all'implementazione della piattaforma
+- **Percorso esperto**: Modulo 08, con dieci esempi di Foundry Local
 
-## Cosa Costruirai
+## Cosa realizzerai
 
-### 🎯 Competenze Chiave
-- **Architettura AI Edge**: Progetta sistemi AI locali-first con integrazione cloud
-- **Ottimizzazione dei Modelli**: Quantizza e comprimi modelli per il deployment edge (miglioramento velocità 85%, riduzione dimensioni 75%)
-- **Distribuzione Multi-Piattaforma**: Windows, mobile, embedded e sistemi ibridi cloud-edge
-- **Operazioni di Produzione**: Monitoraggio, scalabilità e manutenzione AI edge in produzione
+### 🎯 Competenze fondamentali
+- **Architettura Edge AI**: Progetta sistemi IA con priorità all'elaborazione locale e integrati con il cloud
+- **Ottimizzazione dei modelli**: Quantizza e comprimi i modelli per la distribuzione edge, quindi misura qualità e prestazioni sul dispositivo di destinazione
+- **Distribuzione multipiattaforma**: Sistemi Windows, mobili, embedded e ibridi cloud-edge
+- **Operazioni in produzione**: Monitoraggio, scalabilità e manutenzione dell'IA edge in produzione
 
-### 🏗️ Progetti Pratici
-- **App Locali Foundry Chat**: Applicazione nativa Windows 11 con cambio modello
-- **Sistemi Multi-Agente**: Coordinatore con agenti specialisti per flussi di lavoro complessi  
-- **Applicazioni RAG**: Elaborazione documenti locali con ricerca vettoriale
-- **Router di Modello**: Selezione intelligente tra modelli basata su analisi del compito
-- **Framework API**: Client pronti per la produzione con streaming e monitoraggio stato
-- **Strumenti Cross-Platform**: Pattern di integrazione LangChain/Semantic Kernel
+### 🏗️ Progetti pratici
+- **App di chat con Foundry Local**: Applicazione nativa per Windows 11 con cambio di modello
+- **Sistemi multi-agente**: Coordinatore con agenti specializzati per flussi di lavoro complessi  
+- **Applicazioni RAG**: Elaborazione locale di documenti con ricerca vettoriale
+- **Router di modelli**: Selezione intelligente tra modelli in base all'analisi dell'attività
+- **Framework API**: Client pronti per la produzione con streaming e monitoraggio dello stato di integrità
+- **Strumenti multipiattaforma**: LangChain/Modelli di integrazione di Semantic Kernel
 
-### 🏢 Applicazioni Industriali
-**Manifatturiero** • **Sanità** • **Veicoli Autonomi** • **Smart Cities** • **App Mobile**
+### 🏢 Applicazioni industriali
+**Produzione** • **Assistenza sanitaria** • **Veicoli autonomi** • **Città intelligenti** • **App per dispositivi mobili**
 
-## Avvio Rapido
+## Guida rapida
 
-**Percorso di Apprendimento Consigliato** (20-30 ore totali):
+**Percorso di apprendimento consigliato** (il tempo dipende dai moduli, dagli esempi e dagli esercizi scelti):
 
-0. **📖 Introduzione** ([Introduction.md](./introduction.md)): Fondamenti EdgeAI + contesto industriale + framework di apprendimento
-1. **📚 Fondamenta** (Moduli 01-02): Concetti EdgeAI + famiglie modelli SLM
-2. **⚙️ Ottimizzazione** (Moduli 03-04): Deployment + framework quantizzazione  
-3. **🚀 Produzione** (Moduli 05-06): SLMOps + agenti AI + chiamate funzione
-4. **💻 Implementazione** (Moduli 07-08): Esempi piattaforma + toolkit Foundry Local
+0. **📖 Introduzione** ([Introduction.md](./introduction.md)): Fondamenti di EdgeAI + contesto industriale + struttura del percorso di apprendimento
+1. **📚 Fondamenti** (Moduli 01-02): Concetti di EdgeAI + famiglie di modelli SLM
+2. **⚙️ Ottimizzazione** (Moduli 03-04): Framework di distribuzione + quantizzazione  
+3. **🚀 Produzione** (Moduli 05-06): SLMOps + agenti IA + chiamate di funzione
+4. **💻 Implementazione** (Moduli 07-08): Esempi della piattaforma + toolkit Foundry Local
 
-Ogni modulo include teoria, esercizi pratici e esempi di codice pronti per la produzione.
+Ogni modulo include teoria, esercitazioni pratiche ed esempi di codice pronti per la produzione.
 
-## Impatto sulla Carriera
+## Impatto professionale
 
-**Ruoli Tecnici**: Architetto Soluzioni EdgeAI • Ingegnere ML (Edge) • Sviluppatore AI IoT • Sviluppatore AI Mobile
+**Ruoli tecnici**: Architetto di soluzioni EdgeAI • Ingegnere ML (Edge) • Sviluppatore di IA per IoT • Sviluppatore di IA per dispositivi mobili
 
-**Settori Industriali**: Manifattura 4.0 • Tecnologia Sanitaria • Sistemi Autonomi • FinTech • Elettronica di Consumo
+**Settori industriali**: Produzione 4.0 • Tecnologie sanitarie • Sistemi autonomi • FinTech • Elettronica di consumo
 
-**Progetti Portfolio**: Sistemi multi-agente • App RAG di produzione • Deployment cross-platform • Ottimizzazione prestazioni
+**Progetti per il portfolio**: Sistemi multi-agente • App RAG pronte per la produzione • Distribuzione multipiattaforma • Ottimizzazione delle prestazioni
 
-## Struttura del Repository
+## Struttura del repository
 
 ```
 edgeai-for-beginners/
@@ -238,82 +236,82 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
-## Punti Salienti del Corso
+## Punti salienti del corso
 
-✅ **Apprendimento Progressivo**: Teoria → Pratica → Deployment in produzione  
-✅ **Casi Studio Reali**: Microsoft, Japan Airlines, implementazioni enterprise  
-✅ **Esempi Pratici**: 50+ esempi, 10 demo complete Foundry Local  
-✅ **Focus su Performance**: Miglioramenti velocità 85%, riduzioni dimensioni 75%  
-✅ **Multi-Piattaforma**: Windows, mobile, embedded, ibrido cloud-edge  
-✅ **Pronto per la Produzione**: Monitoraggio, scalabilità, sicurezza, compliance
+✅ **Apprendimento progressivo**: Teoria → Pratica → Distribuzione in produzione  
+✅ **Casi di studio reali**: Microsoft, Japan Airlines, implementazioni aziendali  
+✅ **Esempi pratici**: 10 esempi di Foundry Local, 6 sessioni Python del workshop e 8 notebook
+✅ **Focus sulle prestazioni**: Misura la qualità del modello, la latenza e l'uso delle risorse sul dispositivo di destinazione
+✅ **Multipiattaforma**: Windows, dispositivi mobili, sistemi embedded, sistemi ibridi cloud-edge  
+✅ **Pronto per la produzione**: Framework di monitoraggio, scalabilità, sicurezza e conformità
 
-📖 **[Guida di Studio Disponibile](STUDY_GUIDE.md)**: Percorso di apprendimento strutturato di 20 ore con guida sulla distribuzione del tempo e strumenti di autovalutazione.
+📖 **[Guida allo studio disponibile](STUDY_GUIDE.md)**: Percorsi di apprendimento strutturati e strumenti di autovalutazione; scegli le attività in base al tempo a tua disposizione.
 
 ---
 
-**EdgeAI rappresenta il futuro del deployment AI**: locale-first, rispettoso della privacy ed efficiente. Padroneggia queste competenze per costruire la prossima generazione di applicazioni intelligenti.
+**EdgeAI rappresenta il futuro della distribuzione dell'IA**: con priorità all'elaborazione locale, rispettosa della privacy ed efficiente. Padroneggia queste competenze per creare la nuova generazione di applicazioni intelligenti.
 
-## Altri Corsi
+## Altri corsi
 
-Il nostro team produce altri corsi! Dai un’occhiata:
+Il nostro team realizza altri corsi! Scopri:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j per Principianti](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js per Principianti](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain per Principianti](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j per principianti](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js per principianti](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain per principianti](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
-[![AZD per Principianti](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI per Principianti](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP per Principianti](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Agenti AI per Principianti](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### Serie Generative AI
-[![Generative AI per Principianti](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / Agenti
+[![AZD per principianti](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI per principianti](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP per principianti](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Agenti IA per principianti](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Apprendimento Base
-[![ML per Principianti](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science per Principianti](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI per Principianti](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersecurity per Principianti](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev per Principianti](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT per Principianti](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![Sviluppo XR per Principianti](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Serie sull'IA generativa
+[![IA generativa per principianti](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![IA generativa (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![IA generativa (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![IA generativa (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Apprendimento fondamentale
+[![ML per principianti](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Data science per principianti](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![IA per principianti](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Sicurezza informatica per principianti](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Sviluppo Web per principianti](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT per principianti](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Sviluppo XR per principianti](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Serie Copilot
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot per la programmazione in coppia con l'IA](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot per C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Avventura con Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Ottenere aiuto
+## Richiedere assistenza
 
-Se ti blocchi o hai domande sulla creazione di app AI, unisciti a:
+Se hai difficoltà o domande sulla creazione di app IA, unisciti a:
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord di Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Se hai feedback sul prodotto o errori durante la creazione visita:
+Se hai commenti sui prodotti o riscontri errori durante lo sviluppo, visita:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Forum per sviluppatori di Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Pur impegnandoci per l’accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o inesattezze. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale umana. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall’uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

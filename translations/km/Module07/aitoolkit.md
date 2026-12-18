@@ -10,7 +10,7 @@
 
 ## សង្ខេប
 
-មិគ្ខៃ AI សម្រាប់ Visual Studio Code ជាការពង្រីកកម្រិតខ្ពស់ដែលធ្វើឲ្យការអភិវឌ្ឍភាគីផ្សេង និងការបង្កើតកម្មវិធី AI មានភាពរហ័ស។ មិគ្ខៃនេះផ្ដល់នូវសមត្ថភាពពេញលេញសម្រាប់ស្វែងរក ប៉ាន់ប្រមាណ និងដាក់បញ្ចូលម៉ូឌែល AI ពីអ្នកផ្គត់ផ្គង់ជាច្រើន ដូចជា Anthropic, OpenAI, GitHub, Google — ជាមួយការគាំទ្រការរត់ម៉ូឌែលក្នុងតំបន់ដោយប្រើ ONNX និង Ollama។
+AI Toolkit for Visual Studio Code គឺជាកម្មវិធីបន្ថែមដ៏មានសមត្ថភាព ដែលជួយសម្រួលដល់ការអភិវឌ្ឍភ្នាក់ងារ និងការបង្កើតកម្មវិធី AI។ ឧបករណ៍នេះផ្ដល់នូវសមត្ថភាពទូលំទូលាយសម្រាប់ការរុករក ការវាយតម្លៃ និងការដាក់ឱ្យប្រើប្រាស់ម៉ូដែល AI ពីអ្នកផ្ដល់សេវាដូចជា Microsoft Foundry Models, Anthropic, OpenAI និង Google ព្រមទាំងគាំទ្រការដំណើរការម៉ូដែលនៅមូលដ្ឋានដោយប្រើ ONNX និង Ollama។
 
 អ្វីដែលខុសគ្នានៃ មិគ្ខៃ AI គឺចំណុចពហុវិធីសាស្រ្តសម្រាប់ជីវចិញ្ចឹមអភិវឌ្ឍ AI ទាំងមូល។ មិនដូចឧបករណ៍អភិវឌ្ឍ AI ប្រពៃណីដែលផ្តោតលើផ្នែកតែមួយ ប៉ុន្តែ មិគ្ខៃ AI ផ្តល់បរិយាកាសបញ្ចូលគ្នាដែលគ្របដណ្តប់ការស្វែងរកម៉ូឌែល ការសាកល្បង អភិវឌ្ឍភាគីផ្សេង ការប៉ាន់ប្រមាណ និងការដាក់បញ្ចូល ក្រោមបរិយាកាស VS Code ដែលអ្នកស្គាល់។
 
@@ -53,10 +53,10 @@
 ## លក្ខណៈសម្បត្តិសំខាន់សម្រាប់ការអភិវឌ្ឍ Edge AI
 
 ### 1. បញ្ជីម៉ូឌែល និងការស្វែងរក
-- **គាំទ្រតាមអ្នកផ្គត់ផ្គង់ច្រើន**៖ រុករក និងចូលដំណើរការម៉ូឌែល AI ពី Anthropic, OpenAI, GitHub, Google និងអ្នកផ្គត់ផ្គង់ផ្សេងទៀត
-- **បញ្ចូលម៉ូឌែលក្នុងតំបន់**៖ ស្វែងរកម៉ូឌែល ONNX និង Ollama យ៉ាងងាយស្រួលសម្រាប់ដាក់បញ្ចូល edge
-- **ម៉ូឌែល GitHub**៖ ដំណើរការចូលដំណើរការដោយផ្ទាល់ជាមួយម៉ូឌែល GitHub
-- **ប្រៀបធៀបម៉ូឌែល**៖ ប្រៀបធៀបម៉ូឌែលជាប់គ្នាដើម្បីស្វែងរកតុល្យភាពល្អបំផុតសម្រាប់ដែនកំណត់ឧបករណ៍ edge
+- **ការគាំទ្រអ្នកផ្តល់សេវាច្រើន**: រុករក និងប្រើប្រាស់ម៉ូដែល AI ពី Microsoft Foundry Models, Anthropic, OpenAI, Google និងអ្នកផ្តល់សេវាផ្សេងទៀត
+- **ការរួមបញ្ចូលម៉ូដែលក្នុងមូលដ្ឋាន**: សម្រួលការស្វែងរកម៉ូដែល ONNX និង Ollama សម្រាប់ការដាក់ឱ្យប្រើប្រាស់លើឧបករណ៍ edge
+- **Microsoft Foundry Models**: ភ្ជាប់ទៅម៉ូដែលដែលបានដាក់ឱ្យប្រើប្រាស់ ដោយប្រើ endpoint និង API key របស់គម្រោង Foundry ឬការផ្ទៀងផ្ទាត់ Microsoft Entra
+- **ការប្រៀបធៀបម៉ូដែល**: ប្រៀបធៀបម៉ូដែលនៅក្បែរគ្នា ដើម្បីស្វែងរកតុល្យភាពល្អបំផុតសម្រាប់ដែនកំណត់របស់ឧបករណ៍ edge
 
 ### 2. ពហុបទលេងអន្តរជាតិ
 - **បរិយាកាសសាកល្បងអន្តរកម្ម**៖ សាកល្បងយ៉ាងលឿនជាមួយសមត្ថភាពម៉ូឌែលនៅក្នុងបរិយាកាសគ្រប់គ្រង
@@ -190,11 +190,11 @@
 - **ឧបករណ៍ប្រើប្រាស់បង្កើនកម្លាំង**: CUDA, OpenVINO ឬឧបករណ៍ជំនួយលើវេទិកា
 
 ### ការកំណត់ដំបូង
-1. **ចាប់ផ្តើមការពង្រីក**៖ បើក VS Code និងផ្ទៀងផ្ទាត់ថាមិគ្ខៃ AI ត្រូវបានបង្ហាញនៅ Activity Bar
-2. **កំណត់អ្នកផ្គត់ផ្គង់ម៉ូឌែល**៖ កំណត់ការចូលដំណើរការទៅ GitHub, OpenAI, Anthropic ឬអ្នកផ្គត់ផ្គង់ម៉ូឌែលផ្សេងទៀត
-3. **បរិយាកាសក្នុងតំបន់**៖ កំណត់បរិយាកាស Python និងដំឡើងកញ្ចប់តម្រូវការ
-4. **ការបង្កើនកម្លាំងឧបករណ៍**៖ កំណត់កម្លាំង GPU/NPU ប្រសិនបើអាចប្រើបាន
-5. **ការបញ្ចូល MCP**៖ កំណត់ម៉ាស៊ីនបម្រើ Model Context Protocol ប្រសិនបើចាំបាច់
+1. **ការធ្វើឱ្យផ្នែកបន្ថែមសកម្ម**: បើក VS Code ហើយផ្ទៀងផ្ទាត់ថា AI Toolkit បង្ហាញនៅក្នុងរបារសកម្មភាព
+2. **ការរៀបចំអ្នកផ្តល់ម៉ូដែល**: កំណត់រចនាសម្ព័ន្ធការចូលប្រើ Microsoft Foundry Models, OpenAI, Anthropic ឬអ្នកផ្តល់ម៉ូដែលផ្សេងទៀត
+3. **បរិស្ថានមូលដ្ឋាន**: រៀបចំបរិស្ថាន Python និងដំឡើងកញ្ចប់ដែលត្រូវការ
+4. **ការបង្កើនល្បឿនផ្នែករឹង**: កំណត់រចនាសម្ព័ន្ធ GPU/ការបង្កើនល្បឿន NPU ប្រសិនបើមាន
+5. **ការរួមបញ្ចូល MCP**: រៀបចំម៉ាស៊ីនមេ Model Context Protocol ប្រសិនបើចាំបាច់
 
 ### តារាងពិនិត្យការកំណត់ដំបូង
 - [ ] តំឡើងនិងបើកមិគ្ខៃ AI
@@ -208,26 +208,65 @@
 
 ### មគ្គុទេសក៍ចាប់ផ្តើមរហ័ស
 
-យើងសូមណែនាំឲ្យចាប់ផ្តើមជាមួយម៉ូឌែលដែលផ្ទុកដោយ GitHub ដើម្បីទទួលបានបទពិសោធន៍ដ៏រលូន៖
+Microsoft Foundry Models គឺជាវិធីប្រើម៉ូដែលលើ cloud ដែលណែនាំសម្រាប់មគ្គុទ្ទេសក៍នេះ។ GitHub Models ត្រូវបានបញ្ឈប់នៅថ្ងៃទី 30 ខែកក្កដា ឆ្នាំ 2026 ដូច្នេះ playground, catalog និង inference API របស់វាលែងមានទៀតហើយ។ សូមប្រើ Foundry project endpoint និង API key ឬការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ Microsoft Entra ជំនួសវិញ។
 
-1. **ដំឡើង**៖ អនុវត្តតាម មគ្គុទេសក៍ដំឡើង [installation guide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) ដើម្បីកំណត់មិគ្ខៃ AI សម្រាប់ឧបករណ៍របស់អ្នក
-2. **ស្វែងរកម៉ូឌែល**៖ ពីមើលពង្រីកចំណាត់ថ្នាក់ជ្រើសរើស **CATALOG > Models** ដើម្បីស្វែងរកម៉ូឌែលដែលមាន
-3. **ម៉ូឌែល GitHub**៖ ចាប់ផ្តើមជាមួយម៉ូឌែលដែលផ្ទុកនៅ GitHub សម្រាប់ការចូលរួមល្អបំផុត
-4. **សាកល្បងនៅក្នុង Playground**៖ ពីកាតម៉ូឌែលណាមួយ ជ្រើស **Try in Playground** ដើម្បីចាប់ផ្តើមសាកល្បងសមត្ថភាពម៉ូឌែល
+1. **ការដំឡើង**: សូមអនុវត្តតាម [មគ្គុទ្ទេសក៍ដំឡើង](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) ដើម្បីដំឡើង AI Toolkit សម្រាប់ឧបករណ៍របស់អ្នក
+2. **ការស្វែងរកម៉ូដែល**: ពីទិដ្ឋភាពមែកធាងផ្នែកបន្ថែម សូមជ្រើសរើស **កាតាឡុក > ម៉ូដែល** ដើម្បីស្វែងរកម៉ូដែលដែលមាន
+3. **ភ្ជាប់ទៅ Foundry**: នៅក្នុងទិដ្ឋភាព Chat សូមជ្រើសរើស **គ្រប់គ្រងម៉ូដែលភាសា**, ជ្រើសរើស **បន្ថែមម៉ូដែល** > **Azure**, ហើយបញ្ចូលចំណុចបញ្ចប់គម្រោង Foundry និងសោ API ដូចដែលបានពិពណ៌នានៅក្នុងមគ្គុទ្ទេសក៍ផ្លាស់ប្តូរ។
+4. **ការសាកល្បងក្នុង Playground**: ពីកាតម៉ូដែលណាមួយ សូមជ្រើសរើស **សាកល្បងក្នុង Playground** ដើម្បីចាប់ផ្ដើមសាកល្បងសមត្ថភាពរបស់ម៉ូដែល
+
+ចំណុចបញ្ចប់គម្រោង Foundry និងចំណុចបញ្ចប់ធនធានដែលឆបគ្នាជាមួយ OpenAI គឺជាអាសយដ្ឋាន URL ផ្សេងគ្នា។ ចំណុចបញ្ចប់គម្រោងមានទម្រង់ជា `https://<resource>.services.ai.azure.com/api/projects/<project>` ហើយត្រូវបានប្រើជាមួយ SDK គម្រោង Foundry។ ផ្ទុយទៅវិញ SDK OpenAI ភ្ជាប់ទៅ `https://<resource>.openai.azure.com/openai/v1/`.
+
+ឧទាហរណ៍ SDK គម្រោង Foundry អាចប្រើការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ Microsoft Entra បាន៖
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+សម្រាប់កម្មវិធីដែលប្រើ OpenAI SDK ដោយផ្ទាល់ សូមកំណត់ `model` ឱ្យទៅជាឈ្មោះ deployment។ កំណត់ `AZURE_INFERENCE_CREDENTIAL` ឱ្យទៅជា Foundry API key ឬប្រើ token provider របស់ Microsoft Entra ជំនួសវិញ។
+
+**គោលការណ៍ពិនិត្យការដាក់ឱ្យប្រើប្រាស់:** ការពិនិត្យនេះតម្រូវឱ្យមានរយៈពេលដំណើរការបន្តយ៉ាងតិចប្រាំបីខែ គិតចាប់ពីថ្ងៃទី 12 ខែធ្នូ ឆ្នាំ 2026។ ដាក់ឱ្យប្រើប្រាស់តែម៉ូដែល Microsoft Foundry ដែលមានស្ថានភាព GA ពិតប្រាកដប៉ុណ្ណោះ/កំណែ/ការផ្តល់ជូន/តំបន់ នៅពេលភស្តុតាងផ្លូវការអំពីវដ្តជីវិតបង្ហាញថា វានឹងមិនត្រូវបានប្រកាសថានឹងលែងគាំទ្រមុនថ្ងៃទី 12 ខែសីហា ឆ្នាំ 2027។ ពិនិត្យមើល [កាលវិភាគចូលនិវត្តន៍ម៉ូដែល Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) និង [ភាពអាចប្រើបានក្នុងតំបន់](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)។ កាលបរិច្ឆេទចូលនិវត្តន៍ដែលនៅក្រោយថ្ងៃកំណត់ មិនបញ្ជាក់ថាកាលបរិច្ឆេទនៃការប្រកាសថានឹងលែងគាំទ្រគឺនៅពេលក្រោយទេ។ ប្រសិនបើប្រភពនានាមិនបញ្ជាក់អំពីរយៈពេលដំណើរការបន្តដែលត្រូវការ សូមទុកការដាក់ឱ្យប្រើប្រាស់ជាកន្លែងដាក់បណ្ដោះអាសន្ន ហើយកុំអះអាងថាអនុលោមតាមតម្រូវការ។
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+វារក្សាលំហូរការងាររបស់ OpenAI SDK ដែលធ្លាប់ស្គាល់៖ endpoint ធនធានកំណត់អត្តសញ្ញាណធនធាន Foundry, អថេរបរិស្ថានផ្ដល់សោ, ហើយ `model` កំណត់ឈ្មោះការដាក់ពង្រាយ។ សម្រាប់ព័ត៌មានលម្អិតអំពីការផ្លាស់ប្តូរ សូមមើល [ផ្លាស់ប្តូរពី GitHub Models ទៅ Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [ចាប់ផ្ដើមប្រើ Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), និង [ផ្លាស់ប្តូរទៅ OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### ជំហានដល់ជំហានសម្រាប់អភិវឌ្ឍ Edge AI
 
 #### ជំហាន ១៖ ស្វែងរក និងជ្រើសរើសម៉ូឌែល  
-1. បើកមើលមិគ្ខៃ AI នៅក្នុង Activity Bar របស់ VS Code  
-2. រុករកបញ្ជីម៉ូឌែលសម្រាប់ម៉ូឌែលដែលសាកសមសម្រាប់ដាក់បញ្ចូល edge  
-3. ផ្ទុកតាមអ្នកផ្គត់ផ្គង់ (GitHub, ONNX, Ollama) ដោយផ្អែកលើតម្រូវការរបស់អ្នក  
-4. ប្រើ **Try in Playground** ដើម្បីសាកល្បងសមត្ថភាពម៉ូឌែលភ្លាមៗ  
+1. បើកទិដ្ឋភាព AI Toolkit នៅក្នុងរបារសកម្មភាពរបស់ VS Code
+2. រកមើលកាតាឡុកម៉ូដែល ដើម្បីស្វែងរកម៉ូដែលដែលសមស្របសម្រាប់ការដាក់ឱ្យប្រើនៅលើ edge
+3. ត្រងតាមអ្នកផ្តល់សេវា (Microsoft Foundry Models, ONNX, Ollama) ដោយផ្អែកលើតម្រូវការរបស់អ្នកសម្រាប់ edge
+4. ប្រើ **សាកល្បងក្នុង Playground** ដើម្បីសាកល្បងសមត្ថភាពរបស់ម៉ូដែលភ្លាមៗ
 
 #### ជំហាន ២៖ អភិវឌ្ឍភាគីផ្សេង  
 1. ប្រើ **Prompt (Agent) Builder** ដើម្បីបង្កើតភាគីផ្សេង AI អុបទីម៉ាយសម្រាប់ edge  
 2. បង្កើតបញ្ញាក់ដើមដោយការពិពណ៌នាភាសាធម្មជាតិ  
 3. កែប្រែ និងបង្កើនបញ្ញាក់ ដោយផ្អែកលើការឆ្លើយតបម៉ូឌែល  
 4. បញ្ចូលឧបករណ៍ MCP ដើម្បីពង្រីកសមត្ថភាពភាគីផ្សេង
+
 #### ជំហានទី 3៖ ការប្រឡងនិងវាយតម្លៃ  
 1. ប្រើ **ការរត់បង្គូល** ដើម្បីតេស្តបច្ចោមបាច់ច្រើនលើម៉ូដែលដែលបានជ្រើស  
 2. រត់ភ្នាក់ងារជាមួយករណីតេស្តដើម្បីផ្ទៀងផ្ទាត់មុខងារ  
@@ -257,10 +296,11 @@
 ឯកសារ៖ មគ្គុទេសក៍និងមេរៀនដើម្បីជួយអ្នកប្រើប្រាស់យល់ពីមុខងារនៃ AI Toolkit និងរបៀបប្រើ។  
 លក្ខខណ្ឌមុន  
 
-- Visual Studio Code  
-- AI Toolkit សម្រាប់ Visual Studio Code  
-- សញ្ញាអ្នកចូលប្រើប្រាស់ GitHub ផ្ទាល់ខ្លួន (PAT) ដែលមានការត្រួតពិនិត្យលម្អិត  
-- Foundry Local  
+- Visual Studio Code
+- AI Toolkit សម្រាប់ Visual Studio Code
+- ចំណុចបញ្ចប់គម្រោង Microsoft Foundry
+- សោ API របស់ Foundry ឬការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ Microsoft Entra
+- Foundry Local
 
 ## ពិនិត្យនិងអនុវត្តល្អបំផុតសម្រាប់ការអភិវឌ្ឍ Edge AI  
 
@@ -275,7 +315,7 @@
 - **Pruning**៖ ដកបំបាត់ប៉ារ៉ាម៉ែត្រម៉ូដែលមិនចាំបាច់ដើម្បីកាត់បន្ថយតម្រូវការគណនា  
 - **Knowledge Distillation**៖ បង្កើតម៉ូដែលតូចៗដែលថែមទាំងរក្សាប្រសិទ្ធភាពនៃម៉ូដែលធំៗ  
 - **Hardware Acceleration**៖ ប្រើ NPUs, GPUs ឬកម្មវិធីបំពាក់ពិសេសពេលដែលមាន  
- 
+
 ### ស្ទ្រីមការអភិវឌ្ឍ  
 - **ការតេស្តប្រេកង់**៖ តេស្តជាញឹកញាប់នៅក្នុងលក្ខខណ្ឌដូច Edge ពេលអភិវឌ្ឍ  
 - **ការត្រួតពិនិត្យសមត្ថភាព**៖ ត្រួតពិនិត្យការប្រើធនធាននិងល្បឿនប្រើសន្មត់ជាប់ជាបន្ត  
@@ -357,10 +397,15 @@
 ## ធនធាននិងជំហានបន្ទាប់  
 
 ### ឯកសារផ្លូវការ  
-- [ឯកសារអភិវឌ្ឍ AI Toolkit](https://aka.ms/AIToolkit/doc)  
-- [មគ្គុទេសក៍តំឡើងនិងកំណត់](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [ឯកសារកម្មវិធី VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)  
-- [ឯកសារម៉ូដែល Context Protocol (MCP)](https://modelcontextprotocol.io/)  
+- [ឯកសារណែនាំសម្រាប់អ្នកអភិវឌ្ឍ AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [មគ្គុទ្ទេសក៍ដំឡើង និងរៀបចំ](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [ឯកសារណែនាំកម្មវិធីឆ្លាតវៃ VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [ផ្ទេរពី GitHub Models ទៅ Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [ចំណុចបញ្ចប់របស់ Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [កាលវិភាគបញ្ឈប់ការប្រើប្រាស់ម៉ូដែល Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [ផ្ទេរពី Azure AI Inference SDK ទៅ OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [ចាប់ផ្តើមប្រើ Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [ពិធីការបរិបទម៉ូដែល (MCP) ឯកសារណែនាំ](https://modelcontextprotocol.io/)
 
 ### សហគមន៍និងការគាំទ្រ  
 - [គណនី GitHub នៃ AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)  
@@ -388,7 +433,7 @@
 
 ## សេចក្ដីសន្និដ្ឋាន  
 
-AI Toolkit សម្រាប់ Visual Studio Code ជាវេទិកាទូលំទូលាយសម្រាប់ការអភិវឌ្ឍ AI រយៈពេលទាន់សម័យ ផ្តល់សមត្ថភាពអភិវឌ្ឍភ្នាក់ងារដែលមានប្រយោជន៍ពិសេសសម្រាប់កម្មវិធី Edge AI។ ជាមួយសៀវភៅម៉ូដែលធំរបស់វាដែលគាំទ្រអ្នកផ្គត់ផ្គង់ដូចជា Anthropic, OpenAI, GitHub, និង Google ផ្តល់ជាមួយសមត្ថភាពបង្កើតនៅក្នុងក្នុងប្រព័ន្ធ ONNX និង Ollama វាផ្តល់សេវាកម្មបត់បែនដែលចាំបាច់សម្រាប់ស្ថានភាពដាក់បញ្ចាំង Edge ផ្សេងៗ។  
+AI Toolkit for Visual Studio Code គឺជាវេទិកាដ៏ទូលំទូលាយសម្រាប់ការអភិវឌ្ឍ AI ទំនើប ដែលផ្តល់នូវសមត្ថភាពអភិវឌ្ឍភ្នាក់ងារបានយ៉ាងរលូន ដែលមានតម្លៃជាពិសេសសម្រាប់កម្មវិធី Edge AI។ ដោយមានកាតាឡុកម៉ូដែលដែលគាំទ្រអ្នកផ្តល់សេវាដូចជា Microsoft Foundry Models, Anthropic, OpenAI និង Google ព្រមទាំងការដំណើរការក្នុងមូលដ្ឋានតាមរយៈ ONNX និង Ollama នោះឧបករណ៍នេះផ្តល់នូវភាពបត់បែនដែលត្រូវការសម្រាប់សេណារីយ៉ូនៃការដាក់ឱ្យប្រើប្រាស់នៅគែមបណ្តាញជាច្រើនប្រភេទ។
 
 កម្លាំងរបស់ ToolKit រួមមាន៖ ពីការស្វែងរកម៉ូដែលនិងការប្រមាញ់សាកល្បងនៅក្នុង Playground ទៅការអភិវឌ្ឍភ្នាក់ងារដែលស្មុគស្មាញជាមួយ Prompt Builder, សមត្ថភាពវាយតម្លៃពេញលេញ និងការតភ្ជាប់ឧបករណ៍ MCP ដោយរលូន។ សម្រាប់អ្នកអភិវឌ្ឍ Edge AI វានាំមកនូវការបង្កើតសំណុំគំរូនិងការតេស្តភ្នាក់ងារយ៉ាងលឿន មុនការដាក់បញ្ចាំង Edge ជាមួយសមត្ថភាពបង្វែរយ៉ាងរហ័សនិងការបង្កើនប្រសិទ្ធភាពសម្រាប់បរិយាកាសមានកំណត់ធនធាន។  
 
@@ -408,6 +453,6 @@ AI Toolkit សម្រាប់ Visual Studio Code ជាវេទិកាទ�
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការផ្តល់អត្ថាធិប្បាយ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងព្យាយាមផ្តល់នូវភាពត្រឹមត្រូវ ក្តីសូមជម្រាបឱ្យដឹងថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬខុសឆ្គង។ ឯកសារដើមនៅក្នុងភាសាតិចតែបច្ចុប្បន្នគួរត្រូវបានទុកជាអ្នកប្រើប្រាស់ទិន្នន័យដើម។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែមនុស្សវិជ្ជាជីវៈត្រូវបានណែនាំ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

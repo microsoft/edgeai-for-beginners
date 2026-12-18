@@ -14,20 +14,19 @@
 
 ## 前置条件
 
-- 已完成第一至第三节课程
-- 已安装`chainlit`（已包含在Module08的`requirements.txt`中）
-- 支持WebGPU的浏览器（Windows 11上的最新Edge/Chrome）
-- Foundry Local已运行（`foundry service status`）
+- 已完成第 1–3 节
+- `chainlit` 已安装 (已包含在 `requirements.txt` 适用于 Module08)
+- 支持 WebGPU 的浏览器 (Edge / Windows 11 上的最新版 Chrome)
+- Foundry Local 正在运行 (`foundry server status`)
 
 ### 跨平台注意事项
 
 Windows仍是主要目标环境。对于等待原生二进制文件的macOS开发者：
-1. 在Windows 11虚拟机（Parallels / UTM）或远程Windows工作站中运行Foundry Local。
-2. 暴露服务（默认端口5273），并在macOS上设置：
+1. 在 Windows 11 虚拟机中运行 Foundry Local (Parallels / UTM) 或者远程 Windows 工作站。
+2. 仅在受信任的网络上公开该服务，并使用 `foundry server status`，然后在 macOS 上设置终结点：
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 3. 使用与之前课程相同的Python虚拟环境步骤。
 
 Chainlit安装（适用于两个平台）：
@@ -35,22 +34,21 @@ Chainlit安装（适用于两个平台）：
 pip install chainlit
 ```
 
-
 ## 演示流程（30分钟）
 
 ### 1. 比较Phi（SLM）与GPT-OSS-20B（LLM）（6分钟）
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 跟踪：响应深度、事实准确性、风格丰富性、延迟。
@@ -81,10 +79,10 @@ foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -110,6 +108,7 @@ foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -118,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -129,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -145,7 +160,6 @@ async def main(message: cl.Message):
 ```powershell
 chainlit run samples/04-cutting-edge/chainlit_app.py -w
 ```
-
 
 ### 5. 入门项目：调整`04-webgpu-inference`（6分钟）
 
@@ -177,7 +191,6 @@ foundry model list
 #   python -m session03.benchmark_oss_models
 ```
 
-
 ## 故障排除
 
 | 症状 | 原因 | 解决措施 |
@@ -206,11 +219,9 @@ foundry model list
 | `webgpu_demo.html` | 未来设备端浏览器推理预览 | 展示低延迟本地往返及用户体验叙述 | 仅实时用户提示 |
 
 ### 场景叙述
-
 产品团队需要一个高管简报生成器。轻量化SLM（phi-4-mini）起草摘要；较大的LLM（gpt-oss-20b）可能仅用于优化高优先级报告。课程脚本捕获经验性延迟和令牌指标以证明混合设计的合理性，同时Chainlit演示展示了如何通过检索保持小型模型答案的准确性。WebGPU概念页面为浏览器加速成熟时的完全客户端处理提供了愿景路径。
 
 ### 最小RAG上下文（Chainlit）
-
 ```python
 DOCS = [
   "Foundry Local enables local model execution with OpenAI-compatible APIs.",
@@ -219,9 +230,7 @@ DOCS = [
 ]
 ```
 
-
 ### 混合起草→优化流程（伪代码）
-
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":prompt}], max_tokens=280)
 if len(draft) < 600:  # heuristic: escalate only for longer briefs or flagged topics
@@ -254,7 +263,6 @@ draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":task}], ma
 refine, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Improve clarity but keep facts:\n{draft}"}], max_tokens=220, temperature=0.3)
 ```
 
-
 #### 延迟分解示意图
 
 ```python
@@ -271,6 +279,6 @@ print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读负责。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

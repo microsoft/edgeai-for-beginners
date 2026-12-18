@@ -1,174 +1,180 @@
-# Kapitel 04: Modellformatkonvertierung und Quantisierung - Kapitelübersicht
+# Kapitel 04: Konvertierung und Quantisierung von Modellformaten – Kapitelübersicht
 
-Die Entwicklung von EdgeAI hat die Modellformatkonvertierung und Quantisierung zu unverzichtbaren Technologien gemacht, um anspruchsvolle maschinelle Lernfähigkeiten auf ressourcenbeschränkten Geräten bereitzustellen. Dieses umfassende Kapitel bietet eine vollständige Anleitung zum Verständnis, zur Implementierung und Optimierung von Modellen für Edge-Deployment-Szenarien.
+Das Aufkommen von EdgeAI hat die Konvertierung von Modellformaten und die Quantisierung zu unverzichtbaren Technologien für die Bereitstellung anspruchsvoller Machine-Learning-Funktionen auf Geräten mit begrenzten Ressourcen gemacht. Dieses umfassende Kapitel bietet eine vollständige Anleitung zum Verständnis, zur Implementierung und zur Optimierung von Modellen für Edge-Bereitstellungsszenarien.
 
 ## 📚 Kapitelstruktur und Lernpfad
 
-Dieses Kapitel ist in sieben aufeinander aufbauende Abschnitte gegliedert, die zusammen ein umfassendes Verständnis der Modelloptimierung für Edge-Computing schaffen:
+Dieses Kapitel ist in sieben aufeinander aufbauende Abschnitte gegliedert, die gemeinsam ein umfassendes Verständnis der Modelloptimierung für Edge Computing vermitteln:
 
 ---
 
-## [Abschnitt 1: Grundlagen der Modellformatkonvertierung und Quantisierung](./01.Introduce.md)
+## [Abschnitt 1: Grundlagen der Konvertierung und Quantisierung von Modellformaten](./01.Introduce.md)
 
-### 🎯 Überblick
-Dieser grundlegende Abschnitt legt das theoretische Fundament für die Modelloptimierung in Edge-Computing-Umgebungen und behandelt Quantisierungsgrenzen von 1-Bit bis 8-Bit Präzisionsstufen sowie wichtige Strategien zur Formatkonvertierung.
+### 🎯 Übersicht
+Dieser grundlegende Abschnitt vermittelt den theoretischen Rahmen für die Modelloptimierung in Edge-Computing-Umgebungen und behandelt Quantisierungsbereiche von 1-Bit- bis 8-Bit-Präzision sowie wichtige Strategien zur Formatkonvertierung.
 
-**Wichtige Themen:**
-- Präzisionsklassifizierungsrahmen (ultra-niedrig, niedrig, mittlere Präzision)
-- Vorteile und Anwendungsfälle von GGUF- und ONNX-Formaten
-- Vorteile der Quantisierung für Betriebseffizienz und Flexibilität bei der Bereitstellung
-- Leistungsbenchmarks und Vergleich des Speicherbedarfs
+**Zentrale Themen:**
+- Klassifizierungsrahmen für Präzision (extrem niedrige, niedrige und mittlere Präzision)
+- Vorteile und Anwendungsfälle der Formate GGUF und ONNX
+- Vorteile der Quantisierung für betriebliche Effizienz und flexible Bereitstellung
+- Leistungsbenchmarks und Vergleiche des Speicherbedarfs
 
-**Lernziele:**
-- Verständnis der Quantisierungsgrenzen und Klassifikationen
-- Identifikation geeigneter Formatkonvertierungstechniken
-- Erlernen fortgeschrittener Optimierungsstrategien für Edge-Deployment
+**Lernergebnisse:**
+- Quantisierungsbereiche und Klassifizierungen verstehen
+- Geeignete Techniken zur Formatkonvertierung identifizieren
+- Fortgeschrittene Optimierungsstrategien für die Edge-Bereitstellung kennenlernen
 
 ---
 
-## [Abschnitt 2: Llama.cpp Implementierungsanleitung](./02.Llamacpp.md)
+## [Abschnitt 2: Implementierungsleitfaden für Llama.cpp](./02.Llamacpp.md)
 
-### 🎯 Überblick
-Ein umfassendes Tutorial zur Implementierung von Llama.cpp, einem leistungsstarken C++-Framework, das effiziente Inferenz von großen Sprachmodellen mit minimalem Setup auf verschiedenen Hardwarekonfigurationen ermöglicht.
+### 🎯 Übersicht
+Ein umfassendes Tutorial zur Implementierung von Llama.cpp, einem leistungsstarken C++-Framework, das eine effiziente Inferenz mit großen Sprachmodellen bei minimalem Einrichtungsaufwand und auf unterschiedlichen Hardwarekonfigurationen ermöglicht.
 
-**Wichtige Themen:**
+**Zentrale Themen:**
 - Installation auf Windows-, macOS- und Linux-Plattformen
-- GGUF-Formatkonvertierung und verschiedene Quantisierungsstufen (Q2_K bis Q8_0)
+- Konvertierung ins GGUF-Format und verschiedene Quantisierungsstufen (Q2_K bis Q8_0)
 - Hardwarebeschleunigung mit CUDA, Metal, OpenCL und Vulkan
-- Python-Integration und Strategien für die Produktionsbereitstellung
+- Python-Integration und Strategien für den Produktiveinsatz
 
-**Lernziele:**
-- Beherrschung der plattformübergreifenden Installation und des Build-Prozesses aus dem Quellcode
-- Implementierung von Modellquantisierungs- und Optimierungstechniken
-- Bereitstellung von Modellen im Servermodus mit REST-API-Integration
-
----
-
-## [Abschnitt 3: Microsoft Olive Optimierungssuite](./03.MicrosoftOlive.md)
-
-### 🎯 Überblick
-Erkundung von Microsoft Olive, einem hardwarebewussten Modelloptimierungstoolkit mit über 40 integrierten Optimierungskomponenten, das für die unternehmensgerechte Bereitstellung von Modellen auf verschiedenen Hardwareplattformen entwickelt wurde.
-
-**Wichtige Themen:**
-- Auto-Optimierungsfunktionen mit dynamischer und statischer Quantisierung
-- Hardwarebewusste Intelligenz für CPU-, GPU- und NPU-Bereitstellung
-- Unterstützung beliebter Modelle (Llama, Phi, Qwen, Gemma) direkt einsatzbereit
-- Unternehmensintegration mit Azure ML und Produktionsworkflows
-
-**Lernziele:**
-- Nutzung automatisierter Optimierung für verschiedene Modellarchitekturen
-- Implementierung plattformübergreifender Bereitstellungsstrategien
-- Aufbau unternehmensgerechter Optimierungspipelines
+**Lernergebnisse:**
+- Plattformübergreifende Installation und Kompilierung aus dem Quellcode beherrschen
+- Modellquantisierungs- und Optimierungstechniken implementieren
+- Modelle im Servermodus mit REST-API-Integration bereitstellen
 
 ---
 
-## [Abschnitt 4: OpenVINO Toolkit Optimierungssuite](./04.openvino.md)
+## [Abschnitt 3: Microsoft Olive Optimization Suite](./03.MicrosoftOlive.md)
 
-### 🎯 Überblick
-Umfassende Erkundung des OpenVINO-Toolkits von Intel, einer Open-Source-Plattform für die Bereitstellung leistungsstarker KI-Lösungen in Cloud-, On-Premises- und Edge-Umgebungen mit fortschrittlichen Funktionen des Neural Network Compression Framework (NNCF).
+### 🎯 Übersicht
+Ein Einblick in Microsoft Olive, ein hardwarebewusstes Toolkit zur Modelloptimierung mit mehr als 40 integrierten Optimierungskomponenten, das für die Bereitstellung von Modellen auf Unternehmensniveau auf unterschiedlichen Hardwareplattformen entwickelt wurde.
 
-**Wichtige Themen:**
+**Zentrale Themen:**
+- Automatische Optimierungsfunktionen mit dynamischer und statischer Quantisierung
+- Hardwarebewusste Intelligenz für die Bereitstellung auf CPU, GPU und NPU
+- Unterstützung beliebter Modelle (Llama, Phi, Qwen, Gemma) sofort einsatzbereit
+- Unternehmensintegration mit Azure ML und Produktionsabläufen
+
+**Lernergebnisse:**
+- Automatisierte Optimierung für verschiedene Modellarchitekturen nutzen
+- Plattformübergreifende Bereitstellungsstrategien implementieren
+- Optimierungspipelines für den Unternehmenseinsatz einrichten
+
+---
+
+## [Abschnitt 4: OpenVINO Toolkit Optimization Suite](./04.openvino.md)
+
+### 🎯 Übersicht
+Umfassende Betrachtung des OpenVINO-Toolkits von Intel, einer Open-Source-Plattform zur Bereitstellung leistungsfähiger KI-Lösungen in Cloud-, lokalen und Edge-Umgebungen, mit den erweiterten Funktionen des Neural Network Compression Framework (NNCF) .
+
+**Zentrale Themen:**
 - Plattformübergreifende Bereitstellung mit Hardwarebeschleunigung (CPU, GPU, VPU, KI-Beschleuniger)
-- Neural Network Compression Framework (NNCF) für fortschrittliche Quantisierung und Pruning
-- OpenVINO GenAI für die Optimierung und Bereitstellung großer Sprachmodelle
-- Unternehmensgerechte Modellserver-Funktionen und skalierbare Bereitstellungsstrategien
+- Neural Network Compression Framework (NNCF) für fortgeschrittene Quantisierung und Pruning
+- OpenVINO GenAI zur Optimierung und Bereitstellung großer Sprachmodelle
+- Modellserverfunktionen auf Unternehmensniveau und skalierbare Bereitstellungsstrategien
 
-**Lernziele:**
-- Beherrschung der OpenVINO-Modellkonvertierungs- und Optimierungsworkflows
-- Implementierung fortschrittlicher Quantisierungstechniken mit NNCF
-- Bereitstellung optimierter Modelle auf verschiedenen Hardwareplattformen mit Model Server
+**Lernergebnisse:**
+- Workflows zur OpenVINO-Modellkonvertierung und -optimierung beherrschen
+- Fortgeschrittene Quantisierungstechniken mit NNCF implementieren
+- Optimierte Modelle mit Model Server auf unterschiedlichen Hardwareplattformen bereitstellen
 
 ---
 
-## [Abschnitt 5: Apple MLX Framework im Detail](./05.AppleMLX.md)
+## [Abschnitt 5: Detaillierter Einblick in das Apple-MLX-Framework](./05.AppleMLX.md)
 
-### 🎯 Überblick
-Umfassende Abdeckung von Apple MLX, einem revolutionären Framework, das speziell für effizientes maschinelles Lernen auf Apple Silicon entwickelt wurde, mit Schwerpunkt auf Fähigkeiten großer Sprachmodelle und lokaler Bereitstellung.
+### 🎯 Übersicht
+Umfassende Behandlung von Apple MLX, einem revolutionären Framework, das speziell für effizientes maschinelles Lernen auf Apple Silicon entwickelt wurde, mit Schwerpunkt auf Funktionen für große Sprachmodelle und lokaler Bereitstellung.
 
-**Wichtige Themen:**
+**Zentrale Themen:**
 - Vorteile der einheitlichen Speicherarchitektur und Metal Performance Shaders
-- Unterstützung für LLaMA, Mistral, Phi-3, Qwen und Code Llama Modelle
-- LoRA-Feinabstimmung für effiziente Modellanpassung
-- Integration von Hugging Face und Quantisierungsunterstützung (4-Bit und 8-Bit)
+- Unterstützung für die Modelle LLaMA, Mistral, Phi-3, Qwen und Code Llama
+- LoRA-Fine-Tuning zur effizienten Modellanpassung
+- Integration mit Hugging Face und Unterstützung der Quantisierung (4-Bit und 8-Bit)
 
-**Lernziele:**
-- Optimierung von Apple Silicon für die Bereitstellung von LLMs
-- Implementierung von Feinabstimmungs- und Modellanpassungstechniken
-- Aufbau von Unternehmens-KI-Anwendungen mit erweiterten Datenschutzfunktionen
+**Lernergebnisse:**
+- Optimierung für Apple Silicon bei der Bereitstellung von LLMs beherrschen
+- Fine-Tuning und Techniken zur Modellanpassung implementieren
+- KI-Anwendungen für Unternehmen mit erweiterten Datenschutzfunktionen entwickeln
 
 ---
 
-## [Abschnitt 6: Synthese des Edge-AI-Entwicklungsworkflows](./06.workflow-synthesis.md)
+## [Abschnitt 6: Zusammenführung von Edge-KI-Entwicklungsworkflows](./06.workflow-synthesis.md)
 
-### 🎯 Überblick
-Umfassende Synthese aller Optimierungsframeworks in einheitliche Workflows, Entscheidungsbäume und Best Practices für produktionsreife Edge-AI-Bereitstellung auf verschiedenen Plattformen und Anwendungsfällen, einschließlich mobiler Geräte, Desktop und Cloud-Umgebungen.
+### 🎯 Übersicht
+Umfassende Zusammenführung aller Optimierungsframeworks in einheitliche Workflows, Entscheidungsmatrizen und Best Practices für den produktionsreifen Einsatz von Edge-KI auf unterschiedlichen Plattformen und für verschiedene Anwendungsfälle, einschließlich Mobilgeräten, Desktop- und Cloud-Umgebungen.
 
-**Wichtige Themen:**
-- Einheitliche Workflow-Architektur, die mehrere Optimierungsframeworks integriert
+**Zentrale Themen:**
+- Einheitliche Workflow-Architektur zur Integration mehrerer Optimierungsframeworks
 - Entscheidungsbäume zur Auswahl von Frameworks und Analyse von Leistungskompromissen
-- Validierung der Produktionsbereitschaft und umfassende Bereitstellungsstrategien
-- Zukunftssichere Strategien für aufkommende Hardware und Modellarchitekturen
+- Validierung der Produktionsreife und umfassende Bereitstellungsstrategien
+- Strategien zur Zukunftssicherheit für neue Hardware und Modellarchitekturen
 
-**Lernziele:**
-- Systematische Auswahl von Frameworks basierend auf Anforderungen und Einschränkungen
-- Implementierung produktionsreifer Edge-AI-Pipelines mit umfassendem Monitoring
-- Gestaltung anpassungsfähiger Workflows, die sich mit neuen Technologien und Anforderungen weiterentwickeln
+**Lernergebnisse:**
+- Systematische Auswahl von Frameworks anhand von Anforderungen und Einschränkungen beherrschen
+- Produktionsreife Edge-KI-Pipelines mit umfassender Überwachung implementieren
+- Anpassungsfähige Workflows entwerfen, die sich mit neuen Technologien und Anforderungen weiterentwickeln
 
 ---
 
-## [Abschnitt 7: Qualcomm QNN Optimierungssuite](./07.QualcommQNN.md)
+## [Abschnitt 7: Qualcomm QNN Optimization Suite](./07.QualcommQNN.md)
 
-### 🎯 Überblick
-Umfassende Erkundung von Qualcomm QNN (Qualcomm Neural Network), einem einheitlichen KI-Inferenz-Framework, das darauf ausgelegt ist, die heterogene Computerarchitektur von Qualcomm, einschließlich Hexagon NPU, Adreno GPU und Kryo CPU, für maximale Leistung und Energieeffizienz auf mobilen und Edge-Geräten zu nutzen.
+### 🎯 Übersicht
+Umfassende Betrachtung von Qualcomm QNN (Qualcomm Neural Network), einem einheitlichen KI-Inferenzframework, das Qualcomms heterogene Rechenarchitektur einschließlich Hexagon NPU, Adreno GPU und Kryo CPU nutzt, um auf Mobil- und Edge-Geräten maximale Leistung und Energieeffizienz zu erzielen.
 
-**Wichtige Themen:**
+**Zentrale Themen:**
 - Heterogenes Computing mit einheitlichem Zugriff auf NPU, GPU und CPU
 - Hardwarebewusste Optimierung für Snapdragon-Plattformen mit intelligenter Arbeitslastverteilung
-- Fortgeschrittene Quantisierungstechniken (INT8, INT16, gemischte Präzision) für mobile Bereitstellung
-- Energieeffiziente Inferenz optimiert für batteriebetriebene Geräte und Echtzeitanwendungen
+- Fortgeschrittene Quantisierungstechniken (INT8, INT16, gemischte Präzision) für die Bereitstellung auf Mobilgeräten
+- Energieeffiziente Inferenz, optimiert für akkubetriebene Geräte und Echtzeitanwendungen
 
-**Lernziele:**
-- Beherrschung der Qualcomm-Hardwarebeschleunigung für mobile KI-Bereitstellung
-- Implementierung energieeffizienter Optimierungsstrategien für Edge-Computing
-- Bereitstellung produktionsreifer Modelle im Qualcomm-Ökosystem mit optimaler Leistung
+**Lernergebnisse:**
+- Hardwarebeschleunigung von Qualcomm für die Bereitstellung mobiler KI beherrschen
+- Energieeffiziente Optimierungsstrategien für Edge Computing implementieren
+- Produktionsreife Modelle mit optimaler Leistung im Qualcomm-Ökosystem bereitstellen
 
 ---
 
-## 🎯 Lernziele des Kapitels
+## 🎯 Lernergebnisse des Kapitels
 
-Nach Abschluss dieses umfassenden Kapitels werden die Leser folgende Fähigkeiten erreichen:
+Nach Abschluss dieses umfassenden Kapitels werden die Leser Folgendes erreicht haben:
 
 ### **Technische Kompetenz**
-- Tiefes Verständnis der Quantisierungsgrenzen und praktischen Anwendungen
+- Fundiertes Verständnis der Quantisierungsbereiche und ihrer praktischen Anwendungen
 - Praktische Erfahrung mit mehreren Optimierungsframeworks
-- Fähigkeiten zur Produktionsbereitstellung für Edge-Computing-Umgebungen
+- Kompetenzen für die Bereitstellung in Edge-Computing-Umgebungen
 
 ### **Strategisches Verständnis**
-- Fähigkeiten zur Auswahl hardwarebewusster Optimierungen
-- Fundierte Entscheidungsfindung bei Leistungskompromissen
-- Unternehmensgerechte Bereitstellungs- und Überwachungsstrategien
+- Fähigkeit zur Auswahl hardwarebewusster Optimierungen
+- Fundierte Entscheidungen zu Leistungskompromissen treffen
+- Bereitstellungs- und Überwachungsstrategien für Unternehmen
 
 ### **Leistungsbenchmarks**
 
-| Framework | Quantisierung | Speicherverbrauch | Geschwindigkeitsverbesserung | Anwendungsfall |
-|-----------|---------------|-------------------|------------------------------|----------------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Plattformübergreifende Bereitstellung |
-| Olive | INT4 | 60-75% Reduktion | 2-6x | Unternehmensworkflows |
-| OpenVINO | INT8/INT4 | 50-75% Reduktion | 2-5x | Intel-Hardware-Optimierung |
-| QNN | INT8/INT4 | 50-80% Reduktion | 5-15x | Qualcomm Mobile/Edge |
-| MLX | 4-Bit | ~4GB | 2-4x | Apple Silicon Optimierung |
+| Framework | Quantisierung | Speicherverbrauch | Leistungssteigerung | Anwendungsfall |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~4 GB | 2–3x | Plattformübergreifende Bereitstellung |
+| Olive | INT4 | Reduzierung um 60–75 % | 2–6x | Workflows für Unternehmen |
+| OpenVINO | INT8/INT4 | Reduzierung um 50–75 % | 2–5x | Optimierung für Intel-Hardware |
+| QNN | INT8/INT4 | Reduzierung um 50–80 % | 5–15x | Qualcomm-Mobilgeräte/Edge |
+| MLX | 4-Bit | ~4 GB | 2–4x | Optimierung für Apple Silicon |
 
 ## 🚀 Nächste Schritte und fortgeschrittene Anwendungen
 
-Dieses Kapitel bietet eine vollständige Grundlage für:
-- Entwicklung benutzerdefinierter Modelle für spezifische Domänen
-- Forschung in der Edge-AI-Optimierung
-- Entwicklung kommerzieller KI-Anwendungen
-- Großflächige Unternehmensbereitstellungen von Edge-AI
+- [Optionales Labor: Quantisierte Sprachmodelle auf dem NXP FRDM-i.MX95 ausführen](./examples/frdm-imx95/README.md)
+  Führen Sie ein quantisiertes GGUF-Modell mit llama.cpp auf der ARM64-CPU aus und testen Sie einen
+  separaten ONNX-Benchmark mit den CPU- und Neutron-Provider-Einstellungen.
 
-Das Wissen aus diesen sieben Abschnitten bietet ein umfassendes Toolkit, um sich in der sich schnell entwickelnden Landschaft der Edge-AI-Modelloptimierung und -Bereitstellung zurechtzufinden.
+Dieses Kapitel vermittelt eine vollständige Grundlage für:
+- Entwicklung benutzerdefinierter Modelle für bestimmte Fachbereiche
+- Forschung zur Optimierung von Edge-KI
+- Entwicklung kommerzieller KI-Anwendungen
+- Edge-KI-Bereitstellungen in großem Maßstab für Unternehmen
+
+Das Wissen aus diesen sieben Abschnitten bietet ein umfassendes Instrumentarium, um sich in der sich rasch wandelnden Landschaft der Optimierung und Bereitstellung von Edge-KI-Modellen zurechtzufinden.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,454 +1,222 @@
-# Windows 11 Chat Sample - Foundry Local
+# Windows 11 Chat နမူနာ - Foundry Local
 
-Windows 11 အတွက် Microsoft Foundry Local ကိုလှပသော native interface ဖြင့်ပေါင်းစပ်ထားသော chat application တစ်ခု။ Electron ဖြင့်တည်ဆောက်ပြီး Microsoft ရဲ့ Foundry Local ပုံစံများကိုလိုက်နာထားသည်။
+ဤ Electron နမူနာတွင် အသုံးပြုသူ၏ကွန်ပျူတာပေါ်တွင် လုပ်ဆောင်နေသော မော်ဒယ်နှင့် စကားပြောရန်
+သေးငယ်သော desktop chat မျက်နှာပြင် ပါဝင်သည်။ Electron သည် ဝဘ်မျက်နှာပြင်ကို desktop အက်ပ်နှင့် ပေါင်းစပ်ပေးသည်။
+မော်ဒယ်တင်ခြင်း၊ chat တောင်းဆိုမှုများနှင့် မျက်နှာပြင်နှင့် ပင်မအက်ပ်လုပ်ငန်းစဉ်ကြားရှိ ကန့်သတ်ထားသော
+ချိတ်ဆက်မှုတို့ကို လေ့လာရန် ဤနေရာမှ စတင်ပါ။
 
-## အကျဉ်းချုပ်
+ဤနမူနာသည် Foundry Local JavaScript SDK ကို အသုံးပြုသည် **2.5.0**. ၎င်းသည် SDK ၏ ရွေးချယ်အသုံးပြုနိုင်သော
+ဒေသတွင်း HTTP ဝန်ဆောင်မှုကို စတင်ပြီး OpenAI နှင့် ကိုက်ညီသော တောင်းဆိုမှုများကို **ဖြေရှင်းသတ်မှတ်ထားသော မော်ဒယ်
+ID**, ဖြင့် ပေးပို့သည်၊ ကတ်တလောက် အမည်တူကို အသုံးမပြုပါ။ cloud မော်ဒယ်ကို အသုံးမပြုသလို cloud key လည်း မလိုအပ်ပါ။
 
-ဒီနမူနာက Foundry Local ကိုအသုံးပြုပြီး cloud မလိုအပ်တဲ့ privacy-focused AI စကားဝိုင်းများကိုပေးစွမ်းနိုင်သော production-ready chat application တစ်ခုကိုဘယ်လိုဖန်တီးရမလဲဆိုတာကိုပြသထားသည်။
+## ကြိုတင်လိုအပ်ချက်များ
 
-## အင်္ဂါရပ်များ
+အနည်းဆုံး RAM 8 GB နှင့် သိုလှောင်ရန် နေရာလွတ် 10 GB ရှိသော x64 သို့မဟုတ် ARM64 စက်ပစ္စည်းပေါ်တွင် Windows 11 ကို အသုံးပြုပါ။
+ပိုကြီးသော မော်ဒယ်များအတွက် မှတ်ဉာဏ်ပိုလိုအပ်သည်။ မှီခိုမှုများကို ထည့်သွင်းရန်နှင့် မော်ဒယ်တစ်ခုကို ဒေါင်းလုဒ်လုပ်ရန်
+အင်တာနက်လိုအပ်သော်လည်း တုံ့ပြန်မှုများကို ဒေသတွင်းတွင် ထုတ်ပေးသည်။
 
-### 🎨 **Windows 11 Native Design**
-- Fluent Design System ပေါင်းစပ်မှု
-- Mica material အကျိုးသက်ရောက်မှုနှင့် transparency
-- Windows 11 theme ကို native ပုံစံဖြင့်ထောက်ပံ့မှု
-- မည်သည့် screen size မဆို responsive layout
-- Dark/Light mode ကိုအလိုအလျောက်ပြောင်းလဲမှု
+ထည့်သွင်းပါ [Node.js 26 LTS](https://nodejs.org/en/download) နှင့် npm **11.21.3 သို့မဟုတ် ထို့ထက်နောက်ပိုင်း**,
+နှင့် Git ကို ထည့်သွင်းပါ။ အောက်ပါစစ်ဆေးမှုများအတွက် Node.js 26.15.0 နှင့် npm 11.21.3 ကို အသုံးပြုခဲ့သည်။ ပက်ကေ့ချ်
+သည် Node.js 22.12 သို့မဟုတ် ထို့ထက်နောက်ပိုင်းကို ပံ့ပိုးသော်လည်း သက်တမ်းကုန်ဆုံးသွားသော ဗားရှင်းအစား
+ပံ့ပိုးထားဆဲဖြစ်သော LTS ဗားရှင်းကို အသုံးပြုပါ။ Electron သည် ပရောဂျက်၏ မှီခိုမှုဖြစ်သောကြောင့် ကမ္ဘာလုံးဆိုင်ရာ
+Electron ထည့်သွင်းမှု မလိုအပ်ပါ။
 
-### 🤖 **AI Model Integration**
-- Foundry Local service ပေါင်းစပ်မှု
-- မော်ဒယ်များစွာကို hot-swapping ဖြင့်ထောက်ပံ့မှု
-- Real-time streaming အဖြေများ
-- Local နှင့် cloud မော်ဒယ်များကိုပြောင်းလဲနိုင်မှု
-- မော်ဒယ်၏ကျန်းမာရေးနှင့်အခြေအနေကိုစောင့်ကြည့်မှု
+ရွေးချယ်အသုံးပြုနိုင်သော command-line ကတ်တလောက် စစ်ဆေးမှုများအတွက် Foundry Local ကို **2.5.0**
+ဤညွှန်ကြားချက်များအတိုင်း [Foundry Local](https://foundrylocal.ai).
+ထည့်သွင်းပါ။ အက်ပ်သည် ကိုယ်ပိုင် SDK မန်နေဂျာကို အသုံးပြုသည်။ သီးခြား CLI ဆာဗာကို စတင်ခြင်းက
+အက်ပ်၏ endpoint ကို သတ်မှတ်ပေးမည်မဟုတ်ပါ။
 
-### 💬 **Chat Experience**
-- Real-time typing indicators
-- Message history ကိုသိမ်းဆည်းမှု
-- Chat စကားဝိုင်းများကို export လုပ်နိုင်မှု
-- Custom system prompts
-- Conversation branching နှင့်စီမံခန့်ခွဲမှု
+## ပြင်ဆင်သတ်မှတ်ပြီး လုပ်ဆောင်ခြင်း
 
-### ⚡ **Performance Features**
-- Lazy loading နှင့် virtualization
-- ရှည်လျားသောစကားဝိုင်းများအတွက် rendering ကို optimize လုပ်ထားမှု
-- Background model preloading
-- Memory ကိုထိရောက်စွာစီမံခန့်ခွဲမှု
-- Smooth animations နှင့် transitions
+သင် clone လုပ်ထားသော repository ရှိ PowerShell ကိုဖွင့်ပြီး နမူနာ၏ ဖိုလ်ဒါသို့ သွားပါ။
+နောက်ဆက်တွဲ command များကို ဤဖိုလ်ဒါတွင်ပင် လုပ်ဆောင်ပါ၊ သို့မှသာ နမူနာ၏ manifest ကို အသုံးပြုမည်ဖြစ်သည်။
 
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## လိုအပ်ချက်များ
-
-### System Requirements
-- **OS**: Windows 11 (22H2 သို့မဟုတ်နောက်ဆုံး version အကြံပြုသည်)
-- **RAM**: အနည်းဆုံး 8GB၊ 16GB+ ကိုကြီးမားသောမော်ဒယ်များအတွက်အကြံပြုသည်
-- **Storage**: မော်ဒယ်များအတွက် 10GB+ အခမဲ့နေရာ
-- **GPU**: Optional ဖြစ်သော်လည်းအမြန်ဆုံး inference အတွက်အကြံပြုသည်
-
-### Software Dependencies
-- **Node.js**: v18.0.0 သို့မဟုတ်နောက်ဆုံး version
-- **Foundry Local**: Microsoft မှရရှိနိုင်သောနောက်ဆုံး version
-- **Git**: Clone နှင့် development အတွက်
-
-## Installation
-
-### 1. Foundry Local ကို Install လုပ်ပါ
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Clone နှင့် Setup
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Environment ကို Configure လုပ်ပါ
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Application ကို Run လုပ်ပါ
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Project Structure
+`npm ci` တွင် သတ်မှတ်ထားသော တိကျသည့် မှီခိုမှုဗားရှင်းများကို `package-lock.json`ထည့်သွင်းပေးသည်။
+manifest တွင် မကြာသေးမီက npm ဗားရှင်းများအတွက် စစ်ဆေးအတည်ပြုထားသော Foundry Local native-install script ခွင့်ပြုချက်ကိုလည်း မှတ်တမ်းတင်ထားသည်။
+ဤနမူနာသည် NSIS installer များနှင့် portable executable များကို တည်ဆောက်သောကြောင့်
+electron-builder ၏ Squirrel installer ပက်ကေ့ချ်များ မလိုအပ်ပါ။
+နမူနာ၏ `.npmrc` သည် `legacy-peer-deps=true`ကို သတ်မှတ်ပေးပြီး၊ အသုံးမပြုသော peer ပက်ကေ့ချ်များကို npm က အလိုအလျောက် ထည့်သွင်းခြင်းကို
+တားဆီးသည်။ npm သည် ထိုဆက်တင်ကို အသုံးပြုစေရန် ဤဖိုလ်ဒါမှပင် npm command များကို
+လုပ်ဆောင်ပါ။
 
-```
+ပထမအကြိမ် စတင်သောအခါ `qwen3-0.6b` ကို ဒေါင်းလုဒ်လုပ်ပြီး တင်ဆောင်ပြီးမှ ဝင်းဒိုးကို ဖွင့်မည်။
+ဤလုပ်ငန်းစဉ်သည် မိနစ်အတော်ကြာနိုင်သည်။ ကတ်တလောက်ထဲရှိနိုင်မှုသည် သင့်စက်ပစ္စည်းပေါ် မူတည်ပြီး
+ပြောင်းလဲနိုင်သည်။ ဒေသတွင်း မော်ဒယ်တစ်ခုကို စာရင်းပြထားခြင်းသည် cloud ၏ သက်တမ်းဆိုင်ရာ
+သို့မဟုတ် ရပ်ဆိုင်းရေးမူဝါဒတစ်ခုခုကို အာမခံခြင်းမဟုတ်ပါ။
+
+မော်ဒယ်များပြောင်းရန် **ဒေသတွင်း မော်ဒယ်** နှင့် **မော်ဒယ်တင်ရန်** တို့ကို ရွေးချယ်ပါ။ မေးခွန်းတစ်ခု ရိုက်ထည့်ပြီး
+ကို **မက်ဆေ့ချ်ပို့ရန်**. ရွေးပါ။ ထုတ်လုပ်မှုပြီးဆုံးသည့်အခါ တုံ့ပြန်မှုများ ပေါ်လာမည်။ (ဤမျက်နှာပြင်သည်
+token များကို အစဉ်လိုက် မပြသပါ။). **စကားဝိုင်းအသစ်** သည် လက်ရှိ chat အကြောင်းအရာကို ရှင်းလင်းပေးသည်။
+မော်ဒယ်ပြောင်းခြင်းသည်လည်း စကားဝိုင်းအသစ်တစ်ခုကို စတင်စေသည်။
+
+### မှီခိုမှုဗားရှင်းများ
+
+အောက်တွင် စမ်းသပ်ထားသော ဗားရှင်းများကို lockfile တွင် မှတ်တမ်းတင်ထားသည် (၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၃ ရက်တွင် စစ်ဆေးခဲ့သည်။).
+Electron နှင့် OpenAI တို့သည် manifest တွင် caret range များကို အသုံးပြုထားပြီး lockfile ကို
+ရည်ရွယ်ချက်ရှိရှိ အပ်ဒိတ်လုပ်သည့်အခါ တူညီသော major ဗားရှင်းအတွင်း အပ်ဒိတ်လုပ်နိုင်သည်။ `npm ci`
+သည် စမ်းသပ်ထားသော ဗားရှင်းများကို ဆက်လက်အသုံးပြုသည်။
+
+| ပက်ကေ့ချ် | စမ်းသပ်ထားသော ဗားရှင်း | စစ်ဆေးထားသော နောက်ဆုံး GA ဗားရှင်း |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+နောက်ဆုံးထွက် GA ဖြစ်သော Electron 45.7.0 နှင့် OpenAI 7.74.0 ဗားရှင်းများကို ဤနမူနာနှင့်
+မစမ်းသပ်ရသေးပါ။ preview ပက်ကေ့ချ်များ မလိုအပ်ပါ။ အက်ပ်သည် Node.js ၏ ပါဝင်ပြီးသား
+ကို အသုံးပြုသည်၊ `crypto.randomUUID()` သီးခြား UUID မှီခိုမှု မလိုအပ်ပါ။
+
+## နမူနာ၏ အစိတ်အပိုင်းများ အလုပ်လုပ်ပုံ
+
+renderer သည် Electron အတွင်းပြသသော ဝဘ်စာမျက်နှာဖြစ်သည်။ ၎င်းသည် Node.js သို့မဟုတ်
+မော်ဒယ်ကို တိုက်ရိုက်ဝင်ရောက်ခွင့် မရှိပါ။ preload script သည် အချင်းချင်းလုပ်ငန်းစဉ်
+ဆက်သွယ်ရေး (IPC) နည်းလမ်းအနည်းငယ်ကို စာမျက်နှာအတွက် ဖွင့်ပေးထားပြီး မော်ဒယ်တင်ရန်နှင့် chat လုပ်ရန် တောင်းဆိုနိုင်သည်။
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## အဓိက Features အကြောင်းအနက်ရှင်း
+SDK သည် ကတ်တလောက်အမည်တူကို ဖြေရှင်းသတ်မှတ်ပြီး၊ ရွေးချယ်ထားသော မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ကာ တင်ဆောင်ပြီး ၎င်း၏
+ထည့်သွင်းပါရှိသော ဝဘ်ဝန်ဆောင်မှုကို စတင်သည်။ ပင်မလုပ်ငန်းစဉ်သည် `model.id` ကို OpenAI
+client သို့ ပေးပို့သည်။ မော်ဒယ် handle များကို ပင်မလုပ်ငန်းစဉ်တွင်သာ ထားရှိပြီး၊ အမှတ်စဉ်ပြောင်းနိုင်သော မော်ဒယ်
+အချက်အလက်များသာ IPC ချိတ်ဆက်မှုကို ဖြတ်သန်းသည်။
 
-### Windows 11 Integration
+OpenAI SDK သည် `chat.completions.create()`ကို ဆက်လက်ပံ့ပိုးပြီး ၎င်းသည် Foundry
+Local ၏ `/v1/chat/completions` endpoint နှင့် ကိုက်ညီသည်။ client ကို အပ်ဒိတ်လုပ်ခြင်းကြောင့်
+ဤနမူနာကို cloud API သို့ ပြောင်းရန် မလိုအပ်ပါ။ `electron-store` သည် ES module
+default export ကို ယခု ဖော်ပြပေးပြီး ၎င်းကို CommonJS ပင်မလုပ်ငန်းစဉ်မှ `.default` အဖြစ် ဝင်ရောက်အသုံးပြုသည်။
 
-**Fluent Design System**
-- Mica background materials
-- Acrylic transparency effects
-- Rounded corners နှင့် modern spacing
-- Native Windows 11 color palette
-- Accessibility အတွက် semantic color tokens
+## ဖွံ့ဖြိုးရေးနှင့် ပက်ကေ့ချ်ပြုလုပ်ခြင်း
 
-**Native Windows Features**
-- Jump list integration for recent chats
-- Windows notifications for new messages
-- Taskbar progress for model operations
-- System tray integration with quick actions
-- Windows Hello authentication support
+Electron ၏ developer tools များကို ဖွင့်ရန် development mode ကို အသုံးပြုပါ။ Unit test များတွင် Node.js ၏
+ထည့်သွင်းပါရှိသော test runner ကို အသုံးပြုပြီး သီးခြား test framework မလိုအပ်ပါ။
 
-### AI Model Management
-
-**Local Models**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Hybrid Cloud/Local Support**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Chat Interface Features
-
-**Real-time Streaming**
-- Token-by-token အဖြေပြသမှု
-- Smooth typing animations
-- Cancellable requests
-- Typing indicators နှင့် status
-
-**Conversation Management**
-- Chat history ကိုသိမ်းဆည်းမှု
-- Conversation export/import
-- Message ရှာဖွေမှုနှင့် filtering
-- Conversation branching
-- Conversation တစ်ခုစီအတွက် custom system prompts
-
-**Accessibility**
-- Keyboard navigation အပြည့်အစုံ
-- Screen reader compatibility
-- High contrast mode ထောက်ပံ့မှု
-- Font size customization
-- Voice input integration
-
-## Usage Examples
-
-### Basic Chat Integration
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Model Management
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Settings နှင့် Customization
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Configuration Options
-
-### Application Settings
-- **Theme**: Auto, Light, Dark mode
-- **Model**: Default model selection
-- **Performance**: Inference settings
-- **Privacy**: Data retention policies
-- **Notifications**: Message alerts
-- **Shortcuts**: Keyboard shortcuts
-
-### Chat Settings
-- **Streaming**: Real-time responses ကို enable/disable
-- **Context Length**: Conversation memory
-- **Temperature**: Response creativity
-- **Max Tokens**: Response length limits
-- **System Prompts**: Default assistant behavior
-
-### Model Settings
-- **Auto-download**: မော်ဒယ်များကိုအလိုအလျောက် update
-- **Cache Size**: Local model storage limits
-- **Performance Mode**: CPU vs GPU preferences
-- **Health Checks**: Monitoring intervals
-
-## Development
-
-### Source မှတည်ဆောက်ခြင်း
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+smoke test သည် ယာယီဆက်တင်ပရိုဖိုင်ဖြင့် အမှန်တကယ် အက်ပ်ကိုဖွင့်ကာ
+native SDK၊ ကတ်တလောက်နှင့် preload bridge ကို စစ်ဆေးပြီးနောက် ထွက်သည်။ ၎င်းသည်
+မော်ဒယ်ကို ဒေါင်းလုဒ်မလုပ်သလို တုံ့ပြန်မှုလည်း မထုတ်ပေးဘဲ သိမ်းထားသော chat များကို
+မပြောင်းလဲပါ။ Unit test များသည် အမှန်တကယ် OpenAI SDK တောင်းဆိုမှုကို ဒေသတွင်း စမ်းသပ်မှု
+ဆာဗာသို့လည်း ပေးပို့သည်။ ထိုစစ်ဆေးမှုသည် မော်ဒယ်အနုမာန စမ်းသပ်မှုမဟုတ်ပါ။
+သတ်မှတ်ထားသော JavaScript lint command မရှိပါ။
 
-# Create installer
+Windows target များအတွက် Windows ပေါ်တွင် တည်ဆောက်ပြီး မှီခိုမှုများကို ထည့်သွင်းထားသော
+စက်၏ ဗိသုကာတည်ဆောက်ပုံနှင့် တူညီသော ဗိသုကာကို အသုံးပြုပါ (x64 စက်တွင် x64၊ ARM64 စက်တွင် ARM64)။ SDK ၏
+install အဆင့်သည် ထိုစက်အတွက် native library များကို ပြင်ဆင်ပေးသည်။ ၎င်း၏
+`node_modules` ဖိုလ်ဒါကို မတူညီသော ဗိသုကာအတွက် ပြန်မသုံးပါနှင့်။ မူလ Electron icon ကို အသုံးပြုထားပြီး
+စိတ်ကြိုက် icon သို့မဟုတ် installer ပစ္စည်းများ မလိုအပ်ပါ။ ဤနမူနာတွင် Electron ၏ application archive
+(ASAR) ကို ပိတ်ထားသည်၊ သို့မှသာ SDK ၏ native library လမ်းကြောင်းများသည် disk ပေါ်ရှိ
+အမှန်တကယ် ဖိုင်များကို ညွှန်ပြနိုင်မည်ဖြစ်သည်။
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Debugging
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Installer ထုတ်ကုန်ကို လက်မှတ်မထိုးထားပါ။ ဤပညာရေးဆိုင်ရာနမူနာတွင် update
+ထုတ်ဝေသည့်ဝန်ဆောင်မှု သို့မဟုတ် အလိုအလျောက် updater မှီခိုမှု မပါဝင်ပါ။ ဤသည်
+ထုတ်လုပ်ရေးအတွက် အသင့်ဖြစ်သော အက်ပ်မဟုတ်ပါ။
 
-# View developer tools
-# Press F12 in the application
-```
+Windows 11 x64 တွင် သန့်ရှင်းစွာ ထည့်သွင်းခြင်း၊ unit test 10 ခုလုံး၊/API စမ်းသပ်မှုများ၊ Electron smoke
+test၊ native HTTP `/v1/models` endpoint၊ unpacked build နှင့် NSIS
+နှင့် portable package နှစ်မျိုးလုံး အောင်မြင်ခဲ့သည်။ အောက်တွင်ဖော်ပြထားသော build tool မှီခိုမှု
+အပ်ဒိတ်ပြီးနောက် သန့်ရှင်းစွာ ထည့်သွင်းခြင်း၊ unit/API စမ်းသပ်မှုများ၊ smoke test၊ unpacked
+build နှင့် NSIS၊ portable package နှစ်မျိုးလုံး ထပ်မံအောင်မြင်ခဲ့သည်။ Unpacked build
+တွင် အပ်ဒိတ်မလုပ်မီက ဖိုင်များအတိုင်းပင် ပါဝင်ခဲ့သည်။ မော်ဒယ်ဒေါင်းလုဒ်လုပ်ခြင်းနှင့် chat
+အနုမာနလုပ်ဆောင်ခြင်း၊ ထုတ်လုပ်ထားသော executable ကို ထည့်သွင်းခြင်းနှင့် ARM64 လုပ်ဆောင်မှုတို့ကို
+စစ်ဆေးအတည်မပြုရသေးပါ။
 
-### Testing
-```bash
-# Run unit tests
-npm test
+### Build tool မှီခိုမှုများကို အစားထိုးသတ်မှတ်ခြင်း
 
-# Run integration tests
-npm run test:integration
+နောက်ဆုံးတည်ငြိမ်သော ဗားရှင်းဖြစ်သည့် electron-builder 26.18.1 သည်
+`tar`, `glob` နှင့် `minimatch` လုံခြုံရေးဆိုင်ရာ သတိပေးချက်များ သိရှိထားသော ဗားရှင်းများအပေါ် မှီခိုသည်။ ဤပက်ကေ့ချ်များကို
+လုပ်ဆောင်နေသော အက်ပ်တွင်မဟုတ်ဘဲ build tool များကသာ အသုံးပြုသည်။ `overrides` အကွက်
+ရှိ `package.json` သည် electron-builder ၏ နောက် major ဗားရှင်းက အသုံးပြုပြီးသား ပိုသစ်သော ဗားရှင်းများသို့ builder ကို
+ရွှေ့ပေးသည်။
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| အစားထိုးသတ်မှတ်မှု | အကျိုးသက်ရောက်မှု |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | ကို အစားထိုးသည် `glob` 7 ကို `glob` 14.0.6 သို့မဟုတ် ထို့ထက်နောက်ပိုင်းဖြင့် |
+| `@electron/universal` `^3.0.6` | ASAR 4 ကို အသုံးပြုသည်။ macOS universal build များအတွက်သာ လိုအပ်သည်။ |
+| `minimatch` `^11.0.8` အတွက် `app-builder-lib` | builder ၏ `minimatch` 10 |
+| `tar` `^8.0.2` ကို အစားထိုးသည် `app-builder-lib` | builder သည် ဒေါင်းလုဒ်လုပ်ထားသော build tool များကို `tar` |
 
-## Performance Optimization
+ဖြည်ထုတ်သည်။ `node-gyp` ထည့်သွင်းချက်သည် `node-gyp` ကို `tar` 7 တွင် ထားရှိသည်။ node-gyp 12.4.0 нь
+`@electron/rebuild` 4.2.1 အသုံးပြုသည့် ဗားရှင်းဖြစ်ပြီး၊ `tar` 8.
+node-gyp 13.2.0 က `tar` 8 ပံ့ပိုးမှုကို ထည့်ပေးသည်။ ထိုဗားရှင်း ရရှိလာသည့်အခါ
+`node-gyp` `^13.2.0` အစားထိုးသတ်မှတ်မှုကို ထည့်ပါ၊ `tar` 7 ထည့်သွင်းချက်ကို ဖယ်ရှားပြီး
+`engines.node` range ကို node-gyp 13 နှင့် ကိုက်ညီစေရန် တိုးမြှင့်ပါ။ (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+ဤနမူနာသည် ကြိုတင်တည်ဆောက်ထားသော native library များကို အသုံးပြုသောကြောင့် package ပြုလုပ်စဉ် node-gyp ကို မလုပ်ဆောင်ပါ။
 
-### Memory Management
-- Message virtualization ကိုထိရောက်စွာလုပ်ဆောင်မှု
-- Automatic garbage collection
-- Model memory monitoring
-- Exit အချိန်တွင် resource cleanup
+မှီခိုမှုဆိုင်ရာ သတိပေးချက်များကို စစ်ဆေးရန် `npm audit` ကို လုပ်ဆောင်ပါ။ ၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၃ ရက်တွင် အပြည့်အစုံ
+audit တွင် **အဆင့်မြင့် ၁ ခု** တွေ့ရှိခဲ့သည်။ `tar` 7.5.24 ဖြစ်ပြီး၊ ၎င်းကို `node-gyp`
+မှသာ အသုံးပြုသည် `@electron/rebuild`. `npm audit --omit=dev` တွင် **သုည**. အစီရင်ခံထားသည်။
+ကို `npm audit fix --force` အလျင်စလို မလုပ်ဆောင်ပါနှင့်။ ၎င်းသည် စမ်းသပ်ထားသော toolchain ကို ပြောင်းလဲစေနိုင်သည်။
 
-### Rendering Optimization
-- Virtual scrolling for long conversations
-- Lazy loading of message history
-- Optimized React/DOM updates
-- GPU-accelerated animations
+## ပြဿနာဖြေရှင်းခြင်းနှင့် ဒေတာသိုလှောင်မှု
 
-### Network Optimization
-- Connection pooling
-- Request batching
-- Automatic retry logic
-- Offline mode support
+စတင်လုပ်ဆောင်မှု မအောင်မြင်ပါက အက်ပ်သည် အမှားပြတင်းပေါက်ကို ပြသမည်။ မက်ဆေ့ချ်၊
+ရရှိနိုင်သော disk နေရာ၊ ပထမအကြိမ်ဒေါင်းလုဒ်အတွက် ကွန်ရက်အသုံးပြုခွင့်နှင့် မော်ဒယ်
+ကတ်တလောက်ကို စစ်ဆေးပါ။ ရရှိနိုင်သော အမည်တူများကို `foundry model list` ကို အသုံးပြု၍ ကြည့်ရှုနိုင်သည်၊
+ရွေးချယ်နိုင်သော CLI ကို ထည့်သွင်းထားပါက ဖြစ်သည်။ မူလအမည်တူကို ရရှိနိုင်ခြင်းမရှိပါက
+`model` တွင်ရှိသော မူလတန်ဖိုးကို `electron.js` ပထမအကြိမ် မစတင်မီ အပ်ဒိတ်လုပ်ပါ။
 
-## Security Considerations
+ဆက်တင်များနှင့် စကားဝိုင်းမှတ်တမ်းကို `electron-store` က Electron ၏
+အသုံးပြုသူတစ်ဦးချင်းစီအတွက် အက်ပ်ဒေတာဖိုလ်ဒါတွင် သိမ်းဆည်းသည်။ ဤသိုလှောင်မှုကို **စာဝှက်မထားပါ။**. အက်ပ်ကို ပိတ်လိုက်သည့်အခါ
+လက်ရှိမော်ဒယ်ကို unload လုပ်ပြီး ၎င်း၏ SDK မန်နေဂျာကို ရှင်းလင်းပိတ်သိမ်းသည်။
+ဤပညာရေးဆိုင်ရာနမူနာတွင် အရေးကြီးအချက်အလက်များ မထည့်ပါနှင့်။
 
-### Data Privacy
-- Local-first architecture
-- Cloud data transmission မရှိခြင်း (local mode)
-- Encrypted conversation storage
-- Secure credential management
+ယခင်ဗားရှင်းကို စတင်အသုံးပြုပြီးသားဖြစ်ပါက source ရှိ မူလတန်ဖိုးကို ပြောင်းခြင်းက သိမ်းဆည်းထားသော
+မော်ဒယ်ရွေးချယ်မှုကို အစားထိုးမည်မဟုတ်ပါ။ အက်ပ်ကိုပိတ်ပြီးနောက် အရန်ကူးယူကာ ၎င်း၏
+ကို ဖယ်ရှားပါ `config.json` မှ `Foundry Local Chat` သို့မဟုတ်
+`foundry-local-chat-windows11` အောက်ရှိ ဖိုလ်ဒါမှ `%APPDATA%` ဆက်တင်များကို ပြန်လည်သတ်မှတ်ရန်
+နှင့် မှတ်တမ်းကို ရှင်းလင်းရန် ဖြစ်သည်။ ဖိုလ်ဒါအမည်အတိအကျသည် Electron ကို မည်သို့စတင်ခဲ့သည်ပေါ် မူတည်သည်။
 
-### Application Security
-- Sandboxed renderer processes
-- Content Security Policy (CSP)
-- Remote code execution မရှိခြင်း
-- Secure IPC communication
+Cloud သို့ပြောင်းခြင်း၊ စကားဝိုင်းထုတ်ယူခြင်း၊ Mica အကျိုးသက်ရောက်မှုများ၊ အလိုအလျောက်အပ်ဒိတ်များနှင့်
+အဆုံးမှအဆုံး စမ်းသပ်မှုများကို ဤနမူနာတွင် အကောင်အထည်မဖော်ထားသလို ပြင်ဆင်သတ်မှတ်ထားခြင်းလည်း မရှိပါ။ ၎င်း၏
+Content Security Policy သည် renderer ၏ ကွန်ရက်ချိတ်ဆက်မှုများကို ပိတ်ပင်ထားပြီး မော်ဒယ်တောင်းဆိုမှုများကို
+ပင်မလုပ်ငန်းစဉ်ကသာ ပြုလုပ်သည်။
 
-## Troubleshooting
+## ဆက်လက်လေ့လာရန်
 
-### Common Issues
-
-**Foundry Local မစတင်နိုင်ခြင်း**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Model Loading Failures**
-- Disk space လုံလောက်မှုကိုစစ်ဆေးပါ
-- Downloads အတွက် internet connection ကိုစစ်ဆေးပါ
-- GPU drivers ကို update လုပ်ပါ
-- မော်ဒယ်အမျိုးအစားများကိုစမ်းသပ်ပါ
-
-**Performance Issues**
-- System resources ကိုစောင့်ကြည့်ပါ
-- Model settings ကိုချိန်ညှိပါ
-- Hardware acceleration ကို enable လုပ်ပါ
-- အခြား resource-intensive applications ကိုပိတ်ပါ
-
-### Debug Mode
-Environment variables ကို set လုပ်ခြင်းဖြင့် debug logging ကို enable လုပ်ပါ:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Contributing
-
-### Development Setup
-1. Repository ကို Fork လုပ်ပါ
-2. Feature branch တစ်ခုဖန်တီးပါ
-3. Dependencies install: `npm install`
-4. Changes ပြုလုပ်ပြီးစမ်းသပ်ပါ
-5. Pull request တင်ပါ
-
-### Code Style
-- ESLint configuration ထည့်သွင်းထားသည်
-- Prettier ဖြင့် code formatting
-- TypeScript ဖြင့် type safety
-- JSDoc comments ဖြင့် documentation
-
-## Learning Outcomes
-
-ဒီနမူနာကိုပြီးမြောက်ပြီးနောက် သင်လေ့လာနိုင်မည့်အရာများ:
-
-1. **Windows 11 Native Development**
-   - Fluent Design System ကိုအကောင်အထည်ဖော်ခြင်း
-   - Native Windows integration
-   - Electron security အကောင်းဆုံးလေ့လာမှုများ
-
-2. **AI Model Integration**
-   - Foundry Local service architecture
-   - Model lifecycle management
-   - Performance monitoring နှင့် optimization
-
-3. **Real-time Chat Systems**
-   - Streaming response ကို handling
-   - Conversation state management
-   - User experience patterns
-
-4. **Production Application Development**
-   - Error handling နှင့် recovery
-   - Performance optimization
-   - Security considerations
-   - Testing strategies
-
-## Next Steps
-
-- **Sample 09**: Multi-Agent Orchestration System
-- **Sample 10**: Foundry Local as Tools Integration
-- **Advanced Topics**: Custom model fine-tuning
-- **Deployment**: Enterprise deployment patterns
-
-## License
-
-ဒီနမူနာသည် Microsoft Foundry Local project နှင့်တူညီသော license ကိုလိုက်နာသည်။
+ကို လေ့လာပါ [နမူနာ 09](../09/README.md) အေဂျင့်များစွာကို စီမံညှိနှိုင်းခြင်းအတွက်၊ သို့မဟုတ်
+[နမူနာ 10](../10/README.md) ကိရိယာများ ပေါင်းစည်းခြင်းအတွက် ဖြစ်သည်။ SDK API များအတွက်
+[Foundry Local JavaScript SDK v2 စာရွက်စာတမ်းများကို ကြည့်ပါ။](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

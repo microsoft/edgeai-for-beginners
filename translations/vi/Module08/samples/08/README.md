@@ -1,454 +1,222 @@
-# Windows 11 Chat Sample - Foundry Local
+# Ví dụ trò chuyện trên Windows 11 - Foundry Local
 
-Một ứng dụng chat hiện đại dành cho Windows 11, tích hợp Microsoft Foundry Local với giao diện gốc đẹp mắt. Được xây dựng bằng Electron và tuân theo các mẫu chính thức của Microsoft Foundry Local.
+Ví dụ Electron này cung cấp một giao diện trò chuyện nhỏ trên máy tính cho mô hình chạy
+trên máy của bạn. Electron kết hợp giao diện web với ứng dụng máy tính.
+Hãy bắt đầu tại đây để tìm hiểu cách tải mô hình, gửi yêu cầu trò chuyện và sử dụng cầu nối hạn chế
+giữa giao diện và tiến trình chính của ứng dụng.
 
-## Tổng quan
+Ví dụ sử dụng Foundry Local JavaScript SDK **2.5.0**. Ứng dụng khởi động
+dịch vụ HTTP cục bộ tùy chọn của SDK và gửi các yêu cầu tương thích với OpenAI bằng **ID mô hình
+đã phân giải**, chứ không phải bí danh trong danh mục. Ứng dụng không dùng mô hình đám mây hay yêu cầu khóa đám mây.
 
-Mẫu này minh họa cách tạo một ứng dụng chat sẵn sàng cho sản xuất, tận dụng các mô hình AI cục bộ thông qua Foundry Local, mang đến cho người dùng các cuộc trò chuyện AI tập trung vào quyền riêng tư mà không phụ thuộc vào đám mây.
+## Điều kiện tiên quyết
 
-## Tính năng
+Sử dụng Windows 11 trên phần cứng x64 hoặc ARM64, với ít nhất 8 GB RAM và 10 GB
+dung lượng lưu trữ trống. Các mô hình lớn hơn cần nhiều bộ nhớ hơn. Cần kết nối Internet để cài đặt
+các phần phụ thuộc và tải mô hình; câu trả lời được tạo cục bộ.
 
-### 🎨 **Thiết kế gốc Windows 11**
-- Tích hợp Fluent Design System
-- Hiệu ứng vật liệu Mica và độ trong suốt
-- Hỗ trợ chủ đề gốc Windows 11
-- Bố cục đáp ứng cho mọi kích thước màn hình
-- Chuyển đổi tự động giữa chế độ sáng/tối
+Cài đặt [Node.js 26 LTS](https://nodejs.org/en/download) cùng npm **11.21.3 trở lên**,
+và Git. Node.js 26.15.0 và npm 11.21.3 đã được dùng để thực hiện các kiểm tra bên dưới. Gói này
+hỗ trợ Node.js 22.12 trở lên, nhưng hãy dùng bản LTS còn được hỗ trợ thay vì bản
+đã hết vòng đời hỗ trợ. Electron là phần phụ thuộc của dự án, nên bạn không cần cài đặt
+Electron toàn cục.
 
-### 🤖 **Tích hợp mô hình AI**
-- Tích hợp dịch vụ Foundry Local
-- Hỗ trợ nhiều mô hình với khả năng chuyển đổi nhanh
-- Phản hồi trực tuyến theo thời gian thực
-- Chuyển đổi giữa mô hình cục bộ và đám mây
-- Giám sát sức khỏe và trạng thái của mô hình
+Để kiểm tra danh mục tùy chọn bằng dòng lệnh, hãy cài đặt Foundry Local **2.5.0**
+theo hướng dẫn tại [Foundry Local](https://foundrylocal.ai).
+Ứng dụng sử dụng trình quản lý SDK riêng; việc khởi động một máy chủ CLI riêng
+không cấu hình điểm cuối của ứng dụng.
 
-### 💬 **Trải nghiệm chat**
-- Hiển thị trạng thái đang nhập theo thời gian thực
-- Lưu trữ lịch sử tin nhắn
-- Xuất các cuộc trò chuyện
-- Tùy chỉnh lời nhắc hệ thống
-- Quản lý và phân nhánh cuộc trò chuyện
+## Thiết lập và chạy
 
-### ⚡ **Tính năng hiệu suất**
-- Tải chậm và ảo hóa
-- Tối ưu hóa hiển thị cho các cuộc trò chuyện dài
-- Tải trước mô hình trong nền
-- Quản lý bộ nhớ hiệu quả
-- Hiệu ứng chuyển động và chuyển đổi mượt mà
+Mở PowerShell trong kho lưu trữ đã sao chép, rồi chuyển đến thư mục của ví dụ.
+Tiếp tục chạy các lệnh trong thư mục này để chúng sử dụng manifest của ví dụ.
 
-## Kiến trúc
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Yêu cầu trước
-
-### Yêu cầu hệ thống
-- **Hệ điều hành**: Windows 11 (khuyến nghị 22H2 hoặc mới hơn)
-- **RAM**: Tối thiểu 8GB, khuyến nghị 16GB+ cho các mô hình lớn hơn
-- **Dung lượng lưu trữ**: Tối thiểu 10GB dung lượng trống cho các mô hình
-- **GPU**: Không bắt buộc nhưng khuyến nghị để suy luận nhanh hơn
-
-### Phụ thuộc phần mềm
-- **Node.js**: v18.0.0 hoặc mới hơn
-- **Foundry Local**: Phiên bản mới nhất từ Microsoft
-- **Git**: Để nhân bản và phát triển
-
-## Cài đặt
-
-### 1. Cài đặt Foundry Local
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Nhân bản và thiết lập
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Cấu hình môi trường
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Chạy ứng dụng
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Cấu trúc dự án
+`npm ci` cài đặt các phiên bản phần phụ thuộc chính xác trong `package-lock.json`.
+Manifest cũng ghi nhận việc phê duyệt tập lệnh cài đặt native của Foundry Local đã được xem xét
+cho các bản npm gần đây. Ví dụ này tạo trình cài đặt NSIS và
+tệp thực thi di động, nên không cần các gói trình cài đặt Squirrel của electron-builder.
+Tệp `.npmrc` của ví dụ đặt `legacy-peer-deps=true`, ngăn npm tự động cài đặt
+các gói phụ thuộc ngang hàng không sử dụng đó. Hãy chạy các lệnh npm từ thư mục này
+để npm sử dụng thiết lập đó.
 
-```
+Lần khởi chạy đầu tiên tải xuống và nạp `qwen3-0.6b` trước khi mở cửa sổ.
+Quá trình này có thể mất vài phút. Các mục trong danh mục phụ thuộc vào phần cứng của bạn
+và có thể thay đổi; một mô hình cục bộ được liệt kê không đảm bảo bất kỳ chính sách vòng đời
+hay ngừng hỗ trợ nào của dịch vụ đám mây.
+
+Chọn **Mô hình cục bộ** và **Tải mô hình** để đổi mô hình. Nhập câu hỏi và
+chọn **Gửi tin nhắn**. Câu trả lời xuất hiện khi quá trình tạo hoàn tất (giao diện này
+không truyền token theo luồng). **Cuộc trò chuyện mới** xóa ngữ cảnh trò chuyện hiện tại.
+Việc đổi mô hình cũng bắt đầu một cuộc trò chuyện mới.
+
+### Phiên bản các phần phụ thuộc
+
+Lockfile ghi lại các phiên bản đã kiểm thử bên dưới (kiểm tra ngày 13 tháng 12 năm 2026).
+Electron và OpenAI dùng dải phiên bản dấu mũ trong manifest, cho phép cập nhật trong
+cùng phiên bản chính khi bạn chủ động cập nhật lockfile. `npm ci`
+tiếp tục sử dụng các phiên bản đã kiểm thử.
+
+| Gói | Phiên bản đã kiểm thử | Bản phát hành GA mới nhất đã kiểm tra |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+Các bản GA mới nhất Electron 45.7.0 và OpenAI 7.74.0 chưa được
+xác thực với ví dụ này. Không cần gói bản xem trước nào. Ứng dụng sử dụng
+hàm tích hợp sẵn của Node.js `crypto.randomUUID()` thay vì một phần phụ thuộc UUID riêng.
+
+## Cách các thành phần của ví dụ phối hợp
+
+Renderer là trang web hiển thị trong Electron. Nó không thể truy cập trực tiếp Node.js hay
+mô hình. Tập lệnh preload cung cấp một số phương thức
+giao tiếp liên tiến trình (IPC) để trang có thể yêu cầu tải mô hình và trò chuyện.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Phân tích chi tiết các tính năng chính
+SDK phân giải bí danh trong danh mục, tải xuống và nạp mô hình đã chọn, rồi
+khởi động dịch vụ web tích hợp. Tiến trình chính truyền `model.id` cho client
+OpenAI. Các handle của mô hình vẫn nằm trong tiến trình chính; chỉ thông tin mô hình
+có thể tuần tự hóa mới được truyền qua cầu nối IPC.
 
-### Tích hợp Windows 11
+OpenAI SDK vẫn hỗ trợ `chat.completions.create()`, phù hợp với điểm cuối
+của Foundry Local `/v1/chat/completions` . Việc cập nhật client không yêu cầu
+chuyển ví dụ này sang API đám mây. `electron-store` hiện cung cấp một
+export mặc định dưới dạng mô-đun ES, được truy cập bằng `.default` từ tiến trình chính CommonJS.
 
-**Fluent Design System**
-- Vật liệu nền Mica
-- Hiệu ứng trong suốt Acrylic
-- Góc bo tròn và khoảng cách hiện đại
-- Bảng màu gốc Windows 11
-- Token màu ngữ nghĩa để hỗ trợ truy cập
+## Phát triển và đóng gói
 
-**Tính năng gốc Windows**
-- Tích hợp danh sách nhảy cho các cuộc trò chuyện gần đây
-- Thông báo Windows cho tin nhắn mới
-- Tiến trình trên thanh tác vụ cho các hoạt động mô hình
-- Tích hợp khay hệ thống với các hành động nhanh
-- Hỗ trợ xác thực Windows Hello
+Sử dụng chế độ phát triển để mở công cụ dành cho nhà phát triển của Electron. Các bài kiểm thử đơn vị dùng
+trình chạy kiểm thử tích hợp của Node.js và không yêu cầu framework kiểm thử riêng.
 
-### Quản lý mô hình AI
-
-**Mô hình cục bộ**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Hỗ trợ kết hợp đám mây/cục bộ**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Tính năng giao diện chat
-
-**Phát trực tuyến theo thời gian thực**
-- Hiển thị phản hồi từng token một
-- Hiệu ứng nhập mượt mà
-- Yêu cầu có thể hủy bỏ
-- Hiển thị trạng thái đang nhập và trạng thái
-
-**Quản lý cuộc trò chuyện**
-- Lưu trữ lịch sử chat
-- Xuất/nhập cuộc trò chuyện
-- Tìm kiếm và lọc tin nhắn
-- Phân nhánh cuộc trò chuyện
-- Lời nhắc hệ thống tùy chỉnh cho từng cuộc trò chuyện
-
-**Khả năng truy cập**
-- Điều hướng hoàn toàn bằng bàn phím
-- Tương thích với trình đọc màn hình
-- Hỗ trợ chế độ tương phản cao
-- Kích thước phông chữ có thể tùy chỉnh
-- Tích hợp nhập liệu bằng giọng nói
-
-## Ví dụ sử dụng
-
-### Tích hợp chat cơ bản
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Quản lý mô hình
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Cài đặt và tùy chỉnh
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Tùy chọn cấu hình
-
-### Cài đặt ứng dụng
-- **Chủ đề**: Tự động, chế độ sáng, chế độ tối
-- **Mô hình**: Lựa chọn mô hình mặc định
-- **Hiệu suất**: Cài đặt suy luận
-- **Quyền riêng tư**: Chính sách lưu giữ dữ liệu
-- **Thông báo**: Cảnh báo tin nhắn
-- **Phím tắt**: Phím tắt trên bàn phím
-
-### Cài đặt chat
-- **Phát trực tuyến**: Bật/tắt phản hồi theo thời gian thực
-- **Độ dài ngữ cảnh**: Bộ nhớ cuộc trò chuyện
-- **Nhiệt độ**: Độ sáng tạo của phản hồi
-- **Số token tối đa**: Giới hạn độ dài phản hồi
-- **Lời nhắc hệ thống**: Hành vi trợ lý mặc định
-
-### Cài đặt mô hình
-- **Tự động tải xuống**: Cập nhật mô hình tự động
-- **Kích thước bộ nhớ cache**: Giới hạn lưu trữ mô hình cục bộ
-- **Chế độ hiệu suất**: Ưu tiên CPU hoặc GPU
-- **Kiểm tra sức khỏe**: Khoảng thời gian giám sát
-
-## Phát triển
-
-### Xây dựng từ mã nguồn
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Bài kiểm thử khói mở ứng dụng thực với hồ sơ cài đặt tạm thời,
+nạp SDK native, kiểm tra danh mục và cầu nối preload, rồi thoát. Bài kiểm thử
+không tải mô hình hay tạo câu trả lời và không thay đổi các cuộc trò chuyện
+đã lưu. Các bài kiểm thử đơn vị cũng gửi một yêu cầu OpenAI SDK thực đến máy chủ
+kiểm thử cục bộ; phép kiểm tra đó không phải kiểm thử suy luận mô hình. Không có
+lệnh lint JavaScript nào được cấu hình.
 
-# Create installer
+Hãy build trên Windows cho các đích Windows, sử dụng cùng kiến trúc với
+máy đã cài đặt các phần phụ thuộc (x64 trên x64, ARM64 trên ARM64). Bước
+cài đặt của SDK chuẩn bị các thư viện native cho máy đó; không dùng lại
+`node_modules` thư mục này cho kiến trúc khác. Biểu tượng Electron mặc định được sử dụng;
+không cần biểu tượng tùy chỉnh hay tài nguyên trình cài đặt. Kho lưu trữ ứng dụng của Electron
+(ASAR) được tắt trong ví dụ này để đường dẫn thư viện native của SDK trỏ đến
+các tệp thực trên ổ đĩa.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Gỡ lỗi
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Đầu ra của trình cài đặt không được ký, và ví dụ dành cho mục đích học tập này không có
+dịch vụ phát hành bản cập nhật hay phần phụ thuộc cập nhật tự động. Đây không phải là
+ứng dụng sẵn sàng cho môi trường sản xuất.
 
-# View developer tools
-# Press F12 in the application
-```
+Trên Windows 11 x64, quá trình cài đặt sạch, cả 10 bài kiểm thử đơn vị/API, bài kiểm thử khói Electron,
+điểm cuối HTTP `/v1/models` native, bản build chưa đóng gói và cả hai kiểu đóng gói NSIS
+và di động đều thành công. Sau khi cập nhật phần phụ thuộc của công cụ build như mô tả
+bên dưới, quá trình cài đặt sạch, các bài kiểm thử đơn vị/API, bài kiểm thử khói, bản build chưa đóng gói
+và cả hai kiểu đóng gói NSIS và di động đều thành công lần nữa. Bản build chưa đóng gói
+chứa cùng các tệp như trước khi cập nhật. Việc tải mô hình và suy luận
+trò chuyện, cài đặt tệp thực thi được tạo ra và hoạt động trên ARM64 chưa
+được xác thực.
 
-### Kiểm tra
-```bash
-# Run unit tests
-npm test
+### Ghi đè phần phụ thuộc của công cụ build
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, bản ổn định mới nhất, phụ thuộc vào các phiên bản của
+`tar`, `glob` và `minimatch` có các cảnh báo bảo mật đã biết. Các gói này chỉ
+được công cụ build sử dụng, không được ứng dụng đang chạy sử dụng. Trường `overrides` trong
+tệp `package.json` chuyển builder sang các phiên bản mới hơn mà phiên bản chính tiếp theo của electron-builder
+đã sử dụng:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Ghi đè | Tác dụng |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Thay thế `glob` 7 bằng `glob` 14.0.6 trở lên |
+| `@electron/universal` `^3.0.6` | Sử dụng ASAR 4; chỉ cần cho các bản build universal trên macOS |
+| `minimatch` `^11.0.8` cho `app-builder-lib` | Thay thế thành phần của builder: `minimatch` 10 |
+| `tar` `^8.0.2` cho `app-builder-lib` | Builder giải nén các công cụ build đã tải xuống bằng `tar` |
 
-## Tối ưu hóa hiệu suất
+Mục `node-gyp` giữ `node-gyp` ở phiên bản `tar` 7. node-gyp 12.4.0, mà
+`@electron/rebuild` 4.2.1 sử dụng, không thể tải các header Node.js bằng `tar` 8.
+node-gyp 13.2.0 bổ sung hỗ trợ `tar` 8. Khi phiên bản đó có sẵn, hãy thêm một
+`node-gyp` `^13.2.0` ghi đè, xóa mục `tar` 7 và nâng dải phiên bản
+`engines.node` để khớp với node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Ví dụ này sử dụng các thư viện native được build sẵn, nên quá trình đóng gói không chạy node-gyp.
 
-### Quản lý bộ nhớ
-- Ảo hóa tin nhắn hiệu quả
-- Thu gom rác tự động
-- Giám sát bộ nhớ mô hình
-- Dọn dẹp tài nguyên khi thoát
+Chạy `npm audit` để kiểm tra các cảnh báo bảo mật của phần phụ thuộc. Vào ngày 13 tháng 12 năm 2026,
+bản kiểm tra đầy đủ báo cáo **1 vấn đề mức cao** : `tar` 7.5.24, chỉ được `node-gyp`
+sử dụng thông qua `@electron/rebuild`. `npm audit --omit=dev` báo cáo **không có vấn đề nào**. Đừng
+chạy `npm audit fix --force` một cách mù quáng: lệnh này có thể thay đổi bộ công cụ đã kiểm thử.
 
-### Tối ưu hóa hiển thị
-- Cuộn ảo cho các cuộc trò chuyện dài
-- Tải chậm lịch sử tin nhắn
-- Tối ưu hóa cập nhật React/DOM
-- Hiệu ứng chuyển động tăng tốc GPU
+## Khắc phục sự cố và lưu trữ dữ liệu
 
-### Tối ưu hóa mạng
-- Gom kết nối
-- Gom yêu cầu
-- Logic thử lại tự động
-- Hỗ trợ chế độ ngoại tuyến
+Nếu khởi động thất bại, ứng dụng sẽ hiển thị hộp thoại lỗi. Hãy kiểm tra thông báo,
+dung lượng ổ đĩa còn trống, kết nối mạng cho lần tải xuống đầu tiên và
+danh mục mô hình. Bạn có thể xem các bí danh có sẵn bằng `foundry model list` nếu đã cài đặt
+CLI tùy chọn. Nếu bí danh mặc định không khả dụng, hãy cập nhật giá trị
+`model` mặc định trong `electron.js` trước lần khởi chạy đầu tiên.
 
-## Cân nhắc về bảo mật
+Cài đặt và lịch sử trò chuyện được `electron-store` lưu trong thư mục dữ liệu ứng dụng
+theo từng người dùng của Electron. Dữ liệu lưu trữ này **không được mã hóa**. Khi đóng
+ứng dụng, mô hình hiện tại được dỡ bỏ và trình quản lý SDK được giải phóng.
+Không nhập thông tin nhạy cảm vào ví dụ dành cho mục đích học tập này.
 
-### Quyền riêng tư dữ liệu
-- Kiến trúc ưu tiên cục bộ
-- Không truyền dữ liệu lên đám mây (chế độ cục bộ)
-- Lưu trữ cuộc trò chuyện được mã hóa
-- Quản lý thông tin đăng nhập an toàn
+Nếu bạn đã chạy phiên bản cũ hơn, việc thay đổi giá trị mặc định trong mã nguồn không
+thay thế lựa chọn mô hình đã lưu. Khi ứng dụng đã đóng, hãy sao lưu và xóa
+tệp `config.json` của ứng dụng khỏi thư mục `Foundry Local Chat` hoặc
+`foundry-local-chat-windows11` nằm trong `%APPDATA%` để đặt lại cài đặt
+và lịch sử. Tên thư mục chính xác phụ thuộc vào cách Electron được khởi chạy.
 
-### Bảo mật ứng dụng
-- Quy trình renderer được sandbox
-- Chính sách bảo mật nội dung (CSP)
-- Không thực thi mã từ xa
-- Giao tiếp IPC an toàn
+Chuyển sang đám mây, xuất cuộc trò chuyện, hiệu ứng Mica, cập nhật tự động và
+kiểm thử đầu cuối chưa được triển khai hoặc cấu hình trong ví dụ này.
+Chính sách bảo mật nội dung của ứng dụng chặn kết nối mạng từ renderer; các yêu cầu đến mô hình
+chỉ được thực hiện bởi tiến trình chính.
 
-## Khắc phục sự cố
+## Tiếp tục tìm hiểu
 
-### Các vấn đề thường gặp
-
-**Foundry Local không khởi động**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Lỗi tải mô hình**
-- Kiểm tra dung lượng ổ đĩa đủ
-- Kiểm tra kết nối internet để tải xuống
-- Đảm bảo trình điều khiển GPU đã được cập nhật
-- Thử các biến thể mô hình khác nhau
-
-**Vấn đề hiệu suất**
-- Giám sát tài nguyên hệ thống
-- Điều chỉnh cài đặt mô hình
-- Bật tăng tốc phần cứng
-- Đóng các ứng dụng tiêu tốn tài nguyên khác
-
-### Chế độ gỡ lỗi
-Bật ghi nhật ký gỡ lỗi bằng cách thiết lập các biến môi trường:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Đóng góp
-
-### Thiết lập phát triển
-1. Fork kho lưu trữ
-2. Tạo nhánh tính năng
-3. Cài đặt phụ thuộc: `npm install`
-4. Thực hiện thay đổi và kiểm tra
-5. Gửi yêu cầu kéo
-
-### Phong cách mã hóa
-- Cấu hình ESLint được cung cấp
-- Prettier để định dạng mã
-- TypeScript để đảm bảo kiểu dữ liệu
-- Bình luận JSDoc để tài liệu hóa
-
-## Kết quả học tập
-
-Sau khi hoàn thành mẫu này, bạn sẽ hiểu:
-
-1. **Phát triển gốc Windows 11**
-   - Triển khai Fluent Design System
-   - Tích hợp gốc Windows
-   - Các thực hành bảo mật Electron
-
-2. **Tích hợp mô hình AI**
-   - Kiến trúc dịch vụ Foundry Local
-   - Quản lý vòng đời mô hình
-   - Giám sát và tối ưu hóa hiệu suất
-
-3. **Hệ thống chat theo thời gian thực**
-   - Xử lý phản hồi phát trực tuyến
-   - Quản lý trạng thái cuộc trò chuyện
-   - Các mẫu trải nghiệm người dùng
-
-4. **Phát triển ứng dụng sản xuất**
-   - Xử lý lỗi và khôi phục
-   - Tối ưu hóa hiệu suất
-   - Cân nhắc về bảo mật
-   - Chiến lược kiểm tra
-
-## Bước tiếp theo
-
-- **Mẫu 09**: Hệ thống điều phối đa tác nhân
-- **Mẫu 10**: Foundry Local như tích hợp công cụ
-- **Chủ đề nâng cao**: Tinh chỉnh mô hình tùy chỉnh
-- **Triển khai**: Các mẫu triển khai doanh nghiệp
-
-## Giấy phép
-
-Mẫu này tuân theo cùng giấy phép với dự án Microsoft Foundry Local.
+Khám phá [ví dụ 09](../09/README.md) về điều phối đa tác tử hoặc
+[ví dụ 10](../10/README.md) về tích hợp công cụ. Để tìm hiểu các API của SDK, hãy xem
+[tài liệu Foundry Local JavaScript SDK v2](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

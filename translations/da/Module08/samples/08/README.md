@@ -1,454 +1,222 @@
-# Windows 11 Chat Eksempel - Foundry Local
+# Windows 11-chat-eksempel – Foundry Local
 
-En moderne chatapplikation til Windows 11, der integrerer Microsoft Foundry Local med en smuk, indbygget grænseflade. Bygget med Electron og følger Microsofts officielle Foundry Local-mønstre.
+Dette Electron-eksempel giver en lille desktop-chatgrænseflade til en model, der kører
+på din computer. Electron kombinerer en webgrænseflade med et desktopprogram.
+Start her for at udforske indlæsning af modeller, chatforespørgsler og en begrænset bro
+mellem grænsefladen og hovedprogrammets proces.
 
-## Oversigt
-
-Dette eksempel viser, hvordan man opretter en produktionsklar chatapplikation, der udnytter lokale AI-modeller via Foundry Local, og giver brugerne privatlivsfokuserede AI-samtaler uden afhængighed af skyen.
-
-## Funktioner
-
-### 🎨 **Windows 11 Indbygget Design**
-- Integration med Fluent Design System
-- Mica-materialeeffekter og gennemsigtighed
-- Understøttelse af indbygget Windows 11-tema
-- Responsivt layout til alle skærmstørrelser
-- Automatisk skift mellem mørk/lys tilstand
-
-### 🤖 **AI Model Integration**
-- Integration med Foundry Local-tjenesten
-- Understøttelse af flere modeller med hot-swapping
-- Streaming-svar i realtid
-- Skift mellem lokale og cloud-modeller
-- Overvågning af modelstatus og sundhed
-
-### 💬 **Chatoplevelse**
-- Skriveindikatorer i realtid
-- Vedvarende beskedhistorik
-- Eksport af chat-samtaler
-- Tilpassede systemprompter
-- Forgrening og styring af samtaler
-
-### ⚡ **Ydelsesfunktioner**
-- Lazy loading og virtualisering
-- Optimeret rendering til lange samtaler
-- Forudindlæsning af modeller i baggrunden
-- Effektiv hukommelseshåndtering
-- Glatte animationer og overgange
-
-## Arkitektur
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
+Eksemplet bruger Foundry Local JavaScript SDK **2.5.0**. Det starter SDK'ets valgfrie
+lokale HTTP-tjeneste og sender OpenAI-kompatible forespørgsler ved hjælp af det **fundne model
+ID**, ikke katalogaliaset. Det bruger ikke en cloudmodel og kræver ingen cloudnøgle.
 
 ## Forudsætninger
 
-### Systemkrav
-- **OS**: Windows 11 (22H2 eller nyere anbefales)
-- **RAM**: Minimum 8GB, 16GB+ anbefales til større modeller
-- **Lagring**: 10GB+ ledig plads til modeller
-- **GPU**: Valgfrit, men anbefales til hurtigere inferens
+Brug Windows 11 på x64- eller ARM64-hardware med mindst 8 GB RAM og 10 GB ledig
+lagerplads. Større modeller kræver mere hukommelse. Internetadgang er nødvendig for at installere
+afhængigheder og downloade en model; svarene genereres lokalt.
 
-### Softwareafhængigheder
-- **Node.js**: v18.0.0 eller nyere
-- **Foundry Local**: Seneste version fra Microsoft
-- **Git**: Til kloning og udvikling
+Installer [Node.js 26 LTS](https://nodejs.org/en/download) med npm **11.21.3 eller nyere**,
+og Git. Node.js 26.15.0 og npm 11.21.3 blev brugt til kontrollerne nedenfor. Pakken
+understøtter Node.js 22.12 eller nyere, men brug en understøttet LTS-version i stedet for en
+udløbet version. Electron er en projektafhængighed, så du behøver ikke en global
+Electron-installation.
 
-## Installation
+Hvis du vil kontrollere kataloget via kommandolinjen, kan du installere Foundry Local **2.5.0**
+ved at følge vejledningen på [Foundry Local](https://foundrylocal.ai).
+Programmet bruger sin egen SDK-administrator; hvis du starter en separat CLI-server,
+konfigurerer det ikke programmets slutpunkt.
 
-### 1. Installer Foundry Local
+## Konfigurer og kør
+
+Åbn PowerShell i dit klonede repository, og gå derefter til eksempelbiblioteket.
+Kør de efterfølgende kommandoer i dette bibliotek, så de bruger eksemplets manifest.
+
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Klon og opsæt
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Konfigurer miljø
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Kør applikationen
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Projektstruktur
+`npm ci` installerer de præcise afhængighedsversioner i `package-lock.json`. Manifestet
+registrerer også godkendelsen af Foundry Locals oprindelige installationsscript, som er gennemgået
+til nyere npm-versioner. Dette eksempel bygger NSIS-installationsprogrammer og portable
+eksekverbare filer, så det behøver ikke electron-builders Squirrel-installationspakker.
+Eksemplets `.npmrc` indstiller `legacy-peer-deps=true`, så npm ikke automatisk installerer
+disse ubrugte peer-pakker. Kør npm-kommandoer fra dette bibliotek,
+så npm bruger denne indstilling.
 
-```
+Ved første start downloades og indlæses `qwen3-0.6b` før vinduet åbnes.
+Det kan tage flere minutter. Hvilke modeller der er tilgængelige i kataloget afhænger af din hardware
+og kan ændre sig; en model på listen er ingen garanti for nogen cloud-livscyklus
+eller udfasningspolitik.
+
+Vælg **Lokal model** og **Indlæs model** for at skifte model. Skriv et spørgsmål, og
+vælg **Send besked**. Svarene vises, når genereringen er fuldført (denne grænseflade
+strømmer ikke tokens). **Ny samtale** rydder den aktuelle samtalekontekst.
+Hvis du skifter model, startes der også en ny samtale.
+
+### Afhængighedsversioner
+
+Låsefilen registrerer de testede versioner nedenfor (kontrolleret den 13. december 2026).
+Electron og OpenAI bruger caret-intervaller i manifestet, hvilket gør det muligt at opdatere inden for
+samme hovedversion, når du bevidst opdaterer låsefilen. `npm ci`
+fortsætter med at bruge de testede versioner.
+
+| Pakke | Testet version | Seneste kontrollerede GA-udgivelse |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+De seneste GA-udgivelser af Electron 45.7.0 og OpenAI 7.74.0 er endnu ikke blevet
+valideret med dette eksempel. Der kræves ingen forhåndsudgivelsespakker. Appen bruger
+Node.js' indbyggede `crypto.randomUUID()` i stedet for en separat UUID-afhængighed.
+
+## Sådan hænger eksemplet sammen
+
+Rendereren er den webside, der vises i Electron. Den har ikke direkte adgang til Node.js eller
+modellen. Preload-scriptet viser et lille sæt metoder til kommunikation
+mellem processer (IPC) så siden kan anmode om indlæsning af en model og chat.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Dybdegående funktioner
+SDK'et finder katalogaliaset, downloader og indlæser den valgte model og
+starter sin indbyggede webtjeneste. Hovedprocessen giver `model.id` til OpenAI
+klienten. Modelreferencerne forbliver i hovedprocessen; kun serialiserbare modeloplysninger
+passerer gennem IPC-broen.
 
-### Windows 11 Integration
+OpenAI SDK understøtter stadig `chat.completions.create()`, hvilket passer til Foundry
+Locals `/v1/chat/completions` slutpunkt. En opdatering af klienten kræver ikke, at
+dette eksempel skifter til en cloud-API. `electron-store` eksponerer nu en ES-modul-
+standardeksport, som tilgås som `.default` fra hovedprocessen, der bruger CommonJS.
 
-**Fluent Design System**
-- Mica baggrundsmaterialer
-- Akryl gennemsigtighedseffekter
-- Afrundede hjørner og moderne afstand
-- Indbygget Windows 11 farvepalet
-- Semantiske farvetokens for tilgængelighed
+## Udvikling og pakning
 
-**Indbyggede Windows-funktioner**
-- Jump list-integration til nylige chats
-- Windows-notifikationer for nye beskeder
-- Processtatus på proceslinjen for modeloperationer
-- Systembakkeintegration med hurtige handlinger
-- Understøttelse af Windows Hello-godkendelse
+Brug udviklingstilstand for at åbne Electrons udviklerværktøjer. Enhedstestene bruger Node.js'
+indbyggede testrunner og kræver ikke et separat testrammeværk.
 
-### AI Modelhåndtering
-
-**Lokale modeller**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Hybrid Cloud/Lokal Support**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Chatgrænsefladefunktioner
-
-**Streaming i realtid**
-- Token-for-token svarvisning
-- Glatte skriveanimationer
-- Annullerbare forespørgsler
-- Skriveindikatorer og status
-
-**Samtalestyring**
-- Vedvarende chat-historik
-- Eksport/import af samtaler
-- Beskedsøgning og filtrering
-- Forgrening af samtaler
-- Tilpassede systemprompter pr. samtale
-
-**Tilgængelighed**
-- Fuld tastaturnavigation
-- Kompatibilitet med skærmlæsere
-- Understøttelse af høj kontrast-tilstand
-- Tilpasning af skrifttypestørrelser
-- Integration af stemmeinput
-
-## Brugs Eksempler
-
-### Grundlæggende Chat Integration
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Modelhåndtering
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Indstillinger og Tilpasning
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Konfigurationsmuligheder
-
-### Applikationsindstillinger
-- **Tema**: Auto, lys, mørk tilstand
-- **Model**: Standard modelvalg
-- **Ydelse**: Indstillinger for inferens
-- **Privatliv**: Politik for dataopbevaring
-- **Notifikationer**: Beskedalarmer
-- **Genveje**: Tastaturgenveje
-
-### Chatindstillinger
-- **Streaming**: Aktiver/deaktiver svar i realtid
-- **Kontekstens længde**: Samtalens hukommelse
-- **Temperatur**: Kreativitet i svar
-- **Maksimale tokens**: Begrænsninger for svarlængde
-- **Systemprompter**: Standardassistentens adfærd
-
-### Modelindstillinger
-- **Auto-download**: Automatiske modelopdateringer
-- **Cache-størrelse**: Begrænsninger for lokal modelopbevaring
-- **Ydelsestilstand**: CPU vs GPU præferencer
-- **Sundhedstjek**: Overvågningsintervaller
-
-## Udvikling
-
-### Byg fra kilde
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Smoke-testen åbner det faktiske program med en midlertidig indstillingsprofil,
+indlæser det oprindelige SDK, kontrollerer kataloget og preload-broen og afslutter. Den
+downloader ikke en model eller genererer et svar, og den ændrer ikke dine gemte chats.
+Enhedstestene sender også en rigtig OpenAI SDK-forespørgsel til en lokal testserver;
+den kontrol tester ikke modelinferens. Der er ikke konfigureret nogen
+JavaScript-lintkommando.
 
-# Create installer
+Byg til Windows på Windows, og brug samme arkitektur som på den
+maskine, hvor du installerede afhængighederne (x64 på x64, ARM64 på ARM64). SDK'ets
+installationstrin klargør oprindelige biblioteker til den pågældende maskine; genbrug ikke dens
+`node_modules` mappe til en anden arkitektur. Standardikonet fra Electron bruges;
+der kræves ikke noget brugerdefineret ikon eller installationsmateriale. Electrons programarkiv
+(ASAR) er deaktiveret i dette eksempel, så SDK'ets stier til oprindelige biblioteker peger på
+rigtige filer på disken.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Fejlfinding
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Installationsprogrammets output er usigneret, og dette undervisningseksempel har ingen tjeneste til
+udgivelse af opdateringer eller afhængighed af automatisk opdatering. Det er ikke et
+produktionsklart program.
 
-# View developer tools
-# Press F12 in the application
-```
+På Windows 11 x64 bestod ren installation, alle 10 enheds-/API-testene, Electron-smoke-
+testen, det oprindelige HTTP- `/v1/models` slutpunkt, den udpakkede build samt både NSIS-
+og portable pakning. Efter den nedenfor beskrevne opdatering af buildværktøjets afhængigheder
+bestod ren installation, enheds-/API-testene, smoke-testen, den udpakkede
+build samt både NSIS- og portable pakning igen. Den udpakkede build
+indeholdt de samme filer som før opdateringen. Modeldownload og chatinferens,
+installation af den genererede eksekverbare fil og brug på ARM64 er ikke
+blevet valideret.
 
-### Test
-```bash
-# Run unit tests
-npm test
+### Tilsidesættelser af buildværktøjets afhængigheder
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, den seneste stabile udgivelse, afhænger af versioner af
+`tar`, `glob` og `minimatch` med kendte sikkerhedsadvarsler. Disse pakker bruges kun
+af buildværktøjerne, ikke af det kørende program. Feltet `overrides` i
+flytter `package.json` builderen til de nyere versioner, som electron-builders
+næste hovedversion allerede bruger:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Tilsidesættelse | Virkning |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Erstatter `glob` 7 med `glob` 14.0.6 eller nyere |
+| `@electron/universal` `^3.0.6` | Bruger ASAR 4; kun nødvendigt til universelle macOS-builds |
+| `minimatch` `^11.0.8` for `app-builder-lib` | Erstatter builderens `minimatch` 10 |
+| `tar` `^8.0.2` med `app-builder-lib` | Builderen udpakker downloadede buildværktøjer med `tar` |
 
-## Ydelsesoptimering
+Posten `node-gyp` holder `node-gyp` på `tar` 7. node-gyp 12.4.0, som
+`@electron/rebuild` 4.2.1 bruger, kan ikke downloade Node.js-headere med `tar` 8.
+node-gyp 13.2.0 tilføjer `tar` understøttelse af 8. Når den version er tilgængelig, tilføjes en
+`node-gyp` `^13.2.0` tilsidesættelse, posten `tar` 7 fjernes, og
+`engines.node` intervallet hæves, så det passer til node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Dette eksempel bruger forudbyggede oprindelige biblioteker, så pakningen kører ikke node-gyp.
 
-### Hukommelseshåndtering
-- Effektiv virtualisering af beskeder
-- Automatisk affaldsindsamling
-- Overvågning af modelhukommelse
-- Ressourceoprydning ved afslutning
+Kør `npm audit` for at kontrollere sikkerhedsadvarsler for afhængigheder. Den 13. december 2026 viste den fulde
+audit **1 alvorligt** fund: `tar` 7.5.24, som kun bruges af `node-gyp`
+gennem `@electron/rebuild`. `npm audit --omit=dev` rapporterede **nul**. Kør ikke
+blindt: det kan ændre den testede værktøjskæde. `npm audit fix --force` uden omtanke: det kan ændre den testede værktøjskæde.
 
-### Renderingoptimering
-- Virtuel scrolling til lange samtaler
-- Lazy loading af beskedhistorik
-- Optimerede React/DOM-opdateringer
-- GPU-accelererede animationer
+## Fejlfinding og datalagring
 
-### Netværksoptimering
-- Forbindelsespooling
-- Batchning af forespørgsler
-- Automatisk genforsøg
-- Understøttelse af offline-tilstand
+Hvis opstarten mislykkes, viser programmet en fejldialog. Kontrollér meddelelsen,
+den ledige diskplads, netværksadgangen til den første download og modelkataloget.
+Du kan undersøge tilgængelige aliaser med `foundry model list` hvis den
+valgfrie CLI er installeret. Hvis standardaliaset ikke er tilgængeligt, skal du opdatere
+`model` standardværdien i `electron.js` før første start.
 
-## Sikkerhedsovervejelser
+Indstillinger og samtalehistorik gemmes af `electron-store` i Electrons
+datamappe for den enkelte bruger. Disse data er **ikke krypteret**. Når
+programmet lukkes, fjernes den aktuelle model fra hukommelsen, og SDK-administratoren frigøres.
+Indtast ikke følsomme oplysninger i dette undervisningseksempel.
 
-### Dataprivacy
-- Lokal-først arkitektur
-- Ingen dataoverførsel til skyen (lokal tilstand)
-- Krypteret samtaleopbevaring
-- Sikker håndtering af legitimationsoplysninger
+Hvis du allerede har startet en ældre version, erstatter en ændring af standardværdien i koden ikke
+et gemt modelvalg. Luk programmet, sikkerhedskopiér dets
+og fjern det `config.json` fra `Foundry Local Chat` eller
+`foundry-local-chat-windows11` mappen under `%APPDATA%` for at nulstille indstillinger
+og historik. Det præcise mappenavn afhænger af, hvordan Electron blev startet.
 
-### Applikationssikkerhed
-- Sandkasse til renderer-processer
-- Content Security Policy (CSP)
-- Ingen fjernudførelse af kode
-- Sikker IPC-kommunikation
+Skift til cloud, eksport af samtaler, Mica-effekter, automatiske opdateringer og
+ende-til-ende-test er ikke implementeret eller konfigureret i dette eksempel. Dets
+Content Security Policy blokerer netværksforbindelser fra renderer-processen; modelanmodninger
+sendes kun fra hovedprocessen.
 
-## Fejlfinding
+## Læs videre
 
-### Almindelige Problemer
-
-**Foundry Local Starter Ikke**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Fejl ved Modelloading**
-- Kontroller tilstrækkelig diskplads
-- Tjek internetforbindelse til downloads
-- Sørg for, at GPU-drivere er opdaterede
-- Prøv forskellige modelvarianter
-
-**Ydelsesproblemer**
-- Overvåg systemressourcer
-- Juster modelindstillinger
-- Aktiver hardwareacceleration
-- Luk andre ressourcekrævende applikationer
-
-### Fejltilstand
-Aktiver fejllogning ved at indstille miljøvariabler:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Bidrag
-
-### Udviklingsopsætning
-1. Fork repositoryet
-2. Opret en feature branch
-3. Installer afhængigheder: `npm install`
-4. Foretag ændringer og test
-5. Indsend en pull request
-
-### Kodestil
-- ESLint-konfiguration inkluderet
-- Prettier til kodeformatering
-- TypeScript for type-sikkerhed
-- JSDoc-kommentarer til dokumentation
-
-## Læringsresultater
-
-Efter at have gennemført dette eksempel vil du forstå:
-
-1. **Windows 11 Indbygget Udvikling**
-   - Implementering af Fluent Design System
-   - Integration med Windows-funktioner
-   - Elektron-sikkerheds bedste praksis
-
-2. **AI Model Integration**
-   - Foundry Local servicearkitektur
-   - Håndtering af modellivscyklus
-   - Ydelsesovervågning og optimering
-
-3. **Chat Systemer i Real-tid**
-   - Håndtering af streaming-svar
-   - Styring af samtaletilstand
-   - Brugeroplevelsesmønstre
-
-4. **Udvikling af Produktionsapplikationer**
-   - Fejlhåndtering og genopretning
-   - Ydelsesoptimering
-   - Sikkerhedsovervejelser
-   - Teststrategier
-
-## Næste Skridt
-
-- **Eksempel 09**: Multi-Agent Orchestration System
-- **Eksempel 10**: Foundry Local som værktøjsintegration
-- **Avancerede Emner**: Tilpasning af model finjustering
-- **Udrulning**: Mønstre for virksomhedsudrulning
-
-## Licens
-
-Dette eksempel følger samme licens som Microsoft Foundry Local-projektet.
+Udforsk [eksempel 09](../09/README.md) for orkestrering af flere agenter, eller
+[eksempel 10](../10/README.md) for værktøjsintegration. Se
+[Foundry Local JavaScript SDK v2-dokumentationen for oplysninger om SDK-API'er](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -43,11 +43,11 @@ Acest atelier suportă diverse medii hardware:
 ## Ce Vei Avea Nevoie
 
 ### Listă de Software ✅
-- **Python 3.10+** (Limbajul tău de programare)
-- **Ollama** (Rulează modelele AI pe calculatorul tău)
+- **Python 3.11+** (Limbajul tău de programare)
+- **Ollama** (Rulează modele AI pe computerul tău)
 - **VS Code** (Editorul tău de cod)
 - **Extensia Python** (Face VS Code mai inteligent)
-- **Git** (Pentru a trage codul)
+- **Git** (Pentru a descărca codul)
 
 ### Verificarea Hardware 💻
 - **Pot să rulez asta?**: 8GB RAM, 10GB spațiu liber (merge, dar poate fi lent)
@@ -58,11 +58,11 @@ Acest atelier suportă diverse medii hardware:
 
 ### Pasul 1: Upgrade Python
 
-Asigură-te că ai Python 3.10 sau mai nou:
+Asigură-te că ai Python 3.11 sau o versiune mai nouă:
 
 ```bash
 python --version
-# Ar trebui să afișeze Python 3.10.x sau o versiune mai nouă
+# Should show Python 3.11.x or higher
 ```
 
 Nu ai Python? Ia-l de pe [python.org](https://python.org) — este gratuit!
@@ -107,10 +107,19 @@ Serios, ești pregătit să începi. Hai să construit magică AI!
 Instalează toate dependențele necesare pentru atelier:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Aceasta va instala Microsoft Agent Framework și toate pachetele necesare. Ia-ți o cafea — configurarea inițială poate dura câteva minute! ☕*
+
+Rulați această comandă din rădăcina depozitului. Cerințele fixează versiuni compatibile ale Agent Framework
+și ale pachetelor Python pentru Ollama; DevUI și integrarea Ollama sunt pachete în previzualizare.
+Copiați `WorkshopForAgentic/code/.env.example` în `WorkshopForAgentic/code/.env`
+și setați `OLLAMA_CHAT_MODEL_ID` la `qwen3:8b`, care este listat în
+[biblioteca de modele Ollama](https://ollama.com/library/qwen3). Exemplele de căutare
+necesită și o cheie API Ollama în `OLLAMA_API_KEY`: căutarea web este un serviciu găzduit
+și trimite interogările de căutare către Ollama, chiar dacă conversațiile au loc local.
+Nu includeți niciodată cheia în commit. Porniți serverul Ollama înainte de a rula exemplele.
 
 ## Instrucțiuni Atelier
 
@@ -145,5 +154,5 @@ Ai găsit un bug? Ai o idee? Lasă un Issue sau PR! Ne place vibe-ul comunităț
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Declinare a responsabilității**:
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite rezultate din utilizarea acestei traduceri.
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
