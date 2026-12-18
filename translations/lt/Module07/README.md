@@ -1,85 +1,85 @@
-# 7 skyrius: EdgeAI pavyzdžiai
+# 07 skyrius: EdgeAI pavyzdžiai
 
-Edge AI – tai dirbtinio intelekto ir kraštinio skaičiavimo susiliejimas, leidžiantis vykdyti išmanųjį apdorojimą tiesiogiai įrenginiuose, nereikalaujant ryšio su debesimi. Šiame skyriuje nagrinėjami penki skirtingi EdgeAI įgyvendinimo būdai įvairiose platformose ir sistemose, demonstruojantys AI modelių veikimo krašte universalumą ir galią.
+Kraštinis dirbtinis intelektas (Edge AI) – tai dirbtinio intelekto ir kraštinių skaičiavimų sintezė, leidžianti išmaniai apdoroti duomenis tiesiogiai įrenginiuose, nepriklausant nuo ryšio su debesija. Šiame skyriuje aptariami penki skirtingi EdgeAI sprendimai, įgyvendinti naudojant skirtingas platformas ir sistemas, ir parodomas dirbtinio intelekto modelių vykdymo kraštiniuose įrenginiuose universalumas bei galimybės.
 
-## 1. EdgeAI NVIDIA Jetson Orin Nano platformoje
+## 1. EdgeAI sistemoje NVIDIA Jetson Orin Nano
 
-NVIDIA Jetson Orin Nano – tai proveržis prieinamo kraštinio AI skaičiavimo srityje, siūlantis iki 67 TOPS AI našumą kompaktiškoje, kreditinės kortelės dydžio formoje. Ši galinga Edge AI platforma demokratizuoja generatyvinio AI kūrimą tiek entuziastams, tiek studentams, tiek profesionaliems kūrėjams.
+NVIDIA Jetson Orin Nano yra prieinamo kraštinio DI skaičiavimo proveržis: kompaktiškame, kreditinės kortelės dydžio įrenginyje pasiekiama iki 67 TOPS DI sparta. Ši galinga kraštinio DI platforma suteikia galimybę kurti generatyviojo DI sprendimus mėgėjams, studentams ir profesionaliems kūrėjams.
 
-### Pagrindinės savybės
-- Siūlo iki 67 TOPS AI našumą – 1,7 karto geresnį nei ankstesnis modelis
-- 1024 CUDA branduoliai ir iki 32 Tensor branduolių AI apdorojimui
-- 6 branduolių Arm Cortex-A78AE v8.2 64-bit CPU su maksimaliu 1,5 GHz dažniu
-- Kaina tik $249, suteikiant kūrėjams, studentams ir entuziastams prieinamą platformą
+### Pagrindinės funkcijos
+- Užtikrina iki 67 TOPS DI spartą – 1,7 karto daugiau nei ankstesnės kartos įrenginys
+- 1024 CUDA branduoliai ir iki 32 Tensor branduolių DI apdorojimui
+- 6 branduolių 64 bitų Arm Cortex-A78AE v8.2 procesorius, kurio didžiausias dažnis – 1,5 GHz
+- Kaina – vos $249, todėl tai prieinamiausia platforma kūrėjams, studentams ir konstruktoriams
 
-### Pritaikymo sritys
-Jetson Orin Nano puikiai tinka modernių generatyvinių AI modelių, tokių kaip vizijos transformatoriai, dideli kalbos modeliai ir vizijos-kalbos modeliai, vykdymui. Jis specialiai sukurtas GenAI naudojimo atvejams, leidžiant vykdyti kelis LLM modelius delno dydžio įrenginyje. Populiarios pritaikymo sritys apima AI valdomą robotiką, išmaniuosius dronus, išmanias kameras ir autonominius kraštinius įrenginius.
+### Pritaikymas
+Jetson Orin Nano puikiai tinka šiuolaikiniams generatyviojo DI modeliams, įskaitant regos transformerius, didžiuosius kalbos modelius ir regos bei kalbos modelius, vykdyti. Jis specialiai sukurtas generatyviojo DI taikymams, o dabar delno dydžio įrenginyje galima vykdyti ir kelis LLM. Dažniausi naudojimo atvejai – DI valdomi robotai, išmanieji dronai, išmaniosios kameros ir autonominiai kraštiniai įrenginiai.
 
-**Sužinokite daugiau**: [NVIDIA Jetson Orin Nano SuperComputer: Kitas didelis žingsnis EdgeAI srityje](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**Sužinokite daugiau**: [NVIDIA Jetson Orin Nano superkompiuteris: kitas didelis proveržis EdgeAI srityje](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. EdgeAI mobiliose aplikacijose su .NET MAUI ir ONNX Runtime GenAI
+## 2. EdgeAI mobiliosiose programėlėse su .NET MAUI ir ONNX Runtime GenAI
 
-Šis sprendimas demonstruoja, kaip integruoti generatyvinį AI ir didelius kalbos modelius (LLMs) į daugiaplatformines mobiliąsias aplikacijas naudojant .NET MAUI (Multi-platform App UI) ir ONNX Runtime GenAI. Šis požiūris leidžia .NET kūrėjams kurti sudėtingas AI valdomas mobilias aplikacijas, kurios veikia natūraliai Android ir iOS įrenginiuose.
+Šis sprendimas parodo, kaip integruoti generatyvųjį DI ir didžiuosius kalbos modelius (LLM) į kelioms platformoms skirtas mobiliąsias programėles, naudojant .NET MAUI (Multi-platform App UI) ir ONNX Runtime GenAI. Taikant šį metodą, .NET kūrėjai gali kurti pažangias DI valdomas mobiliąsias programėles, kurios veikia tiesiogiai Android ir iOS įrenginiuose.
 
-### Pagrindinės savybės
-- Sukurta ant .NET MAUI platformos, suteikiant vieną kodų bazę tiek Android, tiek iOS aplikacijoms
-- ONNX Runtime GenAI integracija leidžia vykdyti generatyvinius AI modelius tiesiogiai mobiliuosiuose įrenginiuose
-- Palaiko įvairius aparatūros akceleratorius, pritaikytus mobiliesiems įrenginiams, įskaitant CPU, GPU ir specializuotus AI procesorius
-- Platformos optimizacijos, tokios kaip CoreML iOS ir NNAPI Android per ONNX Runtime
-- Įgyvendina visą generatyvinio AI ciklą, įskaitant išankstinį ir po apdorojimą, inferenciją, logitų apdorojimą, paiešką ir atranką, bei KV talpyklos valdymą
+### Pagrindinės funkcijos
+- Sukurta naudojant .NET MAUI sistemą, todėl Android ir iOS programėlėms pakanka vienos kodų bazės
+- ONNX Runtime GenAI integracija leidžia generatyviojo DI modelius vykdyti tiesiogiai mobiliuosiuose įrenginiuose
+- Palaikomi įvairūs mobiliesiems įrenginiams pritaikyti spartintuvai, įskaitant CPU, GPU ir specializuotus mobiliųjų įrenginių DI procesorius
+- ONNX Runtime teikia konkrečioms platformoms skirtas optimizacijas, pavyzdžiui, CoreML, skirtą iOS, ir NNAPI, skirtą Android
+- Įgyvendinamas visas generatyviojo DI ciklas, įskaitant išankstinį ir paskesnį apdorojimą, išvadų generavimą, logits apdorojimą, paiešką ir atranką bei KV talpyklos valdymą
 
 ### Kūrimo privalumai
-.NET MAUI požiūris leidžia kūrėjams pasinaudoti savo esamais C# ir .NET įgūdžiais kuriant daugiaplatformines AI aplikacijas. ONNX Runtime GenAI sistema palaiko įvairias modelių architektūras, tokias kaip Llama, Mistral, Phi, Gemma ir daugelį kitų. Optimizuoti ARM64 branduoliai pagreitina INT4 kvantizuotą matricų dauginimą, užtikrinant efektyvų veikimą mobilioje aparatūroje, išlaikant pažįstamą .NET kūrimo patirtį.
+Taikant .NET MAUI metodą, kūrėjai gali pasitelkti jau turimus C# # ir .NET įgūdžius bei kurti kelioms platformoms skirtas DI programėles. ONNX Runtime GenAI sistema palaiko įvairias modelių architektūras, įskaitant Llama, Mistral, Phi, Gemma ir daugelį kitų. Optimizuoti ARM64 branduoliai spartina INT4 kvantizuotą matricų daugybą, todėl mobiliojoje aparatinėje įrangoje užtikrinamas efektyvus veikimas ir išsaugoma įprasta .NET kūrimo aplinka.
 
 ### Naudojimo atvejai
-Šis sprendimas idealiai tinka kūrėjams, norintiems kurti AI valdomas mobilias aplikacijas naudojant .NET technologijas, įskaitant išmaniuosius pokalbių robotus, vaizdų atpažinimo aplikacijas, kalbos vertimo įrankius ir personalizuotas rekomendacijų sistemas, kurios veikia visiškai įrenginyje, užtikrinant privatumą ir galimybę dirbti neprisijungus.
+Šis sprendimas puikiai tinka kūrėjams, norintiems .NET technologijomis kurti DI valdomas mobiliąsias programėles, pavyzdžiui, išmaniuosius pokalbių robotus, vaizdų atpažinimo programėles, kalbų vertimo įrankius ir suasmenintų rekomendacijų sistemas. Jos veikia tik įrenginyje, todėl užtikrinamas didesnis privatumas ir galimybė dirbti neprisijungus.
 
 **Sužinokite daugiau**: [.NET MAUI ONNX Runtime GenAI pavyzdys](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI Azure platformoje su mažų kalbos modelių varikliu
+## 3. EdgeAI Azure aplinkoje su mažųjų kalbos modelių varikliu
 
-Microsoft Azure pagrįstas EdgeAI sprendimas orientuojasi į efektyvų mažų kalbos modelių (SLMs) diegimą debesų-krašto hibridinėse aplinkose. Šis požiūris sujungia debesų masto AI paslaugas su krašto diegimo poreikiais.
+Microsoft Azure pagrįstas EdgeAI sprendimas skirtas efektyviam mažųjų kalbos modelių (SLM) diegimui mišriose debesijos ir kraštinių įrenginių aplinkose. Šis metodas sujungia debesijos DI paslaugų mastelio galimybes su kraštinių įrenginių diegimo poreikiais.
 
 ### Architektūros privalumai
-- Sklandi integracija su Azure AI paslaugomis
-- SLM/LLM ir daugiarūšių modelių vykdymas įrenginyje ir debesyje naudojant ONNX Runtime
-- Optimizuota įmonės masto diegimui
-- Palaikymas nuolatiniam modelių atnaujinimui ir valdymui
+- Sklandi integracija su Azure DI paslaugomis
+- Vykdykite SLM,/LLM ir multimodalinius modelius įrenginyje bei debesijoje naudodami ONNX Runtime
+- Optimizuota diegimui įmonės mastu
+- Palaikomi nuolatiniai modelių naujinimai ir valdymas
 
 ### Naudojimo atvejai
-Azure EdgeAI įgyvendinimas puikiai tinka scenarijams, kuriems reikalingas įmonės lygio AI diegimas su debesų valdymo galimybėmis. Tai apima išmanų dokumentų apdorojimą, realaus laiko analizę ir hibridinius AI darbo procesus, kurie pasinaudoja tiek debesų, tiek krašto skaičiavimo ištekliais.
+Azure EdgeAI sprendimas puikiai tinka atvejams, kai reikia įmonės lygio DI diegimo ir debesija pagrįsto valdymo. Tai apima išmanųjį dokumentų apdorojimą, analizę realiuoju laiku ir mišrias DI darbo eigas, kuriose naudojami debesijos ir kraštinių įrenginių skaičiavimo ištekliai.
 
 **Sužinokite daugiau**: [Azure EdgeAI SLM variklis](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
 ## [4. EdgeAI su Windows ML](./windowdeveloper.md)
 
-Windows ML – tai Microsoft pažangus vykdymo laikas, optimizuotas efektyviam modelių vykdymui įrenginyje ir supaprastintam diegimui, kuris yra Windows AI Foundry pagrindas. Ši platforma leidžia kūrėjams kurti AI valdomas Windows aplikacijas, pasinaudojant visais PC aparatūros privalumais.
+Windows ML – pažangiausia Microsoft vykdymo aplinka, optimizuota našiam modelių išvadų generavimui įrenginyje ir paprastesniam diegimui. Ji yra Windows AI Foundry pagrindas. Ši platforma leidžia kūrėjams kurti DI valdomas Windows programėles, išnaudojančias visas kompiuterio aparatinės įrangos galimybes.
 
 ### Platformos galimybės
-- Veikia visuose Windows 11 kompiuteriuose, kuriuose įdiegta versija 24H2 (build 26100) ar naujesnė
-- Veikia visuose x64 ir ARM64 PC įrenginiuose, net ir tuose, kurie neturi NPU ar GPU
-- Leidžia kūrėjams naudoti savo modelius ir efektyviai juos diegti visoje silicio partnerių ekosistemoje, įskaitant AMD, Intel, NVIDIA ir Qualcomm, apimančius CPU, GPU, NPU
-- Naudojant infrastruktūros API, kūrėjams nebereikia kurti kelių aplikacijos versijų, kad būtų galima taikyti skirtingą silicio
+- Veikia visuose Windows 11 kompiuteriuose, kuriuose naudojama 24H2 versija (26100 komponavimo versija) arba naujesnė
+- Veikia visoje x64 ir ARM64 kompiuterių aparatinėje įrangoje, net ir kompiuteriuose be NPU ar GPU
+- Leidžia kūrėjams naudoti savo modelius ir efektyviai juos diegti įvairių lustų gamintojų – AMD, Intel, NVIDIA ir Qualcomm – aparatinėje įrangoje, apimančioje CPU, GPU ir NPU
+- Naudojant infrastruktūros API, kūrėjams nebereikia kurti kelių programėlės versijų, skirtų skirtingiems lustams
 
-### Kūrėjų privalumai
-Windows ML abstrahuoja aparatūrą ir vykdymo teikėjus, todėl galite susitelkti į savo kodo rašymą. Be to, Windows ML automatiškai atnaujinama, kad palaikytų naujausius NPU, GPU ir CPU, kai jie išleidžiami. Platforma suteikia vieningą sistemą AI kūrimui įvairioje Windows aparatūros ekosistemoje.
+### Privalumai kūrėjams
+Windows ML paslepia aparatinės įrangos ir vykdymo teikėjų sudėtingumą, todėl galite susitelkti į kodo rašymą. Be to, Windows ML automatiškai atnaujinama, kad palaikytų naujausius NPU, GPU ir CPU jiems pasirodžius. Platforma suteikia bendrą DI kūrimo sistemą, skirtą įvairiai Windows aparatinės įrangos ekosistemai.
 
 **Sužinokite daugiau**: 
 - [Windows ML apžvalga](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI kūrimo vadovas](./windowdeveloper.md) – Išsamus vadovas Windows Edge AI kūrimui
+- [Windows EdgeAI kūrimo vadovas](./windowdeveloper.md) – išsamus Windows Edge AI kūrimo vadovas
 
-## [5. EdgeAI su Foundry Local aplikacijomis](./foundrylocal.md)
+## [5. EdgeAI su Foundry Local programomis](./foundrylocal.md)
 
-Foundry Local leidžia Windows ir Mac kūrėjams kurti Retrieval Augmented Generation (RAG) aplikacijas, naudojant vietinius išteklius .NET, derinant vietinius kalbos modelius su semantinės paieškos galimybėmis. Šis požiūris suteikia privatumo orientuotus AI sprendimus, veikiančius visiškai vietinėje infrastruktūroje.
+Foundry Local leidžia Windows ir Mac kūrėjams kurti papildytu generavimu iš paieškos (RAG) pagrįstas programėles, naudojančias vietinius išteklius ir .NET, derinant vietinius kalbos modelius su semantinės paieškos galimybėmis. Taip sukuriami privatumą užtikrinantys DI sprendimai, veikiantys vien vietinėje infrastruktūroje.
 
 ### Techninė architektūra
-- Derina Phi kalbos modelį, vietinius įterpimus ir semantinį branduolį, kad sukurtų RAG scenarijų
-- Naudoja įterpimus kaip vektorius (masyvus) slankiojo kablelio reikšmių, kurios atspindi turinį ir jo semantinę prasmę
-- Semantinis branduolys veikia kaip pagrindinis organizatorius, integruojantis Phi ir išmaniuosius komponentus, kad sukurtų sklandų RAG procesą
-- Palaikymas vietinėms vektorių duomenų bazėms, įskaitant SQLite ir Qdrant
+- Derina Phi kalbos modelį, vietinius įterpinius ir Semantic Kernel, kad būtų sukurtas RAG scenarijus
+- Naudoja įterpinius kaip vektorių (masyvus) iš slankiojo kablelio skaičių, kurie apibūdina turinį ir jo semantinę reikšmę
+- Semantic Kernel veikia kaip pagrindinis orkestratorius, integruojantis Phi ir Smart Components į vientisą RAG konvejerį
+- Palaikomos vietinės vektorių duomenų bazės, įskaitant SQLite ir Qdrant
 
 ### Įgyvendinimo privalumai
-RAG, arba Retrieval Augmented Generation, iš esmės reiškia „ieškoti informacijos ir įtraukti ją į užklausą“. Šis vietinis įgyvendinimas užtikrina duomenų privatumą, tuo pačiu teikiant išmanius atsakymus, pagrįstus individualizuotomis žinių bazėmis. Požiūris ypač vertingas įmonių scenarijams, kuriems reikalingas duomenų suverenitetas ir galimybė veikti neprisijungus.
+RAG, arba papildytas generavimas iš paieškos, tėra įmantrus būdas pasakyti „suraskite reikiamą informaciją ir įtraukite ją į užklausą“. Šis vietinis sprendimas užtikrina duomenų privatumą ir pateikia išmanius atsakymus, pagrįstus pasirinktomis žinių bazėmis. Šis metodas ypač naudingas įmonėms, kurioms svarbus duomenų suverenumas ir galimybė dirbti neprisijungus.
 
 **Sužinokite daugiau**: 
 - [Foundry Local](./foundrylocal.md)
@@ -87,85 +87,89 @@ RAG, arba Retrieval Augmented Generation, iš esmės reiškia „ieškoti inform
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local siūlo OpenAI suderinamą REST serverį, kurį valdo ONNX Runtime, skirtą modelių vykdymui vietoje Windows sistemoje. Žemiau pateikiama greita, patvirtinta santrauka; išsamią informaciją rasite oficialiuose dokumentuose.
+Microsoft Foundry Local teikia su OpenAI suderinamą REST serverį, veikiantį ONNX Runtime pagrindu ir skirtą modeliams vykdyti vietinėje Windows aplinkoje. Toliau pateikiama trumpa, patikrinta santrauka; išsamesnės informacijos ieškokite oficialioje dokumentacijoje.
 
-- Pradėkite: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Pradžia: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architektūra: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI nuoroda: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Pilnas Windows vadovas šiame repozitoriume: [foundrylocal.md](./foundrylocal.md)
+- Visas Windows vadovas šioje saugykloje: [foundrylocal.md](./foundrylocal.md)
 
-Įdiegimas arba atnaujinimas Windows (cmd.exe):
+Diegimas arba naujinimas Windows sistemoje (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-Naršykite CLI kategorijas:
+CLI kategorijų peržiūra:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-Vykdykite modelį ir atraskite dinaminį galinį tašką:
+Modelio paleidimas ir dinaminio galinio punkto radimas:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Greitas REST patikrinimas, norint išvardyti modelius (pakeiskite PORT iš statuso):
+Windows Foundry Local v2.5.0 pavyzdyje `qwen3-0.6b` yra CLI pseudonimas. Modelių ir jų variantų prieinamumas gali priklausyti nuo tikslinio įrenginio; katalogo informacijos ieškokite [Foundry Local vadove](./foundrylocal.md) .
+
+Greitas REST patikrinimas modelių sąrašui gauti (PORT reikšmę pakeiskite status komandos rezultatu):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 Patarimai:
-- SDK integracija: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Naudokite savo modelį (kompiliavimas): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- SDK integravimas: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Naudokite savo modelį (kompiliuoti): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
 ## Windows EdgeAI kūrimo ištekliai
 
-Kūrėjams, kurie orientuojasi į Windows platformą, sukūrėme išsamų vadovą, apimantį visą Windows EdgeAI ekosistemą. Šis šaltinis pateikia detalią informaciją apie Windows AI Foundry, įskaitant API, įrankius ir geriausią praktiką EdgeAI kūrimui Windows sistemoje.
+Kūrėjams, kuriantiems būtent Windows platformai, parengėme išsamų vadovą, apimantį visą Windows EdgeAI ekosistemą. Jame pateikiama išsami informacija apie Windows AI Foundry, įskaitant API, įrankius ir geriausią EdgeAI kūrimo Windows sistemoje praktiką.
 
 ### Windows AI Foundry platforma
-Windows AI Foundry platforma siūlo išsamų įrankių ir API rinkinį, specialiai sukurtą Edge AI kūrimui Windows įrenginiuose. Tai apima specializuotą palaikymą NPU-akseleruotai aparatūrai, Windows ML integraciją ir platformos optimizavimo technikas.
+Windows AI Foundry platformoje pateikiamas išsamus įrankių ir API rinkinys, specialiai skirtas Edge AI kurti Windows įrenginiuose. Jame numatyta speciali NPU spartinamos aparatinės įrangos palaikymo funkcija, Windows ML integracija ir platformai būdingi optimizavimo metodai.
 
-**Išsamus vadovas**: [Windows EdgeAI kūrimo vadovas](../windowdeveloper.md)
+**Išsamus vadovas**: [Windows EdgeAI kūrimo vadovas](./windowdeveloper.md)
 
-Šis vadovas apima:
-- Windows AI Foundry platformos apžvalgą ir komponentus
-- Phi Silica API efektyviai inferencijai NPU aparatūroje
-- Kompiuterinės vizijos API vaizdų apdorojimui ir OCR
-- Windows ML vykdymo laiko integraciją ir optimizavimą
+Šiame vadove aptariama:
+- Windows AI Foundry platformos apžvalga ir komponentai
+- Phi Silica API, skirta efektyviam išvadų generavimui NPU aparatinėje įrangoje
+- Kompiuterinės regos API, skirtos vaizdams apdoroti ir OCR
+- Windows ML vykdymo aplinkos integravimas ir optimizavimas
 - Foundry Local CLI vietiniam kūrimui ir testavimui
-- Aparatūros optimizavimo strategijas Windows įrenginiams
-- Praktinius įgyvendinimo pavyzdžius ir geriausią praktiką
+- Windows įrenginių aparatinės įrangos optimizavimo strategijos
+- Praktiniai įgyvendinimo pavyzdžiai ir geriausia praktika
 
-### [AI įrankių rinkinys Edge AI kūrimui](./aitoolkit.md)
-Kūrėjams, naudojantiems Visual Studio Code, AI įrankių rinkinys suteikia išsamų kūrimo aplinką, specialiai sukurtą Edge AI aplikacijų kūrimui, testavimui ir diegimui. Šis įrankių rinkinys supaprastina visą Edge AI kūrimo procesą VS Code aplinkoje.
+### [AI Toolkit, skirtas Edge AI kurti](./aitoolkit.md)
+Visual Studio Code naudojantiems kūrėjams AI Toolkit plėtinys suteikia išsamią kūrimo aplinką, skirtą Edge AI programėlėms kurti, testuoti ir diegti. Šis įrankių rinkinys supaprastina visą Edge AI kūrimo eigą VS Code aplinkoje.
 
-**Kūrimo vadovas**: [AI įrankių rinkinys Edge AI kūrimui](./aitoolkit.md)
+**Kūrimo vadovas**: [AI Toolkit, skirtas Edge AI kurti](./aitoolkit.md)
 
-AI įrankių rinkinio vadovas apima:
-- Modelių atradimą ir pasirinkimą krašto diegimui
-- Vietinio testavimo ir optimizavimo darbo procesus
-- ONNX ir Ollama integraciją krašto modeliams
-- Modelių konvertavimo ir kvantizavimo technikas
-- Agentų kūrimą krašto scenarijams
-- Našumo vertinimą ir stebėjimą
-- Diegimo paruošimą ir geriausią praktiką
+AI Toolkit vadove aptariama:
+- Modelių paieška ir pasirinkimas diegimui kraštiniuose įrenginiuose
+- Vietinio testavimo ir optimizavimo darbo eigos
+- ONNX ir Ollama integravimas su kraštinių įrenginių modeliais
+- Modelių konvertavimo ir kvantavimo metodai
+- Agentų kūrimas kraštinių įrenginių scenarijams
+- Našumo vertinimas ir stebėsena
+- Pasirengimas diegti ir geriausia praktika
 
 ## Išvada
 
-Šie penki EdgeAI įgyvendinimai demonstruoja Edge AI sprendimų brandą ir įvairovę, prieinamą šiandien. Nuo aparatūros-akseleruotų kraštinių įrenginių, tokių kaip Jetson Orin Nano, iki programinės įrangos sistemų, tokių kaip ONNX Runtime GenAI ir Windows ML, kūrėjai turi precedento neturinčias galimybes diegti išmaniąsias aplikacijas krašte.
+Šie penki EdgeAI sprendimai rodo, kokie brandūs ir įvairūs šiandien prieinami kraštinio DI sprendimai. Nuo aparatine įranga spartinamų kraštinių įrenginių, tokių kaip Jetson Orin Nano, iki programinės įrangos sistemų, tokių kaip ONNX Runtime GenAI ir Windows ML, kūrėjai turi daugiau galimybių nei bet kada diegti išmaniąsias programėles kraštiniuose įrenginiuose. 
 
-Bendras visų šių platformų bruožas – AI galimybių demokratizavimas, leidžiantis sudėtingą mašininį mokymąsi pasiekti kūrėjams, turintiems skirtingus įgūdžių lygius ir naudojimo atvejus. Nesvarbu, ar kuriate mobilias aplikacijas, darbalaukio programinę įrangą, ar įterptines sistemas, šie EdgeAI sprendimai suteikia pagrindą naujos kartos išmaniosioms aplikacijoms, kurios veikia efektyviai ir privačiai krašte.
+Visoms šioms platformoms bendra tai, kad jos suteikia DI galimybes visiems ir leidžia įvairaus lygio įgūdžių bei skirtingų poreikių kūrėjams naudotis pažangiuoju mašininiu mokymusi. Nesvarbu, ar kuriate mobiliąsias programėles, darbalaukio programinę įrangą, ar įterptines sistemas, šie EdgeAI sprendimai yra pagrindas naujos kartos išmaniosioms programėlėms, efektyviai ir saugiai veikiančioms kraštiniuose įrenginiuose.
 
-Kiekviena platforma siūlo unikalius privalumus: Jetson Orin Nano aparatūros-akseleruotam kraštiniam skaičiavimui, ONNX Runtime GenAI daugiaplatforminiam mobiliam kūrimui, Azure EdgeAI įmonės debesų-krašto integracijai, Windows ML Windows-natūralioms aplikacijoms ir Foundry Local privatumo orientuotoms RAG įgyvendinimams. Kartu jos sudaro išsamią EdgeAI kūrimo ekosistemą.
+Kiekviena platforma turi savų privalumų: Jetson Orin Nano skirtas aparatine įranga spartinamiems kraštiniams skaičiavimams, ONNX Runtime GenAI – kelioms platformoms skirtoms mobiliosioms programėlėms kurti, Azure EdgeAI – įmonių debesijos ir kraštinių įrenginių integracijai, Windows ML – savosioms Windows programėlėms, o Foundry Local – privatumą užtikrinantiems RAG sprendimams. Kartu jos sudaro išsamią EdgeAI kūrimo ekosistemą.
 
-[Next AI Toolkit](aitoolkit.md)
+[Kitas: AI Toolkit](aitoolkit.md)
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

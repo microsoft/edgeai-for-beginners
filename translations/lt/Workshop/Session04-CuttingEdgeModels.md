@@ -14,18 +14,18 @@ Palyginkite didelius kalbos modelius (LLM) ir mažus kalbos modelius (SLM) vieti
 
 ## Reikalavimai
 
-- Užbaigtos sesijos 1–3
-- Įdiegtas `chainlit` (jau įtrauktas į `requirements.txt` Module08)
-- Naršyklė, palaikanti WebGPU (Edge / Chrome naujausia versija Windows 11)
-- Veikiantis Foundry Local (`foundry service status`)
+- 1–3 sesijos baigtos
+- `chainlit` įdiegta (jau yra `requirements.txt` skirtame Module08)
+- WebGPU palaikanti naršyklė (Edge / naujausia Chrome versija sistemoje Windows 11)
+- Foundry Local veikia (`foundry server status`)
 
 ### Pastabos apie skirtingas platformas
 
 Windows išlieka pagrindinė tikslinė aplinka. macOS kūrėjams, laukiantiems vietinių dvejetainių failų:
-1. Paleiskite Foundry Local Windows 11 virtualioje mašinoje (Parallels / UTM) ARBA nuotoliniame Windows darbo kompiuteryje.
-2. Atidarykite paslaugą (numatytasis prievadas 5273) ir nustatykite macOS:
+1. Paleiskite Foundry Local Windows 11 virtualiojoje mašinoje (Parallels / UTM) ARBA nuotolinėje Windows darbo stotyje.
+2. Padarykite paslaugą prieinamą tik patikimame tinkle, naudokite URL, kurį rodo `foundry server status`, ir nustatykite galinį tašką macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. Naudokite tuos pačius Python virtualios aplinkos veiksmus kaip ankstesnėse sesijose.
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### 1. Palyginkite Phi (SLM) ir GPT-OSS-20B (LLM) (6 min)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Stebėkite: atsakymų gilumą, faktinį tikslumą, stilistinį turtingumą, vėlavimą.
@@ -79,10 +79,10 @@ Pritaikykite pradžios projektą `04-webgpu-inference` (sukurkite `samples/04-cu
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -108,6 +108,7 @@ Minimalus `samples/04-cutting-edge/chainlit_app.py`:
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -262,6 +279,6 @@ Naudokite nuoseklią matavimo struktūrą visiems modeliams, kad užtikrintumėt
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

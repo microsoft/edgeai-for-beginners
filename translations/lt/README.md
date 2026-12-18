@@ -1,37 +1,35 @@
-# EdgeAI pradedantiesiems
+# EdgeAI pradedantiesiems 
 
 
-![Kurso viršelio nuotrauka](../../translated_images/lt/cover.eb18d1b9605d754b.webp)
+![Kurso viršelio vaizdas](../../translated_images/lt/cover.eb18d1b9605d754b.webp)
 
-[![GitHub indėlininkai](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
+[![GitHub bendraautoriai](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
 [![GitHub problemos](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
-[![GitHub pakėlimo prašymai](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub ištraukimo užklausos](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
+[![Kviečiame teikti ištraukimo užklausas](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub stebėtojai](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
-[![GitHub šakės](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![GitHub žvaigždės](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
+[![GitHub šakutės](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
 
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Sekite šiuos veiksmus, kad pradėtumėte naudotis šiomis ištekliais:
+Norėdami pradėti naudotis šiais ištekliais, atlikite toliau nurodytus veiksmus:
 
-1. **Darykite šakę iš saugyklos**: Spustelėkite [![GitHub šakės](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-2. **Klonuokite saugyklą**: `git clone https://github.com/microsoft/edgeai-for-beginners.git`
-3. [**Prisijunkite prie Azure AI Foundry Discord ir susitikite su ekspertais bei kitais kūrėjais**](https://discord.com/invite/ByRwuEEgH4)
+1. **Sukurkite saugyklos šakutę**: Spustelėkite [![GitHub šakutės](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
+2. **Klonuokite saugyklą**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
+3. [**Prisijunkite prie „Azure AI Foundry“ Discord ir susipažinkite su ekspertais bei kitais kūrėjais**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 Daugiakalbė palaikymas
+### 🌐 Palaikymas keliomis kalbomis
 
-#### Palaikoma per GitHub Action (automatinis ir visada atnaujintas)
+#### Vertimus prižiūri [„Co-op Translator“](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](./README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arabų](../ar/README.md) | [Bengalų](../bn/README.md) | [Bulgarų](../bg/README.md) | [Birmiečių (Mianmaras)](../my/README.md) | [Kinų (Supaprastinta)](../zh-CN/README.md) | [Kinų (Tradicinė, Honkongas)](../zh-HK/README.md) | [Kinų (Tradicinė, Makao)](../zh-MO/README.md) | [Kinų (Tradicinė, Taivanas)](../zh-TW/README.md) | [Kroatų](../hr/README.md) | [Čekų](../cs/README.md) | [Danų](../da/README.md) | [Olandų](../nl/README.md) | [Estų](../et/README.md) | [Suomių](../fi/README.md) | [Prancūzų](../fr/README.md) | [Vokiečių](../de/README.md) | [Graikų](../el/README.md) | [Hebrajų](../he/README.md) | [Hindi](../hi/README.md) | [Vengrų](../hu/README.md) | [Indoneziečių](../id/README.md) | [Italų](../it/README.md) | [Japonų](../ja/README.md) | [Kanadų](../kn/README.md) | [Khmerų](../km/README.md) | [Korėjiečių](../ko/README.md) | [Lietuvių](./README.md) | [Malajų](../ms/README.md) | [Malajalių](../ml/README.md) | [Maratų](../mr/README.md) | [Nepaliečių](../ne/README.md) | [Nigerijos pidžinas](../pcm/README.md) | [Norvegų](../no/README.md) | [Persų (Farsi)](../fa/README.md) | [Lenkų](../pl/README.md) | [Portugalų (Brazilija)](../pt-BR/README.md) | [Portugalų (Portugalija)](../pt-PT/README.md) | [Pandžabų (Gurmukhi)](../pa/README.md) | [Rumunų](../ro/README.md) | [Rusų](../ru/README.md) | [Serbų (Kirilica)](../sr/README.md) | [Slovakų](../sk/README.md) | [Slovėnų](../sl/README.md) | [Ispanų](../es/README.md) | [Svahilių](../sw/README.md) | [Švedų](../sv/README.md) | [Tagalų (Filipinų)](../tl/README.md) | [Tamilų](../ta/README.md) | [Telugų](../te/README.md) | [Tajų](../th/README.md) | [Turkų](../tr/README.md) | [Ukrainiečių](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamiečių](../vi/README.md)
 
-> **Norite klonuoti vietoje?**
+> **Norite klonuoti vietoje??**
 >
-> Ši saugykla apima daugiau nei 50 kalbų vertimų, todėl ženkliai padidėja atsisiuntimo dydis. Klonuoti be vertimų, naudokite riboto klonavimo funkciją (sparse checkout):
+> Šioje saugykloje yra daugiau nei 50 vertimų, todėl atsisiuntimo dydis gerokai padidėja. Norėdami klonuoti be vertimų, naudokite dalinį išsiregistravimą:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -47,185 +45,185 @@ Sekite šiuos veiksmus, kad pradėtumėte naudotis šiomis ištekliais:
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tai suteikia viską, ko jums reikia kursui užbaigti ir žymiai spartesniam atsisiuntimui.
+> Taip gausite viską, ko reikia kursui užbaigti, o atsisiuntimas bus gerokai greitesnis.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Jei norite papildomų palaikomų vertimų kalbų, jos išvardytos [čia](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**Jei norite papildomų vertimų, palaikomų kalbų sąrašą rasite [čia](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 ## Įvadas
 
-Sveiki atvykę į **EdgeAI pradedantiesiems** – jūsų visapusiška kelionė į transformuojantį Edge Dirbtinio Intelekto pasaulį. Šis kursas sujungia galingas DI galimybes su praktiniu, realaus pasaulio diegimu ant periferinių įrenginių, suteikdamas jums galimybę pasinaudoti DI potencialu tiesiogiai ten, kur generuojami duomenys ir kur reikia priimti sprendimus.
+Sveiki atvykę į **EdgeAI pradedantiesiems** – išsamų jūsų kelią į transformuojantį kraštinio dirbtinio intelekto pasaulį. Šis kursas sujungia galingas DI galimybes su praktiniu jų taikymu realiomis sąlygomis kraštiniuose įrenginiuose, kad galėtumėte panaudoti DI potencialą ten, kur generuojami duomenys ir priimami sprendimai.
 
 ### Ko išmoksite
 
-Šis kursas ves jus nuo pagrindinių sąvokų iki gamybai paruoštų sprendimų, apimdamas:
-- **Maži kalbos modeliai (SLM)**, optimizuoti periferiniam diegimui
-- **Įrangos suvokimas optimizavimas** įvairiose platformose
-- **Realaus laiko apdorojimas** su privatumo apsaugos galimybėmis
-- **Gamybinis diegimas** įmonių taikymams
+Šiame kurse nuo pagrindinių sąvokų pereisite prie gamybai paruoštų sprendimų ir aptarsite:
+- **Mažus kalbos modelius (SLM)** optimizuotus diegti kraštiniuose įrenginiuose
+- **Aparatūrai pritaikytą optimizavimą** įvairiose platformose
+- **Realaus laiko išvadas** užtikrinant duomenų privatumą
+- **Diegimą gamybinėje aplinkoje** įmonių taikomųjų programų strategijas
 
 ### Kodėl EdgeAI svarbus
 
-Edge DI reiškia paradigmą, sprendžiančią svarbias šiuolaikines problemas:
-- **Privatumas ir saugumas**: apdorokite jautrius duomenis vietoje, be debesijos
-- **Realaus laiko našumas**: pašalinkite tinklo delsą laikui jautrioms programoms
-- **Sąnaudų efektyvumas**: sumažinkite pralaidumo ir debesijos išlaidas
-- **Atsparios operacijos**: išlikite veiksmingi nutrūkus tinklui
-- **Reguliacinė atitiktis**: atitinkite duomenų suvereniteto reikalavimus
+Kraštinis DI keičia paradigmą ir padeda spręsti svarbiausius šiuolaikinius iššūkius:
+- **Privatumas ir saugumas**: Apdorokite jautrius duomenis vietoje, neatskleisdami jų debesijai
+- **Našumas realiuoju laiku**: Pašalinkite tinklo delsą laiko požiūriu svarbiose programose
+- **Ekonomiškumas**: Sumažinkite pralaidumo ir debesijos skaičiavimo išlaidas
+- **Veiklos atsparumas**: Išsaugokite funkcionalumą nutrūkus tinklo ryšiui
+- **Teisės aktų laikymasis**: Atitikite duomenų suvereniteto reikalavimus
 
-### Edge DI
+### Kraštinis DI
 
-Edge DI reiškia DI algoritmų ir kalbos modelių paleidimą vietoje ant įrangos, arti duomenų generavimo vietos be priklausomybės nuo debesijos išteklių dėl apdorojimo. Tai sumažina delsą, pagerina privatumą ir leidžia priimti sprendimus realiu laiku.
+Kraštinis DI – tai DI algoritmų ir kalbos modelių vykdymas vietoje, aparatinėje įrangoje, netoli duomenų generavimo vietos, nenaudojant debesijos išteklių išvadoms atlikti. Tai sumažina delsą, sustiprina privatumą ir leidžia priimti sprendimus realiuoju laiku.
 
 ### Pagrindiniai principai:
-- **Vietinis apdorojimas**: DI modeliai veikia ant periferinių įrenginių (telefonai, maršrutizatoriai, mikrovaldikliai, pramoniniai kompiuteriai)
-- **Veikimas be interneto**: veikia be nuolatinio interneto ryšio
-- **Maža delsos trukmė**: momentiniai atsakymai tinka realaus laiko sistemoms
-- **Duomenų suverenitetas**: jautrių duomenų saugojimas vietoje, gerinant saugumą ir atitiktį
+- **Išvados įrenginyje**: DI modeliai veikia kraštiniuose įrenginiuose (telefonuose, maršruto parinktuvuose, mikrovaldikliuose, pramoniniuose kompiuteriuose)
+- **Veikimas neprisijungus**: Veikia be nuolatinio interneto ryšio
+- **Maža delsa**: Momentiniai atsakymai, tinkami realaus laiko sistemoms
+- **Duomenų suverenitetas**: Jautrūs duomenys lieka vietoje, todėl pagerėja saugumas ir atitiktis reikalavimams
 
 ### Maži kalbos modeliai (SLM)
 
-SLM, tokie kaip Phi-4, Mistral-7B ir Gemma, yra optimizuotos didelių LLM versijos – apmokytos ar distiliuotos:
-- **Sumažintas atminties poreikis**: efektyvus ribotos periferinės atminties naudojimas
-- **Mažesnė skaičiavimo apkrova**: optimizuoti CPU ir periferinių GPU našumui
-- **Greitas paleidimas**: greita inicializacija reaguojančioms programoms
+Tokie SLM kaip Phi-4, Mistral-7B ir Gemma yra optimizuotos didesnių LLM versijos, parengtos arba distiliuotos taip, kad pasižymėtų:
+- **Mažesniu atminties poreikiu**: Efektyviu ribotos kraštinio įrenginio atminties naudojimu
+- **Mažesniu skaičiavimo poreikiu**: Optimizuotos procesorių ir kraštinių GPU našumui
+- **Trumpesne paleidimo trukme**: Greita inicializacija, užtikrinanti spartų programų veikimą
 
-Jie atveria galingas NLP galimybes atsižvelgiant į:
-- **Įterptines sistemas**: IoT įrenginiai ir pramoniniai valdikliai
-- **Mobilias įrenginius**: išmanieji telefonai ir planšetės be interneto galimybių
-- **IoT įrenginius**: jutikliai ir išmanieji įrenginiai su ribotais resursais
-- **Periferinius serverius**: vietiniai apdorojimo vienetai su ribotais GPU resursais
-- **Asmeninius kompiuterius**: stacionariai ir nešiojami kompiuteriai
+Jos suteikia galingas NLP galimybes ir kartu atitinka šių įrenginių apribojimus:
+- **Įterptųjų sistemų**: IoT įrenginių ir pramoninių valdiklių
+- **Mobiliųjų įrenginių**: Išmaniųjų telefonų ir planšetinių kompiuterių, galinčių veikti neprisijungus
+- **IoT įrenginių**: Jutiklių ir išmaniųjų įrenginių, kurių ištekliai riboti
+- **Kraštinių serverių**: Vietinių apdorojimo įrenginių, turinčių ribotus GPU išteklius
+- **Asmeninių kompiuterių**: Diegimo staliniuose ir nešiojamuosiuose kompiuteriuose scenarijų
 
 ## Kurso moduliai ir navigacija
 
-| Modulis | Tema | Dėmesio sritis | Pagrindinė medžiaga | Lygis | Trukmė |
+| Modulis | Tema | Pagrindinė sritis | Pagrindinis turinys | Lygis | Trukmė |
 |--------|-------|------------|-------------|--------|----------|
-| [📖 00 ](./introduction.md) | [Įvadas į EdgeAI](./introduction.md) | Pagrindai ir kontekstas | EdgeAI apžvalga • Pramonės taikymai • SLM įvadas • Mokymosi tikslai | Pradedantiesiems | 1-2 val. |
-| [📚 01](../../Module01) | [EdgeAI pagrindai](./Module01/README.md) | Debesijos ir periferijos DI palyginimas | EdgeAI pagrindai • Realūs atvejai • Įgyvendinimo vadovas • Periferijos diegimas | Pradedantiesiems | 3-4 val. |
-| [🧠 02](../../Module02) | [SLM modelių pagrindai](./Module02/README.md) | Modelių šeimos ir architektūra | Phi šeima • Qwen šeima • Gemma šeima • BitNET • μModel • Phi-Silica | Pradedantiesiems | 4-5 val. |
-| [🚀 03](../../Module03) | [SLM diegimo praktika](./Module03/README.md) | Vietinis ir debesijos diegimas | Pažangus mokymasis • Vietinė aplinka • Debesijos diegimas | Vidutinio lygio | 4-5 val. |
-| [⚙️ 04](../../Module04) | [Modelių optimizavimo įrankiai](./Module04/README.md) | Kryžminė platformų optimizacija | Įvadas • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Darbo eigų sintezė | Vidutinio lygio | 5-6 val. |
-| [🔧 05](../../Module05) | [SLMOps gamyboje](./Module05/README.md) | Gamybos operacijos | SLMOps įvadas • Modelių distiliavimas • Tobulinimas • Gamybinis diegimas | Pažengęs | 5-6 val. |
-| [🤖 06](../../Module06) | [DI agentai ir funkcijų iškvietimas](./Module06/README.md) | Agentų karkasai ir MCP | Agentų įvadas • Funkcijų iškvietimas • Modelių konteksto protokolas | Pažengęs | 4-5 val. |
-| [💻 07](../../Module07) | [Platformų įgyvendinimas](./Module07/README.md) | Kryžminės platformos pavyzdžiai | DI įrankių rinkinys • Foundry Local • Windows kūrimas | Pažengęs | 3-4 val. |
-| [🏭 08](../../Module08) | [Foundry Local įrankių rinkinys](./Module08/README.md) | Gamybiniai pavyzdžiai | Pavyzdinės programos (žr. žemiau) | Ekspertas | 8-10 val. |
+| [📖 00 ](./introduction.md) | [Įvadas į EdgeAI](./introduction.md) | Pagrindai ir kontekstas | EdgeAI apžvalga • Pramonės taikymas • Įvadas į SLM • Mokymosi tikslai | Pradedantiesiems | 1–2 val. |
+| [📚 01](../../Module01) | [EdgeAI pagrindai](./Module01/README.md) | Debesijos ir kraštinio DI palyginimas | EdgeAI pagrindai • Atvejų analizės iš realaus pasaulio • Įgyvendinimo vadovas • Diegimas kraštiniuose įrenginiuose | Pradedantiesiems | 3–4 val. |
+| [🧠 02](../../Module02) | [SLM modelių pagrindai](./Module02/README.md) | Modelių šeimos ir architektūra | Phi šeima • Qwen šeima • Gemma šeima • BitNET • μModel • Phi-Silica | Pradedantiesiems | 4–5 val. |
+| [🚀 03](../../Module03) | [SLM diegimo praktika](./Module03/README.md) | Diegimas vietoje ir debesijoje | Pažangus mokymasis • Vietinė aplinka • Diegimas debesijoje | Vidutinis | 4–5 val. |
+| [⚙️ 04](../../Module04) | [Modelių optimizavimo įrankių rinkinys](./Module04/README.md) | Optimizavimas įvairiose platformose | Įvadas • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Darbo eigos apibendrinimas | Vidutinis | 5–6 val. |
+| [🔧 05](../../Module05) | [SLMOps gamybinėje aplinkoje](./Module05/README.md) | Gamybinės aplinkos operacijos | Įvadas į SLMOps • Modelių distiliavimas • Tikslusis derinimas • Diegimas gamybinėje aplinkoje | Pažengusiems | 5–6 val. |
+| [🤖 06](../../Module06) | [DI agentai ir funkcijų iškvietimas](./Module06/README.md) | Agentų sistemos ir MCP | Įvadas į agentus • Funkcijų iškvietimas • Model Context Protocol | Pažengusiems | 4–5 val. |
+| [💻 07](../../Module07) | [Diegimas platformose](./Module07/README.md) | Įvairių platformų pavyzdžiai | DI įrankių rinkinys • Foundry Local • „Windows“ kūrimas | Pažengusiems | 3–4 val. |
+| [🏭 08](../../Module08) | [Foundry Local įrankių rinkinys](./Module08/README.md) | Gamybai paruošti pavyzdžiai | Pavyzdinės programos (žr. išsamią informaciją toliau) | Ekspertams | Įvairi; žr. skirsnių trukmės įverčius |
 
-### 🏭 **Modulis 08: Pavyzdinės programos**
+### 🏭 **08 modulis: pavyzdinės programos**
 
-- [01: REST Chat greitas pradžia](./Module08/samples/01/README.md)
-- [02: OpenAI SDK integracija](./Module08/samples/02/README.md)
-- [03: Modelių aptikimas ir testavimas](./Module08/samples/03/README.md)
+- [01: greita REST pokalbio pradžia](./Module08/samples/01/README.md)
+- [02: OpenAI SDK integravimas](./Module08/samples/02/README.md)
+- [03: modelių aptikimas ir našumo vertinimas](./Module08/samples/03/README.md)
 - [04: Chainlit RAG programa](./Module08/samples/04/README.md)
-- [05: Multi-agento orkestracija](./Module08/samples/05/README.md)
-- [06: Modeliai kaip įrankių maršrutizatorius](./Module08/samples/06/README.md)
-- [07: Tiesioginis API klientas](./Module08/samples/07/README.md)
-- [08: Windows 11 pokalbių programa](./Module08/samples/08/README.md)
-- [09: Pažangi daugiagentinė sistema](./Module08/samples/09/README.md)
-- [10: Foundry įrankių karkasas](./Module08/samples/10/README.md)
+- [05: kelių agentų orkestravimas](./Module08/samples/05/README.md)
+- [06: „Models-as-Tools“ maršrutizatorius](./Module08/samples/06/README.md)
+- [07: tiesioginis API klientas](./Module08/samples/07/README.md)
+- [08: „Windows 11“ pokalbių programa](./Module08/samples/08/README.md)
+- [09: pažangi kelių agentų sistema](./Module08/samples/09/README.md)
+- [10: Foundry Tools sistema](./Module08/samples/10/README.md)
 
-### 🎓 **Dirbtuvės: Praktinis mokymosi kelias**
+### 🎓 **Praktinės dirbtuvės: mokymosi kelias**
 
-Išsamios praktinės dirbtuvės su gamybai paruoštais įgyvendinimais:
+Išsami praktinių dirbtuvių medžiaga su gamybai paruoštais sprendimais:
 
-- **[Dirbtuvių vadovas](./Workshop/Readme.md)** – Mokymosi tikslai, rezultatai ir išteklių navigacija
-- **Python pavyzdžiai** (6 sesijos) – Atnaujinti geriausios praktikos, klaidų tvarkymo ir išsamios dokumentacijos
-- **Jupyter užrašų knygelės** (8 interaktyvios) – Žingsnis po žingsnio pamokos su testais ir našumo stebėsena
-- **Sesijų vadovai** – Išsamūs markdown vadovai kiekvienai dirbtuvių sesijai
-- **Patvirtinimo įrankiai** – Skriptai kodo kokybės tikrinimui ir greitiems testams
+- **[Praktinių dirbtuvių vadovas](./Workshop/Readme.md)** - Išsamūs mokymosi tikslai, rezultatai ir išteklių navigacija
+- **Python pavyzdžiai** (6 užsiėmimai) - Atnaujinta pagal geriausią praktiką, su klaidų apdorojimu ir išsamia dokumentacija
+- **Jupyter užrašinės** (8 interaktyvios) - Nuoseklios pamokos su našumo palyginimais ir stebėsena
+- **Užsiėmimų vadovai** - Išsamūs kiekvieno praktinių dirbtuvių užsiėmimo Markdown vadovai
+- **Tikrintuvas įrankiai** - Scenarijai kodo kokybei patikrinti ir baziniams testams vykdyti
 
-**Ką kursite:**
+**Ką sukursite:**
 - Vietines DI pokalbių programas su srautinio perdavimo palaikymu
-- RAG grandines su kokybės vertinimu (RAGAS)
-- Daugelio modelių vertinimo ir palyginimo įrankius
-- Multi-agento orchestravimo sistemas
-- Išmanų modelių maršrutizavimą užduočių pagrindu
+- RAG konvejerius su kokybės vertinimu (RAGAS)
+- Kelių modelių našumo palyginimo ir palyginimo įrankius
+- Kelių agentų orkestravimo sistemas
+- Išmanųjį modelių maršrutizavimą, pasirenkant modelį pagal užduotį
 
-### 🎙️ **Dirbtuvės Agentic: Praktinės - DI Podcast studija**
-Sukurkite nuo nulio AI varomą podcastų kūrimo sistemą! Šios įtraukiančios dirbtuvės moko, kaip sukurti pilną kelių agentų sistemą, kuri idėjas paverčia profesionaliais podcastų epizodais.
+### 🎙️ **Praktinės agentinio DI dirbtuvės – DI tinklalaidžių studija**
 
-**[🎬 Pradėkite AI Podcast Studio dirbtuves](./WorkshopForAgentic/README.md)**
+Sukurkite DI valdomą tinklalaidžių gamybos konvejerį nuo pradžių! Šiose įtraukiančiose dirbtuvėse išmoksite sukurti visą kelių agentų sistemą, kuri idėjas pavers profesionaliais tinklalaidžių epizodais.
 
-**Jūsų misija**: Paleiskite „Future Bytes“ — technologijų podcastą, kurį visiškai valdo AI agentai, kuriuos sukursite patys. Nėra jokios debesijos priklausomybės, jokių API mokesčių — viskas veikia lokaliai jūsų kompiuteryje.
+**[🎬 Pradėti DI tinklalaidžių studijos praktines dirbtuves](./WorkshopForAgentic/README.md)**
 
-**Kas daro tai unikalu:**
-- **🤖 Tikroviška kelių agentų koordinacija** – sukurkite specializuotus AI agentus, kurie atlieka tyrimus, rašo ir kuria garso įrašus
-- **🎯 Pilnas kūrimo procesas** – nuo temos parinkimo iki galutinio podcasto garso įrašo
-- **💻 100 % lokalus įdiegimas** – naudoja Ollama ir vietinius modelius (Qwen-3-8B) tam, kad užtikrintų privatumą ir visišką kontrolę
-- **🎤 Teksto į kalbą integracija** – paverskite scenarijus į natūraliai skambančias daugialypių balsų diskusijas
-- **✋ Žmonių dalyvavimo procesai** – patvirtinimo taškai garantuoja kokybę nepakeisdami automatizacijos
+**Jūsų misija**: Paleiskite „Future Bytes“ – technologijų tinklalaidę, kurią visiškai kurs jūsų pačių sukurti DI agentai. Jokių priklausomybių nuo debesijos, jokių API išlaidų – viskas veikia jūsų kompiuteryje.
 
-**Mokymosi kelionė trims veiksmams:**
+**Kuo tai išskirtinė:**
+- **🤖 Tikras kelių agentų orkestravimas** - Sukurkite specializuotus DI agentus, kurie atlieka tyrimus, rašo tekstus ir kuria garso įrašus
+- **🎯 Visas gamybos konvejeris** - Nuo temos pasirinkimo iki galutinio tinklalaidės garso įrašo
+- **💻 100 % vietinis diegimas** - Naudojama Ollama ir vietiniai modeliai (Qwen-3-8B) siekiant užtikrinti visišką privatumą ir kontrolę
+- **🎤 Teksto vertimo į kalbą integravimas** - Paverskite scenarijus natūraliai skambančiais kelių kalbėtojų pokalbiais
+- **✋ Darbo eiga su žmogaus įsitraukimu** - Patvirtinimo etapai užtikrina kokybę ir kartu išsaugo automatizavimą
 
-| Veiksmas | Fokusas | Esminiai įgūdžiai | Trukmė |
+**Mokymosi kelionė iš trijų dalių:**
+
+| Dalis | Dėmesio sritis | Pagrindiniai įgūdžiai | Trukmė |
 |-----|-------|------------|----------|
-| **[1 veiksmas: Susipažinkite su savo AI asistentais](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Sukurkite pirmąjį AI agentą | Įrankių integracija • Interneto paieška • Problemų sprendimas • Agentų pagrįstas mąstymas | 2-3 val. |
-| **[2 veiksmas: Suformuokite savo kūrimo komandą](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Koordinuokite kelis agentus | Komandos koordinavimas • Patvirtinimo darbo eiga • DevUI sąsaja • Žmogiškoji priežiūra | 3-4 val. |
-| **[3 veiksmas: Prikelkite savo podcastą gyvybei](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Generuokite podcasto garso įrašą | Teksto į kalbą • Daugiabalsis sintezavimas • Ilgų formų garsas • Pilna automatizacija | 2-3 val. |
+| **[1 dalis: susipažinkite su savo DI asistentais](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Sukurkite savo pirmąjį DI agentą | Įrankių integravimas • Paieška žiniatinklyje • Problemų sprendimas • Agentinis samprotavimas | 2–3 val. |
+| **[2 dalis: suburkite savo gamybos komandą](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Orkestruokite kelis agentus | Komandos koordinavimas • Patvirtinimo darbo eigos • DevUI sąsaja • Žmogaus priežiūra | 3–4 val. |
+| **[3 dalis: atgaivinkite savo tinklalaidę](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Generuokite tinklalaidės garsą | Teksto vertimas į kalbą • Kelių kalbėtojų sintezė • Ilgos trukmės garsas • Visiška automatizacija | 2–3 val. |
 
 **Naudojamos technologijos:**
-- **Microsoft Agent Framework** – kelių agentų koordinavimas ir valdymas
-- **Ollama** – vietinis AI modelių vykdymas (nereikia debesijos)
-- **Qwen-3-8B** – atviro kodo kalbos modelis, optimizuotas agentų užduotims
-- **Teksto į kalbą API** – natūralus balso sintezavimas podcastų kūrimui
+- **Microsoft Agent Framework** - Kelių agentų orkestravimas ir koordinavimas
+- **Ollama** - Vietinė DI modelių vykdymo aplinka (nereikia debesijos)
+- **Qwen-3-8B** - Atvirojo kodo kalbos modelis, optimizuotas agentinėms užduotims
+- **Teksto vertimo į kalbą API** - Natūralių balsų sintezė tinklalaidėms generuoti
 
-**Techninė įranga:**
-- ✅ **CPU režimas** – veikia bet kuriame moderniame kompiuteryje (rekomenduojama 8GB+ RAM)
-- 🚀 **GPU pagreitinimas** – žymiai spartesnis apdorojimas su NVIDIA/AMD GPU
-- ⚡ **NPU palaikymas** – naujos kartos neuroninių procesorių pagreitinimas
+**Aparatinės įrangos palaikymas:**
+- ✅ **CPU režimas** - Veikia bet kuriame šiuolaikiniame kompiuteryje (Rekomenduojama bent 8 GB RAM)
+- 🚀 **GPU spartinimas** - Gerokai spartesnis išvadų generavimas naudojant NVIDIA ir/AMD GPU
+- ⚡ **NPU palaikymas** - Naujos kartos neuroninio procesoriaus spartinimas
 
 **Puikiai tinka:**
-- Vystytojams, mokantiems kelių agentų AI sistemas
-- Visų, besidominčių AI automatizacija ir darbo procesais
-- Turinį kuriančioms asmenybėms, tyrinėjančioms AI pagalbą kūrime
-- Studentams, studijuojantiems praktines AI koordinacijos schemas
+- Kūrėjams, besimokantiems kurti kelių agentų DI sistemas
+- Visiems, besidomintiems DI automatizavimu ir darbo eigomis
+- Turinio kūrėjams, tyrinėjantiems DI padedamą turinio kūrimą
+- Studentams, nagrinėjantiems praktinius DI orkestravimo modelius
 
-**Pradėkite kurti**: [🎙️ The AI Podcast Studio dirbtuves →](./WorkshopForAgentic/README.md)
+**Pradėkite kurti**: [🎙️ DI tinklalaidžių studijos praktinis seminaras →](./WorkshopForAgentic/README.md)
 
-### 📊 **Mokymosi kelio santrauka**
-- **Bendras trukmė**: 36-45 valandos
-- **Pradedančiųjų kelias**: moduliai 01-02 (7-9 val.)
-- **Vidutinio lygio kelias**: moduliai 03-04 (9-11 val.)
-- **Pažengusio lygio kelias**: moduliai 05-07 (12-15 val.)
-- **Eksperto kelias**: modulis 08 (8-10 val.)
+### 📊 **Mokymosi kelio apžvalga**
+- **Pradedančiųjų kelias**: 01–02 moduliai, apimantys Edge AI pagrindus ir SLM modelių šeimas
+- **Pažengusiųjų kelias**: 03–04 moduliai, apimantys vietinį ir debesijos diegimą bei modelių optimizavimą
+- **Pažengusių ekspertų kelias**: 05–07 moduliai, apimantys SLMOps, DI agentus ir platformų diegimą
+- **Ekspertų kelias**: 08 modulis su dešimčia Foundry Local pavyzdžių
 
-## Ką jūs kursite
+## Ką sukursite
 
-### 🎯 Pagrindiniai gebėjimai
-- **Edge AI architektūra**: projektuokite vietinius AI sprendimus su debesijos integracija
-- **Modelių optimizavimas**: kvantizuokite ir suspauskite modelius kraštiniam diegimui (85 % spartesnis veikimas, 75 % mažesnis dydis)
-- **Daugiaplatforminis diegimas**: Windows, mobiliosios, įterptos ir debesijos-krašto hibridinės sistemos
-- **Produkcijos operacijos**: kraštinių AI sistemų stebėjimas, mastelio keitimas ir palaikymas
+### 🎯 Pagrindinės kompetencijos
+- **Edge AI architektūra**: Projektuokite vietiniu vykdymu grindžiamas DI sistemas su integracija į debesiją
+- **Modelių optimizavimas**: Kvantizuokite ir glaudinkite modelius, kad galėtumėte juos diegti periferiniuose įrenginiuose, tada įvertinkite kokybę ir našumą tiksliniame įrenginyje
+- **Diegimas keliose platformose**: Windows, mobiliosios, įterptinės ir hibridinės debesijos bei periferinių įrenginių sistemos
+- **Gamybinės aplinkos operacijos**: Edge AI stebėjimas, mastelio keitimas ir priežiūra gamybinėje aplinkoje
 
 ### 🏗️ Praktiniai projektai
-- **Foundry vietinės pokalbių programos**: Windows 11 gimtoji programa su modelių perjungimu
-- **Kelių agentų sistemos**: koordinatorius su specialistų agentais sudėtingiems darbo procesams
-- **RAG taikymas**: vietinis dokumentų apdorojimas su vektorine paieška
-- **Modelių maršrutizatoriai**: išmanus modelių parinkimas pagal užduočių analizę
-- **API karkasai**: gamybai paruošti klientai su transliacija ir veiklos stebėsena
-- **Skaidrūs įrankiai**: LangChain/Semantic Kernel integracijos šablonai
+- **Foundry Local pokalbių programėlės**: Windows 11 savoji programėlė su galimybe perjungti modelius
+- **Kelių agentų sistemos**: Koordinatorius su specializuotais agentais sudėtingoms darbo eigoms  
+- **RAG programėlės**: Vietinis dokumentų apdorojimas naudojant vektorinę paiešką
+- **Modelių maršrutizatoriai**: Išmanus modelių parinkimas, pagrįstas užduoties analize
+- **API karkasai**: Gamybinei aplinkai paruošti klientai su srautiniu duomenų perdavimu ir būklės stebėjimu
+- **Kelių platformų įrankiai**: LangChain/Semantic Kernel integravimo modeliai
 
-### 🏢 Pramonės taikymas
-**Gamyba** • **Sveikatos priežiūra** • **Autonominiai automobiliai** • **Išmanieji miestai** • **Mobiliosios programėlės**
+### 🏢 Pramonės taikymo sritys
+**Gamyba** • **Sveikatos priežiūra** • **Autonominės transporto priemonės** • **Išmanieji miestai** • **Mobiliosios programėlės**
 
-## Greitas pradžia
+## Greita pradžia
 
-**Rekomenduojamas mokymosi kelias** (20-30 val. iš viso):
+**Rekomenduojamas mokymosi kelias** (trukmė priklauso nuo pasirinktų modulių, pavyzdžių ir pratimų):
 
 0. **📖 Įvadas** ([Introduction.md](./introduction.md)): EdgeAI pagrindai + pramonės kontekstas + mokymosi sistema
-1. **📚 Pagrindai** (moduliai 01-02): EdgeAI koncepcijos + SLM modelių šeimos
-2. **⚙️ Optimizavimas** (moduliai 03-04): diegimas + kvantizavimo karkasai
-3. **🚀 Produkcija** (moduliai 05-06): SLMOps + AI agentai + funkcijų iškvietimas
-4. **💻 Įgyvendinimas** (moduliai 07-08): platformos pavyzdžiai + Foundry Local įrankių rinkinys
+1. **📚 Pagrindai** (01–02 moduliai): EdgeAI sąvokos + SLM modelių šeimos
+2. **⚙️ Optimizavimas** (03–04 moduliai): Diegimas + kvantizavimo karkasai  
+3. **🚀 Gamybinė aplinka** (05–06 moduliai): SLMOps + DI agentai + funkcijų iškvietimas
+4. **💻 Įgyvendinimas** (07–08 moduliai): Platformų pavyzdžiai + Foundry Local įrankių rinkinys
 
-Kiekviename modulyje yra teorija, praktinės užduotys ir gamybai paruošti kodo pavyzdžiai.
+Kiekviename modulyje pateikiama teorija, praktiniai pratimai ir gamybinei aplinkai paruošti kodo pavyzdžiai.
 
-## Karjeros poveikis
+## Poveikis karjerai
 
-**Techninės pozicijos**: EdgeAI sprendimų architektas • ML inžinierius (kraštas) • IoT AI kūrėjas • Mobiliosios AI kūrėjas
+**Techninės pareigos**: EdgeAI sprendimų architektas • ML inžinierius (periferinių įrenginių) • DI kūrėjas daiktų internetui • Mobiliojo DI kūrėjas
 
-**Pramonės sektoriai**: Gamyba 4.0 • Sveikatos technologijos • Autonominės sistemos • FinTech • Vartotojų elektronika
+**Pramonės sektoriai**: Pramonė 4.0 • Sveikatos technologijos • Autonominės sistemos • FinTech • Buitinė elektronika
 
-**Portfolio projektai**: kelių agentų sistemos • gamybos RAG programos • daugiaplatformis diegimas • našumo optimizavimas
+**Projektai darbų aplankui**: Kelių agentų sistemos • Gamybinei aplinkai skirtos RAG programėlės • Diegimas keliose platformose • Našumo optimizavimas
 
 ## Saugyklos struktūra
 
@@ -238,28 +236,28 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
 ## Kurso akcentai
 
-✅ **Progresyvus mokymasis**: teorija → praktika → gamybos diegimas  
-✅ **Tikros bylos analizė**: Microsoft, Japan Airlines, įmonių diegimai  
-✅ **Praktiniai pavyzdžiai**: 50+ pavyzdžių, 10 visapusiškų Foundry Local demonstracijų  
-✅ **Dėmesys našumui**: 85 % spartesnis veikimas, 75 % mažesnis dydis  
-✅ **Daugiaplatformis**: Windows, mobiliosios, įterptos, debesijos-krašto hibridinės sistemos  
-✅ **Gamybai paruošta**: stebėsena, mastelio keitimas, saugumo, atitikties karkasai
+✅ **Nuoseklus mokymasis**: Teorija → Praktika → Diegimas gamybinėje aplinkoje  
+✅ **Tikri atvejų tyrimai**: Microsoft, Japan Airlines, diegimai įmonėse  
+✅ **Praktiniai pavyzdžiai**: 10 Foundry Local pavyzdžių, 6 praktinio seminaro Python užsiėmimai ir 8 užrašinės
+✅ **Dėmesys našumui**: Įvertinkite modelio kokybę, delsą ir išteklių naudojimą tiksliniame įrenginyje
+✅ **Kelios platformos**: Windows, mobiliosios, įterptinės, hibridinės debesijos ir periferinių įrenginių sistemos  
+✅ **Paruošta gamybinei aplinkai**: Stebėjimas, mastelio keitimas, sauga, atitikties karkasai
 
-📖 **[Studijų vadovas prieinamas](STUDY_GUIDE.md)**: struktūruotas 20 valandų mokymosi kelias su laiko planavimo ir savęs vertinimo įrankiais.
+📖 **[Galimas mokymosi vadovas](STUDY_GUIDE.md)**: Struktūruoti mokymosi keliai ir savęs vertinimo įrankiai; pasirinkite veiklas pagal turimą laiką.
 
 ---
 
-**EdgeAI reprezentuoja AI diegimo ateitį**: vietinis pirmiausia, saugantis privatumą ir efektyvus. Įvaldykite šiuos įgūdžius, kad kurtumėte kitą kartą išmaniųjų programų.
+**EdgeAI – DI diegimo ateitis**: vietinis vykdymas, privatumo apsauga ir efektyvumas. Įvaldykite šiuos įgūdžius ir kurkite naujos kartos išmaniąsias programėles.
 
 ## Kiti kursai
 
-Mūsų komanda kuria ir kitus kursus! Pažiūrėkite:
+Mūsų komanda rengia ir kitus kursus! Peržiūrėkite:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -272,48 +270,48 @@ Mūsų komanda kuria ir kitus kursus! Pažiūrėkite:
 [![AZD pradedantiesiems](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI pradedantiesiems](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP pradedantiesiems](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI agentai pradedantiesiems](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![DI agentai pradedantiesiems](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generatyvinis AI serija
-[![Generatyvinis AI pradedantiesiems](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generatyvinis AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generatyvinis AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generatyvinis AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Generatyvinio DI serija
+[![Generatyvinis DI pradedantiesiems](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generatyvinis DI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generatyvinis DI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generatyvinis DI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Pagrindinis mokymasis
-[![ML pradedantiesiems](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+### Pagrindiniai mokymosi kursai
+[![Mašininis mokymasis pradedantiesiems](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Duomenų mokslas pradedantiesiems](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI pradedantiesiems](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![DI pradedantiesiems](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kibernetinis saugumas pradedantiesiems](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Žiniatinklio kūrimas pradedantiesiems](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT pradedantiesiems](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR vystymas pradedantiesiems](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Daiktų internetas pradedantiesiems](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![XR kūrimas pradedantiesiems](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Copilot serija
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot poriniam programavimui su DI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot nuotykis](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Pagalbos gavimas
+## Pagalba
 
-Jei užstringate arba turite klausimų apie dirbtinio intelekto programėlių kūrimą, prisijunkite prie:
+Jei užstrigote arba turite klausimų apie DI programėlių kūrimą, prisijunkite:
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Jei turite produkto atsiliepimų arba klaidų, susijusių su kūrimu, apsilankykite:
+Jei norite pateikti atsiliepimų apie produktą arba pranešti apie klaidas, apsilankykite:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry kūrėjų forumas](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama kreiptis į profesionalų vertėją. Mes neatsakome už bet kokius nesusipratimus ar neteisingus interpretavimus, atsiradusius naudojant šį vertimą.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

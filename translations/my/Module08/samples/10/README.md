@@ -1,40 +1,40 @@
-# Foundry Local ကို Tools အဖြစ် ပေါင်းစည်းခြင်း
+# Foundry Local ကို ကိရိယာများအဖြစ် ပေါင်းစည်းခြင်း
 
-Microsoft Foundry Local ကို အကြီးမားသော application များတွင် callable tools အဖြစ် ပေါင်းစည်းရန် Microsoft ၏ tool-based AI integration အတွက် တရားဝင် pattern များကို လိုက်နာသော comprehensive framework တစ်ခု။
+Microsoft ၏ တရားဝင်ပုံစံများအတိုင်း Microsoft Foundry Local ကို ပိုမိုကြီးမားသော အက်ပလီကေးရှင်းများအတွင်း ခေါ်ယူအသုံးပြုနိုင်သည့် ကိရိယာများအဖြစ် ပေါင်းစည်းရန် ပြည့်စုံသော မူဘောင်တစ်ခု။
 
-## အကျဉ်းချုပ်
+## ခြုံငုံသုံးသပ်ချက်
 
-ဒီ sample က Foundry Local model များကို reusable tools အဖြစ် ဖော်ပြပြီး ရှိပြီးသား application များ၊ workflow များနှင့် development environment များတွင် ပေါင်းစည်းနိုင်ရန် ပြသထားသည်။ Microsoft ၏ tool integration နှင့် function calling အတွက် အကြံပြုထားသော pattern များကို ပြသထားသည်။
+ဤနမူနာတွင် Foundry Local မော်ဒယ်များကို ရှိပြီးသား အက်ပလီကေးရှင်းများ၊ လုပ်ငန်းစဉ်စီးဆင်းမှုများနှင့် ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်များတွင် ပေါင်းစည်းအသုံးပြုနိုင်သည့် ပြန်လည်အသုံးပြုနိုင်သော ကိရိယာများအဖြစ် မည်သို့ဖော်ထုတ်ပေးရမည်ကို ပြသထားသည်။ ကိရိယာပေါင်းစည်းခြင်းနှင့် function ခေါ်ယူခြင်းအတွက် Microsoft က အကြံပြုထားသော ပုံစံများကိုလည်း ဖော်ပြထားသည်။
 
-## အဓိက အကြောင်းအရာများ
+## အဓိကသဘောတရားများ
 
-### 🔧 **Tool-First Architecture**
-- Foundry Local model များကို callable function အဖြစ် အသုံးပြုခြင်း
-- Standardized tool interface နှင့် schema များ
-- ရှိပြီးသား codebase များနှင့် seamless integration
-- Type-safe tool definition နှင့် validation
+### 🔧 **ကိရိယာကို ဦးစားပေးသော ဗိသုကာပုံစံ**
+- ခေါ်ယူအသုံးပြုနိုင်သော function များအဖြစ် Foundry Local မော်ဒယ်များ
+- စံသတ်မှတ်ထားသော ကိရိယာ အင်တာဖေ့စ်များနှင့် schema များ
+- ရှိပြီးသား codebase များနှင့် ချောမွေ့စွာ ပေါင်းစည်းခြင်း
+- အမျိုးအစားဘေးကင်းလုံခြုံမှုရှိသော ကိရိယာ သတ်မှတ်ချက်များနှင့် အတည်ပြုစစ်ဆေးခြင်း
 
-### ⚡ **Function Calling Patterns**
-- Microsoft Foundry Local function calling implementation
-- OpenAI-compatible tool definition များ
-- Parameter များကို automatic validation နှင့် conversion
-- Error handling နှင့် response formatting
+### ⚡ **Function ခေါ်ယူမှုပုံစံများ**
+- Microsoft Foundry Local ၏ function ခေါ်ယူမှု အကောင်အထည်ဖော်ပုံ
+- OpenAI နှင့် ကိုက်ညီသော ကိရိယာ သတ်မှတ်ချက်များ
+- ပါရာမီတာများကို အလိုအလျောက် အတည်ပြုစစ်ဆေးခြင်းနှင့် ပြောင်းလဲခြင်း
+- အမှားကိုင်တွယ်ခြင်းနှင့် တုံ့ပြန်မှုပုံစံချခြင်း
 
-### 🔌 **Integration Frameworks**
-- **LangChain Integration**: LangChain tool များကို native support
+### 🔌 **ပေါင်းစည်းရေး မူဘောင်များ**
+- **LangChain ပေါင်းစည်းမှု**: LangChain ကိရိယာများအတွက် မူရင်းပံ့ပိုးမှု
 - **Semantic Kernel**: Microsoft Semantic Kernel function များ
-- **REST API**: HTTP-based tool endpoint များ
-- **CLI Tools**: Command-line interface integration
-- **Jupyter Notebooks**: Interactive development tools
+- **REST API**: HTTP အခြေပြု ကိရိယာ endpoint များ
+- **CLI ကိရိယာများ**: Command-line interface ပေါင်းစည်းမှု
+- **Jupyter Notebooks**: အပြန်အလှန်တုံ့ပြန်နိုင်သော ဖွံ့ဖြိုးရေးကိရိယာများ
 
-### 🎯 **Use Case Patterns**
-- Code analysis နှင့် generation tools
-- Content processing နှင့် summarization
-- Data analysis နှင့် visualization
-- Research နှင့် information retrieval
-- Decision support system များ
+### 🎯 **အသုံးပြုမှုကိစ္စ ပုံစံများ**
+- ကုဒ်ကို ဆန်းစစ်ခြင်းနှင့် ထုတ်လုပ်ခြင်းဆိုင်ရာ ကိရိယာများ
+- အကြောင်းအရာကို စီမံဆောင်ရွက်ခြင်းနှင့် အကျဉ်းချုပ်ခြင်း
+- ဒေတာကို ဆန်းစစ်ခြင်းနှင့် မြင်သာအောင် ဖော်ပြခြင်း
+- သုတေသနနှင့် အချက်အလက် ရှာဖွေရယူခြင်း
+- ဆုံးဖြတ်ချက်ချရာတွင် ပံ့ပိုးပေးသည့် စနစ်များ
 
-## Architecture
+## ဗိသုကာပုံစံ
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -66,23 +66,23 @@ Microsoft Foundry Local ကို အကြီးမားသော application 
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## လိုအပ်ချက်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
-### System Requirements
-- **Python**: 3.9+ (asyncio support ပါရှိရမည်)
-- **Node.js**: v18+ (JavaScript integration အတွက်)
-- **Memory**: 12GB+ အကြံပြုထားသည်
-- **Storage**: Model နှင့် tool များအတွက် 10GB+
+### စနစ်လိုအပ်ချက်များ
+- **Python**: asyncio ပံ့ပိုးမှုပါဝင်သော 3.11–3.13
+- **Node.js**: v18 နှင့်အထက် (JavaScript ပေါင်းစည်းမှုများအတွက်)
+- **မမ်မိုရီ**: 12GB နှင့်အထက်ကို အကြံပြုသည်
+- **သိုလှောင်မှု**: မော်ဒယ်များနှင့် ကိရိယာများအတွက် 10GB နှင့်အထက်
 
-### Core Dependencies
+### အဓိက မှီခိုမှုများ
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Framework-Specific Dependencies
+### မူဘောင်အလိုက် မှီခိုမှုများ
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,9 +94,9 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## အမြန်စတင်ခြင်း
+## အမြန်စတင်ရန်
 
-### 1. Basic Tool Creation
+### ၁။ အခြေခံကိရိယာ ဖန်တီးခြင်း
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. LangChain Integration
+### ၂။ LangChain ပေါင်းစည်းမှု
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. REST API Integration
+### ၃။ REST API ပေါင်းစည်းမှု
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -170,7 +174,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 # }
 ```
 
-## Project Structure
+## ပရောဂျက် ဖွဲ့စည်းပုံ
 
 ```
 10/
@@ -224,9 +228,9 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Core Tool Patterns
+## အဓိက ကိရိယာပုံစံများ
 
-### 1. Function-Based Tools
+### ၁။ Function အခြေပြု ကိရိယာများ
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. Class-Based Tools
+### ၂။ Class အခြေပြု ကိရိယာများ
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Streaming Tools
+### ၃။ ဒေတာကို စီးဆင်းပေးပို့သော ကိရိယာများ
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## Integration Examples
+## ပေါင်းစည်းမှု ဥပမာများ
 
-### LangChain Integration
+### LangChain ပေါင်းစည်းမှု
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### Semantic Kernel Integration
+### Semantic Kernel ပေါင်းစည်းမှု
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### FastAPI Integration
+### FastAPI ပေါင်းစည်းမှု
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Command-Line Integration
+### Command-line ပေါင်းစည်းမှု
 ```python
 import typer
 from rich.console import Console
@@ -561,9 +556,9 @@ if __name__ == "__main__":
     app()
 ```
 
-## Advanced Patterns
+## အဆင့်မြင့် ပုံစံများ
 
-### 1. Tool Composition
+### ၁။ ကိရိယာများကို ပေါင်းစပ်ခြင်း
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Context-Aware Tools
+### အကြောင်းအရာကို သိရှိတုံ့ပြန်သော ကိရိယာများ
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Tool Chaining
+### ၃။ ကိရိယာများကို ဆက်တိုက်ချိတ်ဆက်ခြင်း
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,9 +625,9 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## Performance Optimization
+## စွမ်းဆောင်ရည် မြှင့်တင်ခြင်း
 
-### 1. Caching Strategies
+### ၁။ ကက်ရှ်အသုံးပြုမှု နည်းဗျူဟာများ
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Model Pool Management
+### ၂။ မော်ဒယ်အစုကို စီမံခန့်ခွဲခြင်း
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Batch Processing
+### ၃။ အစုလိုက် စီမံဆောင်ရွက်ခြင်း
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Monitoring and Observability
+## စောင့်ကြည့်ခြင်းနှင့် မြင်သာမှု
 
-### 1. Tool Metrics
+### ၁။ ကိရိယာဆိုင်ရာ မက်ထရစ်များ
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Health Monitoring
+### ၂။ ကျန်းမာရေးအခြေအနေ စောင့်ကြည့်ခြင်း
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. Usage Analytics
+### ၃။ အသုံးပြုမှုဆိုင်ရာ ခွဲခြမ်းစိတ်ဖြာချက်များ
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Learning Outcomes
+## သင်ယူရရှိမည့်အချက်များ
 
-ဒီ sample ကို ပြီးမြောက်ပြီးနောက် သင်လေ့လာနိုင်မည့်အရာများမှာ -
+ဤနမူနာကို ပြီးဆုံးပါက အောက်ပါတို့ကို နားလည်လာမည်ဖြစ်သည်။
 
-1. **Tool Integration Patterns**
-   - Function-based နှင့် class-based tool design
-   - Microsoft Foundry Local integration pattern များ
-   - Schema validation နှင့် type safety
-   - Error handling နှင့် recovery
+1. **ကိရိယာ ပေါင်းစည်းမှုပုံစံများ**
+   - Function အခြေပြုနှင့် class အခြေပြု ကိရိယာ ဒီဇိုင်း
+   - Microsoft Foundry Local ပေါင်းစည်းမှုပုံစံများ
+   - Schema အတည်ပြုစစ်ဆေးခြင်းနှင့် အမျိုးအစားဘေးကင်းလုံခြုံမှု
+   - အမှားကိုင်တွယ်ခြင်းနှင့် ပြန်လည်ထူထောင်ခြင်း
 
-2. **Framework Integration**
-   - LangChain tool development
-   - Semantic Kernel function integration
-   - REST API framework integration
-   - CLI application development
+2. **မူဘောင် ပေါင်းစည်းမှု**
+   - LangChain ကိရိယာများ ဖန်တီးခြင်း
+   - Semantic Kernel function ပေါင်းစည်းမှု
+   - REST API မူဘောင် ပေါင်းစည်းမှု
+   - CLI အက်ပလီကေးရှင်း ဖွံ့ဖြိုးတည်ဆောက်ခြင်း
 
-3. **Production Considerations**
-   - Performance optimization strategy များ
-   - Caching နှင့် resource management
-   - Monitoring နှင့် observability
-   - Security နှင့် validation
+3. **ထုတ်လုပ်ရေးပတ်ဝန်းကျင်ဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ**
+   - စွမ်းဆောင်ရည် မြှင့်တင်ရေး နည်းဗျူဟာများ
+   - ကက်ရှ်နှင့် ရင်းမြစ်များကို စီမံခန့်ခွဲခြင်း
+   - စောင့်ကြည့်ခြင်းနှင့် မြင်သာမှု
+   - လုံခြုံရေးနှင့် အတည်ပြုစစ်ဆေးခြင်း
 
-4. **Advanced Tool Patterns**
-   - Tool composition နှင့် chaining
-   - Context-aware processing
-   - Batch နှင့် streaming operation များ
-   - Custom integration development
+4. **အဆင့်မြင့် ကိရိယာပုံစံများ**
+   - ကိရိယာများကို ပေါင်းစပ်ခြင်းနှင့် ဆက်တိုက်ချိတ်ဆက်ခြင်း
+   - အကြောင်းအရာကို သိရှိတုံ့ပြန်သော စီမံဆောင်ရွက်မှု
+   - အစုလိုက်နှင့် စီးဆင်းမှုအလိုက် လုပ်ဆောင်မှုများ
+   - စိတ်ကြိုက် ပေါင်းစည်းမှု ဖွံ့ဖြိုးတည်ဆောက်ခြင်း
 
-## Next Steps
+## နောက်တစ်ဆင့်များ
 
-- **Integration Projects**: သင့် framework များနှင့် custom integration များ တည်ဆောက်ပါ
-- **Tool Development**: သင့် domain အတွက် အထူး tool များ ဖန်တီးပါ
-- **Performance Tuning**: သင့် use case များအတွက် optimize လုပ်ပါ
-- **Production Deployment**: Enterprise usage အတွက် tool များကို scale လုပ်ပါ
+- **ပေါင်းစည်းရေး ပရောဂျက်များ**: သင်နှစ်သက်သော မူဘောင်များကို အသုံးပြုပြီး စိတ်ကြိုက် ပေါင်းစည်းမှုများ တည်ဆောက်ပါ
+- **ကိရိယာ ဖွံ့ဖြိုးတည်ဆောက်ခြင်း**: သင့်နယ်ပယ်အတွက် အထူးပြု ကိရိယာများ ဖန်တီးပါ
+- **စွမ်းဆောင်ရည် ချိန်ညှိခြင်း**: သင့်သီးခြားအသုံးပြုမှုကိစ္စများအတွက် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ပါ
+- **ထုတ်လုပ်ရေးတွင် ဖြန့်ချိခြင်း**: လုပ်ငန်းအဆင့် အသုံးပြုမှုအတွက် ကိရိယာများကို အတိုင်းအတာချဲ့ပါ
 
-## Contributing
+## ပံ့ပိုးကူညီခြင်း
 
-Main repository guideline များကို ကြည့်ပြီး contribution အတွက် လမ်းညွှန်ချက်များကို လိုက်နာပါ။
+ပံ့ပိုးကူညီမှုဆိုင်ရာ ညွှန်ကြားချက်များအတွက် ပင်မ repository လမ်းညွှန်ချက်များကို ကြည့်ပါ။
 
-## License
+## လိုင်စင်
 
-ဒီ sample သည် Microsoft Foundry Local project ၏ license ကိုလိုက်နာသည်။
+ဤနမူနာသည် Microsoft Foundry Local ပရောဂျက်နှင့် တူညီသော လိုင်စင်ကို လိုက်နာသည်။
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

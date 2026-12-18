@@ -43,11 +43,11 @@ Kiekvienas veiksmas atrakina naujas galimybes. Jei drąsu, gali praleisti, bet r
 ## Ko Tau Reikės
 
 ### Programinė Įranga ✅
-- **Python 3.10+** (Tavo programavimo kalba)
-- **Ollama** (Vykdo AI modelius tavo mašinoje)
-- **VS Code** (Tavo kodo redaktorius)
-- **Python priedas** (Apšvies VS Code)
-- **Git** (Kodo atsiėmimui)
+- **Python 3.11+** (Jūsų programavimo kalba)
+- **Ollama** (Paleidžia DI modelius jūsų kompiuteryje)
+- **VS Code** (Jūsų kodo rengyklė)
+- **Python plėtinys** (Padaro VS Code išmanesnę)
+- **Git** (Kodui atsisiųsti)
 
 ### Aparatūra 💻
 - **Ar galiu paleisti?**: 8GB RAM, 10GB laisvos vietos (veikia, bet gali būti lėtai)
@@ -58,13 +58,13 @@ Kiekvienas veiksmas atrakina naujas galimybes. Jei drąsu, gali praleisti, bet r
 
 ### 1 Žingsnis: Python Paruošimas
 
-Įsitikink, kad turi Python 3.10 ar naujesnį:
+Įsitikinkite, kad turite Python 3.11 arba naujesnę versiją:
 
 ```bash
 python --version
-# Turėtų rodyti Python 3.10.x arba naujesnę versiją
+# Should show Python 3.11.x or higher
 ```
-  
+
 Neturi Pythono? Parsisiųsk jį iš [python.org](https://python.org) — jis nemokamas!
 
 ### 2 Žingsnis: Atsisiųsk Ollama (tavo AI modelių vykdytoją)
@@ -76,7 +76,7 @@ Patikrink, ar jis veikia:
 ```bash
 ollama --version
 ```
-  
+
 ### 3 Žingsnis: Parsisiųsk savo AI Smegenis 🧠
 
 Laikas parsisiųsti Qwen-3-8B modelį (tai kaip pirmojo AI asistento samdymas):
@@ -84,7 +84,7 @@ Laikas parsisiųsti Qwen-3-8B modelį (tai kaip pirmojo AI asistento samdymas):
 ```bash
 ollama pull qwen3:8b
 ```
-  
+
 *Tai gali užtrukti kelias minutes. Puikus metas kavos pertraukai! ☕*
 
 ### 4 Žingsnis: Įdiek VS Code
@@ -107,10 +107,19 @@ Nuo šiol esi pasirengęs kurti AI magiją!
 Įdiek visas reikiamas priklausomybes šiam kursui:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
-  
+
 *Tai įdiegs Microsoft Agent Framework ir visus reikalingus paketus. Pasiimk kavos — pirmas diegimas gali užtrukti kelias minutes! ☕*
+
+Vykdykite šią komandą iš saugyklos šakninio katalogo. Reikalavimų faile nurodytos suderinamos Agent Framework
+ir Ollama Python versijos; DevUI ir Ollama integracija yra peržiūros paketai.
+Nukopijuokite `WorkshopForAgentic/code/.env.example` į `WorkshopForAgentic/code/.env`
+ir nustatykite `OLLAMA_CHAT_MODEL_ID` į `qwen3:8b`, kuris nurodytas
+[Ollama modelių bibliotekoje](https://ollama.com/library/qwen3). Paieškos pavyzdžiams
+taip pat reikia Ollama API rakto, įrašyto į `OLLAMA_API_KEY`: žiniatinklio paieška yra nuotolinė
+paslauga ir siunčia paieškos užklausas į Ollama, nors pokalbis vykdomas vietoje.
+Niekada neįrašykite rakto į saugyklą. Prieš paleisdami pavyzdžius, paleiskite Ollama serverį.
 
 ## Dirbtuvių Instrukcijos
 
@@ -144,6 +153,6 @@ Radai klaidą? Turi idėją? Palik Issue arba PR! Mes mėgstame bendruomenės dv
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neatsakome už jokią neteisingą supratimą ar klaidingas interpretacijas, kylančias dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

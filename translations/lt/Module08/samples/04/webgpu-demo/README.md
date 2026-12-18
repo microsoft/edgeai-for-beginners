@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demonstracija
+# WebGPU + ONNX Runtime demonstracija
 
-Ši demonstracija parodo, kaip naršyklėje tiesiogiai vykdyti AI modelius naudojant WebGPU aparatūros spartinimui ir ONNX Runtime Web.
+Šioje demonstracijoje rodoma, kaip paleisti DI modelius tiesiogiai naršyklėje, naudojant WebGPU aparatiniam spartinimui ir ONNX Runtime Web.
 
-## Ką Tai Parodo
+## Kas demonstruojama
 
-- **AI naršyklėje**: Modeliai vykdomi visiškai naršyklėje
-- **WebGPU spartinimas**: Aparatūros spartinimas, kai įmanoma
-- **Privatumas pirmiausia**: Duomenys nepalieka jūsų įrenginio
-- **Be diegimo**: Veikia bet kurioje suderinamoje naršyklėje
-- **Sklandus atsarginis režimas**: Pereina prie CPU, jei WebGPU nepasiekiamas
+- **DI naršyklėje**: Paleiskite modelius tik naršyklėje
+- **WebGPU spartinimas**: Aparatine įranga spartinamas išvedimas, kai tai įmanoma
+- **Pirmenybė privatumui**: Jokie duomenys nepalieka jūsų įrenginio
+- **Nereikia diegti**: Veikia bet kurioje suderinamoje naršyklėje
+- **Sklandus perėjimas prie atsarginio režimo**: Jei WebGPU nepasiekiama, naudojamas procesorius
 
 ## Reikalavimai
 
-**Naršyklės suderinamumas:**
-- Chrome/Edge 113+ su įjungtu WebGPU
+**Naršyklių suderinamumas:**
+- Chrome/Edge 113+ su įjungta WebGPU
 - Patikrinkite WebGPU būseną: `chrome://gpu`
 - Įjunkite WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Demonstracijos Paleidimas
+## Demonstracijos paleidimas
 
-### 1 variantas: Vietinis serveris (Rekomenduojama)
+### 1 parinktis: vietinis serveris (Rekomenduojama)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### 2 variantas: VS Code Live Server
+### 2 parinktis: VS Code Live Server
 
-1. Įdiekite "Live Server" plėtinį VS Code
-2. Dešiniuoju pelės mygtuku spustelėkite `index.html` → "Open with Live Server"
-3. Demonstracija automatiškai atsidarys naršyklėje
+1. Įdiekite VS Code plėtinį „Live Server“
+2. Spustelėkite dešiniuoju pelės mygtuku `index.html` → „Open with Live Server“
+3. Demonstracija bus automatiškai atidaryta naršyklėje
 
-## Ką Pamatysite
+## Ką matysite
 
-1. **WebGPU aptikimas**: Tikrina naršyklės suderinamumą
-2. **Modelio įkėlimas**: Atsisiunčia ir inicijuoja MNIST klasifikatorių
-3. **Prognozės vykdymas**: Atlieka prognozę su pavyzdiniais duomenimis
-4. **Našumo rodikliai**: Rodo įkėlimo laiką ir prognozės greitį
-5. **Rezultatų rodymas**: Prognozės pasitikėjimas ir neapdoroti rezultatai
+1. **WebGPU aptikimas**: Tikrinamas naršyklės suderinamumas
+2. **Modelio įkėlimas**: Atsisiunčiamas ir inicijuojamas MNIST klasifikatorius
+3. **Išvedimo vykdymas**: Atliekama pavyzdinių duomenų prognozė
+4. **Našumo metrikos**: Rodomas įkėlimo laikas ir išvedimo sparta
+5. **Rezultatų rodymas**: Prognozės patikimumas ir neapdoroti išvesties duomenys
 
-## Tikėtinas Našumas
+## Tikėtinas našumas
 
-| Vykdymo teikėjas | Modelio įkėlimas | Prognozė | Pastabos |
-|-------------------|------------------|----------|----------|
-| **WebGPU** | ~2-5s | ~10-50ms | Aparatūros spartinimas |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Programinės įrangos atsarginis režimas |
+| Vykdymo teikėjas | Modelio įkėlimas | Išvedimas | Pastabos |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2-5s | ~10-50ms | Aparatinės įrangos spartinimas |
+| **CPU (WASM)** | ~2-5s | ~50-200ms | Programinis atsarginis režimas |
 
-## Trikčių Šalinimas
+## Trikčių šalinimas
 
-**WebGPU nepasiekiamas:**
+**WebGPU nepasiekiama:**
 - Atnaujinkite į Chrome/Edge 113+
-- Įjunkite WebGPU `chrome://flags`
-- Patikrinkite, ar GPU tvarkyklės yra naujausios
+- Įjunkite WebGPU skiltyje `chrome://flags`
+- Patikrinkite, ar GPU tvarkyklės atnaujintos
 - Demonstracija automatiškai pereis prie CPU
 
 **Įkėlimo klaidos:**
-- Įsitikinkite, kad naudojate HTTP (ne file://)
-- Patikrinkite tinklo ryšį modelio atsisiuntimui
+- Įsitikinkite, kad turinys teikiamas per HTTP (o ne file://)
+- Patikrinkite tinklo ryšį, reikalingą modeliui atsisiųsti
 - Patikrinkite, ar CORS neblokuoja ONNX modelio
 
 **Našumo problemos:**
-- WebGPU suteikia reikšmingą greitėjimą, palyginti su CPU
-- Pirmasis paleidimas gali būti lėtesnis dėl modelio atsisiuntimo
-- Vėlesni paleidimai naudoja naršyklės talpyklą
+- WebGPU gerokai paspartina vykdymą, palyginti su CPU
+- Pirmasis paleidimas gali būti lėtesnis, nes atsisiunčiamas modelis
+- Vėlesniems paleidimams naudojama naršyklės talpykla
 
-## Integracija su Foundry Local
+## Integravimas su Foundry Local
 
-Ši WebGPU demonstracija papildo Foundry Local, parodydama:
+Ši WebGPU demonstracija papildo Foundry Local ir parodo:
 
-- **Vietinį prognozavimą** maksimaliam privatumui
-- **Darbo neprisijungus galimybes**, kai nėra interneto  
-- **Edge diegimą** ribotų išteklių aplinkose
-- **Hibridines architektūras**, derinančias vietinį ir serverio prognozavimą
+- **Išvedimas kliento pusėje** siekiant maksimalaus privatumo
+- **Galimybė veikti neprisijungus** kai nėra interneto ryšio  
+- **Diegimas periferiniuose įrenginiuose** ribotų išteklių aplinkose
+- **Hibridinės architektūros** derinančios vietinį ir serverio išvedimą
 
-Produkciniams pritaikymams apsvarstykite:
-- Naudokite Foundry Local serverio prognozavimui
-- Naudokite WebGPU klientinio apdorojimo/priešapdorojimo užduotims
-- Įgyvendinkite išmanų maršrutizavimą tarp vietinio/nuotolinio prognozavimo
+Kuriant produkcines programas, apsvarstykite galimybę:
+- Naudoti Foundry Local išvedimui serverio pusėje
+- Naudoti WebGPU išankstiniam apdorojimui kliento pusėje/ir vėlesniam apdorojimui
+- Įgyvendinti išmanų maršrutizavimą tarp vietinio/ir nuotolinio išvedimo
 
-## Techninės Detalės
+## Techninė informacija
 
-**Naudojamas Modelis:**
+**Naudojamas modelis:**
 - MNIST skaitmenų klasifikatorius (ONNX formatas)
-- Įvestis: 28x28 pilkos spalvos vaizdai
+- Įvestis: 28x28 pilkų atspalvių vaizdai
 - Išvestis: 10 klasių tikimybių pasiskirstymas
 - Dydis: ~500KB (greitas atsisiuntimas)
 
 **ONNX Runtime Web:**
 - WebGPU vykdymo teikėjas GPU spartinimui
-- WASM vykdymo teikėjas CPU atsarginiam režimui
-- Automatinė optimizacija ir grafų optimizavimas
+- WASM vykdymo teikėjas atsarginiam vykdymui CPU
+- Automatinis optimizavimas ir grafų optimizavimas
 
 **Naršyklės API:**
-- WebGPU aparatūros prieigai
-- Web Workers foniniam apdorojimui (ateities patobulinimas)
-- WebAssembly efektyviam skaičiavimui
+- WebGPU prieigai prie aparatinės įrangos
+- Web Workers foniniam apdorojimui (būsimam patobulinimui)
+- WebAssembly efektyviems skaičiavimams
 
-## Kiti Žingsniai
+## Tolesni veiksmai
 
-- Išbandykite su individualiais ONNX modeliais
-- Įgyvendinkite realų vaizdų įkėlimą ir klasifikavimą
-- Pridėkite srautinį prognozavimą didesniems modeliams
-- Integruokite su kamera/mikrofono įvestimi
+- Išbandykite su pasirinktiniais ONNX modeliais
+- Įgyvendinkite tikrą vaizdų įkėlimą ir klasifikavimą
+- Pridėkite didesnių modelių srautinį išvedimą
+- Integruokite su kamera/ir mikrofono įvestimi
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

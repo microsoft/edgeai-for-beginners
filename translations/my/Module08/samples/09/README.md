@@ -1,12 +1,12 @@
 # Multi-Agent Orchestration System - Foundry Local
 
-Microsoft Foundry Local မှ အဆင့်မြင့် multi-agent စနစ်တစ်ခုဖြစ်ပြီး၊ ဉာဏ်ရည်ရှိသော agent များကို စီမံခန့်ခွဲခြင်း၊ အထူးပြုလုပ်ငန်းများကို အပ်နှံခြင်းနှင့် ပူးပေါင်းဖြေရှင်းမှု ပုံစံများကို ပြသထားသည်။
+Microsoft Foundry Local ကို အသုံးပြုထားသော အဆင့်မြင့် multi-agent စနစ်ဖြစ်ပြီး ဉာဏ်ရည်ထက်မြက်သော agent ညှိနှိုင်းဆောင်ရွက်မှု၊ အထူးပြုလုပ်ငန်းတာဝန် လွှဲအပ်မှုနှင့် ပူးပေါင်းပြဿနာဖြေရှင်းမှုပုံစံများကို ပြသထားသည်။
 
-## အကျဉ်းချုပ်
+## ခြုံငုံသုံးသပ်ချက်
 
-ဤနမူနာသည် Foundry Local ကို အသုံးပြု၍ Microsoft ၏ function calling, agent orchestration နှင့် collaborative AI workflows အတွက် တရားဝင်ပုံစံများကို အကောင်အထည်ဖော်ခြင်းဖြင့် အဆင့်မြင့် AI agent စနစ်များကို တည်ဆောက်ပုံကို ပြသထားသည်။
+ဤနမူနာတွင် Foundry Local ကို အသုံးပြု၍ ရှုပ်ထွေးဆန်းပြားသော AI agent စနစ်များ တည်ဆောက်ပုံကို ပြသထားပြီး function calling၊ agent orchestration နှင့် ပူးပေါင်းလုပ်ဆောင်သော AI workflow များအတွက် Microsoft ၏ တရားဝင်ပုံစံများကို အကောင်အထည်ဖော်ထားသည်။
 
-## Architecture
+## ဗိသုကာပုံစံ
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -31,62 +31,59 @@ Microsoft Foundry Local မှ အဆင့်မြင့် multi-agent စန
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## အဓိကအင်္ဂါရပ်များ
+## အဓိကလုပ်ဆောင်ချက်များ
 
-### 🤖 **ဉာဏ်ရည်ရှိသော Agent စီမံခန့်ခွဲမှု**
-- လုပ်ငန်းတာဝန်များကို ဒိုင်နမစ်အနည်းအများဖြင့် ခွဲခြားခြင်းနှင့် agent ရွေးချယ်ခြင်း
-- အလုပ်ပမာဏကို အလိုအလျောက် ဖြန့်ဝေခြင်း
-- ရလဒ်များကို စုစည်းခြင်းနှင့် ပေါင်းစပ်ခြင်း
-- Agent များအကြား ဆက်သွယ်မှု protocal များ
+### 🤖 **ဉာဏ်ရည်ထက်မြက်သော Agent ညှိနှိုင်းဆောင်ရွက်မှု**
+- လုပ်ငန်းတာဝန်များကို အလိုအလျောက် ခွဲခြမ်းစိတ်ဖြာပြီး agent ရွေးချယ်ခြင်း
+- လုပ်ငန်းဝန်ကို အလိုအလျောက် ခွဲဝေခြင်း
+- ရလဒ်များကို စုစည်းပေါင်းစပ်ခြင်း
+- Agent အချင်းချင်း ဆက်သွယ်ရေးပရိုတိုကောများ
 
 ### 🔧 **အထူးပြု Agent အမျိုးအစားများ**
-- **Code Expert**: Programming, debugging, code review
-- **Data Analyst**: Data processing, visualization, insights
-- **Research Assistant**: အချက်အလက်စုဆောင်းခြင်း၊ အကျဉ်းချုပ်ရေးခြင်း
-- **Writing Specialist**: အကြောင်းအရာဖန်တီးခြင်း၊ တည်းဖြတ်ခြင်း၊ documentation
-- **Problem Solver**: ရှုပ်ထွေးသော reasoning နှင့် ဆုံးဖြတ်ချက်ချခြင်း
+- **ကုဒ်ကျွမ်းကျင်သူ**: ပရိုဂရမ်ရေးသားခြင်း၊ အမှားရှာဖွေပြင်ဆင်ခြင်း၊ ကုဒ်သုံးသပ်ခြင်း
+- **ဒေတာလေ့လာဆန်းစစ်သူ**: ဒေတာစီမံဆောင်ရွက်ခြင်း၊ မြင်သာအောင်ဖော်ပြခြင်း၊ အချက်အလက်များ ရှာဖွေဖော်ထုတ်ခြင်း
+- **သုတေသနအကူ**: အချက်အလက်စုဆောင်းခြင်း၊ အနှစ်ချုပ်ရေးသားခြင်း
+- **စာရေးသားမှု အထူးကျွမ်းကျင်သူ**: အကြောင်းအရာဖန်တီးခြင်း၊ တည်းဖြတ်ခြင်း၊ မှတ်တမ်းပြုစုခြင်း
+- **ပြဿနာဖြေရှင်းသူ**: ရှုပ်ထွေးသော ဆင်ခြင်တွေးခေါ်မှု၊ ဆုံးဖြတ်ချက်ချခြင်း
 
 ### ⚡ **အဆင့်မြင့် Function Calling**
-- Microsoft Foundry Local function calling ပုံစံများ
-- Type-safe tool အဓိကချက်များ
-- အလိုအလျောက် parameter အတည်ပြုခြင်း
-- အမှားကို ကိုင်တွယ်ခြင်းနှင့် ပြန်လည်ထူထောင်ခြင်း
-- Tool chaining နှင့် composition
+- Microsoft Foundry Local ၏ function calling ပုံစံများ
+- အမျိုးအစားဘေးကင်းမှုရှိသော tool သတ်မှတ်ချက်များ
+- ပါရာမီတာများကို အလိုအလျောက် စစ်ဆေးအတည်ပြုခြင်း
+- အမှားကိုင်တွယ်ခြင်းနှင့် ပြန်လည်နာလန်ထူခြင်း
+- Tool များကို ဆက်စပ်ချိတ်ဆက်၍ ပေါင်းစပ်အသုံးပြုခြင်း
 
-### 🎯 **Smart Task Routing**
-- ရည်ရွယ်ချက်ခွဲခြားခြင်းနှင့် ခွဲခြမ်းစိတ်ဖြာခြင်း
-- Agent အစွမ်းသတ္တိနှင့် ကိုက်ညီမှု
-- Load balancing နှင့် optimization
-- Fallback နှင့် redundancy ကိုင်တွယ်မှု
+### 🎯 **ဉာဏ်ရည်ထက်မြက်သော လုပ်ငန်းတာဝန် လမ်းကြောင်းသတ်မှတ်ခြင်း**
+- ရည်ရွယ်ချက် အမျိုးအစားခွဲခြားခြင်းနှင့် ခွဲခြမ်းစိတ်ဖြာခြင်း
+- Agent စွမ်းရည်များနှင့် ကိုက်ညီစွာ ရွေးချယ်ခြင်း
+- ဝန်ချိန်ညှိမျှခြင်းနှင့် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
+- အစားထိုးရွေးချယ်မှုနှင့် ထပ်ဆောင်းစနစ် ကိုင်တွယ်ခြင်း
 
-## လိုအပ်ချက်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
 ### စနစ်လိုအပ်ချက်များ
-- **Python**: 3.9+ with asyncio support
-- **Memory**: Multi-agent များအတွက် 16GB+ အကြံပြုထားသည်
-- **Storage**: မော်ဒယ်များစွာအတွက် 15GB+ 
-- **CPU/GPU**: Multi-core processor, GPU အကြံပြုထားသည်
+- **Python**: asyncio ပံ့ပိုးမှုပါဝင်သော 3.11–3.13
+- **မှတ်ဉာဏ်**: Agent အများအပြားအတွက် 16GB နှင့်အထက် အကြံပြုသည်
+- **သိုလှောင်မှု**: မော်ဒယ်အများအပြားအတွက် 15GB နှင့်အထက်
+- **CPU/GPU**: Multi-core ပရိုဆက်ဆာ၊ GPU အသုံးပြုရန် အကြံပြုသည်
 
-### Dependencies
+### မှီခိုလိုအပ်ချက်များ
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local Setup
+### Foundry Local စတင်ပြင်ဆင်ခြင်း
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## အမြန်စတင်ရန်
 
-### 1. အခြေခံ Multi-Agent Workflow
+### ၁။ အခြေခံ Multi-Agent Workflow
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Custom Agent ဖန်တီးခြင်း
+### ၂။ စိတ်ကြိုက် Agent ဖန်တီးခြင်း
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Function Calling Integration
+### ၃။ Function Calling ပေါင်းစည်းအသုံးပြုခြင်း
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## Project Structure
+## ပရောဂျက်ဖွဲ့စည်းပုံ
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Agent အမျိုးအစားများကို အနက်အနက်လေ့လာခြင်း
+## Agent အမျိုးအစားများကို အသေးစိတ်လေ့လာခြင်း
 
-### 1. Code Expert Agent
+### ၁။ ကုဒ်ကျွမ်းကျင်သူ Agent
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Research Assistant Agent
+### ၂။ သုတေသနအကူ Agent
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Data Analysis Agent
+### ၃။ ဒေတာလေ့လာဆန်းစစ်ရေး Agent
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -281,7 +278,7 @@ class DataAgent(BaseAgent):
 
 ## Orchestration ပုံစံများ
 
-### 1. Sequential Workflow
+### ၁။ အဆင့်ဆင့်လုပ်ဆောင်သော Workflow
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Parallel Execution
+### ၂။ တစ်ပြိုင်နက်လုပ်ဆောင်ခြင်း
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dynamic Agent Selection
+### ၃။ Agent ကို အလိုအလျောက်ရွေးချယ်ခြင်း
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Function Calling Integration
+## Function Calling ပေါင်းစည်းအသုံးပြုခြင်း
 
-### Microsoft Foundry Local Patterns
+### Microsoft Foundry Local ပုံစံများ
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,29 +352,41 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## အဆင့်မြင့် Coordination အင်္ဂါရပ်များ
+## အဆင့်မြင့် ညှိနှိုင်းဆောင်ရွက်မှု လုပ်ဆောင်ချက်များ
 
-### 1. Context Management
+### ၁။ Context စီမံခန့်ခွဲမှု
 ```python
 class ContextManager:
     """Manages shared context across agents."""
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Result Synthesis
+### ၂။ ရလဒ်များ ပေါင်းစပ်ခြင်း
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Quality Assurance
+### ၃။ အရည်အသွေးအာမခံမှု
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## Performance Optimization
+## စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
 
-### 1. Model Load Balancing
+### ၁။ မော်ဒယ် ဝန်ချိန်ညှိမျှခြင်း
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Caching နှင့် Memory
+### ၂။ သိမ်းဆည်းအသုံးပြုခြင်းနှင့် မှတ်ဉာဏ်
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Concurrent Execution
+### ၃။ တစ်ပြိုင်နက် လုပ်ဆောင်ခြင်း
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## အသုံးပြုမှု နမူနာများ
+## အသုံးပြုပုံ နမူနာများ
 
-### နမူနာ 1: Software Development Workflow
+### နမူနာ ၁: ဆော့ဖ်ဝဲဖွံ့ဖြိုးရေး Workflow
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### နမူနာ 2: Research နှင့် Analysis
+### နမူနာ ၂: သုတေသနနှင့် လေ့လာဆန်းစစ်ခြင်း
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### နမူနာ 3: Problem Solving Session
+### နမူနာ ၃: ပြဿနာဖြေရှင်းသည့် အစီအစဉ်
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Configuration နှင့် Customization
+## ပြင်ဆင်သတ်မှတ်ခြင်းနှင့် စိတ်ကြိုက်ပြုလုပ်ခြင်း
 
-### Agent Configuration
+### Agent ပြင်ဆင်သတ်မှတ်ခြင်း
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Workflow Customization
+### Workflow ကို စိတ်ကြိုက်ပြုလုပ်ခြင်း
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Monitoring နှင့် Analytics
+## စောင့်ကြည့်ခြင်းနှင့် ခွဲခြမ်းစိတ်ဖြာမှု
 
-### Performance Tracking
+### စွမ်းဆောင်ရည် ခြေရာခံခြင်း
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Quality Metrics
+### အရည်အသွေးတိုင်းတာချက်များ
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## သင်ယူရရှိနိုင်သော အကျိုးကျေးဇူးများ
+## သင်ယူရရှိမည့် အချက်များ
 
-ဤနမူနာကို ပြီးမြောက်ပြီးနောက် သင်သည် အောက်ပါအရာများကို နားလည်နိုင်မည်ဖြစ်သည်-
+ဤနမူနာကို ပြီးဆုံးပြီးနောက် အောက်ပါတို့ကို နားလည်လာမည်ဖြစ်သည်-
 
-1. **Multi-Agent System Architecture**
-   - Agent စီမံခန့်ခွဲမှု ပုံစံများ
-   - Task ဖြန့်ဝေမှု မူဝါဒများ
-   - Result synthesis နည်းလမ်းများ
-   - Agent များအကြား context ကို စီမံခန့်ခွဲခြင်း
+1. **Multi-Agent စနစ်ဗိသုကာပုံစံ**
+   - Agent ညှိနှိုင်းဆောင်ရွက်မှုပုံစံများ
+   - လုပ်ငန်းတာဝန် ခွဲဝေမှုနည်းဗျူဟာများ
+   - ရလဒ်ပေါင်းစပ်နည်းစနစ်များ
+   - Agent များအကြား Context စီမံခန့်ခွဲမှု
 
-2. **Microsoft Foundry Local Integration**
+2. **Microsoft Foundry Local ပေါင်းစည်းအသုံးပြုမှု**
    - Function calling အကောင်အထည်ဖော်ခြင်း
-   - Tool integration ပုံစံများ
-   - Multi-model orchestration
-   - Performance optimization
+   - Tool ပေါင်းစည်းအသုံးပြုမှုပုံစံများ
+   - မော်ဒယ်အများအပြားကို Orchestration လုပ်ခြင်း
+   - စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
 
 3. **အဆင့်မြင့် AI Orchestration**
-   - Workflow တည်ဆောက်ခြင်းနှင့် အကောင်အထည်ဖော်ခြင်း
-   - Quality assurance mechanism များ
-   - အမှားကို ကိုင်တွယ်ခြင်းနှင့် ပြန်လည်ထူထောင်ခြင်း
-   - Scalability ကိုင်တွယ်မှု
+   - Workflow ဒီဇိုင်းရေးဆွဲခြင်းနှင့် လုပ်ဆောင်ခြင်း
+   - အရည်အသွေးအာမခံမှု ယန္တရားများ
+   - အမှားကိုင်တွယ်ခြင်းနှင့် ပြန်လည်နာလန်ထူခြင်း
+   - ချဲ့ထွင်နိုင်မှုဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ
 
-4. **Production System Design**
-   - Monitoring နှင့် analytics
-   - Configuration management
-   - Security အကောင်းဆုံးလေ့လာမှုများ
-   - Performance tuning
+4. **ထုတ်လုပ်မှုသုံး စနစ်ဒီဇိုင်း**
+   - စောင့်ကြည့်ခြင်းနှင့် ခွဲခြမ်းစိတ်ဖြာမှု
+   - ပြင်ဆင်သတ်မှတ်မှု စီမံခန့်ခွဲခြင်း
+   - လုံခြုံရေးဆိုင်ရာ အကောင်းဆုံးကျင့်စဉ်များ
+   - စွမ်းဆောင်ရည် ချိန်ညှိခြင်း
 
-## နောက်တစ်ဆင့်
+## နောက်တစ်ဆင့်များ
 
-- **Sample 10**: Foundry Local ကို Tools Integration အဖြစ်အသုံးပြုခြင်း
-- **Advanced Topics**: Custom agent ဖန်တီးခြင်း
-- **Scaling**: Distributed agent systems
-- **Integration**: Enterprise workflow integration
+- **နမူနာ 10**: Foundry Local ကို Tools အဖြစ် ပေါင်းစည်းအသုံးပြုခြင်း
+- **အဆင့်မြင့်ခေါင်းစဉ်များ**: စိတ်ကြိုက် agent ဖန်တီးခြင်း
+- **အရွယ်အစားချဲ့ထွင်ခြင်း**: ဖြန့်ဝေထားသော agent စနစ်များ
+- **ပေါင်းစည်းအသုံးပြုခြင်း**: လုပ်ငန်းသုံး workflow ပေါင်းစည်းအသုံးပြုခြင်း
 
-## Contributing
+## ပံ့ပိုးကူညီခြင်း
 
-Main repository guidelines တွင် ပါရှိသော contribution အညွှန်းများကို ကြည့်ပါ။
+ပံ့ပိုးကူညီရန် ညွှန်ကြားချက်များကို ပင်မ repository လမ်းညွှန်ချက်များတွင် ကြည့်ပါ။
 
-## License
+## လိုင်စင်
 
-ဤနမူနာသည် Microsoft Foundry Local project ၏ လိုင်စင်နှင့် တူညီသည်။
+ဤနမူနာသည် Microsoft Foundry Local ပရောဂျက်နှင့် တူညီသောလိုင်စင်ကို လိုက်နာသည်။
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

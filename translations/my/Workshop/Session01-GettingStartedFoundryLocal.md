@@ -1,56 +1,62 @@
-# အပိုင်း ၁: Foundry Local ကို စတင်အသုံးပြုခြင်း
+# Session 1: Foundry Local ကို စတင်အသုံးပြုခြင်း
 
 ## အကျဉ်းချုပ်
 
-Microsoft Foundry Local ကို အသုံးပြု၍ AI မော်ဒယ်များကို တပ်ဆင်ခြင်း၊ ဖွဲ့စည်းခြင်းနှင့် အလုပ်လုပ်စေခြင်းကို လေ့လာပါ။ ဒီလက်တွေ့အပိုင်းမှာ တပ်ဆင်ခြင်းမှ စတင်ပြီး Phi-4, Qwen, နှင့် DeepSeek မော်ဒယ်များကို အသုံးပြု၍ ပထမဆုံး chat application တစ်ခုကို တည်ဆောက်ခြင်းအထိ လိုက်လျောညီထွေ လမ်းညွှန်မှုကို ပေးပါသည်။
+Microsoft Foundry Local ကို အသုံးပြု၍ သင်၏ ပထမဆုံး AI မော်ဒယ်များကို ထည့်သွင်းခြင်း၊ ပြင်ဆင်သတ်မှတ်ခြင်းနှင့် လုပ်ဆောင်ခြင်းတို့ကို လေ့လာပါ။ ဤလက်တွေ့သင်ခန်းစာတွင် Phi-4၊ Qwen နှင့် DeepSeek ကဲ့သို့သော မော်ဒယ်များဖြင့် ပထမဆုံး ချတ်အက်ပ်ကို တည်ဆောက်သည်အထိ၊ ထည့်သွင်းခြင်းမှစ၍ စက်တွင်း inference ကို အဆင့်ဆင့် မိတ်ဆက်ပေးပါသည်။
 
-## သင်ယူရမည့် ရည်မှန်းချက်များ
+**ထုတ်ကုန်ဖြန့်ချိမှု အခြေအနေ:** Foundry Local သည် GA ထုတ်ကုန်ဖြစ်သော်လည်း လက်ရှိ Python SDK
+ပက်ကေ့ချ်ကို PyPI တွင် Alpha အဖြစ် အမျိုးအစားသတ်မှတ်ထားပြီး CLI မှာ Preview အဆင့်ဖြစ်သည်။ ဤအလုပ်ရုံဆွေးနွေးပွဲ
+တွင် နမူနာများအတွက် လက်ရှိ SDK ပက်ကေ့ချ်ကို အသုံးပြုထားသည်။ ထိုအင်တာဖေ့စ်များကို ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အသုံးမပြုမီ [ပက်ကေ့ချ်အခြေအနေ](https://pypi.org/project/foundry-local-sdk/)
+နှင့် [CLI ၏ အသက်တာစက်ဝန်း](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+ကို စစ်ဆေးပါ။
 
-ဒီအပိုင်းအပြီးမှာ သင်သည်-
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-- **တပ်ဆင်ခြင်းနှင့် ဖွဲ့စည်းခြင်း**: Foundry Local ကို တပ်ဆင်ပြီး အတည်ပြုခြင်း
-- **CLI လုပ်ဆောင်မှုများကို ကျွမ်းကျင်ခြင်း**: Foundry Local CLI ကို အသုံးပြု၍ မော်ဒယ်များကို စီမံခန့်ခွဲခြင်းနှင့် တင်သွင်းခြင်း
-- **ပထမဆုံး မော်ဒယ်ကို အလုပ်လုပ်စေခြင်း**: ဒေသခံ AI မော်ဒယ်တစ်ခုကို အောင်မြင်စွာ တင်သွင်းပြီး အပြန်အလှန်လုပ်ဆောင်ခြင်း
-- **Chat App တစ်ခု တည်ဆောက်ခြင်း**: Foundry Local Python SDK ကို အသုံးပြု၍ chat application အခြေခံတစ်ခုကို ဖန်တီးခြင်း
-- **ဒေသခံ AI ကို နားလည်ခြင်း**: ဒေသခံ inference နှင့် မော်ဒယ်စီမံခန့်ခွဲမှု၏ အခြေခံအချက်များကို နားလည်ခြင်း
+ဤအစီအစဉ်ပြီးဆုံးသည့်အခါ သင်သည်-
+
+- **ထည့်သွင်းခြင်းနှင့် ပြင်ဆင်သတ်မှတ်ခြင်း**: မှန်ကန်စွာ ထည့်သွင်းထားကြောင်း အတည်ပြုခြင်းနှင့်အတူ Foundry Local ကို စနစ်ထည့်သွင်းပါ
+- **CLI လုပ်ဆောင်ချက်များကို ကျွမ်းကျင်စွာ အသုံးပြုခြင်း**: မော်ဒယ်များကို စီမံခန့်ခွဲခြင်းနှင့် ဖြန့်ချိခြင်းအတွက် Foundry Local CLI ကို အသုံးပြုပါ
+- **ပထမဆုံး မော်ဒယ်ကို လုပ်ဆောင်ခြင်း**: စက်တွင်း AI မော်ဒယ်တစ်ခုကို အောင်မြင်စွာ ဖြန့်ချိပြီး အပြန်အလှန် အသုံးပြုပါ
+- **ချတ်အက်ပ်တစ်ခု တည်ဆောက်ခြင်း**: Foundry Local Python SDK ကို အသုံးပြု၍ အခြေခံချတ်အက်ပ်တစ်ခု ဖန်တီးပါ
+- **စက်တွင်း AI ကို နားလည်ခြင်း**: စက်တွင်း inference နှင့် မော်ဒယ်စီမံခန့်ခွဲမှု၏ အခြေခံများကို နားလည်ပါ
 
 ## ကြိုတင်လိုအပ်ချက်များ
 
 ### စနစ်လိုအပ်ချက်များ
 
-- **Windows**: Windows 11 (22H2 သို့မဟုတ် အထက်) OR **macOS**: macOS 11+ (အကန့်အသတ်ရှိသော ပံ့ပိုးမှု)
-- **RAM**: အနည်းဆုံး 8GB၊ အကြံပြုချက် 16GB+
-- **သိုလှောင်မှု**: မော်ဒယ်များအတွက် အခမဲ့နေရာ 10GB+
-- **Python**: 3.10 သို့မဟုတ် အထက်တင်ထားရှိရမည်
-- **Admin Access**: တပ်ဆင်ရန် အုပ်ချုပ်သူအခွင့်အာဏာ
+- **Windows**: Windows 11 (22H2 သို့မဟုတ် နောက်ပိုင်း) သို့မဟုတ် **macOS**: macOS 11+ (အကန့်အသတ်ဖြင့် ပံ့ပိုးထားသည်)
+- **RAM**: အနည်းဆုံး 8GB၊ 16GB+ အကြံပြုသည်
+- **သိုလှောင်မှု**: မော်ဒယ်များအတွက် နေရာလွတ် 10GB+
+- **Python**: 3.11 သို့မဟုတ် နောက်ပိုင်း ထည့်သွင်းထားရမည်
+- **စီမံခန့်ခွဲသူ ဝင်ရောက်ခွင့်**: ထည့်သွင်းရန် စီမံခန့်ခွဲသူ အခွင့်အရေးများ လိုအပ်သည်
 
 ### ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်
 
-- Python extension ပါရှိသော Visual Studio Code (အကြံပြုချက်)
-- Command line access (Windows တွင် PowerShell၊ macOS တွင် Terminal)
-- Git (optional) ကို အသုံးပြု၍ repository များကို clone လုပ်ခြင်း
+- Python extension ပါသော Visual Studio Code (အကြံပြုသည်)
+- ကွန်မန်းလိုင်း အသုံးပြုခွင့် (Windows တွင် PowerShell၊ macOS တွင် Terminal)
+- repository များကို clone လုပ်ရန် Git (ရွေးချယ်နိုင်သည်)
 
-## အလုပ်ရုံဆွေးနွေးမှု အစီအစဉ် (၃၀ မိနစ်)
+## အလုပ်ရုံဆွေးနွေးပွဲ အစီအစဉ် (မိနစ် 30)
 
-### အဆင့် ၁: Foundry Local ကို တပ်ဆင်ခြင်း (၅ မိနစ်)
+### အဆင့် 1: Foundry Local ကို ထည့်သွင်းခြင်း (5 မိနစ်)
 
-#### Windows တွင် တပ်ဆင်ခြင်း
+#### Windows တွင် ထည့်သွင်းခြင်း
 
-Windows package manager ကို အသုံးပြု၍ Foundry Local ကို တပ်ဆင်ပါ:
+Windows ပက်ကေ့ချ်မန်နေဂျာကို အသုံးပြု၍ Foundry Local ကို ထည့်သွင်းပါ-
 
 ```powershell
 # Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-အခြားနည်းလမ်း: [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install) မှ တိုက်ရိုက်ဒေါင်းလုပ်ဆွဲပါ
+အခြားနည်းလမ်း- တိုက်ရိုက်ဒေါင်းလုဒ်လုပ်ရန် [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### macOS တွင် တပ်ဆင်ခြင်း (အကန့်အသတ်ရှိသော ပံ့ပိုးမှု)
+#### macOS တွင် ထည့်သွင်းခြင်း (အကန့်အသတ်ဖြင့် ပံ့ပိုးထားသည်)
 
-> [!NOTE]  
-> macOS ပံ့ပိုးမှုသည် လက်ရှိတွင် preview အဆင့်တွင် ရှိနေပါသည်။ နောက်ဆုံးရရှိနိုင်မှုအတွက် တရားဝင်စာရွက်စာတမ်းကို စစ်ဆေးပါ။
+> [!NOTE]
+> macOS ပံ့ပိုးမှုသည် လက်ရှိတွင် preview အဆင့်ဖြစ်သည်။ နောက်ဆုံးရနိုင်မှုကို တရားဝင်စာရွက်စာတမ်းတွင် စစ်ဆေးပါ။
 
-Homebrew ကို အသုံးပြု၍ တပ်ဆင်ပါ:
+ရရှိနိုင်ပါက Homebrew ကို အသုံးပြု၍ ထည့်သွင်းပါ-
 
 ```bash
 # If Homebrew formula is available
@@ -63,13 +69,13 @@ tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**macOS အသုံးပြုသူများအတွက် အခြားနည်းလမ်းများ:**
-- Windows 11 VM (Parallels/UTM) ကို အသုံးပြု၍ Windows အဆင့်များကို လိုက်နာပါ
-- container ကို အသုံးပြု၍ `FOUNDRY_LOCAL_ENDPOINT` ကို ဖွဲ့စည်းပါ
+**macOS အသုံးပြုသူများအတွက် အခြားနည်းလမ်း:**
+- Windows 11 VM ကို အသုံးပြုပါ (Parallels/UTM) နှင့် Windows အဆင့်များကို လိုက်နာပါ
+- ရရှိပါက container မှတစ်ဆင့် လုပ်ဆောင်ပြီး ပြင်ဆင်သတ်မှတ်ပါ `FOUNDRY_LOCAL_ENDPOINT`
 
-### အဆင့် ၂: တပ်ဆင်မှုကို အတည်ပြုခြင်း (၃ မိနစ်)
+### အဆင့် 2: ထည့်သွင်းမှုကို အတည်ပြုခြင်း (3 မိနစ်)
 
-တပ်ဆင်ပြီးနောက် terminal ကို ပြန်စပြီး Foundry Local အလုပ်လုပ်နေသည်ကို အတည်ပြုပါ:
+ထည့်သွင်းပြီးနောက် သင့် terminal ကို ပြန်စတင်ကာ Foundry Local အလုပ်လုပ်နေကြောင်း အတည်ပြုပါ-
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-မျှော်မှန်းထားသော output တွင် version အချက်အလက်နှင့် ရရှိနိုင်သော command များကို ပြသရမည်။
+မျှော်မှန်းထားသည့် output တွင် ဗားရှင်းအချက်အလက်နှင့် ရရှိနိုင်သော ကွန်မန်းများကို ပြသရမည်။
 
-### အဆင့် ၃: Python ပတ်ဝန်းကျင်ကို ဖွဲ့စည်းခြင်း (၅ မိနစ်)
+### အဆင့် 3: Python ပတ်ဝန်းကျင်ကို စနစ်ထည့်သွင်းခြင်း (5 မိနစ်)
 
-ဒီ workshop အတွက် သီးသန့် Python ပတ်ဝန်းကျင်တစ်ခုကို ဖန်တီးပါ:
+ဤအလုပ်ရုံဆွေးနွေးပွဲအတွက် သီးသန့် Python ပတ်ဝန်းကျင်တစ်ခု ဖန်တီးပါ-
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,111 +114,117 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
+### အဆင့် 4: ပထမဆုံး မော်ဒယ်ကို လုပ်ဆောင်ခြင်း (7 မိနစ်)
 
-### အဆင့် ၄: ပထမဆုံး မော်ဒယ်ကို အလုပ်လုပ်စေခြင်း (၇ မိနစ်)
+ယခု ပထမဆုံး AI မော်ဒယ်ကို စက်တွင်းတွင် လုပ်ဆောင်ကြည့်ကြပါစို့!
 
-အခုတော့ AI မော်ဒယ်တစ်ခုကို ဒေသခံတွင် အလုပ်လုပ်စေကြပါစို့!
-
-#### Phi-4 Mini ဖြင့် စတင်ပါ (အကြံပြုထားသော ပထမဆုံး မော်ဒယ်)
+#### Phi-4 Mini ဖြင့် စတင်ပါ (ပထမဆုံး အသုံးပြုရန် အကြံပြုထားသော မော်ဒယ်)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
-> [!TIP]  
-> ဒီ command သည် မော်ဒယ်ကို (ပထမဆုံးအကြိမ်) ဒေါင်းလုပ်ဆွဲပြီး Foundry Local service ကို အလိုအလျောက် စတင်ပေးပါသည်။
+> [!TIP]
+> ဤကွန်မန်းသည် မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ပြီး (ပထမအကြိမ်) Foundry Local ဝန်ဆောင်မှုကို အလိုအလျောက် စတင်ပေးမည်။
 
-#### အလုပ်လုပ်နေသည်ကို စစ်ဆေးပါ
+#### လက်ရှိ လုပ်ဆောင်နေသည်များကို စစ်ဆေးပါ
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
 ```
 
+#### အခြားမော်ဒယ်များကို စမ်းကြည့်ပါ
 
-#### မော်ဒယ်အမျိုးမျိုးကို စမ်းသပ်ပါ
-
-phi-4-mini အလုပ်လုပ်နေပြီးပါက အခြားမော်ဒယ်များကို စမ်းသပ်ပါ:
+phi-4-mini အလုပ်လုပ်ပြီဆိုလျှင် အခြားမော်ဒယ်များကို စမ်းသပ်ကြည့်ပါ-
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
+### အဆင့် 5: ပထမဆုံး ချတ်အက်ပ်ကို တည်ဆောက်ခြင်း (10 မိနစ်)
 
-### အဆင့် ၅: ပထမဆုံး Chat Application ကို တည်ဆောက်ခြင်း (၁၀ မိနစ်)
+ယခု စတင်ခဲ့သော မော်ဒယ်များကို အသုံးပြုသည့် Python အက်ပ်တစ်ခုကို ဖန်တီးကြည့်ကြပါစို့။
 
-အခုတော့ ကျွန်ုပ်တို့ စတင်ထားသော မော်ဒယ်များကို အသုံးပြုသော Python application တစ်ခုကို ဖန်တီးကြပါစို့။
+#### ချတ်စခရစ်ပ်ကို ဖန်တီးပါ
 
-#### Chat Script ကို ဖန်တီးပါ
-
-`my_first_chat.py` ဟုခေါ်သော ဖိုင်အသစ်တစ်ခုကို ဖန်တီးပါ (သို့မဟုတ် ပေးထားသော နမူနာကို အသုံးပြုပါ):
+အမည်ပေးထားသော ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ `my_first_chat.py` (သို့မဟုတ် ပေးထားသော နမူနာကို အသုံးပြုပါ):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -224,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
-> [!TIP]  
-> **သက်ဆိုင်သော နမူနာများ**: ပိုမိုအဆင့်မြင့်အသုံးပြုမှုအတွက် ကြည့်ပါ:
+> [!TIP]
+> **ဆက်စပ်နမူနာများ**: ပိုမိုအဆင့်မြင့်သော အသုံးပြုမှုအတွက် အောက်ပါတို့ကို ကြည့်ပါ-
 >
-> - **Python နမူနာ**: `Workshop/samples/session01/chat_bootstrap.py` - streaming response နှင့် error handling ပါဝင်သည်
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - အသေးစိတ်ရှင်းလင်းချက်များပါရှိသော interactive version
+> - **Python နမူနာ**: `Workshop/samples/session01/chat_bootstrap.py` - streaming တုံ့ပြန်မှုများနှင့် အမှားကိုင်တွယ်မှု ပါဝင်သည်
+> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - အသေးစိတ်ရှင်းလင်းချက်များပါဝင်သော အပြန်အလှန်အသုံးပြုနိုင်သည့် ဗားရှင်း
 
-#### Chat Application ကို စမ်းသပ်ပါ
+#### သင့်ချတ်အက်ပ်ကို စမ်းသပ်ပါ
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-အခြားနည်းလမ်း: ပေးထားသော နမူနာများကို တိုက်ရိုက်အသုံးပြုပါ
+အခြားနည်းလမ်း- ပေးထားသော နမူနာများကို တိုက်ရိုက်အသုံးပြုပါ
 
 ```powershell
 # Try the complete sample with streaming support
@@ -259,51 +271,51 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-သို့မဟုတ် interactive notebook ကို စမ်းသပ်ပါ  
-Workshop/notebooks/session01_chat_bootstrap.ipynb ကို VS Code တွင် ဖွင့်ပါ
+သို့မဟုတ် အပြန်အလှန်အသုံးပြုနိုင်သည့် notebook ကို လေ့လာပါ
+အလုပ်ရုံဆွေးနွေးပွဲ၏/notebooks/session01_chat_bootstrap.ipynb ကို VS Code တွင် ဖွင့်ပါ
 
-ဒီဥပမာစကားပြောများကို စမ်းသပ်ပါ:
+ဤနမူနာ စကားပြောဆိုမှုများကို စမ်းကြည့်ပါ-
 
-- "Microsoft Foundry Local ဆိုတာ ဘာလဲ?"
-- "AI မော်ဒယ်များကို ဒေသခံတွင် အလုပ်လုပ်စေခြင်း၏ အကျိုးကျေးဇူး ၃ ခုကို ဖော်ပြပါ"
-- "edge AI ကို နားလည်စေပါ"
+- "Microsoft Foundry Local ဆိုတာဘာလဲ။"
+- "AI မော်ဒယ်များကို စက်တွင်းတွင် လုပ်ဆောင်ခြင်း၏ အကျိုးကျေးဇူး 3 ခုကို ဖော်ပြပါ"
+- "edge AI ကို နားလည်အောင် ကူညီပေးပါ"
 
-## သင်အောင်မြင်စွာ ပြီးမြောက်ခဲ့သည့်အရာများ
+## သင်ပြီးမြောက်ခဲ့သည့်အရာများ
 
-ဂုဏ်ယူပါတယ်! သင်အောင်မြင်စွာ-
+ဂုဏ်ယူပါတယ်! သင်သည် အောင်မြင်စွာ-
 
-1. ✅ **Foundry Local ကို တပ်ဆင်ပြီး အတည်ပြုခဲ့သည်**
-2. ✅ **ပထမဆုံး AI မော်ဒယ်** (phi-4-mini) ကို ဒေသခံတွင် စတင်ခဲ့သည်
-3. ✅ **မော်ဒယ်အမျိုးမျိုးကို စမ်းသပ်ခဲ့သည်** command line မှတစ်ဆင့်
-4. ✅ **Chat application တစ်ခုကို တည်ဆောက်ခဲ့သည်** ဒေသခံ AI ကို ချိတ်ဆက်ထားသော
-5. ✅ **Cloud မရှိဘဲ ဒေသခံ AI inference ကို အတွေ့အကြုံရခဲ့သည်**
+1. ✅ **Foundry Local ကို ထည့်သွင်းခဲ့ပြီး** အလုပ်လုပ်နေကြောင်း အတည်ပြုခဲ့သည်
+2. ✅ **ပထမဆုံး AI မော်ဒယ်ကို စတင်ခဲ့ပြီး** (qwen3-0.6b) စက်တွင်းတွင်
+3. ✅ **မတူညီသော မော်ဒယ်များကို စမ်းသပ်ခဲ့ပြီး** ကွန်မန်းလိုင်းမှတစ်ဆင့်
+4. ✅ **ချတ်အက်ပ်တစ်ခု တည်ဆောက်ခဲ့ပြီး** သင့်စက်တွင်း AI နှင့် ချိတ်ဆက်ထားသည်
+5. ✅ **စက်တွင်း AI inference ကို တွေ့ကြုံခဲ့ပြီး** cloud ကို မှီခိုစရာမလိုဘဲ
 
-## ဖြစ်ပျက်ခဲ့သည့်အရာကို နားလည်ခြင်း
+## ဖြစ်ပျက်ခဲ့သည်များကို နားလည်ခြင်း
 
-### ဒေသခံ AI Inference
+### စက်တွင်း AI Inference
 
-- သင်၏ AI မော်ဒယ်များသည် သင်၏ကွန်ပျူတာပေါ်တွင် အပြည့်အဝ အလုပ်လုပ်သည်
-- အချက်အလက်များကို cloud သို့ မပို့ပါ
-- အပြန်အလှန်များကို သင်၏ CPU/GPU ကို အသုံးပြု၍ ဒေသခံတွင် ဖန်တီးသည်
-- ကိုယ်ရေးအချက်အလက်နှင့် လုံခြုံရေးကို ထိန်းသိမ်းထားသည်
+- သင့် AI မော်ဒယ်များသည် သင့်ကွန်ပျူတာပေါ်တွင်သာ လုပ်ဆောင်သည်
+- ဒေတာကို cloud သို့ ပေးပို့ခြင်းမရှိပါ
+- တုံ့ပြန်မှုများကို သင့် CPU/GPU
+- ကို အသုံးပြု၍ စက်တွင်းတွင် ထုတ်ပေးသည်။ ကိုယ်ရေးကိုယ်တာနှင့် လုံခြုံရေးကို ထိန်းသိမ်းထားနိုင်သည်
 
 ### မော်ဒယ်စီမံခန့်ခွဲမှု
 
-- `foundry model run` သည် မော်ဒယ်များကို ဒေါင်းလုပ်ဆွဲပြီး စတင်သည်
-- **FoundryLocalManager SDK** သည် service စတင်ခြင်းနှင့် မော်ဒယ်တင်သွင်းခြင်းကို အလိုအလျောက် စီမံခန့်ခွဲသည်
-- မော်ဒယ်များကို အနာဂတ်အသုံးပြုမှုအတွက် ဒေသခံတွင် cache လုပ်ထားသည်
-- မော်ဒယ်များကို များစွာ ဒေါင်းလုပ်ဆွဲနိုင်သော်လည်း 通常 တစ်ခုသာ အလုပ်လုပ်သည်
-- service သည် မော်ဒယ်၏ အသက်တာကို အလိုအလျောက် စီမံခန့်ခွဲသည်
+- `foundry run` သည် မော်ဒယ်များကို ဒေါင်းလုဒ်လုပ်ပြီး စတင်ပေးသည်
+- **Foundry Local SDK 2.5.0** သည် manager၊ ရွေးချယ်နိုင်သော web service နှင့် catalog မော်ဒယ်ကို စတင်ပြင်ဆင်ပေးသည်
+- မော်ဒယ်များကို နောင်အသုံးပြုရန် စက်တွင်းတွင် သိမ်းဆည်းထားသည်
+- မော်ဒယ်များစွာကို ဒေါင်းလုဒ်လုပ်ထားနိုင်သော်လည်း ပုံမှန်အားဖြင့် တစ်ကြိမ်လျှင် တစ်ခုသာ လုပ်ဆောင်သည်
+- ဝန်ဆောင်မှုသည် မော်ဒယ်၏ အသက်တာစက်ဝန်းကို အလိုအလျောက် စီမံခန့်ခွဲပေးသည်
 
-### SDK နှင့် CLI လမ်းလျှောက်မှုများ
+### SDK နှင့် CLI အသုံးပြုနည်းများ
 
-- **CLI လမ်းလျှောက်မှု**: `foundry model run <model>` ဖြင့် မော်ဒယ်စီမံခန့်ခွဲမှုကို လက်ဖြင့်လုပ်ဆောင်ခြင်း
-- **SDK လမ်းလျှောက်မှု**: `FoundryLocalManager(alias)` ဖြင့် service + မော်ဒယ်စီမံခန့်ခွဲမှုကို အလိုအလျောက်လုပ်ဆောင်ခြင်း
-- **အကြံပြုချက်**: application များအတွက် SDK ကို အသုံးပြုပါ၊ စမ်းသပ်ခြင်းနှင့် ရှာဖွေခြင်းအတွက် CLI ကို အသုံးပြုပါ
+- **CLI နည်းလမ်း**: ဖြင့် မော်ဒယ်ကို ကိုယ်တိုင်စီမံခန့်ခွဲခြင်း `foundry run <model>`
+- **SDK နည်းလမ်း**: ကို စတင်ပြင်ဆင်ပါ `FoundryLocalManager` နှင့်အတူ `Configuration`, ထို့နောက် ဒေါင်းလုဒ်လုပ်ပါ/catalog မော်ဒယ်တစ်ခုကို တင်ပါ
+- **အကြံပြုချက်**: အက်ပ်များအတွက် SDK ကို၊ စမ်းသပ်ခြင်းနှင့် လေ့လာခြင်းအတွက် CLI ကို အသုံးပြုပါ
 
-## အရေးကြီးသော Command များကို ရှင်းလင်းခြင်း
+## အသုံးများသော ကွန်မန်းများ ကိုးကားချက်
 
-### CLI Command များ
+### မရှိမဖြစ် CLI ကွန်မန်းများ
 
 ```powershell
 # Installation & Setup
@@ -312,27 +324,27 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
+### မော်ဒယ် အကြံပြုချက်များ
 
-### မော်ဒယ်အကြံပြုချက်များ
+- **qwen3-0.6b**: CPU ဖြင့် လုပ်ဆောင်နိုင်သော အရွယ်အစားသေး မော်ဒယ်
+- **phi-4-mini**: ပိုကြီးပြီး အထွေထွေအသုံးပြုနိုင်သော မော်ဒယ်
+- **qwen2.5-0.5b**: အမြန်ဆုံး inference၊ မှတ်ဉာဏ်အသုံးပြုမှု အနည်းဆုံး
+- **gpt-oss-20b**: အရည်အသွေးပိုမြင့်သော တုံ့ပြန်မှုများ၊ အရင်းအမြစ်ပိုလိုအပ်သည်
+- **qwen2.5-coder-0.5b**: ပရိုဂရမ်ရေးသားခြင်းနှင့် ကုဒ်လုပ်ငန်းများအတွက် အကောင်းဆုံးပြင်ဆင်ထားသည်
 
-- **phi-4-mini**: စတင်ရန်အကောင်းဆုံး မော်ဒယ် - မြန်ဆန်၊ အလေးမရှိ၊ အရည်အသွေးကောင်း
-- **qwen2.5-0.5b**: အမြန်ဆုံး inference၊ memory အသုံးပြုမှု အနည်းဆုံး
-- **gpt-oss-20b**: အရည်အသွေးမြင့်သော အပြန်အလှန်များ၊ အရင်းအမြစ်များ ပိုမိုလိုအပ်
-- **deepseek-coder-1.3b**: programming နှင့် code အလုပ်များအတွက် အထူးပြုထားသည်
+## ပြဿနာဖြေရှင်းခြင်း
 
-## ပြဿနာများကို ဖြေရှင်းခြင်း
-
-### "Foundry command not found"
+### "Foundry ကွန်မန်းကို ရှာမတွေ့ပါ"
 
 **ဖြေရှင်းနည်း:**
 
@@ -342,109 +354,106 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-
-### "Model failed to load"
+### "မော်ဒယ်ကို တင်၍မရပါ"
 
 **ဖြေရှင်းနည်း:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-
-### "Connection refused on localhost"
+### "localhost တွင် ချိတ်ဆက်မှုကို ငြင်းပယ်ခဲ့သည်"
 
 **ဖြေရှင်းနည်း:**
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
-
 
 ## နောက်တစ်ဆင့်များ
 
-### ချက်ချင်းလုပ်ဆောင်ရန်
+### ချက်ချင်း ဆက်လုပ်ရန်
 
-1. **မော်ဒယ်များနှင့် prompt များကို စမ်းသပ်ပါ**
-2. **သင်၏ chat application ကို ပြင်ဆင်ပြီး မော်ဒယ်အမျိုးမျိုးကို စမ်းသပ်ပါ**
-3. **သင်၏ကိုယ်ပိုင် prompt များကို ဖန်တီးပြီး အပြန်အလှန်များကို စမ်းသပ်ပါ**
-4. **Session 2**: RAG application များကို တည်ဆောက်ခြင်းကို ရှာဖွေပါ
+1. **စမ်းသပ်ကြည့်ပါ** မတူညီသော မော်ဒယ်များနှင့် prompt များကို
+2. **ပြင်ဆင်ပါ** မတူညီသော မော်ဒယ်များကို စမ်းရန် သင့်ချတ်အက်ပ်ကို
+3. **ဖန်တီးပါ** သင့်ကိုယ်ပိုင် prompt များကို ဖန်တီးပြီး တုံ့ပြန်မှုများကို စမ်းသပ်ပါ
+4. **လေ့လာပါ** Session 2: RAG အက်ပ်များ တည်ဆောက်ခြင်း
 
 ### အဆင့်မြင့် သင်ယူမှုလမ်းကြောင်း
 
-1. **Session 2**: RAG (Retrieval-Augmented Generation) ဖြင့် AI ဖြေရှင်းချက်များကို တည်ဆောက်ခြင်း
-2. **Session 3**: အခြား open-source မော်ဒယ်များကို နှိုင်းယှဉ်ခြင်း
-3. **Session 4**: နောက်ဆုံးပေါ် မော်ဒယ်များနှင့် အလုပ်လုပ်ခြင်း
-4. **Session 5**: multi-agent AI စနစ်များကို တည်ဆောက်ခြင်း
+1. **Session 2**: RAG ဖြင့် AI ဖြေရှင်းချက်များ တည်ဆောက်ပါ (Retrieval-Augmented Generation)
+2. **Session 3**: open-source မော်ဒယ် အမျိုးမျိုးကို နှိုင်းယှဉ်ပါ
+3. **Session 4**: နောက်ဆုံးပေါ် မော်ဒယ်များနှင့် လုပ်ဆောင်ပါ
+4. **Session 5**: အေးဂျင့်များစွာပါ AI စနစ်များ တည်ဆောက်ပါ
 
-## ပတ်ဝန်းကျင် Variable များ (optional)
+## ပတ်ဝန်းကျင် ကိန်းရှင်များ (ရွေးချယ်နိုင်သည်)
 
-ပိုမိုအဆင့်မြင့်အသုံးပြုမှုအတွက် ဒီပတ်ဝန်းကျင် variable များကို သတ်မှတ်နိုင်သည်:
+ပိုမိုအဆင့်မြင့်စွာ အသုံးပြုရန် အောက်ပါ ပတ်ဝန်းကျင်ကိန်းရှင်များကို သတ်မှတ်နိုင်သည်-
 
-| Variable | ရည်ရွယ်ချက် | ဥပမာ |
+| ကိန်းရှင် | ရည်ရွယ်ချက် | ဥပမာ |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | အသုံးပြုရန် မော်ဒယ် default | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | endpoint URL ကို override | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | အသုံးပြုရန် မူလမော်ဒယ် | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | endpoint URL ကို အစားထိုးသတ်မှတ်ရန် | `http://localhost:<port>/v1` |
 
-သင်၏ project directory တွင် `.env` ဖိုင်တစ်ခု ဖန်တီးပါ:
+ဖန်တီးပါ `.env` သင့်ပရောဂျက် လမ်းညွှန်ထဲရှိ ဖိုင်တစ်ခု-
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
 
+အစားထိုးပါ `<port>` ပြထားသော port ဖြင့် `foundry server status`.
 
-## ထပ်ဆောင်းအရင်းအမြစ်များ
+## အပိုဆောင်း အရင်းအမြစ်များ
 
 ### စာရွက်စာတမ်းများ
 
-- [Foundry Local Python SDK Reference](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local Installation Guide](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
-- [Model Catalog](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
+- [Foundry Local Python SDK ကိုးကားချက်](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Local ထည့်သွင်းမှု လမ်းညွှန်](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [မော်ဒယ် Catalog](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
-### နမူနာ Code
+### နမူနာကုဒ်
 
-- **Session01 Python Sample**: `Workshop/samples/session01/chat_bootstrap.py` - streaming response ပါရှိသော chat app အပြည့်အစုံ
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - interactive tutorial  
-- [Module08 Sample 01](../Module08/samples/01/README.md) - REST Chat Quickstart
-- [Module08 Sample 02](../Module08/samples/02/README.md) - OpenAI SDK Integration
-- [Module08 Sample 03](../Module08/samples/03/README.md) - Model Discovery & Benchmarking
+- **Session01 Python နမူနာ**: `Workshop/samples/session01/chat_bootstrap.py` streaming ပါဝင်သော ချတ်အက်ပ် အပြည့်အစုံ
+- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` အပြန်အလှန်အသုံးပြုနိုင်သော သင်ခန်းစာ
+- [Module08 နမူနာ 01](../Module08/samples/01/README.md) REST Chat အမြန်စတင်လမ်းညွှန်
+- [Module08 နမူနာ 02](../Module08/samples/02/README.md) OpenAI SDK ပေါင်းစည်းအသုံးပြုမှု
+- [Module08 နမူနာ 03](../Module08/samples/03/README.md) မော်ဒယ်ရှာဖွေခြင်းနှင့် စွမ်းဆောင်ရည်တိုင်းတာခြင်း
 
-### Community
+### အသိုင်းအဝိုင်း
 
-- [Foundry Local GitHub Discussions](https://github.com/microsoft/Foundry-Local/discussions)
-- [Azure AI Community](https://techcommunity.microsoft.com/category/artificialintelligence)
+- [Foundry Local GitHub ဆွေးနွေးမှုများ](https://github.com/microsoft/Foundry-Local/discussions)
+- [Azure AI အသိုင်းအဝိုင်း](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Session ကြာမြင့်ချိန်**: လက်တွေ့ ၃၀ မိနစ် + Q&A ၁၅ မိနစ်  
-**အဆင့်အတန်း**: Beginner  
-**ကြိုတင်လိုအပ်ချက်များ**: Windows 11/macOS 11+, Python 3.10+, Admin access
+**အစီအစဉ် ကြာချိန်**: လက်တွေ့လုပ်ဆောင်ချိန် 30 မိနစ် + အမေးအဖြေ 15 မိနစ်
+**အခက်အခဲအဆင့်**: အစပြုသူ
+**ကြိုတင်လိုအပ်ချက်များ**: Windows 11/macOS 11+၊ Python 3.11+၊ စီမံခန့်ခွဲသူ ဝင်ရောက်ခွင့်
 
-## Workshop ဥပမာအခြေအနေ
+## အလုပ်ရုံဆွေးနွေးပွဲ နမူနာအခြေအနေ
 
-### အမှန်တကယ်အခြေအနေ
+### လက်တွေ့လုပ်ငန်းအခြေအနေ
 
-**အခြေအနေ**: အဖွဲ့အစည်း IT အဖွဲ့တစ်ခုသည် sensitive employee feedback များကို အပြင်ပဝန်ဆောင်မှုများသို့ အချက်အလက်မပို့ဘဲ device ပေါ်တွင် AI inference ကို စမ်းသပ်ရန် လိုအပ်သည်။
+**အခြေအနေ**: အရေးကြီးသော ဝန်ထမ်းတုံ့ပြန်ချက်များကို ပြင်ပဝန်ဆောင်မှုများသို့ ဒေတာမပို့ဘဲ စီမံဆောင်ရွက်ရန် စက်ပေါ်ရှိ AI inference ကို အကဲဖြတ်လိုသော လုပ်ငန်း IT အဖွဲ့တစ်ဖွဲ့။
 
-**သင်၏ရည်မှန်းချက်**: ဒေသခံ AI မော်ဒယ်များသည် sub-second latency ဖြင့် အရည်အသွေးမြင့် အပြန်အလှန်များကို ပေးနိုင်ပြီး အချက်အလက်လုံခြုံရေးကို ထိန်းသိမ်းထားနိုင်သည်ကို ပြသပါ။
+**သင့်ရည်မှန်းချက်**: ဒေတာ၏ လျှို့ဝှက်မှုကို အပြည့်အဝ ထိန်းသိမ်းထားစဉ် စက်တွင်း AI မော်ဒယ်များသည် တစ်စက္ကန့်အောက် တုံ့ပြန်ချိန်ဖြင့် အရည်အသွေးကောင်းသော တုံ့ပြန်မှုများ ပေးနိုင်ကြောင်း ပြသပါ။
 
-### Test Prompts
+### စမ်းသပ်ရန် Prompt များ
 
-ဒီ prompt များကို သင်၏ setup ကို အတည်ပြုရန် အသုံးပြုပါ:
+သင့်စနစ်ထည့်သွင်းမှု မှန်ကန်ကြောင်း အတည်ပြုရန် ဤ prompt များကို အသုံးပြုပါ-
 
 ```json
 [
@@ -454,19 +463,18 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 ]
 ```
 
+### အောင်မြင်မှု စံနှုန်းများ
 
-### အောင်မြင်မှုအချက်အလက်များ
+- ✅ prompt အားလုံးကို 2 စက္ကန့်အတွင်း တုံ့ပြန်သည်
+- ✅ ဒေတာများသည် သင့်စက်တွင်းမှ ထွက်မသွားပါ
+- ✅ တုံ့ပြန်မှုများသည် သက်ဆိုင်မှုရှိပြီး အထောက်အကူဖြစ်သည်
+- ✅ သင့်ချတ်အက်ပ်သည် ချောမွေ့စွာ အလုပ်လုပ်သည်
 
-- ✅ prompt များအားလုံးသည် ၂ စက္ကန့်အောက်တွင် အပြန်အလှန်ရရှိသည်
-- ✅ အချက်အလက်များသည် သင်၏ local machine ကို မထွက်သွားပါ
-- ✅ အပြန်အလှန်များသည် သက်ဆိုင်ပြီး အကျိုးရှိသည်
-- ✅ သင်၏ chat application သည် ချောမွေ့စွာ အလုပ်လုပ်သည်
-
-ဒီအတည်ပြုမှုသည် Sessions 2-6 တွင် အဆင့်မြင့် workshop များအတွက် သင်၏ Foundry Local setup အဆင်သင့်ဖြစ်ကြောင်း အတည်ပြုသည်။
+ဤအတည်ပြုစစ်ဆေးမှုက သင့် Foundry Local စနစ်ထည့်သွင်းမှုသည် Session 2-6 ရှိ အဆင့်မြင့်အလုပ်ရုံဆွေးနွေးပွဲများအတွက် အသင့်ဖြစ်ကြောင်း သေချာစေသည်။
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

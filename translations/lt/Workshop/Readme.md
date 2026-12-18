@@ -1,79 +1,79 @@
-# EdgeAI pradedantiesiems - dirbtuvės
+# EdgeAI pradedantiesiems – praktinis seminaras
 
-> **Praktinis mokymosi kelias kuriant gamybai paruoštas Edge AI programas**
+> **Praktinis mokymosi kelias, kaip kurti gamybai paruoštas Edge AI programas**
 >
-> Įvaldykite vietinį AI diegimą su Microsoft Foundry Local, nuo pirmojo pokalbio užbaigimo iki daugiaveiksnių sistemų koordinavimo per 6 progresyvius užsiėmimus.
+> Išmokite diegti AI vietoje naudodami Microsoft Foundry Local – nuo pirmojo pokalbio užbaigimo iki kelių agentų orkestravimo per 6 nuoseklius užsiėmimus.
 
 ---
 
 ## 🎯 Įvadas
 
-Sveiki atvykę į **EdgeAI pradedantiesiems dirbtuves** - praktinį vadovą, kaip kurti intelektualias programas, veikiančias tik vietinėje techninėje įrangoje. Šios dirbtuvės paverčia teorines Edge AI koncepcijas realiais įgūdžiais per palaipsniui sudėtingėjančius pratimus, naudojant Microsoft Foundry Local ir mažus kalbos modelius (SLM).
+Sveiki atvykę į **EdgeAI pradedantiesiems skirtą praktinį seminarą** – praktinį vadovą, padėsiantį kurti išmaniąsias programas, kurios veikia tik vietinėje aparatinėje įrangoje. Šiame seminare teorinės Edge AI sąvokos paverčiamos praktiniais įgūdžiais atliekant vis sudėtingesnes užduotis su Microsoft Foundry Local ir mažaisiais kalbos modeliais (SLM).
 
-### Kodėl šios dirbtuvės?
+### Kodėl šis seminaras?
 
 **Edge AI revoliucija jau čia**
 
-Organizacijos visame pasaulyje pereina nuo debesų priklausomų AI prie Edge kompiuterijos dėl trijų svarbių priežasčių:
+Visame pasaulyje organizacijos pereina nuo nuo debesijos priklausomo AI prie Edge Computing dėl trijų svarbių priežasčių:
 
-1. **Privatumas ir atitiktis** - Apdorokite jautrius duomenis vietoje, be debesų perdavimo (HIPAA, GDPR, finansiniai reglamentai)
-2. **Veikimas** - Pašalinkite tinklo vėlavimą (50-500ms vietoje vs 500-2000ms debesų kelionė)
-3. **Išlaidų kontrolė** - Pašalinkite API mokesčius už žodžius ir mastelį be debesų išlaidų
+1. **Privatumas ir atitiktis reikalavimams** – apdorokite konfidencialius duomenis vietoje, neperduodami jų į debesiją (HIPAA, BDAR, finansų sektoriaus reglamentai)
+2. **Našumas** – panaikinkite tinklo delsą (50–500 ms vietoje, palyginti su 500–2000 ms kelionei į debesiją ir atgal)
+3. **Išlaidų kontrolė** – atsisakykite mokesčių už kiekvieną API žetoną ir plėskite sistemas nepatirdami debesijos išlaidų
 
-**Tačiau Edge AI yra kitoks**
+**Tačiau Edge AI skiriasi**
 
-AI veikimas vietoje reikalauja naujų įgūdžių:
-- Modelių pasirinkimas ir optimizavimas pagal išteklių apribojimus
-- Vietinių paslaugų valdymas ir techninės įrangos pagreitinimas
-- Užklausų kūrimas mažesniems modeliams
-- Gamybos diegimo modeliai Edge įrenginiams
+Norint vykdyti AI vietoje, reikia naujų įgūdžių:
+- Modelių pasirinkimas ir optimizavimas atsižvelgiant į išteklių apribojimus
+- Vietinių paslaugų valdymas ir aparatinės įrangos spartinimas
+- Mažesniems modeliams pritaikytas užklausų kūrimas
+- Edge įrenginiams skirtos gamybinio diegimo praktikos
 
-**Šios dirbtuvės suteiks šiuos įgūdžius**
+**Šiame seminare įgysite šiuos įgūdžius**
 
-Per 6 susitelkusius užsiėmimus (~3 valandos iš viso) jūs pereisite nuo "Hello World" iki gamybai paruoštų daugiaveiksnių sistemų diegimo - viskas veiks vietoje jūsų kompiuteryje.
+Per šešis tikslinius užsiėmimus pereisite nuo paprasto vietinio pokalbių pavyzdžio prie modelių palyginimo, informacijos paieškos ir kelių agentų šablonų. Atsižvelgdami į savo aplinką ir turimą laiką, pasirinkite pasirenkamas užduotis.
 
 ---
 
 ## 📚 Mokymosi tikslai
 
-Baigę šias dirbtuves, jūs galėsite:
+Baigę šį seminarą gebėsite:
 
-### Pagrindiniai įgūdžiai
+### Pagrindinės kompetencijos
 1. **Diegti ir valdyti vietines AI paslaugas**
    - Įdiegti ir konfigūruoti Microsoft Foundry Local
-   - Pasirinkti tinkamus modelius Edge diegimui
-   - Valdyti modelių gyvavimo ciklą (parsisiųsti, įkelti, talpinti)
-   - Stebėti išteklių naudojimą ir optimizuoti veikimą
+   - Pasirinkti tinkamus modelius diegti Edge aplinkoje
+   - Valdyti modelio gyvavimo ciklą (atsisiųsti, įkelti, talpyklinti)
+   - Stebėti išteklių naudojimą ir optimizuoti našumą
 
 2. **Kurti AI pagrįstas programas**
-   - Įgyvendinti OpenAI suderinamus pokalbių užbaigimus vietoje
-   - Kurti efektyvias užklausas mažiems kalbos modeliams
-   - Tvarkyti srautinį atsakymą geresniam naudotojo patyrimui
+   - Vietoje įgyvendinti su OpenAI suderinamus pokalbių užbaigimus
+   - Kurti veiksmingas užklausas mažiesiems kalbos modeliams
+   - Apdoroti srautinius atsakymus, kad naudotojo patirtis būtų geresnė
    - Integruoti vietinius modelius į esamas programas
 
-3. **Kurti RAG (Retrieval Augmented Generation) sistemas**
-   - Kurti semantinę paiešką su įterpimais
-   - Pagrįsti LLM atsakymus specifinėmis žiniomis
-   - Vertinti RAG kokybę pagal pramonės standartus
-   - Mastelį nuo prototipo iki gamybos
+3. **Kurti RAG (generavimą, papildytą informacijos paieška) sistemas**
+   - Kurti semantinę paiešką naudojant įterpinius
+   - Grįsti LLM atsakymus konkrečios srities žiniomis
+   - Vertinti RAG kokybę pagal pramonėje pripažintus rodiklius
+   - Plėsti sprendimus nuo prototipo iki gamybinės aplinkos
 
-4. **Optimizuoti modelio veikimą**
-   - Testuoti kelis modelius jūsų naudojimo atveju
-   - Matuoti vėlavimą, pralaidumą ir pirmojo žodžio laiką
-   - Pasirinkti optimaliausius modelius pagal greičio/kokybės kompromisus
-   - Lyginti SLM ir LLM kompromisus realiose situacijose
+4. **Optimizuoti modelių našumą**
+   - Palyginti kelis modelius pagal naudojimo atvejį
+   - Matuoti delsą, pralaidumą ir laiką iki pirmojo žetono
+   - Pasirinkti optimalius modelius pagal spartą/ir kokybės kompromisus
+   - Palyginti SLM ir LLM kompromisus realiose situacijose
 
-5. **Koordinuoti daugiaveiksnes sistemas**
-   - Kurti specializuotus agentus skirtingoms užduotims
+5. **Orkestruoti kelių agentų sistemas**
+   - Kurti skirtingoms užduotims skirtus specializuotus agentus
    - Įgyvendinti agentų atmintį ir konteksto valdymą
-   - Koordinuoti agentus sudėtinguose darbo procesuose
-   - Protingai nukreipti užklausas per kelis modelius
+   - Koordinuoti agentus sudėtingose darbo eigose
+   - Išmaniai nukreipti užklausas keliems modeliams
 
 6. **Diegti gamybai paruoštus sprendimus**
-   - Įgyvendinti klaidų tvarkymą ir pakartojimo logiką
-   - Stebėti žodžių naudojimą ir sistemos išteklius
-   - Kurti mastelio architektūras su modelio kaip įrankio modeliais
-   - Planuoti migracijos kelius nuo Edge iki hibridinių (Edge + debesų)
+   - Įgyvendinti klaidų apdorojimą ir pakartotinio bandymo logiką
+   - Stebėti žetonų naudojimą ir sistemos išteklius
+   - Kurti plečiamas architektūras pagal modelio kaip įrankio šabloną
+   - Planuoti perėjimą nuo Edge prie hibridinio sprendimo (Edge ir debesija)
 
 ---
 
@@ -81,86 +81,86 @@ Baigę šias dirbtuves, jūs galėsite:
 
 ### Ką sukursite
 
-Baigę šias dirbtuves, jūs būsite sukūrę:
+Baigę šį seminarą būsite sukūrę:
 
-| Užsiėmimas | Rezultatas | Demonstruoti įgūdžiai |
-|------------|------------|-----------------------|
-| **1** | Pokalbių programa su srautu | Paslaugų nustatymas, pagrindiniai užbaigimai, srautinė UX |
-| **2** | RAG sistema su vertinimu | Įterpimai, semantinė paieška, kokybės metrika |
-| **3** | Daugiamodelių testavimo rinkinys | Veikimo matavimas, modelių palyginimas |
+| Užsiėmimas | Rezultatas | Pademonstruoti įgūdžiai |
+|---------|-------------|---------------------|
+| **1** | Pokalbių programa su srautiniu atsakymų pateikimu | Paslaugos nustatymas, pagrindiniai užbaigimai, srautinio pateikimo naudotojo patirtis |
+| **2** | RAG sistema su vertinimu | Įterpiniai, semantinė paieška, kokybės rodikliai |
+| **3** | Kelių modelių palyginimo rinkinys | Našumo matavimas, modelių palyginimas |
 | **4** | SLM ir LLM palyginimo įrankis | Kompromisų analizė, optimizavimo strategijos |
-| **5** | Daugiaveiksnių koordinavimo sistema | Agentų dizainas, atminties valdymas, koordinavimas |
-| **6** | Protinga nukreipimo sistema | Ketinimų aptikimas, modelio pasirinkimas, mastelio galimybės |
+| **5** | Kelių agentų orkestratorius | Agentų kūrimas, atminties valdymas, koordinavimas |
+| **6** | Išmanioji maršrutizavimo sistema | Intencijų aptikimas, modelių pasirinkimas, plečiamumas |
 
 ### Kompetencijų matrica
 
-| Įgūdžių lygis | Užsiėmimai 1-2 | Užsiėmimai 3-4 | Užsiėmimai 5-6 |
-|---------------|---------------|---------------|---------------|
+| Įgūdžių lygis | 1–2 užsiėmimai | 3–4 užsiėmimai | 5–6 užsiėmimai |
+|-------------|-------------|-------------|-------------|
 | **Pradedantysis** | ✅ Nustatymas ir pagrindai | ⚠️ Sudėtinga | ❌ Per sudėtinga |
-| **Vidutinis** | ✅ Greita apžvalga | ✅ Pagrindinis mokymasis | ⚠️ Iššūkiai |
-| **Pažengęs** | ✅ Lengvai pereinama | ✅ Tobulinimas | ✅ Gamybos modeliai |
+| **Vidutinis** | ✅ Greita apžvalga | ✅ Pagrindinės žinios | ⚠️ Papildomi iššūkiai |
+| **Pažengęs** | ✅ Lengvai įveikiama | ✅ Tobulinimas | ✅ Gamybinio diegimo praktikos |
 
-### Karjerai paruošti įgūdžiai
+### Įgūdžiai, paruošiantys karjerai
 
-**Po šių dirbtuvių jūs būsite pasiruošę:**
+**Baigę šį seminarą būsite pasirengę:**
 
-✅ **Kurti privatumo pirmumo programas**
-- Sveikatos priežiūros programos, tvarkančios PHI/PII vietoje
-- Finansinės paslaugos su atitikties reikalavimais
-- Vyriausybės sistemos su duomenų suvereniteto poreikiais
+✅ **Kurti privatumą pirmiausia užtikrinančias programas**
+- Vietoje apdoroti sveikatos priežiūros programas su PHI/ir PII duomenimis
+- Teikti finansines paslaugas laikantis atitikties reikalavimų
+- Kurti valstybines sistemas, užtikrinančias duomenų suverenitetą
 
 ✅ **Optimizuoti Edge aplinkoms**
-- IoT įrenginiai su ribotais ištekliais
-- Programos, veikiančios be interneto
-- Mažo vėlavimo realaus laiko sistemos
+- Naudoti ribotus išteklius turinčius daiktų interneto įrenginius
+- Kurti programėles mobiliesiems, pirmiausia veikiančias neprisijungus
+- Kurti mažos delsos realiojo laiko sistemas
 
-✅ **Kurti intelektualias architektūras**
-- Daugiaveiksnės sistemos sudėtingiems darbo procesams
-- Hibridinės Edge-debesų diegimo sistemos
-- Išlaidų optimizuota AI infrastruktūra
+✅ **Kurti išmaniąsias architektūras**
+- Sudėtingoms darbo eigoms skirtas kelių agentų sistemas
+- Hibridinius Edge ir debesijos diegimus
+- Išlaidas optimizuojančią AI infrastruktūrą
 
 ✅ **Vadovauti Edge AI iniciatyvoms**
-- Vertinti Edge AI galimybes projektams
-- Pasirinkti tinkamus modelius ir sistemas
-- Kurti mastelio vietinius AI sprendimus
+- Įvertinti Edge AI tinkamumą projektams
+- Pasirinkti tinkamus modelius ir karkasus
+- Projektuoti plečiamus vietinius AI sprendimus
 
 ---
 
-## 🗺️ Dirbtuvių struktūra
+## 🗺️ Seminaro struktūra
 
 ### Užsiėmimų apžvalga (6 užsiėmimai × 30 minučių = 3 valandos)
 
-| Užsiėmimas | Tema | Dėmesys | Trukmė |
-|------------|------|--------|-------|
-| **1** | Pradžia su Foundry Local | Įdiegimas, patvirtinimas, pirmieji užbaigimai | 30 min |
-| **2** | AI sprendimų kūrimas su RAG | Užklausų kūrimas, įterpimai, vertinimas | 30 min |
-| **3** | Atvirojo kodo modeliai | Modelių atradimas, testavimas, pasirinkimas | 30 min |
-| **4** | Pažangūs modeliai | SLM ir LLM, optimizavimas, sistemos | 30 min |
-| **5** | AI pagrįsti agentai | Agentų dizainas, koordinavimas, atmintis | 30 min |
-| **6** | Modeliai kaip įrankiai | Nukreipimas, grandinės, mastelio strategijos | 30 min |
+| Užsiėmimas | Tema | Pagrindinis dėmesys | Trukmė |
+|---------|-------|-------|----------|
+| **1** | Darbo su Foundry Local pradžia | Diegimas, patikra, pirmieji užbaigimai | 30 min. |
+| **2** | AI sprendimų kūrimas naudojant RAG | Užklausų kūrimas, įterpiniai, vertinimas | 30 min. |
+| **3** | Atvirojo kodo modeliai | Modelių paieška, palyginimas, pasirinkimas | 30 min. |
+| **4** | Pažangiausi modeliai | SLM ir LLM, optimizavimas, karkasai | 30 min. |
+| **5** | AI pagrįsti agentai | Agentų kūrimas, orkestravimas, atmintis | 30 min. |
+| **6** | Modeliai kaip įrankiai | Maršrutizavimas, grandinės, mastelio didinimo strategijos | 30 min. |
 
 ---
 
-## 🚀 Greitas startas
+## 🚀 Greitoji pradžia
 
-### Reikalavimai
+### Būtinosios sąlygos
 
 **Sistemos reikalavimai:**
 - **OS**: Windows 10/11, macOS 11+ arba Linux (Ubuntu 20.04+)
-- **RAM**: Mažiausiai 8GB, rekomenduojama 16GB+
-- **Saugykla**: 10GB+ laisvos vietos modeliams
-- **CPU**: Modernus procesorius su AVX2 palaikymu
-- **GPU** (neprivaloma): CUDA suderinamas arba Qualcomm NPU pagreitinimui
+- **RAM**: Mažiausiai 8 GB, rekomenduojama 16 GB ar daugiau
+- **Saugykla**: Modeliams reikia bent 10 GB laisvos vietos
+- **CPU**: Šiuolaikinis procesorius su AVX2 palaikymu
+- **GPU** (pasirinktinai): spartinimui – CUDA suderinamas įrenginys arba Qualcomm NPU
 
 **Programinės įrangos reikalavimai:**
-- **Python 3.8+** ([Parsisiųsti](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Diegimo vadovas](../../../Workshop))
-- **Git** ([Parsisiųsti](https://git-scm.com/downloads))
-- **Visual Studio Code** (rekomenduojama) ([Parsisiųsti](https://code.visualstudio.com/))
+- **Python 3.11+** ([Atsisiųsti](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Diegimo vadovas](#1-install-foundry-local))
+- **Git** ([Atsisiųsti](https://git-scm.com/downloads))
+- **Visual Studio Code** (rekomenduojama) ([Atsisiųsti](https://code.visualstudio.com/))
 
 ### Nustatymas per 3 žingsnius
 
-#### 1. Įdiegti Foundry Local
+#### 1. Įdiekite Foundry Local
 
 **Windows:**
 ```powershell
@@ -173,39 +173,39 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Patvirtinti diegimą:**
+**Patikrinkite diegimą:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Užtikrinti, kad Azure AI Foundry Local veikia su fiksuotu portu**
+**Šiame pavyzdyje paleiskite Foundry Local nurodę konkretų prievadą**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**Patvirtinti veikimą:**
+**Patikrinkite, ar jis veikia:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**Rasti galimus modelius**
-Norėdami pamatyti, kurie modeliai yra prieinami jūsų Foundry Local instancijoje, galite užklausti modelių endpoint:
+**Galimų modelių paieška**
+Norėdami sužinoti, kokie modeliai pasiekiami jūsų Foundry Local egzemplioriuje, galite pateikti užklausą modelių galiniam taškui:
 
 ```bash
 # cmd/bash/powershell
 foundry model list
 ```
 
-Naudojant Web Endpoint 
+Žiniatinklio galinio taško naudojimas 
 
 ```bash
 # Windows PowerShell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Klonuoti saugyklą ir įdiegti priklausomybes
+#### 2. Klonuokite saugyklą ir įdiekite priklausomybes
 
 ```bash
 # Clone repository
@@ -235,107 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Paleisti pirmąjį pavyzdį
+#### 3. Paleiskite pirmąjį pavyzdį
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Sėkmė!** Turėtumėte matyti srautinį atsakymą apie Edge AI.
+**✅ Pavyko!** Turėtumėte matyti srautinį atsakymą apie Edge AI.
 
 ---
 
-## 📦 Dirbtuvių ištekliai
+## 📦 Seminaro ištekliai
 
 ### Python pavyzdžiai
 
-Progresyvūs praktiniai pavyzdžiai, demonstruojantys kiekvieną koncepciją:
+Nuoseklūs praktiniai pavyzdžiai, demonstruojantys kiekvieną sąvoką:
 
 | Užsiėmimas | Pavyzdys | Aprašymas | Paleidimo laikas |
-|------------|----------|-----------|------------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Pagrindinis ir srautinis pokalbis | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG su įterpimais | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG kokybės vertinimas | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Daugiamodelių testavimas | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM ir LLM palyginimas | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Daugiaveiksnių sistema | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Ketinimų pagrįstas nukreipimas | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Daugiapakopė grandinė | ~60s |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Paprastas pokalbis ir srautinis pateikimas | ~30 sek. |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG su įterpiniais | ~45 sek. |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG kokybės vertinimas | ~60 sek. |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Kelių modelių palyginimas | ~2–3 min. |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM ir LLM palyginimas | ~45 sek. |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Kelių agentų sistema | ~60 sek. |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Intencijomis pagrįstas maršrutizavimas | ~45 sek. |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Kelių etapų konvejeris | ~60 sek. |
 
-### Jupyter užrašų knygelės
+### Jupyter bloknotai
 
-Interaktyvus tyrinėjimas su paaiškinimais ir vizualizacijomis:
+Interaktyvus nagrinėjimas su paaiškinimais ir vizualizacijomis:
 
-| Užsiėmimas | Užrašų knygelė | Aprašymas | Sudėtingumas |
-|------------|---------------|-----------|-------------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Pokalbio pagrindai ir srautas | ⭐ Pradedantysis |
+| Užsiėmimas | Bloknotas | Aprašymas | Sudėtingumas |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Pokalbių pagrindai ir srautinis pateikimas | ⭐ Pradedantysis |
 | 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG sistemos kūrimas | ⭐⭐ Vidutinis |
 | 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG kokybės vertinimas | ⭐⭐ Vidutinis |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Modelių testavimas | ⭐⭐ Vidutinis |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Modelių palyginimas | ⭐⭐ Vidutinis |
 | 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Modelių palyginimas | ⭐⭐ Vidutinis |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agentų koordinavimas | ⭐⭐⭐ Pažengęs |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Ketinimų nukreipimas | ⭐⭐⭐ Pažengęs |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Grandinės koordinavimas | ⭐⭐⭐ Pažengęs |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agentų orkestravimas | ⭐⭐⭐ Pažengęs |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Intencijomis pagrįstas maršrutizavimas | ⭐⭐⭐ Pažengęs |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Konvejerio orkestravimas | ⭐⭐⭐ Pažengęs |
 
 ### Dokumentacija
 
-Išsamūs vadovai ir nuorodos:
+Išsamūs vadovai ir informacinė medžiaga:
 
-| Dokumentas | Aprašymas | Naudoti kada |
-|------------|-----------|-------------|
-| [QUICK_START.md](./QUICK_START.md) | Greito nustatymo vadovas | Pradedant nuo nulio |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Komandų ir API atmintinė | Reikia greitų atsakymų |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK modeliai ir pavyzdžiai | Rašant kodą |
+| Dokumentas | Aprašymas | Kada naudoti |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Greitojo nustatymo vadovas | Pradedant nuo pradžių |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Komandų ir API atmintinė | Kai reikia greitų atsakymų |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK šablonai ir pavyzdžiai | Rašant kodą |
 | [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Aplinkos kintamųjų vadovas | Konfigūruojant pavyzdžius |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Dažnos problemos ir sprendimai | Trikčių šalinimas |
+| [bloknotai/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Dažnos problemos ir jų sprendimai | Derinant problemas |
 
 ---
 
 ## 🎓 Mokymosi kelio rekomendacijos
 
-### Pradedantiesiems (3-4 valandos)
-1. ✅ Užsiėmimas 1: Pradžia (dėmesys nustatymui ir pagrindiniam pokalbiui)
-2. ✅ Užsiėmimas 2: RAG pagrindai (pradžioje praleiskite vertinimą)
-3. ✅ Užsiėmimas 3: Paprastas testavimas (tik 2 modeliai)
-4. ⏭️ Praleiskite užsiėmimus 4-6 kol kas
-5. 🔄 Grįžkite prie užsiėmimų 4-6 po pirmos programos sukūrimo
+### Pradedantiesiems (3–4 valandos)
+1. ✅ 1 užsiėmimas: Darbo pradžia (daugiausia dėmesio skirkite nustatymui ir paprastam pokalbiui)
+2. ✅ 2 užsiėmimas: RAG pagrindai (iš pradžių praleiskite vertinimą)
+3. ✅ 3 užsiėmimas: Paprastas palyginimas (tik 2 modeliai)
+4. ⏭️ Kol kas praleiskite 4–6 užsiėmimus
+5. 🔄 Grįžkite prie 4–6 užsiėmimų sukūrę pirmąją programą
 
-### Vidutiniams kūrėjams (3 valandos)
-1. ⚡ Užsiėmimas 1: Greitas nustatymo patvirtinimas
-2. ✅ Užsiėmimas 2: Pilnas RAG procesas su vertinimu
-3. ✅ Užsiėmimas 3: Pilnas testavimo rinkinys
-4. ✅ Užsiėmimas 4: Modelio optimizavimas
-5. ✅ Užsiėmimai 5-6: Dėmesys architektūros modeliams
+### Vidutinio lygio kūrėjams (3 valandos)
+1. ⚡ 1 užsiėmimas: Greitai patikrinkite nustatymą
+2. ✅ 2 užsiėmimas: Užbaikite visą RAG konvejerį su vertinimu
+3. ✅ 3 užsiėmimas: Išsamus palyginimo rinkinys
+4. ✅ 4 užsiėmimas: Modelių optimizavimas
+5. ✅ 5–6 užsiėmimai: Daugiausia dėmesio skirkite architektūros šablonams
 
-### Pažengusiems specialistams (2-3 valandos)
-1. ⚡ Užsiėmimai 1-3: Greita apžvalga ir patvirtinimas
-2. ✅ Užsiėmimas 4: Gilus optimizavimo tyrimas
-3. ✅ Užsiėmimas 5: Daugiaveiksnių architektūra
-4. ✅ Užsiėmimas 6: Gamybos modeliai ir mastelio galimybės
-5. 🚀 Plėtra: Kurti individualią nukreipimo logiką ir hibridinius diegimus
+### Pažengusiems specialistams (2–3 valandos)
+1. ⚡ 1–3 užsiėmimai: Greitai peržiūrėkite ir patikrinkite
+2. ✅ 4 užsiėmimas: Išsamus optimizavimo nagrinėjimas
+3. ✅ 5 užsiėmimas: Kelių agentų architektūra
+4. ✅ 6 užsiėmimas: Gamybinio diegimo praktikos ir mastelio didinimas
+5. 🚀 Išplėskite: kurkite pasirinktinę maršrutizavimo logiką ir hibridinius diegimus
 
 ---
 
-## Dirbtuvių užsiėmimų paketas (koncentruoti 30 minučių užsiėmimai)
+## Seminaro užsiėmimų rinkinys (Tikslinės 30 minučių laboratorinės užduotys)
 
-Jei sekate sutrumpintą 6 užsiėmimų dirbtuvių formatą, naudokite šiuos specialius vadovus (kiekvienas atitinka ir papildo platesnius modulių dokumentus aukščiau):
+Jei renkatės sutrumpintą 6 užsiėmimų seminaro formatą, naudokite šiuos specialiai parengtus vadovus (kiekvienas jų atitinka ir papildo anksčiau pateiktus išsamesnių modulių dokumentus):
 
-| Dirbtuvių užsiėmimas | Vadovas | Pagrindinis dėmesys |
-|----------------------|---------|--------------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Įdiegimas, patvirtinimas, paleidimas phi & GPT-OSS-20B, pagreitinimas |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Užklaus
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Maršrutizavimas, grandinės kūrimas, mastelio didinimas Azure |
+| Seminaro užsiėmimas | Vadovas | Pagrindinė tema |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Diegimas, patikra, phi ir GPT-OSS-20B paleidimas, spartinimas |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Užklausų kūrimas, RAG šablonai, CSV ir dokumentais pagrįstas atsakymų generavimas, perkėlimas |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face integravimas, palyginimas, modelių pasirinkimas |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM ir LLM, WebGPU, Chainlit RAG, ONNX spartinimas |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Agentų vaidmenys, atmintis, įrankiai, orkestravimas |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Maršrutizavimas, grandinės, mastelio didinimo kelias į Azure |
 
-Kiekviename sesijos faile yra: santrauka, mokymosi tikslai, 30 minučių demonstracijos eiga, pradinio projekto failai, patikros sąrašas, trikčių šalinimas ir nuorodos į oficialų Foundry Local Python SDK.
+Kiekviename sesijos faile pateikiama: santrauka, mokymosi tikslai, 30 minučių demonstracijos eiga, pradinis projektas, tikrinimo kontrolinis sąrašas, trikčių šalinimas ir nuorodos į oficialų Foundry Local Python SDK.
 
 ### Pavyzdiniai scenarijai
 
-Įdiegti dirbtuvių priklausomybes (Windows):
+Įdiekite praktinio seminaro priklausomybes (Windows):
 
 ```powershell
 cd Workshop
@@ -353,200 +356,203 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Jei Foundry Local paslauga vykdoma kitame (Windows) kompiuteryje ar VM iš macOS, eksportuokite galinį tašką:
+Jei Foundry Local paslaugą paleidžiate kitame (Windows) kompiuteryje arba virtualiojoje mašinoje nei macOS, eksportuokite galinį tašką:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Sesija | Scenarijus (-ai) | Aprašymas |
-|--------|------------------|-----------|
-| 1 | `samples/session01/chat_bootstrap.py` | Paslaugos paleidimas ir pokalbių transliacija |
-| 2 | `samples/session02/rag_pipeline.py` | Minimalus RAG (atminties įterpimai) |
+| Sesija | Scenarijus(ai) | Aprašas |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Paslaugos paleidimas ir srautinis pokalbis |
+| 2 | `samples/session02/rag_pipeline.py` | Minimali RAG (atmintyje saugomos įterptinės reprezentacijos) |
 |   | `samples/session02/rag_eval_ragas.py` | RAG vertinimas naudojant ragas metrikas |
-| 3 | `samples/session03/benchmark_oss_models.py` | Daugelio modelių vėlinimo ir pralaidumo testavimas |
-| 4 | `samples/session04/model_compare.py` | SLM ir LLM palyginimas (vėlinimas ir pavyzdiniai rezultatai) |
-| 5 | `samples/session05/agents_orchestrator.py` | Dviejų agentų tyrimų → redakcijos procesas |
-| 6 | `samples/session06/models_router.py` | Demonstracija pagal ketinimų maršrutizavimą |
-|   | `samples/session06/models_pipeline.py` | Daugiapakopė planavimo/vykdymo/tobulinimo grandinė |
+| 3 | `samples/session03/benchmark_oss_models.py` | Kelių modelių delsos ir pralaidumo lyginamoji analizė |
+| 4 | `samples/session04/model_compare.py` | SLM ir LLM palyginimas (delsa ir pavyzdinė išvestis) |
+| 5 | `samples/session05/agents_orchestrator.py` | Dviejų agentų tyrimo → redakcinio apdorojimo grandinė |
+| 6 | `samples/session06/models_router.py` | Ketinimais pagrįsto maršrutizavimo demonstracija |
+|   | `samples/session06/models_pipeline.py` | Kelių žingsnių planas/vykdyti/tobulinti grandinę |
 
-### Aplinkos kintamieji (bendri visiems pavyzdžiams)
+### Aplinkos kintamieji (Bendri visiems pavyzdžiams)
 
 | Kintamasis | Paskirtis | Pavyzdys |
-|------------|-----------|----------|
-| `FOUNDRY_LOCAL_ALIAS` | Numatytoji vieno modelio nuoroda paprastiems pavyzdžiams | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Aiškus SLM ir didesnio modelio palyginimas | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Modelių nuorodų sąrašas testavimui | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Testavimo pakartojimų skaičius kiekvienam modeliui | `3` |
-| `BENCH_PROMPT` | Testavimui naudojamas raginimas | `Explain retrieval augmented generation briefly.` |
-| `EMBED_MODEL` | Įterpimo modelis naudojant sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Testavimo užklausos pakeitimas RAG procesui | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Agentų proceso užklausos pakeitimas | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Modelio nuoroda tyrimų agentui | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Modelio nuoroda redaktoriaus agentui (gali skirtis) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Kai `1`, rodo sunaudotų žetonų skaičių per užbaigimą | `1` |
-| `RETRY_ON_FAIL` | Kai `1`, kartoja bandymą po laikino pokalbio klaidų | `1` |
-| `RETRY_BACKOFF` | Sekundės laukimo prieš pakartojimą | `1.0` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Numatytasis vieno modelio pseudonimas paprastiems pavyzdžiams | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Aiškiai nurodytas SLM ir didesnis modelis palyginimui | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Kableliais atskirtas lyginamų pseudonimų sąrašas | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Lyginamosios analizės kartojimų skaičius vienam modeliui | `3` |
+| `BENCH_PROMPT` | Lyginamojoje analizėje naudojama užklausa | `Explain retrieval augmented generation briefly.` |
+| `EMBED_MODEL` | Sentence-transformers įterptinių reprezentacijų modelis | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | RAG grandinės bandomosios užklausos perrašymas | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Agentų grandinės užklausos perrašymas | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Tyrimo agento modelio pseudonimas | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Redaktoriaus agento modelio pseudonimas (gali skirtis) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Kai `1`, spausdinamas kiekvieno užbaigimo žetonų naudojimas | `1` |
+| `RETRY_ON_FAIL` | Kai `1`, vieną kartą pakartojama, jei pokalbio metu įvyksta laikina klaida | `1` |
+| `RETRY_BACKOFF` | Laukimo sekundžių skaičius prieš pakartojant | `1.0` |
 
-Jei kintamasis nenustatytas, scenarijai naudoja numatytas reikšmes. Vieno modelio demonstracijoms paprastai reikia tik `FOUNDRY_LOCAL_ALIAS`.
+Jei kintamasis nenustatytas, scenarijai naudoja pagrįstas numatytąsias reikšmes. Vieno modelio demonstracijoms paprastai reikia tik `FOUNDRY_LOCAL_ALIAS`.
 
 ### Pagalbinis modulis
 
-Visi pavyzdžiai dabar naudoja bendrą pagalbinį failą `samples/workshop_utils.py`, kuris teikia:
+Visuose pavyzdžiuose dabar naudojama bendra pagalbinė funkcija `samples/workshop_utils.py` kurioje yra:
 
-* Kešuotą `FoundryLocalManager` + OpenAI klientų kūrimą
-* `chat_once()` pagalbinę funkciją su pasirinktiniais pakartojimais + naudojimo spausdinimu
-* Paprastą žetonų naudojimo ataskaitą (aktyvuojama per `SHOW_USAGE=1`)
+* Talpykloje saugomo `FoundryLocalManager` + OpenAI kliento kūrimas
+* `chat_once()` pagalbinė funkcija su pasirinktiniu pakartojimu ir naudojimo informacijos spausdinimu
+* Paprastos žetonų naudojimo ataskaitos (įjungti naudojant `SHOW_USAGE=1`)
 
-Tai sumažina dubliavimą ir pabrėžia geriausią praktiką efektyviam vietinių modelių valdymui.
+Taip sumažinamas pasikartojantis kodas ir išryškinama efektyvaus vietinių modelių orkestravimo geroji praktika.
 
-## Pasirenkami patobulinimai (tarp sesijų)
+## Pasirenkami patobulinimai (Visose sesijose)
 
-| Tema | Patobulinimas | Sesijos | Aplinka / Jungiklis |
-|------|---------------|---------|---------------------|
-| Determinizmas | Fiksuota temperatūra + stabilūs raginimų rinkiniai | 1–6 | Nustatyti `temperature=0`, `top_p=1` |
-| Žetonų naudojimo matomumas | Nuoseklus kaštų/efektyvumo mokymas | 1–6 | `SHOW_USAGE=1` |
-| Pirmo žetono transliacija | Suvokiamo vėlinimo metrika | 1,3,4,6 | `BENCH_STREAM=1` (testavimas) |
-| Atsparumas pakartojimui | Tvarko laikinas šalto paleidimo klaidas | Visos | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Daugiamodeliai agentai | Heterogeninė vaidmenų specializacija | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Adaptacinis maršrutizavimas | Ketinimų + kaštų euristika | 6 | Išplėsti maršrutizatorių su eskalavimo logika |
-| Vektorinė atmintis | Ilgalaikė semantinė atmintis | 2,5,6 | Integruoti FAISS/Chroma įterpimo indeksą |
-| Sekos eksportas | Auditas ir vertinimas | 2,5,6 | Pridėti JSON eilutes kiekvienam žingsniui |
-| Kokybės rubrikos | Kokybinis stebėjimas | 3–6 | Antrinės vertinimo raginimai |
-| Greiti testai | Greita prieš dirbtuves patikra | Visos | `python Workshop/tests/smoke.py` |
+| Tema | Patobulinimas | Sesijos | Aplinkos kintamasis / Perjungiklis |
+|-------|-------------|----------|--------------|
+| Deterministiškumas | Fiksuota temperatūra ir stabilūs užklausų rinkiniai | 1–6 | Nustatykite `temperature=0`, `top_p=1` |
+| Žetonų naudojimo matomumas | Nuoseklus sąnaudų/ir efektyvumo mokymas | 1–6 | `SHOW_USAGE=1` |
+| Pirmasis srautinio perdavimo žetonas | Suvokiamos delsos metrika | 1,3,4,6 | `BENCH_STREAM=1` (lyginamoji analizė) |
+| Pakartojimų atsparumas | Atlaiko laikiną šaltojo paleidimo delsą | Visos | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Kelių modelių agentai | Skirtingų vaidmenų specializacija | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Adaptyvusis maršrutizavimas | Ketinimų ir sąnaudų euristika | 6 | Išplėskite maršrutizatorių eskalavimo logika |
+| Vektorinė atmintis | Ilgalaikis semantinis prisiminimas | 2,5,6 | Integruokite FAISS/Chroma įterptinių reprezentacijų indeksas |
+| Sekimo duomenų eksportavimas | Auditas ir vertinimas | 2,5,6 | Pridėkite kiekvieno žingsnio JSON eilutes |
+| Kokybės vertinimo kriterijai | Kokybinis stebėjimas | 3–6 | Antrinės vertinimo užklausos |
+| Dūmų testai | Greitas patikrinimas prieš praktinį seminarą | Visos | `python Workshop/tests/smoke.py` |
 
-### Deterministinis greitas startas
+### Deterministinis greitasis paleidimas
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Tikėtis stabilių žetonų skaičių per pakartotinius identiškus įvestis.
+Tikėkitės, kad kartojant identiškas įvestis žetonų skaičius išliks stabilus.
 
 ### RAG vertinimas (2 sesija)
 
-Naudokite `rag_eval_ragas.py`, kad apskaičiuotumėte atsakymų aktualumą, patikimumą ir konteksto tikslumą mažame sintetiniame duomenų rinkinyje:
+Naudokite `rag_eval_ragas.py` atsakymo relevantiškumui, pagrįstumui ir konteksto tikslumui įvertinti nedideliame sintetiniame duomenų rinkinyje:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Išplėskite pateikdami didesnį JSONL su klausimais, kontekstais ir tikromis reikšmėmis, tada konvertuokite į Hugging Face `Dataset`.
+Išplėskite pateikdami didesnį JSONL failą su klausimais, kontekstais ir teisingais atsakymais, tada konvertuokite jį į Hugging Face `Dataset`.
 
 ## CLI komandų tikslumo priedas
 
-Dirbtuvės sąmoningai naudoja tik šiuo metu dokumentuotas / stabilias Foundry Local CLI komandas.
+Praktiniame seminare sąmoningai naudojamos tik šiuo metu dokumentuotos / stabilios Foundry Local CLI komandos.
 
 ### Naudojamos stabilios komandos
 
 | Kategorija | Komanda | Paskirtis |
-|------------|---------|----------|
-| Pagrindinė | `foundry --version` | Rodo įdiegtą versiją |
-| Paslauga | `foundry service start` | Paleidžia vietinę paslaugą (jei ne automatiškai) |
-| Paslauga | `foundry service status` | Rodo paslaugos būseną |
-| Modeliai | `foundry model list` | Rodo katalogą / galimus modelius |
-| Modeliai | `foundry model download <alias>` | Atsisiunčia modelio svorius į kešą |
-| Modeliai | `foundry model run <alias>` | Paleidžia (įkelia) modelį vietoje; derinama su `--prompt` vienkartiniam naudojimui |
-| Modeliai | `foundry model unload <alias>` / `foundry model stop <alias>` | Iškelia modelį iš atminties (jei palaikoma) |
-| Kešas | `foundry cache list` | Rodo kešuotus (atsisiųstus) modelius |
+|----------|---------|---------|
+| Pagrindinės | `foundry --version` | Rodyti įdiegtą versiją |
+| Paslauga | `foundry server start` | Paleisti vietinę paslaugą (jei nepaleidžiama automatiškai) |
+| Paslauga | `foundry server status` | Rodyti paslaugos būseną |
+| Modeliai | `foundry model list` | Rodyti katalogą / ir galimus modelius |
+| Modeliai | `foundry model download <alias>` | Atsisiųsti modelio svorius į talpyklą |
+| Modeliai | `foundry run <alias>` | Paleisti modelį; prireikus CLI jį atsisiunčia |
+| Modeliai | `foundry model unload <alias>` | Iškrauti modelį iš atminties |
+| Modeliai | `foundry complete <model> "<prompt>"` | Siųsti vienkartinę užklausą |
+| Paslauga | `foundry server stop` | Sustabdyti Foundry Local serverį |
+| Talpykla | `foundry cache remove <alias>` | Pašalinti talpykloje saugomą modelį |
+| Talpykla | `foundry cache list` | Rodyti talpykloje saugomus (atsisiųstus) modelius |
 
-### Vienkartinio raginimo šablonas
+### Vienkartinės užklausos šablonas
 
-Vietoj pasenusios `model chat` subkomandos naudokite:
+Užuot naudoję nebenaudojamą `model chat` antrinę komandą, naudokite:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Tai vykdo vieną raginimo/atsakymo ciklą ir tada išeina.
+Taip įvykdomas vienos užklausos/ir atsakymo ciklas, tada programa baigiama.
 
-### Pašalinti / vengti šablonai
+### Pašalintos / Vengtini šablonai
 
-| Pasenę / nedokumentuoti | Pakeitimai / rekomendacijos |
-|-------------------------|----------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Naudokite paprastą `foundry model list` + naujausią veiklą / žurnalus |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Naudokite testavimo Python scenarijų + OS įrankius (Task Manager / `nvidia-smi`) |
+| Nebenaudojama / Nedokumentuota | Pakaitalas / Rekomendacija |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Naudokite paprastą `foundry model list` |
+| `foundry model list --cached` | Naudokite `foundry cache list` |
+| `foundry model stats <model>` | Naudokite lyginamosios analizės Python scenarijų ir OS įrankius (Užduočių tvarkytuvę / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Testavimas ir telemetrija
+### Lyginamoji analizė ir telemetrija
 
-- Vėlinimas, p95, žetonai per sekundę: `samples/session03/benchmark_oss_models.py`
-- Pirmo žetono vėlinimas (transliacija): nustatyti `BENCH_STREAM=1`
-- Išteklių naudojimas: OS monitoriai (Task Manager, Activity Monitor, `nvidia-smi`).
+- Delsa, p95, žetonai/sek.: `samples/session03/benchmark_oss_models.py`
+- Pirmojo žetono delsa (srautinio perdavimo metu): nustatykite `BENCH_STREAM=1`
+- Išteklių naudojimas: OS stebėjimo įrankiai (Užduočių tvarkytuvė, Activity Monitor, `nvidia-smi`).
 
-Kai naujos CLI telemetrijos komandos stabilizuojasi, jas galima integruoti su minimaliomis sesijos failų redakcijomis.
+Kai naujos CLI telemetrijos komandos taps stabilios, jas bus galima įtraukti atlikus minimalius sesijų Markdown failų pakeitimus.
 
-### Automatinė linterio apsauga
+### Automatinis sintaksės tikrintuvas
 
-Automatinis linteris neleidžia vėl įtraukti pasenusių CLI šablonų į kodu aptvertus markdown failus:
+Automatinis sintaksės tikrintuvas neleidžia Markdown failų aptvertuose kodo blokuose vėl naudoti nebenaudojamų CLI šablonų:
 
 Scenarijus: `Workshop/scripts/lint_markdown_cli.py`
 
-Pasenę šablonai blokuojami kodu aptvertuose blokuose.
+Nebenaudojami šablonai aptvertuose kodo blokuose blokuojami.
 
-Rekomenduojami pakeitimai:
-| Pasenę | Pakeitimai |
-|--------|-----------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+Rekomenduojami pakaitalai:
+| Nebenaudojama | Pakaitalas |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Testavimo scenarijus + sistemos įrankiai |
+| `model stats` | Lyginamosios analizės scenarijus ir sistemos įrankiai |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
-Vykdyti vietoje:
+Paleiskite vietoje:
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub veiksmas: `.github/workflows/markdown-cli-lint.yml` vykdomas kiekvieno įkėlimo ir PR metu.
+GitHub Action: `.github/workflows/markdown-cli-lint.yml` vykdomas atliekant kiekvieną išsiuntimą ir PR.
 
-Pasirenkamas prieš įsipareigojimą kabinamas kablys:
+Pasirinktinis išankstinio patvirtinimo kabliukas:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Greita CLI → SDK migracijos lentelė
+## Trumpa CLI → SDK migravimo lentelė
 
-| Užduotis | CLI vienos eilutės komanda | SDK (Python) ekvivalentas | Pastabos |
-|----------|----------------------------|---------------------------|---------|
-| Paleisti modelį vieną kartą (raginimas) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK automatiškai paleidžia paslaugą ir kešavimą |
-| Atsisiųsti (kešuoti) modelį | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Valdytojas pasirenka geriausią variantą, jei nuoroda susijusi su keliais modeliais |
-| Rodyti katalogą | `foundry model list` | `# use manager for each alias or maintain known list` | CLI agreguoja; SDK šiuo metu per nuorodą |
-| Rodyti kešuotus modelius | `foundry cache list` | `manager.list_cached_models()` | Po valdytojo inicijavimo (bet kuri nuoroda) |
-| Gauti galinio taško URL | (numanoma) | `manager.endpoint` | Naudojama OpenAI suderinamam klientui sukurti |
-| Šildyti modelį | `foundry model run <alias>` tada pirmas raginimas | `chat_once(alias, messages=[...])` (pagalbinė funkcija) | Pagalbinės funkcijos tvarko pradinį šalto paleidimo vėlinimą |
-| Matavimo vėlinimas | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (arba naujas eksportavimo scenarijus) | Pirmenybė teikiama scenarijui dėl nuoseklių metrikų |
-| Sustabdyti / iškelti modelį | `foundry model unload <alias>` | (Neatskleista – paleisti paslaugą / procesą iš naujo) | Paprastai nereikalinga dirbtuvių eigai |
-| Gauti žetonų naudojimą | (žiūrėti išvestį) | `resp.usage.total_tokens` | Pateikiama, jei backend grąžina naudojimo objektą |
+| Užduotis | CLI vienos eilutės komanda | SDK (Python) atitikmuo | Pastabos |
+|------|---------------|-------------------------|-------|
+| Paleisti modelį vieną kartą (užklausa) | `foundry complete qwen3-0.6b "Hello"` | Inicijuokite `FoundryLocalManager` naudodami `Configuration`, naudokite `manager.catalog.get_model("qwen3-0.6b")`, atsisiųskite/jį, iškvieskite `manager.start_web_service()`, tada naudokite `manager.urls[0] + "/v1"` | SDK 2.5.0 vieno egzemplioriaus ir pasirinktinės žiniatinklio paslaugos šablonas |
+| Atsisiųsti (talpykloje) modelį | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Raskite modelį SDK kataloge |
+| Rodyti katalogą | `foundry model list` | `# use manager for each alias or maintain known list` | CLI pateikia suvestinę, o SDK šiuo metu kiekvieną pseudonimą sukuria atskirai |
+| Rodyti talpykloje saugomus modelius | `foundry cache list` | Naudokite Foundry Local CLI atsisiųstiems modeliams peržiūrėti | SDK 2.5.0 modelius tvarko per katalogą |
+| Gauti galinio taško URL | (numanomas) | `manager.urls[0] + "/v1"` | Reikia sukonfigūruoti pasirinktinę žiniatinklio paslaugą |
+| Pašildyti modelį | `foundry run <alias>` tada pateikti pirmąją užklausą | `chat_once(alias, messages=[...])` (pagalbinė funkcija) | Pagalbinės funkcijos pašildo modelį, kad būtų sumažinta pradinė šaltojo paleidimo delsa |
+| Išmatuoti delsą | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (arba naujas eksportavimo scenarijus) | Nuoseklioms metrikoms gauti pirmenybę teikite scenarijui |
+| Sustabdyti / iškrauti modelį | `foundry model unload <alias>` | (Nepasiekiama – paleiskite paslaugą iš naujo / procesą) | Paprastai praktiniam seminarui to nereikia |
+| Gauti žetonų naudojimo duomenis | (peržiūrėti išvestį) | `resp.usage.total_tokens` | Pateikiama, jei grąžinamas naudojimo objektas |
 
-## Testavimo Markdown eksportas
+## Lyginamosios analizės eksportavimas į Markdown
 
-Naudokite scenarijų `Workshop/scripts/export_benchmark_markdown.py`, kad paleistumėte naują testavimą (ta pati logika kaip `samples/session03/benchmark_oss_models.py`) ir sugeneruotumėte GitHub draugišką Markdown lentelę bei neapdorotą JSON.
+Naudokite scenarijų `Workshop/scripts/export_benchmark_markdown.py` naujai lyginamajai analizei atlikti (ta pati logika kaip `samples/session03/benchmark_oss_models.py`) ir sukurti GitHub tinkamą Markdown lentelę bei neapdorotus JSON duomenis.
 
 ### Pavyzdys
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Sugeneruoti failai:
 | Failas | Turinys |
-|--------|---------|
-| `benchmark_report.md` | Markdown lentelė + interpretacijos užuominos |
-| `benchmark_report.json` | Neapdorotų metrikų masyvas (skirtumų / tendencijų stebėjimui) |
+|------|----------|
+| `benchmark_report.md` | Markdown lentelė ir interpretavimo paaiškinimai |
+| `benchmark_report.json` | Neapdorotų metrikų masyvas (palyginimui / tendencijų stebėjimui) |
 
-Nustatykite `BENCH_STREAM=1` aplinkoje, kad įtrauktumėte pirmo žetono vėlinimą, jei palaikoma.
+Aplinkoje nustatykite `BENCH_STREAM=1` kad būtų įtraukta pirmojo žetono delsa, jei ji palaikoma.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius naudojant šį vertimą.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

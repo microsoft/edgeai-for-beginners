@@ -1,57 +1,57 @@
-# 6 skyrius: SLM agentinės sistemos: išsamus apžvalga
+# 06 skyrius: SLM agentinės sistemos: išsami apžvalga
 
-Dirbtinio intelekto sritis patiria esminę transformaciją, pereinant nuo paprastų pokalbių robotų prie pažangių AI agentų, kuriuos valdo Mažieji Kalbos Modeliai (SLM). Ši išsami apžvalga nagrinėja tris svarbiausius šiuolaikinių SLM agentinių sistemų aspektus: pagrindines sąvokas ir diegimo strategijas, funkcijų iškvietimo galimybes bei revoliucinę Modelio Konteksto Protokolo (MCP) integraciją.
+Šiame skyriuje pristatomi DI agentai ir maži kalbos modeliai (SLMs) per tris pamokas: agentų sąvokos ir dokumentuota vietinė integracija, funkcijų iškvietimas ir Model Context Protocol (MCP). Pavyzdžiuose atskiriamas vykdomas Python kodas nuo konceptualių palyginimų, kad galėtumėte patikrinti kiekvieną API pagal naujausią dokumentaciją.
 
-## [1 skyrius: AI agentai ir Mažųjų Kalbos Modelių pagrindai](./01.IntroduceAgent.md)
+## [1 skyrius: DI agentai ir mažų kalbos modelių pagrindai](./01.IntroduceAgent.md)
 
-Pirmasis skyrius suteikia pagrindinį supratimą apie AI agentus ir Mažuosius Kalbos Modelius, pažymėdamas 2025 metus kaip AI agentų erą po pokalbių robotų bumo 2023 metais ir kopilotų populiarumo 2024 metais. Šiame skyriuje pristatomi **agentiniai AI sistemos**, kurios mąsto, sprendžia, planuoja, naudoja įrankius ir vykdo užduotis su minimalia žmogaus pagalba.
+Pirmajame skyriuje pristatomos agentų sąvokos, maži modeliai ir diegimo kraštiniuose įrenginiuose kompromisai. Jame pateiktas vienas dokumentuotas Python pavyzdys, kuriame naudojama Microsoft Agent Framework su Foundry Local. Palyginimai su kitomis vykdymo aplinkomis yra konceptualūs, tai nėra diegimo instrukcijos ar patikrinti API pavyzdžiai.
 
 ### Pagrindinės aptariamos sąvokos:
-- **Agentų klasifikavimo sistema**: Nuo paprastų refleksinių agentų iki mokymosi agentų, pateikiant išsamų taksonomiją skirtingiems kompiuterijos scenarijams
-- **SLM pagrindai**: Mažųjų Kalbos Modelių apibrėžimas kaip modelių, turinčių mažiau nei 10 milijardų parametrų, galinčių atlikti praktinę analizę vartotojų įrenginiuose
-- **Pažangios optimizavimo strategijos**: GGUF formato diegimas, kvantizavimo technikos (Q4_K_M, Q5_K_S, Q8_0) ir kraštui optimizuotos platformos, tokios kaip Llama.cpp ir Apple MLX
-- **SLM ir LLM kompromisai**: Parodoma 10–30 kartų sąnaudų mažinimo galimybė naudojant SLM, išlaikant efektyvumą 70–80% tipinių agentų užduočių
+- **Agentų sąvokos**: Kaip modeliai, įrankiai ir programos veikia kartu
+- **SLM pagrindai**: Kaip vietinio modelio dydis ir galimybės veikia įrenginio reikalavimus
+- **Diegimo kraštiniuose įrenginiuose kompromisai**: Modelių formatų, aparatinės įrangos ir vietinio išvadų vykdymo aspektai
+- **Dokumentuota integracija**: Python pavyzdys, kaip prijungti agentą prie Foundry Local
 
-Skyrius baigiamas praktinėmis diegimo strategijomis, naudojant Ollama, VLLM ir Microsoft kraštines sprendimus, įtvirtinant SLM kaip ateities ekonomišką ir privatumo išsaugantį agentinio AI diegimo būdą.
+Pamokoje kiti vykdymo aplinkų metodai aprašomi konceptualiu lygmeniu. Netvirtinama, kad vien vietinis apdorojimas užtikrina privatumą, saugumą ar veikimą neprisijungus.
 
-## [2 skyrius: Funkcijų iškvietimas Mažuosiuose Kalbos Modeliuose](./02.FunctionCalling.md)
+## [2 skyrius: funkcijų iškvietimas mažuose kalbos modeliuose](./02.FunctionCalling.md)
 
-Antrasis skyrius išsamiai nagrinėja **funkcijų iškvietimo galimybes**, mechanizmą, kuris paverčia statinius kalbos modelius dinamiškais AI agentais, galinčiais sąveikauti su realiu pasauliu. Ši techninė analizė apima visą darbo eigą nuo ketinimų nustatymo iki atsakymų integracijos.
+Antrajame skyriuje išsamiai nagrinėjamos **funkcijų iškvietimo galimybės**, – mechanizmas, paverčiantis statinius kalbos modelius dinaminiais DI agentais, galinčiais sąveikauti su realiuoju pasauliu. Šioje techninėje apžvalgoje aptariama visa eiga – nuo ketinimo aptikimo iki atsakymo integravimo.
 
 ### Pagrindinės įgyvendinimo sritys:
-- **Sisteminga darbo eiga**: Išsamus įrankių integracijos, funkcijų apibrėžimo, ketinimų nustatymo, JSON išvesties generavimo ir išorinio vykdymo tyrimas
-- **Platformai pritaikyti įgyvendinimai**: Išsamūs vadovai Phi-4-mini su Ollama, Qwen3 funkcijų iškvietimu ir Microsoft Foundry vietinės integracijos
-- **Pažangūs pavyzdžiai**: Daugelio agentų bendradarbiavimo sistemos, dinaminis įrankių pasirinkimas ir įmonių integracijos modeliai su išsamia klaidų tvarkyba
-- **Gamybos aspektai**: Greičio apribojimai, audito žurnalai, saugumo priemonės ir našumo optimizavimo strategijos
+- **Nuosekli darbo eiga**: Išsamiai nagrinėjama įrankių integracija, funkcijų apibrėžimas, ketinimo aptikimas, JSON išvesties generavimas ir išorinis vykdymas
+- **Foundry Local integracija**: Python pavyzdys, kuriame naudojamas dabartinis SDK ir su OpenAI suderinama įrankių iškvietimo užklausos forma
+- **Konceptualūs šablonai**: Pasirinktinių įrankių, kelių etapų darbo eigų ir programos pusėje atliekamo tikrinimo pavyzdžiai
+- **Apsvarstymai diegiant gamybinėje aplinkoje**: Užklausų dažnio ribojimas, audito žurnalų registravimas, saugumo priemonės ir našumo optimizavimo strategijos
 
-Šis skyrius suteikia tiek teorinį supratimą, tiek praktinius įgyvendinimo modelius, leidžiančius kūrėjams kurti patikimas funkcijų iškvietimo sistemas, galinčias tvarkyti viską nuo paprastų API iškvietimų iki sudėtingų daugiapakopių įmonių darbo eigų.
+Pamokoje atskiriamas vykdomas Foundry Local pavyzdys nuo konceptualių arba išoriškai talpinamų integracijų, kurioms reikia atskiros naujausios paketų ir paslaugų sąrankos.
 
-## [3 skyrius: Modelio Konteksto Protokolo (MCP) integracija](./03.IntroduceMCP.md)
+## [3 skyrius: Model Context Protocol (MCP) integracija](./03.IntroduceMCP.md)
 
-Paskutinis skyrius pristato **Modelio Konteksto Protokolą (MCP)**, revoliucinę sistemą, standartizuojančią, kaip kalbos modeliai sąveikauja su išoriniais įrankiais ir sistemomis. Šiame skyriuje parodoma, kaip MCP sukuria tiltą tarp AI modelių ir realaus pasaulio per gerai apibrėžtus protokolus.
+Paskutiniame skyriuje pristatomas **Model Context Protocol (MCP)**, – atviras standartas, skirtas DI programoms sujungti su įrankiais ir duomenimis. Pavyzdžiuose naudojamas oficialus Python SDK `mcp` 2.3.0 ir aptariamos stdio bei dabartinė Streamable HTTP transporto priemonė.
 
-### Integracijos akcentai:
-- **Protokolo architektūra**: Sluoksniuota sistemos struktūra, apimanti taikymo, LLM kliento, MCP kliento ir įrankių apdorojimo sluoksnius
-- **Daugelio galinių sistemų palaikymas**: Lankstus įgyvendinimas, palaikantis tiek Ollama (vietinė plėtra), tiek vLLM (gamyba) galinius sprendimus
-- **Ryšio protokolai**: STDIO režimas tiesioginiam procesų ryšiui ir SSE režimas HTTP pagrindu veikiančiam srautui
-- **Praktiniai pritaikymai**: Interneto automatizavimo, duomenų apdorojimo ir API integracijos pavyzdžiai su išsamia klaidų tvarkyba
+### Svarbiausi integracijos aspektai:
+- **Protokolo architektūra**: Prieglobos programos, klientai, serveriai ir jų teikiami įrankiai, ištekliai bei užklausų šablonai
+- **Dabartinė protokolo eiga**: Aptikimo metaduomenys, būsenos neišsaugančios HTTP POST užklausos ir su konkrečia užklausa susieti atsakymai
+- **Transporto priemonės**: stdio vietiniams antriniams procesams ir Streamable HTTP tinklo prieigai; senasis GET srautas yra pasenęs
+- **Saugumas**: Origin patvirtinimas, susiejimas su vietiniu adresu, autentifikavimas, nepatikima įrankių išvestis ir smėliadėžės naudojimas
 
-MCP integracija parodo, kaip SLM gali būti papildyti išorinėmis galimybėmis, kompensuojant jų mažesnį parametrų skaičių per padidintą funkcionalumą, išlaikant vietinio diegimo ir išteklių efektyvumo privalumus.
+MCP nepriklauso nuo modelio dydžio ar teikėjo. Prisijungus prie serverio, jo įrankiai automatiškai netampa saugūs; prieglobos programa turi tikrinti išvestis ir kontroliuoti leidimus.
 
 ## Strateginės pasekmės
 
-Šie trys skyriai kartu pateikia išsamų pagrindą suprasti ir įgyvendinti SLM agentines sistemas. Evoliucija nuo pagrindinių sąvokų per funkcijų iškvietimą iki MCP integracijos parodo aiškų kelią link demokratizuoto AI diegimo, kur:
+Šie trys skyriai nuosekliai nagrinėja agentų pagrindus, funkcijų iškvietimą ir MCP sąveikumą:
 
-- **Efektyvumas susitinka su galimybėmis** per optimizuotus mažus modelius
-- **Ekonomiškumas** skatina plačią pritaikymą
-- **Standartizuoti protokolai** užtikrina suderinamumą
-- **Vietinis diegimas** išsaugo privatumą ir mažina delsą
+- **Modelio pasirinkimas** derina užduočių kokybę su įrenginio apribojimais
+- **Programos valdomi įrankiai** gali išplėsti modelio galimybes
+- **MCP** suteikia bendrą protokolą klientams ir serveriams sujungti
+- **Saugumo kontrolės priemonės** lieka programos ir serverio atsakomybe
 
-Ši pažanga reiškia ne tik technologinį progresą, bet ir paradigmos pokytį link labiau prieinamų, efektyvių ir praktiškų AI sistemų, kurios gali veikti efektyviai ribotų išteklių aplinkoje, tuo pačiu teikdamos pažangias agentines galimybes.
-
-SLM derinys su pažangiomis diegimo strategijomis, patikimu funkcijų iškvietimu ir standartizuotais įrankių integracijos protokolais pozicionuoja šias sistemas kaip pagrindą naujos kartos AI agentams, kurie transformuos mūsų sąveiką su dirbtiniu intelektu ir jo teikiamą naudą įvairiose pramonės šakose ir taikymuose.
+Pamokose, kai įmanoma, naudojama dokumentuota vietinė integracija, o nepatikrinti kodo šablonai aiškiai įvardijami kaip konceptualūs. Prieš pritaikydami pavyzdžius programoje, patikrinkite paketų versijas, modelio galimybes ir saugumo veikimą.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

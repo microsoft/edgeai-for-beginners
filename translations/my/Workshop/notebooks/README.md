@@ -1,97 +1,97 @@
-# Workshop Notebooks
+# အလုပ်ရုံ မှတ်စုစာအုပ်များ
 
-> **Edge AI သင်ယူမှုအတွက် လက်တွေ့ကျကျ Interactive Jupyter Notebooks**
+> **လက်တွေ့ Edge AI သင်ယူလေ့လာရန် အပြန်အလှန်အသုံးပြုနိုင်သော Jupyter မှတ်စုစာအုပ်များ**
 >
-> အခြေခံ chat completions မှစ၍ Microsoft Foundry Local နှင့် Small Language Models ကို အသုံးပြုသော အဆင့်မြင့် multi-agent systems အထိ တိုးတက်မှုရှိသော tutorials များ။
+> Microsoft Foundry Local နှင့် Small Language Models များကို အသုံးပြု၍ အခြေခံ chat completions မှ အဆင့်မြင့် multi-agent စနစ်များအထိ တဖြည်းဖြည်းတိုးတက်စေသော၊ ကိုယ်ပိုင်အရှိန်ဖြင့် သင်ယူနိုင်သည့် သင်ခန်းစာများ။
 
 ---
 
-## 📖 အကျဉ်းချုပ်
+## 📖 မိတ်ဆက်
 
-**EdgeAI for Beginners Workshop Notebooks** စုစည်းမှုမှ ကြိုဆိုပါတယ်။ ဒီ interactive Jupyter notebooks တွေက real-time မှာ Edge AI code ကို ရေးသား၊ အကောင်အထည်ဖော်၊ စမ်းသပ်နိုင်တဲ့ လက်တွေ့ကျကျ သင်ယူမှုအတွေ့အကြုံကို ပေးစွမ်းပါတယ်။
+ကြိုဆိုပါတယ်၊ **အစပြုသူများအတွက် EdgeAI အလုပ်ရုံ မှတ်စုစာအုပ်များ** စုစည်းမှုမှ ဖြစ်ပါတယ်။ ဤအပြန်အလှန်အသုံးပြုနိုင်သော Jupyter မှတ်စုစာအုပ်များတွင် Edge AI ကုဒ်ကို အချိန်နှင့်တစ်ပြေးညီ ရေးသား၊ လုပ်ဆောင်၊ စမ်းသပ်ရင်း လက်တွေ့သင်ယူနိုင်ပါသည်။
 
-### Jupyter Notebooks ကို ဘာကြောင့် အသုံးပြုသင့်လဲ?
+### Jupyter မှတ်စုစာအုပ်များကို ဘာကြောင့် အသုံးပြုသင့်သလဲ။
 
-ရိုးရှင်းတဲ့ tutorials များနှင့် မတူဘဲ၊ ဒီ notebooks တွေက အောက်ပါအကျိုးကျေးဇူးများကို ပေးစွမ်းပါတယ်-
+ရိုးရာသင်ခန်းစာများနှင့်မတူဘဲ ဤမှတ်စုစာအုပ်များတွင် အောက်ပါတို့ ပါဝင်ပါသည်-
 
-- **Interactive Learning**: Code cells များကို run လုပ်ပြီး ချက်ချင်းရလဒ်ကို ကြည့်ရှုနိုင်ခြင်း  
-- **Experimentation**: Parameters များကို ပြောင်းလဲပြီး ချက်ချင်းအပြောင်းအလဲများကို တွေ့မြင်နိုင်ခြင်း  
-- **Documentation**: Inline explanations နှင့် markdown cells များက အကြောင်းအရာများကို လမ်းညွှန်ပေးခြင်း  
-- **Reproducibility**: ပြန်လည်အသုံးပြုနိုင်သော အလုပ်လုပ်တဲ့ နမူနာများ  
-- **Visualization**: Performance metrics, embeddings, နှင့် ရလဒ်များကို inline မှာ ကြည့်ရှုနိုင်ခြင်း  
+- **အပြန်အလှန် သင်ယူခြင်း**: ကုဒ်ဆဲလ်များကို လုပ်ဆောင်ပြီး ချက်ချင်းရလဒ်များကို ကြည့်ရှုနိုင်သည်
+- **စမ်းသပ်လေ့လာခြင်း**: ကန့်သတ်ချက်များကို ပြင်ဆင်ပြီး ပြောင်းလဲမှုများကို အချိန်နှင့်တစ်ပြေးညီ ကြည့်ရှုနိုင်သည်
+- **မှတ်တမ်းတင်ရှင်းလင်းချက်**: အတွင်းထည့်ရှင်းလင်းချက်များနှင့် markdown ဆဲလ်များက သဘောတရားများကို လမ်းညွှန်ပေးသည်
+- **ပြန်လည်ထုတ်လုပ်နိုင်မှု**: ကိုးကားအသုံးပြု၍ ပြန်လည်အသုံးချနိုင်သော အပြည့်အဝ လုပ်ဆောင်နိုင်သည့် ဥပမာများ
+- **မြင်သာအောင်ပြသခြင်း**: စွမ်းဆောင်ရည်တိုင်းတာချက်များ၊ embeddings နှင့် ရလဒ်များကို တစ်ပါတည်း ကြည့်ရှုနိုင်သည်
 
-### ဒီ Notebooks တွေက ဘာကြောင့် ထူးခြားသလဲ?
+### ဤမှတ်စုစာအုပ်များ၏ ထူးခြားချက်များ
 
-Notebook တစ်ခုစီကို **ထုတ်လုပ်မှုအဆင့်အထိ အသုံးပြုနိုင်သော အကောင်းဆုံး လုပ်နည်းများ** အတိုင်း ဒီဇိုင်းဆွဲထားပါတယ်-
+မှတ်စုစာအုပ်တစ်ခုစီကို **ထုတ်လုပ်မှုအဆင့်အတွက် အဆင်သင့်ဖြစ်သော အကောင်းဆုံးလုပ်ထုံးလုပ်နည်းများ**:
 
-✅ **Comprehensive Error Handling** - Error များကို သက်သာစွာ ကိုင်တွယ်ပြီး အသိပေး message များ  
-✅ **Type Hints & Documentation** - Function အကြောင်းအရာများနှင့် docstrings များကို ရှင်းလင်းစွာ ဖော်ပြထားခြင်း  
-✅ **Performance Monitoring** - Token အသုံးပြုမှု tracking နှင့် latency အတိုင်းအတာများ  
-✅ **Modular Design** - သင့် project များအတွက် ပြန်လည်အသုံးပြုနိုင်သော patterns  
-✅ **Progressive Complexity** - အတန်းများကို အဆင့်ဆင့် တိုးတက်စွာ တည်ဆောက်ထားခြင်း  
-
----
-
-## 🎯 သင်ယူရမည့် ရည်မှန်းချက်များ
-
-### သင်တိုးတက်စွာ တိုးတက်နိုင်မည့် အရည်အချင်းများ
-
-ဒီ notebooks များကို လုပ်ဆောင်ခြင်းအားဖြင့် သင်သည် အောက်ပါအရည်အချင်းများကို ကျွမ်းကျင်လာမည်ဖြစ်သည်-
-
-1. **Local AI Service Management**
-   - Microsoft Foundry Local services ကို configure နှင့် စီမံခြင်း  
-   - သင့် hardware အတွက် သင့်လျော်သော models များကို ရွေးချယ်နှင့် load လုပ်ခြင်း  
-   - Resource အသုံးပြုမှုကို စောင့်ကြည့်ပြီး performance ကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း  
-   - Service discovery နှင့် health checking ကို ကိုင်တွယ်ခြင်း  
-
-2. **AI Application Development**
-   - OpenAI-compatible chat completions ကို locally မှာ အကောင်အထည်ဖော်ခြင်း  
-   - User experience အတွက် streaming interfaces တည်ဆောက်ခြင်း  
-   - Small Language Models အတွက် ထိရောက်သော prompts များ ဒီဇိုင်းဆွဲခြင်း  
-   - Local models များကို applications တွင် ပေါင်းစပ်ခြင်း  
-
-3. **Retrieval Augmented Generation (RAG)**
-   - Vector embeddings ဖြင့် semantic search တည်ဆောက်ခြင်း  
-   - LLM responses ကို domain-specific documents တွင် အခြေခံခြင်း  
-   - RAGAS metrics ဖြင့် RAG quality ကို အကဲဖြတ်ခြင်း  
-   - Prototype မှ production အထိ scale လုပ်ခြင်း  
-
-4. **Performance Optimization**
-   - Models များကို စနစ်တကျ benchmark လုပ်ခြင်း  
-   - Latency, throughput, နှင့် first-token time ကို တိုင်းတာခြင်း  
-   - Small Language Models နှင့် Large Language Models ကို နှိုင်းယှဉ်ခြင်း  
-   - Performance/quality trade-offs အပေါ် အကောင်းဆုံး models ကို ရွေးချယ်ခြင်း  
-
-5. **Multi-Agent Orchestration**
-   - အလုပ်အမျိုးမျိုးအတွက် အထူး agent များကို ဒီဇိုင်းဆွဲခြင်း  
-   - Agent memory နှင့် context management ကို အကောင်အထည်ဖော်ခြင်း  
-   - အလုပ်ရှုပ်သော workflows တွင် multiple agents များကို စီမံခြင်း  
-   - Agent collaboration အတွက် coordinator patterns တည်ဆောက်ခြင်း  
-
-6. **Intelligent Model Routing**
-   - Intent detection နှင့် pattern matching ကို အကောင်အထည်ဖော်ခြင်း  
-   - Queries များကို သင့် model များသို့ အလိုအလျောက် route လုပ်ခြင်း  
-   - Multi-step pipelines (plan → execute → refine) တည်ဆောက်ခြင်း  
-   - Scalable model-as-tools architectures ကို ဒီဇိုင်းဆွဲခြင်း  
+✅ **အမှားများကို ပြည့်စုံစွာ ကိုင်တွယ်ခြင်း** - အဆင်ပြေစွာ လုပ်ဆောင်မှုလျှော့ချနိုင်ခြင်းနှင့် နားလည်လွယ်သော အမှားသတင်းစကားများ  
+✅ **Type Hints နှင့် မှတ်တမ်းရှင်းလင်းချက်** - ရှင်းလင်းသော function သတ်မှတ်ချက်များနှင့် docstring များ  
+✅ **စွမ်းဆောင်ရည် စောင့်ကြည့်ခြင်း** - token အသုံးပြုမှုကို ခြေရာခံခြင်းနှင့် တုံ့ပြန်ချိန် တိုင်းတာခြင်း  
+✅ **မော်ဂျူလာပုံစံ ဒီဇိုင်း** - သင့်ပရောဂျက်များနှင့် လိုက်လျောညီထွေ ပြင်ဆင်အသုံးချနိုင်သော ပြန်သုံးနိုင်သည့် ပုံစံများ  
+✅ **ရှုပ်ထွေးမှု တဖြည်းဖြည်းတိုးမြှင့်ခြင်း** - ယခင်သင်ခန်းစာများအပေါ် အစဉ်လိုက် တည်ဆောက်သွားသည်
 
 ---
 
-## 🎓 သင်ယူပြီးရရှိမည့် အကျိုးကျေးဇူးများ
+## 🎯 သင်ယူမှု ရည်မှန်းချက်များ
 
-### သင်တည်ဆောက်မည့် အရာများ
+### သင်တိုးတက်လာမည့် အဓိကကျွမ်းကျင်မှုများ
 
-| Notebook | Deliverable | Skills Demonstrated | Difficulty |
+ဤမှတ်စုစာအုပ်များကို လေ့လာလုပ်ဆောင်ခြင်းဖြင့် အောက်ပါတို့ကို ကျွမ်းကျင်လာပါမည်-
+
+1. **ဒေသတွင်း AI ဝန်ဆောင်မှု စီမံခန့်ခွဲခြင်း**
+   - Microsoft Foundry Local ဝန်ဆောင်မှုများကို ပြင်ဆင်သတ်မှတ်ပြီး စီမံခန့်ခွဲခြင်း
+   - သင့်စက်ပစ္စည်းနှင့် သင့်လျော်သော မော်ဒယ်များကို ရွေးချယ်၍ တင်သွင်းခြင်း
+   - ရင်းမြစ်အသုံးပြုမှုကို စောင့်ကြည့်ပြီး စွမ်းဆောင်ရည်ကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
+   - ဝန်ဆောင်မှုရှာဖွေခြင်းနှင့် ကျန်းမာရေးစစ်ဆေးခြင်းကို ကိုင်တွယ်ခြင်း
+
+2. **AI အက်ပ်လီကေးရှင်း ဖွံ့ဖြိုးတည်ဆောက်ခြင်း**
+   - OpenAI နှင့် ကိုက်ညီသော chat completions များကို ဒေသတွင်းတွင် အကောင်အထည်ဖော်ခြင်း
+   - အသုံးပြုသူအတွေ့အကြုံ ပိုမိုကောင်းမွန်စေရန် streaming interface များ တည်ဆောက်ခြင်း
+   - Small Language Models များအတွက် ထိရောက်သော prompt များ ရေးဆွဲခြင်း
+   - ဒေသတွင်းမော်ဒယ်များကို အက်ပ်လီကေးရှင်းများတွင် ပေါင်းစည်းခြင်း
+
+3. **ပြန်လည်ရယူမှုဖြင့် အားဖြည့်ထားသော စာသားထုတ်လုပ်မှု (RAG)**
+   - vector embeddings များဖြင့် semantic search ဖန်တီးခြင်း
+   - သီးခြားနယ်ပယ်ဆိုင်ရာ စာရွက်စာတမ်းများအပေါ် အခြေခံ၍ LLM တုံ့ပြန်ချက်များ ထုတ်ပေးခြင်း
+   - RAGAS တိုင်းတာချက်များဖြင့် RAG အရည်အသွေးကို အကဲဖြတ်ခြင်း
+   - ရှေ့ပြေးပုံစံမှ ထုတ်လုပ်မှုအဆင့်အထိ ချဲ့ထွင်ခြင်း
+
+4. **စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း**
+   - မော်ဒယ်များစွာကို စနစ်တကျ စံနှုန်းတိုင်းတာခြင်း
+   - တုံ့ပြန်ချိန်၊ ဖြတ်သန်းနိုင်စွမ်းနှင့် ပထမ token ရောက်ချိန်ကို တိုင်းတာခြင်း
+   - Small Language Models နှင့် Large Language Models တို့ကို နှိုင်းယှဉ်ခြင်း
+   - စွမ်းဆောင်ရည်အပေါ် အခြေခံ၍ အသင့်တော်ဆုံး မော်ဒယ်များကို ရွေးချယ်ခြင်း/အရည်အသွေးဆိုင်ရာ အလဲအလှယ်များ
+
+5. **Multi-Agent စနစ်များကို ညှိနှိုင်းစီမံခြင်း**
+   - လုပ်ငန်းတာဝန်အမျိုးမျိုးအတွက် အထူးပြု agent များ ဒီဇိုင်းဆွဲခြင်း
+   - agent မှတ်ဉာဏ်နှင့် context စီမံခန့်ခွဲမှုကို အကောင်အထည်ဖော်ခြင်း
+   - ရှုပ်ထွေးသော လုပ်ငန်းစဉ်များတွင် agent များစွာကို ညှိနှိုင်းခြင်း
+   - agent များ ပူးပေါင်းဆောင်ရွက်ရန် coordinator ပုံစံများ တည်ဆောက်ခြင်း
+
+6. **ဉာဏ်ရည်ထက်မြက်သော မော်ဒယ်လမ်းကြောင်းရွေးချယ်ခြင်း**
+   - ရည်ရွယ်ချက်ရှာဖွေခြင်းနှင့် ပုံစံကိုက်ညှိခြင်းကို အကောင်အထည်ဖော်ခြင်း
+   - မေးမြန်းချက်များကို သင့်လျော်သော မော်ဒယ်များသို့ အလိုအလျောက် ပို့ပေးခြင်း
+   - အဆင့်များစွာပါ pipeline များ တည်ဆောက်ခြင်း (အစီအစဉ်ဆွဲ → လုပ်ဆောင် → ပြန်လည်ပြင်ဆင်)
+   - ချဲ့ထွင်နိုင်သော model-as-tools ဗိသုကာများကို ဒီဇိုင်းဆွဲခြင်း
+
+---
+
+## 🎓 သင်ယူမှုရလဒ်များ
+
+### သင်တည်ဆောက်မည့်အရာများ
+
+| မှတ်စုစာအုပ် | ပေးအပ်ရမည့် ရလဒ် | ပြသမည့် ကျွမ်းကျင်မှုများ | အခက်အခဲ |
 |----------|-------------|---------------------|------------|
-| **Session 01** | Streaming chat app | Service setup, basic completions, streaming UX | ⭐ Beginner |
-| **Session 02 (RAG)** | RAG pipeline with evaluation | Embeddings, semantic search, quality metrics | ⭐⭐ Intermediate |
-| **Session 02 (Eval)** | RAG quality evaluator | RAGAS metrics, systematic evaluation | ⭐⭐ Intermediate |
-| **Session 03** | Multi-model benchmark | Performance measurement, model comparison | ⭐⭐ Intermediate |
-| **Session 04** | SLM vs LLM comparator | Trade-off analysis, optimization strategies | ⭐⭐⭐ Advanced |
-| **Session 05** | Multi-agent orchestrator | Agent design, memory, coordination | ⭐⭐⭐ Advanced |
-| **Session 06 (Router)** | Intelligent routing system | Intent detection, model selection | ⭐⭐⭐ Advanced |
-| **Session 06 (Pipeline)** | Multi-step pipeline | Plan/execute/refine workflows | ⭐⭐⭐ Advanced |
+| **သင်ခန်းစာ 01** | streaming ပါသော chat အက်ပ် | ဝန်ဆောင်မှုတပ်ဆင်ခြင်း၊ အခြေခံ completions၊ streaming UX | ⭐ စတင်သူ |
+| **သင်ခန်းစာ 02 (RAG)** | အကဲဖြတ်မှုပါသော RAG pipeline | embeddings၊ semantic search၊ အရည်အသွေးတိုင်းတာချက်များ | ⭐⭐ အလယ်အလတ် |
+| **သင်ခန်းစာ 02 (အကဲဖြတ်မှု)** | RAG အရည်အသွေး အကဲဖြတ်ကိရိယာ | RAGAS တိုင်းတာချက်များ၊ စနစ်တကျ အကဲဖြတ်ခြင်း | ⭐⭐ အလယ်အလတ် |
+| **သင်ခန်းစာ 03** | မော်ဒယ်မျိုးစုံ စံနှုန်းတိုင်းတာမှု | စွမ်းဆောင်ရည်တိုင်းတာခြင်း၊ မော်ဒယ်နှိုင်းယှဉ်ခြင်း | ⭐⭐ အလယ်အလတ် |
+| **သင်ခန်းစာ 04** | SLM နှင့် LLM နှိုင်းယှဉ်ကိရိယာ | အလဲအလှယ်များကို ဆန်းစစ်ခြင်း၊ အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်သည့် နည်းဗျူဟာများ | ⭐⭐⭐ အဆင့်မြင့် |
+| **သင်ခန်းစာ 05** | multi-agent ညှိနှိုင်းစီမံစနစ် | agent ဒီဇိုင်း၊ မှတ်ဉာဏ်၊ ညှိနှိုင်းဆောင်ရွက်မှု | ⭐⭐⭐ အဆင့်မြင့် |
+| **သင်ခန်းစာ 06 (လမ်းကြောင်းရွေးချယ်ကိရိယာ)** | ဉာဏ်ရည်ထက်မြက်သော လမ်းကြောင်းရွေးချယ်စနစ် | ရည်ရွယ်ချက်ရှာဖွေခြင်း၊ မော်ဒယ်ရွေးချယ်ခြင်း | ⭐⭐⭐ အဆင့်မြင့် |
+| **သင်ခန်းစာ 06 (Pipeline)** | အဆင့်များစွာပါ pipeline | အစီအစဉ်/လုပ်ဆောင်ရန်/လုပ်ငန်းစဉ်များကို ပြန်လည်ပြင်ဆင်ရန် | ⭐⭐⭐ အဆင့်မြင့် |
 
-### Competency Progression
+### ကျွမ်းကျင်မှု တိုးတက်မှု
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -104,246 +104,246 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Workshop Schedule
+## 📅 အလုပ်ရုံ အချိန်ဇယား
 
-### 🚀 Half-Day Workshop (3.5 hours)
+### 🚀 နေ့တစ်ဝက် အလုပ်ရုံ (3.5 နာရီ)
 
-**Team training sessions, hackathons, conference workshops အတွက် အကောင်းဆုံး**
+**သင့်လျော်သူများ- အဖွဲ့လိုက် လေ့ကျင့်ရေး၊ hackathon များ၊ ကွန်ဖရင့် အလုပ်ရုံများ**
 
-| Time | Duration | Session | Topics | Activities |
+| အချိန် | ကြာချိန် | သင်ခန်းစာ | ခေါင်းစဉ်များ | လုပ်ဆောင်ချက်များ |
 |------|----------|---------|--------|------------|
-| **0:00** | 30 min | Setup & Intro | Environment setup, Foundry Local installation | Install dependencies, verify setup |
-| **0:30** | 30 min | Session 01 | Basic chat completions, streaming | Run notebook, modify prompts |
-| **1:00** | 45 min | Session 02 | RAG pipeline, embeddings, evaluation | Build RAG system, test queries |
-| **1:45** | 15 min | Break | ☕ Coffee & questions | — |
-| **2:00** | 30 min | Session 03 | Multi-model benchmarking | Compare 3+ models |
-| **2:30** | 30 min | Session 04 | SLM vs LLM trade-offs | Analyze performance/quality |
-| **3:00** | 30 min | Session 05-06 | Multi-agent systems & routing | Explore advanced patterns |
+| **0:00** | မိနစ် 30 | စတင်တပ်ဆင်ခြင်းနှင့် မိတ်ဆက် | ပတ်ဝန်းကျင်တပ်ဆင်ခြင်း၊ Foundry Local တပ်ဆင်ခြင်း | လိုအပ်သောအရာများ တပ်ဆင်ပြီး ပြင်ဆင်မှုကို အတည်ပြုခြင်း |
+| **0:30** | မိနစ် 30 | သင်ခန်းစာ 01 | အခြေခံ chat completions၊ streaming | မှတ်စုစာအုပ်ကို လုပ်ဆောင်ပြီး prompt များကို ပြင်ဆင်ခြင်း |
+| **1:00** | မိနစ် 45 | သင်ခန်းစာ 02 | RAG pipeline၊ embeddings၊ အကဲဖြတ်ခြင်း | RAG စနစ်တည်ဆောက်ပြီး မေးမြန်းချက်များကို စမ်းသပ်ခြင်း |
+| **1:45** | မိနစ် 15 | ခဏနားချိန် | ☕ ကော်ဖီနှင့် မေးခွန်းများ | — |
+| **2:00** | မိနစ် 30 | သင်ခန်းစာ 03 | မော်ဒယ်မျိုးစုံ စံနှုန်းတိုင်းတာခြင်း | မော်ဒယ် 3 ခုနှင့်အထက်ကို နှိုင်းယှဉ်ခြင်း |
+| **2:30** | မိနစ် 30 | သင်ခန်းစာ 04 | SLM နှင့် LLM အလဲအလှယ်များ | စွမ်းဆောင်ရည်ကို ဆန်းစစ်ခြင်း/အရည်အသွေး |
+| **3:00** | မိနစ် 30 | သင်ခန်းစာ 05-06 | multi-agent စနစ်များနှင့် လမ်းကြောင်းရွေးချယ်ခြင်း | အဆင့်မြင့်ပုံစံများကို လေ့လာခြင်း |
 
-**Output**: Workshop ပြီးဆုံးချိန်တွင် 6 Edge AI applications နှင့် production-ready code patterns ရရှိမည်။
+**ရလဒ်**: တက်ရောက်သူများသည် လုပ်ဆောင်နိုင်သော Edge AI အက်ပ်လီကေးရှင်း 6 ခုနှင့် ထုတ်လုပ်မှုအဆင့်အတွက် အဆင်သင့်ဖြစ်သော ကုဒ်ပုံစံများကို ရရှိသွားမည်။
 
 ---
 
-### 🎓 Full-Day Workshop (6 hours)
+### 🎓 တစ်ရက်တာ အလုပ်ရုံ (6 နာရီ)
 
-**In-depth training, bootcamps, university courses အတွက် အကောင်းဆုံး**
+**သင့်လျော်သူများ- အသေးစိတ် လေ့ကျင့်ရေး၊ bootcamp များ၊ တက္ကသိုလ်သင်တန်းများ**
 
-| Time | Duration | Session | Topics | Activities |
+| အချိန် | ကြာချိန် | သင်ခန်းစာ | ခေါင်းစဉ်များ | လုပ်ဆောင်ချက်များ |
 |------|----------|---------|--------|------------|
-| **0:00** | 45 min | Setup & Theory | Environment setup, Edge AI fundamentals | Install, verify, discuss use cases |
-| **0:45** | 45 min | Session 01 | Chat completions deep dive | Implement basic & streaming chat |
-| **1:30** | 30 min | Break | ☕ Coffee & networking | — |
-| **2:00** | 60 min | Session 02 (Both) | RAG pipeline + RAGAS evaluation | Build complete RAG system |
-| **3:00** | 30 min | Hands-On Lab 1 | Custom RAG for your domain | Apply to own documents |
-| **3:30** | 30 min | Lunch | 🍽️ | — |
-| **4:00** | 45 min | Session 03 | Benchmarking methodology | Systematic model comparison |
-| **4:45** | 45 min | Session 04 | Optimization strategies | SLM vs LLM analysis |
-| **5:30** | 60 min | Session 05-06 | Advanced orchestration | Multi-agent systems, routing |
-| **6:30** | 30 min | Hands-On Lab 2 | Build custom agent system | Design your own orchestrator |
+| **0:00** | မိနစ် 45 | စတင်တပ်ဆင်ခြင်းနှင့် သီအိုရီ | ပတ်ဝန်းကျင်တပ်ဆင်ခြင်း၊ Edge AI အခြေခံများ | တပ်ဆင်၊ အတည်ပြုပြီး အသုံးပြုမှုအခြေအနေများကို ဆွေးနွေးခြင်း |
+| **0:45** | မိနစ် 45 | သင်ခန်းစာ 01 | chat completions ကို အသေးစိတ်လေ့လာခြင်း | အခြေခံနှင့် streaming chat ကို အကောင်အထည်ဖော်ခြင်း |
+| **1:30** | မိနစ် 30 | ခဏနားချိန် | ☕ ကော်ဖီနှင့် မိတ်ဆက်ဆက်ဆံခြင်း | — |
+| **2:00** | မိနစ် 60 | သင်ခန်းစာ 02 (နှစ်ခုစလုံး) | RAG pipeline နှင့် RAGAS အကဲဖြတ်ခြင်း | ပြီးပြည့်စုံသော RAG စနစ်တည်ဆောက်ခြင်း |
+| **3:00** | မိနစ် 30 | လက်တွေ့ဓာတ်ခွဲခန်း 1 | သင့်နယ်ပယ်အတွက် စိတ်ကြိုက် RAG | ကိုယ်ပိုင်စာရွက်စာတမ်းများတွင် အသုံးချခြင်း |
+| **3:30** | မိနစ် 30 | နေ့လယ်စာ | 🍽️ | — |
+| **4:00** | မိနစ် 45 | သင်ခန်းစာ 03 | စံနှုန်းတိုင်းတာနည်းစနစ် | မော်ဒယ်များကို စနစ်တကျ နှိုင်းယှဉ်ခြင်း |
+| **4:45** | မိနစ် 45 | သင်ခန်းစာ 04 | အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်သည့် နည်းဗျူဟာများ | SLM နှင့် LLM ကို ဆန်းစစ်ခြင်း |
+| **5:30** | မိနစ် 60 | သင်ခန်းစာ 05-06 | အဆင့်မြင့် ညှိနှိုင်းစီမံခြင်း | multi-agent စနစ်များ၊ လမ်းကြောင်းရွေးချယ်ခြင်း |
+| **6:30** | မိနစ် 30 | လက်တွေ့ဓာတ်ခွဲခန်း 2 | စိတ်ကြိုက် agent စနစ်တည်ဆောက်ခြင်း | ကိုယ်ပိုင် ညှိနှိုင်းစီမံစနစ်ကို ဒီဇိုင်းဆွဲခြင်း |
 
-**Output**: Edge AI patterns အပေါ် အနက်ရှိုင်းသော နားလည်မှုနှင့် 2 custom projects ရရှိမည်။
+**ရလဒ်**: Edge AI ပုံစံများကို နက်နက်ရှိုင်းရှိုင်း နားလည်ပြီး စိတ်ကြိုက်ပရောဂျက် 2 ခု ပြီးမြောက်မည်။
 
 ---
 
-### 📚 Self-Paced Learning (2 weeks)
+### 📚 ကိုယ်ပိုင်အရှိန်ဖြင့် သင်ယူခြင်း (2 ပတ်)
 
-**Individual learners, online courses, self-study အတွက် အကောင်းဆုံး**
+**သင့်လျော်သူများ- တစ်ဦးချင်းသင်ယူသူများ၊ အွန်လိုင်းသင်တန်းများ၊ ကိုယ်တိုင်လေ့လာသူများ**
 
-#### Week 1: Foundations (6 hours)
+#### ပတ် 1- အခြေခံများ (6 နာရီ)
 
-| Day | Focus | Duration | Notebooks | Homework |
+| နေ့ | အာရုံစိုက်မည့်အရာ | ကြာချိန် | မှတ်စုစာအုပ်များ | အိမ်စာ |
 |-----|-------|----------|-----------|----------|
-| **Mon** | Setup & Basics | 1.5 hrs | Session 01 | Modify prompts, test streaming |
-| **Wed** | RAG Fundamentals | 2 hrs | Session 02 (both) | Add your own documents |
-| **Fri** | Benchmarking | 1.5 hrs | Session 03 | Compare additional models |
-| **Sat** | Review & Practice | 1 hr | All Week 1 | Complete exercises, debug |
+| **တနင်္လာ** | တပ်ဆင်ခြင်းနှင့် အခြေခံများ | 1.5 နာရီ | သင်ခန်းစာ 01 | prompt များကို ပြင်ဆင်ပြီး streaming ကို စမ်းသပ်ခြင်း |
+| **ဗုဒ္ဓဟူး** | RAG အခြေခံများ | 2 နာရီ | သင်ခန်းစာ 02 (နှစ်ခုစလုံး) | ကိုယ်ပိုင်စာရွက်စာတမ်းများ ထည့်ခြင်း |
+| **သောကြာ** | စံနှုန်းတိုင်းတာခြင်း | 1.5 နာရီ | သင်ခန်းစာ 03 | အခြားမော်ဒယ်များကို ထပ်မံနှိုင်းယှဉ်ခြင်း |
+| **စနေ** | ပြန်လည်သုံးသပ်ခြင်းနှင့် လေ့ကျင့်ခြင်း | 1 နာရီ | ပတ် 1 အားလုံး | လေ့ကျင့်ခန်းများ ပြီးမြောက်အောင်လုပ်ပြီး အမှားများကို ရှာဖွေပြင်ဆင်ခြင်း |
 
-#### Week 2: Advanced (5 hours)
+#### ပတ် 2- အဆင့်မြင့် (5 နာရီ)
 
-| Day | Focus | Duration | Notebooks | Homework |
+| နေ့ | အာရုံစိုက်မည့်အရာ | ကြာချိန် | မှတ်စုစာအုပ်များ | အိမ်စာ |
 |-----|-------|----------|-----------|----------|
-| **Mon** | Optimization | 1.5 hrs | Session 04 | Document trade-offs |
-| **Wed** | Multi-Agent Systems | 2 hrs | Session 05 | Design custom agents |
-| **Fri** | Intelligent Routing | 1.5 hrs | Session 06 (both) | Build routing logic |
-| **Sat** | Final Project | 2 hrs | Integration | Combine multiple patterns |
+| **တနင်္လာ** | အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း | 1.5 နာရီ | သင်ခန်းစာ 04 | အလဲအလှယ်များကို မှတ်တမ်းတင်ခြင်း |
+| **ဗုဒ္ဓဟူး** | Multi-Agent စနစ်များ | 2 နာရီ | သင်ခန်းစာ 05 | စိတ်ကြိုက် agent များကို ဒီဇိုင်းဆွဲခြင်း |
+| **သောကြာ** | ဉာဏ်ရည်ထက်မြက်သော လမ်းကြောင်းရွေးချယ်ခြင်း | 1.5 နာရီ | သင်ခန်းစာ 06 (နှစ်ခုစလုံး) | လမ်းကြောင်းရွေးချယ်မှု လုပ်ဆောင်ချက်ကို တည်ဆောက်ခြင်း |
+| **စနေ** | နောက်ဆုံးပရောဂျက် | 2 နာရီ | ပေါင်းစည်းခြင်း | ပုံစံများစွာကို ပေါင်းစပ်ခြင်း |
 
-**Output**: Edge AI patterns အပေါ် ကျွမ်းကျင်မှုနှင့် portfolio project ရရှိမည်။
-
----
-
-## 📔 Notebook Descriptions
-
-### 📘 Session 01: Chat Bootstrap
-**File**: `session01_chat_bootstrap.ipynb`  
-**Duration**: 20-30 minutes  
-**Prerequisites**: None  
-**Difficulty**: ⭐ Beginner
-
-**What You'll Learn**:
-- Foundry Local Python SDK ကို install နှင့် configure လုပ်ခြင်း  
-- `FoundryLocalManager` ကို အသုံးပြု၍ automatic service discovery  
-- OpenAI-compatible API ဖြင့် basic chat completions ကို အကောင်အထည်ဖော်ခြင်း  
-- Streaming responses တည်ဆောက်ခြင်း  
-- Error များနှင့် service unavailability ကို သက်သာစွာ ကိုင်တွယ်ခြင်း  
-
-**Key Concepts**: Service management, chat completions, streaming, error handling
-
-**You'll Build**: Streaming support ပါသော interactive chat application
+**ရလဒ်**: Edge AI ပုံစံများကို ကျွမ်းကျင်စွာ အသုံးချနိုင်ပြီး ပြသရန်ပရောဂျက်တစ်ခု ရရှိမည်။
 
 ---
 
-### 📗 Session 02: RAG Pipeline
-**File**: `session02_rag_pipeline.ipynb`  
-**Duration**: 30-45 minutes  
-**Prerequisites**: Session 01  
-**Difficulty**: ⭐⭐ Intermediate
+## 📔 မှတ်စုစာအုပ်များ၏ ဖော်ပြချက်
 
-**What You'll Learn**:
-- Retrieval Augmented Generation (RAG) pattern ကို အကောင်အထည်ဖော်ခြင်း  
-- Sentence-transformers ဖြင့် vector embeddings တည်ဆောက်ခြင်း  
-- Cosine similarity ဖြင့် semantic search တည်ဆောက်ခြင်း  
-- LLM responses ကို domain-specific documents တွင် အခြေခံခြင်း  
-- Import guards ဖြင့် optional dependencies ကို ကိုင်တွယ်ခြင်း  
+### 📘 သင်ခန်းစာ 01: Chat စတင်တည်ဆောက်ခြင်း
+**ဖိုင်**: `session01_chat_bootstrap.ipynb`  
+**ကြာချိန်**: မိနစ် 20-30  
+**လိုအပ်ချက်များ**: မရှိပါ  
+**အခက်အခဲ**: ⭐ စတင်သူ
 
-**Key Concepts**: RAG architecture, embeddings, semantic search, vector similarity
+**သင်ယူမည့်အရာများ**:
+- Foundry Local Python SDK ကို တပ်ဆင်ပြီး ပြင်ဆင်သတ်မှတ်ခြင်း
+- အသုံးပြုခြင်း `FoundryLocalManager` ဝန်ဆောင်မှုကို အလိုအလျောက် ရှာဖွေရန်
+- OpenAI နှင့် ကိုက်ညီသော API ဖြင့် အခြေခံ chat completions ကို အကောင်အထည်ဖော်ခြင်း
+- အသုံးပြုသူအတွေ့အကြုံ ပိုမိုကောင်းမွန်စေရန် streaming တုံ့ပြန်ချက်များ တည်ဆောက်ခြင်း
+- အမှားများနှင့် ဝန်ဆောင်မှုမရရှိခြင်းကို အဆင်ပြေစွာ ကိုင်တွယ်ခြင်း
 
-**You'll Build**: Document-grounded question-answering system
+**အဓိကသဘောတရားများ**: ဝန်ဆောင်မှုစီမံခန့်ခွဲမှု၊ chat completions၊ streaming၊ အမှားကိုင်တွယ်ခြင်း
 
----
-
-### 📗 Session 02: RAG Evaluation with RAGAS
-**File**: `session02_rag_eval_ragas.ipynb`  
-**Duration**: 30-45 minutes  
-**Prerequisites**: Session 02 RAG Pipeline  
-**Difficulty**: ⭐⭐ Intermediate
-
-**What You'll Learn**:
-- RAG quality ကို industry-standard metrics ဖြင့် အကဲဖြတ်ခြင်း  
-- Context relevance, answer relevance, faithfulness ကို တိုင်းတာခြင်း  
-- RAGAS framework ကို systematic evaluation အတွက် အသုံးပြုခြင်း  
-- RAG quality ပြဿနာများကို ရှာဖွေပြီး ပြင်ဆင်ခြင်း  
-- သင့် domain အတွက် evaluation datasets တည်ဆောက်ခြင်း  
-
-**Key Concepts**: RAG evaluation, RAGAS metrics, quality measurement, systematic testing
-
-**You'll Build**: RAG quality evaluation framework
+**သင်တည်ဆောက်မည့်အရာ**: streaming ပံ့ပိုးမှုပါသော အပြန်အလှန်အသုံးပြုနိုင်သည့် chat အက်ပ်
 
 ---
 
-### 📙 Session 03: Benchmark OSS Models
-**File**: `session03_benchmark_oss_models.ipynb`  
-**Duration**: 30-45 minutes  
-**Prerequisites**: Session 01  
-**Difficulty**: ⭐⭐ Intermediate
+### 📗 သင်ခန်းစာ 02: RAG Pipeline
+**ဖိုင်**: `session02_rag_pipeline.ipynb`  
+**ကြာချိန်**: မိနစ် 30-45  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 01  
+**အခက်အခဲ**: ⭐⭐ အလယ်အလတ်
 
-**What You'll Learn**:
-- Models များကို စနစ်တကျ benchmark လုပ်ခြင်း  
-- Latency, throughput, first-token time ကို တိုင်းတာခြင်း  
-- Model များ fail ဖြစ်ပါက graceful degradation ကို အကောင်အထည်ဖော်ခြင်း  
-- Model families များအကြား performance ကို နှိုင်းယှဉ်ခြင်း  
-- Benchmark results များကို visualization နှင့် analysis ပြုလုပ်ခြင်း  
+**သင်ယူမည့်အရာများ**:
+- ပြန်လည်ရယူမှုဖြင့် အားဖြည့်ထားသော စာသားထုတ်လုပ်မှုကို အကောင်အထည်ဖော်ခြင်း (RAG) ပုံစံ
+- sentence-transformers ဖြင့် vector embeddings ဖန်တီးခြင်း
+- cosine similarity ဖြင့် semantic search တည်ဆောက်ခြင်း
+- နယ်ပယ်ဆိုင်ရာ စာရွက်စာတမ်းများအပေါ် အခြေခံ၍ LLM တုံ့ပြန်ချက်များ ထုတ်ပေးခြင်း
+- import guard များဖြင့် ရွေးချယ်နိုင်သော မှီခိုမှုများကို ကိုင်တွယ်ခြင်း
 
-**Key Concepts**: Performance benchmarking, latency measurement, model comparison, statistical analysis
+**အဓိကသဘောတရားများ**: RAG ဗိသုကာ၊ embeddings၊ semantic search၊ vector similarity
 
-**You'll Build**: Multi-model benchmarking suite
-
----
-
-### 📙 Session 04: Model Comparison (SLM vs LLM)
-**File**: `session04_model_compare.ipynb`  
-**Duration**: 30-45 minutes  
-**Prerequisites**: Sessions 01, 03  
-**Difficulty**: ⭐⭐⭐ Advanced
-
-**What You'll Learn**:
-- Small Language Models နှင့် Large Language Models ကို နှိုင်းယှဉ်ခြင်း  
-- Performance နှင့် quality trade-offs ကို analysis ပြုလုပ်ခြင်း  
-- Edge-suitability metrics ကို တိုင်းတာခြင်း  
-- Deployment constraints အပေါ် အကောင်းဆုံး models ကို ရွေးချယ်ခြင်း  
-- Model selection အတွက် decision criteria ကို documentation ပြုလုပ်ခြင်း  
-
-**Key Concepts**: Model selection, trade-off analysis, optimization strategies, deployment planning
-
-**You'll Build**: SLM vs LLM comparison framework
+**သင်တည်ဆောက်မည့်အရာ**: စာရွက်စာတမ်းများအပေါ် အခြေခံသော မေးခွန်းဖြေစနစ်
 
 ---
 
-### 📕 Session 05: Multi-Agent Orchestrator
-**File**: `session05_agents_orchestrator.ipynb`  
-**Duration**: 45-60 minutes  
-**Prerequisites**: Sessions 01-02  
-**Difficulty**: ⭐⭐⭐ Advanced
+### 📗 သင်ခန်းစာ 02: RAGAS ဖြင့် RAG အကဲဖြတ်ခြင်း
+**ဖိုင်**: `session02_rag_eval_ragas.ipynb`  
+**ကြာချိန်**: မိနစ် 30-45  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 02 RAG Pipeline  
+**အခက်အခဲ**: ⭐⭐ အလယ်အလတ်
 
-**What You'll Learn**:
-- အလုပ်အမျိုးမျိုးအတွက် အထူး agent များကို ဒီဇိုင်းဆွဲခြင်း  
-- Agent memory နှင့် context management ကို အကောင်အထည်ဖော်ခြင်း  
-- Agent collaboration အတွက် coordinator patterns တည်ဆောက်ခြင်း  
-- Agent communication နှင့် handoffs ကို ကိုင်တွယ်ခြင်း  
-- Multi-agent system performance ကို စောင့်ကြည့်ခြင်း  
+**သင်ယူမည့်အရာများ**:
+- လုပ်ငန်းနယ်ပယ်တွင် စံသတ်မှတ်ထားသော တိုင်းတာချက်များဖြင့် RAG အရည်အသွေးကို အကဲဖြတ်ခြင်း
+- context သက်ဆိုင်မှု၊ အဖြေသက်ဆိုင်မှု၊ မှန်ကန်မှုတို့ကို တိုင်းတာခြင်း
+- စနစ်တကျ အကဲဖြတ်ရန် RAGAS framework ကို အသုံးပြုခြင်း
+- RAG အရည်အသွေးပြဿနာများကို ရှာဖွေပြီး ပြင်ဆင်ခြင်း
+- သင့်နယ်ပယ်အတွက် အကဲဖြတ်ဒေတာအစုများ တည်ဆောက်ခြင်း
 
-**Key Concepts**: Agent architecture, coordinator patterns, memory management, agent orchestration
+**အဓိကသဘောတရားများ**: RAG အကဲဖြတ်ခြင်း၊ RAGAS တိုင်းတာချက်များ၊ အရည်အသွေးတိုင်းတာခြင်း၊ စနစ်တကျ စမ်းသပ်ခြင်း
 
-**You'll Build**: Multi-agent system with coordinator and specialists
-
----
-
-### 📕 Session 06: Model Router
-**File**: `session06_models_router.ipynb`  
-**Duration**: 30-45 minutes  
-**Prerequisites**: Sessions 01, 03  
-**Difficulty**: ⭐⭐⭐ Advanced
-
-**What You'll Learn**:
-- Intent detection နှင့် pattern matching ကို အကောင်အထည်ဖော်ခြင်း  
-- Keyword-based model routing တည်ဆောက်ခြင်း  
-- Queries များကို သင့် model များသို့ အလိုအလျောက် route လုပ်ခြင်း  
-- Multi-model registries ကို configure လုပ်ခြင်း  
-- Routing decisions နှင့် performance ကို စောင့်ကြည့်ခြင်း  
-
-**Key Concepts**: Intent detection, model routing, pattern matching, intelligent selection
-
-**You'll Build**: Intelligent model routing system
+**သင်တည်ဆောက်မည့်အရာ**: RAG အရည်အသွေး အကဲဖြတ်ရေး framework
 
 ---
 
-### 📕 Session 06: Multi-Step Pipeline
-**File**: `session06_models_pipeline.ipynb`  
-**Duration**: 30-45 minutes  
-**Prerequisites**: Sessions 01, 06 Router  
-**Difficulty**: ⭐⭐⭐ Advanced
+### 📙 သင်ခန်းစာ 03: OSS မော်ဒယ်များကို စံနှုန်းတိုင်းတာခြင်း
+**ဖိုင်**: `session03_benchmark_oss_models.ipynb`  
+**ကြာချိန်**: မိနစ် 30-45  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 01  
+**အခက်အခဲ**: ⭐⭐ အလယ်အလတ်
 
-**What You'll Learn**:
-- Multi-step AI pipelines (plan → execute → refine) တည်ဆောက်ခြင်း  
-- Intelligent model selection အတွက် router ကို ပေါင်းစပ်ခြင်း  
-- Pipeline error handling နှင့် recovery ကို အကောင်အထည်ဖော်ခြင်း  
-- Pipeline performance နှင့် stages ကို စောင့်ကြည့်ခြင်း  
-- အဆင့်မြင့်မော်ဒယ်-အဖြစ်-ကိရိယာများ၏ အဆင့်မြှင့်တင်နိုင်သော ဖွဲ့စည်းပုံများကို ဒီဇိုင်းဆွဲပါ
+**သင်ယူမည့်အရာများ**:
+- မော်ဒယ်များစွာကို စနစ်တကျ စံနှုန်းတိုင်းတာခြင်း
+- တုံ့ပြန်ချိန်၊ ဖြတ်သန်းနိုင်စွမ်း၊ ပထမ token ရောက်ချိန်တို့ကို တိုင်းတာခြင်း
+- မော်ဒယ်များ အလုပ်မလုပ်သည့်အခါ လုပ်ဆောင်မှုကို အဆင်ပြေစွာ လျှော့ချခြင်း
+- မော်ဒယ်အုပ်စုများအလိုက် စွမ်းဆောင်ရည်ကို နှိုင်းယှဉ်ခြင်း
+- စံနှုန်းတိုင်းတာမှုရလဒ်များကို မြင်သာအောင်ပြပြီး ဆန်းစစ်ခြင်း
 
-**အဓိကအကြောင်းအရာများ**: ပိုက်လိုင်းဖွဲ့စည်းပုံ, အဆင့်များဖြင့် အဆက်မပြတ်လုပ်ဆောင်မှု, အမှားပြန်လည်ကောင်းမွန်ရေး, အဆင့်မြှင့်တင်နိုင်မှုပုံစံများ
+**အဓိကသဘောတရားများ**: စွမ်းဆောင်ရည် စံနှုန်းတိုင်းတာခြင်း၊ တုံ့ပြန်ချိန် တိုင်းတာခြင်း၊ မော်ဒယ်နှိုင်းယှဉ်ခြင်း၊ ကိန်းဂဏန်းဆိုင်ရာ ဆန်းစစ်ခြင်း
 
-**သင်တည်ဆောက်မည့်အရာ**: လမ်းကြောင်းသတ်မှတ်ထားသော အဆင့်များစွာပါဝင်သော ဉာဏ်ရည်ပိုက်လိုင်း
+**သင်တည်ဆောက်မည့်အရာ**: မော်ဒယ်မျိုးစုံ စံနှုန်းတိုင်းတာရေး ကိရိယာအစုံ
 
 ---
 
-## 🚀 စတင်လိုက်ပါ
+### 📙 သင်ခန်းစာ 04: မော်ဒယ်နှိုင်းယှဉ်ခြင်း (SLM နှင့် LLM)
+**ဖိုင်**: `session04_model_compare.ipynb`  
+**ကြာချိန်**: မိနစ် 30-45  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 01၊ 03  
+**အခက်အခဲ**: ⭐⭐⭐ အဆင့်မြင့်
 
-### ကြိုတင်လိုအပ်ချက်များ
+**သင်ယူမည့်အရာများ**:
+- Small Language Models နှင့် Large Language Models တို့ကို နှိုင်းယှဉ်ခြင်း
+- စွမ်းဆောင်ရည်နှင့် အရည်အသွေးအကြား အလဲအလှယ်များကို ဆန်းစစ်ခြင်း
+- edge တွင် သင့်လျော်မှုတိုင်းတာချက်များကို တိုင်းတာခြင်း
+- အသုံးပြုရန် ကန့်သတ်ချက်များအတွက် အသင့်တော်ဆုံး မော်ဒယ်များကို ရွေးချယ်ခြင်း
+- မော်ဒယ်ရွေးချယ်မှုအတွက် ဆုံးဖြတ်ချက်သတ်မှတ်ချက်များကို မှတ်တမ်းတင်ခြင်း
+
+**အဓိကသဘောတရားများ**: မော်ဒယ်ရွေးချယ်ခြင်း၊ အလဲအလှယ်ဆန်းစစ်ခြင်း၊ အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်သည့် နည်းဗျူဟာများ၊ အသုံးပြုရန် စီစဉ်ခြင်း
+
+**သင်တည်ဆောက်မည့်အရာ**: SLM နှင့် LLM နှိုင်းယှဉ်ရေး framework
+
+---
+
+### 📕 သင်ခန်းစာ 05: Multi-Agent ညှိနှိုင်းစီမံစနစ်
+**ဖိုင်**: `session05_agents_orchestrator.ipynb`  
+**ကြာချိန်**: မိနစ် 45-60  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 01-02  
+**အခက်အခဲ**: ⭐⭐⭐ အဆင့်မြင့်
+
+**သင်ယူမည့်အရာများ**:
+- လုပ်ငန်းတာဝန်အမျိုးမျိုးအတွက် အထူးပြု agent များ ဒီဇိုင်းဆွဲခြင်း
+- agent မှတ်ဉာဏ်နှင့် context စီမံခန့်ခွဲမှုကို အကောင်အထည်ဖော်ခြင်း
+- agent များ ပူးပေါင်းဆောင်ရွက်ရန် coordinator ပုံစံများ တည်ဆောက်ခြင်း
+- agent များအကြား ဆက်သွယ်မှုနှင့် တာဝန်လွှဲပြောင်းမှုကို ကိုင်တွယ်ခြင်း
+- multi-agent စနစ်၏ စွမ်းဆောင်ရည်ကို စောင့်ကြည့်ခြင်း
+
+**အဓိကသဘောတရားများ**: agent ဗိသုကာ၊ coordinator ပုံစံများ၊ မှတ်ဉာဏ်စီမံခန့်ခွဲမှု၊ agent ညှိနှိုင်းစီမံခြင်း
+
+**သင်တည်ဆောက်မည့်အရာ**: coordinator နှင့် အထူးပြု agent များပါသော multi-agent စနစ်
+
+---
+
+### 📕 သင်ခန်းစာ 06: မော်ဒယ်လမ်းကြောင်းရွေးချယ်ကိရိယာ
+**ဖိုင်**: `session06_models_router.ipynb`  
+**ကြာချိန်**: မိနစ် 30-45  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 01၊ 03  
+**အခက်အခဲ**: ⭐⭐⭐ အဆင့်မြင့်
+
+**သင်ယူမည့်အရာများ**:
+- ရည်ရွယ်ချက်ရှာဖွေခြင်းနှင့် ပုံစံကိုက်ညှိခြင်းကို အကောင်အထည်ဖော်ခြင်း
+- သော့ချက်စာလုံးအခြေပြု မော်ဒယ်လမ်းကြောင်းရွေးချယ်ခြင်း တည်ဆောက်ခြင်း
+- မေးမြန်းချက်များကို သင့်လျော်သော မော်ဒယ်များသို့ အလိုအလျောက် ပို့ပေးခြင်း
+- မော်ဒယ်မျိုးစုံ registry များကို ပြင်ဆင်သတ်မှတ်ခြင်း
+- လမ်းကြောင်းရွေးချယ်မှု ဆုံးဖြတ်ချက်များနှင့် စွမ်းဆောင်ရည်ကို စောင့်ကြည့်ခြင်း
+
+**အဓိကသဘောတရားများ**: ရည်ရွယ်ချက်ရှာဖွေခြင်း၊ မော်ဒယ်လမ်းကြောင်းရွေးချယ်ခြင်း၊ ပုံစံကိုက်ညှိခြင်း၊ ဉာဏ်ရည်ထက်မြက်စွာ ရွေးချယ်ခြင်း
+
+**သင်တည်ဆောက်မည့်အရာ**: ဉာဏ်ရည်ထက်မြက်သော မော်ဒယ်လမ်းကြောင်းရွေးချယ်စနစ်
+
+---
+
+### 📕 သင်ခန်းစာ 06: အဆင့်များစွာပါ Pipeline
+**ဖိုင်**: `session06_models_pipeline.ipynb`  
+**ကြာချိန်**: မိနစ် 30-45  
+**လိုအပ်ချက်များ**: သင်ခန်းစာ 01၊ 06 လမ်းကြောင်းရွေးချယ်ကိရိယာ  
+**အခက်အခဲ**: ⭐⭐⭐ အဆင့်မြင့်
+
+**သင်ယူမည့်အရာများ**:
+- အဆင့်များစွာပါ AI pipeline များ တည်ဆောက်ခြင်း (အစီအစဉ်ဆွဲ → လုပ်ဆောင် → ပြန်လည်ပြင်ဆင်)
+- ဉာဏ်ရည်ထက်မြက်သော မော်ဒယ်ရွေးချယ်ရန် လမ်းကြောင်းရွေးချယ်ကိရိယာကို ပေါင်းစည်းခြင်း
+- pipeline အမှားကိုင်တွယ်ခြင်းနှင့် ပြန်လည်ထူထောင်ခြင်းကို အကောင်အထည်ဖော်ခြင်း
+- pipeline စွမ်းဆောင်ရည်နှင့် အဆင့်များကို စောင့်ကြည့်ခြင်း
+- ချဲ့ထွင်နိုင်သော model-as-tools ဗိသုကာများကို ဒီဇိုင်းဆွဲခြင်း
+
+**အဓိကသဘောတရားများ**: pipeline ဗိသုကာ၊ အဆင့်များစွာပါ လုပ်ဆောင်မှု၊ အမှားပြန်လည်ထူထောင်ခြင်း၊ ချဲ့ထွင်နိုင်မှုပုံစံများ
+
+**သင်တည်ဆောက်မည့်အရာ**: လမ်းကြောင်းရွေးချယ်မှုပါသော အဆင့်များစွာ ဉာဏ်ရည်ထက်မြက်သည့် pipeline
+
+---
+
+## 🚀 စတင်ရန်
+
+### လိုအပ်ချက်များ
 
 **စနစ်လိုအပ်ချက်များ**:
-- **OS**: Windows 10/11, macOS 11+, သို့မဟုတ် Linux (Ubuntu 20.04+)
-- **RAM**: အနည်းဆုံး 8GB, အကြံပြုချက် 16GB+
-- **သိုလှောင်မှု**: မော်ဒယ်များအတွက် အခမဲ့နေရာ 10GB+
-- **ဟာ့ဒ်ဝဲ**: AVX2 ပါဝင်သော CPU; GPU (CUDA, Qualcomm NPU) ရွေးချယ်နိုင်သည်
+- **OS**: Windows 10/11၊ macOS 11+ သို့မဟုတ် Linux (Ubuntu 20.04+)
+- **RAM**: အနည်းဆုံး 8GB၊ 16GB+ ကို အကြံပြုသည်
+- **သိုလှောင်မှု**: မော်ဒယ်များအတွက် နေရာလွတ် 10GB+
+- **ဟာ့ဒ်ဝဲ**: AVX2 ပါသော CPU; GPU (CUDA၊ Qualcomm NPU) ရွေးချယ်နိုင်သည်
 
 **ဆော့ဖ်ဝဲလိုအပ်ချက်များ**:
-- **Python 3.8+** နှင့် pip
-- **Jupyter Notebook** သို့မဟုတ် **VS Code** (Jupyter extension ပါဝင်)
-- **Microsoft Foundry Local** တပ်ဆင်ပြီး ဖွဲ့စည်းထားသည်
+- **Python 3.11+** pip ပါဝင်သည်
+- **Jupyter Notebook** သို့မဟုတ် **VS Code** Jupyter extension ပါဝင်သည်
+- **Microsoft Foundry Local** ထည့်သွင်းပြီး စီစဉ်သတ်မှတ်ထားရမည်
 - **Git** (repository ကို clone လုပ်ရန်)
 
-### တပ်ဆင်ခြင်းအဆင့်များ
+### ထည့်သွင်းခြင်း အဆင့်များ
 
-#### 1. Foundry Local ကို တပ်ဆင်ပါ
+#### 1. Foundry Local ကို ထည့်သွင်းပါ
 
 **Windows**:
 ```cmd
@@ -356,12 +356,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**တပ်ဆင်မှုအတည်ပြုခြင်း**:
+**ထည့်သွင်းမှုကို အတည်ပြုပါ**:
 ```bash
 foundry --version
 ```
 
-#### 2. Python ပတ်ဝန်းကျင်ကို စတင်ပါ
+#### 2. Python ပတ်ဝန်းကျင်ကို ပြင်ဆင်ပါ
 
 ```bash
 # Navigate to Workshop directory
@@ -384,13 +384,13 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-#### 4. Jupyter ကို ဖွင့်ပါ
+#### 4. Jupyter ကို စတင်ပါ
 
 ```bash
 # Start Jupyter Notebook
@@ -400,196 +400,211 @@ jupyter notebook notebooks/
 code notebooks/
 ```
 
-### အမြန်အတည်ပြုခြင်း
+### အမြန်စစ်ဆေးခြင်း
 
-Python cell တွင် အောက်ပါကို run လုပ်ပါ:
+စနစ်တပ်ဆင်မှုကို အတည်ပြုရန် Python cell တွင် ဤအရာကို လုပ်ဆောင်ပါ:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**မျှော်မှန်းရလဒ်**: ဒေသခံမော်ဒယ်မှ အပြန်အလှန်ကြိုဆိုချက်တစ်ခု။
+**မျှော်လင့်ထားသော ရလဒ်**: local model မှ နှုတ်ဆက်တုံ့ပြန်ချက်တစ်ခု။
 
 ---
 
-## 📝 အလုပ်ရုံဆွေးနွေးပွဲအကောင်းဆုံးအလေ့အကျင့်များ
+## 📝 အလုပ်ရုံဆွေးနွေးပွဲအတွက် အကောင်းဆုံးကျင့်စဉ်များ
 
-### ဆရာများအတွက်
+### သင်ကြားသူများအတွက်
 
-**အလုပ်ရုံဆွေးနွေးပွဲမတိုင်မီ**:
-- ✅ တပ်ဆင်မှုညွှန်ကြားချက်များကို 1 ပတ်ကြိုပို့ပါ
+**အလုပ်ရုံဆွေးနွေးပွဲ မတိုင်မီ**:
+- ✅ ထည့်သွင်းရန် ညွှန်ကြားချက်များကို ၁ ပတ်ကြိုတင်ပေးပို့ပါ
 - ✅ ရည်ရွယ်ထားသော ဟာ့ဒ်ဝဲပေါ်တွင် notebook အားလုံးကို စမ်းသပ်ပါ
-- ✅ အမှားများအတွက် ဖြေရှင်းချက်လမ်းညွှန်ကို ပြင်ဆင်ထားပါ
-- ✅ မော်ဒယ်အရန်များကို ပြင်ဆင်ထားပါ (phi-4-mini မအောင်မြင်ပါက phi-3.5-mini)
-- ✅ မေးခွန်းများအတွက် မျှဝေထားသော chat channel ကို စီစဉ်ပါ
+- ✅ အဖြစ်များသော ပြဿနာများအတွက် ပြဿနာဖြေရှင်းရေးလမ်းညွှန်ကို ပြင်ဆင်ပါ
+- ✅ အရန်မော်ဒယ်များကို အသင့်ထားပါ (phi-4-mini အလုပ်မလုပ်ပါက phi-3.5-mini ကို အသုံးပြုပါ)
+- ✅ မေးခွန်းများအတွက် မျှဝေသုံးစွဲနိုင်သော chat channel တစ်ခု ဖွင့်ထားပါ
 
 **အလုပ်ရုံဆွေးနွေးပွဲအတွင်း**:
-- ✅ ပတ်ဝန်းကျင်အတည်ပြုမှုကို အမြန်စတင်ပါ (5 မိနစ်)
-- ✅ အမှားပြင်ဆင်မှုအရင်းအမြစ်များကို ချက်ချင်းမျှဝေပါ
-- ✅ စမ်းသပ်မှုနှင့် ပြင်ဆင်မှုကို လှုံ့ဆော်ပါ
-- ✅ အစည်းအဝေး 2 ခုပြီးတိုင်း အနားယူရန် စီစဉ်ပါ
-- ✅ 1-on-1 အကူအညီအတွက် TA များကို ရှိစေပါ
+- ✅ ပတ်ဝန်းကျင်ကို အမြန်စစ်ဆေးခြင်းဖြင့် စတင်ပါ (၅ မိနစ်)
+- ✅ ပြဿနာဖြေရှင်းရေး အရင်းအမြစ်များကို ချက်ချင်းမျှဝေပါ
+- ✅ စမ်းသပ်လေ့လာခြင်းနှင့် ပြင်ဆင်မွမ်းမံခြင်းကို အားပေးပါ
+- ✅ အနားယူချိန်များကို သင့်လျော်စွာ အသုံးပြုပါ (၂ ကြိမ်ပြီးတိုင်း)
+- ✅ တစ်ဦးချင်း အကူအညီအတွက် TA များကို အသင့်ထားပါ
 
 **အလုပ်ရုံဆွေးနွေးပွဲပြီးနောက်**:
-- ✅ အလုပ်လုပ်နေသော notebook များနှင့် ဖြေရှင်းချက်များကို မျှဝေပါ
-- ✅ ထပ်ဆောင်းအရင်းအမြစ်များကို link ပေးပါ
-- ✅ တိုးတက်မှုအတွက် အကြံပြုချက် survey ဖန်တီးပါ
-- ✅ ဆက်လက်မေးခွန်းများအတွက် office hours ပေးပါ
+- ✅ အလုပ်လုပ်နေသော notebook အပြည့်အစုံနှင့် အဖြေများကို မျှဝေပါ
+- ✅ ထပ်ဆောင်းအရင်းအမြစ်များသို့ လင့်ခ်များ ပေးပါ
+- ✅ တိုးတက်ကောင်းမွန်စေရန် အကြံပြုချက် စစ်တမ်းတစ်ခု ဖန်တီးပါ
+- ✅ နောက်ဆက်တွဲမေးခွန်းများအတွက် ဆွေးနွေးချိန်များ စီစဉ်ပေးပါ
 
 ### သင်ယူသူများအတွက်
 
-**သင်ယူမှုကို အများဆုံးအကျိုးရှိစေပါ**:
-- ✅ အလုပ်ရုံဆွေးနွေးပွဲမစတင်မီ setup ကို ပြီးစီးပါ
-- ✅ code cell တစ်ခုချင်းစီကို run လုပ်ပါ (ဖတ်ရုံမလုပ်ပါနှင့်)
-- ✅ parameters နှင့် prompts များကို စမ်းသပ်ပါ
-- ✅ အထောက်အထားများနှင့် အရေးကြီးသောအချက်များကို မှတ်စုယူပါ
-- ✅ အခက်အခဲရှိပါက မေးပါ (အခြားသူများလည်း တူညီသောမေးခွန်းရှိနိုင်သည်)
+**သင်ယူမှုကို အမြင့်ဆုံးဖြစ်စေပါ**:
+- ✅ အလုပ်ရုံဆွေးနွေးပွဲမစမီ စနစ်တပ်ဆင်မှုကို ပြီးစီးအောင်လုပ်ပါ
+- ✅ code cell တစ်ခုစီကို ကိုယ်တိုင်လုပ်ဆောင်ပါ (ဖတ်ရုံသာ မလုပ်ပါနှင့်)
+- ✅ ပါရာမီတာများနှင့် prompt များကို စမ်းသပ်ပါ
+- ✅ ရရှိသော သိမြင်ချက်များနှင့် သတိပြုရန်အချက်များကို မှတ်သားပါ
+- ✅ အခက်အခဲရှိပါက မေးခွန်းမေးပါ (အခြားသူများလည်း အလားတူမေးခွန်း ရှိနိုင်သည်)
 
-**ရှောင်ရှားရန် အများဆုံးဖြစ်နိုင်သောအမှားများ**:
-- ❌ cell အစီအစဉ်ကို ကျော်သွားခြင်း (အဆင့်လိုက် run လုပ်ပါ)
-- ❌ အမှားစာတန်းများကို သေချာမဖတ်ခြင်း
-- ❌ နားမလည်ဘဲ အလျင်အမြန်လုပ်ဆောင်ခြင်း
-- ❌ markdown ရှင်းလင်းချက်များကို မဖတ်ခြင်း
+**ရှောင်ရှားရန် အဖြစ်များသော အမှားများ**:
+- ❌ cell များကို အစဉ်လိုက် လုပ်ဆောင်ရန် လျစ်လျူရှုခြင်း (အစဉ်လိုက် လုပ်ဆောင်ပါ)
+- ❌ အမှားစာများကို ဂရုတစိုက် မဖတ်ခြင်း
+- ❌ နားမလည်ဘဲ အလျင်စလို လုပ်ဆောင်ခြင်း
+- ❌ markdown ရှင်းလင်းချက်များကို လျစ်လျူရှုခြင်း
 - ❌ ပြင်ဆင်ထားသော notebook များကို မသိမ်းဆည်းခြင်း
 
-**အမှားပြင်ဆင်မှုအကြံပြုချက်များ**:
-1. **ဝန်ဆောင်မှုမလုပ်ဆောင်ခြင်း**: `foundry service status` ကို စစ်ဆေးပါ
-2. **Import အမှားများ**: virtual environment ကို ဖွင့်ထားသည်ကို အတည်ပြုပါ
-3. **မော်ဒယ်မတွေ့ရှိခြင်း**: `foundry model ls` ကို run လုပ်ပြီး loaded မော်ဒယ်များကို စစ်ဆေးပါ
-4. **အလုပ်ဆောင်မှုနှေးကွေးခြင်း**: RAM အသုံးပြုမှုကို စစ်ဆေးပြီး အခြား app များကို ပိတ်ပါ
-5. **မျှော်မှန်းမရလဒ်များ**: kernel ကို ပြန်စပြီး အပေါ်မှ cell အားလုံးကို run လုပ်ပါ
+**အမှားရှာဖွေပြင်ဆင်ရန် အကြံပြုချက်များ**:
+1. **ဝန်ဆောင်မှု မလုပ်ဆောင်နေခြင်း**: စစ်ဆေးပါ `foundry server status`
+2. **Import အမှားများ**: virtual environment ကို အသက်သွင်းထားကြောင်း အတည်ပြုပါ
+3. **မော်ဒယ်ကို ရှာမတွေ့ခြင်း**: လုပ်ဆောင်ပါ `foundry model list` တင်ထားသော မော်ဒယ်များကို စာရင်းပြုစုရန်
+4. **စွမ်းဆောင်ရည် နှေးကွေးခြင်း**: RAM အသုံးပြုမှုကို စစ်ဆေးပြီး အခြားအက်ပ်များကို ပိတ်ပါ
+5. **မမျှော်လင့်ထားသော ရလဒ်များ**: kernel ကို ပြန်လည်စတင်ပြီး အပေါ်ဆုံးမှ cell အားလုံးကို လုပ်ဆောင်ပါ
 
 ---
 
 ## 🔗 ထပ်ဆောင်းအရင်းအမြစ်များ
 
-### အလုပ်ရုံဆွေးနွေးပွဲပစ္စည်းများ
+### အလုပ်ရုံဆွေးနွေးပွဲ ပစ္စည်းများ
 
-- **[အလုပ်ရုံဆွေးနွေးပွဲအဓိကလမ်းညွှန်](../Readme.md)** - အကျဉ်းချုပ်, သင်ယူရည်ရွယ်ချက်များ, အလုပ်အကိုင်ရလဒ်များ
-- **[Python နမူနာများ](../../../../Workshop/samples)** - အစည်းအဝေးတစ်ခုချင်းစီအတွက် Python script များ
-- **[အစည်းအဝေးလမ်းညွှန်များ](../../../../Workshop)** - အသေးစိတ် markdown လမ်းညွှန်များ (Session01-06)
-- **[Scripts](../../../../Workshop/scripts)** - အတည်ပြုခြင်းနှင့် စမ်းသပ်မှု utility များ
-- **[Troubleshooting](./TROUBLESHOOTING.md)** - အများဆုံးဖြစ်နိုင်သောအခက်အခဲများနှင့် ဖြေရှင်းချက်များ
-- **[Quick Start](./quickstart.md)** - အမြန်စတင်ရန်လမ်းညွှန်
+- **[အလုပ်ရုံဆွေးနွေးပွဲ အဓိကလမ်းညွှန်](../Readme.md)** - ခြုံငုံသုံးသပ်ချက်၊ သင်ယူမှုရည်မှန်းချက်များ၊ အသက်မွေးဝမ်းကျောင်းရလဒ်များ
+- **[Python နမူနာများ](../../../../Workshop/samples)** - အစီအစဉ်တစ်ခုစီအတွက် သက်ဆိုင်ရာ Python script များ
+- **[အစီအစဉ်လမ်းညွှန်များ](../../../../Workshop)** - အသေးစိတ် markdown လမ်းညွှန်များ (Session01-06)
+- **[Script များ](../../../../Workshop/scripts)** - အတည်ပြုခြင်းနှင့် စမ်းသပ်ခြင်းအတွက် အသုံးဝင်ကိရိယာများ
+- **[ပြဿနာဖြေရှင်းခြင်း](./TROUBLESHOOTING.md)** - အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ
+- **[အမြန်စတင်ရန်](./quickstart.md)** - အမြန်စတင်နိုင်ရန် လမ်းညွှန်
 
-### Documentation
+### စာရွက်စာတမ်းများ
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Microsoft မှတရားဝင် documentation
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK ကိုးကားချက်
-- **[Sentence Transformers](https://www.sbert.net/)** - Embedding မော်ဒယ်များ documentation
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG အကဲဖြတ်မှု metrics
+- **[Foundry Local စာရွက်စာတမ်းများ](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Microsoft ၏ တရားဝင်စာရွက်စာတမ်းများ
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK ကိုးကားလမ်းညွှန်
+- **[Sentence Transformers](https://www.sbert.net/)** - embedding model များ၏ စာရွက်စာတမ်းများ
+- **[RAGAS Framework](https://docs.ragas.io/)** - RAG အကဲဖြတ်မှု မက်ထရစ်များ
 
-### Community
+### အသိုင်းအဝိုင်း
 
-- **[GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)** - မေးခွန်းမေးရန်၊ project များမျှဝေရန်
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - အချိန်နှင့်တပြေးညီ community အထောက်အပံ့
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - နည်းပညာဆိုင်ရာ Q&A
+- **[GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)** - မေးခွန်းများမေးရန်၊ ပရောဂျက်များမျှဝေရန်
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - အချိန်နှင့်တစ်ပြေးညီ အသိုင်းအဝိုင်းအကူအညီ
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - နည်းပညာဆိုင်ရာ အမေးအဖြေများ
 
 ---
 
-## 🎯 သင်ယူလမ်းကြောင်းအကြံပြုချက်များ
+## 🎯 သင်ယူမှုလမ်းကြောင်း အကြံပြုချက်များ
 
-### Beginner Track (ဒီနေရာမှ စတင်ပါ)
+### အစပြုသူ လမ်းကြောင်း (ဤနေရာမှ စတင်ပါ)
 
 1. **Session 01** - Chat Bootstrap
 2. **Session 02** - RAG Pipeline
-3. **Session 03** - Benchmark Models
+3. **Session 03** - မော်ဒယ်များကို စံနှုန်းဖြင့် နှိုင်းယှဉ်စမ်းသပ်ခြင်း
 
-**အချိန်**: ~2 နာရီ | **အာရုံစိုက်မှု**: အခြေခံပုံစံများ
-
----
-
-### Intermediate Track
-
-1. Beginner Track ကို ပြီးစီးပါ
-2. **Session 02** - RAG Evaluation
-3. **Session 04** - Model Comparison
-
-**အချိန်**: ~4 နာရီ | **အာရုံစိုက်မှု**: အရည်အသွေးနှင့် အဆင့်မြှင့်တင်မှု
+**ကြာချိန်**: ~၂ နာရီ | **အာရုံစိုက်ရမည့်အရာ**: အခြေခံပုံစံများ
 
 ---
 
-### Advanced Track (အလုပ်ရုံဆွေးနွေးပွဲအပြည့်အစုံ)
+### အလယ်အလတ်အဆင့် လမ်းကြောင်း
 
-1. Intermediate Track ကို ပြီးစီးပါ
+1. အစပြုသူ လမ်းကြောင်းကို ပြီးစီးပါ
+2. **Session 02** - RAG အကဲဖြတ်ခြင်း
+3. **Session 04** - မော်ဒယ်များကို နှိုင်းယှဉ်ခြင်း
+
+**ကြာချိန်**: ~၄ နာရီ | **အာရုံစိုက်ရမည့်အရာ**: အရည်အသွေးနှင့် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
+
+---
+
+### အဆင့်မြင့် လမ်းကြောင်း (အလုပ်ရုံဆွေးနွေးပွဲ အပြည့်အစုံ)
+
+1. အလယ်အလတ်အဆင့် လမ်းကြောင်းကို ပြီးစီးပါ
 2. **Session 05** - Multi-Agent Orchestrator
 3. **Session 06** - Model Router
 4. **Session 06** - Multi-Step Pipeline
 
-**အချိန်**: ~6 နာရီ | **အာရုံစိုက်မှု**: ထုတ်လုပ်မှုပုံစံများ
+**ကြာချိန်**: ~၆ နာရီ | **အာရုံစိုက်ရမည့်အရာ**: ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် ပုံစံများ
 
 ---
 
-### Custom Project Track
+### စိတ်ကြိုက်ပရောဂျက် လမ်းကြောင်း
 
-1. Beginner Track (Session 01-03) ကို ပြီးစီးပါ
-2. သင့်ရည်ရွယ်ချက်အပေါ်မူတည်၍ အဆင့်မြင့် session တစ်ခုကို ရွေးချယ်ပါ:
-   - **RAG app တည်ဆောက်ခြင်း?** → Session 02 Evaluation
-   - **အလုပ်ဆောင်မှုကို အဆင့်မြှင့်တင်ခြင်း?** → Session 04 Comparison
-   - **ရှုပ်ထွေးသော workflow များ?** → Session 05 Orchestrator
-   - **အဆင့်မြှင့်တင်နိုင်သော ဖွဲ့စည်းပုံ?** → Session 06 Router + Pipeline
+1. အစပြုသူ လမ်းကြောင်းကို ပြီးစီးပါ (Sessions 01-03)
+2. သင့်ရည်မှန်းချက်အပေါ် မူတည်၍ အဆင့်မြင့်အစီအစဉ်တစ်ခုကို ရွေးပါ:
+   - **RAG app တည်ဆောက်ခြင်း?** → Session 02 အကဲဖြတ်ခြင်း
+   - **စွမ်းဆောင်ရည်ကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း?** → Session 04 နှိုင်းယှဉ်ခြင်း
+   - **ရှုပ်ထွေးသော လုပ်ငန်းစဉ်များ?** → Session 05 Orchestrator
+   - **အတိုင်းအတာချဲ့ထွင်နိုင်သော ဗိသုကာပုံစံ?** → Session 06 Router + Pipeline
 
-**အချိန်**: ~3 နာရီ | **အာရုံစိုက်မှု**: Project-specific ကျွမ်းကျင်မှုများ
-
----
-
-## 📊 အောင်မြင်မှုအတိုင်းအတာများ
-
-သင့်တိုးတက်မှုကို milestone များဖြင့် စစ်ဆေးပါ:
-
-- [ ] **Setup ပြီးစီး** - Foundry Local ကို run လုပ်ပြီး၊ အားလုံး dependency များကို တပ်ဆင်ပြီး
-- [ ] **ပထမဆုံး Chat** - Session 01 ကို ပြီးစီးပြီး၊ streaming chat အလုပ်လုပ်နေ
-- [ ] **RAG တည်ဆောက်ပြီး** - Session 02 ကို ပြီးစီးပြီး၊ document QA စနစ်အလုပ်လုပ်နေ
-- [ ] **မော်ဒယ်များကို Benchmark ပြုလုပ်ပြီး** - Session 03 ကို ပြီးစီးပြီး၊ performance data ရရှိ
-- [ ] **Trade-offs ကို ခွဲခြားပြီး** - Session 04 ကို ပြီးစီးပြီး၊ မော်ဒယ်ရွေးချယ်မှု criteria ရရှိ
-- [ ] **Agents ကို Orchestrate ပြုလုပ်ပြီး** - Session 05 ကို ပြီးစီးပြီး၊ multi-agent စနစ်အလုပ်လုပ်နေ
-- [ ] **Routing ကို Implement ပြုလုပ်ပြီး** - Session 06 ကို ပြီးစီးပြီး၊ ဉာဏ်ရည်မော်ဒယ်ရွေးချယ်မှုအလုပ်လုပ်နေ
-- [ ] **Custom Project** - Workshop ပုံစံများကို သင့်ရည်ရွယ်ချက်အပေါ် အကျိုးသက်ရောက်စွာ အသုံးပြု
+**ကြာချိန်**: ~၃ နာရီ | **အာရုံစိုက်ရမည့်အရာ**: ပရောဂျက်အလိုက် ကျွမ်းကျင်မှုများ
 
 ---
 
-## 🤝 အထောက်အကူပြုခြင်း
+## 📊 အောင်မြင်မှု တိုင်းတာချက်များ
 
-အခက်အခဲတစ်ခုကို တွေ့ရှိပါသို့မဟုတ် အကြံပြုချက်ရှိပါသလား? ကျွန်ုပ်တို့သည် အထောက်အကူပြုမှုများကို ကြိုဆိုပါသည်!
+ဤမှတ်တိုင်များဖြင့် သင့်တိုးတက်မှုကို ခြေရာခံပါ:
 
-- **အခက်အခဲများကို Report ပြုလုပ်ပါ**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **တိုးတက်မှုများကို အကြံပြုပါ**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **PR များကို တင်ပါ**: [Contributing Guidelines](../../AGENTS.md) ကို လိုက်နာပါ
+- [ ] **စနစ်တပ်ဆင်မှု ပြီးစီး** - Foundry Local လုပ်ဆောင်နေပြီး လိုအပ်သော dependency အားလုံး ထည့်သွင်းပြီးဖြစ်သည်
+- [ ] **ပထမဆုံး Chat** - Session 01 ပြီးစီးပြီး streaming chat အလုပ်လုပ်နေသည်
+- [ ] **RAG တည်ဆောက်ပြီး** - Session 02 ပြီးစီးပြီး စာရွက်စာတမ်း QA စနစ် အလုပ်လုပ်နေသည်
+- [ ] **မော်ဒယ်များကို စံနှုန်းဖြင့် စမ်းသပ်ပြီး** - Session 03 ပြီးစီးပြီး စွမ်းဆောင်ရည်ဒေတာ စုဆောင်းပြီးဖြစ်သည်
+- [ ] **အလဲအလှယ်ရွေးချယ်မှုများကို ခွဲခြမ်းစိတ်ဖြာပြီး** - Session 04 ပြီးစီးပြီး မော်ဒယ်ရွေးချယ်မှု စံနှုန်းများကို မှတ်တမ်းတင်ထားသည်
+- [ ] **Agent များကို ညှိနှိုင်းလုပ်ဆောင်စေပြီး** - Session 05 ပြီးစီးပြီး multi-agent စနစ် အလုပ်လုပ်နေသည်
+- [ ] **လမ်းကြောင်းသတ်မှတ်မှုကို အကောင်အထည်ဖော်ပြီး** - Session 06 ပြီးစီးပြီး ဉာဏ်ရည်ထက်မြက်သော မော်ဒယ်ရွေးချယ်မှု အလုပ်လုပ်နေသည်
+- [ ] **စိတ်ကြိုက်ပရောဂျက်** - အလုပ်ရုံဆွေးနွေးပွဲမှ ပုံစံများကို သင့်ကိုယ်ပိုင်အသုံးပြုမှုကိစ္စတွင် အသုံးချပြီး
+
+---
+
+## 🤝 ပါဝင်ကူညီခြင်း
+
+ပြဿနာတစ်ခု တွေ့ရှိပါသလား၊ သို့မဟုတ် အကြံပြုချက်ရှိပါသလား။ သင့်ပါဝင်ကူညီမှုကို ကြိုဆိုပါသည်!
+
+- **ပြဿနာများကို တင်ပြရန်**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **တိုးတက်ကောင်းမွန်စေရန် အကြံပြုရန်**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **PR များ တင်သွင်းရန်**: ကို လိုက်နာပါ [ပါဝင်ကူညီမှု လမ်းညွှန်ချက်များ](../../AGENTS.md)
 
 ---
 
 ## 📄 လိုင်စင်
 
-ဤအလုပ်ရုံဆွေးနွေးပွဲသည် [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository ၏ အစိတ်အပိုင်းတစ်ခုဖြစ်ပြီး [MIT License](../../../../LICENSE) အောက်တွင် လိုင်စင်ရရှိထားသည်။
+ဤအလုပ်ရုံဆွေးနွေးပွဲသည် [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository ၏ အစိတ်အပိုင်းဖြစ်ပြီး [MIT License](../../../../LICENSE).
 
 ---
 
-**ထုတ်လုပ်မှုအဆင့် Edge AI အက်ပလီကေးရှင်းများကို တည်ဆောက်ရန် အသင့်ဖြစ်ပါသလား?**  
-**[Session 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) → မှ စတင်ပါ**
+**ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အသုံးပြုနိုင်သော Edge AI အက်ပ်များ တည်ဆောက်ရန် အသင့်ဖြစ်ပြီလား?**  
+**ဤအရာဖြင့် စတင်ပါ [Session 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*နောက်ဆုံးအပ်ဒိတ်: 2025 ခုနှစ် အောက်တိုဘာ 8 | Workshop Version: 2.0*
+*နောက်ဆုံးပြင်ဆင်သည့်ရက်: 2025 ခုနှစ် အောက်တိုဘာ 8 ရက် | အလုပ်ရုံဆွေးနွေးပွဲ ဗားရှင်း: 2.0*
 
 ---
 
-**ဝန်ခံချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူလဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတည်သောရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

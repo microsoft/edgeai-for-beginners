@@ -1,6 +1,6 @@
-# Сесія 3 Зразок: Відкриття моделей і швидке тестування
+# Зразок заняття 3: пошук моделей і швидке тестування
 
-Мінімальний помічник для переліку моделей і запуску однієї з детальними журналами.
+Мінімальний допоміжний засіб для переліку моделей і запуску однієї з докладними журналами.
 
 ## Запуск (cmd.exe)
 ```cmd
@@ -9,9 +9,13 @@ cd Module08
 samples\03\list_and_bench.cmd
 ```
 
-## Посилання
-- Довідка Foundry Local CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Foundry Local GitHub: https://github.com/microsoft/Foundry-Local
+## Довідкові матеріали
+- Довідник Foundry Local CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Foundry Local на GitHub: https://github.com/microsoft/Foundry-Local
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

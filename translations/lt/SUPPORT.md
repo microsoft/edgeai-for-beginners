@@ -1,17 +1,21 @@
 # Palaikymas
 
-## Kaip pranešti apie problemas ir gauti pagalbą  
+## Kaip pranešti apie problemas ir gauti pagalbos  
 
-Šis projektas naudoja „GitHub Issues“ klaidoms ir funkcijų užklausoms stebėti. Prieš pateikdami naują problemą, ieškokite esamų problemų, kad išvengtumėte dubliavimo. Naujas problemas pateikite kaip naują klaidą arba funkcijos užklausą.
+Šiame projekte klaidoms ir funkcijų pasiūlymams sekti naudojama „GitHub Issues“. Prieš pateikdami naują problemą, pirmiausia ieškokite esamų 
+problemų, kad išvengtumėte dublikatų. Norėdami pranešti apie naują klaidą arba 
+pateikti funkcijos pasiūlymą, sukurkite naują problemą.
 
-Norėdami gauti pagalbos ir atsakymus į klausimus apie šio projekto naudojimą, prašome:
-- Apsilankyti [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4), kur renkasi ekspertai ir kiti kūrėjai.
+Jei reikia pagalbos arba turite klausimų apie šio projekto naudojimą:
+- Apsilankykite [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4) kanale, kuriame renkasi ekspertai ir kiti kūrėjai
 
-## Microsoft palaikymo politika  
+## „Microsoft“ palaikymo politika  
 
-Palaikymas „Model Context Protocol (MCP) for Beginners“ projektui apsiriboja aukščiau išvardytais ištekliais.
+Pagalba „Model Context Protocol“ projektui (MCP) pradedantiesiems teikiama tik naudojantis pirmiau išvardytais ištekliais.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

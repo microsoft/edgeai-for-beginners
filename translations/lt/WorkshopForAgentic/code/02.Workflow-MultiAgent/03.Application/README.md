@@ -10,22 +10,21 @@ python podcast_app.py
 
 ## Darbo eiga
 
-1. **Sveikinimas** - Programėlė pasveikina vartotoją
-2. **Temos įvedimas** - Vartotojas pateikia podcasto temą
+1. **Sveiki** - Programa pasveikina naudotoją
+2. **Temos įvedimas** - Naudotojas pateikia tinklalaidės temą
 3. **Paieškos agentas** - Ieško susijusios informacijos
-4. **Scenarijaus generavimo agentas** - Kuria podcasto scenarijų
-5. **Peržiūra** - Vartotojas peržiūri ir patvirtina/atmėto scenarijų
-6. **Išsaugojimas** - Patvirtintas scenarijus išsaugomas į `podcast.md`
+4. **Scenarijaus generavimo agentas** - Sukuria tinklalaidės scenarijų
+5. **Peržiūra** - Naudotojas peržiūri ir patvirtina/atmeta scenarijų
+6. **Išsaugoti** - Patvirtintas scenarijus išsaugomas į `podcast.txt`
 
 ## Reikalavimai
 
-- Python 3.12+
-- agent_framework
-- Visos priklausomybės iš 02.WorkflowDevUI
+- Python 3.11+ ir paketai, nurodyti `code/Installations/requirements.txt`
+- „Ollama“ modelis ir aplinkos konfigūracija, aprašyti praktinio seminaro README faile
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Atsakomybės apribojimas**:
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas gimtąja kalba turi būti laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojamas profesionalus žmogaus vertimas. Mes neatsakome už bet kokius nesusipratimus ar neteisingas interpretacijas, kylančias dėl šio vertimo naudojimo.
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

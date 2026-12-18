@@ -1,47 +1,47 @@
 # AGENTS.md
 
-> **Kūrėjų vadovas pradedantiesiems EdgeAI**
+> **„EdgeAI for Beginners“ kūrėjų vadovas**
 > 
-> Šis dokumentas pateikia išsamią informaciją kūrėjams, AI agentams ir prisidedantiems prie šio saugyklos. Jame aptariama sąranka, kūrimo darbo eiga, testavimas ir geriausios praktikos.
+> Šiame dokumente pateikiama išsami informacija kūrėjams, DI agentams ir prie šios saugyklos prisidedantiems asmenims. Jame aptariamas parengimas, kūrimo darbo eiga, testavimas ir geriausia praktika.
 > 
-> **Paskutinį kartą atnaujinta**: 2025 m. spalio 30 d. | **Dokumento versija**: 3.0
+> **Paskutinį kartą atnaujinta**: 2026 m. gruodžio 12 d. | **Dokumento versija**: 3.1
 
 ## Turinys
 
-- [Projekto apžvalga](../..)
-- [Saugyklos struktūra](../..)
-- [Reikalavimai](../..)
-- [Sąrankos komandos](../..)
-- [Kūrimo darbo eiga](../..)
-- [Testavimo instrukcijos](../..)
-- [Kodo stiliaus gairės](../..)
-- [Pull Request gairės](../..)
-- [Vertimo sistema](../..)
-- [Foundry Local integracija](../..)
-- [Kūrimas ir diegimas](../..)
-- [Dažnos problemos ir trikčių šalinimas](../..)
-- [Papildomi ištekliai](../..)
-- [Pastabos, susijusios su projektu](../..)
-- [Pagalbos gavimas](../..)
+- [Projekto apžvalga](#project-overview)
+- [Saugyklos struktūra](#repository-structure)
+- [Būtinosios sąlygos](#prerequisites)
+- [Parengimo komandos](#setup-commands)
+- [Kūrimo darbo eiga](#development-workflow)
+- [Testavimo instrukcijos](#testing-instructions)
+- [Kodo stiliaus gairės](#code-style-guidelines)
+- [Pull Request gairės](#pull-request-guidelines)
+- [Vertimo sistema](#translation-system)
+- [Foundry Local integravimas](#foundry-local-integration)
+- [Kūrimas ir diegimas](#build-and-deployment)
+- [Dažniausios problemos ir jų sprendimas](#common-issues-and-troubleshooting)
+- [Papildomi ištekliai](#additional-resources)
+- [Konkretaus projekto pastabos](#project-specific-notes)
+- [Kur kreiptis pagalbos](#getting-help)
 
 ## Projekto apžvalga
 
-EdgeAI pradedantiesiems yra išsamus edukacinis saugykla, mokanti Edge AI kūrimo su mažais kalbos modeliais (SLM). Kursas apima EdgeAI pagrindus, modelių diegimą, optimizavimo technikas ir paruoštus gamybai įgyvendinimus naudojant Microsoft Foundry Local ir įvairias AI sistemas.
+„EdgeAI for Beginners“ – išsami mokomoji saugykla, kurioje mokoma kurti „Edge AI“ sprendimus naudojant mažus kalbos modelius (SLM). Kurse aptariami „EdgeAI“ pagrindai, modelių diegimas, optimizavimo metodai ir paruošti naudoti sprendimai, kuriuose naudojamas „Microsoft Foundry Local“ ir įvairios DI sistemos.
 
 **Pagrindinės technologijos:**
-- Python 3.8+ (pagrindinė kalba AI/ML pavyzdžiams)
-- .NET C# (AI/ML pavyzdžiai)
+- Python 3.8+ bendriesiems pavyzdžiams; Python 3.11+ Foundry Local SDK pavyzdžiams
+- .NET C# (DI/ML pavyzdžiai)
 - JavaScript/Node.js su Electron (darbalaukio programoms)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI sistemos: LangChain, Semantic Kernel, Chainlit
+- DI sistemos: LangChain, Semantic Kernel, Chainlit
 - Modelių optimizavimas: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Saugyklos tipas:** Edukacinio turinio saugykla su 8 moduliais ir 10 išsamių pavyzdinių programų
+**Saugyklos tipas:** Mokomojo turinio saugykla su 8 moduliais ir 10 išsamių pavyzdinių programų
 
-**Architektūra:** Daugiamodulinis mokymosi kelias su praktiniais pavyzdžiais, demonstruojančiais Edge AI diegimo modelius
+**Architektūra:** Kelių modulių mokymosi kelias su praktiniais pavyzdžiais, demonstruojančiais „Edge AI“ diegimo šablonus
 
 ## Saugyklos struktūra
 
@@ -66,38 +66,38 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## Reikalavimai
+## Būtinosios sąlygos
 
-### Reikalingi įrankiai
+### Būtini įrankiai
 
-- **Python 3.8+** - AI/ML pavyzdžiams ir užrašų knygelėms
-- **Node.js 16+** - Electron pavyzdinei programai
-- **Git** - Versijų valdymui
-- **Microsoft Foundry Local** - AI modelių paleidimui vietoje
+- **Python 3.11+** – Foundry Local SDK 2.5.0 pavyzdžiams; kiti pavyzdžiai gali turėti savų reikalavimų
+- **Node.js 16+** – Electron pavyzdinei programai
+- **Git** – Versijų kontrolei
+- **Microsoft Foundry Local** – DI modeliams paleisti vietoje
 
 ### Rekomenduojami įrankiai
 
-- **Visual Studio Code** - Su Python, Jupyter ir Pylance plėtiniais
-- **Windows Terminal** - Geresnei komandų eilutės patirčiai (Windows vartotojams)
-- **Docker** - Konteinerizuotam kūrimui (neprivaloma)
+- **Visual Studio Code** – Su Python, Jupyter ir Pylance plėtiniais
+- **Windows Terminal** – Patogesniam darbui komandinėje eilutėje (Windows naudotojams)
+- **Docker** – Kūrimo aplinkai konteineriuose (pasirinktinai)
 
 ### Sistemos reikalavimai
 
-- **RAM**: Minimali 8GB, rekomenduojama 16GB+ daugiamodelinėms situacijoms
-- **Saugykla**: 10GB+ laisvos vietos modeliams ir priklausomybėms
-- **OS**: Windows 10/11, macOS 11+, arba Linux (Ubuntu 20.04+)
-- **Aparatūra**: CPU su AVX2 palaikymu; GPU (CUDA, Qualcomm NPU) neprivaloma, bet rekomenduojama
+- **RAM**: Mažiausiai 8 GB, kelių modelių scenarijams rekomenduojama 16 GB ar daugiau
+- **Saugykla**: 10 GB ar daugiau laisvos vietos modeliams ir priklausomybėms
+- **OS**: Windows 10/11, macOS 11+ arba Linux (Ubuntu 20.04+)
+- **Aparatinė įranga**: CPU su AVX2 palaikymu; GPU (CUDA, Qualcomm NPU) pasirenkama, bet rekomenduojama
 
-### Žinių reikalavimai
+### Reikalingos žinios
 
 - Pagrindinės Python programavimo žinios
-- Susipažinimas su komandų eilutėmis
-- AI/ML koncepcijų supratimas (pavyzdžių kūrimui)
-- Git darbo eigos ir pull request procesų supratimas
+- Darbas su komandinės eilutės sąsajomis
+- DI/ML sąvokų supratimas (pavyzdžiams kurti)
+- Darbo su Git eiga ir pull request procesai
 
-## Sąrankos komandos
+## Parengimo komandos
 
-### Saugyklos sąranka
+### Saugyklos parengimas
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python pavyzdžių sąranka (8 modulis ir dirbtuvių pavyzdžiai)
+### Python pavyzdžių parengimas (Module08 ir Workshop pavyzdžiai)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js pavyzdžių sąranka (8 pavyzdys - Windows pokalbių programa)
+### Node.js pavyzdžių parengimas (08 pavyzdys – Windows pokalbių programa)
 
 ```bash
 cd Module08/samples/08
@@ -145,55 +145,70 @@ npm run build
 npm run dist
 ```
 
-### Foundry Local sąranka
+### Foundry Local parengimas
 
-Foundry Local reikalingas pavyzdžiams paleisti. Atsisiųskite ir įdiekite iš oficialios saugyklos:
+Pavyzdžiams paleisti būtina turėti Foundry Local. Atsisiųskite ir įdiekite jį iš oficialios saugyklos:
 
 **Diegimas:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
 - **Rankiniu būdu**: Atsisiųskite iš [leidimų puslapio](https://github.com/microsoft/Foundry-Local/releases)
 
-**Greitas startas:**
+**Greita pradžia:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Pastaba**: Foundry Local automatiškai parenka geriausią modelio variantą jūsų aparatūrai (CUDA GPU, Qualcomm NPU arba CPU).
+**Pastaba**: Foundry Local automatiškai parenka geriausiai jūsų aparatinei įrangai tinkantį modelio variantą (CUDA GPU, Qualcomm NPU arba CPU).
+
+### GA būsena ir API gairės
+
+- „Microsoft“ paskelbė, kad Foundry Local tapo visuotinai prieinamas, tačiau nereikėtų manyti, kad kiekvieno SDK ar įrankio gyvavimo ciklas toks pat. 2026-12-13 duomenimis, naujausias Python paketas `foundry-local-sdk` 2.5.0, PyPI klasifikuojamas kaip „Alpha“; ankstesnis 1.2.4 paketas taip pat klasifikuojamas kaip „Alpha“. Šiuose pavyzdžiuose naudokite prisegtą 2.5.0 paketą, tačiau Python API laikykite „Alpha“, kol oficialiuose paketo metaduomenyse nebus nurodyta GA laida.
+- Foundry Local CLI „Microsoft Learn“ nurodyta kaip „Preview“. Naujausias CLI leidimas yra `cli-preview-0.14.0`; CLI instrukcijas apibūdinkite kaip „Preview“, o ne GA.
+- Kurso Azure debesijos pavyzdžiuose naudojama visuotinai prieinama „Microsoft Foundry Models v1“ su OpenAI suderinama API. Nustatykite bazinį URL į `<resource-endpoint>/openai/v1/`; nepridėkite datos `api-version` parametro. Šiuo metu kurse nenaudojamas `azure-ai-projects`, todėl nepridėkite jo kaip nenaudojamos priklausomybės.
+- Kurso aplinkose naudojamas minimalus Python OpenAI klientas yra `3.68.0`. Šį minimalios versijos reikalavimą suderinkite visuose requirements failuose ir bloknotų diegimo langeliuose.
+
+Oficialūs būsenos šaltiniai:
+
+- [Foundry Local GA pranešimas](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK PyPI svetainėje](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI nuoroda](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API gyvavimo ciklas](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK PyPI svetainėje](https://pypi.org/project/openai/)
 
 ## Kūrimo darbo eiga
 
 ### Turinio kūrimas
 
-Ši saugykla daugiausia sudaryta iš **Markdown edukacinio turinio**. Atliekant pakeitimus:
+Šioje saugykloje daugiausia pateikiamas **mokomasis Markdown turinys**. Atlikdami pakeitimus:
 
 1. Redaguokite `.md` failus atitinkamuose modulių kataloguose
-2. Laikykitės esamų formatavimo šablonų
-3. Užtikrinkite, kad kodo pavyzdžiai būtų tikslūs ir patikrinti
-4. Atnaujinkite atitinkamą išverstą turinį, jei reikia (arba leiskite automatizacijai tai atlikti)
+2. Laikykitės esamo formatavimo šablonų
+3. Įsitikinkite, kad kodo pavyzdžiai tikslūs ir patikrinti
+4. Jei reikia, atnaujinkite atitinkamą išverstą turinį (arba leiskite tai atlikti automatizavimui)
 
 ### Pavyzdinių programų kūrimas
 
-8 modulio Python pavyzdžiams (pavyzdžiai 01-07, 09-10):
+Module08 Python pavyzdžiams (01–07 ir 09–10 pavyzdžiai):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Dirbtuvių Python pavyzdžiams:
+Workshop Python pavyzdžiams:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electron pavyzdžiui (8 pavyzdys):
+Electron pavyzdžiui (08 pavyzdys):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
@@ -201,7 +216,7 @@ npm run dev  # Development with hot reload
 
 ### Pavyzdinių programų testavimas
 
-Python pavyzdžiai neturi automatizuotų testų, bet gali būti patikrinti paleidžiant juos:
+Python pavyzdžiai neturi automatinių testų, tačiau juos galima patikrinti paleidus:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron pavyzdys turi testavimo infrastruktūrą:
+Electron pavyzdyje yra testavimo infrastruktūra:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -221,19 +236,19 @@ npm run lint       # Check code style
 
 ## Testavimo instrukcijos
 
-### Turinio patikrinimas
+### Turinio tikrinimas
 
-Saugykla naudoja automatizuotus vertimo darbo eigas. Rankinis testavimas vertimams nereikalingas.
+Saugykloje naudojamos automatinės vertimo darbo eigos. Vertimų rankiniu būdu testuoti nereikia.
 
-**Rankinis turinio pakeitimų patikrinimas:**
-1. Peržiūrėkite Markdown failų atvaizdavimą
-2. Patikrinkite, ar visi nuorodos nukreipia į galiojančius taikinius
-3. Išbandykite dokumentacijoje pateiktus kodo fragmentus
-4. Įsitikinkite, kad vaizdai tinkamai įkeliami
+**Rankinis turinio pakeitimų tikrinimas:**
+1. Peržiūrėkite Markdown atvaizdavimą, peržiūros lange atverdami `.md` failus
+2. Patikrinkite, ar visos nuorodos veda į galiojančius adresus
+3. Išbandykite dokumentacijoje esančius kodo fragmentus
+4. Patikrinkite, ar vaizdai tinkamai įkeliami
 
 ### Pavyzdinių programų testavimas
 
-**8 modulis/pavyzdžiai/08 (Electron programa) turi išsamų testavimą:**
+**Module08/pavyzdžiai/08 (Electron programa) yra išsamiai ištestuota:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python pavyzdžiai turėtų būti testuojami rankiniu būdu:**
+**Python pavyzdžius reikia išbandyti rankiniu būdu:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -274,19 +289,19 @@ python test_samples.py      # Run smoke tests
 
 ### Markdown turinys
 
-- Naudokite nuoseklią antraščių hierarchiją (# pavadinimui, ## pagrindinėms dalims, ### poskyriams)
-- Įtraukite kodo blokus su kalbos specifikatoriais: ```python, ```bash, ```javascript
-- Laikykitės esamo formatavimo lentelėms, sąrašams ir akcentams
-- Išlaikykite skaitomumą (siekiama ~80-100 simbolių eilutėje, bet ne griežtai)
-- Naudokite santykines nuorodas vidiniams šaltiniams
+- Naudokite nuoseklią antraščių hierarchiją (# pavadinimui ## pagrindinėms sekcijoms ### poskyrėms)
+- Kodo blokuose nurodykite kalbą: ```python, ```bash, ```javascript
+- Lentelių, sąrašų ir paryškinimo formatavimą derinkite prie esamo
+- Pasirūpinkite, kad eilutes būtų lengva skaityti (siekite ~80–100 simbolių, bet tai nėra griežtas reikalavimas)
+- Vidinėms nuorodoms naudokite santykinius kelius
 
 ### Python kodo stilius
 
 - Laikykitės PEP 8 konvencijų
-- Naudokite tipų užuominas, kur tai tinkama
-- Įtraukite funkcijų ir klasių aprašymus
+- Kur tinka, naudokite tipų anotacijas
+- Funkcijoms ir klasėms pridėkite dokumentacijos eilutes
 - Naudokite prasmingus kintamųjų pavadinimus
-- Laikykitės koncentruotų ir glaustų funkcijų
+- Rašykite konkrečias ir glaustas funkcijas
 
 ### JavaScript/Node.js kodo stilius
 
@@ -299,32 +314,32 @@ npm run format      # Format with Prettier
 ```
 
 **Pagrindinės konvencijos:**
-- ESLint konfigūracija pateikta 8 pavyzdyje
-- Prettier kodo formatavimui
-- Naudokite modernią ES6+ sintaksę
+- 08 pavyzdyje pateikta ESLint konfigūracija
+- Kodo formatavimui naudokite Prettier
+- Naudokite šiuolaikinę ES6+ sintaksę
 - Laikykitės esamų kodų bazės šablonų
 
 ## Pull Request gairės
 
-### Prisidėjimo darbo eiga
+### Prisidėjimo prie projekto eiga
 
-1. **Fork saugyklą** ir sukurkite naują šaką iš `main`
-2. **Atlikite pakeitimus**, laikydamiesi kodo stiliaus gairių
-3. **Išbandykite kruopščiai**, naudodamiesi aukščiau pateiktomis testavimo instrukcijomis
-4. **Įsipareigokite su aiškiais pranešimais**, laikydamiesi įprastų įsipareigojimų formato
-5. **Įkelkite į savo fork** ir sukurkite pull request
-6. **Atsakykite į palaikytojų atsiliepimus** per peržiūrą
+1. **Sukurkite saugyklos šakutę** ir iš jos sukurkite naują šaką `main`
+2. **Atlikite pakeitimus** laikydamiesi kodo stiliaus gairių
+3. **Kruopščiai išbandykite** vadovaudamiesi pirmiau pateiktomis testavimo instrukcijomis
+4. **Atlikite įskaitomais pranešimais pažymėtus įrašus** laikydamiesi „Conventional Commits“ formato
+5. **Nusiųskite pakeitimus į savo šakutę** ir sukurkite pull request
+6. **Atsakykite į pastabas** kurias peržiūros metu pateikia prižiūrėtojai
 
 ### Šakų pavadinimų konvencija
 
-- `feature/<modulis>-<aprašymas>` - Naujiems funkcionalumams ar turiniui
-- `fix/<modulis>-<aprašymas>` - Klaidų taisymui
-- `docs/<aprašymas>` - Dokumentacijos patobulinimams
-- `refactor/<aprašymas>` - Kodo pertvarkymui
+- `feature/<module>-<description>` – Naujoms funkcijoms ar turiniui
+- `fix/<module>-<description>` – Klaidų taisymams
+- `docs/<description>` – Dokumentacijos patobulinimams
+- `refactor/<description>` – Kodo pertvarkymui
 
-### Įsipareigojimų pranešimų formatas
+### Įrašo pranešimo formatas
 
-Laikykitės [Conventional Commits](https://www.conventionalcommits.org/):
+Laikykitės [„Conventional Commits“](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -352,47 +367,47 @@ arba
 
 ### Elgesio kodeksas
 
-Visi prisidedantys privalo laikytis [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Prašome peržiūrėti [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) prieš prisidedant.
+Visi prisidedantys asmenys privalo laikytis [„Microsoft“ atvirojo kodo elgesio kodekso](https://opensource.microsoft.com/codeofconduct/). Prieš prisidėdami peržiūrėkite [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) .
 
-### Prieš pateikimą
+### Prieš pateikdami
 
 **Turinio pakeitimams:**
-- Peržiūrėkite visus modifikuotus Markdown failus
+- Peržiūrėkite visus pakeistus Markdown failus
 - Patikrinkite, ar nuorodos ir vaizdai veikia
 - Patikrinkite, ar nėra rašybos ir gramatikos klaidų
 
-**Pavyzdinio kodo pakeitimams (8 modulis/pavyzdžiai/08):**
+**Pavyzdinio kodo pakeitimams (Module08/pavyzdžiai/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **Python pavyzdžių pakeitimams:**
-- Patikrinkite, ar pavyzdys sėkmingai veikia
-- Patikrinkite klaidų tvarkymą
+- Patikrinkite, ar pavyzdys sėkmingai paleidžiamas
+- Patikrinkite, ar tinkamai veikia klaidų apdorojimas
 - Patikrinkite suderinamumą su Foundry Local
 
 ### Peržiūros procesas
 
-- Edukacinio turinio pakeitimai peržiūrimi dėl tikslumo ir aiškumo
-- Kodo pavyzdžiai testuojami dėl funkcionalumo
-- Vertimo atnaujinimai automatiškai tvarkomi GitHub Actions
+- Mokomojo turinio pakeitimai peržiūrimi siekiant patikrinti jų tikslumą ir aiškumą
+- Tikrinama, ar kodo pavyzdžiai veikia
+- Vertimų naujinimus automatiškai tvarko GitHub Actions
 
 ## Vertimo sistema
 
-**SVARBU:** Ši saugykla naudoja automatizuotą vertimą per GitHub Actions.
+**SVARBU:** Šioje saugykloje vertimas automatizuotas naudojant GitHub Actions.
 
-- Vertimai yra `/translations/` kataloge (50+ kalbų)
-- Automatizuota per `co-op-translator.yml` darbo eigą
-- **NEKEISKITE vertimo failų rankiniu būdu** - jie bus perrašyti
-- Redaguokite tik anglų kalbos šaltinio failus šakniniame ir modulių kataloguose
-- Vertimai automatiškai generuojami po įkėlimo į `main` šaką
+- Vertimai pateikiami kataloge `/translations/` katalogas (daugiau nei 50 kalbų)
+- Automatizuoja `co-op-translator.yml` darbo eiga
+- **NEGALIMA rankiniu būdu redaguoti vertimo failų** – jie bus perrašyti
+- Redaguokite tik angliškus šaltinio failus šakniniame kataloge ir modulių kataloguose
+- Vertimai automatiškai sugeneruojami išsiunčiant pakeitimus į `main` šaką
 
-## Foundry Local integracija
+## Foundry Local integravimas
 
-Dauguma 8 modulio pavyzdžių reikalauja, kad Microsoft Foundry Local būtų paleistas.
+Daugumai Module08 pavyzdžių reikia veikiančio Microsoft Foundry Local.
 
-### Diegimas ir sąranka
+### Diegimas ir parengimas
 
 **Įdiekite Foundry Local:**
 ```bash
@@ -406,91 +421,95 @@ brew install foundrylocal
 
 **Įdiekite Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Foundry Local paleidimas
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK naudojimas (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local patikrinimas
+### Foundry Local tikrinimas
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Aplinkos kintamieji pavyzdžiams
+### Pavyzdžių aplinkos kintamieji
 
-Dauguma pavyzdžių naudoja šiuos aplinkos kintamuosius:
+Daugumoje pavyzdžių naudojami šie aplinkos kintamieji:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Pastaba**: Naudojant `FoundryLocalManager`, SDK automatiškai tvarko paslaugų aptikimą ir modelių įkrovimą. Modelių pseudonimai (pvz., `phi-3.5-mini`) užtikrina, kad geriausias variantas būtų parinktas jūsų aparatūrai.
+**Pastaba**: Foundry Local SDK 2.5.0 pagal numatytuosius nustatymus išvadas vykdo tame pačiame procese. Pavyzdžiuose, kuriuose naudojamas su OpenAI suderinamas HTTP, reikia aiškiai paleisti pasirenkamą žiniatinklio paslaugą ir naudoti jos nurodytą URL. Katalogo pseudonimai ir galimi variantai priklauso nuo aparatinės įrangos ir laikui bėgant gali keistis. Python paketas klasifikuojamas kaip „Alpha“, o CLI – kaip „Preview“.
 
 ## Kūrimas ir diegimas
 
 ### Turinio diegimas
 
-Ši saugykla yra daugiausia dokumentacija - turinio kūrimo procesas nereikalingas.
+Šioje saugykloje daugiausia pateikiama dokumentacija, todėl turinio kūrimo procesas nereikalingas.
 
 ### Pavyzdinių programų kūrimas
 
-**Electron programa (8 modulis/pavyzdžiai/08):**
+**Electron programa (Module08/pavyzdžiai/08):**
 ```bash
 cd Module08/samples/08
 
@@ -508,38 +527,38 @@ npm run pack
 ```
 
 **Python pavyzdžiai:**
-Kūrimo procesas nereikalingas - pavyzdžiai paleidžiami tiesiogiai su Python interpreteriu.
+Kūrimo procesas nereikalingas – pavyzdžiai tiesiogiai paleidžiami Python interpretatoriumi.
 
-## Dažnos problemos ir trikčių šalinimas
+## Dažniausios problemos ir jų sprendimas
 
-> **Patarimas**: Patikrinkite [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) dėl žinomų problemų ir sprendimų.
+> **Patarimas**: Peržiūrėkite [GitHub problemas](https://github.com/microsoft/edgeai-for-beginners/issues) ir sužinokite apie žinomas problemas bei jų sprendimus.
 
-### Kritinės problemos (blokuojančios)
+### Kritinės problemos (Blokuojanti)
 
-#### Foundry Local neveikia
-**Problema:** Pavyzdžiai nepavyksta sujungti dėl ryšio klaidų
+#### Neveikia Foundry Local
+**Problema:** Pavyzdžiai nepaleidžiami dėl ryšio klaidų
 
 **Sprendimas:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Dažnos problemos (vidutinės)
+### Dažnos problemos (Vidutinio svarbumo)
 
-#### Python virtualios aplinkos problemos
+#### Python virtualiosios aplinkos problemos
 **Problema:** Modulių importavimo klaidos
 
 **Sprendimas:**
@@ -555,7 +574,7 @@ pip install -r requirements.txt
 ```
 
 #### Electron kūrimo problemos
-**Problema:** npm install arba kūrimo klaidos
+**Problema:** npm install arba kūrimo nesėkmės
 
 **Sprendimas:**
 ```bash
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Darbo eigos problemos (nedidelės)
+### Darbo eigos problemos (Nedidelė)
 
 #### Vertimo darbo eigos konfliktai
 **Problema:** Vertimo PR konfliktuoja su jūsų pakeitimais
 
 **Sprendimas:**
-- Redaguokite tik anglų kalbos šaltinio failus
-- Leiskite automatizuotai vertimo darbo eigai tvarkyti vertimus
-- Jei kyla konfliktų, sujunkite `main` į savo šaką po vertimų sujungimo
+- Redaguokite tik angliškus šaltinio failus
+- Leiskite automatinio vertimo darbo eigai tvarkyti vertimus
+- Jei kyla konfliktų, po vertimų sujungimo įtraukite `main` į savo šaką
 
-#### Modelio atsisiuntimo klaidos
+#### Nepavyksta atsisiųsti modelių
 **Problema:** Foundry Local nepavyksta atsisiųsti modelių
 
 **Sprendimas:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -593,99 +612,109 @@ foundry model run <model-alias>
 ## Papildomi ištekliai
 
 ### Mokymosi keliai
-- **Pradedančiųjų kelias:** Moduliai 01-02 (7-9 valandos)
-- **Vidutinis kelias:** Moduliai 03-04 (9-11 valandos)
-- **Pažengusiųjų kelias:** Moduliai 05-07 (12-15 valandos)
-- **Ekspertų kelias:** Modulis 08 (8-10 valandos)
-- **Praktinės dirbtuvės:** Dirbtuvių medžiaga (6-8 valandos)
+- **Pradedančiųjų kelias:** 01–02 moduliai (7–9 valandos)
+- **Pažengusiųjų kelias:** 03–04 moduliai (9–11 valandų)
+- **Aukštesnio lygio kelias:** 05–07 moduliai (12–15 valandų)
+- **Ekspertų kelias:** 08 modulis (8–10 valandų)
+- **Praktinės dirbtuvės:** Workshop medžiaga (6–8 valandos)
 
 ### Pagrindinis modulių turinys
-- **Modulis01:** EdgeAI pagrindai ir realaus pasaulio atvejų analizės
-- **Modulis02:** Mažų kalbos modelių (SLM) šeimos ir architektūros
-- **Modulis03:** Vietinio ir debesų diegimo strategijos
-- **Modulis04:** Modelių optimizavimas su įvairiomis sistemomis (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Modulis05:** SLMOps - gamybos operacijos
-- **Modulis06:** AI agentai ir funkcijų kvietimas
-- **Modulis07:** Platformai specifiniai įgyvendinimai
-- **Modulis08:** Foundry Local įrankių rinkinys su 10 išsamių pavyzdžių
+- **Module01:** „EdgeAI“ pagrindai ir realių atvejų analizė
+- **Module02:** Mažų kalbos modelių (SLM) šeimos ir architektūros
+- **Module03:** Vietinio ir debesijos diegimo strategijos
+- **Module04:** Modelių optimizavimas naudojant kelias sistemas (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps – produkcinės operacijos
+- **Module06:** DI agentai ir funkcijų iškvietimas
+- **Module07:** Platformoms skirtos realizacijos
+- **Module08:** Foundry Local įrankių rinkinys su 10 išsamių pavyzdžių
 
 ### Išorinės priklausomybės
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Vietinis AI modelių paleidimo įrankis su OpenAI suderinama API
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) – vietinė DI modelių vykdymo aplinka su OpenAI suderinama API
   - [Dokumentacija](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimizavimo sistema
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - Modelių optimizavimo įrankių rinkinys
-- [OpenVINO](https://docs.openvino.ai/) - Intel optimizavimo įrankių rinkinys
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) – optimizavimo sistema
+- [Microsoft Olive](https://microsoft.github.io/Olive/) – modelių optimizavimo įrankių rinkinys
+- [OpenVINO](https://docs.openvino.ai/) – „Intel“ optimizavimo įrankių rinkinys
 
-## Pastabos, susijusios su projektu
+## Su projektu susijusios pastabos
 
-### 8 modulio pavyzdinės programos
+### Module08 pavyzdinės programos
 
-Saugykla apima 10 išsamių pavyzdinių programų:
+Saugykloje yra 10 išsamių pavyzdinių programų:
 
-1. **01-REST pokalbių greitas startas
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel integracija
+1. **01-REST Chat Quickstart** – pagrindinė integracija su OpenAI SDK
+2. **02-OpenAI SDK Integration** – išplėstinės SDK funkcijos
+3. **03-Model Discovery & Benchmarking** – modelių palyginimo įrankiai
+4. **04-Chainlit RAG Application** – papildytas generavimas pagal paieškos rezultatus
+5. **05-Multi-Agent Orchestration** – pagrindinis agentų koordinavimas
+6. **06-Models-as-Tools Router** – išmanusis modelių parinkimas
+7. **07-Direct API Client** – žemo lygio API integracija
+8. **08-Windows 11 Chat App** – savoji „Electron“ darbalaukio programa
+9. **09-Advanced Multi-Agent System** – sudėtingas agentų orkestravimas
+10. **10-Foundry Tools Framework** – LangChain/Semantic Kernel integracija
 
-### Seminaro pavyzdinės programos
+### Praktinių užsiėmimų pavyzdinės programos
 
-Seminaras apima 6 progresyvius užsiėmimus su praktiniais įgyvendinimais:
+Praktinių užsiėmimų programą sudaro 6 nuoseklūs užsiėmimai su praktinėmis realizacijomis:
 
-1. **Užsiėmimas 01** - Pokalbių paleidimas su Foundry Local integracija
-2. **Užsiėmimas 02** - RAG procesas ir vertinimas naudojant RAGAS
-3. **Užsiėmimas 03** - Atvirojo kodo modelių palyginimas
-4. **Užsiėmimas 04** - Modelių palyginimas ir pasirinkimas
-5. **Užsiėmimas 05** - Daugiaveiksnių sistemų orkestracija
-6. **Užsiėmimas 06** - Modelių maršrutizavimas ir procesų valdymas
+1. **01 užsiėmimas** – pokalbio aplinkos parengimas integruojant Foundry Local
+2. **02 užsiėmimas** – RAG konvejeris ir vertinimas naudojant RAGAS
+3. **03 užsiėmimas** – atvirojo kodo modelių lyginamoji analizė
+4. **04 užsiėmimas** – modelių palyginimas ir pasirinkimas
+5. **05 užsiėmimas** – kelių agentų orkestravimo sistemos
+6. **06 užsiėmimas** – modelių parinkimas ir konvejerių valdymas
 
-Kiekvienas pavyzdys demonstruoja skirtingus Edge AI kūrimo aspektus naudojant Foundry Local.
+Kiekvienas pavyzdys parodo skirtingus kraštinio DI kūrimo aspektus naudojant Foundry Local.
 
 ### Našumo aspektai
 
-- SLM optimizuoti Edge diegimui (2-16GB RAM)
-- Vietinis įžvalgų generavimas užtikrina 50-500ms atsako laiką
-- Kvantavimo technikos sumažina dydį 75%, išlaikant 85% našumo
-- Pokalbių realiuoju laiku galimybės su vietiniais modeliais
+- Mažieji kalbos modeliai (SLM) optimizuoti diegti kraštiniuose įrenginiuose (2–16 GB RAM)
+- Vietinė išvada pateikia atsakymus per 50–500 ms
+- Kvantavimo metodai leidžia sumažinti dydį 75 %, išlaikant 85 % našumo
+- Vietiniai modeliai leidžia vykdyti pokalbius realiuoju laiku
 
 ### Saugumas ir privatumas
 
-- Visa apdorojimo veikla vykdoma vietoje - duomenys nėra siunčiami į debesį
-- Tinka privatumui jautrioms programoms (sveikatos apsauga, finansai)
+- Visas apdorojimas vyksta vietoje – duomenys į debesiją nesiunčiami
+- Tinka privatumo požiūriu jautrioms programoms (sveikatos priežiūra, finansai)
 - Atitinka duomenų suvereniteto reikalavimus
-- Foundry Local veikia visiškai vietinėje techninėje įrangoje
+- Foundry Local veikia tik vietinėje aparatinėje įrangoje
 
-## Pagalbos gavimas
+## Kur gauti pagalbos
 
 ### Dokumentacija
 
-- **Pagrindinis README**: [README.md](README.md) - Saugyklos apžvalga ir mokymosi keliai
-- **Mokymosi vadovas**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Mokymosi ištekliai ir laiko planas
-- **Pagalba**: [SUPPORT.md](SUPPORT.md) - Kaip gauti pagalbą
-- **Saugumas**: [SECURITY.md](SECURITY.md) - Kaip pranešti apie saugumo problemas
+- **Pagrindinis README**: [README.md](README.md) – saugyklos apžvalga ir mokymosi keliai
+- **Mokymosi vadovas**: [STUDY_GUIDE.md](STUDY_GUIDE.md) – mokymosi ištekliai ir tvarkaraštis
+- **Pagalba**: [SUPPORT.md](SUPPORT.md) – kaip gauti pagalbos
+- **Saugumas**: [SECURITY.md](SECURITY.md) – pranešimas apie saugumo problemas
 
-### Bendruomenės palaikymas
+### Bendruomenės pagalba
 
-- **GitHub klausimai**: [Pranešti apie klaidas arba prašyti funkcijų](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub diskusijos**: [Užduoti klausimus ir dalintis idėjomis](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local klausimai**: [Techninės problemos su Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub problemos**: [Praneškite apie klaidas arba paprašykite naujų funkcijų](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub diskusijos**: [Užduokite klausimų ir dalykitės idėjomis](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local problemos**: [Techninės Foundry Local problemos](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Kontaktai
 
 - **Prižiūrėtojai**: Žr. [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Saugumo problemos**: Vadovaukitės atsakingo atskleidimo gairėmis [SECURITY.md](SECURITY.md)
-- **Microsoft palaikymas**: Dėl įmonių palaikymo kreipkitės į Microsoft klientų aptarnavimą
+- **Saugumo problemos**: Laikykitės atsakingo atskleidimo principų, nurodytų faile [SECURITY.md](SECURITY.md)
+- **„Microsoft“ palaikymas**: Dėl įmonėms skirtos pagalbos kreipkitės į „Microsoft“ klientų aptarnavimo tarnybą
 
 ### Papildomi ištekliai
 
-- **Microsoft Learn**: [AI ir mašininio mokymosi mokymosi keliai](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Microsoft Learn**: [DI ir mašininio mokymosi mokymosi keliai](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **Foundry Local dokumentacija**: [Oficiali dokumentacija](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Bendruomenės pavyzdžiai**: Peržiūrėkite [GitHub diskusijas](https://github.com/microsoft/edgeai-for-beginners/discussions) dėl bendruomenės indėlių
+- **Bendruomenės pavyzdžiai**: Žr. [GitHub diskusijas](https://github.com/microsoft/edgeai-for-beginners/discussions) – bendruomenės indėlio pavyzdžius
 
 ---
 
-**Tai yra edukacinė saugykla, skirta mokyti Edge AI kūrimo. Pagrindinis indėlio modelis yra edukacinio turinio tobulinimas ir pavyzdinių programų, demonstruojančių Edge AI koncepcijas, pridėjimas/pagerinimas.**
+**Tai mokomoji saugykla, skirta mokyti kurti kraštinio DI sprendimus. Pagrindinis indėlio būdas – tobulinti mokomąjį turinį ir papildyti/tobulinti pavyzdines programas, kuriose demonstruojamos kraštinio DI koncepcijos.**
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

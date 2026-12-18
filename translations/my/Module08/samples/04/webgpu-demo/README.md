@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime သရုပ်ပြ
 
-ဒီ demo က WebGPU ကို hardware acceleration အတွက် အသုံးပြုပြီး ONNX Runtime Web ကို သုံးကာ AI မော်ဒယ်တွေကို browser ထဲမှာ တိုက်ရိုက် run လုပ်ပေးနိုင်တဲ့ နည်းလမ်းကို ပြသထားပါတယ်။
+ဤသရုပ်ပြတွင် hardware အရှိန်မြှင့်မှုအတွက် WebGPU ကို အသုံးပြုပြီး ONNX Runtime Web ဖြင့် AI မော်ဒယ်များကို browser အတွင်း တိုက်ရိုက်မည်သို့ လုပ်ဆောင်နိုင်သည်ကို ပြသထားသည်။
 
-## ဒီမှာ ပြသထားတာတွေ
+## ဤသရုပ်ပြက ပြသထားသည့်အရာများ
 
-- **Browser-based AI**: မော်ဒယ်တွေကို browser ထဲမှာပဲ run လုပ်နိုင်ခြင်း
-- **WebGPU Acceleration**: Hardware acceleration ရရှိနိုင်တဲ့အခါမှာ inference ကို မြန်ဆန်စေခြင်း
-- **Privacy-first**: သင့် device ကနေ data ထွက်မသွားခြင်း
-- **Zero Install**: Compatible ဖြစ်တဲ့ browser တစ်ခုမှာ အလုပ်လုပ်နိုင်ခြင်း
-- **Graceful Fallback**: WebGPU မရရှိနိုင်တဲ့အခါ CPU ကို fallback လုပ်ခြင်း
+- **Browser အခြေပြု AI**: မော်ဒယ်များကို browser အတွင်း အပြည့်အဝ လုပ်ဆောင်ပါ
+- **WebGPU အရှိန်မြှင့်မှု**: ရရှိနိုင်ပါက hardware အရှိန်မြှင့် inference ကို အသုံးပြုပါ
+- **ကိုယ်ရေးကိုယ်တာကို ဦးစားပေးမှု**: သင့်စက်မှ ဒေတာများ အပြင်သို့ မထွက်ပါ
+- **ထည့်သွင်းရန် မလိုပါ**: ကိုက်ညီသော မည်သည့် browser တွင်မဆို အလုပ်လုပ်သည်
+- **အဆင်ပြေစွာ အစားထိုးလုပ်ဆောင်ခြင်း**: WebGPU မရရှိပါက CPU ကို အစားထိုးအသုံးပြုသည်
 
 ## လိုအပ်ချက်များ
 
-**Browser Compatibility:**
-- WebGPU enabled Chrome/Edge 113+ 
-- WebGPU status ကို စစ်ဆေးရန်: `chrome://gpu`
-- WebGPU ကို enable လုပ်ရန်: `chrome://flags/#enable-unsafe-webgpu`
+**Browser ကိုက်ညီမှု:**
+- Chrome/WebGPU ဖွင့်ထားသော Edge 113 နှင့်အထက်
+- WebGPU အခြေအနေကို စစ်ဆေးရန်: `chrome://gpu`
+- WebGPU ကို ဖွင့်ရန်: `chrome://flags/#enable-unsafe-webgpu`
 
-## Demo ကို Run လုပ်ခြင်း
+## သရုပ်ပြကို လုပ်ဆောင်ခြင်း
 
-### Option 1: Local Server (အကြံပြုထားသောနည်းလမ်း)
+### ရွေးချယ်စရာ ၁: Local Server (အကြံပြုထားသည်)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Option 2: VS Code Live Server
+### ရွေးချယ်စရာ ၂: VS Code Live Server
 
-1. VS Code မှာ "Live Server" extension ကို install လုပ်ပါ
-2. `index.html` ကို Right-click → "Open with Live Server" ကို ရွေးပါ
-3. Demo ကို browser မှာ အလိုအလျောက် ဖွင့်ပေးပါမည်
+1. VS Code တွင် "Live Server" extension ကို ထည့်သွင်းပါ
+2. ညာကလစ်နှိပ်ပါ `index.html` "Live Server ဖြင့် ဖွင့်ရန်"
+3. သရုပ်ပြသည် browser တွင် အလိုအလျောက် ပွင့်လာမည်
 
 ## သင်မြင်ရမည့်အရာများ
 
-1. **WebGPU Detection**: Browser compatibility ကို စစ်ဆေးခြင်း
-2. **Model Loading**: MNIST classifier ကို download လုပ်ပြီး initialize လုပ်ခြင်း
-3. **Inference Execution**: Sample data ပေါ်မှာ prediction run လုပ်ခြင်း
-4. **Performance Metrics**: Load time နဲ့ inference speed ကို ပြသခြင်း
-5. **Results Display**: Prediction confidence နဲ့ raw outputs ကို ပြသခြင်း
+1. **WebGPU ရှာဖွေစစ်ဆေးခြင်း**: Browser ကိုက်ညီမှုကို စစ်ဆေးသည်
+2. **မော်ဒယ် တင်သွင်းခြင်း**: MNIST အမျိုးအစားခွဲခြားမော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ပြီး စတင်ပြင်ဆင်သည်
+3. **Inference လုပ်ဆောင်ခြင်း**: နမူနာဒေတာအပေါ် ခန့်မှန်းချက် လုပ်ဆောင်သည်
+4. **စွမ်းဆောင်ရည် တိုင်းတာချက်များ**: တင်သွင်းချိန်နှင့် inference အမြန်နှုန်းကို ပြသသည်
+5. **ရလဒ်များ ပြသခြင်း**: ခန့်မှန်းချက်၏ ယုံကြည်မှုနှင့် မူရင်း output များ
 
-## မျှော်လင့်ရမည့် Performance
+## မျှော်မှန်းထားသော စွမ်းဆောင်ရည်
 
-| Execution Provider | Model Load | Inference | Notes |
+| လုပ်ဆောင်မှု ပံ့ပိုးသူ | မော်ဒယ် တင်သွင်းချိန် | Inference | မှတ်ချက်များ |
 |-------------------|------------|-----------|-------|
-| **WebGPU** | ~2-5s | ~10-50ms | Hardware accelerated |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Software fallback |
+| **WebGPU** | ~~2-5s | ~~10-50ms | Hardware ဖြင့် အရှိန်မြှင့်ထားသည် |
+| **CPU (WASM)** | ~~2-5s | ~~50-200ms | Software အစားထိုးလုပ်ဆောင်မှု |
 
-## ပြဿနာများကို ဖြေရှင်းခြင်း
+## ပြဿနာဖြေရှင်းခြင်း
 
-**WebGPU မရရှိနိုင်ပါက:**
-- Chrome/Edge 113+ ကို update လုပ်ပါ
-- `chrome://flags` မှာ WebGPU ကို enable လုပ်ပါ
-- GPU drivers ကို အပ်ဒိတ်ထားပါ
-- Demo က CPU ကို အလိုအလျောက် fallback လုပ်ပါမည်
+**WebGPU မရရှိပါ:**
+- Chrome ကို အပ်ဒိတ်လုပ်ပါ/Edge 113 နှင့်အထက်
+- တွင် WebGPU ကို ဖွင့်ပါ `chrome://flags`
+- GPU driver များ နောက်ဆုံးဗားရှင်းဖြစ်ကြောင်း စစ်ဆေးပါ
+- သရုပ်ပြသည် CPU ကို အလိုအလျောက် အစားထိုးအသုံးပြုမည်
 
-**Loading Errors:**
-- HTTP မှတဆင့် serve လုပ်နေကြောင်း သေချာပါ (file:// မဟုတ်)
-- Model download အတွက် network connection ကို စစ်ဆေးပါ
-- ONNX model ကို CORS မပိတ်ထားကြောင်း သေချာပါ
+**တင်သွင်းရာတွင် အမှားများ:**
+- HTTP ဖြင့် ဝန်ဆောင်မှုပေးနေကြောင်း သေချာပါစေ (file: မဟုတ်ပါ//)
+- မော်ဒယ်ဒေါင်းလုဒ်အတွက် ကွန်ရက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ
+- CORS က ONNX မော်ဒယ်ကို ပိတ်ဆို့မထားကြောင်း စစ်ဆေးပါ
 
-**Performance Issues:**
-- WebGPU က CPU ထက် အလွန်မြန်ဆန်စေပါသည်
-- ပထမဆုံး run လုပ်တဲ့အခါ model download ကြောင့် အနည်းငယ်နှေးနိုင်ပါသည်
-- နောက် run တွေမှာ browser cache ကို အသုံးပြုမည်ဖြစ်သည်
+**စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ:**
+- WebGPU သည် CPU ထက် သိသာစွာ ပိုမြန်စေသည်
+- မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ရသောကြောင့် ပထမအကြိမ် လုပ်ဆောင်မှု နှေးနိုင်သည်
+- နောက်ပိုင်း လုပ်ဆောင်မှုများတွင် browser cache ကို အသုံးပြုသည်
 
-## Foundry Local နှင့် ပေါင်းစပ်ခြင်း
+## Foundry Local နှင့် ပေါင်းစည်းအသုံးပြုခြင်း
 
-ဒီ WebGPU demo က Foundry Local ကို အောက်ပါအတိုင်း အထောက်အကူပြုသည်-
+ဤ WebGPU သရုပ်ပြသည် အောက်ပါတို့ကို ပြသခြင်းဖြင့် Foundry Local ကို အားဖြည့်ပေးသည်:
 
-- **Client-side inference** ကို privacy အမြင့်ဆုံးအနေဖြင့် ပြုလုပ်ခြင်း
-- **Offline capabilities** ကို အင်တာနက်မရှိတဲ့အခါ အသုံးပြုနိုင်ခြင်း  
-- **Edge deployment** ကို resource အနည်းငယ်သာလိုအပ်တဲ့ ပတ်ဝန်းကျင်များအတွက် အသုံးပြုခြင်း
-- **Hybrid architectures** ကို local နဲ့ server inference ပေါင်းစပ်အသုံးပြုခြင်း
+- **Client ဘက်တွင် inference လုပ်ဆောင်ခြင်း** အမြင့်ဆုံး ကိုယ်ရေးကိုယ်တာလုံခြုံမှုအတွက်
+- **အင်တာနက်မရှိချိန်တွင်** အော့ဖ်လိုင်း လုပ်ဆောင်နိုင်မှု  
+- **Edge တွင် ဖြန့်ကျက်အသုံးပြုခြင်း** အရင်းအမြစ်နည်းပါးသော ပတ်ဝန်းကျင်များအတွက်
+- **ပေါင်းစပ်တည်ဆောက်ပုံများ** Local နှင့် server inference ကို ပေါင်းစပ်ခြင်း
 
-Production application များအတွက် အကြံပြုချက်များ:
-- Server-side inference အတွက် Foundry Local ကို အသုံးပြုပါ
-- Client-side preprocessing/postprocessing အတွက် WebGPU ကို အသုံးပြုပါ
-- Local/remote inference အကြား intelligent routing ကို implement လုပ်ပါ
+ထုတ်လုပ်မှုအတွက် အသုံးပြုမည့် အက်ပ်များတွင် အောက်ပါတို့ကို စဉ်းစားပါ:
+- Server ဘက် inference အတွက် Foundry Local ကို အသုံးပြုပါ
+- Client ဘက် ကြိုတင်လုပ်ဆောင်မှုအတွက် WebGPU ကို အသုံးပြုပါ/နောက်ဆက်တွဲ လုပ်ဆောင်မှု
+- Local နှင့် အဝေးရှိ inference အကြား ဉာဏ်ရည်မြင့် လမ်းကြောင်းရွေးချယ်မှုကို အကောင်အထည်ဖော်ပါ/အဝေးရှိ inference
 
-## Technical Details
+## နည်းပညာဆိုင်ရာ အသေးစိတ်များ
 
-**အသုံးပြုထားသော Model:**
-- MNIST digit classifier (ONNX format)
-- Input: 28x28 grayscale images
-- Output: 10-class probability distribution
-- Size: ~500KB (download မြန်ဆန်)
+**အသုံးပြုထားသော မော်ဒယ်:**
+- MNIST ဂဏန်း အမျိုးအစားခွဲခြားမော်ဒယ် (ONNX ဖော်မတ်)
+- ထည့်သွင်းမှု: 28x28 အရွယ် မီးခိုးရောင်ပုံများ
+- ထုတ်ပေးမှု: အမျိုးအစား ၁၀ မျိုးပါဝင်သော ဖြစ်နိုင်ခြေဖြန့်ဝေမှု
+- အရွယ်အစား: ~500KB (အမြန်ဒေါင်းလုဒ်လုပ်နိုင်သည်)
 
 **ONNX Runtime Web:**
-- GPU acceleration အတွက် WebGPU execution provider
-- CPU fallback အတွက် WASM execution provider
-- Automatic optimization နဲ့ graph optimization
+- GPU အရှိန်မြှင့်မှုအတွက် WebGPU လုပ်ဆောင်မှု ပံ့ပိုးသူ
+- CPU အစားထိုးလုပ်ဆောင်မှုအတွက် WASM လုပ်ဆောင်မှု ပံ့ပိုးသူ
+- အလိုအလျောက် ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ခြင်းနှင့် graph ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ခြင်း
 
-**Browser APIs:**
-- Hardware access အတွက် WebGPU
-- Background processing အတွက် Web Workers (အနာဂတ် enhancement)
-- Efficient computation အတွက် WebAssembly
+**Browser API များ:**
+- Hardware အသုံးပြုရန် WebGPU
+- နောက်ကွယ်တွင် လုပ်ဆောင်ရန် Web Workers (အနာဂတ်တွင် ပိုမိုတိုးတက်အောင် လုပ်ဆောင်ရန်)
+- ထိရောက်သော တွက်ချက်မှုအတွက် WebAssembly
 
-## နောက်ထပ်အဆင့်များ
+## နောက်တစ်ဆင့်များ
 
-- Custom ONNX models တွေကို စမ်းသုံးပါ
-- အမှန်တကယ် image upload နဲ့ classification ကို implement လုပ်ပါ
-- Model အကြီးများအတွက် streaming inference ကို ထည့်သွင်းပါ
-- Camera/microphone input နဲ့ ပေါင်းစပ်ပါ
+- စိတ်ကြိုက် ONNX မော်ဒယ်များဖြင့် စမ်းသပ်ကြည့်ပါ
+- တကယ့်ပုံများ တင်ခြင်းနှင့် အမျိုးအစားခွဲခြားခြင်းကို အကောင်အထည်ဖော်ပါ
+- ပိုကြီးသော မော်ဒယ်များအတွက် streaming inference ထည့်သွင်းပါ
+- ကင်မရာနှင့် ပေါင်းစည်းပါ/မိုက်ခရိုဖုန်းထည့်သွင်းမှု
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

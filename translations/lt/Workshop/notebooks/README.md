@@ -1,97 +1,97 @@
-# Dirbtuvės užrašų knygelės
+# Dirbtuvių užrašinės
 
-> **Interaktyvios Jupyter užrašų knygelės praktiniam Edge AI mokymuisi**
+> **Interaktyvios Jupyter užrašinės praktiniam Edge AI mokymuisi**
 >
-> Progresyvios, savarankiško tempo pamokos, kurios aprėpia nuo pagrindinių pokalbių pabaigų iki pažangių daugiaagentinių sistemų naudojant Microsoft Foundry Local ir mažus kalbinius modelius.
+> Nuoseklios savarankiško mokymosi pamokos: nuo pagrindinių pokalbių užbaigimų iki pažangių kelių agentų sistemų, naudojant Microsoft Foundry Local ir mažus kalbos modelius.
 
 ---
 
 ## 📖 Įvadas
 
-Sveiki atvykę į **EdgeAI pradedantiesiems dirbtuvių užrašų knygelių** rinkinį. Šios interaktyvios Jupyter užrašų knygelės suteikia praktinę mokymosi patirtį, kurioje rašysite, vykdysite ir eksperimentuosite su Edge AI kodu realiu laiku.
+Sveiki atvykę į **EdgeAI for Beginners dirbtuvių užrašinių** rinkinį. Šios interaktyvios Jupyter užrašinės suteikia praktinio mokymosi patirtį, kurioje realiuoju laiku rašysite, vykdysite ir išbandysite Edge AI kodą.
 
-### Kodėl Jupyter užrašų knygelės?
+### Kodėl Jupyter užrašinės?
 
-Skirtingai nei tradicinės pamokos, šios knygelės siūlo:
+Skirtingai nei įprastos mokomosios medžiagos, šios užrašinės suteikia:
 
-- **Interaktyvų mokymąsi**: vykdykite kodo langelius ir matykite akimirksniu rezultatus
-- **Eksperimentavimą**: keiskite parametrus ir stebėkite pokyčius realiu laiku
-- **Dokumentaciją**: įterptos paaiškinamosios ir markdown ląstelės, padedančios suprasti sąvokas
-- **Atkuriamumą**: pilni veikiantys pavyzdžiai, kuriuos galite naudoti ir pakartotinai taikyti
-- **Vizualizaciją**: žiūrėkite našumo rodiklius, įterpimus ir rezultatus tiesiogiai
+- **Interaktyvų mokymąsi**: Vykdykite kodo langelius ir iškart matykite rezultatus
+- **Eksperimentavimą**: Keiskite parametrus ir stebėkite pokyčius realiuoju laiku
+- **Dokumentaciją**: Eilutiniai paaiškinimai ir Markdown langeliai padeda suprasti sąvokas
+- **Atkuriamumą**: Visiškai veikiantys pavyzdžiai, kuriais galite remtis ir kuriuos galite naudoti pakartotinai
+- **Vizualizaciją**: Peržiūrėkite našumo metrikas, įterpinius ir rezultatus tiesiog užrašinėje
 
-### Kas daro šias užrašų knygeles ypatingomis?
+### Kuo šios užrašinės ypatingos?
 
-Kiekviena užrašų knygelė sukurta laikantis **produkcinio lygio geriausių praktikų**:
+Kiekviena užrašinė parengta laikantis **produkcinės aplinkos geriausios praktikos**:
 
-✅ **Išsamus Klaidos Tvarkymas** – sklandus gedimų valdymas ir informatyvūs klaidų pranešimai  
-✅ **Tipų Pažymėjimai & Dokumentacija** – aiškūs funkcijų parašai ir docstring'ai  
-✅ **Našumo Stebėsena** – sekamas simbolių naudojimas ir vėlavimo matavimai  
-✅ **Modulinis Dizainas** – pakartotinai naudojami šablonai, kuriuos galite pritaikyti savo projektams  
-✅ **Progresyvi Sudėtingumo Didėjimas** – sistemingai statoma ant ankstesnių sesijų
+✅ **Išsamus klaidų apdorojimas** – Tinkamas veikimas esant sutrikimams ir informatyvūs klaidų pranešimai  
+✅ **Tipų užuominos ir dokumentacija** – Aiškios funkcijų signatūros ir dokumentacijos eilutės  
+✅ **Našumo stebėjimas** – Žetonų naudojimo sekimas ir delsos matavimai  
+✅ **Modulinis dizainas** – Daugkartinio naudojimo šablonai, kuriuos galite pritaikyti savo projektams  
+✅ **Nuosekliai didėjantis sudėtingumas** – Sistemingai remiamasi ankstesnių užsiėmimų medžiaga
 
 ---
 
 ## 🎯 Mokymosi tikslai
 
-### Pagrindiniai įgūdžiai, kurių išmoksite
+### Pagrindiniai įgūdžiai, kuriuos įgysite
 
-Naudodamiesi šiomis užrašų knygelėmis, įvaldysite:
+Dirbdami su šiomis užrašinėmis, puikiai įvaldysite:
 
-1. **Vietinių AI paslaugų valdymas**
+1. **Vietinių DI paslaugų valdymą**
    - Konfigūruoti ir valdyti Microsoft Foundry Local paslaugas
-   - Pasirinkti ir įkelti tinkamus modelius jūsų aparatinei įrangai
-   - Stebėti resursų naudojimą ir optimizuoti našumą
-   - Tvarkyti paslaugų aptikimą ir sveikatos patikrą
+   - Parinkti ir įkelti jūsų aparatinei įrangai tinkamus modelius
+   - Stebėti išteklių naudojimą ir optimizuoti našumą
+   - Tvarkyti paslaugų aptikimą ir būsenos tikrinimą
 
-2. **AI programų kūrimas**
-   - Įgyvendinti OpenAI suderinamas pokalbių pabaigas lokaliai
-   - Kurti srautinio perdavimo sąsajas geresnei naudotojo patirčiai
-   - Kurti veiksmingus prašymus Mažiesiems kalbiniams modeliams
+2. **DI programų kūrimą**
+   - Vietoje įgyvendinti su OpenAI suderinamus pokalbių užbaigimus
+   - Kurti srautines sąsajas, kad naudotojo patirtis būtų geresnė
+   - Kurti veiksmingas užklausas mažiems kalbos modeliams
    - Integruoti vietinius modelius į programas
 
-3. **Retrieval Augmented Generation (RAG)**
-   - Kurti semantinę paiešką su vektoriniais įterpimais
-   - Pagrįsti LLM atsakymus domeno dokumentais
-   - Vertinti RAG kokybę naudojant RAGAS metrikas
-   - Skalė nuo prototipo iki gamybos
+3. **Paieška papildytą generavimą (RAG)**
+   - Kurti semantinę paiešką naudojant vektorinius įterpinius
+   - Pagrįsti LLM atsakymus konkrečios srities dokumentais
+   - Vertinti RAG kokybę pagal RAGAS metrikas
+   - Plėsti sprendimą nuo prototipo iki produkcinės aplinkos
 
-4. **Našumo optimizavimas**
-   - Sistemingai atlikti daugelio modelių palyginimus
-   - Matavimas vėlavimų, pralaidumo ir pirmo simbolio laiko
-   - Lyginti Mažuosius kalbinius modelius su Didžiaisiais kalbiniais modeliais
-   - Pasirinkti optimaliausius modelius pagal našumo/kokybės kompromisus
+4. **Našumo optimizavimą**
+   - Sistemingai lyginti kelių modelių našumą
+   - Matuoti delsą, pralaidumą ir pirmojo žetono laiką
+   - Lyginti mažus kalbos modelius su dideliais kalbos modeliais
+   - Parinkti optimalius modelius pagal našumo ir/kokybės kompromisus
 
-5. **Daugiaagentinis orkestravimas**
-   - Kurti specializuotus agentus skirtingoms užduotims
-   - Įgyvendinti agentų atmintį ir konteksto valdymą
-   - Koordinuoti kelis agentus sudėtinguose darbo procesuose
-   - Kurti koordinatoriaus šablonus agentų bendradarbiavimui
+5. **Kelių agentų orkestravimą**
+   - Kurti skirtingoms užduotims pritaikytus agentus
+   - Įgyvendinti agentų atminties ir konteksto valdymą
+   - Koordinuoti kelis agentus sudėtingose darbo eigose
+   - Kurti agentų bendradarbiavimo koordinatoriaus šablonus
 
-6. **Išmanus modelių maršrutizavimas**
-   - Įgyvendinti ketinimų aptikimą ir šablonų atitikimą
+6. **Išmanųjį modelių parinkimą**
+   - Įgyvendinti ketinimų atpažinimą ir šablonų sutapatinimą
    - Automatiškai nukreipti užklausas tinkamiems modeliams
-   - Kurti daugiasluoksnes linijas (planavimas → vykdymas → tobulinimas)
-   - Kurti išplečiamas modelių kaip įrankių architektūras
+   - Kurti kelių etapų konvejerius (planavimas → vykdymas → tobulinimas)
+   - Kurti plečiamas modelių kaip įrankių architektūras
 
 ---
 
-## 🎓 Įgyti rezultatai
+## 🎓 Mokymosi rezultatai
 
 ### Ką sukursite
 
-| Užrašų knygelė | Rezultatas | Demonstruojami įgūdžiai | Sudėtingumas |
+| Užrašinė | Rezultatas | Demonstruojami įgūdžiai | Sudėtingumas |
 |----------|-------------|---------------------|------------|
-| **Sesija 01** | Pokalbių programa su srautiniu perdavimu | Paslaugos nustatymas, pagrindinės pabaigos, srautinis UX | ⭐ Pradedantysis |
-| **Sesija 02 (RAG)** | RAG linija su vertinimu | Įterpimai, semantinė paieška, kokybės metrikos | ⭐⭐ Vidutinis |
-| **Sesija 02 (Vertinimas)** | RAG kokybės vertintojas | RAGAS metrikos, sisteminis vertinimas | ⭐⭐ Vidutinis |
-| **Sesija 03** | Daugybinis modelių palyginimas | Našumo matavimas, modelių lyginimas | ⭐⭐ Vidutinis |
-| **Sesija 04** | SLM prieš LLM palyginimas | Kompromisų analizė, optimizavimo strategijos | ⭐⭐⭐ Pažengęs |
-| **Sesija 05** | Daugiaagentinis orkestratorius | Agentų dizainas, atmintis, koordinavimas | ⭐⭐⭐ Pažengęs |
-| **Sesija 06 (Maršrutizatorius)** | Išmanus maršruto sistema | Ketinimų aptikimas, modelių pasirinkimas | ⭐⭐⭐ Pažengęs |
-| **Sesija 06 (Linija)** | Daugiažingsnė linija | Planavimas/įgyvendinimas/tobulinimas | ⭐⭐⭐ Pažengęs |
+| **1 užsiėmimas** | Pokalbių programa su srautiniu perdavimu | Paslaugos sąranka, pagrindiniai užbaigimai, srautinio perdavimo UX | ⭐ Pradedantiesiems |
+| **2 užsiėmimas (RAG)** | RAG konvejeris su vertinimu | Įterpiniai, semantinė paieška, kokybės metrikos | ⭐⭐ Vidutinis |
+| **2 užsiėmimas (Vertinimas)** | RAG kokybės vertinimo įrankis | RAGAS metrikos, sisteminis vertinimas | ⭐⭐ Vidutinis |
+| **3 užsiėmimas** | Kelių modelių našumo palyginimas | Našumo matavimas, modelių palyginimas | ⭐⭐ Vidutinis |
+| **4 užsiėmimas** | SLM ir LLM palyginimo įrankis | Kompromisų analizė, optimizavimo strategijos | ⭐⭐⭐ Pažengusiems |
+| **5 užsiėmimas** | Kelių agentų orkestratorius | Agentų kūrimas, atmintis, koordinavimas | ⭐⭐⭐ Pažengusiems |
+| **6 užsiėmimas (Maršrutizatorius)** | Išmanioji maršrutizavimo sistema | Ketinimų atpažinimas, modelių parinkimas | ⭐⭐⭐ Pažengusiems |
+| **6 užsiėmimas (Konvejeris)** | Kelių etapų konvejeris | Planavimas/vykdymas/tobulinimo darbo eigos | ⭐⭐⭐ Pažengusiems |
 
-### Įgūdžių pažanga
+### Kompetencijų ugdymo eiga
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -106,243 +106,242 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ## 📅 Dirbtuvių tvarkaraštis
 
-### 🚀 Pusdienio dirbtuvės (3,5 valandos)
+### 🚀 Pusės dienos dirbtuvės (3,5 valandos)
 
-**Puikiai tinka: komandos mokymų sesijoms, hakatonams, konferencijų dirbtuvėms**
+**Puikiai tinka: komandos mokymams, hakatonams, konferencijų dirbtuvėms**
 
-| Laikas | Trukmė | Sesija | Temos | Veiklos |
+| Laikas | Trukmė | Užsiėmimas | Temos | Veiklos |
 |------|----------|---------|--------|------------|
-| **0:00** | 30 min | Nustatymas & Įvadas | Aplinkos paruošimas, Foundry Local diegimas | Įdiegti priklausomybes, patikrinti nustatymus |
-| **0:30** | 30 min | Sesija 01 | Pagrindinės pokalbių pabaigos, srautinis perdavimas | Vykdyti užrašų knygelę, keisti prašymus |
-| **1:00** | 45 min | Sesija 02 | RAG linija, įterpimai, vertinimas | Kurti RAG sistemą, testuoti užklausas |
-| **1:45** | 15 min | Pertrauka | ☕ Kava ir klausimai | — |
-| **2:00** | 30 min | Sesija 03 | Daugiamodelių palyginimas | Palyginti 3+ modelius |
-| **2:30** | 30 min | Sesija 04 | SLM prieš LLM kompromisai | Analizuoti našumą/kokybę |
-| **3:00** | 30 min | Sesijos 05-06 | Daugiaagentinės sistemos ir maršrutizavimas | Tyrinėti pažangius šablonus |
+| **0:00** | 30 min. | Sąranka ir įvadas | Aplinkos sąranka, Foundry Local diegimas | Įdiekite priklausomybes, patikrinkite sąranką |
+| **0:30** | 30 min. | 1 užsiėmimas | Pagrindiniai pokalbių užbaigimai, srautinis perdavimas | Paleiskite užrašinę, keiskite užklausas |
+| **1:00** | 45 min. | 2 užsiėmimas | RAG konvejeris, įterpiniai, vertinimas | Sukurkite RAG sistemą, išbandykite užklausas |
+| **1:45** | 15 min. | Pertrauka | ☕ Kava ir klausimai | — |
+| **2:00** | 30 min. | 3 užsiėmimas | Kelių modelių našumo palyginimas | Palyginkite 3 ar daugiau modelių |
+| **2:30** | 30 min. | 4 užsiėmimas | SLM ir LLM kompromisai | Išanalizuokite našumą/kokybė |
+| **3:00** | 30 min. | 5–6 užsiėmimai | Kelių agentų sistemos ir maršrutizavimas | Susipažinkite su pažangiais šablonais |
 
-**Rezultatas**: Dalyviai išeina su 6 veikianciomis Edge AI aplikacijomis ir produkcijai paruoštais kodo šablonais.
+**Rezultatas**: Dalyviai išsineša 6 veikiančias Edge AI programas ir produkcinei aplinkai paruoštus kodo šablonus.
 
 ---
 
 ### 🎓 Visos dienos dirbtuvės (6 valandos)
 
-**Puikiai tinka: išsamiems mokymams, stovyklose, universitetų kursams**
+**Puikiai tinka: išsamiems mokymams, intensyviems kursams, universitetų kursams**
 
-| Laikas | Trukmė | Sesija | Temos | Veiklos |
+| Laikas | Trukmė | Užsiėmimas | Temos | Veiklos |
 |------|----------|---------|--------|------------|
-| **0:00** | 45 min | Nustatymas & Teorija | Aplinkos paruošimas, Edge AI pagrindai | Įdiegti, patikrinti, aptarti panaudojimo atvejus |
-| **0:45** | 45 min | Sesija 01 | Gili apžvalga apie pokalbių pabaigas | Įgyvendinti pagrindinį ir srautinių pokalbių sąsają |
-| **1:30** | 30 min | Pertrauka | ☕ Kava ir bendravimas | — |
-| **2:00** | 60 min | Sesija 02 (Abi) | RAG linija + RAGAS vertinimas | Kurti pilną RAG sistemą |
-| **3:00** | 30 min | Praktinė laboratorija 1 | Pasirinktinė RAG jūsų sričiai | Taikyti savo dokumentams |
-| **3:30** | 30 min | Pietūs | 🍽️ | — |
-| **4:00** | 45 min | Sesija 03 | Palyginimo metodika | Sistemingas modelių lyginimas |
-| **4:45** | 45 min | Sesija 04 | Optimizavimo strategijos | SLM prieš LLM analizė |
-| **5:30** | 60 min | Sesijos 05-06 | Pažangus orkestravimas | Daugiaagentinės sistemos, maršrutizavimas |
-| **6:30** | 30 min | Praktinė laboratorija 2 | Kurti pasirinktinę agentų sistemą | Sukurti savo orkestratorių |
+| **0:00** | 45 min. | Sąranka ir teorija | Aplinkos sąranka, Edge AI pagrindai | Įdiekite, patikrinkite, aptarkite naudojimo atvejus |
+| **0:45** | 45 min. | 1 užsiėmimas | Išsami pažintis su pokalbių užbaigimais | Įgyvendinkite paprastus ir srautinius pokalbius |
+| **1:30** | 30 min. | Pertrauka | ☕ Kava ir bendravimas | — |
+| **2:00** | 60 min. | 2 užsiėmimas (Abu) | RAG konvejeris ir RAGAS vertinimas | Sukurkite visą RAG sistemą |
+| **3:00** | 30 min. | Praktinė laboratorija 1 | Jūsų sričiai pritaikytas RAG | Pritaikykite savo dokumentams |
+| **3:30** | 30 min. | Pietūs | 🍽️ | — |
+| **4:00** | 45 min. | 3 užsiėmimas | Našumo palyginimo metodika | Sistemingas modelių palyginimas |
+| **4:45** | 45 min. | 4 užsiėmimas | Optimizavimo strategijos | SLM ir LLM analizė |
+| **5:30** | 60 min. | 5–6 užsiėmimai | Pažangus orkestravimas | Kelių agentų sistemos, maršrutizavimas |
+| **6:30** | 30 min. | Praktinė laboratorija 2 | Sukurkite individualią agentų sistemą | Sukurkite savo orkestratorių |
 
-**Rezultatas**: Gilus supratimas apie Edge AI šablonus ir 2 pasirinktini projektai.
+**Rezultatas**: Išsamus Edge AI šablonų supratimas ir 2 individualūs projektai.
 
 ---
 
 ### 📚 Savarankiškas mokymasis (2 savaitės)
 
-**Puikiai tinka: individualiems besimokantiesiems, internetiniams kursams, savarankiškam studijavimui**
+**Puikiai tinka: besimokantiems individualiai, internetiniams kursams, savarankiškoms studijoms**
 
-#### 1 savaitė: Pagrindai (6 valandos)
+#### 1 savaitė: pagrindai (6 valandos)
 
-| Diena | Fokusas | Trukmė | Užrašų knygelės | Namų darbai |
+| Diena | Tema | Trukmė | Užrašinės | Namų darbai |
 |-----|-------|----------|-----------|----------|
-| **Pr** | Nustatymas & Pagrindai | 1,5 val | Sesija 01 | Keisti prašymus, testuoti srautą |
-| **Tr** | RAG pagrindai | 2 valandos | Sesija 02 (abi) | Pridėti savo dokumentus |
-| **Pn** | Palyginimo metodika | 1,5 val | Sesija 03 | Palyginti papildomus modelius |
-| **Št** | Peržiūra & Praktika | 1 val | Visa 1 savaitė | Atlikti pratimus, derinti klaidas |
+| **Pr** | Sąranka ir pagrindai | 1,5 val. | 1 užsiėmimas | Keiskite užklausas, išbandykite srautinį perdavimą |
+| **Tr** | RAG pagrindai | 2 val. | 2 užsiėmimas (abu) | Pridėkite savo dokumentus |
+| **Pn** | Našumo palyginimas | 1,5 val. | 3 užsiėmimas | Palyginkite papildomus modelius |
+| **Št** | Apžvalga ir praktika | 1 val. | Visa 1 savaitė | Atlikite pratimus, šalinkite klaidas |
 
-#### 2 savaitė: Pažangus lygis (5 valandos)
+#### 2 savaitė: pažangios temos (5 valandos)
 
-| Diena | Fokusas | Trukmė | Užrašų knygelės | Namų darbai |
+| Diena | Tema | Trukmė | Užrašinės | Namų darbai |
 |-----|-------|----------|-----------|----------|
-| **Pr** | Optimizavimas | 1,5 val | Sesija 04 | Dokumentuoti kompromisus |
-| **Tr** | Daugiaagentinės sistemos | 2 valandos | Sesija 05 | Kurti pasirinktinius agentus |
-| **Pn** | Išmanus maršrutizavimas | 1,5 val | Sesija 06 (abi) | Kurti maršrutizavimo logiką |
-| **Št** | Baigiamasis projektas | 2 valandos | Integracija | Derinti kelis šablonus |
+| **Pr** | Optimizavimas | 1,5 val. | 4 užsiėmimas | Užfiksuokite kompromisus |
+| **Tr** | Kelių agentų sistemos | 2 val. | 5 užsiėmimas | Sukurkite individualius agentus |
+| **Pn** | Išmanusis maršrutizavimas | 1,5 val. | 6 užsiėmimas (abu) | Sukurkite maršrutizavimo logiką |
+| **Št** | Baigiamasis projektas | 2 val. | Integravimas | Sujunkite kelis šablonus |
 
-**Rezultatas**: Edge AI šablonų išmanymas plius portfelio projektas.
+**Rezultatas**: Edge AI šablonų įvaldymas ir projektas darbų aplankui.
 
 ---
 
-## 📔 Užrašų knygelių aprašymai
+## 📔 Užrašinių aprašymai
 
-### 📘 Sesija 01: Pokalbio paleidimas
+### 📘 1 užsiėmimas: pokalbių pradmenys
 **Failas**: `session01_chat_bootstrap.ipynb`  
-**Trukmė**: 20-30 minučių  
-**Išankstiniai reikalavimai**: Nėra  
-**Sudėtingumas**: ⭐ Pradedantysis
+**Trukmė**: 20–30 minučių  
+**Būtinos žinios**: Nėra  
+**Sudėtingumas**: ⭐ Pradedantiesiems
 
-**Ką išmoksite**:
-- Įdiegti ir sukonfigūruoti Foundry Local Python SDK
-- Naudoti `FoundryLocalManager` automatiškai aptikti paslaugą
-- Įgyvendinti pagrindines pokalbių pabaigas su OpenAI suderinamu API
-- Kurti srautinio perdavimo atsakymus geresnei naudotojo patirčiai
-- Sklandžiai tvarkyti klaidas ir paslaugų neprieinamumą
+**Ko išmoksite**:
+- Įdiegti ir konfigūruoti Foundry Local Python SDK
+- Naudoti `FoundryLocalManager` automatiniam paslaugos aptikimui
+- Įgyvendinti pagrindinius pokalbių užbaigimus naudojant su OpenAI suderinamą API
+- Kurti srautinius atsakymus, kad naudotojo patirtis būtų geresnė
+- Tinkamai apdoroti klaidas ir paslaugos nepasiekiamumą
 
-**Pagrindinės sąvokos**: paslaugų valdymas, pokalbių pabaigos, srautinimas, klaidų valdymas
+**Pagrindinės sąvokos**: Paslaugų valdymas, pokalbių užbaigimai, srautinis perdavimas, klaidų apdorojimas
 
-**Ką kursite**: Interaktyvi pokalbių programa su srautinio perdavimo palaikymu
+**Ką sukursite**: Interaktyvią pokalbių programą su srautinio perdavimo palaikymu
 
 ---
 
-### 📗 Sesija 02: RAG linija
+### 📗 2 užsiėmimas: RAG konvejeris
 **Failas**: `session02_rag_pipeline.ipynb`  
-**Trukmė**: 30-45 minutės  
-**Išankstiniai reikalavimai**: Sesija 01  
+**Trukmė**: 30–45 minutės  
+**Būtinos žinios**: 1 užsiėmimas  
 **Sudėtingumas**: ⭐⭐ Vidutinis
 
-**Ką išmoksite**:
-- Įgyvendinti Retrieval Augmented Generation (RAG) šabloną
-- Kurti vektorinius įterpimus su sentence-transformers
-- Kurti semantinę paiešką su kosinuso panašumu
-- Pagrįsti LLM atsakymus domeno dokumentais
-- Tvarkyti pasirinktines priklausomybes importo apsaugomis
+**Ko išmoksite**:
+- Įgyvendinti paieška papildytą generavimą (RAG) šabloną
+- Kurti vektorinius įterpinius naudojant sentence-transformers
+- Kurti semantinę paiešką pagal kosinusinį panašumą
+- Pagrįsti LLM atsakymus srities dokumentais
+- Apdoroti pasirenkamas priklausomybes naudojant importų apsaugas
 
-**Pagrindinės sąvokos**: RAG architektūra, įterpimai, semantinė paieška, vektorinė panašumo analizė
+**Pagrindinės sąvokos**: RAG architektūra, įterpiniai, semantinė paieška, vektorių panašumas
 
-**Ką kursite**: Dokumentais pagrįstą klausimų-atsakymų sistemą
+**Ką sukursite**: Dokumentais pagrįstą klausimų ir atsakymų sistemą
 
 ---
 
-### 📗 Sesija 02: RAG vertinimas su RAGAS
+### 📗 2 užsiėmimas: RAG vertinimas naudojant RAGAS
 **Failas**: `session02_rag_eval_ragas.ipynb`  
-**Trukmė**: 30-45 minutės  
-**Išankstiniai reikalavimai**: Sesija 02 RAG linija  
+**Trukmė**: 30–45 minutės  
+**Būtinos žinios**: 2 užsiėmimas: RAG konvejeris  
 **Sudėtingumas**: ⭐⭐ Vidutinis
 
-**Ką išmoksite**:
-- Vertinti RAG kokybę pagal industrinius standartus
-- Matyti konteksto atitiktį, atsakymo atitiktį ir tikrumą
-- Naudoti RAGAS struktūrą sisteminiam vertinimui
-- Identifikuoti ir taisyti RAG kokybės problemas
-- Kurti vertinimo duomenų rinkinius savo sričiai
+**Ko išmoksite**:
+- Vertinti RAG kokybę pagal pramonėje taikomas standartines metrikas
+- Matuoti konteksto aktualumą, atsakymo aktualumą ir pagrįstumą
+- Naudoti RAGAS sisteminiam vertinimui
+- Nustatyti ir spręsti RAG kokybės problemas
+- Kurti savo sričiai skirtus vertinimo duomenų rinkinius
 
 **Pagrindinės sąvokos**: RAG vertinimas, RAGAS metrikos, kokybės matavimas, sisteminis testavimas
 
-**Ką kursite**: RAG kokybės vertinimo sistemą
+**Ką sukursite**: RAG kokybės vertinimo sistemą
 
 ---
 
-### 📙 Sesija 03: Atviro kodo modelių palyginimas
+### 📙 3 užsiėmimas: atvirojo kodo modelių našumo palyginimas
 **Failas**: `session03_benchmark_oss_models.ipynb`  
-**Trukmė**: 30-45 minutės  
-**Išankstiniai reikalavimai**: Sesija 01  
+**Trukmė**: 30–45 minutės  
+**Būtinos žinios**: 1 užsiėmimas  
 **Sudėtingumas**: ⭐⭐ Vidutinis
 
-**Ką išmoksite**:
-- Sistemingai atlikti daugelio modelių palyginimus
-- Matyti vėlavimą, pralaidumą, pirmo simbolio laiką
-- Įgyvendinti sklandų gedimų tvarkymą
-- Palyginti našumą tarp modelių šeimų
-- Vizualizuoti ir analizuoti palyginimo rezultatus
+**Ko išmoksite**:
+- Sistemingai lyginti kelių modelių našumą
+- Matuoti delsą, pralaidumą ir pirmojo žetono laiką
+- Tinkamai valdyti modelių gedimus ir užtikrinti sklandų veikimą
+- Lyginti skirtingų modelių šeimų našumą
+- Vizualizuoti ir analizuoti našumo palyginimo rezultatus
 
-**Pagrindinės sąvokos**: našumo palyginimas, vėlavimo matavimas, modelių lyginimas, statistinė analizė
+**Pagrindinės sąvokos**: Našumo palyginimas, delsos matavimas, modelių palyginimas, statistinė analizė
 
-**Ką kursite**: Daugiamodelių palyginimo rinkinį
+**Ką sukursite**: Kelių modelių našumo palyginimo rinkinį
 
 ---
 
-### 📙 Sesija 04: Modelių palyginimas (SLM prieš LLM)
+### 📙 4 užsiėmimas: modelių palyginimas (SLM ir LLM)
 **Failas**: `session04_model_compare.ipynb`  
-**Trukmė**: 30-45 minutės  
-**Išankstiniai reikalavimai**: Sesijos 01, 03  
-**Sudėtingumas**: ⭐⭐⭐ Pažengęs
+**Trukmė**: 30–45 minutės  
+**Būtinos žinios**: 1 ir 3 užsiėmimai  
+**Sudėtingumas**: ⭐⭐⭐ Pažengusiems
 
-**Ką išmoksite**:
-- Palyginti Mažuosius kalbinius modelius su Didžiaisiais kalbiniais modeliais
+**Ko išmoksite**:
+- Lyginti mažus kalbos modelius su dideliais kalbos modeliais
 - Analizuoti našumo ir kokybės kompromisus
-- Matyti krašto tinkamumo metrikas
-- Pasirinkti optimaliausius modelius diegimo ribojimams
-- Dokumentuoti sprendimų kriterijus modelių pasirinkimui
+- Matuoti tinkamumo naudoti kraštiniuose įrenginiuose metrikas
+- Parinkti optimalius modelius atsižvelgiant į diegimo apribojimus
+- Dokumentuoti modelių parinkimo kriterijus
 
-**Pagrindinės sąvokos**: modelių pasirinkimas, kompromisų analizė, optimizavimo strategijos, diegimo planavimas
+**Pagrindinės sąvokos**: Modelių parinkimas, kompromisų analizė, optimizavimo strategijos, diegimo planavimas
 
-**Ką kursite**: SLM prieš LLM palyginimo sistemą
+**Ką sukursite**: SLM ir LLM palyginimo sistemą
 
 ---
 
-### 📕 Sesija 05: Daugiaagentinis orkestratorius
+### 📕 5 užsiėmimas: kelių agentų orkestratorius
 **Failas**: `session05_agents_orchestrator.ipynb`  
-**Trukmė**: 45-60 minučių  
-**Išankstiniai reikalavimai**: Sesijos 01-02  
-**Sudėtingumas**: ⭐⭐⭐ Pažengęs
+**Trukmė**: 45–60 minučių  
+**Būtinos žinios**: 1–2 užsiėmimai  
+**Sudėtingumas**: ⭐⭐⭐ Pažengusiems
 
-**Ką išmoksite**:
-- Kurti specializuotus agentus skirtingoms užduotims
-- Įgyvendinti agentų atmintį ir konteksto valdymą
-- Kurti koordinatoriaus šablonus agentų bendradarbiavimui
-- Tvarkyti agentų ryšį ir perdavimus
-- Stebėti daugiaagentinės sistemos našumą
+**Ko išmoksite**:
+- Kurti skirtingoms užduotims pritaikytus agentus
+- Įgyvendinti agentų atminties ir konteksto valdymą
+- Kurti agentų bendradarbiavimo koordinatoriaus šablonus
+- Valdyti agentų ryšį ir užduočių perdavimą
+- Stebėti kelių agentų sistemos našumą
 
-**Pagrindinės sąvokos**: agentų architektūra, koordinatoriaus šablonai, atminties valdymas, agentų orkestravimas
+**Pagrindinės sąvokos**: Agentų architektūra, koordinatoriaus šablonai, atminties valdymas, agentų orkestravimas
 
-**Ką kursite**: daugiaagentinę sistemą su koordinatoriumi ir specialistais
+**Ką sukursite**: Kelių agentų sistemą su koordinatoriumi ir specializuotais agentais
 
 ---
 
-### 📕 Sesija 06: Modelių maršrutizatorius
+### 📕 6 užsiėmimas: modelių maršrutizatorius
 **Failas**: `session06_models_router.ipynb`  
-**Trukmė**: 30-45 minutės  
-**Išankstiniai reikalavimai**: Sesijos 01, 03  
-**Sudėtingumas**: ⭐⭐⭐ Pažengęs
+**Trukmė**: 30–45 minutės  
+**Būtinos žinios**: 1 ir 3 užsiėmimai  
+**Sudėtingumas**: ⭐⭐⭐ Pažengusiems
 
-**Ką išmoksite**:
-- Įgyvendinti ketinimų aptikimą ir šablonų atitikimą
-- Kurti raktinių žodžių pagrindu veikiančią modelių maršrutizaciją
+**Ko išmoksite**:
+- Įgyvendinti ketinimų atpažinimą ir šablonų sutapatinimą
+- Kurti raktažodžiais pagrįstą modelių maršrutizavimą
 - Automatiškai nukreipti užklausas tinkamiems modeliams
-- Konfigūruoti daugiamodelių registrus
+- Konfigūruoti kelių modelių registrus
 - Stebėti maršrutizavimo sprendimus ir našumą
 
-**Pagrindinės sąvokos**: ketinimų aptikimas, modelių maršrutizacija, šablonų atitikimas, išmanus pasirinkimas
+**Pagrindinės sąvokos**: Ketinimų atpažinimas, modelių maršrutizavimas, šablonų sutapatinimas, išmanusis parinkimas
 
-**Ką kursite**: išmanią modelių maršrutizavimo sistemą
+**Ką sukursite**: Išmaniąją modelių maršrutizavimo sistemą
 
 ---
 
-### 📕 Sesija 06: Daugiažingsnė linija
+### 📕 6 užsiėmimas: kelių etapų konvejeris
 **Failas**: `session06_models_pipeline.ipynb`  
-**Trukmė**: 30-45 minutės  
-**Išankstiniai reikalavimai**: Sesijos 01, 06 Maršrutizatorius  
-**Sudėtingumas**: ⭐⭐⭐ Pažengęs
+**Trukmė**: 30–45 minutės  
+**Būtinos žinios**: 1 užsiėmimas, 6 užsiėmimas: maršrutizatorius  
+**Sudėtingumas**: ⭐⭐⭐ Pažengusiems
 
-**Ką išmoksite**:
-- Kurti daugiažingsnes AI linijas (planavimas → vykdymas → tobulinimas)
-- Integruoti maršrutizatorių išmaniajam modelių pasirinkimui
-- Įgyvendinti linijos klaidų valdymą ir atstatymą
-- Stebėti linijos našumą ir etapus
-- Kurti išplečiamas modelių kaip įrankių architektūras
+**Ko išmoksite**:
+- Kurti kelių etapų DI konvejerius (planavimas → vykdymas → tobulinimas)
+- Integruoti maršrutizatorių išmaniajam modelio parinkimui
+- Įgyvendinti konvejerio klaidų apdorojimą ir atkūrimą
+- Stebėti konvejerio našumą ir etapus
+- Kurti plečiamas modelių kaip įrankių architektūras
 
+**Pagrindinės sąvokos**: Konvejerio architektūra, kelių etapų apdorojimas, klaidų atkūrimas, plečiamumo šablonai
 
-**Pagrindinės sąvokos**: vamzdyno architektūra, daugiapakopis apdorojimas, klaidų atkūrimas, mastelio keitimo modeliai
-
-**Jūs sukursite**: daugiažingsnį intelektinį vamzdyną su maršrutizavimu
+**Ką sukursite**: Išmanųjį kelių etapų konvejerį su maršrutizavimu
 
 ---
 
 ## 🚀 Pradžia
 
-### Reikalavimai
+### Būtinos žinios
 
 **Sistemos reikalavimai**:
-- **OS**: Windows 10/11, macOS 11+, arba Linux (Ubuntu 20.04+)
-- **RAM**: minimaliai 8 GB, rekomenduojama 16 GB+
-- **Saugykla**: 10 GB+ laisvos vietos modeliams
-- **Techninė įranga**: CPU su AVX2; GPU (CUDA, Qualcomm NPU) neprivalomas
+- **OS**: Windows 10/11, macOS 11+ arba Linux (Ubuntu 20.04+)
+- **RAM**: mažiausiai 8 GB, rekomenduojama 16 GB ar daugiau
+- **Saugykla**: modeliams reikia bent 10 GB laisvos vietos
+- **Aparatinė įranga**: CPU su AVX2; GPU (CUDA, Qualcomm NPU) neprivaloma
 
 **Programinės įrangos reikalavimai**:
-- **Python 3.8+** su pip
+- **Python 3.11+** su pip
 - **Jupyter Notebook** arba **VS Code** su Jupyter plėtiniu
-- Įdiegta ir sukonfigūruota **Microsoft Foundry Local**
-- **Git** (klaidų klonavimui)
+- **Microsoft Foundry Local** įdiegta ir sukonfigūruota
+- **Git** (saugyklai klonuoti)
 
-### Diegimo žingsniai
+### Diegimo veiksmai
 
 #### 1. Įdiekite Foundry Local
 
@@ -357,7 +356,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Patikrinkite diegimą**:
+**Diegimo patikra**:
 ```bash
 foundry --version
 ```
@@ -365,230 +364,243 @@ foundry --version
 #### 2. Paruoškite Python aplinką
 
 ```bash
-# Pereiti į Workshop katalogą
+# Navigate to Workshop directory
 cd Workshop
 
-# Sukurti virtualią aplinką
+# Create virtual environment
 python -m venv .venv
 
-# Aktyvuoti virtualią aplinką
+# Activate virtual environment
 # Windows
 .venv\Scripts\activate
 # macOS/Linux
 source .venv/bin/activate
 
-# Įdiegti priklausomybes
+# Install dependencies
 pip install -r requirements.txt
 ```
 
 #### 3. Paleiskite Foundry Local
 
 ```bash
-# Įkelti modelį (automatiškai atsisiunčiama, jei reikia)
-foundry model run phi-4-mini
+# Load a model (auto-downloads if needed)
+foundry run phi-4-mini
 
-# Patikrinti, ar paslauga veikia
-foundry service status
+# Verify service is running
+foundry server status
 ```
 
 #### 4. Paleiskite Jupyter
 
 ```bash
-# Paleiskite Jupyter Notebook
+# Start Jupyter Notebook
 jupyter notebook notebooks/
 
-# Arba naudokite VS Code su Jupyter plėtiniu
+# Or use VS Code with Jupyter extension
 code notebooks/
 ```
 
 ### Greita patikra
 
-Paleiskite tai Python lange, kad patikrintumėte paruošimą:
+Paleiskite tai Python langelyje, kad patikrintumėte sąranką:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Inicializuoti tvarkyklę (automatiškai aptinka paslaugą)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Konfigūruoti OpenAI klientą
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
+
+# Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
-# Išbandyti pokalbio užbaigimą
+# Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Tikėtinas rezultatas**: pasisveikinimo atsakymas iš vietinio modelio.
+**Tikėtinas rezultatas**: Vietinio modelio atsakymas su pasisveikinimu.
 
 ---
 
-## 📝 Geriausios darbo su seminaru praktikos
+## 📝 Praktiniai patarimai dirbtuvių vedėjams
 
-### Instruktoriams
+### Dėstytojams
 
-**Prieš seminarą**:
-- ✅ Išsiųskite diegimo instrukcijas likus savaitei
-- ✅ Išbandykite visas užrašų knygeles taikiniame įrenginyje
-- ✅ Paruoškite dažniausiai pasitaikančių problemų sprendimo vadovą
-- ✅ Turėkite atsarginius modelius (phi-3.5-mini, jei phi-4-mini nepavyksta)
+**Prieš dirbtuves**:
+- ✅ Išsiųskite diegimo instrukcijas prieš savaitę
+- ✅ Išbandykite visus bloknotus tikslinėje aparatinėje įrangoje
+- ✅ Parenkite dažniausių problemų sprendimo vadovą
+- ✅ Paruoškite atsarginius modelius (phi-3.5-mini, jei phi-4-mini neveikia)
 - ✅ Sukurkite bendrą pokalbių kanalą klausimams
 
-**Seminaro metu**:
-- ✅ Pradėkite nuo greitos aplinkos patikros (5 minutės)
-- ✅ Iš karto dalinkitės trikčių šalinimo ištekliais
-- ✅ Skatinkite eksperimentavimą ir modifikacijas
-- ✅ Tikslingai organizuokite pertraukas (po kiekvienų 2 sesijų)
-- ✅ Turėkite asistentus 1:1 pagalbai
+**Dirbtuvių metu**:
+- ✅ Pradėkite nuo greito aplinkos patikrinimo (5 minutės)
+- ✅ Iškart pasidalykite problemų sprendimo ištekliais
+- ✅ Skatinkite eksperimentuoti ir atlikti pakeitimus
+- ✅ Strategiškai suplanuokite pertraukas (po kas 2 užsiėmimų)
+- ✅ Pasirūpinkite, kad padėjėjai galėtų padėti individualiai
 
-**Po seminaro**:
-- ✅ Pasidalykite visomis veikiančiomis užrašų knygelėmis ir sprendimais
+**Po dirbtuvių**:
+- ✅ Pasidalykite visais veikiančiais bloknotais ir sprendimais
 - ✅ Pateikite nuorodas į papildomus išteklius
-- ✅ Sukurkite atsiliepimų anketą patobulinimams
-- ✅ Siūlykite konsultacijų valandas papildomiems klausimams
+- ✅ Sukurkite tobulinimui skirtą grįžtamojo ryšio apklausą
+- ✅ Surenkite konsultacijų valandas tolesniems klausimams
 
-### Mokymosi dalyviams
+### Besimokantiesiems
 
-**Maksimizuokite savo mokymąsi**:
-- ✅ Baikite paruošimus prieš seminaro pradžią
-- ✅ Paleiskite kiekvieną kodo langelį patys (neskaitykite tik)
+**Mokykitės kuo efektyviau**:
+- ✅ Užbaikite sąranką prieš prasidedant dirbtuvėms
+- ✅ Patys paleiskite kiekvieną kodo langelį (ne tik skaitykite)
 - ✅ Eksperimentuokite su parametrais ir užklausomis
-- ✅ Užsirašykite įžvalgas ir pastebėjimus
-- ✅ Užduokite klausimus, kai užstringate (kiti taip pat gali turėti tokių klausimų)
+- ✅ Užsirašykite įžvalgas ir svarbias smulkmenas
+- ✅ Jei užstrigote, užduokite klausimų (tikėtina, kad kitiems kyla tas pats klausimas)
 
-**Dažnos klaidos, kurių reikia vengti**:
-- ❌ Nepraleiskite langelių vykdymo eiliškumo (vykdykite paeiliui)
-- ❌ Neskaitykite klaidų pranešimų atidžiai
-- ❌ Nepaleiskite skubėdami nesuprasdami
-- ❌ Nepaisyti Markdown paaiškinimų
-- ❌ Nesaugokite savo pakeistų užrašų knygelių
+**Dažnos klaidos, kurių reikėtų vengti**:
+- ❌ Praleisti langelių vykdymo tvarką (vykdykite paeiliui)
+- ❌ Atidžiai neperskaityti klaidų pranešimų
+- ❌ Skubėti ir nesistengti suprasti
+- ❌ Ignoruoti Markdown paaiškinimus
+- ❌ Neišsaugoti pakeistų bloknotų
 
 **Derinimo patarimai**:
-1. **Paslauga neveikia**: patikrinkite `foundry service status`
-2. **Importo klaidos**: įsitikinkite, kad virtuali aplinka aktyvuota
-3. **Modelis nerastas**: paleiskite `foundry model ls`, kad pamatytumėte įkrautus modelius
-4. **Lėtas veikimas**: patikrinkite RAM naudojimą, uždarykite kitas programas
-5. **Nenumatyti rezultatai**: paleiskite iš naujo branduolį ir vykdykite visus langelius nuo pradžios
+1. **Paslauga neveikia**: Patikrinkite `foundry server status`
+2. **Importavimo klaidos**: Patikrinkite, ar aktyvinta virtualioji aplinka
+3. **Modelis nerastas**: Paleiskite `foundry model list` kad būtų pateiktas įkeltų modelių sąrašas
+4. **Lėtas veikimas**: Patikrinkite RAM naudojimą, uždarykite kitas programas
+5. **Netikėti rezultatai**: Paleiskite branduolį iš naujo ir vykdykite visus langelius nuo pradžių
 
 ---
 
 ## 🔗 Papildomi ištekliai
 
-### Seminaro medžiaga
+### Dirbtuvių medžiaga
 
-- **[Pagrindinė seminaro vadovas](../Readme.md)** - apžvalga, mokymosi tikslai, karjeros galimybės
-- **[Python pavyzdžiai](../../../../Workshop/samples)** - atitinkami Python scenarijai kiekvienai sesijai
-- **[Sesijų vadovai](../../../../Workshop)** - Detalūs Markdown vadovai (Session01-06)
-- **[Scenarijai](../../../../Workshop/scripts)** - tikrinimo ir testavimo įrankiai
-- **[Trikčių šalinimas](./TROUBLESHOOTING.md)** - dažnos problemos ir sprendimai
-- **[Greita pradžia](./quickstart.md)** - spartus pradžios vadovas
+- **[Pagrindinis dirbtuvių vadovas](../Readme.md)** – apžvalga, mokymosi tikslai, karjeros galimybės
+- **[Python pavyzdžiai](../../../../Workshop/samples)** – kiekvieno užsiėmimo atitinkami Python scenarijai
+- **[Užsiėmimų vadovai](../../../../Workshop)** – išsamūs Markdown vadovai (Session01-06)
+- **[Scenarijai](../../../../Workshop/scripts)** – tikrinimo ir testavimo priemonės
+- **[Problemų sprendimas](./TROUBLESHOOTING.md)** – dažnos problemos ir jų sprendimai
+- **[Greita pradžia](./quickstart.md)** – trumpas pradžios vadovas
 
 ### Dokumentacija
 
-- **[Foundry Local dokumentacija](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Oficialūs Microsoft dokumentai
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK nuorodos
-- **[Sentence Transformers](https://www.sbert.net/)** - įterpimų modelių dokumentacija
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG vertinimo metrika
+- **[Foundry Local dokumentai](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** – oficiali Microsoft dokumentacija
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** – OpenAI SDK nuoroda
+- **[Sentence Transformers](https://www.sbert.net/)** – įterpinių modelių dokumentacija
+- **[RAGAS Framework](https://docs.ragas.io/)** – RAG vertinimo metrikos
 
 ### Bendruomenė
 
-- **[GitHub diskusijos](https://github.com/microsoft/edgeai-for-beginners/discussions)** - užduokite klausimus, dalinkitės projektais
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - bendruomenės pokalbių pagalba realiu laiku
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - techniniai klausimai ir atsakymai
+- **[GitHub diskusijos](https://github.com/microsoft/edgeai-for-beginners/discussions)** – užduokite klausimų, dalykitės projektais
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** – bendruomenės pagalba realiuoju laiku
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** – techniniai klausimai ir atsakymai
 
 ---
 
-## 🎯 Mokymosi kelio rekomendacijos
+## 🎯 Rekomendacijos dėl mokymosi kelio
 
-### Pradedančiųjų kelias (pradėkite čia)
+### Pradedančiųjų programa (Pradėkite čia)
 
-1. **Sesija 01** - Pokalbio paleidimas
-2. **Sesija 02** - RAG vamzdis
-3. **Sesija 03** - Modelių palyginimas
+1. **1 užsiėmimas** – pokalbio parengimas
+2. **2 užsiėmimas** – RAG konvejeris
+3. **3 užsiėmimas** – modelių palyginimas pagal etalonus
 
-**Laikas**: ~2 valandos | **Dėmesys**: pagrindiniai modeliai
-
----
-
-### Tarpinis kelias
-
-1. Baigti pradedančiųjų kelią
-2. **Sesija 02** - RAG vertinimas
-3. **Sesija 04** - Modelių palyginimas
-
-**Laikas**: ~4 valandos | **Dėmesys**: kokybė ir optimizavimas
+**Trukmė**: ~2 valandos | **Dėmesys**: pagrindiniai šablonai
 
 ---
 
-### Pažengusiųjų kelias (visas seminaras)
+### Pažengusiųjų programa
 
-1. Baigti tarpinį kelią
-2. **Sesija 05** - daugiaagentinis orkestratorius
-3. **Sesija 06** - modelių maršrutizatorius
-4. **Sesija 06** - daugiažingsnis vamzdis
+1. Užbaikite pradedančiųjų programą
+2. **2 užsiėmimas** – RAG vertinimas
+3. **4 užsiėmimas** – modelių palyginimas
 
-**Laikas**: ~6 valandos | **Dėmesys**: gamybos modeliai
+**Trukmė**: ~4 valandos | **Dėmesys**: kokybė ir optimizavimas
 
 ---
 
-### Pasirinktinio projekto kelias
+### Ekspertų programa (Visos dirbtuvės)
 
-1. Baigti pradedančiųjų kelią (Sesijos 01-03)
-2. Pasirinkite VIENĄ pažangią sesiją pagal savo tikslą:
-   - **Kursiate RAG programą?** → Sesija 02 Vertinimas
-   - **Optimizuojate našumą?** → Sesija 04 Palyginimas
-   - **Sudėtingi darbo srautai?** → Sesija 05 Orkestratorius
-   - **Mastelio keičiamoji architektūra?** → Sesija 06 Maršrutizatorius + Vamzdis
+1. Užbaikite pažengusiųjų programą
+2. **5 užsiėmimas** – kelių agentų orkestratorius
+3. **6 užsiėmimas** – modelių maršrutizatorius
+4. **6 užsiėmimas** – kelių etapų konvejeris
 
-**Laikas**: ~3 valandos | **Dėmesys**: projektui specifiniai įgūdžiai
+**Trukmė**: ~6 valandos | **Dėmesys**: produkcinės sistemos šablonai
+
+---
+
+### Individualaus projekto programa
+
+1. Užbaikite pradedančiųjų programą (1–3 užsiėmimai)
+2. Pasirinkite VIENĄ pažengusiųjų užsiėmimą pagal savo tikslą:
+   - **RAG programėlės kūrimas?** → 2 užsiėmimo vertinimas
+   - **Našumo optimizavimas?** → 4 užsiėmimo palyginimas
+   - **Sudėtingos darbo eigos?** → 5 užsiėmimo orkestratorius
+   - **Masteliuojama architektūra?** → 6 užsiėmimo maršrutizatorius + konvejeris
+
+**Trukmė**: ~3 valandos | **Dėmesys**: konkrečiam projektui reikalingi įgūdžiai
 
 ---
 
 ## 📊 Sėkmės rodikliai
 
-Sekite savo progresą pagal šiuos etapus:
+Stebėkite pažangą pagal šiuos etapus:
 
-- [ ] **Įdiegta sėkmingai** - Foundry Local veikia, visos priklausomybės įdiegtos
-- [ ] **Pirmas pokalbis** - Sesija 01 baigta, pokalbio transliacija veikia
-- [ ] **RAG sukurta** - Sesija 02 baigta, dokumentų klausimų-atsakymų sistema veikia
-- [ ] **Modeliai įvertinti** - Sesija 03 baigta, surinkti našumo duomenys
-- [ ] **Pritraukimo analizė** - Sesija 04 baigta, dokumentuoti modelio parinkimo kriterijai
-- [ ] **Agentai suderinti** - Sesija 05 baigta, daugiaagentinė sistema veikia
-- [ ] **Maršrutizavimas įdiegtas** - Sesija 06 baigta, intelektinis modelių pasirinkimas veikia
-- [ ] **Pasirinktinis projektas** - pritaikyti seminaro modeliai savo atvejui
+- [ ] **Sąranka baigta** – Foundry Local veikia, įdiegtos visos priklausomybės
+- [ ] **Pirmasis pokalbis** – baigtas 1 užsiėmimas, veikia srautinis pokalbis
+- [ ] **Sukurta RAG sistema** – baigtas 2 užsiėmimas, veikia dokumentų klausimų ir atsakymų sistema
+- [ ] **Modeliai išbandyti pagal etalonus** – baigtas 3 užsiėmimas, surinkti našumo duomenys
+- [ ] **Išanalizuoti kompromisai** – baigtas 4 užsiėmimas, užfiksuoti modelio pasirinkimo kriterijai
+- [ ] **Agentai orkestruoti** – baigtas 5 užsiėmimas, veikia kelių agentų sistema
+- [ ] **Įdiegtas maršrutizavimas** – baigtas 6 užsiėmimas, veikia išmanusis modelio parinkimas
+- [ ] **Individualus projektas** – pritaikyti dirbtuvių šablonai savo atvejui
 
 ---
 
-## 🤝 Prisidėkite
+## 🤝 Prisidėjimas
 
-Radote problemą ar turite pasiūlymą? Laukiame prisidėjimų!
+Pastebėjote problemą arba turite pasiūlymą? Kviečiame prisidėti!
 
-- **Praneškite apie problemas**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Siūlykite patobulinimus**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Siųskite PR**: vadovaukitės [Prisidėjimo gairėmis](../../AGENTS.md)
+- **Pranešti apie problemas**: [GitHub problemos](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Siūlyti patobulinimus**: [GitHub diskusijos](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Siųsti PR**: Vadovaukitės [Prisidėjimo gairės](../../AGENTS.md)
 
 ---
 
 ## 📄 Licencija
 
-Šis seminaras yra [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) saugyklos dalis ir licencijuotas pagal [MIT licenciją](../../../../LICENSE).
+Šios dirbtuvės yra dalis saugyklos [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) ir platinamos pagal [MIT licenciją](../../../../LICENSE).
 
 ---
 
-**Pasiruošę kurti gamybai paruoštas Edge AI programas?**  
-**Pradėkite nuo [Sesijos 01: Pokalbio paleidimas](./session01_chat_bootstrap.ipynb) →**
+**Pasiruošę kurti paruoštas naudoti Edge AI programas?**  
+**Pradėkite nuo [1 užsiėmimas: pokalbio parengimas](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Paskutinį kartą atnaujinta: 2025 m. spalio 8 d. | Seminars Versija: 2.0*
+*Paskutinį kartą atnaujinta: 2025 m. spalio 8 d. | Dirbtuvių versija: 2.0*
 
 ---
 

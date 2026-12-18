@@ -1,140 +1,140 @@
-# Workshop Notebooks - ပြဿနာဖြေရှင်းလမ်းညွှန်
+# Workshop Notebooks - ပြဿနာဖြေရှင်းခြင်း လမ်းညွှန်
 
-## အကြောင်းအရာများ
+## မာတိကာ
 
-- [ပုံမှန်ပြဿနာများနှင့် ဖြေရှင်းနည်းများ](../../../../Workshop/notebooks)
-- [Session 04 အထူးပြဿနာများ](../../../../Workshop/notebooks)
-- [Session 05 အထူးပြဿနာများ](../../../../Workshop/notebooks)
-- [Session 06 အထူးပြဿနာများ](../../../../Workshop/notebooks)
-- [Hardware အထူးပြဿနာများ](../../../../Workshop/notebooks)
-- [Diagnostic Commands](../../../../Workshop/notebooks)
-- [အကူအညီရယူခြင်း](../../../../Workshop/notebooks)
+- [အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ](#common-issues-and-solutions)
+- [Session 04 ဆိုင်ရာ ပြဿနာများ](#session-04-specific-issues)
+- [Session 05 ဆိုင်ရာ ပြဿနာများ](#session-05-specific-issues)
+- [Session 06 ဆိုင်ရာ ပြဿနာများ](#session-06-specific-issues)
+- [ဟာ့ဒ်ဝဲဆိုင်ရာ ပြဿနာများ](#hardware-specific-issues)
+- [စစ်ဆေးရှာဖွေရေး ကွန်မန်းများ](#diagnostic-commands)
+- [အကူအညီ ရယူခြင်း](#getting-help)
 
 ---
 
-## ပုံမှန်ပြဿနာများနှင့် ဖြေရှင်းနည်းများ
+## အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ
 
-### 🔴 CUDA Out of Memory
+### 🔴 CUDA မမ်မိုရီ မလုံလောက်ခြင်း
 
-**Error Message:**
+**အမှားစာတို:**
 ```
 CUDA failure 2: out of memory
 ```
-  
-**Root Cause:** GPU တွင် model ကို load လုပ်ရန် VRAM မလုံလောက်ပါ။
+
+**အရင်းခံအကြောင်းရင်း:** မော်ဒယ်ကို တင်ရန် GPU တွင် VRAM မလုံလောက်ပါ။
 
 **ဖြေရှင်းနည်းများ:**
 
-#### Option 1: CPU Variants ကို အသုံးပြုပါ (အကြံပြုသည်)
+#### ရွေးချယ်စရာ ၁: CPU ဗားရှင်းများကို အသုံးပြုပါ (အကြံပြုထားသည်)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-#### Option 2: GPU တွင် သေးငယ်သော Models ကို အသုံးပြုပါ
+
+#### ရွေးချယ်စရာ ၂: GPU တွင် ပိုသေးငယ်သော မော်ဒယ်များကို အသုံးပြုပါ
 ```python
 # Use only the smallest model
 CATALOG = {
     'qwen2.5-0.5b': {'capabilities':['general','code','summarize','classification'],'priority':1},
 }
 ```
-  
-#### Option 3: GPU Memory ကို ရှင်းလင်းပါ
+
+#### ရွေးချယ်စရာ ၃: GPU မမ်မိုရီကို ရှင်းလင်းပါ
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
-  
-#### Option 4: GPU Memory ကို တိုးမြှင့်ပါ (ဖြစ်နိုင်ပါက)
-- Browser tabs, video editors, သို့မဟုတ် GPU apps အခြားများကို ပိတ်ပါ  
-- Windows visual effects ကို လျှော့ချပါ  
-- Integrated + dedicated GPU ရှိပါက dedicated GPU ကို အသုံးပြုပါ  
+
+#### ရွေးချယ်စရာ ၄: GPU မမ်မိုရီကို တိုးမြှင့်ပါ (ဖြစ်နိုင်ပါက)
+- ဘရောက်ဇာတက်ဘ်များ၊ ဗီဒီယိုတည်းဖြတ်ရေးဆော့ဖ်ဝဲများ သို့မဟုတ် အခြား GPU အက်ပ်များကို ပိတ်ပါ
+- Windows ရုပ်ထွက်အကျိုးသက်ရောက်မှုများကို လျှော့ချပါ
+- ပေါင်းစပ် GPU နှင့် သီးခြား GPU ရှိပါက သီးခြား GPU ကို အသုံးပြုပါ
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: ချိတ်ဆက်မှု အမှား
 
-**Error Message:**
+**အမှားစာတို:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
-  
-**Root Cause:** Foundry Local service မရရှိနိုင်ခြင်း သို့မဟုတ် မလုပ်ဆောင်နေခြင်း။
+
+**အရင်းခံအကြောင်းရင်း:** Foundry Local ဝန်ဆောင်မှုသည် လုပ်ဆောင်နေခြင်း မရှိပါ သို့မဟုတ် ဝင်ရောက်အသုံးပြု၍ မရပါ။
 
 **ဖြေရှင်းနည်းများ:**
 
-#### Step 1: Service Status ကို စစ်ဆေးပါ
+#### အဆင့် ၁: ဝန်ဆောင်မှုအခြေအနေကို စစ်ဆေးပါ
 ```bash
-foundry service status
+foundry server status
 ```
-  
-#### Step 2: Service ရပ်နေပါက ပြန်စတင်ပါ
+
+#### အဆင့် ၂: ရပ်နေပါက ဝန်ဆောင်မှုကို စတင်ပါ
 ```bash
-foundry service start
+foundry server start
 ```
-  
-#### Step 3: Endpoint ကို အတည်ပြုပါ
+
+#### အဆင့် ၃: Endpoint ကို အတည်ပြုပါ
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
-  
-#### Step 4: လိုအပ်သော Models ကို Load လုပ်ပါ
+
+#### အဆင့် ၄: လိုအပ်သော မော်ဒယ်များကို တင်ပါ
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### Step 5: Notebook Kernel ကို ပြန်စတင်ပါ
-Service ကို စတင်ပြီး Models ကို Load လုပ်ပြီးနောက် Notebook Kernel ကို ပြန်စတင်ပြီး Cell အားလုံးကို ပြန်လည် run လုပ်ပါ။
+
+#### အဆင့် ၅: Notebook Kernel ကို ပြန်လည်စတင်ပါ
+ဝန်ဆောင်မှုကို စတင်ပြီး မော်ဒယ်များကို တင်ပြီးနောက် notebook kernel ကို ပြန်လည်စတင်ကာ ဆဲလ်အားလုံးကို ပြန်လည်လုပ်ဆောင်ပါ။
 
 ---
 
-### 🔴 Model Not Found in Catalog
+### 🔴 Catalog တွင် မော်ဒယ်ကို ရှာမတွေ့ပါ
 
-**Error Message:**
+**အမှားစာတို:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
-  
-**Root Cause:** Model ကို Foundry Local တွင် download သို့မဟုတ် load မလုပ်ထားခြင်း။
+
+**အရင်းခံအကြောင်းရင်း:** မော်ဒယ်ကို Foundry Local တွင် ဒေါင်းလုဒ်လုပ်ထားခြင်း သို့မဟုတ် တင်ထားခြင်း မရှိပါ။
 
 **ဖြေရှင်းနည်းများ:**
 
-#### Option 1: Models ကို Download လုပ်ပြီး Load လုပ်ပါ
+#### ရွေးချယ်စရာ ၁: မော်ဒယ်များကို ဒေါင်းလုဒ်လုပ်ပြီး တင်ပါ
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### Option 2: Auto-Selection Mode ကို အသုံးပြုပါ
-CATALOG ကို base model names (e.g., `-cpu` suffix မပါသော) သို့ update လုပ်ပါ:
+
+#### ရွေးချယ်စရာ ၂: အလိုအလျောက်ရွေးချယ်မှုမုဒ်ကို အသုံးပြုပါ
+အခြေခံမော်ဒယ်အမည်များကို အသုံးပြုရန် သင်၏ CATALOG ကို အပ်ဒိတ်လုပ်ပါ (မပါဘဲ `-cpu` နောက်ဆက်):
 
 ```python
 CATALOG = {
@@ -143,307 +143,305 @@ CATALOG = {
     'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-Foundry Local SDK သည် သင့် hardware အတွက် အကောင်းဆုံး variant (CPU, GPU, သို့မဟုတ် NPU) ကို အလိုအလျောက် ရွေးချယ်ပါမည်။
+
+Foundry Local SDK သည် အကောင်းဆုံးဗားရှင်းကို အလိုအလျောက် ရွေးချယ်ပေးမည် (CPU၊ GPU သို့မဟုတ် NPU) သင့်ဟာ့ဒ်ဝဲအတွက်။
 
 ---
 
-### 🔴 HttpResponseError: 500 - Failed Loading Model
+### 🔴 HttpResponseError: 500 - မော်ဒယ်တင်ရန် မအောင်မြင်ပါ
 
-**Error Message:**
+**အမှားစာတို:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
-  
-**Root Cause:** Model file သည် corrupted ဖြစ်ခြင်း သို့မဟုတ် hardware နှင့် မကိုက်ညီခြင်း။
+
+**အရင်းခံအကြောင်းရင်း:** မော်ဒယ်ဖိုင် ပျက်စီးနေခြင်း သို့မဟုတ် ဟာ့ဒ်ဝဲနှင့် ကိုက်ညီမှု မရှိခြင်း။
 
 **ဖြေရှင်းနည်းများ:**
 
-#### Model ကို ပြန်လည် Download လုပ်ပါ
+#### မော်ဒယ်ကို ပြန်ဒေါင်းလုဒ်လုပ်ပါ
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
-  
-#### အခြား Variant ကို အသုံးပြုပါ
+
+#### အခြားဗားရှင်းကို အသုံးပြုပါ
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
-  
 
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: မော်ဂျူး မတွေ့ပါ
 
-**Error Message:**
+**အမှားစာတို:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
-  
-**Root Cause:** foundry-local-sdk package မတင်ထားခြင်း။
+
+**အရင်းခံအကြောင်းရင်း:** foundry-local-sdk ပက်ကေ့ဂျ်ကို ထည့်သွင်းထားခြင်း မရှိပါ။
 
 **ဖြေရှင်းနည်းများ:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
-  
 
 ---
 
-### � Slow First Request
+### 🔴 ပထမတောင်းဆိုမှု နှေးကွေးခြင်း
 
-**Symptom:** ပထမဆုံး completion သည် 30+ စက္ကန့်ကြာပြီး နောက်တစ်ကြိမ် request များသည် မြန်ဆန်သည်။
+**လက္ခဏာ:** ပထမဆုံး completion လုပ်ဆောင်ရန် စက္ကန့် ၃၀ ကျော်ကြာသော်လည်း နောက်ပိုင်းတောင်းဆိုမှုများမှာ မြန်ဆန်သည်။
 
-**Root Cause:** ပထမ request တွင် service သည် model ကို memory ထဲသို့ load လုပ်နေသည်။
+**အရင်းခံအကြောင်းရင်း:** ဤသည်မှာ ပုံမှန်ဖြစ်စဉ်ဖြစ်သည် — ပထမဆုံးတောင်းဆိုမှုတွင် ဝန်ဆောင်မှုက မော်ဒယ်ကို မမ်မိုရီထဲသို့ တင်နေခြင်းဖြစ်သည်။
 
 **ဖြေရှင်းနည်းများ:**
 
-#### Models ကို ကြိုတင် Load လုပ်ပါ
+#### မော်ဒယ်များကို ကြိုတင်တင်ပါ
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-#### Service ကို အမြဲ run လုပ်ထားပါ
+
+#### ဝန်ဆောင်မှုကို ဆက်လက်လည်ပတ်နေစေပါ
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
-  
 
 ---
 
-## Session 04 အထူးပြဿနာများ
+## Session 04 ဆိုင်ရာ ပြဿနာများ
 
-### Wrong Port Configuration
+### Port ပြင်ဆင်သတ်မှတ်မှု မှားယွင်းခြင်း
 
-**Issue:** Notebook သည် မှားသော port (55769 vs 59959 vs 57127) သို့ ချိတ်ဆက်နေသည်။
+**ပြဿနာ:** Notebook သည် ခေတ်မမီတော့သော သို့မဟုတ် မမှန်ကန်သော endpoint ကို အသုံးပြုနေသည်။
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-1. Foundry Local သုံးနေသော port ကို စစ်ဆေးပါ:
+1. Foundry Local အသုံးပြုနေသော endpoint ကို စစ်ဆေးပါ-
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
-  
-2. Notebook ရှိ Cell 10 ကို update လုပ်ပါ:
+
+2. Notebook ရှိ Cell 10 ကို အပ်ဒိတ်လုပ်ပါ-
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
-  
-3. Kernel ကို ပြန်စတင်ပြီး Cell 6, 8, 10, 12, 16, 20, 22 ကို ပြန်လည် run လုပ်ပါ။
+
+3. Kernel ကို ပြန်လည်စတင်ပြီး ဆဲလ် 6၊ 8၊ 10၊ 12၊ 16၊ 20၊ 22 တို့ကို ပြန်လည်လုပ်ဆောင်ပါ
 
 ---
 
-### Wrong Model Selection
+### မော်ဒယ်ရွေးချယ်မှု မှားယွင်းခြင်း
 
-**Issue:** Notebook တွင် gpt-oss-20b သို့မဟုတ် qwen2.5-7b ကို ပြသနေပြီး qwen2.5-3b မဟုတ်ပါ။
+**ပြဿနာ:** Notebook တွင် qwen2.5-1.5b အစား gpt-oss-20b သို့မဟုတ် qwen2.5-7b ကို ပြသနေသည်
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-1. Notebook Kernel ကို ပြန်စတင်ပါ (ဟောင်းသော variable state ကို ရှင်းလင်းသည်)  
-2. Cell 10 ကို ပြန်လည် run လုပ်ပါ (Set Model Aliases)  
-3. Cell 12 ကို ပြန်လည် run လုပ်ပါ (Display Configuration)  
-4. **Verify:** Cell 12 တွင် `LLM Model: qwen2.5-3b` ဟု ပြသရမည်။
+1. Notebook kernel ကို ပြန်လည်စတင်ပါ (ယခင် variable အခြေအနေကို ရှင်းလင်းပေးသည်)
+2. Cell 10 ကို ပြန်လည်လုပ်ဆောင်ပါ (မော်ဒယ်အမည်ပြောင်များကို သတ်မှတ်ပါ)
+3. Cell 12 ကို ပြန်လည်လုပ်ဆောင်ပါ (ပြင်ဆင်သတ်မှတ်မှုကို ပြသပါ)
+4. **အတည်ပြုပါ:** Cell 12 တွင် ပြသသင့်သည် `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnostic Cell Fails
+### စစ်ဆေးရေးဆဲလ် မအောင်မြင်ခြင်း
 
-**Issue:** Cell 16 တွင် "❌ Foundry Local service not found!" ဟု ပြသသည်။
+**ပြဿနာ:** Cell 16 တွင် "❌ Foundry Local ဝန်ဆောင်မှုကို ရှာမတွေ့ပါ!"
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-1. Service သည် run လုပ်နေသည်ကို အတည်ပြုပါ:
+1. ဝန်ဆောင်မှု လည်ပတ်နေကြောင်း အတည်ပြုပါ-
 ```bash
-foundry service status
+foundry server status
 ```
-  
-2. Endpoint ကို manual စမ်းသပ်ပါ:
-```bash
-curl http://localhost:59959/v1/models
-```
-  
-3. curl သည် အလုပ်လုပ်ပြီး notebook မလုပ်ပါက:
-   - Notebook Kernel ကို ပြန်စတင်ပါ  
-   - Cells များကို အစဉ်လိုက် ပြန်လည် run လုပ်ပါ: 6, 8, 10, 12, 14, 16  
 
-4. curl မအလုပ်လုပ်ပါက:
-   - Service ကို စတင်ပါ: `foundry service start`  
-   - Models ကို Load လုပ်ပါ: `foundry model run phi-4-mini` နှင့် `foundry model run qwen2.5-3b`  
+2. endpoint ကို ကိုယ်တိုင် စမ်းသပ်ပါ-
+```bash
+curl http://localhost:<port>/v1/models
+```
+
+3. curl အလုပ်လုပ်သော်လည်း notebook အလုပ်မလုပ်ပါက-
+   - Notebook kernel ကို ပြန်လည်စတင်ပါ
+   - ဆဲလ်များကို အစဉ်လိုက် ပြန်လည်လုပ်ဆောင်ပါ- 6၊ 8၊ 10၊ 12၊ 14၊ 16
+
+4. curl မအောင်မြင်ပါက-
+   - ဝန်ဆောင်မှုကို စတင်ပါ- `foundry server start`
+   - မော်ဒယ်များကို တင်ပါ- `foundry run phi-4-mini` နှင့် `foundry run qwen2.5-1.5b`
 
 ---
 
-### Pre-flight Check Fails
+### ကြိုတင်စစ်ဆေးမှု မအောင်မြင်ခြင်း
 
-**Issue:** Cell 20 တွင် connection errors ကို diagnostic pass ဖြစ်သော်လည်း ပြသသည်။
+**ပြဿနာ:** စစ်ဆေးမှု အောင်မြင်သော်လည်း Cell 20 တွင် ချိတ်ဆက်မှု အမှားများ ပြနေသည်
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-1. Models များ load လုပ်ထားသည်ကို စစ်ဆေးပါ:
+1. မော်ဒယ်များ တင်ထားခြင်းရှိမရှိ စစ်ဆေးပါ-
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
-  
-2. Models မရှိပါက:
+
+2. မော်ဒယ်များ မရှိပါက-
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-3. Models များ load လုပ်ပြီးနောက် Cell 20 ကို ပြန်လည် run လုပ်ပါ။
+
+3. မော်ဒယ်များ တင်ပြီးနောက် Cell 20 ကို ပြန်လည်လုပ်ဆောင်ပါ
 
 ---
 
-### Comparison Fails with None Values
+### နှိုင်းယှဉ်မှုတွင် None တန်ဖိုးများ ပြသခြင်း
 
-**Issue:** Cell 22 သည် ပြီးမြောက်သော်လည်း latency ကို None ဟု ပြသသည်။
+**ပြဿနာ:** Cell 22 ပြီးဆုံးသော်လည်း latency ကို None ဟု ပြသနေသည်
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-1. Pre-flight pass ဖြစ်ထားသည်ကို စစ်ဆေးပါ (Cell 20)  
-2. Cell 22 ကို ပြန်လည် run လုပ်ပါ - ပထမ request တွင် models များ warm up လုပ်ရန် လိုအပ်နိုင်သည်  
-3. Models နှစ်ခုလုံး load လုပ်ထားသည်ကို အတည်ပြုပါ: `foundry model ls`  
+1. ကြိုတင်စစ်ဆေးမှုကို အရင်အောင်မြင်ထားကြောင်း စစ်ဆေးပါ (Cell 20)
+2. Cell 22 ကို ပြန်လည်လုပ်ဆောင်ပါ — ပထမဆုံးတောင်းဆိုမှုတွင် မော်ဒယ်များကို အဆင်သင့်ဖြစ်အောင် လုပ်ဆောင်ရန် လိုအပ်နိုင်သည်
+3. မော်ဒယ်နှစ်ခုစလုံး တင်ထားကြောင်း အတည်ပြုပါ- `foundry model list`
 
 ---
 
-## Session 05 အထူးပြဿနာများ
+## Session 05 ဆိုင်ရာ ပြဿနာများ
 
-### Agent Using Wrong Model
+### Agent က မော်ဒယ်မှား အသုံးပြုခြင်း
 
-**Issue:** Agent သည် မျှော်မှန်းထားသော model ကို မသုံးပါ။
+**ပြဿနာ:** Agent သည် မျှော်မှန်းထားသော မော်ဒယ်ကို အသုံးမပြုပါ
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-Configuration ကို အတည်ပြုပါ:
+ပြင်ဆင်သတ်မှတ်မှုကို အတည်ပြုပါ-
 ```python
 # Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
-  
-Models မှားနေပါက Kernel ကို ပြန်စတင်ပါ။
+
+မော်ဒယ်များ မမှန်ပါက kernel ကို ပြန်လည်စတင်ပါ။
 
 ---
 
-### Memory Context Overflow
+### မမ်မိုရီအတွင်း ဆက်စပ်အချက်အလက် ပြည့်လျှံခြင်း
 
-**Issue:** Agent response quality သည် အချိန်ကြာလာသည်နှင့်အမျှ ကျဆင်းနေသည်။
+**ပြဿနာ:** အချိန်ကြာလာသည်နှင့်အမျှ Agent ၏ တုံ့ပြန်မှုများ အရည်အသွေးကျဆင်းလာသည်
 
-**Solution:** အလိုအလျောက် ဖြေရှင်းထားပြီး - agents သည် memory တွင် နောက်ဆုံး message ၆ ခုသာ ထားရှိသည်။
+**ဖြေရှင်းနည်း:** အလိုအလျောက် ကိုင်တွယ်ပြီးဖြစ်သည် — Agent များသည် မမ်မိုရီထဲတွင် နောက်ဆုံးစာတို ၆ ခုကိုသာ ထိန်းသိမ်းထားသည်။
 
 ---
 
-## Session 06 အထူးပြဿနာများ
+## Session 06 ဆိုင်ရာ ပြဿနာများ
 
-### CPU vs GPU Model Confusion
+### CPU နှင့် GPU မော်ဒယ် ရောထွေးခြင်း
 
-**Issue:** ပုံမှန် configuration အသုံးပြုနေစဉ် CUDA errors ရရှိသည်။
+**ပြဿနာ:** မူလပြင်ဆင်သတ်မှတ်မှုကို အသုံးပြုသောအခါ CUDA အမှားများ ရရှိနေသည်
 
-**Solution:** ပုံမှန် configuration သည် ယခု CPU models ကို အသုံးပြုနေပါသည်။ CUDA errors ရရှိပါက:
+**ဖြေရှင်းနည်း:** ယခု မူလပြင်ဆင်သတ်မှတ်မှုတွင် CPU မော်ဒယ်များကို အသုံးပြုထားသည်။ CUDA အမှားများ တွေ့ပါက-
 
-1. Default CPU catalog ကို အသုံးပြုနေသည်ကို အတည်ပြုပါ:
+1. မူလ CPU catalog ကို အသုံးပြုနေကြောင်း အတည်ပြုပါ-
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-2. Kernel ကို ပြန်စတင်ပြီး Cell အားလုံးကို ပြန်လည် run လုပ်ပါ။
+
+2. Kernel ကို ပြန်လည်စတင်ပြီး ဆဲလ်အားလုံးကို ပြန်လည်လုပ်ဆောင်ပါ
 
 ---
 
-### Intent Detection Not Working
+### ရည်ရွယ်ချက်ကို သိရှိခြင်း အလုပ်မလုပ်ခြင်း
 
-**Issue:** Prompts များကို မှားသော models သို့ ပို့နေသည်။
+**ပြဿနာ:** Prompt များကို မော်ဒယ်မှားသို့ လမ်းကြောင်းပြောင်းပို့နေသည်
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 
-Intent detection ကို စမ်းသပ်ပါ:
+ရည်ရွယ်ချက်သိရှိမှုကို စမ်းသပ်ပါ-
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
     intent = detect_intent(prompt)
     print(f"{prompt[:50]}... → {intent}")
 ```
-  
-RULES ကို update လုပ်ပါ (patterns ကို လိုအပ်သလို ပြင်ဆင်ပါ)။
+
+ပုံစံများကို ချိန်ညှိရန် လိုအပ်ပါက RULES ကို အပ်ဒိတ်လုပ်ပါ။
 
 ---
 
-## Hardware အထူးပြဿနာများ
+## ဟာ့ဒ်ဝဲဆိုင်ရာ ပြဿနာများ
 
 ### NVIDIA GPU
 
-**GPU Status ကို စစ်ဆေးပါ:**
+**GPU အခြေအနေကို စစ်ဆေးပါ:**
 ```bash
 nvidia-smi
 ```
-  
-**ပုံမှန်ပြဿနာများ:**
-- **Driver မဟောင်းမရှင်း**: NVIDIA drivers ကို update လုပ်ပါ  
-- **CUDA version မကိုက်ညီ**: Foundry Local ကို ပြန်လည် install လုပ်ပါ  
-- **GPU memory fragmented**: System ကို ပြန်လည်စတင်ပါ  
+
+**အဖြစ်များသော ပြဿနာများ:**
+- **Driver ခေတ်မမီတော့ခြင်း**: NVIDIA driver များကို အပ်ဒိတ်လုပ်ပါ
+- **CUDA ဗားရှင်း မကိုက်ညီခြင်း**: Foundry Local ကို ပြန်လည်ထည့်သွင်းပါ
+- **GPU မမ်မိုရီ အပိုင်းပိုင်းကွဲနေခြင်း**: စနစ်ကို ပြန်လည်စတင်ပါ
 
 ### Qualcomm NPU
 
-**NPU Status ကို စစ်ဆေးပါ:**
+**NPU အခြေအနေကို စစ်ဆေးပါ:**
 ```bash
 foundry device info
 ```
-  
-**ပုံမှန်ပြဿနာများ:**
-- **NPU drivers မတင်ထားခြင်း**: Qualcomm NPU drivers ကို install လုပ်ပါ  
-- **NPU variant မရရှိနိုင်ခြင်း**: CPU variant ကို အသုံးပြုပါ  
-- **Windows version မဟောင်းနေခြင်း**: Windows 11 အနောက်ဆုံး version သို့ update လုပ်ပါ  
 
-### CPU-Only Systems
+**အဖြစ်များသော ပြဿနာများ:**
+- **NPU driver များ ထည့်သွင်းမထားခြင်း**: Qualcomm NPU driver များကို ထည့်သွင်းပါ
+- **NPU ဗားရှင်း မရရှိနိုင်ခြင်း**: CPU ဗားရှင်းကို အသုံးပြုပါ
+- **Windows ဗားရှင်း အလွန်ဟောင်းနေခြင်း**: နောက်ဆုံးထွက် Windows 11 သို့ အပ်ဒိတ်လုပ်ပါ
 
-**အကြံပြု Models:**
+### CPU သာရှိသော စနစ်များ
+
+**အကြံပြုထားသော မော်ဒယ်များ:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
-  
-**Performance Tips:**
-- သေးငယ်သော models ကို အသုံးပြုပါ  
-- max_tokens ကို လျှော့ချပါ  
-- ပထမ request အတွက် အချိန်ပိုပေးပါ  
+
+**စွမ်းဆောင်ရည်ဆိုင်ရာ အကြံပြုချက်များ:**
+- အသေးငယ်ဆုံး မော်ဒယ်များကို အသုံးပြုပါ
+- လျှော့ချပါ max_tokens
+- ပထမဆုံးတောင်းဆိုမှုအတွက် စောင့်ဆိုင်းချိန် ပိုပေးပါ
 
 ---
 
-## Diagnostic Commands
+## စစ်ဆေးရှာဖွေရေး ကွန်မန်းများ
 
-### အားလုံးကို စစ်ဆေးပါ
+### အရာအားလုံးကို စစ်ဆေးပါ
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -452,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
-  
+
 ### Python တွင်
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -468,105 +466,105 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
     print(f'✗ Service not reachable: {e}')
 ```
-  
 
 ---
 
-## အကူအညီရယူခြင်း
+## အကူအညီ ရယူခြင်း
 
-### 1. Logs ကို စစ်ဆေးပါ
+### ၁။ မှတ်တမ်းများကို စစ်ဆေးပါ
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
-  
-### 2. GitHub Issues
-- ရှိပြီးသား issues ကို ရှာပါ: https://github.com/microsoft/Foundry-Local/issues  
-- အသစ်သော issue တစ်ခုကို ဖန်တီးပါ:
-  - Error message (အပြည့်အစုံ)  
-  - `foundry service status` ၏ output  
-  - `foundry --version` ၏ output  
-  - GPU/NPU အချက်အလက် (nvidia-smi, စသည်)  
-  - ပြဿနာကို ထပ်မံဖြစ်ပေါ်စေသော လုပ်ဆောင်မှုများ  
 
-### 3. Documentation
-- **Main Repository**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
-- **CLI Reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md  
-- **Troubleshooting**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md  
+### ၂။ GitHub ပြဿနာများ
+- ရှိပြီးသား ပြဿနာများကို ရှာဖွေပါ- https://github.com/microsoft/Foundry-Local/issues
+- အောက်ပါတို့ပါဝင်သော ပြဿနာအသစ်တစ်ခု ဖန်တီးပါ-
+  - အမှားစာတို (စာသားအပြည့်အစုံ)
+  - ၏ ရလဒ် `foundry server status`
+  - ၏ ရလဒ် `foundry --version`
+  - GPU/NPU အချက်အလက် (nvidia-smi စသည်တို့။)
+  - ပြန်လည်ဖြစ်ပေါ်စေရန် အဆင့်များ
 
----
-
-## Quick Fixes Checklist
-
-အခက်အခဲများ ဖြစ်ပေါ်ပါက အောက်ပါအဆင့်များကို အစဉ်လိုက် စမ်းသပ်ပါ:
-
-- [ ] Service သည် run လုပ်နေသည်ကို စစ်ဆေးပါ: `foundry service status`  
-- [ ] Service ကို ပြန်စတင်ပါ: `foundry service stop && foundry service start`  
-- [ ] Model ရှိ/မရှိကို စစ်ဆေးပါ: `foundry model ls | grep phi-4-mini`  
-- [ ] လိုအပ်သော Models ကို Load လုပ်ပါ: `foundry model run phi-4-mini`  
-- [ ] GPU memory ကို စစ်ဆေးပါ: `nvidia-smi` (NVIDIA ဖြစ်ပါက)  
-- [ ] CPU variant ကို စမ်းသပ်ပါ: `phi-4-mini-cpu` ကို အသုံးပြုပါ  
-- [ ] Notebook Kernel ကို ပြန်စတင်ပါ  
-- [ ] Notebook outputs ကို ရှင်းလင်းပြီး Cell အားလုံးကို ပြန်လည် run လုပ်ပါ  
-- [ ] SDK ကို ပြန်လည် install လုပ်ပါ: `pip install --upgrade --force-reinstall foundry-local-sdk`  
-- [ ] System ကို ပြန်လည်စတင်ပါ (နောက်ဆုံးအဆင့်)  
+### ၃။ စာရွက်စာတမ်းများ
+- **ပင်မ Repository**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI ကိုးကားလမ်းညွှန်**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **ပြဿနာဖြေရှင်းခြင်း**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## ကာကွယ်ရေးအကြံပြုချက်များ
+## အမြန်ပြင်ဆင်ရန် စစ်ဆေးစာရင်း
+
+အဆင်မပြေသည့်အခါ ဤအဆင့်များကို အစဉ်လိုက် စမ်းကြည့်ပါ-
+
+- [ ] ဝန်ဆောင်မှု လည်ပတ်နေကြောင်း စစ်ဆေးပါ- `foundry server status`
+- [ ] ဝန်ဆောင်မှုကို ပြန်လည်စတင်ပါ- `foundry server stop && foundry server start`
+- [ ] မော်ဒယ် ရှိကြောင်း အတည်ပြုပါ- `foundry model list | grep phi-4-mini`
+- [ ] လိုအပ်သော မော်ဒယ်များကို တင်ပါ- `foundry run phi-4-mini`
+- [ ] GPU မမ်မိုရီကို စစ်ဆေးပါ- `nvidia-smi` (NVIDIA ဖြစ်ပါက)
+- [ ] ဥပမာ CPU သုံးနိုင်သော အခြေခံအမည်ပြောင်တစ်ခုကို အသုံးပြုပါ `qwen3-0.6b`; catalog ကို ဗားရှင်းရွေးချယ်ခွင့်ပေးပါ
+- [ ] Notebook kernel ကို ပြန်လည်စတင်ပါ
+- [ ] Notebook ရလဒ်များကို ရှင်းလင်းပြီး ဆဲလ်အားလုံးကို ပြန်လည်လုပ်ဆောင်ပါ
+- [ ] SDK ကို ပြန်လည်ထည့်သွင်းပါ- `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] စနစ်ကို ပြန်လည်စတင်ပါ (နောက်ဆုံးနည်းလမ်းအဖြစ်)
+
+---
+
+## ကြိုတင်ကာကွယ်ရေး အကြံပြုချက်များ
 
 ### အကောင်းဆုံး လုပ်ဆောင်နည်းများ
 
-1. **Service ကို အရင်ဆုံး စစ်ဆေးပါ:**
+1. **ဝန်ဆောင်မှုကို အရင်ဆုံး အမြဲစစ်ဆေးပါ:**
    ```bash
-   foundry service status
+   foundry server status
    ```
-  
-2. **ပုံမှန်အားဖြင့် CPU variants ကို အသုံးပြုပါ:**
+
+2. **မူလသတ်မှတ်အဖြစ် CPU ဗားရှင်းများကို အသုံးပြုပါ:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
-  
-3. **Notebook မ run မလုပ်မီ Models ကို ကြိုတင် Load လုပ်ပါ:**
+
+3. **Notebook များကို မလုပ်ဆောင်မီ မော်ဒယ်များကို ကြိုတင်တင်ပါ:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
-  
-4. **Service ကို အမြဲ run လုပ်ထားပါ:**
-   - Service ကို မလိုအပ်ဘဲ ရပ်/စတင်မလုပ်ပါနှင့်  
-   - Sessions အကြား background တွင် run လုပ်ထားပါ  
 
-5. **Resources ကို စောင့်ကြည့်ပါ:**
-   - Notebook မ run မလုပ်မီ GPU memory ကို စစ်ဆေးပါ  
-   - မလိုအပ်သော GPU applications ကို ပိတ်ပါ  
-   - Task Manager / nvidia-smi ကို အသုံးပြုပါ  
+4. **ဝန်ဆောင်မှုကို ဆက်လက်လည်ပတ်နေစေပါ:**
+   - မလိုအပ်ဘဲ ဝန်ဆောင်မှုကို ရပ်ပြီး/ပြန်စခြင်း မလုပ်ပါနှင့်
+   - စက်ရှင်များကြားတွင် နောက်ကွယ်၌ လည်ပတ်နေစေပါ
 
-6. **အမြဲ update လုပ်ပါ:**
+5. **ရင်းမြစ်များကို စောင့်ကြည့်ပါ:**
+   - မလုပ်ဆောင်မီ GPU မမ်မိုရီကို စစ်ဆေးပါ
+   - မလိုအပ်သော GPU အက်ပ်များကို ပိတ်ပါ
+   - Task Manager ကို အသုံးပြုပါ / nvidia-smi
+
+6. **ပုံမှန် အပ်ဒိတ်လုပ်ပါ:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
-  
 
 ---
 
-**နောက်ဆုံး Update:** October 8, 2025  
+**နောက်ဆုံးအပ်ဒိတ်:** ၂၀၂၅ ခုနှစ် အောက်တိုဘာ ၈ ရက်
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားယူမှုမှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

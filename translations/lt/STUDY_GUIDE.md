@@ -1,778 +1,713 @@
-# EdgeAI pradedantiesiems: mokymosi keliai ir studijų tvarkaraštis
+# „EdgeAI“ pradedantiesiems: mokymosi kryptys ir studijų tvarkaraštis
 
-### Koncentruotas mokymosi kelias (1 savaitė)
+Kursą sudaro įvadas ir 01–08 moduliai. Toliau pateiktos kryptys padės
+pasirinkti jūsų tikslus atitinkančią seką, o tada – susijusias užduotis ir
+pavyzdžius.
 
-| Diena | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 0 diena | Modulis 0: Įvadas į EdgeAI | 1-2 valandos |
-| 1 diena | Modulis 1: EdgeAI pagrindai | 3 valandos |
-| 2 diena | Modulis 2: SLM pagrindai | 3 valandos |
-| 3 diena | Modulis 3: SLM diegimas | 2 valandos |
-| 4-5 dienos | Modulis 4: Modelio optimizavimas (6 karkasai) | 4 valandos |
-| 6 diena | Modulis 5: SLMOps | 3 valandos |
-| 7 diena | Modulis 6-7: AI agentai ir kūrimo įrankiai | 4 valandos |
-| 8 diena | Modulis 8: Foundry Local įrankių rinkinys (moderni įgyvendinimo versija) | 1 valanda |
-
-### Koncentruotas mokymosi kelias (2 savaitės)
-
-| Diena | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 1-2 dienos | Modulis 1: EdgeAI pagrindai | 3 valandos |
-| 3-4 dienos | Modulis 2: SLM pagrindai | 3 valandos |
-| 5-6 dienos | Modulis 3: SLM diegimas | 2 valandos |
-| 7-8 dienos | Modulis 4: Modelio optimizavimas | 4 valandos |
-| 9-10 dienos | Modulis 5: SLMOps | 3 valandos |
-| 11-12 dienos | Modulis 6: AI agentai | 2 valandos |
-| 13-14 dienos | Modulis 7: Kūrimo įrankiai | 3 valandos |
-
-### Ne visą darbo dieną (4 savaitės)
-
-| Savaitė | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 1 savaitė | Modulis 1-2: Pagrindai ir SLM pagrindai | 6 valandos |
-| 2 savaitė | Modulis 3-4: Diegimas ir optimizavimas | 6 valandos |
-| 3 savaitė | Modulis 5-6: SLMOps ir AI agentai | 5 valandos |
-| 4 savaitė | Modulis 7: Kūrimo įrankiai ir integracija | 3 valandos |
-
-| Diena | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 0 diena | Modulis 0: Įvadas į EdgeAI | 1-2 valandos |
-| 1-2 dienos | Modulis 1: EdgeAI pagrindai | 3 valandos |
-| 3-4 dienos | Modulis 2: SLM pagrindai | 3 valandos |
-| 5-6 dienos | Modulis 3: SLM diegimas | 2 valandos |
-| 7-8 dienos | Modulis 4: Modelio optimizavimas | 4 valandos |
-| 9-10 dienos | Modulis 5: SLMOps | 3 valandos |
-| 11-12 dienos | Modulis 6: SLM agentiniai sistemai | 2 valandos |
-| 13-14 dienos | Modulis 7: EdgeAI įdiegimo pavyzdžiai | 2 valandos |
-
-| Modulis | Užbaigimo data | Pritaikytos valandos | Pagrindinės išvados |
-|--------|----------------|-------------|--------------|
-| Modulis 0: Įvadas į EdgeAI | | | |
-| Modulis 1: EdgeAI pagrindai | | | |
-| Modulis 2: SLM pagrindai | | | |
-| Modulis 3: SLM diegimas | | | |
-| Modulis 4: Modelio optimizavimas (6 karkasai) | | | |
-| Modulis 5: SLMOps | | | |
-| Modulis 6: SLM agentiniai sistemai | | | |
-| Modulis 7: EdgeAI įdiegimo pavyzdžiai | | | |
-| Praktinės užduotys | | | |
-| Mini projektas | | | |
-
-### Ne visą darbo dieną (4 savaitės)
-
-| Savaitė | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 1 savaitė | Modulis 1-2: Pagrindai ir SLM pagrindai | 6 valandos |
-| 2 savaitė | Modulis 3-4: Diegimas ir optimizavimas | 6 valandos |
-| 3 savaitė | Modulis 5-6: SLMOps ir AI agentai | 5 valandos |
-| 4 savaitė | Modulis 7: Kūrimo įrankiai ir integracija | 3 valandos |
+Saugykloje nenurodoma viena patvirtinta bendra trukmė. Module08 pateikiami
+atskirų skyrių trukmės įverčiai, tačiau kai kuriuose skyriuose naudojami tie patys pavyzdžiai. Šiuos
+įverčius laikykite atskirų skyrių gairėmis, o ne laiku, kurio reikia unikaliam
+visam kursui užbaigti.
 
 ## Įvadas
 
-Sveiki atvykę į EdgeAI pradedantiesiems studijų vadovą! Šis dokumentas skirtas padėti jums efektyviai naršyti mokymo medžiagą ir maksimaliai pagerinti jūsų mokymosi patirtį. Jame pateikiami struktūruoti mokymosi keliai, siūlomi studijų tvarkaraščiai, svarbiausių sąvokų santraukos ir papildomi šaltiniai gilinti Edge AI technologijų supratimą.
+Sveiki atvykę į „EdgeAI“ pradedantiesiems skirtą mokymosi vadovą! Šis dokumentas padės veiksmingai naudotis kurso medžiaga ir maksimaliai išnaudoti mokymosi patirtį. Jame pateikiamos struktūruotos mokymosi kryptys, siūlomi studijų tvarkaraščiai, svarbiausių sąvokų santraukos ir papildomi ištekliai, padėsiantys geriau suprasti „Edge AI“ technologijas.
 
-Tai trumpas 20 valandų kursas, kuris pateikia esmines žinias apie EdgeAI efektyviu laiko požiūriu, todėl jis puikiai tinka užimtiems profesionalams ir studentams, norintiems greitai įgyti praktinių įgūdžių šioje sparčiai vystomoje srityje.
+Naudokite šį vadovą studijoms planuoti, o ne kaip fiksuotos trukmės kursą. Reikalingas
+laikas priklauso nuo to, kuriuos modulius, pasirinktinius pavyzdžius ir užduotis
+atliksite.
 
 ## Kurso apžvalga
 
-Šis kursas suskirstytas į aštuonis išsamius modulius:
+Kursą sudaro įvadas ir aštuoni moduliai:
 
-0. **Įvadas į EdgeAI** - Pagrindai ir konteksto nustatymas su pramonės taikymu ir mokymosi tikslais
-1. **EdgeAI pagrindai ir transformacija** - Pagrindinių sąvokų ir technologinių pokyčių supratimas
-2. **Mažų kalbos modelių pagrindai** - Įvairių SLM šeimų ir jų architektūrų tyrinėjimas
-3. **Mažų kalbos modelių diegimas** - Praktinių diegimo strategijų įgyvendinimas
-4. **Modelių formato konvertavimas ir kvantizavimas** - Pažangus optimizavimas su 6 karkasais, įskaitant OpenVINO
-5. **SLMOps - mažų kalbos modelių operacijos** - Produkcijos ciklo valdymas ir diegimas
-6. **SLM agentinės sistemos** - AI agentai, funkcijų kvietimas ir Model Context protokolas
-7. **EdgeAI įgyvendinimo pavyzdžiai** - AI įrankių rinkinys, Windows kūrimas ir platformai specifiniai sprendimai
-8. **Microsoft Foundry Local – pilnas kūrėjo įrankių rinkinys** - Vietinis kūrimas su hibridine Azure integracija (Modulis 08)
+0. **Įvadas į „EdgeAI“** – pagrindai ir kontekstas, pramonės taikymo sritys bei mokymosi tikslai
+1. **„EdgeAI“ pagrindai ir transformacija** – pagrindinių sąvokų ir technologinio pokyčio supratimas
+2. **Mažųjų kalbos modelių pagrindai** – įvairių SLM šeimų ir jų architektūrų nagrinėjimas
+3. **Mažųjų kalbos modelių diegimas** – praktinių diegimo strategijų įgyvendinimas
+4. **Modelių formatų konvertavimas ir kvantavimas** – pažangus optimizavimas naudojant 6 sistemas, įskaitant „OpenVINO“
+5. **SLMOps – mažųjų kalbos modelių operacijos** – gamybos ciklo valdymas ir diegimas
+6. **SLM agentinės sistemos** – DI agentai, funkcijų iškvietimas ir „Model Context Protocol“
+7. **„EdgeAI“ įgyvendinimo pavyzdžiai** – „AI Toolkit“, kūrimas sistemoje „Windows“ ir platformoms pritaikytas įgyvendinimas
+8. **„Microsoft Foundry Local“ – išsamus kūrėjų įrankių rinkinys** – vietinis kūrimas su hibridine „Azure“ integracija (08 modulis)
 
-## Kaip naudotis šiuo studijų vadovu
+## Kaip naudotis šiuo mokymosi vadovu
 
-- **Pažangus mokymasis**: Sekite modulius tvarka, kad užtikrintumėte nuoseklią mokymosi patirtį
-- **Žinių patikrinimas**: Naudokite savęs vertinimo klausimus po kiekvienos dalies
-- **Praktinis mokymasis**: Atlikite siūlomas užduotis, kad sustiprintumėte teorines sąvokas
-- **Papildomi šaltiniai**: Tyrinėkite papildomą medžiagą temomis, kurios labiausiai domina
+- **Nuoseklus mokymasis**: Kad mokymosi patirtis būtų kuo vientisesnė, modulius atlikite iš eilės
+- **Žinių patikrinimas**: Po kiekvieno skyriaus atsakykite į savęs vertinimo klausimus
+- **Praktika**: Atlikite siūlomas užduotis, kad įtvirtintumėte teorines sąvokas
+- **Papildomi ištekliai**: Peržiūrėkite papildomą jus labiausiai dominančių temų medžiagą
 
-## Studijų tvarkaraščio rekomendacijos
+## Rekomenduojamas studijų tvarkaraštis
 
-### Koncentruotas mokymosi kelias (1 savaitė)
+### Intensyvaus mokymosi kryptis
 
-| Diena | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 0 diena | Modulis 0: Įvadas į EdgeAI | 1-2 valandos |
-| 1-2 dienos | Modulis 1: EdgeAI pagrindai | 6 valandos |
-| 3-4 dienos | Modulis 2: SLM pagrindai | 8 valandos |
-| 5 diena | Modulis 3: SLM diegimas | 3 valandos |
-| 6 diena | Modulis 8: Foundry Local įrankių rinkinys | 3 valandos |
+Nuosekliai pereikite įvadą ir 01–08 modulius. Susitelkite į kiekvieno
+modulio mokymosi tikslus, o tada pasirinkite jūsų
+patirtį ir turimą aplinką atitinkančias užduotis.
 
-### Ne visą darbo dieną (3 savaitės)
+### Neakivaizdinio mokymosi kryptis
 
-| Savaitė | Dėmesys | Numatomos valandos |
-|------|-------|------------------|
-| 1 savaitė | Modulis 0: Įvadas + Modulis 1: EdgeAI pagrindai | 7-9 valandos |
-| 2 savaitė | Modulis 2: SLM pagrindai | 7-8 valandos |
-| 3 savaitė | Modulis 3: SLM diegimas (3 val.) + Modulis 8: Foundry Local įrankių rinkinys (2-3 val.) | 5-6 valandos |
+| Studijų blokas | Dėmesio sritis |
+|-------------|-------|
+| 1 | 01–02 moduliai: „Edge AI“ pagrindai ir SLM modelių šeimos |
+| 2 | 03–04 moduliai: vietinis ir debesijos diegimas bei modelių optimizavimas |
+| 3 | 05–07 moduliai: SLMOps, DI agentai ir įgyvendinimas platformose |
+| 4 | 08 modulis: „Foundry Local“ pavyzdžiai ir pasirenkamos pažangios temos |
 
-## Modulis 0: Įvadas į EdgeAI
+## 0 modulis: įvadas į „EdgeAI“
 
 ### Pagrindiniai mokymosi tikslai
 
-- Suprasti, kas yra Edge AI ir kodėl tai svarbu šiuolaikinėje technologijų aplinkoje
-- Identifikuoti pagrindines pramonės šakas, kurias transformavo Edge AI, ir jų specifinius naudojimo atvejus
-- Suprasti nedidelių kalbos modelių (SLM) privalumus diegiant edge aplinkoje
-- Nustatyti aiškius mokymosi lūkesčius ir kursų rezultatus
-- Atpažinti karjeros galimybes ir įgūdžių reikalavimus Edge AI srityje
+- Suprasti, kas yra „Edge AI“ ir kodėl jis svarbus šiuolaikinių technologijų aplinkoje
+- Nustatyti pagrindines „Edge AI“ transformuojamas pramonės šakas ir konkrečius jų taikymo atvejus
+- Suprasti mažųjų kalbos modelių pranašumus (SLM) diegimui kraštiniuose įrenginiuose
+- Nustatyti aiškius viso kurso mokymosi lūkesčius ir rezultatus
+- Atpažinti karjeros galimybes ir įgūdžių reikalavimus „Edge AI“ srityje
 
-### Studijų dėmesio sritys
+### Pagrindinės studijų sritys
 
-#### Skirsnis 1: Edge AI paradigma ir apibrėžimas
-- **Pirmenybės sąvokos**: 
-  - Edge AI vs tradicinis debesijos AI apdorojimas
-  - Aparatūros, modelio optimizavimo ir verslo poreikių susiliejimas
-  - Realiojo laiko, privatumo saugojimo ir ekonomiško AI diegimo principai
+#### 1 skyrius: „Edge AI“ paradigma ir apibrėžimas
+- **Svarbiausios sąvokos**: 
+  - „Edge AI“ ir tradicinis DI apdorojimas debesijoje
+  - Aparatinės įrangos, modelių optimizavimo ir verslo poreikių konvergencija
+  - DI diegimas realiuoju laiku, užtikrinant privatumą ir ekonomiškumą
 
-#### Skirsnis 2: Pramonės taikymai
-- **Pirmenybės sąvokos**: 
+#### 2 skyrius: Taikymas pramonėje
+- **Svarbiausios sąvokos**: 
   - Gamyba ir pramonė 4.0: prognozuojamoji priežiūra ir kokybės kontrolė
-  - Sveikatos apsauga: diagnostinė vaizdų analizė ir pacientų stebėjimas
-  - Autonominės sistemos: savarankiškai važiuojantys automobiliai ir transportas
-  - Išmanieji miestai: eismo valdymas ir viešasis saugumas
-  - Vartotojų technologijos: išmanieji telefonai, nešiojami įrenginiai ir išmanieji namai
+  - Sveikatos priežiūra: diagnostinių vaizdų analizė ir pacientų stebėjimas
+  - Autonominės sistemos: savivaldžiai automobiliai ir transportas
+  - Išmanieji miestai: eismo valdymas ir visuomenės saugumas
+  - Vartotojų technologijos: išmanieji telefonai, dėvimoji elektronika ir išmanieji namai
 
-#### Skirsnis 3: Mažų kalbos modelių pagrindai
-- **Pirmenybės sąvokos**: 
+#### 3 skyrius: Mažųjų kalbos modelių pagrindai
+- **Svarbiausios sąvokos**: 
   - SLM charakteristikos ir našumo palyginimai
   - Parametrų efektyvumo ir galimybių kompromisai
-  - Edge diegimo apribojimai ir optimizavimo strategijos
+  - Diegimo kraštiniuose įrenginiuose apribojimai ir optimizavimo strategijos
 
-#### Skirsnis 4: Mokymosi sistema ir karjeros kelias
-- **Pirmenybės sąvokos**: 
-  - Kurso architektūra ir pažangus meistriškumo požiūris
-  - Techniniai įgūdžiai ir praktinės įgyvendinimo tikslai
-  - Karjeros augimo galimybės ir pramonės taikymai
+#### 4 skyrius: Mokymosi sistema ir karjeros kelias
+- **Svarbiausios sąvokos**: 
+  - Kurso struktūra ir laipsniško įgūdžių įsisavinimo metodas
+  - Techniniai įgūdžiai ir praktinio įgyvendinimo tikslai
+  - Karjeros galimybės ir pritaikymas pramonėje
 
 ### Savęs vertinimo klausimai
 
-1. Kokios yra trys pagrindinės technologinės tendencijos, leidžiančios įgyvendinti Edge AI?
-2. Palyginkite Edge AI ir debesijos AI privalumus bei iššūkius.
-3. Išvardinkite tris pramonės šakas, kuriose Edge AI suteikia svarbią verslo vertę, ir paaiškinkite kodėl.
-4. Kaip mažieji kalbos modeliai daro Edge AI praktišką realiame diegime?
+1. Kokios trys pagrindinės technologijų tendencijos sudarė sąlygas „Edge AI“ atsirasti?
+2. Palyginkite „Edge AI“ pranašumus ir iššūkius su debesijos DI.
+3. Įvardykite tris pramonės šakas, kuriose „Edge AI“ teikia reikšmingą verslo vertę, ir paaiškinkite kodėl.
+4. Kaip mažieji kalbos modeliai leidžia praktiškai diegti „Edge AI“ realiomis sąlygomis?
 5. Kokius pagrindinius techninius įgūdžius įgysite šiame kurse?
-6. Apibūdinkite keturių etapų mokymosi metodu, taikomu šiame kurse.
+6. Apibūdinkite šiame kurse taikomą keturių etapų mokymosi metodą.
 
 ### Praktinės užduotys
 
-1. **Pramonės tyrimas**: Pasirinkite vieną pramonės taikymą ir ištirkite realų Edge AI įgyvendinimą (30 minučių)
-2. **Modelių tyrinėjimas**: Naršykite prieinamus mažus kalbos modelius Hugging Face platformoje ir palyginkite jų parametrų skaičių bei galimybes (30 minučių)
-3. **Mokymosi planavimas**: Peržiūrėkite visas kurso struktūras ir susikurkite asmeninį studijų tvarkaraštį (15 minučių)
+1. **Pramonės tyrimas**: Pasirinkite vieną taikymo pramonėje atvejį ir išnagrinėkite realų „Edge AI“ įgyvendinimą (30 minučių)
+2. **Modelių tyrinėjimas**: Naršykite „Hugging Face“ siūlomus mažuosius kalbos modelius ir palyginkite jų parametrų skaičių bei galimybes (30 minučių)
+3. **Mokymosi planavimas**: Peržiūrėkite visą kurso struktūrą ir sudarykite asmeninį studijų tvarkaraštį (15 minučių)
 
 ### Papildoma medžiaga
 
-- [Edge AI rinkos apžvalga - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
-- [Mažieji kalbos modeliai - Hugging Face](https://huggingface.co/blog/small-language-models)
-- [Edge Computing Foundation](https://www.edgecomputing.org/)
+- [„Edge AI“ rinkos apžvalga – „McKinsey“](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
+- [Mažųjų kalbos modelių apžvalga – „Hugging Face“](https://huggingface.co/blog/small-language-models)
+- [„Edge Computing Foundation“](https://www.edgecomputing.org/)
 
-## Modulis 1: EdgeAI pagrindai ir transformacija
+## 1 modulis: „EdgeAI“ pagrindai ir transformacija
 
 ### Pagrindiniai mokymosi tikslai
 
-- Suprasti skirtumus tarp debesijos ir edge AI
-- Įvaldyti pagrindines optimizavimo technikas resursus ribojančioje aplinkoje
-- Analizuoti realius EdgeAI technologijų panaudojimo atvejus
-- Paruošti vystymo aplinką EdgeAI projektams
+- Suprasti debesijos ir kraštinių įrenginių DI skirtumus
+- Įvaldyti pagrindinius ribotų išteklių aplinkoms skirtus optimizavimo metodus
+- Analizuoti realius „EdgeAI“ technologijų taikymo atvejus
+- Parengti „EdgeAI“ projektų kūrimo aplinką
 
-### Studijų dėmesio sritys
+### Pagrindinės studijų sritys
 
-#### Skirsnis 1: EdgeAI pagrindai
-- **Pirmenybės sąvokos**: 
-  - Edge vs. Cloud kompiuterijos paradigmų palyginimas
-  - Modelių kvantizavimo metodai
-  - Aparatūros pagreičio galimybės (NPU, GPU, CPU)
+#### 1 skyrius: „EdgeAI“ pagrindai
+- **Svarbiausios sąvokos**: 
+  - Kraštinių įrenginių ir debesijos skaičiavimo paradigmos
+  - Modelių kvantavimo metodai
+  - Aparatinio spartinimo parinktys (NPU, GPU, CPU)
   - Privatumo ir saugumo pranašumai
 
 - **Papildoma medžiaga**:
-  - [TensorFlow Lite dokumentacija](https://www.tensorflow.org/lite)
-  - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
-  - [Edge Impulse dokumentacija](https://docs.edgeimpulse.com)
+  - [„TensorFlow Lite“ dokumentacija](https://www.tensorflow.org/lite)
+  - [„ONNX Runtime“ „GitHub“ saugykla](https://github.com/microsoft/onnxruntime)
+  - [„Edge Impulse“ dokumentacija](https://docs.edgeimpulse.com)
 
-#### Skirsnis 2: Realių atvejų analizė
-- **Pirmenybės sąvokos**: 
-  - Microsoft Phi ir Mu modelių ekosistema
-  - Praktiniai įgyvendinimai įvairiose pramonės šakose
-  - Diegimo aplinkybės
+#### 2 skyrius: Realūs atvejų tyrimai
+- **Svarbiausios sąvokos**: 
+  - „Microsoft Phi“ ir „Mu“ modelių ekosistema
+  - Praktinis taikymas įvairiose pramonės šakose
+  - Diegimo aspektai
 
-#### Skirsnis 3: Praktinis įgyvendinimo vadovas
-- **Pirmenybės sąvokos**: 
-  - Vystymo aplinkos paruošimas
-  - Kvantizavimo ir optimizavimo įrankiai
-  - EdgeAI įgyvendinimų vertinimo metodai
+#### 3 skyrius: Praktinio įgyvendinimo vadovas
+- **Svarbiausios sąvokos**: 
+  - Kūrimo aplinkos parengimas
+  - Kvantavimo ir optimizavimo įrankiai
+  - „EdgeAI“ įgyvendinimų vertinimo metodai
 
-#### Skirsnis 4: Edge diegimo aparatūra
-- **Pirmenybės sąvokos**: 
-  - Aparatūros platformų palyginimai
-  - Optimizavimo strategijos specifinei aparatuŗai
-  - Diegimo svarstymai
+#### 4 skyrius: Aparatinė įranga diegimui kraštiniuose įrenginiuose
+- **Svarbiausios sąvokos**: 
+  - Aparatinės platformos palyginimas
+  - Konkrečiai aparatinei įrangai pritaikytos optimizavimo strategijos
+  - Diegimo aspektai
 
 ### Savęs vertinimo klausimai
 
-1. Palyginkite ir apibūdinkite debesijos ir edge AI įgyvendinimus.
-2. Paaiškinkite tris pagrindines technikas modelių optimizavimui edge diegimui.
-3. Kokie yra pagrindiniai EdgeAI modelių veikimo privalumai prie paties įrenginio?
-4. Apibūdinkite modelio kvantizavimo procesą ir jo poveikį našumui.
-5. Paaiškinkite, kaip skirtingi aparatūros pagreičiai (NPU, GPU, CPU) veikia EdgeAI diegimą.
+1. Palyginkite debesijos ir kraštinių įrenginių DI įgyvendinimus bei aptarkite jų skirtumus.
+2. Paaiškinkite tris pagrindinius modelių optimizavimo diegimui kraštiniuose įrenginiuose metodus.
+3. Kokie pagrindiniai DI modelių vykdymo kraštiniuose įrenginiuose pranašumai?
+4. Apibūdinkite modelio kvantavimo procesą ir jo poveikį našumui.
+5. Paaiškinkite, kaip skirtingi aparatinės įrangos spartintuvai (NPU, GPU, CPU) veikia „EdgeAI“ diegimą.
 
 ### Praktinės užduotys
 
-1. **Greitas aplinkos paruošimas**: Sukonfigūruokite minimalų vystymo aplinką su pagrindiniais paketais (30 minučių)
-2. **Modelio tyrinėjimas**: Parsisiųskite ir išanalizuokite iš anksto apmokytą mažą kalbos modelį (1 valanda)
-3. **Pagrindinis kvantizavimas**: Išbandykite paprastą modelio kvantizavimą (1 valanda)
+1. **Greitas aplinkos parengimas**: Sukonfigūruokite minimalią kūrimo aplinką su būtiniausiais paketais (30 minučių)
+2. **Modelių tyrinėjimas**: Atsisiųskite ir išnagrinėkite iš anksto parengtą mažąjį kalbos modelį (1 valanda)
+3. **Paprastas kvantavimas**: Išbandykite paprastą mažojo modelio kvantavimą (1 valanda)
 
-## Modulis 2: Mažų kalbos modelių pagrindai
+## 2 modulis: Mažųjų kalbos modelių pagrindai
 
 ### Pagrindiniai mokymosi tikslai
 
-- Suprasti skirtingų SLM šeimų architektūrinius principus
-- Palyginti modelių galimybes pagal įvairius parametrų mastelius
-- Įvertinti modelius pagal efektyvumą, galimybes ir diegimo reikalavimus
-- Atpažinti tinkamus naudojimo atvejus skirtingoms modelių šeimoms
+- Suprasti skirtingų SLM šeimų architektūros principus
+- Palyginti modelių galimybes esant skirtingam parametrų skaičiui
+- Vertinti modelius pagal efektyvumą, galimybes ir diegimo reikalavimus
+- Atpažinti skirtingoms modelių šeimoms tinkamus naudojimo atvejus
 
-### Studijų dėmesio sritys
+### Pagrindinės studijų sritys
 
-#### Skirsnis 1: Microsoft Phi modelių šeima
-- **Pirmenybės sąvokos**: 
-  - Dizaino filosofijos raida
-  - Efektyvumo pirmumo architektūra
+#### 1 skyrius: „Microsoft Phi“ modelių šeima
+- **Svarbiausios sąvokos**: 
+  - Projektavimo filosofijos raida
+  - Efektyvumą pirmiausia užtikrinanti architektūra
   - Specializuotos galimybės
 
-#### Skirsnis 2: Qwen šeima
-- **Pirmenybės sąvokos**: 
-  - Atviro kodo indėliai
-  - Masto keitimo diegimo galimybės
-  - Pažangi loginės architektūros taikymas
+#### 2 skyrius: „Qwen“ šeima
+- **Svarbiausios sąvokos**: 
+  - Atvirojo kodo indėlis
+  - Lankstūs diegimo variantai
+  - Pažangi samprotavimo architektūra
 
-#### Skirsnis 3: Gemma šeima
-- **Pirmenybės sąvokos**: 
-  - Tyrimais grindžiamos inovacijos
-  - Multimodalinės galimybės
-  - Mobiliojo optimizavimas
+#### 3 skyrius: „Gemma“ šeima
+- **Svarbiausios sąvokos**: 
+  - Moksliniais tyrimais grindžiamos inovacijos
+  - Daugiarūšės galimybės
+  - Optimizavimas mobiliesiems įrenginiams
 
-#### Skirsnis 4: BitNET šeima
-- **Pirmenybės sąvokos**: 
-  - Vieno bito kvantizavimo technologija
-  - Inference optimizavimo karkasas
+#### 4 skyrius: „BitNET“ šeima
+- **Svarbiausios sąvokos**: 
+  - 1 bito kvantavimo technologija
+  - Išvadų vykdymo optimizavimo sistema
   - Tvarumo aspektai
 
-#### Skirsnis 5: Microsoft Mu modelis
-- **Pirmenybės sąvokos**: 
-  - Įrenginio pirmumo architektūra
-  - Sistema integracija su Windows
-  - Privatumo saugomas veikimas
+#### 5 skyrius: „Microsoft Mu“ modelis
+- **Svarbiausios sąvokos**: 
+  - Įrenginius pirmiausia numatanti architektūra
+  - Sistemos integracija su „Windows“
+  - Privatumą užtikrinantis veikimas
 
-#### Skirsnis 6: Phi-Silica
-- **Pirmenybės sąvokos**: 
+#### 6 skyrius: „Phi-Silica“
+- **Svarbiausios sąvokos**: 
   - NPU optimizuota architektūra
-  - Našumo metrika
-  - Kūrėjų integracija
+  - Našumo metrikos
+  - Integracija kūrėjams
 
 ### Savęs vertinimo klausimai
 
-1. Palyginkite Phi ir Qwen modelių šeimų architektūrinius požiūrius.
-2. Paaiškinkite, kaip BitNET kvantizavimo technologija skiriasi nuo tradicinio kvantizavimo.
-3. Kokie yra unikalūs Mu modelio pranašumai Windows integracijai?
-4. Aprašykite, kaip Phi-Silica naudoja NPU aparatūrą našumo optimizavimui.
+1. Palyginkite „Phi“ ir „Qwen“ modelių šeimų architektūrinius metodus.
+2. Paaiškinkite, kuo „BitNET“ kvantavimo technologija skiriasi nuo tradicinio kvantavimo.
+3. Kokie išskirtiniai „Mu“ modelio pranašumai integruojant jį su „Windows“?
+4. Apibūdinkite, kaip „Phi-Silica“ naudoja NPU aparatinę įrangą našumui optimizuoti.
+5. Kuri modelių šeima būtų tinkamiausia riboto ryšio mobiliajai programai ir kodėl?
 
-5. Mobiliajai programėlei su ribotu ryšiu, kuri modelių šeima būtų tinkamiausia ir kodėl?
+### Praktinės užduotys
 
-### Praktiniai užsiėmimai
+1. **Modelių palyginimas**: Greitai palyginkite dviejų skirtingų SLM modelių našumą (1 valanda)
+2. **Paprastas teksto generavimas**: Paprastas teksto generavimo naudojant mažąjį modelį įgyvendinimas (1 valanda)
+3. **Greitas optimizavimas**: Pritaikykite vieną optimizavimo metodą išvadų vykdymo spartai padidinti (1 valanda)
 
-1. **Modelių palyginimas**: Greitas dviejų skirtingų SLM modelių palyginimas (1 valanda)
-2. **Paprastas teksto generavimas**: Pagrindinė teksto generavimo implementacija su mažu modeliu (1 valanda)
-3. **Greita optimizacija**: Pritaikyti vieną optimizavimo metodą, kad pagerintumėte spėjimo greitį (1 valanda)
-
-## Modulis 3: Mažo kalbos modelio diegimas
+## 3 modulis: Mažųjų kalbos modelių diegimas
 
 ### Pagrindiniai mokymosi tikslai
 
-- Pasirinkti tinkamus modelius pagal diegimo apribojimus
-- Išmokti optimizavimo technikas įvairiems diegimo scenarijams
-- Įgyvendinti SLM tiek vietoje, tiek debesyje
-- Sukurti gamybai paruoštas konfigūracijas EdgeAI programoms
+- Pasirinkti tinkamus modelius atsižvelgiant į diegimo apribojimus
+- Įvaldyti įvairiems diegimo scenarijams skirtus optimizavimo metodus
+- Įgyvendinti SLM tiek vietinėje aplinkoje, tiek debesijoje
+- Kurti „EdgeAI“ programoms paruoštas gamybinės aplinkos konfigūracijas
 
-### Studijų fokusavimo sritys
+### Pagrindinės studijų sritys
 
-#### Skirsnis 1: Pažangus SLM mokymasis
-- **Prioritetinės sąvokos**: 
+#### 1 skyrius: Pažangus SLM mokymasis
+- **Svarbiausios sąvokos**: 
   - Parametrų klasifikavimo sistema
-  - Pažangios optimizavimo technikos
+  - Pažangūs optimizavimo metodai
   - Modelių įsigijimo strategijos
 
-#### Skirsnis 2: Vietinio aplinkos diegimas
-- **Prioritetinės sąvokos**: 
-  - Ollama platformos diegimas
-  - Microsoft Foundry vietiniai sprendimai
-  - Sistemos palyginimo analizė
+#### 2 skyrius: Diegimas vietinėje aplinkoje
+- **Svarbiausios sąvokos**: 
+  - Diegimas „Ollama“ platformoje
+  - „Microsoft Foundry Local“ sprendimai
+  - Lyginamoji sistemų analizė
 
-#### Skirsnis 3: Debesies diegimas konteineriuose
-- **Prioritetinės sąvokos**: 
-  - vLLM aukšto našumo spėjimas
-  - Konteinerių orkestracija
-  - ONNX Runtime įgyvendinimas
+#### 3 skyrius: Diegimas debesijoje naudojant konteinerius
+- **Svarbiausios sąvokos**: 
+  - Didelio našumo išvadų vykdymas naudojant „vLLM“
+  - Konteinerių orkestravimas
+  - „ONNX Runtime“ įgyvendinimas
 
-### Savarankiški vertinimo klausimai
+### Savęs vertinimo klausimai
 
-1. Kokius veiksnius reikia įvertinti renkantis tarp vietinio ir debesies diegimo?
-2. Palyginkite Ollama ir Microsoft Foundry Local kaip diegimo pasirinkimus.
-3. Paaiškinkite konteinerizacijos pranašumus SLM diegimui.
-4. Kokie yra pagrindiniai našumo rodikliai, kuriuos reikia stebėti Edge diegimo SLM?
-5. Apibūdinkite visą diegimo procesą nuo modelio pasirinkimo iki gamybinės implementacijos.
+1. Į kokius veiksnius reikėtų atsižvelgti renkantis vietinį arba debesijos diegimą?
+2. Palyginkite „Ollama“ ir „Microsoft Foundry Local“ kaip diegimo parinktis.
+3. Paaiškinkite konteinerizavimo naudą diegiant SLM.
+4. Kokias pagrindines našumo metrikas reikėtų stebėti kraštiniuose įrenginiuose įdiegtam SLM?
+5. Apibūdinkite visą diegimo eigą – nuo modelio pasirinkimo iki įgyvendinimo gamybinėje aplinkoje.
 
-### Praktiniai užsiėmimai
+### Praktinės užduotys
 
-1. **Paprastas vietinis diegimas**: Įdiekite paprastą SLM naudodami Ollama (1 valanda)
-2. **Našumo patikra**: Atlikite greitą jūsų įdiegto modelio palyginimą (30 minučių)
-3. **Paprasta integracija**: Sukurkite minimalias programą, kuri naudoja jūsų įdiegtą modelį (1 valanda)
+1. **Paprastas vietinis diegimas**: Įdiekite paprastą SLM naudodami „Ollama“ (1 valanda)
+2. **Našumo patikra**: Greitai išmatuokite įdiegto modelio našumą (30 minučių)
+3. **Paprasta integracija**: Sukurkite minimalią programą, kurioje naudojamas jūsų įdiegtas modelis (1 valanda)
 
-## Modulis 4: Modelio formato konvertavimas ir kvantizavimas
+## 4 modulis: Modelių formatų konvertavimas ir kvantavimas
 
 ### Pagrindiniai mokymosi tikslai
 
-- Išmokti pažangias kvantizavimo technikas nuo 1-bit iki 8-bit tikslumo
-- Suprasti formato konvertavimo strategijas (GGUF, ONNX)
-- Įgyvendinti optimizavimą šešiuose karkasuose (Llama.cpp, Olive, OpenVINO, MLX, darbo srauto sintezė)
-- Diegti optimizuotus modelius gamybinėms Edge aplinkoms Intel, Apple ir daugialypėms platformoms
+- Įvaldyti pažangius kvantavimo metodus, taikomus nuo 1 iki 8 bitų tikslumui
+- Suprasti formatų konvertavimo strategijas (GGUF, ONNX)
+- Įgyvendinti optimizavimą šešiose sistemose („Llama.cpp“, „Olive“, „OpenVINO“, „MLX“, darbo eigos sintezė)
+- Diegti optimizuotus modelius „Intel“, „Apple“ ir kelių platformų aparatinėje įrangoje veikiančiose gamybinėse kraštinėse aplinkose
 
-### Studijų fokusavimo sritys
+### Pagrindinės studijų sritys
 
-#### Skirsnis 1: Kvantizavimo pagrindai
-- **Prioritetinės sąvokos**: 
+#### 1 skyrius: Kvantavimo pagrindai
+- **Svarbiausios sąvokos**: 
   - Tikslumo klasifikavimo sistema
-  - Atlikimo ir tikslumo kompromisai
-  - Atminties naudojimo optimizavimas
+  - Našumo ir tikslumo kompromisai
+  - Atminties sąnaudų optimizavimas
 
-#### Skirsnis 2: Llama.cpp įgyvendinimas
-- **Prioritetinės sąvokos**: 
-  - Daugialypio platformų diegimas
+#### 2 skyrius: „Llama.cpp“ įgyvendinimas
+- **Svarbiausios sąvokos**: 
+  - Diegimas įvairiose platformose
   - GGUF formato optimizavimas
-  - Aparatūrinio pagreitinimo metodai
+  - Aparatinio spartinimo metodai
 
-#### Skirsnis 3: Microsoft Olive komplektas
-- **Prioritetinės sąvokos**: 
-  - Aparatūra pagrįsta optimizacija
-  - Įmonės lygio diegimas
-  - Automatizuoti optimizavimo darbo srautai
+#### 3 skyrius: „Microsoft Olive“ rinkinys
+- **Svarbiausios sąvokos**: 
+  - Aparatinę įrangą atsižvelgiantis optimizavimas
+  - Įmonėms skirtas diegimas
+  - Automatizuotos optimizavimo darbo eigos
 
-#### Skirsnis 4: OpenVINO rinkinys
-- **Prioritetinės sąvokos**: 
-  - Intel aparatūros optimizacija
-  - Neuroninio tinklo suspaudimo sistema (NNCF)
-  - Kryžminis platformų spėjimo diegimas
-  - OpenVINO GenAI LLM diegimui
+#### 4 skyrius: „OpenVINO“ įrankių rinkinys
+- **Svarbiausios sąvokos**: 
+  - „Intel“ aparatinės įrangos optimizavimas
+  - Neuroninių tinklų glaudinimo sistema (NNCF)
+  - Kelioms platformoms skirtas išvadų vykdymo diegimas
+  - „OpenVINO GenAI“ LLM diegimui
 
-#### Skirsnis 5: Apple MLX karkasas
-- **Prioritetinės sąvokos**: 
-  - Apple Silicon optimizacija
-  - Vieninga atminties architektūra
-  - LoRA tikslinimo galimybės
+#### 5 skyrius: „Apple MLX“ sistema
+- **Svarbiausios sąvokos**: 
+  - Optimizavimas „Apple Silicon“ procesoriams
+  - Bendrosios atminties architektūra
+  - „LoRA“ tikslinimo galimybės
 
-#### Skirsnis 6: Edge AI darbo srauto sintezė
-- **Prioritetinės sąvokos**: 
-  - Vieningos darbo eigos architektūra
-  - Karkaso pasirinkimo sprendimų medžiai
-  - Gamybai paruoštumo patikra
-  - Ateičiai atsparios strategijos
+#### 6 skyrius: „Edge AI“ kūrimo darbo eigos sintezė
+- **Svarbiausios sąvokos**: 
+  - Suvienodinta darbo eigos architektūra
+  - Sistemų pasirinkimo sprendimų medžiai
+  - Parengties gamybinei aplinkai patvirtinimas
+  - Apsauga nuo pasenimo ateityje
 
-### Savarankiški vertinimo klausimai
+### Savęs vertinimo klausimai
 
-1. Palyginkite kvantizavimo strategijas skirtingais tikslumo lygiais (nuo 1-bit iki 8-bit).
-2. Paaiškinkite GGUF formato pranašumus Edge diegimui.
-3. Kaip aparatūros pagrindu optimizavimas Microsoft Olive pagerina diegimo efektyvumą?
-4. Kokie yra pagrindiniai OpenVINO NNCF privalumai modelio suspaudimui?
-5. Apibūdinkite, kaip Apple MLX pasitelkia vieningą atminties architektūrą optimizavimui.
-6. Kaip darbo srauto sintezė padeda pasirinkti optimalias optimizavimo sistemas?
+1. Palyginkite skirtingų tikslumo lygių kvantavimo strategijas (nuo 1 iki 8 bitų).
+2. Paaiškinkite GGUF formato pranašumus diegiant kraštiniuose įrenginiuose.
+3. Kaip „Microsoft Olive“ aparatinę įrangą atsižvelgiantis optimizavimas padidina diegimo efektyvumą?
+4. Kokie pagrindiniai „OpenVINO“ NNCF modelių glaudinimo pranašumai?
+5. Apibūdinkite, kaip „Apple MLX“ optimizavimui naudoja bendrosios atminties architektūrą.
+6. Kaip darbo eigos sintezė padeda pasirinkti optimalius optimizavimo įrankius?
 
-### Praktiniai užsiėmimai
+### Praktinės užduotys
 
-1. **Modelio kvantizavimas**: Pritaikyti skirtingus kvantizavimo lygius modeliui ir palyginti rezultatus (1 valanda)
-2. **OpenVINO optimizacija**: Naudoti NNCF suspausti modelį Intel aparatūrai (1 valanda)
-3. **Karkaso palyginimas**: Išbandyti tą patį modelį trijuose skirtinguose optimizavimo karkasuose (1 valanda)
-4. **Našumo matavimas**: Išmatuoti optimizavimo poveikį spėjimo greičiui ir atminties naudojimui (1 valanda)
+1. **Modelio kvantavimas**: Pritaikykite modeliui skirtingus kvantavimo lygius ir palyginkite rezultatus (1 valanda)
+2. **Optimizavimas naudojant „OpenVINO“**: Naudokite NNCF modeliui glaudinti „Intel“ aparatinėje įrangoje (1 valanda)
+3. **Sistemų palyginimas**: Išbandykite tą patį modelį trijose skirtingose optimizavimo sistemose (1 valanda)
+4. **Našumo etaloninis testavimas**: Įvertinkite optimizavimo poveikį išvadų darymo spartai ir atminties naudojimui (1 valanda)
 
-## Modulis 5: SLMOps - Mažo kalbos modelio operacijos
+## 5 modulis: SLMOps – mažųjų kalbos modelių operacijos
 
 ### Pagrindiniai mokymosi tikslai
 
 - Suprasti SLMOps gyvavimo ciklo valdymo principus
-- Išmokti distiliacijos ir tikslinimo technikas Edge diegimui
-- Įgyvendinti gamybos diegimo strategijas su stebėjimu
-- Kurti įmonės lygio SLM operacijų ir palaikymo darbo srautus
+- Įvaldyti distiliavimo ir tikslinimo metodus, skirtus diegti įrenginiuose
+- Įgyvendinti gamybinio diegimo strategijas ir stebėseną
+- Kurti įmonės lygio SLM operacijų ir priežiūros darbo eigas
 
-### Studijų fokusavimo sritys
+### Nagrinėjamos temos
 
-#### Skirsnis 1: Įvadas į SLMOps
-- **Prioritetinės sąvokos**: 
-  - SLMOps paradigmų pokytis dirbtinio intelekto operacijose
-  - Kaštų efektyvumas ir privatumo pirmumo architektūra
-  - Strateginė verslo įtaka ir konkurenciniai pranašumai
+#### 1 skyrius: SLMOps įvadas
+- **Svarbiausios sąvokos**: 
+  - SLMOps paradigmos pokytis dirbtinio intelekto operacijose
+  - Ekonominis efektyvumas ir privatumą užtikrinanti architektūra
+  - Strateginis poveikis verslui ir konkurenciniai pranašumai
 
-#### Skirsnis 2: Modelio distiliacija
-- **Prioritetinės sąvokos**: 
+#### 2 skyrius: modelių distiliavimas
+- **Svarbiausios sąvokos**: 
   - Žinių perdavimo metodai
-  - Dviejų etapų distiliacijos proceso įgyvendinimas
-  - Azure ML distiliacijos darbo srautai
+  - Dviejų etapų distiliavimo proceso įgyvendinimas
+  - Azure ML distiliavimo darbo eigos
 
-#### Skirsnis 3: Tikslinimo strategijos
-- **Prioritetinės sąvokos**: 
-  - Parametrų efektyvus tikslinimas (PEFT)
-  - Pažangios LoRA ir QLoRA metodikos
-  - Daugiapakopis adapterių treniravimas ir hiperparametrų optimizavimas
+#### 3 skyrius: tikslinimo strategijos
+- **Svarbiausios sąvokos**: 
+  - Parametrų požiūriu efektyvus tikslinimas (PEFT)
+  - Pažangūs LoRA ir QLoRA metodai
+  - Kelių adapterių mokymas ir hiperparametrų optimizavimas
 
-#### Skirsnis 4: Gamybinis diegimas
-- **Prioritetinės sąvokos**: 
-  - Modelio konvertavimas ir kvantizavimas gamybai
-  - Foundry Local diegimo konfigūracija
-  - Našumo testavimas ir kokybės patikra
+#### 4 skyrius: diegimas gamybinėje aplinkoje
+- **Svarbiausios sąvokos**: 
+  - Modelių konvertavimas ir kvantavimas gamybinei aplinkai
+  - Foundry Local diegimo konfigūravimas
+  - Našumo etaloninis testavimas ir kokybės tikrinimas
 
-### Savarankiški vertinimo klausimai
+### Savikontrolės klausimai
 
-1. Kaip SLMOps skiriasi nuo tradicinio MLOps?
-2. Paaiškinkite modelio distiliacijos pranašumus Edge diegimui.
-3. Kokie yra pagrindiniai svarstymai tikslinant SLM ribotų resursų aplinkose?
-4. Apibūdinkite visą gamybinio diegimo procesą Edge AI programoms.
-
-### Praktiniai užsiėmimai
-
-1. **Pagrindinė distiliacija**: Sukurkite mažesnį modelį iš didesnio mokytojo modelio (1 valanda)
-2. **Tikslinimo eksperimentas**: Tikslinkite modelį konkrečiai sričiai (1 valanda)
-3. **Diegimo pipeline**: Paruoškite pagrindinį CI/CD pipeline modeliui diegti (1 valanda)
-
-## Modulis 6: SLM agentiniai sistemos - DI agentai ir funkcijų iškvietimas
-
-### Pagrindiniai mokymosi tikslai
-
-- Kurti išmanius DI agentus Edge aplinkoms naudojant mažus kalbos modelius
-- Įgyvendinti funkcijų iškvietimo galimybes su sisteminiais darbo srautais
-- Išmokti Modelio konteksto protokolo (MCP) integraciją standartizuotam įrankių bendradarbiavimui
-- Kurti sudėtingas agentines sistemas su minimalia žmogaus įtaka
-
-### Studijų fokusavimo sritys
-
-#### Skirsnis 1: DI agentai ir SLM pagrindai
-- **Prioritetinės sąvokos**: 
-  - Agentų klasifikavimo sistema (refleksiniai, modeliu pagrįsti, tikslo pagrindu, besimokantys agentai)
-  - SLM ir LLM kompromisų analizė
-  - Edge specifiški agentų dizaino šablonai
-  - Resursų optimizavimas agentams
-
-#### Skirsnis 2: Funkcijų iškvietimas mažose kalbos sistemose
-- **Prioritetinės sąvokos**: 
-  - Sisteminis darbo srauto įgyvendinimas (ketinimų nustatymas, JSON išvestis, išorinė vykdymo kontrolė)
-  - Platformos specifinės įgyvendinimo pavyzdžiai (Phi-4-mini, atrinkti Qwen modeliai, Microsoft Foundry Local)
-  - Pažangūs pavyzdžiai (daugiaagentinė bendradarbiavimo sistema, dinamiškas įrankių pasirinkimas)
-  - Gamybos aspektai (tempų ribojimas, audito žurnalavimas, saugumo priemonės)
-
-#### Skirsnis 3: Modelio konteksto protokolo (MCP) integracija
-- **Prioritetinės sąvokos**: 
-  - Protokolo architektūra ir sluoksniuota sistemos struktūra
-  - Daugiagalinis palaikymas (Ollama kūrimui, vLLM gamybai)
-  - Ryšio protokolai (STDIO ir SSE režimai)
-  - Tikro pasaulio pritaikymai (interneto automatizavimas, duomenų apdorojimas, API integracija)
-
-### Savarankiški vertinimo klausimai
-
-1. Kokie yra pagrindiniai architektūriniai aspektai Edge DI agentams?
-2. Kaip funkcijų iškvietimas pagerina agentų galimybes?
-3. Paaiškinkite Modelio konteksto protokolo vaidmenį agentų komunikacijoje.
-
-### Praktiniai užsiėmimai
-
-1. **Paprastas agentas**: Sukurkite pagrindinį DI agentą su funkcijų iškvietimu (1 valanda)
-2. **MCP integracija**: Įgyvendinkite MCP agentinėje programoje (30 minučių)
-
-## Dirbtuvės: Praktinis mokymosi kelias
-
-### Pagrindiniai mokymosi tikslai
-
-- Kurti gamybai paruoštas DI programas naudojant Foundry Local SDK ir geriausias praktikas
-- Įgyvendinti išsamias klaidų tvarkymo ir vartotojo atsiliepimų schemas
-- Kurti RAG pipeline'us su kokybės vertinimu ir našumo stebėsena
-- Vystyti daugiaagentines sistemas su koordinatoriaus šablonais
-- Įvaldyti intelektualų modelių maršrutizavimą pagal užduotis
-- Diegti vietoje pirmiausiai orientuotas DI sistemas su privatumo saugojimo architektūromis
-
-### Studijų fokusavimo sritys
-
-#### Sesija 01: Įžanga į Foundry Local
-- **Prioritetinės sąvokos**:
-  - FoundryLocalManager SDK integracija ir automatinis paslaugų aptikimas
-  - Pagrindinės ir srautinės pokalbių implementacijos
-  - Klaidos aptikimo modeliai ir vartotojo atsiliepimas
-  - Aplinkos pagrindu konfigūravimas
-
-#### Sesija 02: DI sprendimų kūrimas su RAG
-- **Prioritetinės sąvokos**:
-  - Atmintyje saugomos vektorinės įterpos su sentence-transformers
-  - RAG pipeline įgyvendinimas (paieška → generavimas)
-  - Kokybės vertinimas su RAGAS metrikomis
-  - Saugus importas pasirenkamoms priklausomybėms
-
-#### Sesija 03: Atvirojo kodo modeliai
-- **Prioritetinės sąvokos**:
-  - Multi-modelių palyginimo strategijos
-  - Vėlinimo ir pernešimo matavimai
-  - Lanksti našumo sumažinimo ir klaidų atkūrimo strategija
-  - Modelių šeimų našumo palyginimas
-
-#### Sesija 04: Pažangiausi modeliai
-- **Prioritetinės sąvokos**:
-  - SLM ir LLM palyginimo metodika
-  - Tipų užuominos ir išsamus išvesties formatavimas
-  - Klaidų tvarkymas pagal modelį
-  - Struktūruoti rezultatai analizei
-
-#### Sesija 05: DI agentai
-- **Prioritetinės sąvokos**:
-  - Daugiaagentinė orkestracija su koordinatoriaus šablonu
-  - Agentų atminties valdymas ir būklės sekimas
-  - Pipeline klaidų tvarkymas ir etapų žurnalavimas
-  - Našumo stebėsena ir statistika
-
-#### Sesija 06: Modeliai kaip įrankiai
-- **Prioritetinės sąvokos**:
-  - Ketinimų nustatymas ir šablonų atitikimas
-  - Raktinių žodžių pagrindu vykdomi modelių maršrutizavimo algoritmai
-  - Daugiapakopiai pipeline'ai (planavimas → vykdymas → tobulinimas)
-  - Išsami funkcijų dokumentacija
-
-### Savarankiški vertinimo klausimai
-
-1. Kaip FoundryLocalManager supaprastina paslaugų valdymą, palyginti su rankiniais REST kvietimais?
-2. Paaiškinkite importo apsaugų svarbą pasirenkamoms priklausomybėms, tokioms kaip sentence-transformers.
-3. Kokios strategijos užtikrina lanksčią našumo sumažėjimą multi-modelių palyginime?
-4. Kaip koordinatoriaus šablonas orkestruoja kelis specializuotus agentus?
-5. Apibūdinkite išmaniojo modelių maršrutizatoriaus komponentus.
-6. Kokie yra pagrindiniai gamybai paruošto klaidų valdymo elementai?
-
-### Praktiniai užsiėmimai
-
-1. **Pokalbių programa**: Įgyvendinkite srautinį pokalbį su klaidų tvarkymu (45 minutės)
-2. **RAG pipeline**: Sukurkite minimalų RAG su kokybės vertinimu (1 valanda)
-3. **Modelių palyginimas**: Palyginkite 3+ modelius pagal našumą (1 valanda)
-4. **Daugiaagentinė sistema**: Sukurkite koordinatorių su 2 specialistų agentais (1,5 valandos)
-5. **Išmanus maršrutizatorius**: Sukurkite užduočių pagrindu modelių pasirinkimą (1 valanda)
-6. **Gamybinis diegimas**: Pridėkite stebėjimą ir išsamų klaidų valdymą (45 minutės)
-
-### Laiko paskirstymas
-
-**Koncentruotas mokymasis (1 savaitė)**:
-- 1 diena: Sesijos 01-02 (Pokalbis + RAG) – 3 valandos
-- 2 diena: Sesijos 03-04 (Palyginimas + Analizė) – 3 valandos
-- 3 diena: Sesijos 05-06 (Agentai + Maršrutizavimas) – 3 valandos
-- 4 diena: Praktiniai užsiėmimai ir vertinimas – 2 valandos
-
-**Dalinio etato studijos (2 savaitės)**:
-- 1 savaitė: Sesijos 01-03 (iš viso 6 valandos)
-- 2 savaitė: Sesijos 04-06 + pratimai (iš viso 5 valandos)
-
-## Modulis 7: EdgeAI įgyvendinimo pavyzdžiai
-
-### Pagrindiniai mokymosi tikslai
-
-- Įvaldyti AI Toolkit Visual Studio Code integraciją pilnoms EdgeAI kūrimo darbo eigoms
-- Įgyti patirties naudojant Windows AI Foundry platformą ir NPU optimizavimo strategijas
-- Įgyvendinti EdgeAI keliose aparatūros platformose ir diegimo scenarijuose
-- Kurti gamybai paruoštas EdgeAI programas su platformos specifinėmis optimizacijomis
-
-### Studijų fokusavimo sritys
-
-#### Skirsnis 1: AI Toolkit Visual Studio Code
-- **Prioritetinės sąvokos**: 
-  - Visapusiška Edge AI kūrimo aplinka VS Code
-  - Modelių katalogas ir aptikimas Edge diegimams
-  - Vietiniai testavimo, optimizavimo ir agentų kūrimo darbo srautai
-  - Našumo stebėsena ir vertinimas Edge scenarijuose
-
-#### Skirsnis 2: Windows EdgeAI kūrimo vadovas
-- **Prioritetinės sąvokos**: 
-  - Windows AI Foundry platformos išsami apžvalga
-  - Phi Silica API efektyviam NPU spėjimui
-  - Kompiuterių regos API vaizdų apdorojimui ir OCR
-  - Foundry Local CLI vietiniam kūrimui ir testavimui
-
-#### Skirsnis 3: Platformos specifinės įgyvendinimo versijos
-- **Prioritetinės sąvokos**: 
-  - NVIDIA Jetson Orin Nano diegimas (67 TOPS DI našumas)
-  - Mobiliosios programėlės su .NET MAUI ir ONNX Runtime GenAI
-  - Azure EdgeAI sprendimai su debesies ir Edge hibridine architektūra
-  - Windows ML optimizacija su universalia aparatūros palaikymu
-  - Foundry Local programos su privatumu pagrįstu RAG įgyvendinimu
-
-### Savarankiški vertinimo klausimai
-
-1. Kaip AI Toolkit supaprastina EdgeAI kūrimo darbo eigą?
-2. Palyginkite diegimo strategijas skirtingose aparatūros platformose.
-3. Kokie yra Windows AI Foundry pranašumai Edge kūrime?
-4. Paaiškinkite NPU optimizavimo vaidmenį šiuolaikinėse Edge DI programose.
-5. Kaip Phi Silica API pasitelkia NPU aparatūrą našumo optimizavimui?
-6. Palyginkite vietinio ir debesies diegimo privalumus privatumo jautrioms programoms.
-
-### Praktiniai užsiėmimai
-
-1. **AI Toolkit konfigūracija**: Nustatykite AI Toolkit ir optimizuokite modelį (1 valanda)
-
-2. **Windows AI Foundry**: Sukurkite paprastą Windows AI programą naudodami Phi Silica API (1 valanda)
-3. **Tarpplatforminis diegimas**: Diegkite tą patį modelį dviejose skirtingose platformose (1 valanda)
-4. **NPU optimizavimas**: Išbandykite NPU našumą su Windows AI Foundry įrankiais (30 minučių)
-
-## 8 modulis: Microsoft Foundry Local – Pilnas kūrėjo įrankių rinkinys (modernizuotas)
-
-### Pagrindiniai mokymosi tikslai
-
-- Įdiegti ir sukonfigūruoti Foundry Local su modernia SDK integracija
-- Įgyvendinti pažangias daugialypių agentų sistemas su koordinatoriaus modeliais
-- Kurti intelektualius modelių maršrutizatorius su automatiniu užduočių pagrindu vykdomu pasirinkimu
-- Diegti gamybai paruoštus AI sprendimus su išsamia stebėsena
-- Integruoti su Azure AI Foundry hibridinėms diegimo situacijoms
-- Išmanyti šiuolaikinius SDK modelius su FoundryLocalManager ir OpenAI klientu
-
-### Mokymosi dėmesio sritys
-
-#### 1 skyrius: Modernus diegimas ir konfigūracija
-- **Prioritetinės sąvokos**: 
-  - FoundryLocalManager SDK integracija
-  - Automatinis paslaugų atradimas ir būklės stebėsena
-  - Aplinkos pagrindu konfigūracijos modeliai
-  - Gamybinio diegimo svarstymai
-
-#### 2 skyrius: Pažangios daugialypių agentų sistemos
-- **Prioritetinės sąvokos**: 
-  - Koordinatoriaus modelis su specializuotais agentais
-  - Atgavimo, samprotavimo ir vykdymo agentų specializacija
-  - Grįžtamojo ryšio mechanizmai tobulinimui
-  - Našumo stebėsena ir statistikos sekimas
-
-#### 3 skyrius: Intelektualus modelių maršrutizavimas
-- **Prioritetinės sąvokos**: 
-  - Raktinių žodžių pagrindu veikiantys modelių atrankos algoritmai
-  - Daugelio modelių palaikymas (bendras, samprotavimo, kodo, kūrybinis)
-  - Aplinkos kintamųjų konfigūracija lankstumui
-  - Paslaugų sveikatos tikrinimas ir klaidų valdymas
-
-#### 4 skyrius: Gamybinio lygio įgyvendinimas
-- **Prioritetinės sąvokos**: 
-  - Išsami klaidų valdymo ir atsarginės grandinės mechanizmai
-  - Užklausų stebėsena ir našumo sekimas
-  - Interaktyvūs Jupyter užrašų knygelės pavyzdžiai su etalonais
-  - Integracijos modeliai su esamomis programomis
-
-### Savianalizės klausimai
-
-1. Kaip šiuolaikinis FoundryLocalManager požiūris skiriasi nuo rankinių REST užklausų?
-2. Paaiškinkite koordinatoriaus modelį ir kaip jis koordinuoja specializuotus agentus.
-3. Kaip intelektualus maršrutizatorius atrenka tinkamus modelius pagal užklausos turinį?
-4. Kokie yra pagrindiniai gamybai paruoštos AI agentų sistemos komponentai?
-5. Kaip įgyvendinate išsamią būklės stebėseną Foundry Local paslaugoms?
-6. Palyginkite modernizuoto požiūrio privalumus su tradiciniais įgyvendinimo modeliais.
+1. Kuo SLMOps skiriasi nuo tradicinio MLOps?
+2. Paaiškinkite modelių distiliavimo naudą diegiant įrenginiuose.
+3. Į ką svarbiausia atsižvelgti tikslinant SLM išteklių ribojamoje aplinkoje?
+4. Apibūdinkite visą gamybinio diegimo konvejerį, skirtą įrenginiuose veikiančioms DI programoms.
 
 ### Praktinės užduotys
 
-1. **Modernus SDK nustatymas**: Konfigūruokite FoundryLocalManager su automatiniu paslaugų atradimu (30 minučių)
-2. **Daugialypė agentų sistema**: Paleiskite pažangų koordinatorių su specializuotais agentais (30 minučių)
-3. **Intelektualus maršrutizavimas**: Išbandykite modelių maršrutizatorių su skirtingų tipų užklausomis (30 minučių)
-4. **Interaktyvus tyrinėjimas**: Naudokite Jupyter užrašų knygeles pažangioms funkcijoms tyrinėti (45 minutės)
-5. **Gamybinis diegimas**: Įgyvendinkite stebėsenos ir klaidų valdymo modelius (30 minučių)
-6. **Hibridinė integracija**: Sukonfigūruokite Azure AI Foundry atsarginio varianto scenarijus (30 minučių)
+1. **Pagrindinis distiliavimas**: Sukurkite mažesnį modelį iš didesnio mokytojo modelio (1 valanda)
+2. **Tikslinimo eksperimentas**: Patikslinkite modelį konkrečiai sričiai (1 valanda)
+3. **Diegimo konvejeris**: Nustatykite pagrindinį CI/CD konvejerį modeliams diegti (1 valanda)
+
+## 6 modulis: agentinės SLM sistemos – DI agentai ir funkcijų iškvietimas
+
+### Pagrindiniai mokymosi tikslai
+
+- Kurti išmaniuosius DI agentus įrenginių aplinkoms, naudojant mažuosius kalbos modelius
+- Įgyvendinti funkcijų iškvietimo galimybes naudojant sistemines darbo eigas
+- Įvaldyti Model Context Protocol (MCP) integravimą standartizuotai sąveikai su įrankiais
+- Kurti sudėtingas agentines sistemas, kurioms reikia kuo mažiau žmogaus įsikišimo
+
+### Nagrinėjamos temos
+
+#### 1 skyrius: DI agentai ir SLM pagrindai
+- **Svarbiausios sąvokos**: 
+  - Agentų klasifikavimo sistema (refleksiniai, modeliu pagrįsti, tikslais pagrįsti, besimokantys agentai)
+  - SLM ir LLM kompromisų analizė
+  - Įrenginiams skirtos agentų projektavimo šablonai
+  - Agentų išteklių optimizavimas
+
+#### 2 skyrius: funkcijų iškvietimas mažuosiuose kalbos modeliuose
+- **Svarbiausios sąvokos**: 
+  - Sisteminės darbo eigos įgyvendinimas (ketinimo aptikimas, JSON išvestis, išorinis vykdymas)
+  - Konkrečioms platformoms skirti įgyvendinimo būdai (Phi-4-mini, pasirinkti Qwen modeliai, Microsoft Foundry Local)
+  - Pažangūs pavyzdžiai (kelių agentų bendradarbiavimas, dinaminis įrankių pasirinkimas)
+  - Gamybinės aplinkos aspektai (užklausų dažnio ribojimas, audito žurnalai, saugumo priemonės)
+
+#### 3 skyrius: Model Context Protocol (MCP) integravimas
+- **Svarbiausios sąvokos**: 
+  - Protokolo architektūra ir sluoksninės sistemos projektavimas
+  - Kelių posistemių palaikymas (Ollama kūrimui, vLLM gamybinei aplinkai)
+  - Ryšio protokolai (STDIO ir SSE režimai)
+  - Praktiniai taikymo atvejai (žiniatinklio automatizavimas, duomenų apdorojimas, API integravimas)
+
+### Savikontrolės klausimai
+
+1. Į kokius architektūros aspektus svarbiausia atsižvelgti kuriant įrenginiuose veikiančius DI agentus?
+2. Kaip funkcijų iškvietimas praplečia agentų galimybes?
+3. Paaiškinkite Model Context Protocol vaidmenį agentų komunikacijoje.
+
+### Praktinės užduotys
+
+1. **Paprastas agentas**: Sukurkite pagrindinį DI agentą su funkcijų iškvietimo galimybe (1 valanda)
+2. **MCP integravimas**: Įgyvendinkite MCP agento programoje (30 minučių)
+
+## Praktinės dirbtuvės: praktinio mokymosi kelias
+
+### Pagrindiniai mokymosi tikslai
+
+- Kurti gamybai parengtas DI programas naudojant Foundry Local SDK ir geriausią praktiką
+- Įgyvendinti visapusišką klaidų apdorojimą ir naudotojų informavimo šablonus
+- Kurti RAG konvejerius su kokybės vertinimu ir našumo stebėsena
+- Kurti kelių agentų sistemas su koordinavimo šablonais
+- Įvaldyti išmanųjį modelių maršrutizavimą, kai modeliai parenkami pagal užduotį
+- Diegti vietiniu veikimu pagrįstus DI sprendimus su privatumą užtikrinančiomis architektūromis
+
+### Nagrinėjamos temos
+
+#### 1 sesija: darbo su Foundry Local pradžia
+- **Svarbiausios sąvokos**:
+  - FoundryLocalManager SDK integravimas ir automatinis paslaugų aptikimas
+  - Pagrindinio ir srautinio pokalbio įgyvendinimas
+  - Klaidų apdorojimo šablonai ir naudotojų informavimas
+  - Aplinkos kintamaisiais pagrįsta konfigūracija
+
+#### 2 sesija: DI sprendimų kūrimas naudojant RAG
+- **Svarbiausios sąvokos**:
+  - Vektoriniai įterpiniai atmintyje naudojant sentence-transformers
+  - RAG konvejerio įgyvendinimas (gauti → generuoti)
+  - Kokybės vertinimas naudojant RAGAS metrikas
+  - Pasirenkamųjų priklausomybių importavimo sauga
+
+#### 3 sesija: atvirojo kodo modeliai
+- **Svarbiausios sąvokos**:
+  - Kelių modelių etaloninio testavimo strategijos
+  - Delsos ir pralaidumo matavimai
+  - Sklandus veikimo suprastėjimas ir klaidų atkūrimas
+  - Skirtingų modelių šeimų našumo palyginimas
+
+#### 4 sesija: pažangiausi modeliai
+- **Svarbiausios sąvokos**:
+  - SLM ir LLM palyginimo metodika
+  - Tipų užuominos ir išsamus išvesties formatavimas
+  - Klaidų apdorojimas kiekvienam modeliui
+  - Struktūrizuoti analizės rezultatai
+
+#### 5 sesija: DI agentai
+- **Svarbiausios sąvokos**:
+  - Kelių agentų orkestravimas naudojant koordinavimo šabloną
+  - Agentų atminties valdymas ir būsenos sekimas
+  - Konvejerio klaidų apdorojimas ir etapų registravimas žurnale
+  - Našumo stebėsena ir statistika
+
+#### 6 sesija: modeliai kaip įrankiai
+- **Svarbiausios sąvokos**:
+  - Ketinimo aptikimas ir šablonų atitikimas
+  - Raktažodžiais pagrįsti modelių maršrutizavimo algoritmai
+  - Kelių etapų konvejeriai (planuoti → vykdyti → tobulinti)
+  - Išsami funkcijų dokumentacija
+
+### Savikontrolės klausimai
+
+1. Kaip FoundryLocalManager supaprastina paslaugų valdymą, palyginti su rankiniu REST iškvietimų naudojimu?
+2. Paaiškinkite, kodėl svarbu naudoti pasirenkamųjų priklausomybių, pavyzdžiui, sentence-transformers, importavimo apsaugas.
+3. Kokios strategijos užtikrina sklandų veikimo suprastėjimą atliekant kelių modelių etaloninį testavimą?
+4. Kaip koordinavimo šablonas orkestruoja kelis specializuotus agentus?
+5. Apibūdinkite išmaniojo modelių maršrutizatoriaus komponentus.
+6. Kokie yra pagrindiniai gamybai parengto klaidų apdorojimo elementai?
+
+### Praktinės užduotys
+
+1. **Pokalbių programa**: Įgyvendinkite srautinį pokalbį su klaidų apdorojimu (45 minutės)
+2. **RAG konvejeris**: Sukurkite minimalų RAG sprendimą su kokybės vertinimu (1 valanda)
+3. **Modelių etaloninis testavimas**: Palyginkite bent 3 modelių našumą (1 valanda)
+4. **Kelių agentų sistema**: Sukurkite koordinatorių su 2 specializuotais agentais (1,5 valandos)
+5. **Išmanusis maršrutizatorius**: Sukurkite užduotimis pagrįstą modelių parinkimą (1 valanda)
+6. **Diegimas gamybinėje aplinkoje**: Pridėkite stebėseną ir visapusišką klaidų apdorojimą (45 minutės)
+
+### Laiko paskirstymas
+
+**Intensyvus mokymasis (1 savaitė)**:
+- 1 diena: 1–2 sesijos (Pokalbiai ir RAG) – 3 valandos
+- 2 diena: 3–4 sesijos (Etaloninis testavimas ir palyginimas) – 3 valandos
+- 3 diena: 5–6 sesijos (Agentai ir maršrutizavimas) – 3 valandos
+- 4 diena: praktinės užduotys ir tikrinimas – 2 valandos
+
+**Mokymasis ne visą darbo dieną (2 savaitės)**:
+- 1 savaitė: 1–3 sesijos
+- 2 savaitė: 4–6 sesijos ir pasirinktos užduotys
+
+## 7 modulis: EdgeAI įgyvendinimo pavyzdžiai
+
+### Pagrindiniai mokymosi tikslai
+
+- Įvaldyti AI Toolkit for Visual Studio Code, skirtą išsamioms EdgeAI kūrimo darbo eigoms
+- Įgyti Windows AI Foundry platformos ir NPU optimizavimo strategijų patirties
+- Įgyvendinti EdgeAI įvairiose aparatinės įrangos platformose ir diegimo scenarijuose
+- Kurti gamybai parengtas EdgeAI programas, optimizuotas konkrečioms platformoms
+
+### Nagrinėjamos temos
+
+#### 1 skyrius: AI Toolkit for Visual Studio Code
+- **Svarbiausios sąvokos**: 
+  - Išsami Edge AI kūrimo aplinka VS Code programoje
+  - Modelių katalogas ir jų paieška, skirta diegimui įrenginiuose
+  - Vietinio testavimo, optimizavimo ir agentų kūrimo darbo eigos
+  - Našumo stebėsena ir vertinimas įrenginių scenarijuose
+
+#### 2 skyrius: Windows EdgeAI kūrimo vadovas
+- **Svarbiausios sąvokos**: 
+  - Išsami Windows AI Foundry platformos apžvalga
+  - Phi Silica API, skirta efektyviam išvadų darymui naudojant NPU
+  - Kompiuterinės regos API, skirtos vaizdų apdorojimui ir OCR
+  - Foundry Local CLI, skirta vietiniam kūrimui ir testavimui
+
+#### 3 skyrius: konkrečioms platformoms skirti įgyvendinimo būdai
+- **Svarbiausios sąvokos**: 
+  - Diegimas NVIDIA Jetson Orin Nano (67 TOPS DI našumas)
+  - Mobiliosios programos su .NET MAUI ir ONNX Runtime GenAI
+  - Azure EdgeAI sprendimai su hibridine debesijos ir krašto architektūra
+  - Windows ML optimizavimas su universaliu aparatinės įrangos palaikymu
+  - Foundry Local programos su privatumą užtikrinančiu RAG įgyvendinimu
+
+### Savikontrolės klausimai
+
+1. Kaip AI Toolkit supaprastina EdgeAI kūrimo darbo eigą?
+2. Palyginkite diegimo strategijas įvairiose aparatinės įrangos platformose.
+3. Kokie Windows AI Foundry pranašumai kuriant sprendimus įrenginiams?
+4. Paaiškinkite NPU optimizavimo vaidmenį šiuolaikinėse įrenginiuose veikiančiose DI programose.
+5. Kaip Phi Silica API naudoja NPU aparatinę įrangą našumui optimizuoti?
+6. Palyginkite vietinio ir debesijos diegimo naudą programoms, kurioms svarbus privatumas.
+
+### Praktinės užduotys
+
+1. **AI Toolkit sąranka**: Sukonfigūruokite AI Toolkit ir optimizuokite modelį (1 valanda)
+2. **Windows AI Foundry**: Sukurkite paprastą Windows DI programą naudodami Phi Silica API (1 valanda)
+3. **Diegimas įvairiose platformose**: Įdiekite tą patį modelį dviejose skirtingose platformose (1 valanda)
+4. **NPU optimizavimas**: Išbandykite NPU našumą naudodami Windows AI Foundry įrankius (30 minučių)
+
+## 8 modulis: Microsoft Foundry Local – išsamus kūrėjų įrankių rinkinys (Modernizuota)
+
+### Pagrindiniai mokymosi tikslai
+
+- Įdiegti ir sukonfigūruoti Foundry Local, integruojant šiuolaikinį SDK
+- Įgyvendinti pažangias kelių agentų sistemas su koordinavimo šablonais
+- Kurti išmaniuosius modelių maršrutizatorius, kurie automatiškai parenka modelį pagal užduotį
+- Diegti gamybai parengtus DI sprendimus su visapusiška stebėsena
+- Integruoti su Azure AI Foundry hibridinio diegimo scenarijams
+- Įvaldyti šiuolaikinius SDK šablonus su FoundryLocalManager ir OpenAI klientu
+
+### Nagrinėjamos temos
+
+#### 1 skyrius: šiuolaikinis diegimas ir konfigūravimas
+- **Svarbiausios sąvokos**: 
+  - FoundryLocalManager SDK integravimas
+  - Automatinis paslaugų aptikimas ir veikimo būklės stebėsena
+  - Aplinkos kintamaisiais pagrįsti konfigūravimo šablonai
+  - Diegimo gamybinėje aplinkoje aspektai
+
+#### 2 skyrius: pažangios kelių agentų sistemos
+- **Svarbiausios sąvokos**: 
+  - Koordinavimo šablonas su specializuotais agentais
+  - Paieškai, samprotavimui ir vykdymui skirti specializuoti agentai
+  - Tobulinimo grįžtamojo ryšio ciklo mechanizmai
+  - Našumo stebėsena ir statistikos sekimas
+
+#### 3 skyrius: išmanusis modelių maršrutizavimas
+- **Svarbiausios sąvokos**: 
+  - Raktažodžiais pagrįsti modelių parinkimo algoritmai
+  - Kelių modelių palaikymas (bendrosios paskirties, samprotavimo, programavimo, kūrybiniai)
+  - Aplinkos kintamųjų konfigūracija, suteikianti lankstumo
+  - Paslaugų veikimo būklės tikrinimas ir klaidų apdorojimas
+
+#### 4 skyrius: įgyvendinimas, parengtas naudoti gamybinėje aplinkoje
+- **Svarbiausios sąvokos**: 
+  - Visapusiškas klaidų apdorojimas ir atsarginiai mechanizmai
+  - Užklausų stebėsena ir našumo sekimas
+  - Interaktyvių Jupyter užrašinių pavyzdžiai su etaloniniais testais
+  - Integravimo su esamomis programomis šablonai
+
+### Savikontrolės klausimai
+
+1. Kuo šiuolaikinis FoundryLocalManager metodas skiriasi nuo rankinio REST iškvietimų naudojimo?
+2. Paaiškinkite koordinavimo šabloną ir kaip jis orkestruoja specializuotus agentus.
+3. Kaip išmanusis maršrutizatorius parenka tinkamus modelius pagal užklausos turinį?
+4. Kokie pagrindiniai gamybai parengtos DI agentų sistemos komponentai?
+5. Kaip įgyvendinti visapusišką Foundry Local paslaugų būklės stebėseną?
+6. Palyginkite modernizuoto metodo ir tradicinių įgyvendinimo šablonų naudą.
+
+### Praktinės užduotys
+
+1. **Šiuolaikinio SDK sąranka**: Sukonfigūruokite FoundryLocalManager su automatiniu paslaugų aptikimu (30 minučių)
+2. **Kelių agentų sistema**: Paleiskite pažangų koordinatorių su specializuotais agentais (30 minučių)
+3. **Išmanusis maršrutizavimas**: Išbandykite modelių maršrutizatorių su skirtingų tipų užklausomis (30 minučių)
+4. **Interaktyvus tyrinėjimas**: Naudokite Jupyter užrašines ir susipažinkite su pažangiomis funkcijomis (45 minutės)
+5. **Diegimas gamybinėje aplinkoje**: Įgyvendinkite stebėsenos ir klaidų apdorojimo šablonus (30 minučių)
+6. **Hibridinis integravimas**: Sukonfigūruokite atsarginius Azure AI Foundry scenarijus (30 minučių)
 
 
 ## Laiko paskirstymo vadovas
 
-Kad galėtumėte efektyviai išnaudoti išplėstinį 30 valandų kurso laiką (įskaitant dirbtuves), pateikiame siūlomą laiko paskirstymą:
+Planuokite laiką atsižvelgdami į pasirinktas temas ir praktines užduotis. Saugykloje
+nepateikiama patvirtinta bendra kurso ir praktinių dirbtuvių trukmė.
 
-| Veikla | Laiko paskirstymas | Aprašymas |
-|----------|----------------|-------------|
-| Pagrindinių medžiagų skaitymas | 12 valandų | Dėmesys esminėms sąvokoms kiekviename modulyje |
-| Praktinės užduotys | 10 valandų | Pagrindinių technikų taikymas (įskaitant dirbtuves) |
-| Savianalizė | 3 valandos | Žinių tikrinimas klausimais ir apmąstymais |
-| Mini projektas | 5 valandos | Žinių taikymas nedidelėje praktinėje užduotyje |
+| Veikla | Siūlomas dėmesio objektas |
+|----------|-----------------|
+| Pagrindinė medžiaga | Skaitykite modulius, atitinkančius jūsų mokymosi tikslus. |
+| Praktinės užduotys | Pasirinkite užduotis pagal turimas vykdymo aplinkas ir aparatinę įrangą. |
+| Savikontrolė | Pasitikrinkite, ar supratote medžiagą, atsakydami į kiekvieno skyriaus klausimus. |
+| Nedidelis projektas | Pritaikykite vieną ar kelias kurso sąvokas nedideliam praktiniam projektui. |
 
-### Pagrindinės dėmesio sritys pagal laiko apribojimus
+### Pasirinkite mokymosi apimtį
 
-**Jei turite tik 10 valandų:**
-- Užbaikite 0 modulį (Įvadas) ir modulius 1, 2, 3 (pagrindines EdgeAI sąvokas)
-- Atlikite bent vieną praktinę užduotį kiekviename modulyje
-- Dėmesys pagrindinių sąvokų supratimui, o ne įgyvendinimo detalėms
+**Trumpai įžangai:**
+- Perskaitykite įvadą ir pasirinkite pagrindines 01–03 modulių sąvokas.
+- Atlikite vieną užduotį, kuri veikia jūsų turimoje aplinkoje.
 
-**Jei galite skirti pilnas 20 valandų:**
-- Užbaikite visus aštuonis modulius (įskaitant įvadą)
-- Atlikite pagrindines praktines užduotis iš kiekvieno modulio
-- Užbaikite vieną mini projektą iš 7 modulio
-- Išnagrinėkite bent 2-3 papildomus išteklius
+**Kurso apžvalgai:**
+- Išnagrinėkite 01–08 modulių mokymosi tikslus.
+- Pasirinkite praktines užduotis ir nedidelį projektą pagal savo interesus.
 
-**Jei turite daugiau nei 20 valandų:**
-- Užbaikite visus modulius (įskaitant įvadą) su detaliomis užduotimis
-- Sukurkite kelis mini projektus
-- Išnagrinėkite pažangias optimizavimo technikas 4 modulyje
-- Įgyvendinkite gamybinį diegimą iš 5 modulio
+**Gilesniam praktiniam mokymuisi:**
+- Be modulių pamokų, atlikite pasirenkamus pavyzdžius ir išnagrinėkite užrašines.
+- Jei aktualu, įtraukite praktinių dirbtuvių arba WorkshopForAgentic medžiagą.
 
-## Esminiai ištekliai
+## Svarbiausi ištekliai
 
-Šie kruopščiai atrinkti ištekliai suteiks didžiausią vertę jūsų ribotam mokymosi laikui:
+Šie kruopščiai atrinkti ištekliai suteiks daugiausia naudos, kai mokymuisi turite nedaug laiko:
 
-### Privaloma skaityti dokumentacija
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - Efektyviausias modelių optimizavimo įrankis
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - Greičiausias būdas vietoje diegti SLM
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Nuoroda į pažangų krašto optimizuotą modelį
-- [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) - „Intel“ išsamus optimizavimo įrankių rinkinys
+### Būtina dokumentacija
+- [Darbo su ONNX Runtime pradžia](https://onnxruntime.ai/docs/get-started/with-python.html) – efektyviausias modelių optimizavimo įrankis
+- [Ollama greitoji pradžia](https://github.com/ollama/ollama#get-started) – greičiausias būdas diegti SLM vietoje
+- [Microsoft Phi modeliai](https://ai.azure.com/explore/models?q=phi) - Peržiūrėkite dabartinį Phi modelių katalogą
+- [OpenVINO dokumentacija](https://docs.openvino.ai/2025/index.html) - Išsamus „Intel“ optimizavimo įrankių rinkinys
 - [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integruota EdgeAI kūrimo aplinka
-- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows skirta EdgeAI kūrimo platforma
+- [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - „Windows“ skirta EdgeAI kūrimo platforma
 
-### Laiką taupantys įrankiai
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Greitas prieinamumas ir modelių diegimas
-- [Gradio](https://www.gradio.app/docs/interface) - Greitas vartotojo sąsajos kūrimas AI demonstracijoms
+### Laiko taupymo įrankiai
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Greita prieiga prie modelių ir jų diegimas
+- [Gradio](https://www.gradio.app/docs/interface) - Greitas dirbtinio intelekto demonstracijų sąsajų kūrimas
 - [Microsoft Olive](https://github.com/microsoft/Olive) - Supaprastintas modelių optimizavimas
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Efektyvus CPU inferencijavimas
-- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Dirbtinių neuroninių tinklų suspaudimo karkasas
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Efektyvus išvedimas naudojant procesorių
+- [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Neuroninių tinklų glaudinimo sistema
 - [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Didelių kalbos modelių diegimo įrankių rinkinys
 
-## Progreso stebėjimo šablonas
+## Pažangos stebėjimo šablonas
 
-Naudokite šį paprastą šabloną, kad sektumėte savo mokymosi pažangą per 20 valandų kursą:
+Naudokite šį šabloną savo mokymosi pažangai stebėti:
 
-| Modulis | Užbaigimo data | Praėję valandų | Pagrindinės išvados |
+| Modulis | Užbaigimo data | Sugaištos valandos | Svarbiausios įžvalgos |
 |--------|----------------|-------------|---------------|
-| Modulis 0: Įvadas į EdgeAI | | | |
-| Modulis 1: EdgeAI pagrindai | | | |
-| Modulis 2: SLM pagrindai | | | |
-| Modulis 3: SLM diegimas | | | |
-| Modulis 4: Modelių optimizavimas | | | |
-| Modulis 5: SLMOps | | | |
-| Modulis 6: AI agentai | | | |
-| Modulis 7: Kūrimo įrankiai | | | |
-| Dirbtuvės: Praktinis mokymasis | | | |
-| Modulis 8: Foundry Local įrankių rinkinys | | | |
+| 0 modulis: įvadas į EdgeAI | | | |
+| 1 modulis: EdgeAI pagrindai | | | |
+| 2 modulis: SLM pagrindai | | | |
+| 3 modulis: SLM diegimas | | | |
+| 4 modulis: modelių optimizavimas | | | |
+| 5 modulis: SLMOps | | | |
+| 6 modulis: DI agentai | | | |
+| 7 modulis: kūrimo įrankiai | | | |
+| Praktinės dirbtuvės: mokymasis dirbant | | | |
+| 8 modulis: Foundry Local įrankių rinkinys | | | |
 | Praktinės užduotys | | | |
 | Mini projektas | | | |
 
-## Mini projektų idėjos
+## Mini projekto idėjos
 
-Apsvarstykite galimybę įgyvendinti vieną iš šių projektų, kad praktikuotumėte EdgeAI sąvokas (kiekvienas skirtas užtrukti 2-4 valandas):
+Apsvarstykite galimybę įgyvendinti vieną iš šių projektų ir praktiškai pritaikyti EdgeAI koncepcijas (kiekvienam projektui skiriant po 2–4 valandas):
 
-### Pradedančiųjų projektai (po 2-3 valandas kiekvienas)
-1. **Krašto teksto asistentas**: Sukurkite paprastą neprisijungus veikiantį teksto užbaigimo įrankį naudodami mažą kalbos modelį
-2. **Modelių palyginimo prietaisų skydelis**: Sukurkite pagrindinę našumo metrinių vizualizaciją skirtingiems SLM
-3. **Optimizavimo eksperimentas**: Išmatuokite skirtingų kiekinio mažinimo lygių poveikį tam pačiam baziniam modeliui
+### Pradedančiųjų projektai (po 2–3 valandas kiekvienam)
+1. **Teksto asistentas Edge įrenginiui**: Sukurkite paprastą neprisijungus veikiantį teksto užbaigimo įrankį, naudodami mažą kalbos modelį
+2. **Modelių palyginimo suvestinė**: Sukurkite pagrindinę skirtingų SLM našumo metrikų vizualizaciją
+3. **Optimizavimo eksperimentas**: Išmatuokite skirtingų kvantavimo lygių poveikį tam pačiam baziniam modeliui
 
-### Vidutinio sudėtingumo projektai (po 3-4 valandas kiekvienas)
-4. **AI įrankių rinkinio darbo eiga**: Naudokite VS Code AI Toolkit, kad optimizuotumėte ir įdiegtumėte modelį nuo pradžios iki pabaigos
-5. **Windows AI Foundry programa**: Sukurkite Windows programą naudodami Phi Silica API ir NPU optimizavimą
-6. **Tarpplatforminis diegimas**: Diegkite tą patį optimizuotą modelį Windows (OpenVINO) ir mobiliajame (.NET MAUI)
-7. **Funkcijų kvietimų agentas**: Sukurkite AI agentą su funkcijų kvietimo galimybėmis krašto scenarijams
+### Vidutinio sudėtingumo projektai (po 3–4 valandas kiekvienam)
+4. **AI Toolkit darbo eiga**: Naudokite VS Code AI Toolkit modeliui optimizuoti ir įdiegti nuo pradžios iki pabaigos
+5. **Windows AI Foundry programa**: Sukurkite „Windows“ programą naudodami Phi Silica API ir NPU optimizavimą
+6. **Kelių platformų diegimas**: Įdiekite tą patį optimizuotą modelį sistemoje „Windows“ (naudodami OpenVINO) ir mobiliuosiuose įrenginiuose (.NET MAUI)
+7. **Funkcijų iškvietimo agentas**: Sukurkite DI agentą, galintį iškviesti funkcijas Edge scenarijuose
 
-### Pažangi integracija projektai (po 4-5 valandas kiekvienas)
-8. **OpenVINO optimizavimo kanalas**: Įgyvendinkite pilną modelio optimizavimą naudodami NNCF ir GenAI įrankių rinkinį
-9. **SLMOps kanalas**: Įgyvendinkite visišką modelio gyvavimo ciklą nuo mokymo iki krašto diegimo
-10. **Daugelio modelių krašto sistema**: Diegkite kelis specializuotus modelius, veikiančius kartu krašto įrangoje
-11. **MCP integracijos sistema**: Sukurkite agentinę sistemą naudodami Model Context Protocol įrankių sąveikai
+### Pažangūs integravimo projektai (po 4–5 valandas kiekvienam)
+8. **OpenVINO optimizavimo konvejeris**: Įgyvendinkite visą modelio optimizavimo procesą naudodami NNCF ir GenAI įrankių rinkinį
+9. **SLMOps konvejeris**: Įgyvendinkite visą modelio gyvavimo ciklą nuo mokymo iki diegimo Edge įrenginyje
+10. **Kelių modelių Edge sistema**: Įdiekite kelis specializuotus modelius, kurie kartu veikia Edge aparatinėje įrangoje
+11. **MCP integravimo sistema**: Sukurkite agentinę sistemą, kuri įrankiams pasitelkia Model Context Protocol
 
 ## Nuorodos
 
@@ -780,42 +715,42 @@ Apsvarstykite galimybę įgyvendinti vieną iš šių projektų, kad praktikuotu
   - Apžvalga: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
   - Pradžia: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
   - CLI nuoroda: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
-  - Integracija su inferencijos SDK: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-  - Atvira WebUI kaip naudoti: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Integravimas su išvedimo SDK: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+  - „Open WebUI“ naudojimo instrukcija: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
   - Hugging Face modelių kompiliavimas: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 - Azure AI Foundry
   - Apžvalga: https://learn.microsoft.com/en-us/azure/ai-foundry/
-  - Agentai (apžvalga): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
-- Optimizavimo ir inferencijos įrankiai
+  - Agentų (apžvalga): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
+- Optimizavimo ir išvedimo įrankiai
   - Microsoft Olive (dokumentacija): https://microsoft.github.io/Olive/
   - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
-  - ONNX Runtime (pradžia): https://onnxruntime.ai/docs/get-started/with-python.html
-  - ONNX Runtime Olive integracija: https://onnxruntime.ai/docs/performance/olive.html
+  - ONNX Runtime (darbo pradžia): https://onnxruntime.ai/docs/get-started/with-python.html
+  - ONNX Runtime Olive integravimas: https://onnxruntime.ai/docs/performance/olive.html
   - OpenVINO (dokumentacija): https://docs.openvino.ai/2025/index.html
   - Apple MLX (dokumentacija): https://ml-explore.github.io/mlx/build/html/index.html
-- Diegimo karkasai ir modeliai
+- Diegimo sistemos ir modeliai
   - Llama.cpp: https://github.com/ggml-ai/llama.cpp
   - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
   - vLLM (dokumentacija): https://docs.vllm.ai/
-  - Ollama (greitas pradžia): https://github.com/ollama/ollama#get-started
-- Kūrimo įrankiai (Windows ir VS Code)
+  - Ollama (greitoji pradžia): https://github.com/ollama/ollama#get-started
+- Kūrėjų įrankiai („Windows“ ir VS Code)
   - AI Toolkit for VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
   - Windows ML (apžvalga): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
 ## Mokymosi bendruomenė
 
-Prisijunkite prie diskusijų ir susisiekite su kitais besimokančiais:
-- GitHub diskusijos [EdgeAI for Beginners saugykloje](https://github.com/microsoft/edgeai-for-beginners/discussions)
+Prisijunkite prie diskusijos ir susipažinkite su kitais besimokančiaisiais:
+- GitHub diskusijos apie [„EdgeAI for Beginners“ saugykla](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - [Microsoft Tech Community](https://techcommunity.microsoft.com/)
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
 ## Išvada
 
-EdgeAI žymi dirbtinio intelekto taikymo priešakyje stojančią sritį, suteikiant stiprių galimybių tiesiai įrenginiams, sprendžiant svarbias privatumą, vėlavimą ir ryšį liečiančias problemas. Šis 20 valandų kursas suteikia esmines žinias ir praktinius įgūdžius, kad galėtumėte nedelsiant pradėti dirbti su EdgeAI technologijomis.
+EdgeAI priartina DI galimybes prie jas naudojančių įrenginių ir paslaugų. Šis vadovas padės jums įgyti pagrindų, išbandyti pasirinktus pavyzdžius ir savo tempu nagrinėti pažangesnes temas.
 
-Kursas yra sąmoningai trumpas ir sutelktas į svarbiausias koncepcijas, leidžiantis greitai įgyti vertingų įgūdžių be didelio laiko įsipareigojimo. Atminkite, kad praktinis darbas, net ir su paprastais pavyzdžiais, yra pagrindas pagilinti išmoktas žinias.
+Kursas sąmoningai glaustas ir sutelktas į svarbiausias sąvokas, todėl vertingų žinių galite greitai įgyti neskirdami tam pernelyg daug laiko. Atminkite, kad praktinis darbas, net ir su paprastais pavyzdžiais, yra svarbiausias būdas įtvirtinti tai, ko išmokote.
 
-Sėkmingų mokymų!
+Sėkmės mokantis!
 
 ---
 

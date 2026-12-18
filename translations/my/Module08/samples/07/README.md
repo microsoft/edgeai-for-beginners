@@ -1,31 +1,31 @@
-# Foundry Local ကို API အဖြစ် အသုံးပြုခြင်း နမူနာ
+# API အဖြစ် Foundry Local အသုံးပြုခြင်း နမူနာ
 
-ဒီနမူနာက Microsoft Foundry Local ကို REST API ဝန်ဆောင်မှုအဖြစ် OpenAI SDK ကိုမသုံးဘဲ အသုံးပြုနည်းကို ပြသထားပါတယ်။ HTTP ကိုတိုက်ရိုက် ပေါင်းစည်းသုံးစွဲခြင်းနည်းလမ်းများကို ပြသပြီး အမြင့်ဆုံးထိန်းချုပ်မှုနှင့် အပြင်အဆင်ပြုလုပ်နိုင်စွမ်းကို ပေးစွမ်းပါတယ်။
+ဤနမူနာသည် catalog မော်ဒယ်များကို တင်ရန်နှင့် ရွေးချယ်အသုံးပြုနိုင်သော HTTP ဝန်ဆောင်မှုကို စတင်ရန် Foundry Local v2 Python SDK ကို အသုံးပြုပြီး၊ ထို့နောက် HTTP နှင့် တိုက်ရိုက်ပေါင်းစည်းသည့် ပုံစံများကို ပြသထားသည်။
 
-## အကျဉ်းချုပ်
+## ခြုံငုံသုံးသပ်ချက်
 
-Microsoft ရဲ့ Foundry Local ပုံစံများအပေါ် အခြေခံပြီး ဒီနမူနာက အောက်ပါအရာများကို ပေးစွမ်းပါတယ်။
-- FoundryLocalManager နှင့် REST API ကိုတိုက်ရိုက် ပေါင်းစည်းခြင်း
-- Custom HTTP client အကောင်အထည်ဖော်ခြင်း
-- မော်ဒယ်စီမံခန့်ခွဲမှုနှင့် ကျန်းမာရေးအခြေအနေ စစ်ဆေးခြင်း
-- Streaming နှင့် non-streaming အဖြေများကို ကိုင်တွယ်ခြင်း
-- ထုတ်လုပ်မှုအဆင်သင့် အမှားကိုင်တွယ်မှုနှင့် ပြန်လည်ကြိုးစားမှု လိုက်နာမှု
+Microsoft ၏ တရားဝင် Foundry Local ပုံစံများကို အခြေခံ၍ ဤနမူနာတွင် အောက်ပါတို့ ပါဝင်သည်။
+- FoundryLocalManager ကို အသုံးပြု၍ REST API နှင့် တိုက်ရိုက်ပေါင်းစည်းခြင်း
+- စိတ်ကြိုက် HTTP client အကောင်အထည်ဖော်မှု
+- မော်ဒယ်စီမံခန့်ခွဲမှုနှင့် ကျန်းမာရေးစောင့်ကြည့်ခြင်း
+- Streaming နှင့် streaming မဟုတ်သော တုံ့ပြန်မှုများကို ကိုင်တွယ်ခြင်း
+- ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် အသင့်ဖြစ်သော အမှားကိုင်တွယ်မှုနှင့် ထပ်မံကြိုးစားမှု ယုတ္တိဗေဒ
 
-## လိုအပ်ချက်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
-1. **Foundry Local Installation**
+1. **Foundry Local ထည့်သွင်းခြင်း**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **Python Dependencies**
+2. **Python မှီခိုမှုများ**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   မျှဝေသုံး Module08 requirements နှင့်အတူ Python 3.11–3.13 ကို အသုံးပြုပါ။
 
-
-## Architecture
+## ဗိသုကာပုံစံ
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -37,58 +37,56 @@ Microsoft ရဲ့ Foundry Local ပုံစံများအပေါ် အ
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
+## အဓိကလုပ်ဆောင်ချက်များ
 
-## အဓိက အင်္ဂါရပ်များ
-
-### 1. **HTTP ကိုတိုက်ရိုက် ပေါင်းစည်းခြင်း**
-- SDK မလိုအပ်ဘဲ REST API ကို သုံးခြင်း
-- Custom authentication နှင့် headers
-- Request/response ကို ကိုယ်တိုင်ထိန်းချုပ်နိုင်ခြင်း
+### 1. **HTTP နှင့် တိုက်ရိုက်ပေါင်းစည်းခြင်း**
+- SDK မှီခိုမှုမရှိသော REST API ခေါ်ဆိုမှုများ
+- စိတ်ကြိုက် အထောက်အထားစစ်ဆေးမှုနှင့် ခေါင်းစီးများ
+- တောင်းဆိုမှုများအပေါ် အပြည့်အဝ ထိန်းချုပ်နိုင်ခြင်း/တုံ့ပြန်မှုကိုင်တွယ်ခြင်း
 
 ### 2. **မော်ဒယ်စီမံခန့်ခွဲမှု**
-- မော်ဒယ်များကို dynamic loading နှင့် unloading
-- ကျန်းမာရေးအခြေအနေ စစ်ဆေးခြင်း
-- စွမ်းဆောင်ရည် metrics စုဆောင်းခြင်း
+- မော်ဒယ်များကို လိုအပ်သလို တင်ခြင်းနှင့် ဖယ်ရှားခြင်း
+- ကျန်းမာရေးစောင့်ကြည့်ခြင်းနှင့် အခြေအနေစစ်ဆေးမှုများ
+- စွမ်းဆောင်ရည်တိုင်းတာချက်များ စုဆောင်းခြင်း
 
-### 3. **ထုတ်လုပ်မှု ပုံစံများ**
-- Exponential backoff ဖြင့် ပြန်လည်ကြိုးစားမှု mechanism
-- Fault tolerance အတွက် circuit breaker
-- Comprehensive logging နှင့် monitoring
+### 3. **ထုတ်လုပ်မှုပုံစံများ**
+- နောက်ဆုတ်ချိန်ကို တိုးမြှင့်သည့် ထပ်မံကြိုးစားမှု ယန္တရားများ
+- အမှားခံနိုင်ရည်အတွက် circuit breaker
+- ပြည့်စုံသော မှတ်တမ်းတင်ခြင်းနှင့် စောင့်ကြည့်ခြင်း
 
-### 4. **Flexible Response ကို ကိုင်တွယ်ခြင်း**
-- Real-time application အတွက် streaming responses
-- High-throughput scenarios အတွက် batch processing
-- Custom response parsing နှင့် validation
+### 4. **ပြောင်းလွယ်ပြင်လွယ်ရှိသော တုံ့ပြန်မှုကိုင်တွယ်ခြင်း**
+- အချိန်နှင့်တစ်ပြေးညီ အက်ပ်များအတွက် streaming တုံ့ပြန်မှုများ
+- ပမာဏမြင့်မားသော အခြေအနေများအတွက် အစုလိုက်လုပ်ဆောင်ခြင်း
+- စိတ်ကြိုက် တုံ့ပြန်မှုခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် အတည်ပြုခြင်း
 
-## အသုံးပြုနည်း နမူနာများ
+## အသုံးပြုပုံ နမူနာများ
 
-### Basic API Integration
+### အခြေခံ API ပေါင်းစည်းမှု
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Streaming Integration
+### Streaming ပေါင်းစည်းမှု
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### Health Monitoring
+### ကျန်းမာရေးစောင့်ကြည့်ခြင်း
 ```python
 # Check service health
 health = await client.health_check()
@@ -96,7 +94,6 @@ print(f"Service Status: {health.status}")
 print(f"Active Models: {health.loaded_models}")
 print(f"Memory Usage: {health.memory_usage}")
 ```
-
 
 ## ဖိုင်ဖွဲ့စည်းပုံ
 
@@ -116,104 +113,98 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
+## Microsoft Foundry Local ပေါင်းစည်းမှု
 
-## Microsoft Foundry Local Integration
+ဤနမူနာသည် Foundry Local v2.5.0 Python SDK ပုံစံကို လိုက်နာထားသည်။
 
-ဒီနမူနာက Microsoft ရဲ့ တရားဝင်ပုံစံများကို လိုက်နာထားပါတယ်။
-
-1. **SDK Integration**: `FoundryLocalManager` ကို ဝန်ဆောင်မှုစီမံခန့်ခွဲမှုအတွက် အသုံးပြုခြင်း
-2. **REST Endpoints**: `/v1/chat/completions` နှင့် အခြား endpoints ကို တိုက်ရိုက် ခေါ်ယူခြင်း
-3. **Authentication**: Local services အတွက် API key ကို သင့်တော်စွာ ကိုင်တွယ်ခြင်း
-4. **Model Management**: Catalog listing, downloading, နှင့် loading ပုံစံများ
-5. **Error Handling**: Microsoft အကြံပြုထားသော error codes နှင့် responses
+1. **SDK ပေါင်းစည်းမှု**: စတင်ပြင်ဆင်ပြီး `Configuration` ကို အသုံးပြုကာ `FoundryLocalManager` တစ်ခုတည်းသော instance
+2. **REST Endpoints**: သို့ တိုက်ရိုက်ခေါ်ဆိုမှုများ `/v1/chat/completions` နှင့် အခြား endpoints များ
+3. **အထောက်အထားစစ်ဆေးခြင်း**: ဒေသတွင်းဝန်ဆောင်မှု API key တန်ဖိုးကို အသုံးပြုသည် `none`
+4. **မော်ဒယ်စီမံခန့်ခွဲမှု**: မော်ဒယ် handle များမှတစ်ဆင့် catalog တွင် ရှာဖွေခြင်း၊ ဒေါင်းလုဒ်လုပ်ခြင်း၊ တင်ခြင်းနှင့် ဖယ်ရှားခြင်း
+5. **အမှားကိုင်တွယ်ခြင်း**: Microsoft က အကြံပြုထားသော အမှားကုဒ်များနှင့် တုံ့ပြန်မှုများ
 
 ## စတင်အသုံးပြုခြင်း
 
-1. **Dependencies ကို Install လုပ်ပါ**
+1. **မှီခိုမှုများ ထည့်သွင်းခြင်း**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Basic Example ကို Run လုပ်ပါ**
+2. **အခြေခံနမူနာကို လုပ်ဆောင်ခြင်း**
    ```bash
    python examples/basic_usage.py
    ```
 
-3. **Streaming ကို စမ်းသပ်ပါ**
+3. **Streaming ကို စမ်းသုံးခြင်း**
    ```bash
    python examples/streaming.py
    ```
 
-4. **Production Setup**
+4. **ထုတ်လုပ်မှုပတ်ဝန်းကျင် စနစ်ထည့်သွင်းခြင်း**
    ```bash
    python examples/production.py
    ```
 
+## ပြင်ဆင်သတ်မှတ်မှု
 
-## Configuration
+စိတ်ကြိုက်ပြင်ဆင်ရန် ပတ်ဝန်းကျင် ကိန်းရှင်များ။
+- `FOUNDRY_MODEL`: အသုံးပြုမည့် မူလမော်ဒယ် (မူလတန်ဖိုး: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: တောင်းဆိုမှု အချိန်ကုန်ဆုံးသတ်မှတ်ချက် (စက္ကန့်) (မူလတန်ဖိုး: 30)
+- `FOUNDRY_RETRIES`: ထပ်မံကြိုးစားမည့် အကြိမ်ရေ (မူလတန်ဖိုး: 3)
+- `FOUNDRY_LOG_LEVEL`: မှတ်တမ်းတင်မှု အဆင့် (မူလတန်ဖိုး: "INFO")
 
-အပြင်အဆင်ပြုလုပ်နိုင်စွမ်းအတွက် Environment variables:
-- `FOUNDRY_MODEL`: အသုံးပြုမည့် default model (default: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Request timeout အချိန် (default: 30)
-- `FOUNDRY_RETRIES`: Retry ကြိုးစားမှုအရေအတွက် (default: 3)
-- `FOUNDRY_LOG_LEVEL`: Logging level (default: "INFO")
+## အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ
 
-## အကောင်းဆုံး လုပ်ဆောင်မှုများ
+1. **ချိတ်ဆက်မှု စီမံခန့်ခွဲခြင်း**: စွမ်းဆောင်ရည် ပိုကောင်းစေရန် HTTP ချိတ်ဆက်မှုများကို ပြန်လည်အသုံးပြုပါ
+2. **အမှားကိုင်တွယ်ခြင်း**: နောက်ဆုတ်ချိန်ကို တိုးမြှင့်သည့် သင့်လျော်သော ထပ်မံကြိုးစားမှု ယုတ္တိဗေဒကို အကောင်အထည်ဖော်ပါ
+3. **ရင်းမြစ်စောင့်ကြည့်ခြင်း**: မော်ဒယ်၏ memory အသုံးပြုမှုနှင့် စွမ်းဆောင်ရည်ကို ခြေရာခံပါ
+4. **လုံခြုံရေး**: ဒေသတွင်းဝန်ဆောင်မှုများအတွက်ပင် သင့်လျော်သော အထောက်အထားစစ်ဆေးမှုကို အသုံးပြုပါ
+5. **စမ်းသပ်ခြင်း**: ယူနစ်စမ်းသပ်မှုများနှင့် ပေါင်းစည်းစမ်းသပ်မှုများ နှစ်မျိုးလုံး ပါဝင်စေပါ
 
-1. **Connection Management**: HTTP connections ကို ထပ်ခါတလဲလဲ အသုံးပြုခြင်း
-2. **Error Handling**: Exponential backoff ဖြင့် retry logic ကို အကောင်းဆုံးအကောင်အထည်ဖော်ခြင်း
-3. **Resource Monitoring**: မော်ဒယ် memory အသုံးပြုမှုနှင့် စွမ်းဆောင်ရည်ကို စောင့်ကြည့်ခြင်း
-4. **Security**: Local services အတွက် သင့်တော်သော authentication ကို အသုံးပြုခြင်း
-5. **Testing**: Unit နှင့် integration tests နှစ်မျိုးလုံး ပါဝင်စေရန်
+## ပြဿနာဖြေရှင်းခြင်း
 
-## Troubleshooting
+### အဖြစ်များသော ပြဿနာများ
 
-### Common Issues
-
-**Service Not Running**
+**ဝန်ဆောင်မှုက တုံ့ပြန်ခြင်းမရှိခြင်း**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**Model Loading Issues**
+**မော်ဒယ်တင်ရာတွင် ပြဿနာများ**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
-**Connection Errors**
-- Foundry Local ကို မှန်ကန်သော port တွင် run လုပ်နေကြောင်း စစ်ဆေးပါ
-- Firewall settings ကို စစ်ဆေးပါ
-- Authentication headers ကို သေချာစွာ ထည့်သွင်းပါ
+**ချိတ်ဆက်မှု အမှားများ**
+- ရွေးချယ်ထားသော မော်ဒယ် alias သည် SDK catalog တွင် ရှိမရှိ စစ်ဆေးပါ
+- firewall ဆက်တင်များကို စစ်ဆေးပါ
+- သင့်လျော်သော အထောက်အထားစစ်ဆေးမှု ခေါင်းစီးများ ရှိကြောင်း သေချာပါစေ
 
-## စွမ်းဆောင်ရည် တိုးတက်အောင်လုပ်ဆောင်ခြင်း
+## စွမ်းဆောင်ရည် ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း
 
-1. **Connection Pooling**: မကြာခဏ request များအတွက် session objects ကို အသုံးပြုပါ
-2. **Async Operations**: Concurrent requests အတွက် asyncio ကို အသုံးပြုပါ
-3. **Caching**: မော်ဒယ် response များကို သင့်တော်သောနေရာတွင် cache လုပ်ပါ
-4. **Monitoring**: Response times ကို စောင့်ကြည့်ပြီး timeout ကို ပြင်ဆင်ပါ
+1. **ချိတ်ဆက်မှုများကို စုစည်းအသုံးပြုခြင်း**: တောင်းဆိုမှုများစွာအတွက် session အရာဝတ္ထုများကို အသုံးပြုပါ
+2. **အချိန်မတူတစ်ပြိုင်နက် လုပ်ဆောင်မှုများ**: တစ်ပြိုင်နက် တောင်းဆိုမှုများအတွက် asyncio ကို အသုံးချပါ
+3. **ကက်ရှ်အသုံးပြုခြင်း**: သင့်လျော်သည့်နေရာတွင် မော်ဒယ်တုံ့ပြန်မှုများကို ကက်ရှ်သိမ်းပါ
+4. **စောင့်ကြည့်ခြင်း**: တုံ့ပြန်ချိန်များကို ခြေရာခံပြီး အချိန်ကုန်ဆုံးသတ်မှတ်ချက်များကို ချိန်ညှိပါ
 
-## သင်ယူရရှိနိုင်သော အကျိုးကျေးဇူးများ
+## သင်ယူရရှိမည့် ရလဒ်များ
 
-ဒီနမူနာကို ပြီးမြောက်ပြီးနောက် သင်သည် အောက်ပါအရာများကို နားလည်နိုင်ပါမည်။
-- Foundry Local နှင့် REST API ကို တိုက်ရိုက် ပေါင်းစည်းခြင်း
-- Custom HTTP client အကောင်အထည်ဖော်ခြင်း ပုံစံများ
-- ထုတ်လုပ်မှုအဆင်သင့် error handling နှင့် monitoring
-- Microsoft Foundry Local ဝန်ဆောင်မှု architecture
-- Local AI services အတွက် စွမ်းဆောင်ရည် တိုးတက်အောင်လုပ်ဆောင်နည်းများ
+ဤနမူနာကို ပြီးဆုံးပြီးနောက် အောက်ပါတို့ကို နားလည်လာပါမည်။
+- Foundry Local နှင့် REST API ကို တိုက်ရိုက်ပေါင်းစည်းခြင်း
+- စိတ်ကြိုက် HTTP client အကောင်အထည်ဖော်မှုပုံစံများ
+- ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် အသင့်ဖြစ်သော အမှားကိုင်တွယ်မှုနှင့် စောင့်ကြည့်ခြင်း
+- Microsoft Foundry Local ဝန်ဆောင်မှု ဗိသုကာပုံစံ
+- ဒေသတွင်း AI ဝန်ဆောင်မှုများအတွက် စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်သည့် နည်းစနစ်များ
 
-## နောက်တစ်ဆင့်
+## နောက်တစ်ဆင့်များ
 
-- Sample 08: Windows 11 Chat Application ကို စမ်းသပ်ပါ
-- Sample 09: Multi-Agent Orchestration ကို စမ်းသပ်ပါ
-- Sample 10: Foundry Local as Tools Integration ကို လေ့လာပါ
+- နမူနာ 08 ကို လေ့လာပါ: Windows 11 Chat အက်ပ်
+- နမူနာ 09 ကို စမ်းသုံးပါ: Multi-Agent Orchestration
+- နမူနာ 10 ကို လေ့လာပါ: Foundry Local ကို Tools အဖြစ် ပေါင်းစည်းခြင်း
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

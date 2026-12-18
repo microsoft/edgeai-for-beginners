@@ -1,36 +1,38 @@
-# 1 skyrius: AI diegimo transformacija kraštiniuose įrenginiuose
+# 01 skyrius. DI diegimo kraštiniuose įrenginiuose transformacija
 
-EdgeAI reiškia paradigmos pokytį dirbtinio intelekto diegime, perkeliant AI galimybes iš debesų kompiuterijos į vietinius kraštinius įrenginius. Šiame skyriuje nagrinėjami pagrindiniai konceptai, svarbiausios technologijos ir praktinės taikymo sritys, apibrėžiančios šį transformacinį požiūrį į AI įgyvendinimą.
+EdgeAI žymi dirbtinio intelekto diegimo paradigmos pokytį: DI galimybės perkeliamos iš debesijos į vietinius kraštinius įrenginius. Šiame skyriuje aptariamos pagrindinės sąvokos, svarbiausios technologijos ir praktinis pritaikymas, apibrėžiantys šį transformuojantį DI diegimo būdą.
 
 ## Modulio struktūra
 
-### [1 skirsnis: EdgeAI pagrindai](./01.EdgeAIFundamentals.md)
-Šiame skirsnyje pateikiami pagrindai, lyginant tradicinius debesų kompiuterijos AI modelius su kraštiniu AI diegimu. Aptariame svarbias technologijas, tokias kaip modelių kvantavimas, suspaudimo optimizavimas ir Maži Kalbos Modeliai (SLM), kurie įveikia kraštinių įrenginių skaičiavimo apribojimus. Diskusijoje pabrėžiama, kaip šios inovacijos užtikrina geresnę privatumo apsaugą, itin mažą delsą ir patikimą neprisijungus veikiančių sistemų apdorojimą.
+### [1 skyrius. EdgeAI pagrindai](./01.EdgeAIFundamentals.md)
+Šiame skyriuje suformuojami pagrindai, palyginant tradicinį debesijos DI su DI diegimo kraštiniuose įrenginiuose modeliais. Nagrinėjame svarbiausias šią plėtrą įgalinančias technologijas, įskaitant modelių kvantavimą, glaudinimo optimizavimą ir mažus kalbos modelius (SLM) kurie padeda įveikti skaičiavimo galimybių ribotumą kraštiniuose įrenginiuose. Aptariama, kaip šios naujovės užtikrina geresnę privatumo apsaugą, itin mažą delsą ir patikimą veikimą neprisijungus prie tinklo.
 
-### [2 skirsnis: Realūs atvejų tyrimai](./02.RealWorldCaseStudies.md)
-Naudojant konkrečius pavyzdžius, tokius kaip „Microsoft“ Phi ir Mu modelių ekosistemos bei „Japan Airlines“ AI ataskaitų sistema, šiame skirsnyje demonstruojami sėkmingi EdgeAI diegimai įvairiose pramonės šakose. Šie atvejų tyrimai patvirtina išskirtinį SLM našumą specializuotose užduotyse ir iliustruoja praktinę kraštinio diegimo strategijų naudą.
+### [2 skyrius. Atvejų analizės iš realaus pasaulio](./02.RealWorldCaseStudies.md)
+Pasitelkiant konkrečius pavyzdžius, tokius kaip „Microsoft“ Phi ir Mu modelių ekosistemos bei „Japan Airlines“ DI ataskaitų sistema, šiame skyriuje parodoma, kaip EdgeAI sėkmingai diegiamas įvairiose pramonės šakose. Šios atvejų analizės patvirtina išskirtinį SLM veiksmingumą atliekant specializuotas užduotis ir atskleidžia praktinę diegimo kraštiniuose įrenginiuose strategijų naudą.
 
-### [3 skirsnis: Praktinis diegimo vadovas](./03.PracticalImplementationGuide.md)
-Šiame skirsnyje pateikiamos išsamios aplinkos paruošimo gairės praktiniam mokymuisi, apimančios esminius kūrimo įrankius, techninės įrangos reikalavimus, pagrindinius modelių išteklius ir optimizavimo sistemas. Tai sukuria techninį pagrindą, reikalingą mokiniams kurti ir diegti savo EdgeAI sprendimus.
+### [3 skyrius. Praktinio įgyvendinimo vadovas](./03.PracticalImplementationGuide.md)
+Šiame skyriuje pateikiamos išsamios aplinkos parengimo gairės praktiniam mokymuisi: aptariami būtini kūrimo įrankiai, aparatinės įrangos reikalavimai, pagrindiniai modelių ištekliai ir optimizavimo sistemos. Jame sukuriamas techninis pagrindas, reikalingas norintiems kurti ir diegti savo EdgeAI sprendimus.
 
-### [4 skirsnis: Kraštinio AI diegimo techninės platformos](./04.EdgeDeployment.md)
-Šiame skirsnyje nagrinėjama techninės įrangos ekosistema, leidžianti kraštinio AI diegimą, apimant platformas iš „Intel“, „Qualcomm“, „NVIDIA“ ir „Windows AI PC“. Pateikiami išsamūs techninės įrangos galimybių palyginimai, platformoms būdingos optimizavimo technikos ir praktiniai diegimo aspektai įvairiuose kraštinio kompiuterijos scenarijuose.
+### [4 skyrius. DI diegimo kraštiniuose įrenginiuose aparatinės įrangos platformos](./04.EdgeDeployment.md)
+Šiame skyriuje nagrinėjama DI diegimą kraštiniuose įrenginiuose įgalinanti aparatinės įrangos ekosistema, įskaitant „Intel“, „Qualcomm“, „NVIDIA“ ir „Windows AI PC“ platformas. Pateikiami išsamūs aparatinės įrangos galimybių palyginimai, konkrečioms platformoms pritaikyti optimizavimo būdai ir praktiniai diegimo aspektai įvairiuose kraštinės kompiuterijos scenarijuose.
 
 ## Pagrindiniai mokymosi rezultatai
 
-Šio skyriaus pabaigoje skaitytojai supras:
-- Pagrindinius skirtumus tarp debesų ir kraštinio AI architektūrų
-- Pagrindines optimizavimo technikas kraštiniam diegimui
-- Realias taikymo sritis ir sėkmės istorijas
-- Praktinius įgūdžius EdgeAI sprendimų įgyvendinimui
-- Techninės platformos pasirinkimą ir platformoms būdingus optimizavimo metodus
-- Našumo vertinimo ir diegimo geriausią praktiką
+Baigę šį skyrių skaitytojai supras:
+- Pagrindinius debesijos ir kraštinio DI architektūrų skirtumus
+- Pagrindinius optimizavimo būdus, taikomus diegiant kraštiniuose įrenginiuose
+- Pritaikymą realiame pasaulyje ir sėkmės istorijas
+- Praktinius EdgeAI sprendimų įgyvendinimo įgūdžius
+- Aparatinės įrangos platformos pasirinkimą ir konkrečioms platformoms pritaikytus optimizavimo būdus
+- Našumo vertinimą ir geriausią diegimo praktiką
 
-## Ateities perspektyvos
+## Poveikis ateičiai
 
-EdgeAI tampa kritine tendencija, formuojančia AI diegimo ateitį, atveriančia kelią paskirstytoms, efektyvioms ir privatumo apsaugą užtikrinančioms AI sistemoms, kurios gali veikti nepriklausomai nuo debesų ryšio, išlaikydamos aukštus našumo standartus.
+EdgeAI tampa svarbia tendencija, formuojančia DI diegimo ateitį ir atveriančia kelią paskirstytoms, efektyvioms ir privatumą užtikrinančioms DI sistemoms. Jos gali veikti nepriklausomai nuo ryšio su debesija ir kartu išlaikyti aukštą našumą.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

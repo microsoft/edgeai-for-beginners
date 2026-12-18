@@ -1,47 +1,47 @@
 # AGENTS.md
 
-> **EdgeAI အတွက် Developer လမ်းညွှန် - အခြေခံများအတွက်**
+> **EdgeAI for Beginners တွင် ပါဝင်ကူညီရန် Developer လမ်းညွှန်**
 > 
-> ဒီစာရွက်စာတမ်းမှာ ဒီ repository ကို အသုံးပြုနေတဲ့ developer, AI agent, နဲ့ contributor တွေအတွက် အပြည့်အစုံသော အချက်အလက်များကို ပေးထားပါတယ်။ Setup, development workflow, testing, နဲ့ အကောင်းဆုံး လုပ်ဆောင်မှုများကို ဖော်ပြထားပါတယ်။
+> ဤစာတမ်းတွင် ဤ repository နှင့် လုပ်ဆောင်နေသော developer များ၊ AI agent များနှင့် ပံ့ပိုးကူညီသူများအတွက် ပြည့်စုံသော အချက်အလက်များကို ဖော်ပြထားသည်။ တပ်ဆင်မှု၊ ဖွံ့ဖြိုးရေးလုပ်ငန်းစဉ်များ၊ စမ်းသပ်မှုနှင့် အကောင်းဆုံးကျင့်ထုံးများ ပါဝင်သည်။
 > 
-> **နောက်ဆုံးအပ်ဒိတ်**: အောက်တိုဘာ ၃၀၊ ၂၀၂၅ | **စာရွက်စာတမ်းဗားရှင်း**: ၃.၀
+> **နောက်ဆုံးပြင်ဆင်သည့်ရက်စွဲ**: ၂၀၂၆ ဒီဇင်ဘာ ၁၂ | **စာတမ်းဗားရှင်း**: 3.1
 
-## အကြောင်းအရာများ
+## မာတိကာ
 
-- [Project အကျဉ်းချုပ်](../..)
-- [Repository ဖွဲ့စည်းပုံ](../..)
-- [လိုအပ်ချက်များ](../..)
-- [Setup Commands](../..)
-- [Development Workflow](../..)
-- [Testing လမ်းညွှန်ချက်များ](../..)
-- [Code Style လမ်းညွှန်ချက်များ](../..)
-- [Pull Request လမ်းညွှန်ချက်များ](../..)
-- [Translation System](../..)
-- [Foundry Local Integration](../..)
-- [Build နဲ့ Deployment](../..)
-- [Common Issues နဲ့ Troubleshooting](../..)
-- [အပိုဆောင်း Resources](../..)
-- [Project-Specific မှတ်ချက်များ](../..)
-- [အကူအညီရယူခြင်း](../..)
+- [ပရောဂျက်အကျဉ်းချုပ်](#project-overview)
+- [Repository ဖွဲ့စည်းပုံ](#repository-structure)
+- [လိုအပ်ချက်များ](#prerequisites)
+- [တပ်ဆင်မှု အမိန့်များ](#setup-commands)
+- [ဖွံ့ဖြိုးရေးလုပ်ငန်းစဉ်](#development-workflow)
+- [စမ်းသပ်မှု လမ်းညွှန်ချက်များ](#testing-instructions)
+- [ကုဒ်ရေးသားမှုပုံစံ လမ်းညွှန်ချက်များ](#code-style-guidelines)
+- [Pull Request လမ်းညွှန်ချက်များ](#pull-request-guidelines)
+- [ဘာသာပြန်စနစ်](#translation-system)
+- [Foundry Local ပေါင်းစည်းမှု](#foundry-local-integration)
+- [တည်ဆောက်ခြင်းနှင့် ဖြန့်ချိခြင်း](#build-and-deployment)
+- [အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ](#common-issues-and-troubleshooting)
+- [အခြားအရင်းအမြစ်များ](#additional-resources)
+- [ပရောဂျက်ဆိုင်ရာ မှတ်စုများ](#project-specific-notes)
+- [အကူအညီရယူခြင်း](#getting-help)
 
-## Project အကျဉ်းချုပ်
+## ပရောဂျက်အကျဉ်းချုပ်
 
-EdgeAI for Beginners သည် Small Language Models (SLMs) အသုံးပြု၍ Edge AI ဖွံ့ဖြိုးတိုးတက်မှုကို သင်ကြားပေးသည့် comprehensive educational repository ဖြစ်သည်။ ဒီ course မှာ EdgeAI အခြေခံများ, model deployment, optimization နည်းလမ်းများ, နဲ့ Microsoft Foundry Local နဲ့ အခြား AI frameworks အသုံးပြု၍ production-ready implementation များကို ဖော်ပြထားသည်။
+EdgeAI for Beginners သည် Small Language Models များဖြင့် Edge AI ဖွံ့ဖြိုးရေးကို သင်ကြားပေးသော ပြည့်စုံသည့် ပညာရေးဆိုင်ရာ repository တစ်ခုဖြစ်သည် (SLM များ)။ သင်တန်းတွင် EdgeAI အခြေခံများ၊ မော်ဒယ်ဖြန့်ချိခြင်း၊ အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်သည့် နည်းစနစ်များနှင့် Microsoft Foundry Local၊ AI framework အမျိုးမျိုးကို အသုံးပြုသော ထုတ်လုပ်မှုပတ်ဝန်းကျင်အဆင်သင့် အကောင်အထည်ဖော်မှုများ ပါဝင်သည်။
 
-**အဓိက နည်းပညာများ:**
-- Python 3.8+ (AI/ML sample များအတွက် အဓိက programming language)
-- .NET C# (AI/ML sample များ)
-- JavaScript/Node.js နဲ့ Electron (desktop application များအတွက်)
+**အဓိကနည်းပညာများ:**
+- အထွေထွေနမူနာများအတွက် Python 3.8+၊ Foundry Local SDK နမူနာများအတွက် Python 3.11+
+- .NET C# (AI/ML နမူနာများ)
+- JavaScript/Electron နှင့်အတူ Node.js (desktop အက်ပ်များအတွက်)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI Frameworks: LangChain, Semantic Kernel, Chainlit
-- Model Optimization: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- AI Framework များ: LangChain, Semantic Kernel, Chainlit
+- မော်ဒယ်အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Repository အမျိုးအစား:** ၈ ခု module နဲ့ ၁၀ ခု comprehensive sample application များပါဝင်သော သင်ကြားရေးအကြောင်းအရာ repository
+**Repository အမျိုးအစား:** မော်ဂျူး ၈ ခုနှင့် ပြည့်စုံသော နမူနာအက်ပ် ၁၀ ခုပါဝင်သည့် ပညာရေးဆိုင်ရာ အကြောင်းအရာ repository
 
-**Architecture:** Multi-module learning path နဲ့ edge AI deployment pattern များကို practical sample များဖြင့် ဖော်ပြထားသည်
+**ဗိသုကာပုံစံ:** Edge AI ဖြန့်ချိမှုပုံစံများကို လက်တွေ့နမူနာများဖြင့် ပြသထားသော မော်ဂျူးစုံ သင်ယူရေးလမ်းကြောင်း
 
 ## Repository ဖွဲ့စည်းပုံ
 
@@ -68,36 +68,36 @@ edgeai-for-beginners/
 
 ## လိုအပ်ချက်များ
 
-### လိုအပ်သော Tools
+### လိုအပ်သော ကိရိယာများ
 
-- **Python 3.8+** - AI/ML sample များနဲ့ notebook များအတွက်
-- **Node.js 16+** - Electron sample application အတွက်
-- **Git** - Version control အတွက်
-- **Microsoft Foundry Local** - AI model များကို locally run လုပ်ရန်
+- **Python 3.11+** - Foundry Local SDK 2.5.0 နမူနာများအတွက်၊ အခြားနမူနာများတွင် သီးခြားလိုအပ်ချက်များ ရှိနိုင်သည်
+- **Node.js 16+** - Electron နမူနာအက်ပ်အတွက်
+- **Git** - ဗားရှင်းထိန်းချုပ်မှုအတွက်
+- **Microsoft Foundry Local** - AI မော်ဒယ်များကို စက်တွင်းတွင် လုပ်ဆောင်ရန်
 
-### အကြံပြုသော Tools
+### အကြံပြုထားသော ကိရိယာများ
 
-- **Visual Studio Code** - Python, Jupyter, နဲ့ Pylance extensions ပါဝင်သော
-- **Windows Terminal** - Command-line အတွေ့အကြုံကို ပိုမိုကောင်းမွန်စေရန် (Windows အသုံးပြုသူများအတွက်)
-- **Docker** - Containerized development အတွက် (optional)
+- **Visual Studio Code** - Python, Jupyter နှင့် Pylance extension များနှင့်အတူ
+- **Windows Terminal** - command line အသုံးပြုမှု ပိုမိုကောင်းမွန်စေရန် (Windows အသုံးပြုသူများ)
+- **Docker** - ကွန်တိန်နာအသုံးပြုသည့် ဖွံ့ဖြိုးရေးအတွက် (ရွေးချယ်နိုင်သည်)
 
-### System Requirements
+### စနစ်လိုအပ်ချက်များ
 
-- **RAM**: အနည်းဆုံး ၈GB, multi-model scenario များအတွက် ၁၆GB+ အကြံပြု
-- **Storage**: Model နဲ့ dependency များအတွက် အနည်းဆုံး ၁၀GB+ အခမဲ့နေရာ
-- **OS**: Windows 10/11, macOS 11+, Linux (Ubuntu 20.04+)
-- **Hardware**: AVX2 support ပါသော CPU; GPU (CUDA, Qualcomm NPU) optional ဖြစ်သော်လည်း အကြံပြု
+- **RAM**: အနည်းဆုံး 8GB၊ မော်ဒယ်များစွာ အသုံးပြုမည့်အခြေအနေများအတွက် 16GB+ အကြံပြုသည်
+- **သိုလှောင်မှုပမာဏ**: မော်ဒယ်များနှင့် မှီခိုမှုများအတွက် နေရာလွတ် 10GB+
+- **OS**: Windows 10/11၊ macOS 11+ သို့မဟုတ် Linux (Ubuntu 20.04+)
+- **ဟာ့ဒ်ဝဲ**: AVX2 ပံ့ပိုးမှုရှိသော CPU၊ GPU (CUDA၊ Qualcomm NPU) ရွေးချယ်နိုင်သော်လည်း အကြံပြုသည်
 
-### Knowledge Requirements
+### လိုအပ်သော ဗဟုသုတ
 
-- Python programming အခြေခံကို နားလည်မှု
-- Command-line interface များကို အသုံးပြုနိုင်မှု
-- AI/ML အကြောင်းအရာများကို နားလည်မှု (sample development အတွက်)
-- Git workflow နဲ့ pull request လုပ်ငန်းစဉ်များကို နားလည်မှု
+- Python ပရိုဂရမ်ရေးသားခြင်းကို အခြေခံနားလည်မှု
+- command-line interface များနှင့် ရင်းနှီးကျွမ်းဝင်မှု
+- AI/ML သဘောတရားများကို နားလည်မှု (နမူနာများ ဖန်တီးရန်အတွက်)
+- Git လုပ်ငန်းစဉ်များနှင့် pull request လုပ်ထုံးလုပ်နည်းများ
 
-## Setup Commands
+## တပ်ဆင်မှု အမိန့်များ
 
-### Repository Setup
+### Repository တပ်ဆင်ခြင်း
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python Sample Setup (Module08 နဲ့ Workshop sample များ)
+### Python နမူနာ တပ်ဆင်ခြင်း (Module08 နှင့် Workshop နမူနာများ)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js Sample Setup (Sample 08 - Windows Chat App)
+### Node.js နမူနာ တပ်ဆင်ခြင်း (နမူနာ 08 - Windows Chat အက်ပ်)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### Foundry Local Setup
+### Foundry Local တပ်ဆင်ခြင်း
 
-Foundry Local သည် sample များကို run လုပ်ရန် လိုအပ်သည်။ အောက်ပါ link မှာ download နဲ့ install လုပ်ပါ:
+နမူနာများကို လုပ်ဆောင်ရန် Foundry Local လိုအပ်သည်။ တရားဝင် repository မှ ဒေါင်းလုဒ်လုပ်ပြီး တပ်ဆင်ပါ-
 
-**Installation:**
+**တပ်ဆင်ခြင်း:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manual**: [releases page](https://github.com/microsoft/Foundry-Local/releases) မှ download လုပ်ပါ
+- **လက်ဖြင့်**: ဒေါင်းလုဒ်လုပ်ရန် [releases စာမျက်နှာ](https://github.com/microsoft/Foundry-Local/releases)
 
-**Quick Start:**
+**အမြန်စတင်ခြင်း:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Note**: Foundry Local သည် hardware (CUDA GPU, Qualcomm NPU, CPU) အတွက် အကောင်းဆုံး model variant ကို အလိုအလျောက် ရွေးချယ်ပေးသည်။
+**မှတ်ချက်**: Foundry Local သည် သင့်ဟာ့ဒ်ဝဲအတွက် အသင့်တော်ဆုံး မော်ဒယ်မျိုးကွဲကို အလိုအလျောက် ရွေးချယ်သည် (CUDA GPU၊ Qualcomm NPU သို့မဟုတ် CPU).
 
-## Development Workflow
+### GA အခြေအနေနှင့် API လမ်းညွှန်ချက်
 
-### Content Development
+- Microsoft က Foundry Local ကို ယေဘုယျအသုံးပြုနိုင်ကြောင်း ကြေညာခဲ့သော်လည်း SDK သို့မဟုတ် ကိရိယာအားလုံး၏ lifecycle သည် အတူတူပင်ဟု မယူဆပါနှင့်။ 2026-12-13 အထိ နောက်ဆုံးထွက် Python package ကို `foundry-local-sdk` 2.5.0၊ PyPI တွင် Alpha အဖြစ် သတ်မှတ်ထားသည်။ ယခင် 1.2.4 package ကိုလည်း Alpha အဖြစ် သတ်မှတ်ထားသည်။ ဤနမူနာများအတွက် ပုံသေသတ်မှတ်ထားသော 2.5.0 package ကို အသုံးပြုပါ၊ သို့သော် တရားဝင် package metadata တွင် GA ထွက်ရှိမှုကို ဖော်ပြလာသည်အထိ ၎င်း၏ Python API ကို Alpha ဟု ဖော်ပြပါ။
+- Foundry Local CLI ကို Microsoft Learn တွင် Preview အဖြစ် သတ်မှတ်ထားသည်။ နောက်ဆုံးထွက် CLI release မှာ `cli-preview-0.14.0`ဖြစ်သည်။ CLI လမ်းညွှန်ချက်များကို GA မဟုတ်ဘဲ Preview ဟု ဖော်ပြပါ။
+- သင်တန်း၏ Azure cloud နမူနာများတွင် ယေဘုယျအသုံးပြုနိုင်သော Microsoft Foundry Models v1 OpenAI-compatible API ကို အသုံးပြုသည်။ base URL ကို `<resource-endpoint>/openai/v1/`ဟု သတ်မှတ်ပါ၊ ရက်စွဲပါသော `api-version` parameter ကို မထည့်ပါနှင့်။ သင်တန်းတွင် လက်ရှိ `azure-ai-projects`ကို အသုံးမပြုသဖြင့် အသုံးမပြုသော dependency အဖြစ် မထည့်ပါနှင့်။
+- သင်တန်းပတ်ဝန်းကျင်များတွင် Python OpenAI client အတွက် အနည်းဆုံးဗားရှင်းမှာ `3.68.0`ဖြစ်သည်။ requirements ဖိုင်များနှင့် notebook တပ်ဆင်မှုဆဲလ်များအားလုံးတွင် ထိုအနည်းဆုံးဗားရှင်းကို တစ်သမတ်တည်း ထားပါ။
 
-ဒီ repository မှာ အဓိကအားဖြင့် **Markdown educational content** ပါဝင်သည်။ ပြင်ဆင်မှုများလုပ်စဉ်:
+တရားဝင်အခြေအနေကိုးကားချက်များ-
 
-1. သင့် module directory တွင် `.md` ဖိုင်များကို ပြင်ဆင်ပါ
-2. ရှိပြီးသား formatting pattern များကို လိုက်နာပါ
-3. Code example များကို မှန်ကန်မှုရှိစေရန် စမ်းသပ်ပါ
-4. လိုအပ်ပါက အခြေခံ content translation ကို update လုပ်ပါ (သို့မဟုတ် automation ကို အားထားပါ)
+- [Foundry Local GA ကြေညာချက်](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI ရှိ Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI ကိုးကားချက်](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI ရှိ OpenAI Python SDK](https://pypi.org/project/openai/)
 
-### Sample Application Development
+## ဖွံ့ဖြိုးရေးလုပ်ငန်းစဉ်
 
-Module08 Python sample များအတွက် (samples 01-07, 09-10):
+### အကြောင်းအရာ ဖန်တီးခြင်း
+
+ဤ repository တွင် အဓိကအားဖြင့် **Markdown ပညာရေးဆိုင်ရာ အကြောင်းအရာများ**. ပါဝင်သည်။ ပြင်ဆင်မှုများ ပြုလုပ်သည့်အခါ-
+
+1. သက်ဆိုင်ရာ မော်ဂျူးလမ်းညွှန်များရှိ `.md` ဖိုင်များကို ပြင်ဆင်ပါ
+2. လက်ရှိပုံစံများအတိုင်း လိုက်နာပါ
+3. ကုဒ်နမူနာများ တိကျပြီး စမ်းသပ်ထားကြောင်း သေချာပါစေ
+4. လိုအပ်ပါက သက်ဆိုင်ရာ ဘာသာပြန်ထားသော အကြောင်းအရာကို ပြင်ဆင်ပါ (သို့မဟုတ် အလိုအလျောက်စနစ်ကို လုပ်ဆောင်စေပါ)
+
+### နမူနာအက်ပ် ဖွံ့ဖြိုးရေး
+
+Module08 Python နမူနာများအတွက် (နမူနာ 01-07၊ 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Workshop Python sample များအတွက်:
+Workshop Python နမူနာများအတွက်-
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electron sample (sample 08) အတွက်:
+Electron နမူနာအတွက် (နမူနာ 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Sample Application များကို စမ်းသပ်ခြင်း
+### နမူနာအက်ပ်များကို စမ်းသပ်ခြင်း
 
-Python sample များတွင် automated test များမပါဝင်သော်လည်း run လုပ်ခြင်းဖြင့် စမ်းသပ်နိုင်သည်:
+Python နမူနာများတွင် အလိုအလျောက်စမ်းသပ်မှုများ မရှိသော်လည်း ၎င်းတို့ကို လုပ်ဆောင်ခြင်းဖြင့် စစ်ဆေးနိုင်သည်-
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron sample တွင် test infrastructure ပါဝင်သည်:
+Electron နမူနာတွင် စမ်းသပ်မှုအခြေခံအဆောက်အအုံ ပါဝင်သည်-
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## Testing လမ်းညွှန်ချက်များ
+## စမ်းသပ်မှု လမ်းညွှန်ချက်များ
 
-### Content Validation
+### အကြောင်းအရာ စစ်ဆေးအတည်ပြုခြင်း
 
-Repository သည် automated translation workflow များကို အသုံးပြုသည်။ Translation များအတွက် manual testing မလိုအပ်ပါ။
+ဤ repository တွင် အလိုအလျောက် ဘာသာပြန်လုပ်ငန်းစဉ်များကို အသုံးပြုသည်။ ဘာသာပြန်ချက်များအတွက် လက်ဖြင့်စမ်းသပ်ရန် မလိုအပ်ပါ။
 
-**Manual validation for content changes:**
-1. Markdown rendering ကို `.md` ဖိုင်များ preview လုပ်၍ စစ်ဆေးပါ
-2. Link များသည် မှန်ကန်သော target များကို ရောက်ရှိမှုရှိစေရန် စစ်ဆေးပါ
-3. Documentation တွင်ပါဝင်သော code snippet များကို စမ်းသပ်ပါ
-4. Image များသည် မှန်ကန်စွာ load ဖြစ်မှုရှိစေရန် စစ်ဆေးပါ
+**အကြောင်းအရာပြင်ဆင်မှုများအတွက် လက်ဖြင့်စစ်ဆေးခြင်း:**
+1. အစမ်းကြည့်ရှုခြင်းဖြင့် Markdown ပုံဖော်မှုကို ပြန်လည်စစ်ဆေးပါ `.md` ဖိုင်များ
+2. လင့်ခ်အားလုံးသည် မှန်ကန်သောနေရာများသို့ ညွှန်ကြောင်း အတည်ပြုပါ
+3. စာတမ်းတွင် ပါဝင်သော ကုဒ်အတိုအထွာများကို စမ်းသပ်ပါ
+4. ပုံများ မှန်ကန်စွာ ပေါ်လာကြောင်း စစ်ဆေးပါ
 
-### Sample Application Testing
+### နမူနာအက်ပ် စမ်းသပ်ခြင်း
 
-**Module08/samples/08 (Electron app) တွင် comprehensive testing ပါဝင်သည်:**
+**Module08/နမူနာများ/08 (Electron အက်ပ်) တွင် ပြည့်စုံသော စမ်းသပ်မှုများ ပါဝင်သည်:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python sample များကို manual စမ်းသပ်မှု လိုအပ်သည်:**
+**Python နမူနာများကို လက်ဖြင့် စမ်းသပ်သင့်သည်:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## Code Style လမ်းညွှန်ချက်များ
+## ကုဒ်ရေးသားမှုပုံစံ လမ်းညွှန်ချက်များ
 
-### Markdown Content
+### Markdown အကြောင်းအရာ
 
-- Heading hierarchy (# title, ## main section, ### subsection) ကို တိကျစွာ အသုံးပြုပါ
-- Code block များကို language specifier ဖြင့် ထည့်သွင်းပါ: ```python, ```bash, ```javascript
-- Table, list, နဲ့ emphasis များအတွက် ရှိပြီးသား formatting ကို လိုက်နာပါ
-- Line များကို ~80-100 character အတွင်းထားရန် ကြိုးစားပါ (strict မဟုတ်ပါ)
-- Internal reference များအတွက် relative link များကို အသုံးပြုပါ
+- ခေါင်းစဉ်အဆင့်ဆင့်ကို တစ်သမတ်တည်း အသုံးပြုပါ (# ခေါင်းစဉ်အတွက် ## အဓိကကဏ္ဍများအတွက် ### ကဏ္ဍခွဲများအတွက်)
+- ဘာသာစကားသတ်မှတ်ချက် ပါဝင်သော ကုဒ်ဘလောက်များ ထည့်ပါ- ```python, ```bash၊ ```javascript
+- ဇယားများ၊ စာရင်းများနှင့် အလေးပေးဖော်ပြမှုများအတွက် လက်ရှိပုံစံကို လိုက်နာပါ
+- စာကြောင်းများကို ဖတ်ရလွယ်ကူအောင် ထားပါ (အက္ခရာ ~80-100 လုံးခန့် ရည်မှန်းပါ၊ သို့သော် တင်းကျပ်သော ကန့်သတ်ချက် မဟုတ်ပါ)
+- အတွင်းပိုင်းကိုးကားချက်များအတွက် relative link များကို အသုံးပြုပါ
 
-### Python Code Style
+### Python ကုဒ်ရေးသားမှုပုံစံ
 
-- PEP 8 convention များကို လိုက်နာပါ
-- Type hint များကို သင့်တော်သောနေရာတွင် အသုံးပြုပါ
-- Function နဲ့ class များအတွက် docstring များထည့်သွင်းပါ
-- အဓိကကျသော variable name များကို အသုံးပြုပါ
-- Function များကို အဓိကကျသောအကြောင်းအရာများအတွက် အတိုချုပ်ထားပါ
+- PEP 8 စည်းမျဉ်းများကို လိုက်နာပါ
+- သင့်လျော်သည့်နေရာများတွင် type hint များ အသုံးပြုပါ
+- function များနှင့် class များအတွက် docstring များ ထည့်ပါ
+- အဓိပ္ပာယ်ရှိသော variable အမည်များကို အသုံးပြုပါ
+- function များကို သီးသန့်လုပ်ဆောင်ချက်ရှိပြီး တိုတောင်းစွာ ထားပါ
 
-### JavaScript/Node.js Code Style
+### JavaScript/Node.js ကုဒ်ရေးသားမှုပုံစံ
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**အဓိက convention များ:**
-- ESLint configuration ကို sample 08 တွင် ပေးထားသည်
-- Prettier ကို code formatting အတွက် အသုံးပြုပါ
-- ES6+ syntax ကို အသုံးပြုပါ
-- Codebase တွင် ရှိပြီးသား pattern များကို လိုက်နာပါ
+**အဓိကစည်းမျဉ်းများ:**
+- နမူနာ 08 တွင် ESLint configuration ပေးထားသည်
+- ကုဒ်ပုံစံချရန် Prettier ကို အသုံးပြုပါ
+- ခေတ်မီ ES6+ syntax ကို အသုံးပြုပါ
+- codebase ရှိ လက်ရှိပုံစံများကို လိုက်နာပါ
 
 ## Pull Request လမ်းညွှန်ချက်များ
 
-### Contribution Workflow
+### ပံ့ပိုးကူညီမှု လုပ်ငန်းစဉ်
 
-1. **Repository ကို fork လုပ်ပါ** နဲ့ `main` branch မှ branch အသစ်တစ်ခု ဖန်တီးပါ
-2. **သင့်ပြင်ဆင်မှုများကို** code style လမ်းညွှန်ချက်များကို လိုက်နာ၍ ပြုလုပ်ပါ
-3. **Testing လမ်းညွှန်ချက်များကို အသုံးပြု၍** စမ်းသပ်ပါ
-4. **Conventional commits format ကို လိုက်နာ၍** commit message များကို ရေးပါ
-5. **သင့် fork သို့ push လုပ်ပြီး** pull request တစ်ခု ဖန်တီးပါ
-6. **Maintainer များ၏ feedback ကို** review အတွင်း အကြောင်းပြန်ပါ
+1. **repository ကို fork လုပ်ပါ** မှ branch အသစ်တစ်ခု ဖန်တီးပါ `main`
+2. **သင်၏ ပြင်ဆင်မှုများကို ပြုလုပ်ပါ** ကုဒ်ရေးသားမှုပုံစံ လမ်းညွှန်ချက်များကို လိုက်နာ၍
+3. **သေချာစွာ စမ်းသပ်ပါ** အထက်ပါ စမ်းသပ်မှုလမ်းညွှန်ချက်များကို အသုံးပြု၍
+4. **ရှင်းလင်းသော မက်ဆေ့ချ်များဖြင့် commit လုပ်ပါ** conventional commits ပုံစံအတိုင်း
+5. **သင်၏ fork သို့ push လုပ်ပါ** pull request တစ်ခု ဖန်တီးပါ
+6. **အကြံပြုချက်များကို တုံ့ပြန်ပါ** ပြန်လည်သုံးသပ်နေစဉ် ထိန်းသိမ်းသူများထံမှ ရရှိသော
 
-### Branch Naming Convention
+### Branch အမည်ပေးခြင်း စည်းမျဉ်း
 
-- `feature/<module>-<description>` - အခြား feature များအတွက်
-- `fix/<module>-<description>` - Bug fix များအတွက်
-- `docs/<description>` - Documentation တိုးတက်မှုများအတွက်
-- `refactor/<description>` - Code refactoring အတွက်
+- `feature/<module>-<description>` - အင်္ဂါရပ်အသစ်များ သို့မဟုတ် အကြောင်းအရာအသစ်များအတွက်
+- `fix/<module>-<description>` - ချို့ယွင်းချက်ပြင်ဆင်မှုများအတွက်
+- `docs/<description>` - စာတမ်းပြုပြင်မွမ်းမံမှုများအတွက်
+- `refactor/<description>` - ကုဒ်ပြန်လည်ဖွဲ့စည်းမှုအတွက်
 
-### Commit Message Format
+### Commit မက်ဆေ့ချ်ပုံစံ
 
-[Conventional Commits](https://www.conventionalcommits.org/) ကို လိုက်နာပါ:
+လိုက်နာပါ [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,60 +356,60 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### Title Format
+### ခေါင်းစဉ်ပုံစံ
 ```
 [ModuleXX] Brief description of change
 ```
-or
+သို့မဟုတ်
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### Code of Conduct
+### ကျင့်ဝတ်စည်းမျဉ်း
 
-Contributor အားလုံးသည် [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) ကို လိုက်နာရမည်။ Contribution မပြုမီ [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ကို ပြန်လည်သုံးသပ်ပါ။
+ပါဝင်ကူညီသူအားလုံးသည် အောက်ပါစည်းမျဉ်းကို လိုက်နာရမည် [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/)။ ပါဝင်ကူညီခြင်းမပြုမီ [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ကို ပြန်လည်ဖတ်ရှုပါ။
 
-### Submit မပြုမီ
+### မတင်သွင်းမီ
 
-**Content ပြင်ဆင်မှုများအတွက်:**
-- ပြင်ဆင်ထားသော Markdown ဖိုင်များကို preview လုပ်ပါ
-- Link နဲ့ image များကို စစ်ဆေးပါ
-- Typo နဲ့ grammar error များကို စစ်ဆေးပါ
+**အကြောင်းအရာပြင်ဆင်မှုများအတွက်:**
+- ပြင်ဆင်ထားသော Markdown ဖိုင်အားလုံးကို အစမ်းကြည့်ပါ
+- လင့်ခ်များနှင့် ပုံများ အလုပ်လုပ်ကြောင်း အတည်ပြုပါ
+- စာလုံးပေါင်းနှင့် သဒ္ဒါအမှားများ ရှိမရှိ စစ်ဆေးပါ
 
-**Sample code ပြင်ဆင်မှုများအတွက် (Module08/samples/08):**
+**နမူနာကုဒ် ပြင်ဆင်မှုများအတွက် (Module08/နမူနာများ/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Python sample ပြင်ဆင်မှုများအတွက်:**
-- Sample သည် အောင်မြင်စွာ run ဖြစ်မှုရှိစေရန် စမ်းသပ်ပါ
-- Error handling သည် မှန်ကန်စွာ လုပ်ဆောင်မှုရှိစေရန် စစ်ဆေးပါ
-- Foundry Local နှင့် အညီဖြစ်မှုကို စစ်ဆေးပါ
+**Python နမူနာပြင်ဆင်မှုများအတွက်:**
+- နမူနာသည် အောင်မြင်စွာ လုပ်ဆောင်ကြောင်း စမ်းသပ်ပါ
+- အမှားကိုင်တွယ်မှု အလုပ်လုပ်ကြောင်း အတည်ပြုပါ
+- Foundry Local နှင့် ကိုက်ညီမှုကို စစ်ဆေးပါ
 
-### Review Process
+### ပြန်လည်သုံးသပ်မှု လုပ်ငန်းစဉ်
 
-- Educational content ပြင်ဆင်မှုများကို တိကျမှုနဲ့ ရှင်းလင်းမှုအတွက် ပြန်လည်သုံးသပ်သည်
-- Code sample များကို functionality အတွက် စမ်းသပ်သည်
-- Translation update များကို GitHub Actions မှ အလိုအလျောက် လုပ်ဆောင်သည်
+- ပညာရေးဆိုင်ရာ အကြောင်းအရာပြင်ဆင်မှုများကို တိကျမှုနှင့် ရှင်းလင်းမှုအတွက် ပြန်လည်သုံးသပ်သည်
+- ကုဒ်နမူနာများ၏ လုပ်ဆောင်နိုင်မှုကို စမ်းသပ်သည်
+- ဘာသာပြန်မွမ်းမံမှုများကို GitHub Actions က အလိုအလျောက် ကိုင်တွယ်သည်
 
-## Translation System
+## ဘာသာပြန်စနစ်
 
-**အရေးကြီး:** Repository သည် GitHub Actions မှ automated translation ကို အသုံးပြုသည်။
+**အရေးကြီးသည်:** ဤ repository တွင် GitHub Actions မှတစ်ဆင့် အလိုအလျောက် ဘာသာပြန်ခြင်းကို အသုံးပြုသည်။
 
-- Translation များသည် `/translations/` directory တွင် (၅၀+ ဘာသာစကား) ပါဝင်သည်
-- `co-op-translator.yml` workflow မှ အလိုအလျောက် translation လုပ်ဆောင်သည်
-- **Translation ဖိုင်များကို manual ပြင်ဆင်မလုပ်ပါနှင့်** - overwrite ဖြစ်မည်
-- Root နဲ့ module directory တွင် English source ဖိုင်များကိုသာ ပြင်ဆင်ပါ
-- Translation များသည် `main` branch သို့ push လုပ်ပြီးနောက် အလိုအလျောက် ဖန်တီးသည်
+- ဘာသာပြန်ချက်များကို `/translations/` လမ်းညွှန်ထဲတွင် ထည့်ထားသည် (ဘာသာစကား ၅၀ ကျော်)
+- အလိုအလျောက် လုပ်ဆောင်သည်။ `co-op-translator.yml` လုပ်ငန်းစဉ်မှတစ်ဆင့်
+- **ဘာသာပြန်ဖိုင်များကို ကိုယ်တိုင် မပြင်ဆင်ပါနှင့်** - ၎င်းတို့ကို အစားထိုးသွားမည်
+- root နှင့် module လမ်းညွှန်များရှိ အင်္ဂလိပ်ရင်းမြစ်ဖိုင်များကိုသာ ပြင်ဆင်ပါ
+- ဘာသာပြန်ချက်များကို push လုပ်သည့်အခါ အလိုအလျောက် ထုတ်လုပ်ပေးသည် `main` branch သို့
 
-## Foundry Local Integration
+## Foundry Local ပေါင်းစည်းမှု
 
-Module08 sample များအများစုသည် Microsoft Foundry Local ကို run လုပ်ရန် လိုအပ်သည်။
+Module08 နမူနာအများစုကို လုပ်ဆောင်ရန် Microsoft Foundry Local ကို လုပ်ဆောင်နေစေရန် လိုအပ်သည်။
 
-### Installation & Setup
+### တပ်ဆင်ခြင်းနှင့် စတင်ပြင်ဆင်ခြင်း
 
-**Foundry Local ကို Install လုပ်ပါ:**
+**Foundry Local ကို တပ်ဆင်ပါ:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Python SDK ကို Install လုပ်ပါ:**
+**Python SDK ကို တပ်ဆင်ပါ:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local ကို စတင်ရန်
+### Foundry Local ကို စတင်ခြင်း
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
-### SDK Usage (Python)
+### SDK အသုံးပြုမှု (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local ကို Verify လုပ်ခြင်း
+### Foundry Local ကို စစ်ဆေးအတည်ပြုခြင်း
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Sample များအတွက် Environment Variables
+### နမူနာများအတွက် ပတ်ဝန်းကျင်ကိန်းရှင်များ
 
-Sample များအများစုသည် အောက်ပါ environment variable များကို အသုံးပြုသည်:
+နမူနာအများစုတွင် ဤပတ်ဝန်းကျင်ကိန်းရှင်များကို အသုံးပြုသည်-
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Note**: `FoundryLocalManager` ကို အသုံးပြုသောအခါ SDK သည် service discovery နဲ့ model loading ကို အလိုအလျောက် handle လုပ်သည်။ Model alias များ (ဥပမာ `phi-3.5-mini`) သည် hardware အတွက် အကောင်းဆုံး variant ကို ရွေးချယ်ပေးသည်။
+**မှတ်ချက်**: Foundry Local SDK 2.5.0 သည် ပုံမှန်အားဖြင့် inference ကို လုပ်ငန်းစဉ်အတွင်းတွင် လုပ်ဆောင်သည်။ OpenAI-compatible HTTP ကို အသုံးပြုသော နမူနာများသည် ရွေးချယ်နိုင်သော web service ကို အတိအလင်း စတင်ပြီး ၎င်းက ဖော်ပြပေးသော URL ကို အသုံးပြုရမည်။ Catalog alias များနှင့် ရရှိနိုင်သော variant များသည် ဟာ့ဒ်ဝဲပေါ်မူတည်ပြီး အချိန်နှင့်အမျှ ပြောင်းလဲနိုင်သည်။ Python package ကို Alpha အဖြစ် သတ်မှတ်ထားပြီး CLI ကို Preview အဖြစ် သတ်မှတ်ထားသည်။
 
-## Build နဲ့ Deployment
+## တည်ဆောက်ခြင်းနှင့် ဖြန့်ချိခြင်း
 
-### Content Deployment
+### အကြောင်းအရာ ဖြန့်ချိခြင်း
 
-ဒီ repository သည် documentation ဖြစ်သောကြောင့် content အတွက် build လုပ်စဉ်မလိုအပ်ပါ။
+ဤ repository သည် အဓိကအားဖြင့် စာတမ်းများဖြစ်သောကြောင့် အကြောင်းအရာအတွက် build လုပ်ငန်းစဉ် မလိုအပ်ပါ။
 
-### Sample Application Building
+### နမူနာအက်ပ် တည်ဆောက်ခြင်း
 
-**Electron Application (Module08/samples/08):**
+**Electron အက်ပ် (Module08/နမူနာများ/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,42 +526,42 @@ npm run dist
 npm run pack
 ```
 
-**Python Samples:**
-Build လုပ်စဉ်မလိုအပ်ပါ - Python interpreter ဖြင့် sample များကို တိုက်ရိုက် run လုပ်နိုင်သည်။
+**Python နမူနာများ:**
+Build လုပ်ငန်းစဉ် မလိုအပ်ပါ - နမူနာများကို Python interpreter ဖြင့် တိုက်ရိုက်လုပ်ဆောင်သည်။
 
-## Common Issues နဲ့ Troubleshooting
+## အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ
 
-> **Tip**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) တွင် သိရှိထားသော ပြဿနာများနဲ့ ဖြေရှင်းနည်းများကို စစ်ဆေးပါ။
+> **အကြံပြုချက်**: စစ်ဆေးပါ [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) တွင် သိရှိထားသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများကို ကြည့်ပါ။
 
-### Critical Issues (Blocking)
+### အရေးကြီးသော ပြဿနာများ (လုပ်ငန်းပိတ်ဆို့စေသော)
 
-#### Foundry Local မရရှိခြင်း
-**Issue:** Sample များသည် connection error များဖြင့် fail ဖြစ်သည်
+#### Foundry Local လုပ်ဆောင်မနေခြင်း
+**ပြဿနာ:** ချိတ်ဆက်မှုအမှားများကြောင့် နမူနာများ မအောင်မြင်ခြင်း
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Common Issues (Moderate)
+### အဖြစ်များသော ပြဿနာများ (အလယ်အလတ်)
 
-#### Python Virtual Environment Issues
-**Issue:** Module import error များ
+#### Python Virtual Environment ပြဿနာများ
+**ပြဿနာ:** မော်ဂျူးတင်သွင်းမှု အမှားများ
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 ```bash
 # Ensure virtual environment is activated
 # Windows
@@ -554,10 +573,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Electron Build Issues
-**Issue:** npm install သို့မဟုတ် build fail ဖြစ်သည်
+#### Electron Build ပြဿနာများ
+**ပြဿနာ:** npm install သို့မဟုတ် build မအောင်မြင်ခြင်း
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 ```bash
 cd Module08/samples/08
 # Clean install
@@ -566,128 +585,136 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Workflow Issues (Minor)
+### လုပ်ငန်းစဉ်ဆိုင်ရာ ပြဿနာများ (အသေးစား)
 
-#### Translation Workflow Conflicts
-**Issue:** Translation PR သည် သင့်ပြင်ဆင်မှုများနှင့် conflict ဖြစ်သည်
+#### ဘာသာပြန်လုပ်ငန်းစဉ် ပဋိပက္ခများ
+**ပြဿနာ:** ဘာသာပြန် PR သည် သင်၏ ပြင်ဆင်မှုများနှင့် ပဋိပက္ခဖြစ်ခြင်း
 
-**Solution:**
-- English source ဖိုင်များကိုသာ ပြင်ဆင်ပါ
-- Automated translation workflow ကို translation များ handle လုပ်စေပါ
-- Conflict ဖြစ်ပါက translation များ merge ပြီးနောက် `main` ကို သင့် branch သို့ merge လုပ်ပါ
+**ဖြေရှင်းနည်း:**
+- အင်္ဂလိပ်ရင်းမြစ်ဖိုင်များကိုသာ ပြင်ဆင်ပါ
+- ဘာသာပြန်လုပ်ငန်းစဉ်ကို အလိုအလျောက်စနစ်က ကိုင်တွယ်စေပါ
+- ပဋိပက္ခဖြစ်ပါက ဘာသာပြန်ချက်များ merge လုပ်ပြီးနောက် `main` ကို သင်၏ branch ထဲသို့ merge လုပ်ပါ
 
-#### Model Download Failures
-**Issue:** Foundry Local သည် model များကို download လုပ်ရန် fail ဖြစ်သည်
+#### မော်ဒယ်ဒေါင်းလုဒ် မအောင်မြင်ခြင်း
+**ပြဿနာ:** Foundry Local က မော်ဒယ်များကို ဒေါင်းလုဒ်လုပ်ရန် မအောင်မြင်ခြင်း
 
-**Solution:**
+**ဖြေရှင်းနည်း:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## အပိုဆောင်း Resources
+## အခြားအရင်းအမြစ်များ
 
-### Learning Paths
-- **Beginner Path:** Module 01-02 (၇-၉ နာရီ)
-- **Intermediate Path:** Module 03-04 (၉-၁၁ နာရီ)
-- **Advanced Path:** Module 05-07 (၁၂-၁၅ နာရီ)
-- **Expert Path:** Module 08 (၈-၁၀ နာရီ)
-- **Hands-On Workshop:** Workshop materials (၆-၈ နာရီ)
+### သင်ယူရေးလမ်းကြောင်းများ
+- **အစပြုသူ လမ်းကြောင်း:** မော်ဂျူး 01-02 (7-9 နာရီ)
+- **အလယ်အလတ် လမ်းကြောင်း:** မော်ဂျူး 03-04 (9-11 နာရီ)
+- **အဆင့်မြင့် လမ်းကြောင်း:** မော်ဂျူး 05-07 (12-15 နာရီ)
+- **ကျွမ်းကျင်သူ လမ်းကြောင်း:** မော်ဂျူး 08 (8-10 နာရီ)
+- **လက်တွေ့ Workshop:** Workshop ပစ္စည်းများ (6-8 နာရီ)
 
-### Key Module Content
-- **Module01:** EdgeAI အခြေခံနဲ့ အမှန်တကယ် case study များ
-- **Module02:** Small Language Model (SLM) များ၏ မျိုးစဉ်နဲ့ architecture များ
-- **Module03:** Local နဲ့ cloud deployment strategy များ
-- **Module04:** Framework များဖြင့် model optimization (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - production operation များ
-- **Module06:** AI agent များနဲ့ function calling
-- **Module07:** Platform-specific implementation များ
-- **Module08:** Foundry Local toolkit နဲ့ ၁၀ ခု comprehensive sample များ
+### မော်ဂျူးအလိုက် အဓိကအကြောင်းအရာ
+- **Module01:** EdgeAI အခြေခံများနှင့် လက်တွေ့လုပ်ငန်းခွင် ဖြစ်ရပ်လေ့လာမှုများ
+- **Module02:** Small Language Model (SLM) မိသားစုများနှင့် ဗိသုကာပုံစံများ
+- **Module03:** စက်တွင်းနှင့် cloud ဖြန့်ချိရေး မဟာဗျူဟာများ
+- **Module04:** framework မျိုးစုံဖြင့် မော်ဒယ်ကို အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ခြင်း (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - ထုတ်လုပ်မှုပတ်ဝန်းကျင် လုပ်ငန်းဆောင်ရွက်မှုများ
+- **Module06:** AI agent များနှင့် function calling
+- **Module07:** ပလက်ဖောင်းအလိုက် အကောင်အထည်ဖော်မှုများ
+- **Module08:** နမူနာ ၁၀ ခုပါဝင်သည့် ပြည့်စုံသော Foundry Local toolkit
 
-### External Dependencies
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-compatible API ပါသော Local AI model runtime
-  - [Documentation](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+### ပြင်ပမှီခိုမှုများ
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI နှင့် ကိုက်ညီသော API ပါဝင်သည့် ဒေသတွင်း AI မော်ဒယ် runtime
+  - [စာရွက်စာတမ်းများ](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimization framework
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - Model optimization toolkit
-- [OpenVINO](https://docs.openvino.ai/) - Intel ရဲ့ optimization toolkit
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - အကောင်းဆုံးဖြစ်အောင် ပြုပြင်သည့် framework
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - မော်ဒယ်အကောင်းဆုံးဖြစ်အောင် ပြုပြင်သည့် toolkit
+- [OpenVINO](https://docs.openvino.ai/) - Intel ၏ အကောင်းဆုံးဖြစ်အောင် ပြုပြင်သည့် toolkit
 
-## Project-Specific မှတ်ချက်များ
+## ပရောဂျက်အလိုက် မှတ်စုများ
 
-### Module08 Sample Applications
+### Module08 နမူနာအက်ပ်များ
 
-Repository တွင် ၁၀ ခု comprehensive sample application များပါဝင်သည်:
+ဤ repository တွင် ပြည့်စုံသော နမူနာအက်ပ် ၁၀ ခု ပါဝင်သည်-
 
-1. **01-REST Chat Quickstart** - OpenAI SDK integration အခြေခံ
-2. **02-OpenAI SDK Integration** - Advanced SDK features
-3. **03-Model Discovery & Benchmarking** - Model များကို နှိုင်းယှ
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel ပေါင်းစပ်မှု
+1. **01-REST Chat Quickstart** - အခြေခံ OpenAI SDK ပေါင်းစည်းအသုံးပြုမှု
+2. **02-OpenAI SDK Integration** - အဆင့်မြင့် SDK လုပ်ဆောင်ချက်များ
+3. **03-Model Discovery & Benchmarking** - မော်ဒယ်နှိုင်းယှဉ်ရေး ကိရိယာများ
+4. **04-Chainlit RAG Application** - ရှာဖွေမှုဖြင့် ဖြည့်စွက်ထုတ်လုပ်ခြင်း
+5. **05-Multi-Agent Orchestration** - အခြေခံ agent ညှိနှိုင်းဆောင်ရွက်မှု
+6. **06-Models-as-Tools Router** - ဉာဏ်ရည်ထက်မြက်သော မော်ဒယ်လမ်းကြောင်းသတ်မှတ်မှု
+7. **07-Direct API Client** - အဆင့်နိမ့် API ပေါင်းစည်းအသုံးပြုမှု
+8. **08-Windows 11 Chat App** - မူရင်း Electron desktop အက်ပ်
+9. **09-Advanced Multi-Agent System** - ရှုပ်ထွေးသော agent ညှိနှိုင်းဆောင်ရွက်မှု
+10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel ပေါင်းစည်းအသုံးပြုမှု
 
-### Workshop နမူနာ အက်ပလီကေးရှင်းများ
+### အလုပ်ရုံဆွေးနွေးပွဲ နမူနာအက်ပ်များ
 
-Workshop တွင် လက်တွေ့အကောင်အထည်ဖော်မှုများပါဝင်သော အဆင့်ဆင့် အစည်းအဝေး ၆ ခုပါဝင်သည် -
+အလုပ်ရုံဆွေးနွေးပွဲတွင် လက်တွေ့အကောင်အထည်ဖော်မှုများပါဝင်သော အဆင့်ဆင့်လေ့လာသည့် သင်ခန်းစာ ၆ ခု ပါဝင်သည်-
 
-1. **Session 01** - Foundry Local ပေါင်းစပ်မှုဖြင့် Chat bootstrap
-2. **Session 02** - RAG pipeline နှင့် RAGAS ဖြင့် အကဲဖြတ်ခြင်း
-3. **Session 03** - အခမဲ့အသုံးပြုနိုင်သော မော်ဒယ်များကို Benchmarking ပြုလုပ်ခြင်း
-4. **Session 04** - မော်ဒယ်များကို နှိုင်းယှဉ်ခြင်းနှင့် ရွေးချယ်ခြင်း
-5. **Session 05** - Multi-agent orchestration systems
-6. **Session 06** - မော်ဒယ်များကို လမ်းကြောင်းချခြင်းနှင့် pipeline စီမံခန့်ခွဲမှု
+1. **Session 01** - Foundry Local ပေါင်းစည်းအသုံးပြုထားသော ချတ်စနစ် စတင်တည်ဆောက်ခြင်း
+2. **Session 02** - RAGAS ဖြင့် RAG pipeline နှင့် အကဲဖြတ်မှု
+3. **Session 03** - open-source မော်ဒယ်များကို benchmark ပြုလုပ်ခြင်း
+4. **Session 04** - မော်ဒယ်နှိုင်းယှဉ်ခြင်းနှင့် ရွေးချယ်ခြင်း
+5. **Session 05** - multi-agent ညှိနှိုင်းဆောင်ရွက်မှု စနစ်များ
+6. **Session 06** - မော်ဒယ်လမ်းကြောင်းသတ်မှတ်မှုနှင့် pipeline စီမံခန့်ခွဲမှု
 
-နမူနာတစ်ခုစီသည် Foundry Local ဖြင့် edge AI ဖွံ့ဖြိုးတိုးတက်မှု၏ အမျိုးမျိုးသော အချက်အလက်များကို ပြသသည်။
+နမူနာတစ်ခုစီသည် Foundry Local ဖြင့် edge AI ဖွံ့ဖြိုးတည်ဆောက်မှု၏ မတူညီသော အပိုင်းများကို ပြသသည်။
 
-### စွမ်းဆောင်ရည်အရေးပါချက်များ
+### စွမ်းဆောင်ရည်ဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ
 
-- SLMs များကို edge deployment အတွက် အထူးပြု optimize လုပ်ထားသည် (2-16GB RAM)
-- Local inference သည် 50-500ms အတွင်း အဖြေများပေးနိုင်သည်
-- Quantization နည်းလမ်းများသည် 75% အရွယ်အစားလျှော့ချပြီး 85% စွမ်းဆောင်ရည်ကို ထိန်းသိမ်းထားနိုင်သည်
-- Local မော်ဒယ်များဖြင့် အချိန်နှင့်တပြေးညီ စကားဝိုင်းပြုလုပ်နိုင်မှု
+- SLM များကို edge တွင် အသုံးပြုရန် အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ထားသည် (RAM 2-16GB)
+- ဒေသတွင်း inference ဖြင့် တုံ့ပြန်ချိန် 50-500ms ရရှိနိုင်သည်
+- Quantization နည်းပညာများဖြင့် စွမ်းဆောင်ရည်၏ 85% ကို ထိန်းသိမ်းထားစဉ် အရွယ်အစားကို 75% လျှော့ချနိုင်သည်
+- ဒေသတွင်းမော်ဒယ်များဖြင့် အချိန်နှင့်တစ်ပြေးညီ စကားပြောဆိုနိုင်စွမ်း
 
-### လုံခြုံရေးနှင့် ကိုယ်ရေးအချက်အလက်
+### လုံခြုံရေးနှင့် ကိုယ်ရေးအချက်အလက် ကာကွယ်ရေး
 
-- အားလုံးကို တိုင်းရင်းဒေတာပေါ်တွင်သာ အ処理လုပ်ဆောင်သည် - cloud သို့ ဒေတာမပို့ပါ
-- ကိုယ်ရေးအချက်အလက်ကို အထူးဂရုစိုက်ရမည့် အက်ပလီကေးရှင်းများ (ကျန်းမာရေး၊ ဘဏ္ဍာရေး) အတွက် သင့်တော်သည်
-- ဒေတာပိုင်ဆိုင်မှုလိုအပ်ချက်များကို ဖြည့်ဆည်းနိုင်သည်
-- Foundry Local သည် တိုင်းရင်း hardware ပေါ်တွင်သာ အပြည့်အဝ လည်ပတ်သည်
+- လုပ်ဆောင်မှုအားလုံးကို ဒေသတွင်းတွင် ပြုလုပ်သည် - cloud သို့ ဒေတာမပို့ပါ
+- ကိုယ်ရေးအချက်အလက် အထူးကာကွယ်ရန်လိုအပ်သည့် အက်ပ်များအတွက် သင့်လျော်သည် (ကျန်းမာရေးစောင့်ရှောက်မှု၊ ဘဏ္ဍာရေး)
+- ဒေတာအချုပ်အခြာအာဏာဆိုင်ရာ လိုအပ်ချက်များကို ဖြည့်ဆည်းပေးသည်
+- Foundry Local သည် ဒေသတွင်း hardware ပေါ်တွင်သာ အပြည့်အဝ လုပ်ဆောင်သည်
 
 ## အကူအညီရယူခြင်း
 
-### Documentation
+### စာရွက်စာတမ်းများ
 
-- **Main README**: [README.md](README.md) - Repository အကြောင်းအရာနှင့် သင်ကြားမှုလမ်းကြောင်းများ
-- **Study Guide**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - သင်ကြားမှုအရင်းအမြစ်များနှင့် အချိန်ဇယား
-- **Support**: [SUPPORT.md](SUPPORT.md) - အကူအညီရယူရန် နည်းလမ်းများ
-- **Security**: [SECURITY.md](SECURITY.md) - လုံခြုံရေးပြဿနာများကို အကြောင်းကြားခြင်း
+- **ပင်မ README**: [README.md](README.md) - Repository အကျဉ်းချုပ်နှင့် လေ့လာရေးလမ်းကြောင်းများ
+- **လေ့လာမှုလမ်းညွှန်**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - လေ့လာရေးရင်းမြစ်များနှင့် အချိန်ဇယား
+- **အကူအညီ**: [SUPPORT.md](SUPPORT.md) - အကူအညီရယူနည်း
+- **လုံခြုံရေး**: [SECURITY.md](SECURITY.md) - လုံခြုံရေးပြဿနာများကို တင်ပြခြင်း
 
-### Community Support
+### အသိုင်းအဝိုင်း၏ အကူအညီ
 
-- **GitHub Issues**: [အမှားများကို အကြောင်းကြားရန် သို့မဟုတ် အင်္ဂါရပ်များကို တောင်းဆိုရန်](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [မေးခွန်းများမေးရန်နှင့် အကြံဉာဏ်များမျှဝေရန်](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Foundry Local နှင့်ပတ်သက်သော နည်းပညာပြဿနာများ](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub Issues**: [ချို့ယွင်းချက်များကို တင်ပြပါ သို့မဟုတ် လုပ်ဆောင်ချက်များ တောင်းဆိုပါ](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [မေးခွန်းများမေးပြီး အကြံဉာဏ်များ မျှဝေပါ](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local Issues**: [Foundry Local နှင့်ပတ်သက်သော နည်းပညာပိုင်းဆိုင်ရာ ပြဿနာများ](https://github.com/microsoft/Foundry-Local/issues)
 
 ### ဆက်သွယ်ရန်
 
-- **Maintainers**: [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS) တွင် ကြည့်ပါ
-- **Security Issues**: [SECURITY.md](SECURITY.md) တွင် တာဝန်ရှိသော အကြောင်းကြားမှုကို လိုက်နာပါ
-- **Microsoft Support**: စီးပွားရေးအကူအညီအတွက် Microsoft ဖောက်သည်ဝန်ဆောင်မှုကို ဆက်သွယ်ပါ
+- **ထိန်းသိမ်းသူများ**: ကြည့်ရန် [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **လုံခြုံရေးပြဿနာများ**: ဤနေရာရှိ တာဝန်ယူမှုရှိသော ထုတ်ဖော်တင်ပြမှု လုပ်ထုံးလုပ်နည်းကို လိုက်နာပါ [SECURITY.md](SECURITY.md)
+- **Microsoft အကူအညီ**: လုပ်ငန်းသုံး အကူအညီအတွက် Microsoft ဖောက်သည်ဝန်ဆောင်မှုကို ဆက်သွယ်ပါ
 
-### အပိုအရင်းအမြစ်များ
+### ထပ်ဆောင်းရင်းမြစ်များ
 
-- **Microsoft Learn**: [AI နှင့် Machine Learning သင်ကြားမှုလမ်းကြောင်းများ](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local Documentation**: [တရားဝင် Docs](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Community Samples**: Community မှ ပံ့ပိုးမှုများကို [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) တွင် ကြည့်ပါ
-
----
-
-**ဤသည်မှာ Edge AI ဖွံ့ဖြိုးတိုးတက်မှုကို သင်ကြားရန်အတွက် အဓိကထားသော ပညာရေးဆိုင်ရာ repository ဖြစ်သည်။ အဓိကပံ့ပိုးမှုပုံစံမှာ ပညာရေးအကြောင်းအရာများကို တိုးတက်အောင်လုပ်ခြင်းနှင့် Edge AI အယူအဆများကို ပြသသော နမူနာအက်ပလီကေးရှင်းများကို ထည့်သွင်းခြင်း/တိုးတက်အောင်လုပ်ခြင်းဖြစ်သည်။**
+- **Microsoft Learn**: [AI နှင့် Machine Learning လေ့လာရေးလမ်းကြောင်းများ](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Foundry Local စာရွက်စာတမ်းများ**: [တရားဝင်စာရွက်စာတမ်းများ](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **အသိုင်းအဝိုင်း နမူနာများ**: ကြည့်ရှုရန် [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) အသိုင်းအဝိုင်း၏ ပံ့ပိုးထည့်ဝင်မှုများကို ကြည့်ရှုရန်
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ဤသည် Edge AI ဖွံ့ဖြိုးတည်ဆောက်မှုကို သင်ကြားပေးရန် အဓိကထားသော ပညာရေးဆိုင်ရာ repository ဖြစ်သည်။ အဓိက ပံ့ပိုးမှုပုံစံမှာ ပညာရေးဆိုင်ရာ အကြောင်းအရာများကို ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်းနှင့်/Edge AI အယူအဆများကို ပြသသည့် နမူနာအက်ပ်များကို ထပ်မံတိုးချဲ့ခြင်းဖြစ်သည်.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

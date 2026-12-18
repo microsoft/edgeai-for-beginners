@@ -1,15 +1,15 @@
-# Pavyzdys 04: Produkcijos pokalbių programos su Chainlit
+# Pavyzdys 04: gamybinės pokalbių programos su Chainlit
 
-Išsamus pavyzdys, parodantis įvairius būdus, kaip kurti produkcijai paruoštas pokalbių programas naudojant Microsoft Foundry Local, įskaitant modernias interneto sąsajas, srautinį atsakymų pateikimą ir pažangias naršyklės technologijas.
+Išsamus pavyzdys, kuriame pateikiami keli būdai kurti gamybai paruoštas pokalbių programas naudojant Microsoft Foundry Local; jame rasite modernias žiniatinklio sąsajas, srautinius atsakymus ir pažangiausias naršyklių technologijas.
 
 ## Kas įtraukta
 
-- **🚀 Chainlit pokalbių programa** (`app.py`): Produkcijai paruošta pokalbių programa su srautiniu atsakymų pateikimu
-- **🌐 WebGPU demonstracija** (`webgpu-demo/`): AI apdorojimas naršyklėje su aparatūros pagreitinimu
-- **🎨 Open WebUI integracija** (`open-webui-guide.md`): Profesionali sąsaja, panaši į ChatGPT
-- **📚 Mokomasis užrašų knygelė** (`chainlit_app.ipynb`): Interaktyvios mokymosi medžiagos
+- **🚀 Chainlit pokalbių programa** (`app.py`): gamybai paruošta pokalbių programa su srautiniu atsakymų pateikimu
+- **🌐 WebGPU demonstracija** (`webgpu-demo/`): naršyklėje veikiantis DI išvedimas su aparatinės įrangos spartinimu
+- **🎨 Open WebUI integracija** (`open-webui-guide.md`): profesionali, į ChatGPT panaši sąsaja
+- **📚 Mokomasis bloknotas** (`chainlit_app.ipynb`): interaktyvi mokymosi medžiaga
 
-## Greitas startas
+## Greita pradžia
 
 ### 1. Chainlit pokalbių programa
 
@@ -18,7 +18,7 @@ Išsamus pavyzdys, parodantis įvairius būdus, kaip kurti produkcijai paruošta
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -26,7 +26,7 @@ chainlit run samples\04\app.py -w --port 8080
 
 Atidaroma adresu: `http://localhost:8080`
 
-### 2. WebGPU naršyklės demonstracija
+### 2. WebGPU demonstracinė versija naršyklėje
 
 ```cmd
 # Navigate to WebGPU demo
@@ -38,50 +38,51 @@ python -m http.server 5173
 
 Atidaroma adresu: `http://localhost:5173`
 
-### 3. Open WebUI nustatymas
+### 3. Open WebUI sąranka
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 Atidaroma adresu: `http://localhost:3000`
 
-## Architektūros modeliai
+## Architektūros šablonai
 
-### Vietinis vs debesų sprendimų matrica
+### Vietinio ir debesijos sprendimo pasirinkimo matrica
 
 | Scenarijus | Rekomendacija | Priežastis |
-|------------|---------------|------------|
+|----------|----------------|--------|
 | **Privatūs duomenys** | 🏠 Vietinis (Foundry) | Duomenys niekada nepalieka įrenginio |
-| **Sudėtingas mąstymas** | ☁️ Debesys (Azure OpenAI) | Prieiga prie didesnių modelių |
-| **Realaus laiko pokalbiai** | 🏠 Vietinis (Foundry) | Mažesnė delsė, greitesni atsakymai |
-| **Dokumentų analizė** | 🔄 Hibridinis | Vietinis ištraukimas, debesų analizė |
-| **Kodo generavimas** | 🏠 Vietinis (Foundry) | Privatumas + specializuoti modeliai |
-| **Tyrimų užduotys** | ☁️ Debesys (Azure OpenAI) | Reikalinga plati žinių bazė |
+| **Sudėtingas samprotavimas** | ☁️ Debesija (Azure OpenAI) | Prieiga prie didesnių modelių |
+| **Pokalbiai realiuoju laiku** | 🏠 Vietinis (Foundry) | Mažesnė delsa, greitesni atsakymai |
+| **Dokumentų analizė** | 🔄 Hibridinis | Vietinis išgavimui, debesija analizei |
+| **Kodo generavimas** | 🏠 Vietinis (Foundry) | Privatumas ir specializuoti modeliai |
+| **Tyrimo užduotys** | ☁️ Debesija (Azure OpenAI) | Reikia plačios žinių bazės |
 
 ### Technologijų palyginimas
 
-| Technologija | Naudojimo atvejis | Privalumai | Trūkumai |
-|--------------|-------------------|------------|----------|
-| **Chainlit** | Python programuotojams, greitas prototipų kūrimas | Lengvas nustatymas, srautinio palaikymas | Tik Python |
-| **WebGPU** | Maksimalus privatumas, neprisijungimo scenarijai | Naršyklės integracija, nereikia serverio | Ribotas modelio dydis |
-| **Open WebUI** | Produkcijos diegimas, komandos | Profesionali sąsaja, vartotojų valdymas | Reikalingas Docker |
+| Technologija | Paskirtis | Privalumai | Trūkumai |
+|------------|----------|------|------|
+| **Chainlit** | Python programuotojams, greitam prototipų kūrimui | Paprasta sąranka, srautinių duomenų palaikymas | Tik Python |
+| **WebGPU** | Maksimalus privatumas, veikimas neprisijungus | Veikia naršyklėje, serverio nereikia | Ribotas modelių dydis |
+| **Open WebUI** | Diegimui gamybinėje aplinkoje, komandoms | Profesionali sąsaja, naudotojų valdymas | Reikalinga Docker |
 
-## Reikalavimai
+## Būtinosios sąlygos
 
 - **Foundry Local**: Įdiegta ir veikia ([Atsisiųsti](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ su virtualia aplinka
-- **Modelis**: Bent vienas įkeltas (`foundry model run phi-4-mini`)
+- **Python**: Nuo 3.11 iki 3.13, su virtualiąja aplinka
+- **Chainlit**: 2.12.0, įdiegta naudojant `Module08/requirements.txt`
+- **Modelis**: Suderinamas vietinis modelis, pvz., `qwen3-0.6b`
 - **Naršyklė**: Chrome/Edge su WebGPU palaikymu demonstracijoms
-- **Docker**: Open WebUI (neprivaloma)
+- **Docker**: Skirta Open WebUI (pasirinktinai)
 
-## Įdiegimas ir nustatymas
+## Diegimas ir sąranka
 
-### 1. Python aplinkos nustatymas
+### 1. Python aplinkos sąranka
 
 ```cmd
 # Navigate to Module08 directory
@@ -95,20 +96,20 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Foundry Local nustatymas
+### 2. Foundry Local sąranka
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Pavyzdinės programos
@@ -116,13 +117,13 @@ foundry service ps
 ### Chainlit pokalbių programa
 
 **Funkcijos:**
-- 🚀 **Realaus laiko srautas**: Žodžiai rodomi, kai jie generuojami
-- 🛡️ **Patikimas klaidų tvarkymas**: Sklandus veikimo atkūrimas
-- 🎨 **Moderni sąsaja**: Profesionali pokalbių sąsaja iš karto
-- 🔧 **Lankstus konfigūravimas**: Aplinkos kintamieji ir automatinis aptikimas
-- 📱 **Prisitaikantis dizainas**: Veikia tiek kompiuteryje, tiek mobiliajame įrenginyje
+- 🚀 **Srautinis pateikimas realiuoju laiku**: Žetonai rodomi juos generuojant
+- 🛡️ **Patikimas klaidų apdorojimas**: Sklandus veikimo pablogėjimas ir atkūrimas
+- 🎨 **Moderni sąsaja**: Iš karto paruošta naudoti profesionali pokalbių sąsaja
+- 🔧 **Lanksti konfigūracija**: Aplinkos kintamieji ir automatinis aptikimas
+- 📱 **Prisitaikantis dizainas**: Veikia staliniuose ir mobiliuosiuose įrenginiuose
 
-**Greitas startas:**
+**Greita pradžia:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,19 +133,19 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU naršyklės demonstracija
+### WebGPU demonstracija naršyklėje
 
 **Funkcijos:**
-- 🌐 **AI naršyklėje**: Nereikia serverio, veikia tik naršyklėje
-- ⚡ **WebGPU pagreitinimas**: Aparatūros pagreitinimas, kai įmanoma
+- 🌐 **DI veikia naršyklėje**: Serverio nereikia, viskas vyksta naršyklėje
+- ⚡ **WebGPU spartinimas**: Aparatinės įrangos spartinimas, kai įmanomas
 - 🔒 **Maksimalus privatumas**: Duomenys niekada nepalieka jūsų įrenginio
-- 🎯 **Nereikia įdiegimo**: Veikia bet kurioje suderinamoje naršyklėje
-- 🔄 **Sklandus atsarginis variantas**: Pereina prie CPU, jei WebGPU nepasiekiamas
+- 🎯 **Nereikia diegti**: Veikia bet kurioje suderinamoje naršyklėje
+- 🔄 **Sklandus perėjimas prie atsarginio veikimo režimo**: Jei WebGPU nepasiekiamas, naudojamas CPU
 
 **Paleidimas:**
 ```cmd
@@ -156,29 +157,29 @@ python -m http.server 5173
 ### Open WebUI integracija
 
 **Funkcijos:**
-- 🎨 **ChatGPT tipo sąsaja**: Profesionali, pažįstama sąsaja
-- 👥 **Daugelio vartotojų palaikymas**: Vartotojų paskyros ir pokalbių istorija
+- 🎨 **Į ChatGPT panaši sąsaja**: Profesionali, pažįstama sąsaja
+- 👥 **Kelių naudotojų palaikymas**: Naudotojų paskyros ir pokalbių istorija
 - 📁 **Failų apdorojimas**: Įkelkite ir analizuokite dokumentus
-- 🔄 **Modelių perjungimas**: Lengvas perėjimas tarp skirtingų modelių
-- 🐳 **Docker diegimas**: Produkcijai paruoštas konteinerizuotas nustatymas
+- 🔄 **Modelių perjungimas**: Lengvas skirtingų modelių perjungimas
+- 🐳 **Diegimas naudojant Docker**: Gamybai paruošta, konteinerizuota sąranka
 
-**Greitas nustatymas:**
+**Greita sąranka:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Konfigūracijos nuoroda
+## Konfigūracijos žinynas
 
 ### Aplinkos kintamieji
 
-| Kintamasis | Aprašymas | Numatytasis | Pavyzdys |
-|------------|-----------|-------------|----------|
-| `MODEL` | Naudojamas modelio alias | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local galinis taškas | Automatiškai aptiktas | `http://localhost:51211` |
-| `API_KEY` | API raktas (neprivalomas vietiniam) | `""` | `your-api-key` |
+| Kintamasis | Aprašas | Numatytoji reikšmė | Pavyzdys |
+|----------|-------------|---------|----------|
+| `MODEL` | Naudotinas modelio pseudonimas | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Foundry Local galinis punktas | Aptinkama automatiškai | `http://localhost:<port>` |
+| `API_KEY` | API raktas (vietiniam naudojimui neprivaloma) | `""` | `your-api-key` |
 
 ## Trikčių šalinimas
 
@@ -186,17 +187,17 @@ docker run -d --name open-webui -p 3000:8080 \
 
 **Chainlit programa:**
 
-1. **Paslauga nepasiekiama:**
+1. **Tarnyba nepasiekiama:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Portų konfliktai:**
+2. **Prievadų konfliktai:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -217,16 +218,16 @@ docker run -d --name open-webui -p 3000:8080 \
 
 **WebGPU demonstracija:**
 
-1. **WebGPU nepalaikoma:**
+1. **WebGPU nepalaikomas:**
    - Atnaujinkite į Chrome/Edge 113+
-   - Įjunkite WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+   - Įgalinkite WebGPU: `chrome://flags/#enable-unsafe-webgpu`
    - Patikrinkite GPU būseną: `chrome://gpu`
-   - Demonstracija automatiškai pereis prie CPU
+   - Demonstracinė versija automatiškai pereis prie CPU
 
 2. **Modelio įkėlimo klaidos:**
-   - Užtikrinkite interneto ryšį modelio atsisiuntimui
-   - Patikrinkite naršyklės konsolę dėl CORS klaidų
-   - Įsitikinkite, kad naudojate HTTP (ne file://)
+   - Įsitikinkite, kad modelio atsisiuntimui yra interneto ryšys
+   - Naršyklės konsolėje patikrinkite, ar nėra CORS klaidų
+   - Įsitikinkite, kad pateikiate per HTTP (ne per file://)
 
 **Open WebUI:**
 
@@ -245,7 +246,7 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Modeliai nerodomi:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
@@ -256,9 +257,9 @@ docker run -d --name open-webui -p 3000:8080 \
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,31 +272,31 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Pažangus naudojimas
+## Išplėstinis naudojimas
 
 ### Našumo optimizavimas
 
 **Chainlit:**
-- Naudokite srautą, kad pagerintumėte suvokiamą našumą
-- Įgyvendinkite ryšio telkimą dideliam vartotojų skaičiui
-- Talpinkite modelio atsakymus pasikartojantiems užklausoms
-- Stebėkite atminties naudojimą su didelėmis pokalbių istorijomis
+- Naudokite srautinį pateikimą, kad našumas atrodytų geresnis
+- Didelio lygiagretumo atveju įdiekite ryšių telkimą
+- Talpykloje saugokite modelio atsakymus į pasikartojančias užklausas
+- Stebėkite atminties naudojimą, kai pokalbių istorija ilga
 
 **WebGPU:**
-- Naudokite WebGPU maksimaliai privatumui ir greičiui
-- Įgyvendinkite modelio kvantavimą mažesniems modeliams
-- Naudokite Web Workers foniniam apdorojimui
-- Talpinkite sudarytus modelius naršyklės saugykloje
+- Naudokite WebGPU, kad užtikrintumėte maksimalų privatumą ir greitį
+- Mažesniems modeliams taikykite modelių kvantavimą
+- Foniniam apdorojimui naudokite Web Workers
+- Kompiliuotus modelius saugokite naršyklės atmintinėje
 
 **Open WebUI:**
-- Naudokite nuolatinius tūrius pokalbių istorijai
-- Konfigūruokite išteklių limitus Docker konteineriui
-- Įgyvendinkite atsarginių kopijų strategijas vartotojų duomenims
-- Nustatykite atvirkštinį proxy SSL užbaigimui
+- Pokalbių istorijai naudokite nuolatinius tomus
+- Docker konteineriui nustatykite išteklių apribojimus
+- Įdiekite naudotojų duomenų atsarginių kopijų kūrimo strategijas
+- SSL užbaigimui nustatykite atvirkštinį tarpinį serverį
 
-### Integracijos modeliai
+### Integravimo šablonai
 
-**Hibridinis vietinis/debesų:**
+**Hibridinis vietinis/debesijos:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Daugiarūšis vamzdynas:**
+**Daugiarūšis konvejeris:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -324,42 +325,44 @@ async def analyze_document(file_path: str):
     return summary
 ```
 
-## Produkcijos diegimas
+## Diegimas gamybinėje aplinkoje
 
 ### Saugumo aspektai
 
-- **API raktai**: Naudokite aplinkos kintamuosius, niekada nekoduokite
-- **Tinklas**: Naudokite HTTPS produkcijoje, apsvarstykite VPN komandos prieigai
-- **Prieigos kontrolė**: Įgyvendinkite autentifikaciją Open WebUI
-- **Duomenų privatumas**: Audituokite, kokie duomenys lieka vietiniai, o kokie siunčiami į debesį
-- **Atnaujinimai**: Nuolat atnaujinkite Foundry Local ir konteinerius
+- **API raktai**: Naudokite aplinkos kintamuosius, niekada neįrašykite reikšmių tiesiai į kodą
+- **Tinklas**: Gamybinėje aplinkoje naudokite HTTPS; komandos prieigai apsvarstykite VPN
+- **Prieigos kontrolė**: Open WebUI įdiekite autentifikavimą
+- **Duomenų privatumas**: Patikrinkite, kurie duomenys lieka vietoje, o kurie siunčiami į debesiją
+- **Naujinimai**: Atnaujinkite Foundry Local ir konteinerius
 
 ### Stebėjimas ir priežiūra
 
-- **Sveikatos patikrinimai**: Įgyvendinkite galinių taškų stebėjimą
+- **Veikimo patikros**: Įdiekite galinių punktų stebėjimą
 - **Žurnalai**: Centralizuokite visų komponentų žurnalus
-- **Metrai**: Stebėkite atsakymo laikus, klaidų dažnį, išteklių naudojimą
+- **Rodikliai**: Stebėkite atsakymo trukmę, klaidų dažnį ir išteklių naudojimą
 - **Atsarginės kopijos**: Reguliariai kurkite pokalbių duomenų ir konfigūracijų atsargines kopijas
 
 ## Nuorodos ir ištekliai
 
 ### Dokumentacija
 - [Chainlit dokumentacija](https://docs.chainlit.io/) - Išsamus sistemos vadovas
-- [Foundry Local dokumentacija](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Oficialūs Microsoft dokumentai
+- [Foundry Local dokumentacija](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Oficiali Microsoft dokumentacija
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU integracija
-- [Open WebUI dokumentacija](https://docs.openwebui.com/) - Pažangus konfigūravimas
+- [Open WebUI dokumentacija](https://docs.openwebui.com/) - Išplėstinė konfigūracija
 
 ### Pavyzdiniai failai
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Produkcijos Chainlit programa
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Mokomasis užrašų knygelė
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - AI apdorojimas naršyklėje
-- [`open-webui-guide.md`](./open-webui-guide.md) - Pilnas Open WebUI nustatymas
+- [`app.py`](../../../../../Module08/samples/04/app.py) - Gamybai paruošta Chainlit programa
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Mokomasis bloknotas
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Naršyklėje veikiantis DI išvedimas
+- [`open-webui-guide.md`](./open-webui-guide.md) - Išsami Open WebUI sąranka
 
 ### Susiję pavyzdžiai
-- [4 sesijos dokumentacija](../../04.CuttingEdgeModels.md) - Pilnas sesijos vadovas
+- [4 sesijos dokumentacija](../../04.CuttingEdgeModels.md) - Išsamus sesijos vadovas
 - [Foundry Local pavyzdžiai](https://github.com/microsoft/foundry-local/tree/main/samples) - Oficialūs pavyzdžiai
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
