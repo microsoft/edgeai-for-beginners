@@ -1,20 +1,20 @@
-# Töötuba Märkmikud - Kiire Alustamise Juhend
+# Workshopi märkmikud – kiirjuhend
 
 ## Sisukord
 
-- [Eeltingimused](../../../../Workshop/notebooks)
-- [Esialgne Seadistus](../../../../Workshop/notebooks)
-- [Sessioon 04: Mudelite Võrdlus](../../../../Workshop/notebooks)
-- [Sessioon 05: Multi-Agent Orkestreerija](../../../../Workshop/notebooks)
-- [Sessioon 06: Kavatsuspõhine Mudelite Suunamine](../../../../Workshop/notebooks)
-- [Keskkonnamuutujad](../../../../Workshop/notebooks)
-- [Üldised Käsud](../../../../Workshop/notebooks)
+- [Eeltingimused](#prerequisites)
+- [Esialgne seadistamine](#initial-setup)
+- [Sessioon 04: mudelite võrdlus](#session-04-model-comparison)
+- [Sessioon 05: mitme agendiga orkestreerija](#session-05-multi-agent-orchestrator)
+- [Sessioon 06: kavatsuspõhine mudelite suunamine](#session-06-intent-based-model-routing)
+- [Keskkonnamuutujad](#environment-variables)
+- [Levinud käsud](#common-commands)
 
 ---
 
 ## Eeltingimused
 
-### 1. Paigalda Foundry Local
+### 1. Foundry Locali installimine
 
 **Windows:**
 ```bash
@@ -27,120 +27,120 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Paigalduse Kontrollimine:**
+**Installimise kontrollimine:**
 ```bash
 foundry --version
 ```
 
-### 2. Paigalda Python'i Sõltuvused
+### 2. Pythoni sõltuvuste installimine
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-Või paigalda eraldi:
+Või installige need ükshaaval:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## Esialgne Seadistus
+## Esialgne seadistamine
 
-### Käivita Foundry Local Teenus
+### Foundry Locali teenuse käivitamine
 
-**Nõutav enne märkmike käivitamist:**
+**Vajalik enne mis tahes märkmiku käivitamist:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
-Oodatav väljund:
+Eeldatav väljund:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Laadi ja Lae Mudelid
+### Mudelid allalaadimine ja laadimine
 
 Märkmikud kasutavad vaikimisi järgmisi mudeleid:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Seadistuse Kontrollimine
+### Seadistuse kontrollimine
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Sessioon 04: Mudelite Võrdlus
+## Sessioon 04: mudelite võrdlus
 
 ### Eesmärk
-Võrdle Väikeste Keelte Mudelite (SLM) ja Suurte Keelte Mudelite (LLM) jõudlust.
+Võrrelge väikeste keelemudelite jõudlust (SLM-i) ja suurte keelemudelitega (LLM-iga).
 
-### Kiire Seadistus
+### Kiirseadistus
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Märkmiku Käivitamine
+### Märkmiku käivitamine
 
-1. **Ava** `session04_model_compare.ipynb` VS Code'is või Jupyteris
-2. **Taaskäivita kernel** (Kernel → Restart Kernel)
-3. **Käivita kõik lahtrid** järjest
+1. **Avage** `session04_model_compare.ipynb` VS Code’is või Jupyteris
+2. **Taaskäivitage kernel** (Kernel → Restart Kernel)
+3. **Käivitage kõik lahtrid** järjekorras
 
-### Oluline Konfiguratsioon
+### Olulised seaded
 
-**Vaikimisi Mudelid:**
-- **SLM:** `phi-4-mini` (~4GB RAM, kiirem)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, mälusäästlik)
+**Vaikemudelid:**
+- **SLM:** `phi-4-mini` (~4 GB muutmälu, kiirem)
+- **LLM:** `qwen2.5-1.5b` (~3 GB muutmälu, optimeeritud mälukasutuseks)
 
 **Keskkonnamuutujad (valikuline):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Oodatav Väljund
+### Eeldatav väljund
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,63 +148,63 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### Kohandamine
 
-**Kasuta erinevaid mudeleid:**
+**Teiste mudelite kasutamine:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Kohandatud küsimus:**
+**Kohandatud viip:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Kontrollnimekiri
+### Kontroll-loend
 
-- [ ] Lahter 12 kuvab õiged mudelid (phi-4-mini, qwen2.5-3b)
-- [ ] Lahter 12 kuvab õige lõpp-punkti (port 59959)
-- [ ] Lahter 16 diagnostika õnnestub (✅ Teenus töötab)
-- [ ] Lahter 20 eelkontroll õnnestub (mõlemad mudelid korras)
-- [ ] Lahter 22 võrdlus lõpeb latentsusväärtustega
-- [ ] Lahter 24 valideerimine kuvab 🎉 KÕIK KONTROLLID LÄBITUD!
+- [ ] Lahter 12 näitab õigeid mudeleid (phi-4-mini, qwen2.5-1.5b)
+- [ ] Lahter 12 näitab õiget lõpp-punkti (port <port>)
+- [ ] Lahtri 16 diagnostika õnnestub (✅ Teenus töötab)
+- [ ] Lahtri 20 eelkontroll õnnestub (mõlemad mudelid korras)
+- [ ] Lahtris 22 lõpeb võrdlus latentsusväärtustega
+- [ ] Lahtri 24 valideerimine näitab 🎉 KÕIK KONTROLLID LÄBITUD!
 
-### Ajakulu
-- **Esimene käivitus:** 5-10 minutit (sh mudelite allalaadimine)
-- **Järgnevad käivitused:** 1-2 minutit
+### Ajakulu hinnang
+- **Esimene käivitus:** 5–10 minutit (koos mudelite allalaadimisega)
+- **Järgmised käivitused:** 1–2 minutit
 
 ---
 
-## Sessioon 05: Multi-Agent Orkestreerija
+## Sessioon 05: mitme agendiga orkestreerija
 
 ### Eesmärk
-Näidata mitme agendi koostööd Foundry Local SDK abil - agendid töötavad koos, et luua täpsemaid tulemusi.
+Näidata Foundry Locali SDK abil mitme agendi koostööd – agendid töötavad koos, et luua viimistletud väljundeid.
 
-### Kiire Seadistus
+### Kiirseadistus
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Märkmiku Käivitamine
+### Märkmiku käivitamine
 
-1. **Ava** `session05_agents_orchestrator.ipynb`
-2. **Taaskäivita kernel**
-3. **Käivita kõik lahtrid** järjest
+1. **Avage** `session05_agents_orchestrator.ipynb`
+2. **Taaskäivitage kernel**
+3. **Käivitage kõik lahtrid** järjekorras
 
-### Oluline Konfiguratsioon
+### Olulised seaded
 
-**Vaikimisi Seadistus (Sama Mudel Mõlemale Agendile):**
+**Vaikeseadistus (Mõlema agendi jaoks sama mudel):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Täiustatud Seadistus (Erinevad Mudelid):**
+**Täpsem seadistus (Erinevad mudelid):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Oodatav Väljund
+### Eeldatav väljund
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### Laiendused
 
-**Lisa rohkem agente:**
+**Lisage agente:**
 ```python
 critic = Agent(
     name='Critic',
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**Partii testimine:**
+**Pakktestimine:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,49 +270,49 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Ajakulu
-- **Esimene käivitus:** 3-5 minutit
-- **Järgnevad käivitused:** 1-2 minutit küsimuse kohta
+### Ajakulu hinnang
+- **Esimene käivitus:** 3–5 minutit
+- **Järgmised käivitused:** 1–2 minutit küsimuse kohta
 
 ---
 
-## Sessioon 06: Kavatsuspõhine Mudelite Suunamine
+## Sessioon 06: kavatsuspõhine mudelite suunamine
 
 ### Eesmärk
-Suunata küsimused intelligentselt spetsialiseeritud mudelitele tuvastatud kavatsuse alusel.
+Suunake viibad tuvastatud kavatsuse alusel nutikalt spetsialiseeritud mudelitele.
 
-### Kiire Seadistus
+### Kiirseadistus
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Märkus:** Sessioon 06 kasutab vaikimisi CPU mudeleid maksimaalse ühilduvuse tagamiseks.
+**Märkus:** Sessioonis 06 kasutatakse maksimaalse ühilduvuse tagamiseks vaikimisi protsessorimudeleid.
 
-### Märkmiku Käivitamine
+### Märkmiku käivitamine
 
-1. **Ava** `session06_models_router.ipynb`
-2. **Taaskäivita kernel**
-3. **Käivita kõik lahtrid** järjest
+1. **Avage** `session06_models_router.ipynb`
+2. **Taaskäivitage kernel**
+3. **Käivitage kõik lahtrid** järjekorras
 
-### Oluline Konfiguratsioon
+### Olulised seaded
 
-**Vaikimisi Kataloog (CPU Mudelid):**
+**Vaikekataloog (Protsessorimudelid):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**Alternatiiv (GPU Mudelid):**
+**Alternatiiv (Graafikaprotsessorimudelid):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Kavatsuse Tuvastamine
+### Kavatsuse tuvastamine
 
-Router kasutab regex mustreid kavatsuse tuvastamiseks:
+Suunaja kasutab kavatsuse tuvastamiseks regex-mustreid:
 
-| Kavatsus | Mustri Näited | Suunatud Mudel |
-|----------|---------------|----------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Kõik muu | phi-4-mini-cpu |
+| Kavatsus | Mustrinäited | Suunatakse mudelile |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Kõik muu | qwen3-0.6b |
 
-### Oodatav Väljund
+### Eeldatav väljund
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### Kohandamine
 
-**Lisa kohandatud kavatsus:**
+**Kohandatud kavatsuse lisamine:**
 ```python
 import re
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Luba tokenite jälgimine:**
+**Märkide jälgimise lubamine:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Üleminek GPU Mudelitele
+### Graafikaprotsessorimudelite kasutuselevõtt
 
-Kui sul on 8GB+ VRAM:
+Kui teil on vähemalt 8 GB VRAM-i:
 
-1. **Lahtris #6**, kommenteeri välja CPU kataloog
-2. Tühista GPU kataloogi kommentaar
-3. Laadi GPU mudelid:
+1. Jaotises **lahter #6**, kommenteerige protsessorikataloog välja
+2. Eemaldage graafikaprotsessorikataloogi kommentaar
+3. Laadige graafikaprotsessorimudelid:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Taaskäivita kernel ja käivita märkmik uuesti
+4. Taaskäivitage kernel ja käivitage märkmik uuesti
 
-### Ajakulu
-- **Esimene käivitus:** 5-10 minutit (mudelite laadimine)
-- **Järgnevad käivitused:** 30-60 sekundit testi kohta
+### Ajakulu hinnang
+- **Esimene käivitus:** 5–10 minutit (mudelite laadimiseks)
+- **Järgmised käivitused:** 30–60 sekundit testi kohta
 
 ---
 
 ## Keskkonnamuutujad
 
-### Üldine Konfiguratsioon
+### Üldine seadistus
 
-Seadista enne Jupyter/VS Code käivitamist:
+Määrake enne Jupyteri käivitamist/VS Code:
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### Märkmikus Seadistamine
+### Märkmikusisene seadistus
 
-Seadista märkmiku alguses:
+Määrake mis tahes märkmiku alguses:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,75 +447,76 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## Üldised Käsud
+## Levinud käsud
 
-### Teenuse Haldamine
+### Teenuse haldamine
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### Mudelite Haldamine
+### Mudelite haldamine
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Lõpp-punktide Testimine
+### Lõpp-punktide testimine
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### Diagnostika Käsud
+### Diagnostikakäsud
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## Parimad Tavad
+## Head tavad
 
-### Enne Märkmiku Käivitamist
+### Enne mis tahes märkmiku käivitamist
 
-1. **Kontrolli, et teenus töötab:**
+1. **Kontrollige, kas teenus töötab:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Veendu, et mudelid on laaditud:**
+2. **Veenduge, et mudelid on laaditud:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Taaskäivita märkmiku kernel** kui käivitatakse uuesti
+3. **Taaskäivitage märkmiku kernel** kui käivitate uuesti
 
-4. **Kustuta kõik väljundid** puhta käivituse jaoks
+4. **Tühjendage kõik väljundid** puhta käivituse jaoks
 
-### Ressursside Haldamine
+### Ressursside haldamine
 
-1. **Kasuta vaikimisi CPU mudeleid** ühilduvuse tagamiseks
-2. **Lülitu GPU mudelitele** ainult kui sul on 8GB+ VRAM
-3. **Sulge muud GPU rakendused** enne käivitamist
-4. **Hoia teenus käimas** märkmiku sessioonide vahel
-5. **Jälgi ressursikasutust** Task Manageri / nvidia-smi abil
+1. **Kasutage vaikimisi protsessorimudeleid** ühilduvuse tagamiseks
+2. **Lülituge graafikaprotsessorimudelitele** ainult siis, kui teil on vähemalt 8 GB VRAM-i
+3. **Sulgege muud graafikaprotsessorit kasutavad rakendused** enne käivitamist
+4. **Hoidke teenus töös** märkmikuseansside vahel
+5. **Jälgige ressursikasutust** tegumihalduri abil / nvidia-smi abil
 
 ### Tõrkeotsing
 
-1. **Kontrolli alati teenust esmalt** enne koodi silumist
-2. **Taaskäivita kernel** kui näed vananenud konfiguratsiooni
-3. **Käivita diagnostika lahtrid uuesti** pärast muudatusi
-4. **Kontrolli mudelinimesid** vastavuses laaditud mudelitega
-5. **Veendu, et lõpp-punkti port** vastab teenuse olekule
+1. **Kontrollige alati kõigepealt teenust** enne koodi silumist
+2. **Taaskäivitage kernel** kui näete aegunud seadistust
+3. **Käivitage diagnostikalahtrid uuesti** pärast muudatusi
+4. **Kontrollige, kas mudelite nimed** vastavad laaditud mudelitele
+5. **Kontrollige lõpp-punkti porti** kas see vastab teenuse olekule
 
 ---
 
-## Kiire Viide: Mudelite Aliased
+## Kiirviide: mudelite aliased
 
-### Levinud Mudelid
+### Levinud mudelid
 
-| Alias | Suurus | Parim Kasutus | RAM/VRAM | Variandid |
-|-------|--------|---------------|----------|-----------|
-| `phi-4-mini` | ~4B | Üldine vestlus, kokkuvõtted | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Koodi genereerimine, refaktorimine | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Üldised ülesanded, tõhus | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Kiire, madal ressursikasutus | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Klassifikatsioon, minimaalne ressursikasutus | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Alias | Suurus | Sobib kõige paremini | Muutmälu/VRAM | Variandid |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Üldvestlus, kokkuvõtete tegemine | 4–6 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3,5B | Koodi genereerimine, refaktoreerimine | 3–5 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Üldised ülesanded, tõhus kasutus | 3–4 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1,5B | Kiire, väike ressursikulu | 2–3 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0,5B | Klassifitseerimine, minimaalne ressursikulu | 1–2 GB | `-cpu`, `-cuda-gpu` |
 
-### Variandi Nimekonventsioon
+### Variantide nimetamine
 
-- **Põhinimi** (nt `phi-4-mini`): Valib automaatselt parima variandi vastavalt riistvarale
-- **`-cpu`**: CPU optimeeritud, töötab kõikjal
-- **`-cuda-gpu`**: NVIDIA GPU optimeeritud, nõuab 8GB+ VRAM
-- **`-npu`**: Qualcomm NPU optimeeritud, nõuab NPU draivereid
+- **Põhinimi** (nt `phi-4-mini`): valib automaatselt teie riistvarale sobivaima variandi
+- **`-cpu`**: Protsessorile optimeeritud, töötab kõikjal
+- **`-cuda-gpu`**: NVIDIA graafikaprotsessorile optimeeritud, vajab vähemalt 8 GB VRAM-i
+- **`-npu`**: Qualcommi NPU-le optimeeritud, vajab NPU draivereid
 
-**Soovitus:** Kasuta põhinimesid (ilma järelliiteta) ja lase Foundry Local'il automaatselt valida parim variant.
+**Soovitus:** Kasutage põhinimesid (ilma järelliiteta) ja laske Foundry Localil automaatselt parim variant valida.
 
 ---
 
-## Edu Näitajad
+## Edu märgid
 
-Oled valmis, kui näed:
+Olete valmis, kui näete järgmist:
 
-✅ `foundry service status` kuvab "running"
-✅ `foundry model ls` kuvab vajalikud mudelid
-✅ Teenus on ligipääsetav õiges lõpp-punktis
+✅ `foundry server status` näitab olekut „running“
+✅ `foundry model list` näitab vajalikke mudeleid
+✅ Teenus on õige lõpp-punkti kaudu kättesaadav
 ✅ Tervisekontroll tagastab 200 OK
-✅ Märkmiku diagnostika lahtrid õnnestuvad
-✅ Väljundis pole ühenduse vigu
+✅ Märkmiku diagnostikalahtrid õnnestuvad
+✅ Väljundis pole ühendusevigu
 
 ---
 
-## Abi Saamine
+## Abi saamine
 
 ### Dokumentatsioon
-- **Peamine Repositoorium**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Viide**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Tõrkeotsing**: Vaata `troubleshooting.md` selles kataloogis
+- **Peamine hoidla**: https://github.com/microsoft/Foundry-Local
+- **Pythoni SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI viide**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Tõrkeotsing**: Vaadake `troubleshooting.md` selles kataloogis
 
-### GitHub Probleemid
+### GitHubi probleemid
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**Viimati Uuendatud:** 8. oktoober 2025
-**Versioon:** Töötuba Märkmikud 2.0
+**Viimati uuendatud:** 8. oktoober 2025
+**Versioon:** Workshop Notebooks 2.0
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

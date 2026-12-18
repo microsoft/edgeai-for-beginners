@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **EdgeAI ஆரம்பக்கட்ட பயிற்சிகளுக்கான டெவலப்பர் வழிகாட்டி**
+> **தொடக்கநிலையாளர்களுக்கான EdgeAI-யில் பங்களிப்பதற்கான டெவலப்பர் வழிகாட்டி**
 > 
-> இந்த ஆவணம் இந்த களஞ்சியத்துடன் பணிபுரியும் டெவலப்பர்கள், AI முகவர்கள் மற்றும் பங்களிப்பாளர்களுக்கு விரிவான தகவல்களை வழங்குகிறது. இது அமைப்பு, மேம்பாட்டு பணிகள், சோதனை மற்றும் சிறந்த நடைமுறைகளை உள்ளடக்கியது.
+> இந்த ஆவணம், இந்தக் களஞ்சியத்துடன் பணிபுரியும் டெவலப்பர்கள், AI முகவர்கள் மற்றும் பங்களிப்பாளர்களுக்கான விரிவான தகவல்களை வழங்குகிறது. அமைப்பு, மேம்பாட்டுப் பணிச்சுற்றுகள், சோதனை மற்றும் சிறந்த நடைமுறைகள் இதில் அடங்கும்.
 > 
-> **கடைசியாக புதுப்பிக்கப்பட்ட தேதி**: அக்டோபர் 30, 2025 | **ஆவண பதிப்பு**: 3.0
+> **கடைசியாகப் புதுப்பிக்கப்பட்டது**: டிசம்பர் 12, 2026 | **ஆவணப் பதிப்பு**: 3.1
 
 ## உள்ளடக்க அட்டவணை
 
-- [திட்டத்தின் மேற்பார்வை](../..)
-- [களஞ்சிய அமைப்பு](../..)
-- [முன்னோட்டங்கள்](../..)
-- [அமைப்பு கட்டளைகள்](../..)
-- [மேம்பாட்டு பணிகள்](../..)
-- [சோதனை வழிகாட்டிகள்](../..)
-- [குறியீட்டு பாணி வழிகாட்டிகள்](../..)
-- [புல் கோரிக்கை வழிகாட்டிகள்](../..)
-- [மொழிபெயர்ப்பு அமைப்பு](../..)
-- [Foundry Local ஒருங்கிணைப்பு](../..)
-- [கட்டமைப்பு மற்றும் வெளியீடு](../..)
-- [பொதுவான பிரச்சினைகள் மற்றும் தீர்வுகள்](../..)
-- [கூடுதல் வளங்கள்](../..)
-- [திட்டத்திற்கு குறிப்பிட்ட குறிப்புகள்](../..)
-- [உதவி பெறுதல்](../..)
+- [திட்டக் கண்ணோட்டம்](#project-overview)
+- [களஞ்சியத்தின் கட்டமைப்பு](#repository-structure)
+- [முன்தேவைகள்](#prerequisites)
+- [அமைப்புக் கட்டளைகள்](#setup-commands)
+- [மேம்பாட்டுப் பணிச்சுற்று](#development-workflow)
+- [சோதனை வழிமுறைகள்](#testing-instructions)
+- [குறியீட்டு பாணி வழிகாட்டுதல்கள்](#code-style-guidelines)
+- [Pull Request வழிகாட்டுதல்கள்](#pull-request-guidelines)
+- [மொழிபெயர்ப்பு அமைப்பு](#translation-system)
+- [Foundry Local ஒருங்கிணைப்பு](#foundry-local-integration)
+- [கட்டமைத்தல் மற்றும் பயன்படுத்தல்](#build-and-deployment)
+- [பொதுவான சிக்கல்கள் மற்றும் அவற்றைத் தீர்த்தல்](#common-issues-and-troubleshooting)
+- [கூடுதல் வளங்கள்](#additional-resources)
+- [திட்டம் சார்ந்த குறிப்புகள்](#project-specific-notes)
+- [உதவி பெறுதல்](#getting-help)
 
-## திட்டத்தின் மேற்பார்வை
+## திட்டக் கண்ணோட்டம்
 
-EdgeAI ஆரம்பக்கட்ட பயிற்சிகள் என்பது சிறிய மொழி மாதிரிகளை (SLMs) கொண்டு Edge AI மேம்பாட்டத்தை கற்பதற்கான விரிவான கல்வி களஞ்சியம் ஆகும். இந்த பாடநெறி EdgeAI அடிப்படைகள், மாதிரி வெளியீடு, மேம்பாட்டு உத்திகள் மற்றும் Microsoft Foundry Local மற்றும் பல AI கட்டமைப்புகளைப் பயன்படுத்தி தயாரிப்பு தயாராகும் செயல்பாடுகளை உள்ளடக்கியது.
+EdgeAI for Beginners என்பது Small Language Models மூலம் Edge AI மேம்பாட்டைக் கற்பிக்கும் விரிவான கல்விக் களஞ்சியமாகும் (SLM-கள்). இந்தப் பாடத்திட்டம் EdgeAI அடிப்படைகள், மாதிரி பயன்படுத்தல், மேம்படுத்தல் நுட்பங்கள் மற்றும் Microsoft Foundry Local, பல்வேறு AI கட்டமைப்புகளைப் பயன்படுத்தும் தயார்நிலைச் செயலாக்கங்கள் ஆகியவற்றை உள்ளடக்கியது.
 
-**முக்கிய தொழில்நுட்பங்கள்:**
-- Python 3.8+ (AI/ML மாதிரிகளுக்கான முதன்மை மொழி)
+**முக்கியத் தொழில்நுட்பங்கள்:**
+- பொதுவான மாதிரிகளுக்கு Python 3.8+; Foundry Local SDK மாதிரிகளுக்கு Python 3.11+
 - .NET C# (AI/ML மாதிரிகள்)
-- JavaScript/Node.js மற்றும் Electron (டெஸ்க்டாப் பயன்பாடுகளுக்காக)
+- JavaScript/Electron உடன் Node.js (டெஸ்க்டாப் பயன்பாடுகளுக்கு)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
 - AI கட்டமைப்புகள்: LangChain, Semantic Kernel, Chainlit
-- மாதிரி மேம்பாடு: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- மாதிரி மேம்படுத்தல்: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**களஞ்சிய வகை:** 8 தொகுதிகள் மற்றும் 10 விரிவான மாதிரி பயன்பாடுகளுடன் கல்வி உள்ளடக்க களஞ்சியம்
+**களஞ்சிய வகை:** 8 தொகுதிகளையும் 10 விரிவான மாதிரிப் பயன்பாடுகளையும் கொண்ட கல்வி உள்ளடக்கக் களஞ்சியம்
 
-**கட்டமைப்பு:** Edge AI வெளியீட்டு முறைமைகளை விளக்கும் நடைமுறை மாதிரிகளுடன் பல தொகுதி கற்றல் பாதை
+**கட்டமைப்பு:** Edge AI பயன்படுத்தல் முறைகளை விளக்கும் நடைமுறை மாதிரிகளுடன் கூடிய பல்தொகுதி கற்றல் பாதை
 
-## களஞ்சிய அமைப்பு
+## களஞ்சியத்தின் கட்டமைப்பு
 
 ```
 edgeai-for-beginners/
@@ -66,36 +66,36 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## முன்னோட்டங்கள்
+## முன்தேவைகள்
 
 ### தேவையான கருவிகள்
 
-- **Python 3.8+** - AI/ML மாதிரிகள் மற்றும் நோட்புக்குகளுக்காக
-- **Node.js 16+** - Electron மாதிரி பயன்பாட்டுக்காக
-- **Git** - பதிப்பு கட்டுப்பாட்டுக்காக
-- **Microsoft Foundry Local** - AI மாதிரிகளை உள்ளூரில் இயக்க
+- **Python 3.11+** - Foundry Local SDK 2.5.0 மாதிரிகளுக்கு; பிற எடுத்துக்காட்டுகளுக்கு அவற்றுக்கெனத் தனித் தேவைகள் இருக்கலாம்
+- **Node.js 16+** - Electron மாதிரிப் பயன்பாட்டிற்கு
+- **Git** - பதிப்புக் கட்டுப்பாட்டிற்கு
+- **Microsoft Foundry Local** - AI மாதிரிகளை உள்ளூரில் இயக்குவதற்கு
 
 ### பரிந்துரைக்கப்படும் கருவிகள்
 
-- **Visual Studio Code** - Python, Jupyter மற்றும் Pylance நீட்டிப்புகளுடன்
-- **Windows Terminal** - Windows பயனர்களுக்கான சிறந்த கட்டளைகள் அனுபவம்
-- **Docker** - கெண்டைனர்ஸ் மேம்பாட்டுக்காக (விருப்பம்)
+- **Visual Studio Code** - Python, Jupyter, Pylance நீட்டிப்புகளுடன்
+- **Windows Terminal** - சிறந்த கட்டளைவரி அனுபவத்திற்கு (Windows பயனர்களுக்கு)
+- **Docker** - கண்டெய்னரில் மேம்பாடு செய்வதற்கு (விருப்பத்தேர்வு)
 
-### கணினி தேவைகள்
+### கணினித் தேவைகள்
 
-- **RAM**: குறைந்தபட்சம் 8GB, பல மாதிரி சூழல்களுக்கு 16GB+ பரிந்துரைக்கப்படுகிறது
-- **சேமிப்பு**: மாதிரிகள் மற்றும் சார்ந்தவை 10GB+ இலவச இடம்
-- **OS**: Windows 10/11, macOS 11+, அல்லது Linux (Ubuntu 20.04+)
-- **ஹார்ட்வேர்கள்**: AVX2 ஆதரவு கொண்ட CPU; GPU (CUDA, Qualcomm NPU) விருப்பமானது ஆனால் பரிந்துரைக்கப்படுகிறது
+- **RAM**: குறைந்தபட்சம் 8GB; பல மாதிரிச் சூழல்களுக்கு 16GB+ பரிந்துரைக்கப்படுகிறது
+- **சேமிப்பிடம்**: மாதிரிகள் மற்றும் சார்புகளுக்கு 10GB+ காலியிடம்
+- **OS**: Windows 10/11, macOS 11+ அல்லது Linux (Ubuntu 20.04+)
+- **வன்பொருள்**: AVX2 ஆதரவுள்ள CPU; GPU (CUDA, Qualcomm NPU) விருப்பத்தேர்வு, ஆனால் பரிந்துரைக்கப்படுகிறது
 
-### அறிவு முன்னோட்டங்கள்
+### முன்தேவையான அறிவு
 
-- Python நிரலாக்கத்தின் அடிப்படை புரிதல்
-- கட்டளை வரி இடைமுகங்களின் பரிச்சயம்
-- AI/ML கருத்துக்களின் புரிதல் (மாதிரி மேம்பாட்டுக்காக)
-- Git பணிகள் மற்றும் புல் கோரிக்கை செயல்முறைகள்
+- Python நிரலாக்கத்தின் அடிப்படைப் புரிதல்
+- கட்டளைவரி இடைமுகங்களைப் பயன்படுத்திப் பழக்கம்
+- AI பற்றிய புரிதல்/ML கருத்துகள் (மாதிரி மேம்பாட்டிற்கு)
+- Git பணிச்சுற்றுகள் மற்றும் pull request செயல்முறைகள்
 
-## அமைப்பு கட்டளைகள்
+## அமைப்புக் கட்டளைகள்
 
 ### களஞ்சிய அமைப்பு
 
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -147,61 +147,76 @@ npm run dist
 
 ### Foundry Local அமைப்பு
 
-Foundry Local மாதிரிகளை இயக்க தேவையானது. அதிகாரப்பூர்வ களஞ்சியத்திலிருந்து பதிவிறக்கி நிறுவவும்:
+மாதிரிகளை இயக்க Foundry Local தேவை. அதிகாரப்பூர்வக் களஞ்சியத்திலிருந்து பதிவிறக்கி நிறுவவும்:
 
 **நிறுவல்:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **கையேடு**: [releases page](https://github.com/microsoft/Foundry-Local/releases) இல் இருந்து பதிவிறக்கவும்
+- **கைமுறை**: இதிலிருந்து பதிவிறக்கவும் [வெளியீடுகள் பக்கம்](https://github.com/microsoft/Foundry-Local/releases)
 
-**விரைவான தொடக்கம்:**
+**விரைவுத் தொடக்கம்:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**குறிப்பு**: Foundry Local உங்கள் ஹார்ட்வேருக்கான சிறந்த மாதிரி மாறுபாட்டை தானாக தேர்ந்தெடுக்கிறது (CUDA GPU, Qualcomm NPU, அல்லது CPU).
+**குறிப்பு**: உங்கள் வன்பொருளுக்கு ஏற்ற சிறந்த மாதிரி மாறுபாட்டை Foundry Local தானாகத் தேர்ந்தெடுக்கும் (CUDA GPU, Qualcomm NPU அல்லது CPU).
 
-## மேம்பாட்டு பணிகள்
+### GA நிலை மற்றும் API வழிகாட்டுதல்
+
+- Foundry Local பொதுப் பயன்பாட்டிற்குக் கிடைக்கிறது என்று Microsoft அறிவித்துள்ளது; ஆனால் ஒவ்வொரு SDK அல்லது கருவிக்கும் அதே வாழ்க்கைச்சுழற்சி நிலை என்று கருத வேண்டாம். 2026-12-13 நிலவரப்படி, சமீபத்திய Python தொகுப்பு `foundry-local-sdk` 2.5.0, PyPI-இல் Alpha என வகைப்படுத்தப்பட்டுள்ளது; முந்தைய 1.2.4 தொகுப்பும் Alpha என வகைப்படுத்தப்பட்டுள்ளது. இந்த மாதிரிகளுக்கு 2.5.0 என்ற குறிப்பிட்ட தொகுப்பைப் பயன்படுத்தவும்; ஆனால் அதிகாரப்பூர்வத் தொகுப்பு மெட்டாடேட்டா GA வெளியீட்டை அடையாளம் காணும் வரை அதன் Python API-ஐ Alpha எனக் குறிப்பிடவும்.
+- Microsoft Learn-இல் Foundry Local CLI Preview நிலையில் உள்ளது. சமீபத்திய CLI வெளியீடு `cli-preview-0.14.0`; CLI வழிமுறைகளை GA என அல்ல, Preview எனக் குறிப்பிடவும்.
+- பாடத்திட்டத்தின் Azure கிளவுட் எடுத்துக்காட்டுகள் பொதுப் பயன்பாட்டில் உள்ள Microsoft Foundry Models v1 OpenAI-இணக்கமான API-ஐப் பயன்படுத்துகின்றன. அடிப்படை URL-ஐ இவ்வாறு அமைக்கவும் `<resource-endpoint>/openai/v1/`; தேதியுடன் கூடிய `api-version` அளவுருவைச் சேர்க்க வேண்டாம். பாடத்திட்டம் தற்போது இதைப் பயன்படுத்தவில்லை `azure-ai-projects`, எனவே பயன்படுத்தப்படாத சார்பாக இதைச் சேர்க்க வேண்டாம்.
+- பாடத்திட்டச் சூழல்களில் Python OpenAI கிளையண்டின் குறைந்தபட்சப் பதிப்பு `3.68.0`. இந்தக் குறைந்தபட்சப் பதிப்பை requirements கோப்புகளிலும் notebook நிறுவல் கலங்களிலும் ஒரேபடி வைத்திருக்கவும்.
+
+அதிகாரப்பூர்வ நிலை பற்றிய குறிப்புகள்:
+
+- [Foundry Local GA அறிவிப்பு](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI-இல் Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI குறிப்பு](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API வாழ்க்கைச்சுழற்சி](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI-இல் OpenAI Python SDK](https://pypi.org/project/openai/)
+
+## மேம்பாட்டுப் பணிச்சுற்று
 
 ### உள்ளடக்க மேம்பாடு
 
-இந்த களஞ்சியம் முதன்மையாக **Markdown கல்வி உள்ளடக்கத்தை** கொண்டுள்ளது. மாற்றங்களைச் செய்யும்போது:
+இந்தக் களஞ்சியத்தில் முக்கியமாக **Markdown கல்வி உள்ளடக்கம்**. மாற்றங்களைச் செய்யும்போது:
 
-1. உரிய தொகுதி கோப்பகங்களில் `.md` கோப்புகளைத் திருத்தவும்
-2. ஏற்கனவே உள்ள வடிவமைப்பு முறைகளை பின்பற்றவும்
-3. குறியீட்டு உதாரணங்கள் சரியாகவும் சோதிக்கப்பட்டதாகவும் இருக்க வேண்டும்
-4. தேவையானால் தொடர்புடைய மொழிபெயர்ப்பு உள்ளடக்கத்தைப் புதுப்பிக்கவும் (அல்லது தானியக்கத்தை அனுமதிக்கவும்)
+1. திருத்தவும் `.md` பொருத்தமான தொகுதிக் கோப்பகங்களில் உள்ள கோப்புகளை
+2. ஏற்கெனவே உள்ள வடிவமைப்பு முறைகளைப் பின்பற்றவும்
+3. குறியீட்டு எடுத்துக்காட்டுகள் துல்லியமாகவும் சோதிக்கப்பட்டதாகவும் இருப்பதை உறுதிசெய்யவும்
+4. தேவையெனில் தொடர்புடைய மொழிபெயர்க்கப்பட்ட உள்ளடக்கத்தையும் புதுப்பிக்கவும் (அல்லது தானியக்கத்தைக் கையாள விடவும்)
 
-### மாதிரி பயன்பாட்டு மேம்பாடு
+### மாதிரிப் பயன்பாட்டு மேம்பாடு
 
-Module08 Python மாதிரிகளுக்காக (மாதிரிகள் 01-07, 09-10):
+Module08 Python மாதிரிகளுக்கு (மாதிரிகள் 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Workshop Python மாதிரிகளுக்காக:
+Workshop Python மாதிரிகளுக்கு:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electron மாதிரிக்காக (மாதிரி 08):
+Electron மாதிரிக்கு (மாதிரி 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### மாதிரி பயன்பாடுகளை சோதனை செய்தல்
+### மாதிரிப் பயன்பாடுகளைச் சோதித்தல்
 
-Python மாதிரிகளுக்கு தானியக்க சோதனைகள் இல்லை, ஆனால் அவற்றை இயக்குவதன் மூலம் சரிபார்க்கலாம்:
+Python மாதிரிகளுக்கு தானியங்கிச் சோதனைகள் இல்லை; அவற்றை இயக்குவதன் மூலம் சரிபார்க்கலாம்:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron மாதிரிக்கு சோதனை அமைப்பு உள்ளது:
+Electron மாதிரியில் சோதனை உள்கட்டமைப்பு உள்ளது:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## சோதனை வழிகாட்டிகள்
+## சோதனை வழிமுறைகள்
 
-### உள்ளடக்க சரிபார்ப்பு
+### உள்ளடக்கச் சரிபார்ப்பு
 
-களஞ்சியம் தானியக்க மொழிபெயர்ப்பு பணிகளைப் பயன்படுத்துகிறது. மொழிபெயர்ப்புகளுக்கு கையேடு சோதனை தேவையில்லை.
+களஞ்சியம் தானியங்கி மொழிபெயர்ப்புப் பணிச்சுற்றுகளைப் பயன்படுத்துகிறது. மொழிபெயர்ப்புகளுக்குக் கைமுறைச் சோதனை தேவையில்லை.
 
-**உள்ளடக்க மாற்றங்களுக்கு கையேடு சரிபார்ப்பு:**
-1. `.md` கோப்புகளை முன்னோட்டமாகக் காணவும்
-2. அனைத்து இணைப்புகள் செல்லுபடியாகும் இலக்குகளைச் சோதிக்கவும்
-3. ஆவணத்தில் உள்ள குறியீட்டு துணுக்குகளை சோதிக்கவும்
-4. படங்கள் சரியாக ஏற்றப்படுகின்றன என்பதை உறுதிப்படுத்தவும்
+**உள்ளடக்க மாற்றங்களுக்கான கைமுறைச் சரிபார்ப்பு:**
+1. முன்னோட்டமிட்டுப் பார்க்கும்போது Markdown காட்சியமைப்பைச் சரிபார்க்கவும் `.md` கோப்புகள்
+2. எல்லா இணைப்புகளும் சரியான இலக்குகளுக்குச் செல்கின்றனவா எனச் சரிபார்க்கவும்
+3. ஆவணத்தில் இடம்பெற்றுள்ள குறியீட்டுத் துணுக்குகளைச் சோதிக்கவும்
+4. படங்கள் சரியாக ஏற்றப்படுகின்றனவா எனச் சரிபார்க்கவும்
 
-### மாதிரி பயன்பாட்டு சோதனை
+### மாதிரிப் பயன்பாட்டுச் சோதனை
 
-**Module08/samples/08 (Electron பயன்பாடு) விரிவான சோதனைகள் கொண்டது:**
+**Module08/மாதிரிகள்/08 (Electron பயன்பாடு) விரிவான சோதனை வசதிகளைக் கொண்டுள்ளது:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python மாதிரிகள் கையேடு சோதனை செய்யப்பட வேண்டும்:**
+**Python மாதிரிகளை கைமுறையாகச் சோதிக்க வேண்டும்:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,23 +285,23 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## குறியீட்டு பாணி வழிகாட்டிகள்
+## குறியீட்டு பாணி வழிகாட்டுதல்கள்
 
 ### Markdown உள்ளடக்கம்
 
-- ஒரே மாதிரியான தலைப்பு வரிசையைப் பயன்படுத்தவும் (# தலைப்பு, ## முக்கிய பிரிவுகள், ### துணைப் பிரிவுகள்)
-- மொழி குறிப்புகளுடன் குறியீட்டு தொகுதிகளைச் சேர்க்கவும்: ```python, ```bash, ```javascript
-- அட்டவணைகள், பட்டியல்கள் மற்றும் வலியுறுத்தலுக்கான ஏற்கனவே உள்ள வடிவமைப்பைப் பின்பற்றவும்
-- வரிகளை வாசிக்கக்கூடியதாக வைத்திருங்கள் (~80-100 எழுத்துகள், ஆனால் கடுமையானது அல்ல)
-- உள்நாட்டு குறிப்புகளுக்கான தொடர்புகளுக்கு சார்பு இணைப்புகளைப் பயன்படுத்தவும்
+- தலைப்புகளின் படிநிலையைச் சீராகப் பயன்படுத்தவும் (# தலைப்புக்கு, ## முக்கியப் பிரிவுகளுக்கு, ### துணைப் பிரிவுகளுக்கு)
+- மொழி அடையாளங்களுடன் கூடிய குறியீட்டுத் தொகுதிகளைச் சேர்க்கவும்: ```python, ```bash, ```javascript
+- அட்டவணைகள், பட்டியல்கள், வலியுறுத்தல் ஆகியவற்றுக்கான ஏற்கெனவே உள்ள வடிவமைப்பைப் பின்பற்றவும்
+- வரிகளை வாசிக்க எளிதாக வைத்திருக்கவும் (இலக்காகக் கொள்ளவும் ~80-100 எழுத்துகள்; ஆனால் இது கட்டாயமில்லை)
+- உள் குறிப்புகளுக்கு சார்பு இணைப்புகளைப் பயன்படுத்தவும்
 
 ### Python குறியீட்டு பாணி
 
-- PEP 8 ஒழுங்குகளைப் பின்பற்றவும்
-- தேவையான இடங்களில் வகை குறிப்புகளைப் பயன்படுத்தவும்
-- செயல்பாடுகள் மற்றும் வகுப்புகளுக்கு டாக்ஸ்டிரிங்களைச் சேர்க்கவும்
-- அர்த்தமுள்ள மாறி பெயர்களைப் பயன்படுத்தவும்
-- செயல்பாடுகளை மையமாகவும் சுருக்கமாகவும் வைத்திருங்கள்
+- PEP 8 மரபுகளைப் பின்பற்றவும்
+- பொருத்தமான இடங்களில் வகைக் குறிப்புகளைப் பயன்படுத்தவும்
+- செயல்பாடுகள் மற்றும் வகுப்புகளுக்கு docstring-களைச் சேர்க்கவும்
+- பொருளுள்ள மாறிப் பெயர்களைப் பயன்படுத்தவும்
+- செயல்பாடுகளை ஒருமுகப்படுத்தி சுருக்கமாக வைத்திருக்கவும்
 
 ### JavaScript/Node.js குறியீட்டு பாணி
 
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**முக்கிய ஒழுங்குகள்:**
-- மாதிரி 08 இல் வழங்கப்பட்ட ESLint கட்டமைப்பு
-- குறியீட்டு வடிவமைப்புக்கான Prettier
-- ES6+ நவீன வடிவமைப்பைப் பயன்படுத்தவும்
-- குறியீட்டு அடிப்படையில் ஏற்கனவே உள்ள முறைகளைப் பின்பற்றவும்
+**முக்கிய மரபுகள்:**
+- மாதிரி 08-இல் ESLint கட்டமைப்பு வழங்கப்பட்டுள்ளது
+- குறியீட்டு வடிவமைப்பிற்கு Prettier
+- நவீன ES6+ தொடரியலைப் பயன்படுத்தவும்
+- குறியீட்டுத் தளத்தில் ஏற்கெனவே உள்ள முறைகளைப் பின்பற்றவும்
 
-## புல் கோரிக்கை வழிகாட்டிகள்
+## Pull Request வழிகாட்டுதல்கள்
 
-### பங்களிப்பு செயல்முறை
+### பங்களிப்புப் பணிச்சுற்று
 
-1. **களஞ்சியத்தை Fork செய்யவும்** மற்றும் `main` இலிருந்து புதிய கிளையை உருவாக்கவும்
-2. **உங்கள் மாற்றங்களைச் செய்யவும்** குறியீட்டு பாணி வழிகாட்டிகளைப் பின்பற்றவும்
-3. **முழுமையாக சோதிக்கவும்** மேலே உள்ள சோதனை வழிகாட்டிகளைப் பயன்படுத்தி
-4. **தெளிவான செய்திகளுடன் Commit செய்யவும்** வழக்கமான Commit வடிவத்தைப் பின்பற்றவும்
-5. **உங்கள் Fork க்கு Push செய்யவும்** மற்றும் புல் கோரிக்கையை உருவாக்கவும்
-6. **பராமரிப்பாளர்களின் கருத்துக்கு பதிலளிக்கவும்** மதிப்பீட்டின் போது
+1. **களஞ்சியத்தை Fork செய்யவும்** இதிலிருந்து புதிய கிளையை உருவாக்கவும் `main`
+2. **உங்கள் மாற்றங்களைச் செய்யவும்** குறியீட்டு பாணி வழிகாட்டுதல்களைப் பின்பற்றி
+3. **முழுமையாகச் சோதிக்கவும்** மேலே உள்ள சோதனை வழிமுறைகளைப் பயன்படுத்தி
+4. **தெளிவான செய்திகளுடன் commit செய்யவும்** conventional commits வடிவத்தைப் பின்பற்றி
+5. **உங்கள் fork-க்குத் தள்ளவும்** pull request உருவாக்கவும்
+6. **கருத்துகளுக்குப் பதிலளிக்கவும்** மதிப்பாய்வின்போது பராமரிப்பாளர்களிடமிருந்து வரும்
 
-### கிளை பெயரிடும் ஒழுங்கு
+### கிளைப் பெயரிடும் மரபு
 
-- `feature/<module>-<description>` - புதிய அம்சங்கள் அல்லது உள்ளடக்கம்
-- `fix/<module>-<description>` - பிழை திருத்தங்கள்
-- `docs/<description>` - ஆவண மேம்பாடுகள்
-- `refactor/<description>` - குறியீட்டு மறுசீரமைப்பு
+- `feature/<module>-<description>` - புதிய அம்சங்கள் அல்லது உள்ளடக்கத்திற்கு
+- `fix/<module>-<description>` - பிழைத் திருத்தங்களுக்கு
+- `docs/<description>` - ஆவண மேம்பாடுகளுக்கு
+- `refactor/<description>` - குறியீட்டை மறுசீரமைப்பதற்கு
 
 ### Commit செய்தி வடிவம்
 
-[Conventional Commits](https://www.conventionalcommits.org/) ஐ பின்பற்றவும்:
+பின்பற்றவும் [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -334,7 +349,7 @@ npm run format      # Format with Prettier
 [optional footer]
 ```
 
-**உதாரணங்கள்:**
+**எடுத்துக்காட்டுகள்:**
 ```
 feat(Module08): add intent-based routing notebook
 docs(AGENTS): update Foundry Local setup instructions
@@ -345,56 +360,56 @@ fix(samples/08): resolve Electron build issue
 ```
 [ModuleXX] Brief description of change
 ```
- அல்லது
+அல்லது
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### நடத்தை விதிமுறைகள்
+### நடத்தை விதிகள்
 
-அனைத்து பங்களிப்பாளர்களும் [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) ஐ பின்பற்ற வேண்டும். பங்களிப்பதற்கு முன் [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ஐ மதிப்பாய்வு செய்யவும்.
+பங்களிப்பாளர்கள் அனைவரும் இதைப் பின்பற்ற வேண்டும் [Microsoft Open Source நடத்தை விதிகள்](https://opensource.microsoft.com/codeofconduct/). பங்களிப்பதற்கு முன் [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) என்பதைப் படிக்கவும்.
 
 ### சமர்ப்பிப்பதற்கு முன்
 
 **உள்ளடக்க மாற்றங்களுக்கு:**
-- மாற்றியமைக்கப்பட்ட அனைத்து Markdown கோப்புகளையும் முன்னோட்டமாகக் காணவும்
-- இணைப்புகள் மற்றும் படங்கள் வேலை செய்கின்றன என்பதை உறுதிப்படுத்தவும்
-- தப்புகள் மற்றும் இலக்கணப் பிழைகளைச் சரிபார்க்கவும்
+- திருத்திய அனைத்து Markdown கோப்புகளையும் முன்னோட்டமிட்டுப் பார்க்கவும்
+- இணைப்புகளும் படங்களும் இயங்குகின்றனவா எனச் சரிபார்க்கவும்
+- எழுத்துப்பிழை மற்றும் இலக்கணப் பிழைகள் உள்ளனவா எனப் பார்க்கவும்
 
-**மாதிரி குறியீட்டு மாற்றங்களுக்கு (Module08/samples/08):**
+**மாதிரிக் குறியீட்டு மாற்றங்களுக்கு (Module08/மாதிரிகள்/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **Python மாதிரி மாற்றங்களுக்கு:**
-- மாதிரி வெற்றிகரமாக இயங்குகிறது என்பதை சோதிக்கவும்
-- பிழை கையாளுதல் வேலை செய்கிறது என்பதை உறுதிப்படுத்தவும்
-- Foundry Local உடன் இணக்கத்தன்மை சரிபார்க்கவும்
+- மாதிரி வெற்றிகரமாக இயங்குகிறதா எனச் சோதிக்கவும்
+- பிழைக் கையாளுதல் சரியாகச் செயல்படுகிறதா எனச் சரிபார்க்கவும்
+- Foundry Local உடனான இணக்கத்தன்மையைச் சரிபார்க்கவும்
 
-### மதிப்பீட்டு செயல்முறை
+### மதிப்பாய்வுச் செயல்முறை
 
-- கல்வி உள்ளடக்க மாற்றங்கள் துல்லியத்திற்கும் தெளிவிற்கும் மதிப்பீடு செய்யப்படும்
-- குறியீட்டு மாதிரிகள் செயல்பாட்டிற்காக சோதிக்கப்படும்
-- மொழிபெயர்ப்பு புதுப்பிப்புகள் GitHub Actions மூலம் தானாக கையாளப்படும்
+- கல்வி உள்ளடக்க மாற்றங்கள் துல்லியம் மற்றும் தெளிவுக்காக மதிப்பாய்வு செய்யப்படும்
+- குறியீட்டு மாதிரிகள் செயல்பாட்டிற்காகச் சோதிக்கப்படும்
+- மொழிபெயர்ப்பு புதுப்பிப்புகள் GitHub Actions மூலம் தானாகக் கையாளப்படும்
 
 ## மொழிபெயர்ப்பு அமைப்பு
 
-**முக்கியம்:** இந்த களஞ்சியம் GitHub Actions மூலம் தானியக்க மொழிபெயர்ப்பைப் பயன்படுத்துகிறது.
+**முக்கியம்:** இந்தக் களஞ்சியம் GitHub Actions வழியாகத் தானியங்கி மொழிபெயர்ப்பைப் பயன்படுத்துகிறது.
 
 - மொழிபெயர்ப்புகள் `/translations/` கோப்பகத்தில் உள்ளன (50+ மொழிகள்)
-- `co-op-translator.yml` பணியால் தானியக்கமாக செயல்படுத்தப்படுகிறது
-- **மொழிபெயர்ப்பு கோப்புகளை கையேடு திருத்த வேண்டாம்** - அவை மீண்டும் எழுதப்படும்
-- மூல ஆங்கில கோப்புகளை மட்டுமே திருத்தவும்
-- `main` கிளைக்கு Push செய்தவுடன் மொழிபெயர்ப்புகள் தானாக உருவாக்கப்படும்
+- இதன் மூலம் தானியக்கமாக்கப்படுகிறது `co-op-translator.yml` பணிச்சுற்று
+- **மொழிபெயர்ப்புக் கோப்புகளை கைமுறையாகத் திருத்த வேண்டாம்** - அவை மேலெழுதப்படும்
+- மூல மற்றும் தொகுதிக் கோப்பகங்களில் உள்ள ஆங்கில மூலக் கோப்புகளை மட்டும் திருத்தவும்
+- மொழிபெயர்ப்புகள் தள்ளப்பட்டதும் தானாக உருவாக்கப்படும் `main` கிளைக்கு
 
 ## Foundry Local ஒருங்கிணைப்பு
 
-Module08 மாதிரிகள் பெரும்பாலும் Microsoft Foundry Local இயங்க வேண்டும்.
+Module08 மாதிரிகளில் பெரும்பாலானவற்றை இயக்க Microsoft Foundry Local இயங்கிக்கொண்டிருக்க வேண்டும்.
 
-### நிறுவல் & அமைப்பு
+### நிறுவல் மற்றும் அமைப்பு
 
-**Foundry Local ஐ நிறுவவும்:**
+**Foundry Local-ஐ நிறுவவும்:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Python SDK ஐ நிறுவவும்:**
+**Python SDK-ஐ நிறுவவும்:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local ஐ தொடங்குதல்
+### Foundry Local-ஐத் தொடங்கவும்
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK பயன்பாடு (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local ஐ சரிபார்த்தல்
+### Foundry Local சரிபார்ப்பு
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### மாதிரிகளுக்கான சூழல் மாறிகள்
 
-பெரும்பாலான மாதிரிகள் இந்த சூழல் மாறிகளைப் பயன்படுத்துகின்றன:
+பெரும்பாலான மாதிரிகள் இந்தச் சூழல் மாறிகளைப் பயன்படுத்துகின்றன:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**குறிப்பு**: `FoundryLocalManager` ஐப் பயன்படுத்தும்போது, SDK தானாக சேவை கண்டறிதல் மற்றும் மாதிரி ஏற்றுதலை கையாளுகிறது. மாதிரி பெயரிடல்கள் (உதாரணமாக `phi-3.5-mini`) உங்கள் ஹார்ட்வேருக்கான சிறந்த மாறுபாட்டை உறுதிப்படுத்துகின்றன.
+**குறிப்பு**: Foundry Local SDK 2.5.0 இயல்பாகவே செயல்முறைக்குள் inference-ஐ இயக்குகிறது. OpenAI-இணக்கமான HTTP-ஐப் பயன்படுத்தும் மாதிரிகள் விருப்பமான web சேவையைத் தெளிவாகத் தொடங்கி, அது வழங்கும் URL-ஐப் பயன்படுத்த வேண்டும். பட்டியல் மாற்றுப்பெயர்களும் கிடைக்கும் மாறுபாடுகளும் வன்பொருளைப் பொறுத்து மாறும்; காலப்போக்கிலும் மாறக்கூடும். Python தொகுப்பு Alpha என வகைப்படுத்தப்பட்டுள்ளது; CLI Preview நிலையில் உள்ளது.
 
-## கட்டமைப்பு மற்றும் வெளியீடு
+## கட்டமைத்தல் மற்றும் பயன்படுத்தல்
 
-### உள்ளடக்க வெளியீடு
+### உள்ளடக்கப் பயன்படுத்தல்
 
-இந்த களஞ்சியம் முதன்மையாக ஆவணமாகும் - உள்ளடக்கத்திற்கான கட்டமைப்பு செயல்முறை தேவையில்லை.
+இந்தக் களஞ்சியம் முதன்மையாக ஆவணங்களைக் கொண்டது - உள்ளடக்கத்திற்குக் கட்டமைப்புச் செயல்முறை தேவையில்லை.
 
-### மாதிரி பயன்பாட்டு கட்டமைப்பு
+### மாதிரிப் பயன்பாட்டைக் கட்டமைத்தல்
 
-**Electron பயன்பாடு (Module08/samples/08):**
+**Electron பயன்பாடு (Module08/மாதிரிகள்/08):**
 ```bash
 cd Module08/samples/08
 
@@ -508,39 +527,39 @@ npm run pack
 ```
 
 **Python மாதிரிகள்:**
-கட்டமைப்பு செயல்முறை இல்லை - மாதிரிகள் Python interpreter உடன் நேரடியாக இயக்கப்படுகின்றன.
+கட்டமைப்புச் செயல்முறை இல்லை - Python interpreter மூலம் மாதிரிகளை நேரடியாக இயக்கலாம்.
 
-## பொதுவான பிரச்சினைகள் மற்றும் தீர்வுகள்
+## பொதுவான சிக்கல்கள் மற்றும் அவற்றைத் தீர்த்தல்
 
-> **Tip**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) ஐ சரிபார்க்கவும், அறியப்பட்ட பிரச்சினைகள் மற்றும் தீர்வுகளுக்காக.
+> **குறிப்பு**: பார்க்கவும் [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) அறியப்பட்ட சிக்கல்கள் மற்றும் தீர்வுகளுக்கு.
 
-### முக்கிய பிரச்சினைகள் (தடைசெய்யும்)
+### முக்கியமான சிக்கல்கள் (தடுக்கும்)
 
 #### Foundry Local இயங்கவில்லை
-**பிரச்சினை:** மாதிரிகள் இணைப்பு பிழைகளுடன் தோல்வி அடைகின்றன
+**சிக்கல்:** இணைப்புப் பிழைகளுடன் மாதிரிகள் தோல்வியடைகின்றன
 
 **தீர்வு:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### பொதுவான பிரச்சினைகள் (மிதமான)
+### பொதுவான சிக்கல்கள் (மிதமான)
 
-#### Python மெய்நிகர் சூழல் பிரச்சினைகள்
-**பிரச்சினை:** Module import பிழைகள்
+#### Python மெய்நிகர் சூழல் சிக்கல்கள்
+**சிக்கல்:** தொகுதி இறக்குமதிப் பிழைகள்
 
 **தீர்வு:**
 ```bash
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Electron கட்டமைப்பு பிரச்சினைகள்
-**பிரச்சினை:** npm install அல்லது build தோல்விகள்
+#### Electron கட்டமைப்புச் சிக்கல்கள்
+**சிக்கல்:** npm install அல்லது கட்டமைப்புத் தோல்விகள்
 
 **தீர்வு:**
 ```bash
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### பணிகள் தொடர்பான பிரச்சினைகள் (சிறிய)
+### பணிச்சுற்றுச் சிக்கல்கள் (சிறிய)
 
-#### மொழிபெயர்ப்பு பணிகள் முரண்பாடுகள்
-**பிரச்சினை:** மொழிபெயர்ப்பு PR உங்கள் மாற்றங்களுடன் முரண்படுகிறது
+#### மொழிபெயர்ப்புப் பணிச்சுற்று முரண்பாடுகள்
+**சிக்கல்:** மொழிபெயர்ப்பு PR, உங்கள் மாற்றங்களுடன் முரண்படுகிறது
 
 **தீர்வு:**
-- ஆங்கில மூல கோப்புகளை மட்டுமே திருத்தவும்
-- தானியக்க மொழிபெயர்ப்பு பணியை மொழிபெயர்ப்புகளை கையாள அனுமதிக்கவும்
-- முரண்பாடுகள் ஏற்பட்டால், மொழிபெயர்ப்புகள் இணைக்கப்பட்ட பிறகு `main` ஐ உங்கள் கிளையில் இணைக்கவும்
+- ஆங்கில மூலக் கோப்புகளை மட்டும் திருத்தவும்
+- மொழிபெயர்ப்புகளைத் தானியங்கி மொழிபெயர்ப்புப் பணிச்சுற்று கையாள விடவும்
+- முரண்பாடுகள் ஏற்பட்டால், இதை merge செய்யவும் `main` மொழிபெயர்ப்புகள் merge செய்யப்பட்ட பிறகு உங்கள் கிளைக்குள்
 
-#### மாதிரி பதிவிறக்க தோல்விகள்
-**பிரச்சினை:** Foundry Local மாதிரிகளை பதிவிறக்க தோல்வி அடைகிறது
+#### மாதிரிப் பதிவிறக்கத் தோல்விகள்
+**சிக்கல்:** Foundry Local மாதிரிகளைப் பதிவிறக்கத் தவறுகிறது
 
 **தீர்வு:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -593,90 +612,109 @@ foundry model run <model-alias>
 ## கூடுதல் வளங்கள்
 
 ### கற்றல் பாதைகள்
-- **ஆரம்பகட்ட பாதை:** Modules 01-02 (7-9 மணி நேரம்)
-- **இடைநிலை பாதை:** Modules 03-04 (9-11 மணி நேரம்)
-- **மேம்பட்ட பாதை:** Modules 05-07 (12-15 மணி நேரம்)
-- **வல்லுநர் பாதை:** Module 08 (8-10 மணி நேரம்)
-- **கைநிறைவு Workshop:** Workshop பொருட்கள் (6-8 மணி நேரம்)
+- **தொடக்கநிலைப் பாதை:** தொகுதிகள் 01-02 (7-9 மணி நேரம்)
+- **இடைநிலைப் பாதை:** தொகுதிகள் 03-04 (9-11 மணி நேரம்)
+- **மேம்பட்ட நிலைப் பாதை:** தொகுதிகள் 05-07 (12-15 மணி நேரம்)
+- **நிபுணர் பாதை:** தொகுதி 08 (8-10 மணி நேரம்)
+- **நடைமுறைப் பயிலரங்கு:** பயிலரங்குப் பொருட்கள் (6-8 மணி நேரம்)
 
 ### முக்கிய தொகுதி உள்ளடக்கம்
-- **Module01:** EdgeAI அடிப்படைகள் மற்றும் உண்மையான உலகக் கசேஸ்கள்
-- **Module02:** சிறிய மொழி மாதிரி (SLM) குடும்பங்கள் மற்றும் கட்டமைப்புகள்
-- **Module03:** உள்ளூர் மற்றும் மேக வெளியீட்டு உத்திகள்
-- **Module04:** பல கட்டமைப்புகளுடன் மாதிரி மேம்பாடு (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - தயாரிப்பு செயல்பாடுகள்
+- **Module01:** EdgeAI அடிப்படைகள் மற்றும் நிஜ உலக வழக்குக் கள ஆய்வுகள்
+- **Module02:** Small Language Model (SLM) குடும்பங்கள் மற்றும் கட்டமைப்புகள்
+- **Module03:** உள்ளூர் மற்றும் கிளவுட் பயன்படுத்தல் உத்திகள்
+- **Module04:** பல கட்டமைப்புகளுடன் மாதிரி மேம்படுத்தல் (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - உற்பத்திச் செயல்பாடுகள்
 - **Module06:** AI முகவர்கள் மற்றும் செயல்பாட்டு அழைப்புகள்
-- **Module07:** தளத்திற்கு குறிப்பிட்ட செயல்பாடுகள்
-- **Module08:** Foundry Local கருவிகள் 10 விரிவான மாதிரிகளுடன்
+- **Module07:** தளத்திற்கேற்ற செயலாக்கங்கள்
+- **Module08:** 10 விரிவான எடுத்துக்காட்டுகளைக் கொண்ட Foundry Local கருவித்தொகுப்பு
 
-### வெளிப்புற சார்புகள்
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-இன் இணக்கமான API உடன் உள்ளூர் AI மாதிரி இயக்கம்
+### வெளிப்புறச் சார்புகள்
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-க்கு இணக்கமான API கொண்ட உள்ளூர் AI மாதிரி இயக்கநேரம்
   - [ஆவணங்கள்](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - மேம்பாட்டு கட்டமைப்பு
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - மேம்படுத்தல் கட்டமைப்பு
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - மாதிரி மேம்படுத்தல் கருவித்தொகுப்பு
+- [OpenVINO](https://docs.openvino.ai/) - Intel-இன் மேம்படுத்தல் கருவித்தொகுப்பு
 
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel இணைப்பு
+## திட்டத்திற்கே உரிய குறிப்புகள்
 
-### பணிமனை மாதிரிகள்
+### Module08 மாதிரி பயன்பாடுகள்
 
-இந்த பணிமனை 6 முன்னேற்றமான அமர்வுகளை நடைமுறை செயல்பாடுகளுடன் கொண்டுள்ளது:
+இந்தக் களஞ்சியத்தில் 10 விரிவான மாதிரி பயன்பாடுகள் உள்ளன:
 
-1. **அமர்வு 01** - Foundry Local இணைப்புடன் உரையாடல் தொடக்கம்
-2. **அமர்வு 02** - RAG குழாய் மற்றும் RAGAS மூலம் மதிப்பீடு
-3. **அமர்வு 03** - திறந்த மூல மாதிரிகளை ஒப்பீடு செய்தல்
-4. **அமர்வு 04** - மாதிரி ஒப்பீடு மற்றும் தேர்வு
+1. **01-REST Chat Quickstart** - அடிப்படை OpenAI SDK ஒருங்கிணைப்பு
+2. **02-OpenAI SDK Integration** - மேம்பட்ட SDK அம்சங்கள்
+3. **03-Model Discovery & Benchmarking** - மாதிரி ஒப்பீட்டுக் கருவிகள்
+4. **04-Chainlit RAG Application** - மீட்டெடுப்பு-மேம்படுத்தப்பட்ட உருவாக்கம்
+5. **05-Multi-Agent Orchestration** - அடிப்படை முகவர் ஒருங்கிணைப்பு
+6. **06-Models-as-Tools Router** - புத்திசாலித்தனமான மாதிரி வழிப்படுத்தல்
+7. **07-Direct API Client** - கீழ்நிலை API ஒருங்கிணைப்பு
+8. **08-Windows 11 Chat App** - சொந்த Electron டெஸ்க்டாப் பயன்பாடு
+9. **09-Advanced Multi-Agent System** - சிக்கலான முகவர் ஒருங்கிணைப்பு
+10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel ஒருங்கிணைப்பு
+
+### பயிலரங்கு மாதிரி பயன்பாடுகள்
+
+பயிலரங்கில் நடைமுறைச் செயலாக்கங்களுடன் 6 படிப்படியான அமர்வுகள் உள்ளன:
+
+1. **அமர்வு 01** - Foundry Local ஒருங்கிணைப்புடன் உரையாடல் தொடக்கம்
+2. **அமர்வு 02** - RAGAS மூலம் RAG செயல்முறை மற்றும் மதிப்பீடு
+3. **அமர்வு 03** - திறந்த மூல மாதிரிகளின் செயல்திறன் அளவீடு
+4. **அமர்வு 04** - மாதிரி ஒப்பீடும் தேர்வும்
 5. **அமர்வு 05** - பல முகவர் ஒருங்கிணைப்பு அமைப்புகள்
-6. **அமர்வு 06** - மாதிரி வழிமுறை மற்றும் குழாய் மேலாண்மை
+6. **அமர்வு 06** - மாதிரி வழிப்படுத்தல் மற்றும் செயல்முறை மேலாண்மை
 
-ஒவ்வொரு மாதிரியும் Foundry Local உடன் Edge AI மேம்பாட்டின் பல்வேறு அம்சங்களை விளக்குகிறது.
+Foundry Local மூலம் எட்ஜ் AI உருவாக்கத்தின் வெவ்வேறு அம்சங்களை ஒவ்வொரு எடுத்துக்காட்டும் விளக்குகிறது.
 
-### செயல்திறன் கருத்துக்கள்
+### செயல்திறன் தொடர்பான அம்சங்கள்
 
-- SLMகள் Edge பயன்பாட்டிற்காக (2-16GB RAM) மேம்படுத்தப்பட்டுள்ளன
-- உள்ளூர் முன்னறிவிப்பு 50-500ms பதில் நேரத்தை வழங்குகிறது
-- அளவீட்டு தொழில்நுட்பங்கள் 75% அளவு குறைப்பை 85% செயல்திறன் தக்கவைத்துக்கொண்டு அடைகின்றன
-- உள்ளூர் மாதிரிகளுடன் நேரடி உரையாடல் திறன்கள்
+- SLM-கள் எட்ஜ் பயன்பாட்டிற்காக மேம்படுத்தப்பட்டவை (2-16GB RAM)
+- உள்ளூர் ஊகித்தல் 50-500ms மறுமொழி நேரத்தை வழங்குகிறது
+- அளவுச்சுருக்க நுட்பங்கள் 85% செயல்திறனைத் தக்கவைத்தபடி அளவில் 75% குறைப்பை அடைகின்றன
+- உள்ளூர் மாதிரிகளுடன் நிகழ்நேர உரையாடல் திறன்கள்
 
-### பாதுகாப்பு மற்றும் தனியுரிமை
+### பாதுகாப்பும் தனியுரிமையும்
 
-- அனைத்து செயலாக்கமும் உள்ளூரில் நடக்கிறது - தரவுகள் மேகத்திற்குப் பரிமாறப்படாது
-- தனியுரிமைக்கு முக்கியத்துவம் உள்ள பயன்பாடுகளுக்கு ஏற்றது (மருத்துவம், நிதி)
-- தரவின் இறையாண்மை தேவைகளை பூர்த்தி செய்கிறது
-- Foundry Local முழுமையாக உள்ளூர் ஹார்ட்வேரில் இயங்குகிறது
+- அனைத்து செயலாக்கமும் உள்ளூரிலேயே நடைபெறும் - தரவு மேகத்துக்கு அனுப்பப்படாது
+- தனியுரிமை உணர்திறன் கொண்ட பயன்பாடுகளுக்கு ஏற்றது (சுகாதாரம், நிதி)
+- தரவு இறையாண்மைத் தேவைகளைப் பூர்த்தி செய்கிறது
+- Foundry Local முழுவதும் உள்ளூர் வன்பொருளிலேயே இயங்குகிறது
 
 ## உதவி பெறுதல்
 
 ### ஆவணங்கள்
 
-- **முக்கிய README**: [README.md](README.md) - களஞ்சியத்தின் மேற்பார்வை மற்றும் கற்றல் பாதைகள்
-- **ஆய்வு வழிகாட்டி**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - கற்றல் வளங்கள் மற்றும் காலக்கெடுகள்
+- **முதன்மை README**: [README.md](README.md) - களஞ்சியத்தின் கண்ணோட்டமும் கற்றல் வழிகளும்
+- **படிப்பு வழிகாட்டி**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - கற்றல் வளங்களும் கால அட்டவணையும்
 - **ஆதரவு**: [SUPPORT.md](SUPPORT.md) - உதவி பெறுவது எப்படி
-- **பாதுகாப்பு**: [SECURITY.md](SECURITY.md) - பாதுகாப்பு பிரச்சினைகளை அறிவிக்க
+- **பாதுகாப்பு**: [SECURITY.md](SECURITY.md) - பாதுகாப்புச் சிக்கல்களைப் புகாரளித்தல்
 
 ### சமூக ஆதரவு
 
-- **GitHub Issues**: [பிழைகளை அறிவிக்க அல்லது அம்சங்களை கோருங்கள்](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [கேள்விகளை கேளுங்கள் மற்றும் யோசனைகளை பகிருங்கள்](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Foundry Local உடன் தொழில்நுட்ப பிரச்சினைகள்](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub Issues**: [பிழைகளைப் புகாரளிக்கவும் அல்லது அம்சங்களைக் கோரவும்](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [கேள்விகளைக் கேட்டு யோசனைகளைப் பகிரவும்](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local Issues**: [Foundry Local தொடர்பான தொழில்நுட்பச் சிக்கல்கள்](https://github.com/microsoft/Foundry-Local/issues)
 
 ### தொடர்பு
 
-- **பராமரிப்பாளர்கள்**: [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS) ஐப் பாருங்கள்
-- **பாதுகாப்பு பிரச்சினைகள்**: [SECURITY.md](SECURITY.md) இல் பொறுப்பான வெளிப்பாட்டை பின்பற்றுங்கள்
-- **Microsoft ஆதரவு**: நிறுவன ஆதரவுக்கு, Microsoft வாடிக்கையாளர் சேவையை தொடர்பு கொள்ளுங்கள்
+- **பராமரிப்பாளர்கள்**: பார்க்கவும் [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **பாதுகாப்புச் சிக்கல்கள்**: இதில் உள்ள பொறுப்பான வெளிப்படுத்தல் நடைமுறையைப் பின்பற்றவும் [SECURITY.md](SECURITY.md)
+- **Microsoft ஆதரவு**: நிறுவன ஆதரவுக்கு, Microsoft வாடிக்கையாளர் சேவையைத் தொடர்புகொள்ளவும்
 
 ### கூடுதல் வளங்கள்
 
-- **Microsoft Learn**: [AI மற்றும் இயந்திர கற்றல் கற்றல் பாதைகள்](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Microsoft Learn**: [AI மற்றும் இயந்திரக் கற்றல் கற்றல் வழிகள்](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **Foundry Local ஆவணங்கள்**: [அதிகாரப்பூர்வ ஆவணங்கள்](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **சமூக மாதிரிகள்**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) இல் சமூக பங்களிப்புகளைப் பாருங்கள்
+- **சமூக எடுத்துக்காட்டுகள்**: பார்க்கவும் [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) சமூகப் பங்களிப்புகளுக்கு
 
 ---
 
-**இது Edge AI மேம்பாட்டை கற்பதற்கான கல்வி களஞ்சியமாகும். முதன்மை பங்களிப்பு முறை கல்வி உள்ளடக்கத்தை மேம்படுத்துதல் மற்றும் Edge AI கருத்துக்களை விளக்கும் மாதிரிகளைச் சேர்த்தல்/மேம்படுத்தல் ஆகும்.**
+**இது எட்ஜ் AI உருவாக்கத்தைக் கற்பிப்பதில் கவனம் செலுத்தும் கல்விக் களஞ்சியமாகும். கல்வி உள்ளடக்கத்தை மேம்படுத்துவதும், எட்ஜ் AI கருத்துகளை விளக்கும் மாதிரி பயன்பாடுகளைச் சேர்ப்பதும் இதன் முதன்மைப் பங்களிப்பு முறையாகும்; மேலும்/எட்ஜ் AI கருத்துகளை விளக்கும் மாதிரி பயன்பாடுகளை மேம்படுத்துவதும்.**
 
 ---
 
-**குறிப்பு**:  
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சிக்கிறோம், ஆனால் தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கக்கூடும் என்பதை கவனத்தில் கொள்ளவும். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,174 +1,180 @@
-# 4. peatükk: Mudeli formaadi konverteerimine ja kvantiseerimine - peatüki ülevaade
+# Peatükk 04: mudelivormingu teisendamine ja kvantimine – peatüki ülevaade
 
-EdgeAI esiletõus on muutnud mudeli formaadi konverteerimise ja kvantiseerimise oluliseks tehnoloogiaks, et rakendada keerukaid masinõppe võimalusi piiratud ressurssidega seadmetel. See põhjalik peatükk pakub täielikku juhendit mudelite mõistmiseks, rakendamiseks ja optimeerimiseks serva kasutuselevõtu stsenaariumides.
+EdgeAI esiletõus on muutnud mudelivormingu teisendamise ja kvantimise hädavajalikuks tehnoloogiaks, mis võimaldab ressursipiirangutega seadmetes kasutada keerukaid masinõppevõimalusi. See põhjalik peatükk annab täieliku juhendi servseadmetes juurutatavate mudelite mõistmiseks, rakendamiseks ja optimeerimiseks.
 
-## 📚 Peatüki struktuur ja õpiteekond
+## 📚 Peatüki ülesehitus ja õpiteekond
 
-Peatükk on jaotatud seitsmeks järjestikuseks osaks, millest igaüks tugineb eelnevale, et luua terviklik arusaam mudelite optimeerimisest serva arvutuse jaoks:
+Peatükk on jaotatud seitsmeks järk-järguliseks osaks, millest igaüks tugineb eelnevale ning loob tervikliku arusaama servandmetöötluse mudelite optimeerimisest:
 
 ---
 
-## [1. osa: Mudeli formaadi konverteerimise ja kvantiseerimise alused](./01.Introduce.md)
+## [1. jaotis: mudelivormingu teisendamise ja kvantimise alused](./01.Introduce.md)
 
 ### 🎯 Ülevaade
-See sissejuhatav osa loob teoreetilise raamistiku mudelite optimeerimiseks serva arvutuskeskkondades, hõlmates kvantiseerimise piire 1-bitist kuni 8-bitise täpsuseni ja peamisi formaadi konverteerimise strateegiaid.
+Selles sissejuhatavas jaotises luuakse teoreetiline raamistik mudelite optimeerimiseks servandmetöötluse keskkondades. Käsitletakse kvantimise täpsusastmeid 1-bitist 8-bitiseni ning peamisi vormingu teisendamise strateegiaid.
 
-**Peamised teemad:**
-- Täpsuse klassifikatsiooni raamistik (üliväike, väike, keskmine täpsus)
-- GGUF ja ONNX formaadi eelised ja kasutusjuhtumid
-- Kvantiseerimise eelised operatiivse efektiivsuse ja paindlikkuse jaoks
-- Jõudluse võrdlused ja mälukasutuse analüüs
+**Põhiteemad:**
+- Täpsusastmete klassifitseerimise raamistik (üliväike, väike ja keskmine täpsus)
+- GGUF- ja ONNX-vormingu eelised ja kasutusjuhud
+- Kvantimise eelised töö tõhususe ja juurutamise paindlikkuse jaoks
+- Jõudlusnäitajad ja mälukasutuse võrdlused
 
-**Õpitulemused:**
-- Mõista kvantiseerimise piire ja klassifikatsioone
-- Tuvasta sobivad formaadi konverteerimise tehnikad
-- Õpi serva kasutuselevõtu täiustatud optimeerimisstrateegiaid
+**Õpiväljundid:**
+- Kvantimise täpsusastmete ja klassifikatsioonide mõistmine
+- Sobivate vormingu teisendamise meetodite valimine
+- Servseadmetes juurutamise täiustatud optimeerimisstrateegiate tundmaõppimine
 
 ---
 
-## [2. osa: Llama.cpp rakendamise juhend](./02.Llamacpp.md)
+## [2. jaotis: Llama.cpp rakendamise juhend](./02.Llamacpp.md)
 
 ### 🎯 Ülevaade
-Põhjalik juhend Llama.cpp rakendamiseks, mis on võimas C++ raamistik, mis võimaldab tõhusat suurte keelemudelite järeldamist minimaalse seadistusega erinevatel riistvarakonfiguratsioonidel.
+Põhjalik juhend Llama.cpp rakendamiseks. See võimas C++ raamistik võimaldab suuri keelemudeleid tõhusalt järeldada ning seda saab vähese seadistusega kasutada mitmesugustes riistvarakonfiguratsioonides.
 
-**Peamised teemad:**
-- Paigaldamine Windowsi, macOS-i ja Linuxi platvormidel
-- GGUF formaadi konverteerimine ja erinevad kvantiseerimise tasemed (Q2_K kuni Q8_0)
-- Riistvarakiirendus CUDA, Metal, OpenCL ja Vulkaniga
-- Pythoniga integreerimine ja tootmise kasutuselevõtu strateegiad
+**Põhiteemad:**
+- Paigaldamine Windowsi, macOS-i ja Linuxi platvormidele
+- GGUF-vormingusse teisendamine ja eri kvantimistasemed (Q2_K kuni Q8_0)
+- Riistvarakiirendus CUDA, Metali, OpenCL-i ja Vulkaniga
+- Pythoni integratsioon ja tootmiskeskkonnas juurutamise strateegiad
 
-**Õpitulemused:**
-- Valda platvormidevahelist paigaldamist ja allikast ehitamist
-- Rakenda mudeli kvantiseerimise ja optimeerimise tehnikaid
-- Kasuta mudeleid serverirežiimis REST API integreerimisega
+**Õpiväljundid:**
+- Platvormideülese paigalduse ja lähtekoodist ehitamise valdamine
+- Mudelite kvantimise ja optimeerimise meetodite rakendamine
+- Mudelite juurutamine serverirežiimis koos REST API integratsiooniga
 
 ---
 
-## [3. osa: Microsoft Olive optimeerimiskomplekt](./03.MicrosoftOlive.md)
+## [3. jaotis: Microsoft Olive'i optimeerimiskomplekt](./03.MicrosoftOlive.md)
 
 ### 🎯 Ülevaade
-Microsoft Olive'i uurimine, riistvarateadlik mudelite optimeerimise tööriistakomplekt, millel on üle 40 sisseehitatud optimeerimiskomponendi, mis on mõeldud ettevõtte tasemel mudelite kasutuselevõtuks erinevatel riistvaraplatvormidel.
+Tutvumine Microsoft Olive'iga – riistvarateadliku mudelite optimeerimise tööriistakomplektiga, milles on üle 40 sisseehitatud optimeerimiskomponendi ning mis on loodud mudelite ettevõttekeskkonna tasemel juurutamiseks mitmesugustel riistvaraplatvormidel.
 
-**Peamised teemad:**
-- Automaatse optimeerimise funktsioonid dünaamilise ja staatilise kvantiseerimisega
-- Riistvarateadlik intelligentsus CPU, GPU ja NPU kasutuselevõtuks
-- Populaarsete mudelite tugi (Llama, Phi, Qwen, Gemma) otse karbist
-- Ettevõtte integreerimine Azure ML-i ja tootmise töövoogudega
+**Põhiteemad:**
+- Automaatse optimeerimise funktsioonid dünaamilise ja staatilise kvantimisega
+- Riistvarateadlik optimeerimine juurutamiseks CPU-le, GPU-le ja NPU-le
+- Populaarsete mudelite tugi (Llama, Phi, Qwen, Gemma) kohe kasutusvalmis
+- Ettevõttelahenduste integreerimine Azure ML-i ja tootmistöövoogudega
 
-**Õpitulemused:**
-- Kasuta automaatset optimeerimist erinevate mudeliarhitektuuride jaoks
-- Rakenda platvormidevahelisi kasutuselevõtu strateegiaid
-- Loo ettevõtte tasemel optimeerimise töövooge
+**Õpiväljundid:**
+- Automaatse optimeerimise rakendamine eri mudeliarhitektuuridele
+- Platvormideüleste juurutusstrateegiate rakendamine
+- Ettevõttekasutuseks sobivate optimeerimistorustike loomine
 
 ---
 
-## [4. osa: OpenVINO tööriistakomplekti optimeerimine](./04.openvino.md)
+## [4. jaotis: OpenVINO tööriistakomplekti optimeerimiskomplekt](./04.openvino.md)
 
 ### 🎯 Ülevaade
-Intel OpenVINO tööriistakomplekti põhjalik uurimine, avatud lähtekoodiga platvorm, mis võimaldab jõuliste AI lahenduste kasutuselevõttu pilves, kohapeal ja serva keskkondades koos täiustatud Neural Network Compression Framework (NNCF) võimalustega.
+Põhjalik tutvustus Inteli OpenVINO tööriistakomplektiga – avatud lähtekoodiga platvormiga, mille abil saab juurutada suure jõudlusega tehisintellektilahendusi pilves, kohapeal ja servseadmetes ning kasutada täiustatud närvivõrkude tihendamise raamistikku (NNCF) võimalustega.
 
-**Peamised teemad:**
-- Platvormidevaheline kasutuselevõtt riistvarakiirendusega (CPU, GPU, VPU, AI kiirendid)
-- Neural Network Compression Framework (NNCF) täiustatud kvantiseerimise ja kärpimise jaoks
-- OpenVINO GenAI suurte keelemudelite optimeerimiseks ja kasutuselevõtuks
-- Ettevõtte tasemel mudeliserveri võimalused ja skaleeritavad kasutuselevõtu strateegiad
+**Põhiteemad:**
+- Platvormideülene juurutamine riistvarakiirendusega (CPU, GPU, VPU, tehisintellekti kiirendid)
+- Närvivõrkude tihendamise raamistik (NNCF) täiustatud kvantimiseks ja kärpimiseks
+- OpenVINO GenAI suurte keelemudelite optimeerimiseks ja juurutamiseks
+- Ettevõttetaseme mudeliserveri võimalused ja skaleeritavad juurutusstrateegiad
 
-**Õpitulemused:**
-- Valda OpenVINO mudeli konverteerimise ja optimeerimise töövooge
-- Rakenda täiustatud kvantiseerimise tehnikaid NNCF-iga
-- Kasuta optimeeritud mudeleid erinevatel riistvaraplatvormidel mudeliserveriga
+**Õpiväljundid:**
+- OpenVINO mudelite teisendamise ja optimeerimise töövoogude valdamine
+- Täiustatud kvantimismeetodite rakendamine NNCF-iga
+- Optimeeritud mudelite juurutamine eri riistvaraplatvormidel Model Serveriga
 
 ---
 
-## [5. osa: Apple MLX raamistik põhjalikult](./05.AppleMLX.md)
+## [5. jaotis: põhjalik tutvumine Apple MLX-i raamistikuga](./05.AppleMLX.md)
 
 ### 🎯 Ülevaade
-Apple MLX-i põhjalik käsitlus, revolutsiooniline raamistik, mis on spetsiaalselt loodud tõhusaks masinõppeks Apple Siliconil, keskendudes suurte keelemudelite võimalustele ja kohalikule kasutuselevõtule.
+Põhjalik ülevaade Apple MLX-ist – uuenduslikust raamistikust, mis on loodud spetsiaalselt tõhusaks masinõppeks Apple Siliconil, keskendudes suurte keelemudelite võimalustele ja kohalikule juurutamisele.
 
-**Peamised teemad:**
-- Ühtse mäluarhitektuuri eelised ja Metal Performance Shaders
-- Tugi LLaMA, Mistral, Phi-3, Qwen ja Code Llama mudelitele
-- LoRA peenhäälestus tõhusaks mudeli kohandamiseks
-- Hugging Face integratsioon ja kvantiseerimise tugi (4-bitine ja 8-bitine)
+**Põhiteemad:**
+- Ühtse mälustruktuuri eelised ja Metal Performance Shaders
+- LLaMA, Mistrali, Phi-3, Qweni ja Code Llama mudelite tugi
+- LoRA peenhäälestus mudelite tõhusaks kohandamiseks
+- Hugging Face'i integratsioon ja kvantimise tugi (4- ja 8-bitine)
 
-**Õpitulemused:**
-- Valda Apple Siliconi optimeerimist LLM-i kasutuselevõtuks
-- Rakenda peenhäälestuse ja mudeli kohandamise tehnikaid
-- Loo ettevõtte AI rakendusi täiustatud privaatsusfunktsioonidega
+**Õpiväljundid:**
+- Apple Siliconi optimeerimise valdamine suurte keelemudelite juurutamiseks
+- Peenhäälestuse ja mudelite kohandamise meetodite rakendamine
+- Täiustatud privaatsusfunktsioonidega ettevõtete tehisintellektirakenduste loomine
 
 ---
 
-## [6. osa: Edge AI arendustöövoo süntees](./06.workflow-synthesis.md)
+## [6. jaotis: servatehisintellekti arendustöövoo süntees](./06.workflow-synthesis.md)
 
 ### 🎯 Ülevaade
-Kõigi optimeerimisraamistike põhjalik süntees ühtseteks töövoogudeks, otsustusmaatriksiteks ja parimateks praktikateks tootmisvalmis Edge AI kasutuselevõtuks erinevatel platvormidel ja kasutusjuhtudel, sealhulgas mobiil-, lauaarvuti- ja pilvekeskkondades.
+Kõigi optimeerimisraamistike põhjalik süntees ühtseteks töövoogudeks, otsustusmaatriksiteks ja headeks tavadeks, et juurutada tootmisvalmis servatehisintellekti eri platvormidel ja kasutusjuhtudel, sealhulgas mobiilis, lauaarvutites ja pilves.
 
-**Peamised teemad:**
-- Ühtne töövoo arhitektuur, mis integreerib mitmeid optimeerimisraamistikke
-- Raamistiku valiku otsustuspuud ja jõudluse kompromisside analüüs
-- Tootmisvalmiduse valideerimine ja põhjalikud kasutuselevõtu strateegiad
-- Tulevikukindlad strateegiad uute riistvara ja mudeliarhitektuuride jaoks
+**Põhiteemad:**
+- Ühtne töövooarhitektuur, mis ühendab mitu optimeerimisraamistikku
+- Raamistiku valimise otsustuspuud ja jõudluse kompromisside analüüs
+- Tootmiskasutuseks valmisoleku valideerimine ja terviklikud juurutusstrateegiad
+- Tulevikukindluse tagamise strateegiad uue riistvara ja mudeliarhitektuuride jaoks
 
-**Õpitulemused:**
-- Valda süsteemset raamistiku valikut vastavalt nõuetele ja piirangutele
-- Rakenda tootmisvalmis Edge AI töövooge koos põhjaliku jälgimisega
-- Kujunda kohandatavaid töövooge, mis arenevad koos uute tehnoloogiate ja nõuetega
+**Õpiväljundid:**
+- Nõuetest ja piirangutest lähtuva süsteemse raamistikuvaliku valdamine
+- Tootmistasemel servatehisintellekti torustike rakendamine koos tervikliku seirega
+- Kohandatavate töövoogude kavandamine, mis arenevad koos uute tehnoloogiate ja nõuetega
 
 ---
 
-## [7. osa: Qualcomm QNN optimeerimiskomplekt](./07.QualcommQNN.md)
+## [7. jaotis: Qualcomm QNN-i optimeerimiskomplekt](./07.QualcommQNN.md)
 
 ### 🎯 Ülevaade
-Qualcomm QNN (Qualcomm Neural Network) põhjalik uurimine, ühtne AI järeldusraamistik, mis on loodud Qualcommi heterogeense arvutusarhitektuuri, sealhulgas Hexagon NPU, Adreno GPU ja Kryo CPU, maksimaalse jõudluse ja energiatõhususe kasutamiseks mobiil- ja servaseadmetel.
+Põhjalik tutvumine Qualcomm QNN-iga (Qualcommi närvivõrk), ühtne tehisintellekti järeldusraamistik, mis kasutab Qualcommi heterogeenset arvutusarhitektuuri, sealhulgas Hexagon NPU-d, Adreno GPU-d ja Kryo CPU-d, et tagada mobiili- ja servaseadmetes suur jõudlus ning energiatõhusus.
 
-**Peamised teemad:**
-- Heterogeenne arvutus ühtse juurdepääsuga NPU-le, GPU-le ja CPU-le
-- Riistvarateadlik optimeerimine Snapdragon platvormide jaoks intelligentse töökoormuse jaotusega
-- Täiustatud kvantiseerimise tehnikad (INT8, INT16, segatäpsus) mobiilkasutuseks
-- Energiatõhus järeldus optimeeritud akutoitega seadmete ja reaalajas rakenduste jaoks
+**Põhiteemad:**
+- Heterogeenne arvutus, mis võimaldab ühtset juurdepääsu NPU-le, GPU-le ja CPU-le
+- Snapdragoni platvormide riistvarateadlik optimeerimine koos nutika töökoormuse jaotamisega
+- Täiustatud kvantimismeetodid (INT8, INT16, segatäpsus) mobiilseadmetes juurutamiseks
+- Energiasäästlik järeldamine, mis on optimeeritud akutoitel seadmetele ja reaalajas rakendustele
 
-**Õpitulemused:**
-- Valda Qualcommi riistvarakiirendust mobiilse AI kasutuselevõtuks
-- Rakenda energiatõhusaid optimeerimisstrateegiaid serva arvutuseks
-- Kasuta tootmisvalmis mudeleid Qualcommi ökosüsteemis optimaalse jõudlusega
+**Õpiväljundid:**
+- Qualcommi riistvarakiirenduse valdamine tehisintellekti mobiilseks juurutamiseks
+- Servandmetöötluse energiasäästlike optimeerimisstrateegiate rakendamine
+- Tootmisvalmis mudelite juurutamine kogu Qualcommi ökosüsteemis optimaalse jõudlusega
 
 ---
 
-## 🎯 Peatüki õpitulemused
+## 🎯 Peatüki õpiväljundid
 
-Selle põhjaliku peatüki läbimisel saavutavad lugejad:
+Selle põhjaliku peatüki läbimise järel omandavad lugejad järgmised teadmised ja oskused:
 
 ### **Tehniline meisterlikkus**
-- Sügav arusaam kvantiseerimise piiridest ja praktilistest rakendustest
-- Käed-külge kogemus mitme optimeerimisraamistikuga
-- Tootmise kasutuselevõtu oskused serva arvutuskeskkondades
+- Kvantimise täpsusastmete ja praktiliste rakenduste põhjalik mõistmine
+- Praktiline kogemus mitme optimeerimisraamistikuga
+- Servandmetöötluse keskkondades juurutamise oskused
 
 ### **Strateegiline arusaam**
-- Riistvarateadlik optimeerimise valiku võimekus
-- Informeeritud otsuste tegemine jõudluse kompromisside osas
-- Ettevõtte tasemel kasutuselevõtu ja jälgimise strateegiad
+- Oskus valida riistvarateadlikke optimeerimisvõimalusi
+- Teadlik otsustamine jõudlusega seotud kompromisside üle
+- Ettevõttekasutuseks sobivad juurutus- ja seirestrateegiad
 
-### **Jõudluse võrdlused**
+### **Jõudlusnäitajad**
 
-| Raamistik | Kvantiseerimine | Mälukasutus | Kiiruse paranemine | Kasutusjuhtum |
-|-----------|-----------------|-------------|--------------------|---------------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Platvormidevaheline kasutuselevõtt |
-| Olive | INT4 | 60-75% vähendamine | 2-6x | Ettevõtte töövood |
-| OpenVINO | INT8/INT4 | 50-75% vähendamine | 2-5x | Inteli riistvara optimeerimine |
-| QNN | INT8/INT4 | 50-80% vähendamine | 5-15x | Qualcomm mobiil/serv |
-| MLX | 4-bitine | ~4GB | 2-4x | Apple Silicon optimeerimine |
+| Raamistik | Kvantimine | Mälukasutus | Kiiruse kasv | Kasutusjuht |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~4 GB | 2–3x | Platvormideülene juurutamine |
+| Olive | INT4 | 60–75% vähenemine | 2–6x | Ettevõtte töövood |
+| OpenVINO | INT8/INT4 | 50–75% vähenemine | 2–5x | Inteli riistvara optimeerimine |
+| QNN | INT8/INT4 | 50–80% vähenemine | 5–15x | Qualcommi mobiilseadmed/servseadmed |
+| MLX | 4-bitine | ~4 GB | 2–4x | Apple Siliconi optimeerimine |
 
 ## 🚀 Järgmised sammud ja täiustatud rakendused
 
-See peatükk pakub täielikku alust:
-- Kohandatud mudelite arendamiseks spetsiifilistele valdkondadele
-- Serva AI optimeerimise uurimiseks
-- Kommertslike AI rakenduste arendamiseks
-- Suuremahuliste ettevõtte serva AI kasutuselevõtuks
+- [Valikuline praktikum: käivitage kvanditud keelemudeleid seadmel NXP FRDM-i.MX95](./examples/frdm-imx95/README.md)
+  Käivitage llama.cpp abil ARM64 CPU-l kvanditud GGUF-mudel ja proovige
+  eraldi ONNX-i võrdlustesti CPU ja Neutroni teenusepakkuja sätetega.
 
-Nende seitsme osa teadmised pakuvad terviklikku tööriistakomplekti, et navigeerida kiiresti arenevas serva AI mudelite optimeerimise ja kasutuselevõtu maastikus.
+See peatükk annab täieliku aluse järgmisteks tegevusteks:
+- Kohandatud mudelite arendamine kindlate valdkondade jaoks
+- Servatehisintellekti optimeerimise uurimine
+- Äriliste tehisintellektirakenduste arendamine
+- Suuremahuliste servatehisintellekti lahenduste juurutamine ettevõtetes
+
+Nendes seitsmes jaotises omandatud teadmised annavad tervikliku tööriistakomplekti servatehisintellekti mudelite optimeerimise ja juurutamise kiiresti areneval maastikul orienteerumiseks.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

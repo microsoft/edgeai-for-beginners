@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime'i demo
 
-See demo näitab, kuidas käivitada AI-mudeleid otse brauseris, kasutades WebGPU-d riistvarakiirenduseks ja ONNX Runtime Webi.
+See demo näitab, kuidas käitada tehisintellekti mudeleid otse brauseris, kasutades riistvarakiirenduseks WebGPU-d ja ONNX Runtime Webi.
 
-## Mida see demonstreerib
+## Mida see demo näitab
 
-- **Brauseripõhine AI**: Käivita mudeleid täielikult brauseris
-- **WebGPU kiirendus**: Riistvarakiirendusega järeldamine, kui saadaval
-- **Privaatsus eelkõige**: Andmed ei lahku sinu seadmest
-- **Paigaldusvaba**: Töötab igas ühilduvas brauseris
-- **Sujuv tagasikäik**: Kasutab CPU-d, kui WebGPU pole saadaval
+- **Brauseripõhine tehisintellekt**: Käivita mudeleid täielikult brauseris
+- **WebGPU kiirendus**: Võimaluse korral riistvarakiirendusega järeldamine
+- **Privaatsus esikohal**: Andmed ei lahku sinu seadmest
+- **Paigaldamine pole vajalik**: Töötab kõigis ühilduvates brauserites
+- **Sujuv varulahendus**: Kui WebGPU pole saadaval, kasutatakse protsessorit
 
 ## Nõuded
 
-**Brauseri ühilduvus:**
-- Chrome/Edge 113+ koos lubatud WebGPU-ga
+**Brauserite ühilduvus:**
+- Chrome/Edge 113+ WebGPU toega
 - Kontrolli WebGPU olekut: `chrome://gpu`
 - Luba WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
 ## Demo käivitamine
 
-### Valik 1: Kohalik server (soovitatav)
+### 1. võimalus: kohalik server (Soovitatav)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,85 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Valik 2: VS Code Live Server
+### 2. võimalus: VS Code Live Server
 
-1. Paigalda VS Code'is "Live Server" laiendus
-2. Paremklõps `index.html` → "Open with Live Server"
-3. Demo avaneb automaatselt brauseris
+1. Paigalda VS Code'is laiendus "Live Server"
+2. Paremklõpsa `index.html` → "Open with Live Server"
+3. Demo avaneb brauseris automaatselt
 
 ## Mida näed
 
 1. **WebGPU tuvastamine**: Kontrollib brauseri ühilduvust
-2. **Mudelilaadimine**: Laadib ja initsialiseerib MNIST klassifikaatori
-3. **Järelduse käivitamine**: Teeb prognoosi näidisandmetel
-4. **Jõudlusmõõdikud**: Kuvab laadimisaja ja järelduskiiruse
-5. **Tulemuste kuvamine**: Prognoosi kindlus ja toorandmed
+2. **Mudeli laadimine**: Laadib alla ja lähtestab MNIST-i klassifikaatori
+3. **Järeldamise käivitamine**: Teeb näidisandmete põhjal ennustuse
+4. **Jõudlusnäitajad**: Näitab laadimisaega ja järeldamise kiirust
+5. **Tulemuste kuvamine**: Ennustuse usaldusväärsus ja töötlemata väljundid
 
-## Oodatav jõudlus
+## Eeldatav jõudlus
 
-| Käivitusteenus      | Mudeli laadimine | Järeldus   | Märkused              |
-|---------------------|------------------|------------|-----------------------|
-| **WebGPU**          | ~2-5s           | ~10-50ms   | Riistvarakiirendusega |
-| **CPU (WASM)**      | ~2-5s           | ~50-200ms  | Tarkvaraline tagasikäik |
+| Täitmispakkuja | Mudeli laadimine | Järeldamine | Märkused |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Riistvarakiirendusega |
+| **Protsessor (WASM)** | ~2–5 s | ~50–200 ms | Tarkvaraline varulahendus |
 
 ## Tõrkeotsing
 
 **WebGPU pole saadaval:**
-- Uuenda Chrome/Edge versioonile 113+
-- Luba WebGPU `chrome://flags` kaudu
-- Kontrolli, et GPU draiverid on ajakohased
-- Demo lülitub automaatselt CPU-le
+- Uuenda Chrome'i/Edge 113+
+- Luba WebGPU rakenduses `chrome://flags`
+- Kontrolli, kas graafikakaardi draiverid on ajakohased
+- Demo kasutab automaatselt protsessorit varulahendusena
 
-**Laadimisvead:**
-- Veendu, et kasutad HTTP-d (mitte file://)
-- Kontrolli võrguühendust mudeli allalaadimiseks
-- Veendu, et CORS ei blokeeri ONNX mudelit
+**Laadimistõrked:**
+- Veendu, et kasutad HTTP kaudu serverit (mitte file://)
+- Kontrolli mudeli allalaadimiseks võrguühendust
+- Veendu, et CORS ei blokeeri ONNX-mudelit
 
 **Jõudlusprobleemid:**
-- WebGPU pakub märkimisväärset kiirendust võrreldes CPU-ga
-- Esimene käivitus võib olla aeglasem mudeli allalaadimise tõttu
-- Järgmised käivitused kasutavad brauseri vahemälu
+- WebGPU kiirendab tööd protsessoriga võrreldes märkimisväärselt
+- Esimene käivitus võib mudeli allalaadimise tõttu aeglasem olla
+- Järgmistel käivitustel kasutatakse brauseri vahemälu
 
-## Integreerimine Foundry Localiga
+## Lõimimine Foundry Localiga
 
-See WebGPU demo täiendab Foundry Locali, näidates:
+See WebGPU demo täiendab Foundry Localit, näidates järgmist:
 
-- **Kliendipoolset järeldamist** maksimaalse privaatsuse tagamiseks
-- **Võrguühenduseta võimalusi**, kui internet puudub  
-- **Edge-juurutust** ressursipiirangutega keskkondades
-- **Hübriidseid arhitektuure**, mis ühendavad kohaliku ja serveripoolse järeldamise
+- **Kliendipoolne järeldamine** maksimaalse privaatsuse tagamiseks
+- **Võrguühenduseta võimalused** kui internet pole saadaval  
+- **Servas juurutamine** piiratud ressurssidega keskkondades
+- **Hübriidarhitektuurid** kohalikku ja serveripoolset järeldamist ühendades
 
-Tootmisrakenduste jaoks kaalu:
-- Kasuta Foundry Locali serveripoolseks järeldamiseks
-- Kasuta WebGPU-d kliendipoolseks eeltöötluseks/järelprotsessimiseks
-- Rakenda intelligentne marsruutimine kohaliku/kaugjäreldamise vahel
+Tootmisrakenduste puhul kaalu järgmist:
+- Kasuta serveripoolseks järeldamiseks Foundry Localit
+- Kasuta kliendipoolseks eeltöötluseks WebGPU-d/järeltöötluseks
+- Rakenda nutikat marsruutimist kohaliku ja/kaugjäreldamise vahel
 
-## Tehnilised detailid
+## Tehnilised üksikasjad
 
-**Kasutatud mudel:**
-- MNIST numbriklassifikaator (ONNX formaadis)
-- Sisend: 28x28 halltoonides pildid
-- Väljund: 10-klassi tõenäosusjaotus
-- Suurus: ~500KB (kiire allalaadimine)
+**Kasutatav mudel:**
+- MNIST-i numbrite klassifikaator (ONNX-vorming)
+- Sisend: 28x28 halltoonipilti
+- Väljund: 10 klassi tõenäosusjaotus
+- Suurus: ~500 KB (kiire allalaadimine)
 
 **ONNX Runtime Web:**
-- WebGPU käivitusteenus GPU kiirenduseks
-- WASM käivitusteenus CPU tagasikäiguks
-- Automaatne optimeerimine ja graafi optimeerimine
+- WebGPU täitmispakkuja GPU-kiirenduseks
+- WASM-i täitmispakkuja protsessori varulahendusena
+- Automaatne optimeerimine ja arvutusgraafi optimeerimine
 
 **Brauseri API-d:**
-- WebGPU riistvarale ligipääsuks
-- Web Workers tausttöötluseks (tulevane täiendus)
+- WebGPU riistvarale juurdepääsuks
+- Web Workers taustal töötlemiseks (tulevane täiustus)
 - WebAssembly tõhusaks arvutamiseks
 
 ## Järgmised sammud
 
-- Proovi kohandatud ONNX mudeleid
-- Rakenda reaalne pildi üleslaadimine ja klassifitseerimine
-- Lisa voogedastusjäreldus suurematele mudelitele
-- Integreeri kaamera/mikrofoni sisendiga
+- Proovi kohandatud ONNX-mudeleid
+- Lisa piltide üleslaadimine ja klassifitseerimine
+- Lisa suuremate mudelite jaoks voogjäreldamine
+- Lõimi kaamera/ja mikrofoni sisend
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

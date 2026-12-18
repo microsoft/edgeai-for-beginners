@@ -2,17 +2,17 @@
 
 ## Table of Contents
 
-- [Prerequisites](../../../../Workshop/notebooks)
-- [Initial Setup](../../../../Workshop/notebooks)
-- [Session 04: Model Comparison](../../../../Workshop/notebooks)
-- [Session 05: Multi-Agent Orchestrator](../../../../Workshop/notebooks)
-- [Session 06: Intent-Based Model Routing](../../../../Workshop/notebooks)
-- [Environment Variables](../../../../Workshop/notebooks)
-- [Common Commands](../../../../Workshop/notebooks)
+- [Wetin You Need First](#prerequisites)
+- [Initial Setup](#initial-setup)
+- [Session 04: Model Comparison](#session-04-model-comparison)
+- [Session 05: Multi-Agent Orchestrator](#session-05-multi-agent-orchestrator)
+- [Session 06: Intent-Based Model Routing](#session-06-intent-based-model-routing)
+- [Environment Variables](#environment-variables)
+- [Common Commands](#common-commands)
 
 ---
 
-## Prerequisites
+## Wetin You Need First
 
 ### 1. Install Foundry Local
 
@@ -27,7 +27,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verify Installation:**
+**Check Say E Don Install:**
 ```bash
 foundry --version
 ```
@@ -39,9 +39,9 @@ cd Workshop
 pip install -r requirements.txt
 ```
 
-Or install one by one:
+Or install dem one by one:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
@@ -50,103 +50,103 @@ pip install foundry-local-sdk openai numpy requests
 
 ### Start Foundry Local Service
 
-**You gatz start dis one before you fit run any notebook:**
+**You must do dis before you run any notebook:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
-Expected output:
+Wetin you suppose see:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
 ### Download and Load Models
 
-Di notebooks dey use dis models by default:
+By default, di notebooks dey use dese models:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Verify Setup
+### Check Say Setup Don Work
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
 ## Session 04: Model Comparison
 
-### Purpose
-Make comparison between Small Language Models (SLM) and Large Language Models (LLM) performance.
+### Wetin E Dey Do
+Compare how Small Language Models dey perform (SLM) and Large Language Models (LLM).
 
 ### Quick Setup
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Running the Notebook
+### How to Run di Notebook
 
-1. **Open** `session04_model_compare.ipynb` for VS Code or Jupyter
+1. **Open** `session04_model_compare.ipynb` inside VS Code or Jupyter
 2. **Restart kernel** (Kernel → Restart Kernel)
-3. **Run all cells** one by one
+3. **Run all cells** in order
 
-### Key Configuration
+### Main Configuration
 
 **Default Models:**
-- **SLM:** `phi-4-mini` (~4GB RAM, e dey fast)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, memory dey optimized)
+- **SLM:** `phi-4-mini` (~4GB RAM, faster)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, dem don arrange am to use memory well)
 
 **Environment Variables (optional):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Expected Output
+### Wetin You Suppose See
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
 ```
 
-### Customization
+### Customize Am
 
 **Use different models:**
 ```python
@@ -159,52 +159,52 @@ os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Validation Checklist
+### Checklist to Confirm Say E Work
 
-- [ ] Cell 12 show correct models (phi-4-mini, qwen2.5-3b)
-- [ ] Cell 12 show correct endpoint (port 59959)
+- [ ] Cell 12 show di correct models (phi-4-mini, qwen2.5-1.5b)
+- [ ] Cell 12 show di correct endpoint (port <port>)
 - [ ] Cell 16 diagnostic pass (✅ Service dey run)
-- [ ] Cell 20 pre-flight check pass (both models dey ok)
-- [ ] Cell 22 comparison complete wit latency values
+- [ ] Cell 20 pre-flight check pass (both models ok)
+- [ ] Cell 22 comparison finish and show latency values
 - [ ] Cell 24 validation show 🎉 ALL CHECKS PASSED!
 
-### Time Estimate
-- **First run:** 5-10 minutes (including model downloads)
-- **Subsequent runs:** 1-2 minutes
+### How Long E Go Take
+- **First time wey you run am:** 5-10 minutes (including time to download models)
+- **After dat:** 1-2 minutes
 
 ---
 
 ## Session 05: Multi-Agent Orchestrator
 
-### Purpose
-Show how multi-agent dey work together using Foundry Local SDK - agents go join hand to produce better results.
+### Wetin E Dey Do
+Show how multiple agents fit work together with Foundry Local SDK - di agents dey work together to produce better results.
 
 ### Quick Setup
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Running the Notebook
+### How to Run di Notebook
 
 1. **Open** `session05_agents_orchestrator.ipynb`
 2. **Restart kernel**
-3. **Run all cells** one by one
+3. **Run all cells** in order
 
-### Key Configuration
+### Main Configuration
 
-**Default Setup (Same Model for Both Agents):**
+**Default Setup (Use di Same Model for Both Agents):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Advanced Setup (Different Models):**
+**Advanced Setup (Use Different Models):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Expected Output
+### Wetin You Suppose See
 
 ```
 ================================================================================
@@ -239,14 +239,14 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
 Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 ```
 
-### Extensions
+### Extra Things You Fit Do
 
 **Add more agents:**
 ```python
@@ -270,45 +270,45 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Time Estimate
-- **First run:** 3-5 minutes
-- **Subsequent runs:** 1-2 minutes per question
+### How Long E Go Take
+- **First time wey you run am:** 3-5 minutes
+- **After dat:** 1-2 minutes for each question
 
 ---
 
 ## Session 06: Intent-Based Model Routing
 
-### Purpose
-Route prompts go specialized models based on di detected intent.
+### Wetin E Dey Do
+E dey intelligently send prompts go special models based on di intent wey e detect.
 
 ### Quick Setup
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Note:** Session 06 dey use CPU models by default for better compatibility.
+**Note:** By default, Session 06 dey use CPU models so e go work with as many setups as possible.
 
-### Running the Notebook
+### How to Run di Notebook
 
 1. **Open** `session06_models_router.ipynb`
 2. **Restart kernel**
-3. **Run all cells** one by one
+3. **Run all cells** in order
 
-### Key Configuration
+### Main Configuration
 
 **Default Catalog (CPU Models):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -326,36 +326,36 @@ CATALOG = {
 
 Di router dey use regex patterns to detect intent:
 
-| Intent | Pattern Examples | Routed To |
+| Intent | Examples of Patterns | Send To |
 |--------|-----------------|-----------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Everything else | phi-4-mini-cpu |
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Every other thing | qwen3-0.6b |
 
-### Expected Output
+### Wetin You Suppose See
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
 ✓ Success! All prompts routed correctly.
 ```
 
-### Customization
+### Customize Am
 
 **Add custom intent:**
 ```python
@@ -365,7 +365,7 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
 **Enable token tracking:**
@@ -374,23 +374,23 @@ import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Switching to GPU Models
+### Change to GPU Models
 
-If you get 8GB+ VRAM:
+If your VRAM na 8GB or more:
 
-1. For **Cell #6**, comment CPU catalog
-2. Uncomment GPU catalog
+1. Inside **Cell #6**, comment out CPU catalog
+2. Remove comment from GPU catalog
 3. Load GPU models:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Restart kernel and re-run notebook
+4. Restart kernel and run di notebook again
 
-### Time Estimate
-- **First run:** 5-10 minutes (model loading)
-- **Subsequent runs:** 30-60 seconds per test
+### How Long E Go Take
+- **First time wey you run am:** 5-10 minutes (to load di models)
+- **After dat:** 30-60 seconds for each test
 
 ---
 
@@ -402,38 +402,38 @@ Set am before you start Jupyter/VS Code:
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### In-Notebook Configuration
+### Configuration Inside Notebook
 
-Set am for di start of any notebook:
+Set am for di beginning of any notebook:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -453,38 +453,38 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### Model Management
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
@@ -494,16 +494,17 @@ foundry model info phi-4-mini
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -529,37 +530,37 @@ foundry device info
 
 ## Best Practices
 
-### Before Starting Any Notebook
+### Before You Start Any Notebook
 
-1. **Check say service dey run:**
+1. **Check say di service dey run:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Verify say models dey loaded:**
+2. **Confirm say di models don load:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Restart notebook kernel** if you dey re-run
+3. **Restart notebook kernel** if you dey run am again
 
-4. **Clear all outputs** for clean run
+4. **Clear all outputs** to start fresh
 
 ### Resource Management
 
-1. **Use CPU models by default** for compatibility
-2. **Switch to GPU models** only if you get 8GB+ VRAM
-3. **Close other GPU applications** before you run
-4. **Keep service dey run** between notebook sessions
-5. **Monitor resource usage** wit Task Manager / nvidia-smi
+1. **Use CPU models by default** so e go work with your setup
+2. **Change to GPU models** only if your VRAM na 8GB or more
+3. **Close other GPU applications** before you run am
+4. **Make di service continue to run** between notebook sessions
+5. **Check how much resources dey used** with Task Manager / nvidia-smi
 
 ### Troubleshooting
 
-1. **Always check service first** before you debug code
-2. **Restart kernel** if you see stale configuration
-3. **Re-run diagnostic cells** after any changes
-4. **Check model names** match wetin dey loaded
-5. **Verify endpoint port** match service status
+1. **Always check di service first** before you debug code
+2. **Restart kernel** if you see old configuration
+3. **Run diagnostic cells again** after any change
+4. **Check di model names** make sure say dem match wetin don load
+5. **Confirm endpoint port** make sure say e match di service status
 
 ---
 
@@ -571,41 +572,41 @@ foundry device info
 |-------|------|----------|----------|----------|
 | `phi-4-mini` | ~4B | General chat, summarization | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
 | `phi-3.5-mini` | ~3.5B | Code generation, refactoring | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | General tasks, efficient | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~3B | General tasks, efficient | 3-4GB | `-cpu`, `-cuda-gpu` |
 | `qwen2.5-1.5b` | ~1.5B | Fast, low resource | 2-3GB | `-cpu`, `-cuda-gpu` |
 | `qwen2.5-0.5b` | ~0.5B | Classification, minimal resource | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### Variant Naming
+### How to Name Variants
 
-- **Base name** (e.g., `phi-4-mini`): E go auto-select di best variant for your hardware
-- **`-cpu`**: CPU-optimized, e dey work everywhere
-- **`-cuda-gpu`**: NVIDIA GPU optimized, e need 8GB+ VRAM
-- **`-npu`**: Qualcomm NPU optimized, e need NPU drivers
+- **Base name** (for example, `phi-4-mini`): E go choose di best variant for your hardware by itself
+- **`-cpu`**: Optimized for CPU, e work everywhere
+- **`-cuda-gpu`**: Optimized for NVIDIA GPU, e need VRAM wey be 8GB or more
+- **`-npu`**: Optimized for Qualcomm NPU, e need NPU drivers
 
-**Recommendation:** Use base names (without suffix) and make Foundry Local auto-select di best variant.
+**Recommendation:** Use base names (without suffix) and make Foundry Local choose di best variant by itself.
 
 ---
 
-## Success Indicators
+## Signs Say Everything Don Work
 
-You dey ready when you see:
+You don ready when you see:
 
-✅ `foundry service status` show "running"
-✅ `foundry model ls` show di models wey you need
+✅ `foundry server status` show "running"
+✅ `foundry model list` show di models wey you need
 ✅ Service dey accessible for di correct endpoint
 ✅ Health check return 200 OK
 ✅ Notebook diagnostic cells pass
-✅ No connection errors for output
+✅ No connection errors for di output
 
 ---
 
-## Getting Help
+## How to Get Help
 
 ### Documentation
 - **Main Repository**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **CLI Reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Troubleshooting**: Check `troubleshooting.md` for dis directory
+- **Troubleshooting**: Check `troubleshooting.md` inside dis directory
 
 ### GitHub Issues
 - https://github.com/microsoft/Foundry-Local/issues
@@ -619,6 +620,6 @@ You dey ready when you see:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e better make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

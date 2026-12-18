@@ -10,7 +10,7 @@ See juhend viib teid läbi põhikontseptsioonide, tööriistade ja parimate tava
 
 ## Ülevaade
 
-AI-tööriistakomplekt Visual Studio Code’ile on võimas laiendus, mis lihtsustab agentide arendamist ja AI-rakenduste loomist. See tööriistakomplekt pakub ulatuslikke võimalusi AI mudelite uurimiseks, hindamiseks ja juurutamiseks mitmelt pakkujalt – sh Anthropic, OpenAI, GitHub, Google – võimaldades samal ajal kohaliku mudelieksekutsiooni ONNX ja Ollama abil.
+AI Toolkit for Visual Studio Code on võimas laiendus, mis muudab agentide arendamise ja tehisintellekti rakenduste loomise sujuvamaks. Tööriistakomplekt pakub kõikehõlmavaid võimalusi selliste pakkujate nagu Microsoft Foundry Models, Anthropic, OpenAI ja Google tehisintellekti mudelite uurimiseks, hindamiseks ja juurutamiseks ning toetab mudelite kohalikku käitamist ONNX-i ja Ollama abil.
 
 Mis eristab AI-tööriistakomplekti, on selle terviklik lähenemine kogu AI arenduse elutsüklile. Erinevalt traditsioonilistest AI arendustööriistadest, mis keskenduvad ühelegi aspektile, pakub AI-tööriistakomplekt integreeritud keskkonda, mis hõlmab mudelite avastamist, eksperimenteerimist, agentide arendamist, hindamist ja juurutamist – kõik tuttavas VS Code keskkonnas.
 
@@ -53,10 +53,10 @@ Selle juhendi lõpus oskate:
 ## Peamised funktsioonid Edge AI arenduseks
 
 ### 1. Mudelite kataloog ja avastamine
-- **Mitme pakkuja tugi**: Sirvi ja kasuta AI-mudeleid Anthropicu, OpenAI, GitHubi, Google’i ja teiste pakkujate hulgast
-- **Kohalik mudelite integratsioon**: Lihtsustatud ONNX ja Ollama mudelite avastamine ääres kasutamiseks
-- **GitHubi mudelid**: Otseühendus GitHubi mudelihostingu teenusega sujuvamaks ligipääsuks
-- **Mudelite võrdlus**: Võrdle mudeleid kõrvuti, et leida optimaalne tasakaal ääreseadme piirangute vahel
+- **Mitme pakkuja tugi**: Sirvi ja kasuta Microsoft Foundry Modelsi, Anthropicu, OpenAI, Google’i ja teiste pakkujate tehisintellekti mudeleid
+- **Kohalike mudelite integreerimine**: ONNX- ja Ollama-mudelite lihtsustatud leidmine servaseadmetes juurutamiseks
+- **Microsoft Foundry Models**: Ühenda juurutatud mudelitega Foundry projekti lõpp-punkti ja API-võtme või Microsoft Entra autentimise abil
+- **Mudelite võrdlus**: Võrdle mudeleid kõrvuti, et leida servaseadmete piirangute jaoks optimaalne tasakaal
 
 ### 2. Interaktiivne mänguväljak
 - **Interaktiivne testimiskeskkond**: Kiire mudelivõimaluste katsetamine kontrollitud keskkonnas
@@ -190,11 +190,11 @@ Paigalda AI-tööriistakomplekti laiendus otse Visual Studio Code Marketplace’
 - **Riistvara kiirendustööriistad**: CUDA, OpenVINO või platvormipõhised kiirendid
 
 ### Esialgne seadistus
-1. **Laienduse aktiveerimine**: Ava VS Code ja veendu, et AI-tööriistakomplekt kuvatakse tegevuse ribal
-2. **Mudeli pakkuja seadistus**: Sea sisse ligipääs GitHubi, OpenAI, Anthropicu või teiste mudeli pakkujatele
-3. **Kohalik keskkond**: Sea sisse Python keskkond ja paigalda vajalikud paketid
-4. **Riistvara kiirendus**: Kui võimalik, konfigureeri GPU/NPU kiirendus
-5. **MCP integratsioon**: Sea vajadusel sisse Model Context Protocol teenused
+1. **Laienduse aktiveerimine**: Ava VS Code ja veendu, et AI Toolkit kuvatakse tegevusribal
+2. **Mudelipakkuja seadistamine**: Seadista juurdepääs Microsoft Foundry Modelsile, OpenAI-le, Anthropicule või teistele mudelipakkujatele
+3. **Kohalik keskkond**: Seadista Pythoni keskkond ja installi vajalikud paketid
+4. **Riistvaraline kiirendus**: GPU konfigureerimine/NPU-kiirendus, kui see on saadaval
+5. **MCP-integratsioon**: Vajaduse korral seadista Model Context Protocoli serverid
 
 ### Esmakordse seadistuse kontrollnimekiri
 - [ ] AI-tööriistakomplekti laiendus installitud ja aktiveeritud
@@ -208,27 +208,64 @@ Paigalda AI-tööriistakomplekti laiendus otse Visual Studio Code Marketplace’
 
 ### Kiirkäivitusjuhend
 
-Soovitame alustada GitHubi majutatud mudelitega, mis pakuvad kõige sujuvamat kogemust:
+Selles juhendis soovitatakse pilvemudelite kasutamiseks Microsoft Foundry Modelsi. GitHub Models suleti 30. juulil 2026, mistõttu selle mänguväljak, kataloog ja järelduste API pole enam saadaval. Kasutage selle asemel Foundry projekti lõpp-punkti ning API-võtit või Microsoft Entra autentimist.
 
-1. **Paigaldus**: Järgi [paigaldusjuhendit](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup), et seadistada AI-tööriistakomplekt oma seadmele
-2. **Mudeli avastamine**: Laienduse puuvaates vali **CATALOG > Models**, et sirvida saadaval olevaid mudeleid
-3. **GitHubi mudelid**: Alusta GitHubi majutatud mudelitega optimaalseks integratsiooniks
-4. **Mänguväljaku testimine**: Igas mudeli kaardil vali **Try in Playground**, et hakata mudeli võimalustega katsetama
+1. **Paigaldamine**: Järgi [paigaldusjuhendit](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) AI Toolkiti seadistamiseks oma seadmes
+2. **Mudelite leidmine**: Vali laienduse puuvaates **KATALOOG > Mudelid** saadaolevate mudelite sirvimiseks
+3. **Foundryga ühendamine**: Vali vestlusvaates **Halda keelemudeleid**, vali **Lisa mudeleid** > **Azure**, ja sisesta Foundry projekti lõpp-punkt ja API-võti, nagu migratsioonijuhendis kirjeldatud.
+4. **Playgroundi testimine**: Vali mis tahes mudelikaardilt **Proovi Playgroundis** et alustada mudeli võimalustega katsetamist
+
+Foundry projekti lõpp-punkt ja OpenAI-ga ühilduva ressursi lõpp-punkt on erinevad URL-id. Projekti lõpp-punkt on kujul `https://<resource>.services.ai.azure.com/api/projects/<project>` ning seda kasutatakse Foundry projekti SDK-ga. OpenAI SDK loob ühenduse hoopis `https://<resource>.openai.azure.com/openai/v1/`.
+
+Näiteks saab Foundry projekti SDK kasutada Microsoft Entra autentimist:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Rakenduste puhul, mis kasutavad OpenAI SDK-d otse, määra `model` juurutuse nimeks. Määra `AZURE_INFERENCE_CREDENTIAL` Foundry API-võtmeks või kasuta selle asemel Microsoft Entra tokenipakkujat.
+
+**Juurutamise ülevaatuse poliitika:** See ülevaatus nõuab vähemalt kaheksakuulist kasutusaega alates 12. detsembrist 2026. Juurutage ainult täpset GA Microsoft Foundry mudelit/versiooni/pakkumist/piirkonda, kui ametlik elutsükliteave näitab, et seda ei märgita aegunuks enne 12. augustit 2027. Kontrollige ajakohast [Microsoft Foundry mudelite kasutuselt kõrvaldamise ajakava](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) ning [piirkonna saadavust](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Kasutuselt kõrvaldamise kuupäev pärast tähtaega ei tõenda hilisemat aegunuks märkimise kuupäeva. Kui allikad ei tõenda nõutavat kasutusaega, jätke juurutus kohatäitjaks ega väitke, et see vastab nõuetele.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+See säilitab tuttava OpenAI SDK töövoo: ressursi lõpp-punkt tuvastab Foundry ressursi, keskkonnamuutuja annab võtme ja `model` annab juurutusele nime. Migreerimise kohta lisateabe saamiseks vaadake [GitHub Modelsilt Microsoft Foundry Modelsile migreerimine](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Microsoft Foundry SDK kasutamise alustamine](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)ning [OpenAI SDK-le migreerimine](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Samm-sammult Edge AI arendus
 
 #### Samm 1: Mudelite uurimine ja valik
-1. Ava VS Code’i tegevusribal AI-tööriistakomplekti vaade
-2. Sirvi mudelite kataloogi, et leida sobivaid mudeleid ääres kasutamiseks
-3. Filtreeri vastavalt pakkujale (GitHub, ONNX, Ollama) oma edge nõuetele
-4. Kasuta **Try in Playground**, et kohe mudeli võimalusi testida
+1. Ava VS Code'i tegevusribal AI Toolkiti vaade
+2. Sirvi mudelikataloogi, et leida servajuurutuseks sobivaid mudeleid
+3. Filtreeri pakkuja järgi (Microsoft Foundry Models, ONNX, Ollama) vastavalt oma servaarvutuse nõuetele
+4. Kasuta **Proovi mänguväljal** mudeli võimaluste koheseks testimiseks
 
 #### Samm 2: Agentide arendus
 1. Kasuta **Käskluste (Agent) ehitajat** ääre-optimiseeritud AI agentide loomiseks
 2. Genereeri stardikäsklused loomuliku keele kirjelduste põhjal
 3. Itereeri ja täiusta käsklusi mudeli vastuste põhjal
 4. Integreeri MCP tööriistu agentide võimete tõstmiseks
-
 
 #### 3. samm: testimine ja hindamine
 1. Kasutage **Bulk Run**-i, et testida mitut prompti valitud mudelites
@@ -260,8 +297,9 @@ Dokumentatsioon: juhendid ja õppetunnid, mis aitavad kasutajatel mõista AI tö
 Eeltingimused
 
 - Visual Studio Code
-- AI tööriistakogu Visual Studio Code'i jaoks
-- GitHubi peenhäälestatud isiklik juurdepääsutoken (PAT)
+- Visual Studio Code'i tehisintellekti tööriistakomplekt
+- Microsoft Foundry projekti lõpp-punkt
+- Foundry API-võti või Microsoft Entra autentimine
 - Foundry Local
 
 ## Parimad tavad serva AI arendamisel
@@ -359,10 +397,15 @@ Eeltingimused
 ## Ressursid ja järgmised sammud
 
 ### Ametlik dokumentatsioon
-- [AI tööriistakomplekti arendajate dokumentatsioon](https://aka.ms/AIToolkit/doc)
-- [Installatsiooni ja seadistamise juhend](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [VS Code Intelligent Apps dokumentatsioon](https://code.visualstudio.com/docs/intelligentapps)
-- [Mudelikonteksti protokolli (MCP) dokumentatsioon](https://modelcontextprotocol.io/)
+- [AI tööriistakomplekti arendajadokumentatsioon](https://aka.ms/AIToolkit/doc)
+- [Paigaldus- ja häälestusjuhend](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [VS Code'i intelligentsete rakenduste dokumentatsioon](https://code.visualstudio.com/docs/intelligentapps)
+- [Migreerimine GitHub Modelsilt Microsoft Foundry Modelsile](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models -lõpp-punktid](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Microsoft Foundry mudelite kasutuselt kõrvaldamise ajakava](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migreerimine Azure AI Inference SDK-lt OpenAI SDK-le](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Alustamine Microsoft Foundry SDK-ga](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Mudeli konteksti protokoll (MCP) dokumentatsioon](https://modelcontextprotocol.io/)
 
 ### Kogukond ja tugi
 - [AI tööriistakomplekti GitHub repositoorium](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ Eeltingimused
 
 ## Kokkuvõte
 
-AI tööriistakogu Visual Studio Code'i jaoks on kaasaegse AI arenduse kõikehõlmav platvorm, mis pakub voolavat agendiarenduse võimalusi, mis on eriti väärtuslikud serva AI rakendustele. Oma ulatusliku mudelikataloogiga, mis toetab pakkujaid nagu Anthropic, OpenAI, GitHub ja Google, koos kohaliku täitmisega ONNX ja Ollama kaudu, pakub tööriistakogu mitmekülgsust, mida vajatakse mitmekesistes servajuurutusstsenaariumides.
+AI Toolkit for Visual Studio Code on terviklik platvorm tänapäevaseks tehisintellekti arenduseks, pakkudes sujuvaid võimalusi agentide arendamiseks, mis on eriti väärtuslikud Edge AI rakenduste puhul. Mudelikataloog toetab selliseid pakkujaid nagu Microsoft Foundry Models, Anthropic, OpenAI ja Google ning koos kohaliku käitamise võimalusega ONNX-i ja Ollama kaudu pakub tööriistakomplekt mitmekesiste servajuurutuse stsenaariumide jaoks vajalikku paindlikkust.
 
 Tööriistakogu tugevus seisneb selle integreeritud lähenemises—mudeli leidmisest ja katsetamisest Kohtumispaigas kuni keeruka agendiarenduseni Prompt Builderiga, põhjalike hindamisvõimalusteni ja sujuva MCP tööriistade integratsioonini. Serva AI arendajatele tähendab see kiiret prototüüpimist ja agentide testimist enne servajuurutust võimalusega kiiresti iteratsioonideks ja optimeerimiseks piiratud ressurssidega keskkondades.
 

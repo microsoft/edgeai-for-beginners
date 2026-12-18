@@ -1,79 +1,79 @@
-# EdgeAI algajatele - Töötuba
+# EdgeAI algajatele – töötuba
 
-> **Praktiline õppeprogramm tootmisvalmis Edge AI rakenduste loomiseks**
+> **Praktiline õpperada tootmisvalmis Edge AI rakenduste loomiseks**
 >
-> Valda kohaliku AI kasutuselevõttu Microsoft Foundry Local abil, alates esimesest vestlusest kuni mitme agendi orkestreerimiseni 6 järjestikuses sessioonis.
+> Õpi Microsoft Foundry Locali abil kohalikku tehisintellekti juurutama – esimesest vestluse lõpetamisest kuni mitme agendi orkestreerimiseni kuue järk-järgulise sessiooni jooksul.
 
 ---
 
 ## 🎯 Sissejuhatus
 
-Tere tulemast **EdgeAI algajatele töötuppa** - praktiline juhend intelligentsete rakenduste loomiseks, mis töötavad täielikult kohalikul riistvaral. See töötuba muudab teoreetilised Edge AI kontseptsioonid praktilisteks oskusteks, kasutades Microsoft Foundry Locali ja väikeseid keelemudeleid (SLM).
+Tere tulemast **EdgeAI algajatele töötuppa** – praktiline juhend intelligentsete rakenduste loomiseks, mis töötavad täielikult kohalikul riistvaral. See töötuba muudab teoreetilised Edge AI kontseptsioonid päriselus rakendatavateks oskusteks järk-järgult keerukamate harjutuste kaudu, kasutades Microsoft Foundry Locali ja väikeseid keelemudeleid (SLM-id).
 
 ### Miks see töötuba?
 
 **Edge AI revolutsioon on käes**
 
-Organisatsioonid üle maailma liiguvad pilvepõhisest AI-st serva arvutamisele kolme olulise põhjuse tõttu:
+Organisatsioonid üle maailma liiguvad pilvest sõltuvalt tehisintellektilt servandmetöötlusele kolmel olulisel põhjusel:
 
-1. **Privaatsus ja vastavus** - Töötle tundlikke andmeid kohapeal ilma pilve edastamata (HIPAA, GDPR, finantsregulatsioonid)
-2. **Jõudlus** - Väldi võrgu latentsust (50-500ms kohalik vs 500-2000ms pilve ringreis)
-3. **Kulude kontroll** - Eemalda API kulud ja skaleeri ilma pilvekuludeta
+1. **Privaatsus ja nõuetele vastavus** – töötle tundlikke andmeid kohapeal, neid pilve edastamata (HIPAA, GDPR, finantsvaldkonna eeskirjad)
+2. **Jõudlus** – kõrvalda võrguviivitus (50–500 ms kohapeal vs. 500–2000 ms edasi-tagasi pilvega)
+3. **Kulude kontroll** – kaota tokenipõhised API kulud ja skaleeri pilvekuludeta
 
-**Kuid Edge AI on erinev**
+**Kuid Edge AI on teistsugune**
 
-AI käitamine kohapeal nõuab uusi oskusi:
-- Mudeli valik ja optimeerimine ressursipiirangute jaoks
-- Kohalike teenuste haldamine ja riistvara kiirendus
-- Väiksemate mudelite jaoks tõhusate käskude kujundamine
-- Tootmise juurutamise mustrid servaseadmetele
+Tehisintellekti kohapeal käitamine nõuab uusi oskusi:
+- Mudelite valimine ja optimeerimine piiratud ressursside jaoks
+- Kohalike teenuste haldamine ja riistvaraline kiirendus
+- Väiksemate mudelite viipade koostamine
+- Servaseadmete tootmiskeskkonda juurutamise mustrid
 
 **See töötuba annab need oskused**
 
-6 keskendunud sessioonis (~3 tundi kokku) liigud "Hello World"-ist tootmisvalmis mitme agendi süsteemide juurutamiseni - kõik töötavad kohapeal sinu masinas.
+Kuue keskendunud sessiooni jooksul liigud lihtsast kohalikust vestlusrakendusest mudelite võrdlemise, otsingu ja mitme agendi mustriteni. Vali valikulised harjutused vastavalt oma seadistusele ja kasutada olevale ajale.
 
 ---
 
 ## 📚 Õpieesmärgid
 
-Töötuba läbides suudad:
+Töötoa läbimisel oskad:
 
-### Põhioskused
-1. **Kohalike AI teenuste juurutamine ja haldamine**
-   - Paigalda ja konfigureeri Microsoft Foundry Local
-   - Vali sobivad mudelid serva juurutamiseks
-   - Halda mudeli elutsüklit (allalaadimine, laadimine, vahemälu)
-   - Jälgi ressursikasutust ja optimeeri jõudlust
+### Põhipädevused
+1. **Kohalike tehisintellektiteenuste juurutamine ja haldamine**
+   - Microsoft Foundry Locali installida ja konfigureerida
+   - Servas juurutamiseks sobivaid mudeleid valida
+   - Hallata mudeli elutsüklit (allalaadimine, laadimine, vahemällu salvestamine)
+   - Jälgida ressursikasutust ja optimeerida jõudlust
 
-2. **AI-põhiste rakenduste loomine**
-   - Rakenda OpenAI-ga ühilduvaid vestluste lõpetamisi kohapeal
-   - Kujunda tõhusaid käsklusi väikeste keelemudelite jaoks
-   - Töötle voogesituse vastuseid parema kasutajakogemuse jaoks
-   - Integreeri kohalikud mudelid olemasolevatesse rakendustesse
+2. **Tehisintellektil põhinevate rakenduste loomine**
+   - Rakendada kohapeal OpenAI-ga ühilduvaid vestluse lõpetamisi
+   - Koostada tõhusaid viipasid väikestele keelemudelitele
+   - Kasutuskogemuse parandamiseks käsitleda voogvastuseid
+   - Integreerida kohalikke mudeleid olemasolevatesse rakendustesse
 
-3. **RAG (Retrieval Augmented Generation) süsteemide loomine**
-   - Loo semantiline otsing sisestustega
-   - Siduda LLM vastused valdkonnaspetsiifiliste teadmistega
-   - Hinda RAG kvaliteeti tööstusharu standardsete mõõdikute abil
-   - Skaleeri prototüübist tootmiseni
+3. **RAG-i (otsingupõhise täiendatud genereerimise) süsteemide loomine**
+   - Luua semantilist otsingut manustuste abil
+   - Siduda LLM-i vastused valdkonnapõhiste teadmistega
+   - Hinnata RAG-i kvaliteeti valdkonna standardmõõdikutega
+   - Skaleerida prototüübist tootmiskeskkonnani
 
 4. **Mudeli jõudluse optimeerimine**
-   - Võrdle mitut mudelit oma kasutusjuhtumi jaoks
-   - Mõõda latentsust, läbilaskevõimet ja esimese tokeni aega
-   - Vali optimaalsed mudelid kiiruse/kvaliteedi kompromisside alusel
-   - Võrdle SLM vs LLM kompromisse reaalsetes stsenaariumides
+   - Võrrelda oma kasutusjuhuks mitut mudelit
+   - Mõõta latentsust, läbilaskevõimet ja esimese tokeni aega
+   - Valida kiiruse põhjal optimaalsed mudelid/kvaliteedi kompromissid
+   - Võrrelda SLM-ide ja LLM-ide kompromisse tegelikes olukordades
 
 5. **Mitme agendi süsteemide orkestreerimine**
-   - Kujunda spetsialiseeritud agendid erinevateks ülesanneteks
-   - Rakenda agendi mälu ja konteksti haldamist
-   - Koordineeri agente keerulistes töövoogudes
-   - Suuna päringuid intelligentselt mitme mudeli vahel
+   - Kavandada eri ülesannete jaoks spetsialiseeritud agente
+   - Rakendada agentide mälu ja konteksti haldamist
+   - Koordineerida agente keerukates töövoogudes
+   - Suunata päringuid arukalt mitme mudeli vahel
 
 6. **Tootmisvalmis lahenduste juurutamine**
-   - Rakenda veakäsitlust ja uuesti proovimise loogikat
-   - Jälgi tokenite kasutust ja süsteemi ressursse
-   - Loo skaleeritavaid arhitektuure mudel-tööriistade mustritega
-   - Planeeri migratsiooniteed servast hübriidile (serv + pilv)
+   - Rakendada veakäsitlust ja korduskatsete loogikat
+   - Jälgida tokenite kasutust ja süsteemiressursse
+   - Luua skaleeritavaid arhitektuure mustriga mudel-tööriistana
+   - Planeerida servast hübriidlahenduseni migreerimist (serv + pilv)
 
 ---
 
@@ -83,84 +83,84 @@ Töötuba läbides suudad:
 
 Töötoa lõpuks oled loonud:
 
-| Sessioon | Tulemus | Näidatud oskused |
-|----------|---------|------------------|
-| **1** | Vestlusrakendus voogesitusega | Teenuse seadistamine, põhilised lõpetamised, voogesituse UX |
-| **2** | RAG süsteem hindamisega | Sisestused, semantiline otsing, kvaliteedimõõdikud |
+| Sessioon | Tulemus | Näidatavad oskused |
+|---------|-------------|---------------------|
+| **1** | Vestlusrakendus voogvastustega | Teenuse seadistamine, lihtsad lõpetamised, voogedastuse kasutuskogemus |
+| **2** | RAG-süsteem koos hindamisega | Manustused, semantiline otsing, kvaliteedimõõdikud |
 | **3** | Mitme mudeli võrdluskomplekt | Jõudluse mõõtmine, mudelite võrdlemine |
-| **4** | SLM vs LLM võrdleja | Kompromisside analüüs, optimeerimisstrateegiad |
-| **5** | Mitme agendi orkestreerija | Agendi kujundus, mälu haldamine, koordineerimine |
-| **6** | Intelligente suunamissüsteem | Kavatsuste tuvastamine, mudeli valik, skaleeritavus |
+| **4** | SLM-i ja LLM-i võrdleja | Kompromisside analüüs, optimeerimisstrateegiad |
+| **5** | Mitme agendi orkestreerija | Agentide kavandamine, mälu haldamine, koordineerimine |
+| **6** | Arukas suunamissüsteem | Kavatsuse tuvastamine, mudeli valimine, skaleeritavus |
 
-### Kompetentsuse maatriks
+### Pädevuste maatriks
 
-| Oskuste tase | Sessioonid 1-2 | Sessioonid 3-4 | Sessioonid 5-6 |
-|--------------|---------------|---------------|---------------|
-| **Algaja** | ✅ Seadistamine ja põhitõed | ⚠️ Väljakutseid pakkuv | ❌ Liiga keeruline |
-| **Kesktase** | ✅ Kiire ülevaade | ✅ Põhiõpe | ⚠️ Venitus eesmärgid |
-| **Edasijõudnud** | ✅ Lihtne läbida | ✅ Täiendamine | ✅ Tootmismustrid |
+| Oskuste tase | Sessioonid 1–2 | Sessioonid 3–4 | Sessioonid 5–6 |
+|-------------|-------------|-------------|-------------|
+| **Algaja** | ✅ Seadistamine ja alused | ⚠️ Keeruline | ❌ Liiga edasijõudnutele |
+| **Kesktase** | ✅ Kiire kordamine | ✅ Põhiõpe | ⚠️ Lisaväljakutsed |
+| **Edasijõudnu** | ✅ Läbid hõlpsalt | ✅ Viimistlemine | ✅ Tootmiskeskkonna mustrid |
 
-### Karjäärivalmis oskused
+### Karjääriks vajalikud oskused
 
 **Pärast seda töötuba oled valmis:**
 
-✅ **Looma privaatsus-esimesi rakendusi**
-- Tervishoiurakendused, mis töötlevad PHI/PII kohapeal
-- Finantsteenused vastavusnõuetega
-- Valitsussüsteemid andmesuveräänsuse vajadustega
+✅ **Looge privaatsust esikohale seadvaid rakendusi**
+- tervishoiurakendused, mis töötlevad kaitstud terviseandmeid/isikut tuvastavad andmed kohapeal
+- Nõuetele vastavad finantsteenused
+- Andmesuveräänsuse nõuetega valitsussüsteemid
 
-✅ **Optimeerima servakeskkondi**
-- IoT seadmed piiratud ressurssidega
-- Offline-esimesed mobiilirakendused
-- Madala latentsusega reaalajas süsteemid
+✅ **Optimeerige servakeskkondade jaoks**
+- Piiratud ressurssidega IoT-seadmed
+- Võrguühenduseta töötavad mobiilirakendused
+- Väikese latentsusega reaalajasüsteemid
 
-✅ **Kujundama intelligentseid arhitektuure**
-- Mitme agendi süsteemid keeruliste töövoogude jaoks
-- Hübriid serv-pilv juurutused
-- Kuluefektiivne AI infrastruktuur
+✅ **Kavandage intelligentseid arhitektuure**
+- Mitme agendiga süsteemid keerukate töövoogude jaoks
+- Hübriidsed serva- ja pilvejuurutused
+- Kulude järgi optimeeritud tehisintellekti taristu
 
-✅ **Juhtima Edge AI algatusi**
-- Hinda Edge AI teostatavust projektide jaoks
-- Vali sobivad mudelid ja raamistikud
-- Kujunda skaleeritavaid kohalikke AI lahendusi
+✅ **Juhtige Edge AI algatusi**
+- Hinnake Edge AI sobivust projektidele
+- Valige sobivad mudelid ja raamistikud
+- Kavandage skaleeritavaid kohalikke tehisintellektilahendusi
 
 ---
 
-## 🗺️ Töötoa struktuur
+## 🗺️ Töötoa ülesehitus
 
 ### Sessioonide ülevaade (6 sessiooni × 30 minutit = 3 tundi)
 
 | Sessioon | Teema | Fookus | Kestus |
-|----------|-------|-------|--------|
-| **1** | Foundry Localiga alustamine | Paigaldamine, valideerimine, esimesed lõpetamised | 30 min |
-| **2** | AI lahenduste loomine RAG-iga | Käskude kujundamine, sisestused, hindamine | 30 min |
-| **3** | Avatud lähtekoodiga mudelid | Mudelite avastamine, võrdlemine, valik | 30 min |
-| **4** | Tipptasemel mudelid | SLM vs LLM, optimeerimine, raamistikud | 30 min |
-| **5** | AI-põhised agendid | Agendi kujundus, orkestreerimine, mälu | 30 min |
-| **6** | Mudelid tööriistadena | Suunamine, ahelad, skaleerimisstrateegiad | 30 min |
+|---------|-------|-------|----------|
+| **1** | Foundry Localiga alustamine | Installimine, valideerimine, esimesed lõpetamised | 30 min |
+| **2** | Tehisintellektilahenduste loomine RAG-iga | Viipade koostamine, manustused, hindamine | 30 min |
+| **3** | Avatud lähtekoodiga mudelid | Mudelite avastamine, võrdlemine, valimine | 30 min |
+| **4** | Tipptasemel mudelid | SLM vs. LLM, optimeerimine, raamistikud | 30 min |
+| **5** | Tehisintellektil põhinevad agendid | Agentide kavandamine, orkestreerimine, mälu | 30 min |
+| **6** | Mudelid tööriistadena | Suunamine, aheldamine, skaleerimisstrateegiad | 30 min |
 
 ---
 
-## 🚀 Kiire algus
+## 🚀 Kiirkäivitus
 
 ### Eeltingimused
 
 **Süsteeminõuded:**
-- **OS**: Windows 10/11, macOS 11+ või Linux (Ubuntu 20.04+)
-- **RAM**: Minimaalselt 8GB, soovitatavalt 16GB+
-- **Salvestusruum**: 10GB+ vaba ruumi mudelite jaoks
+- **Operatsioonisüsteem**: Windows 10/11, macOS 11+ või Linux (Ubuntu 20.04+)
+- **RAM**: Vähemalt 8 GB, soovitatavalt 16 GB või rohkem
+- **Salvestusruum**: Mudelite jaoks vähemalt 10 GB vaba ruumi
 - **CPU**: Kaasaegne protsessor AVX2 toega
-- **GPU** (valikuline): CUDA-ühilduv või Qualcomm NPU kiirenduseks
+- **GPU** (valikuline): CUDA-ga ühilduv või kiirenduseks mõeldud Qualcommi NPU
 
 **Tarkvaranõuded:**
-- **Python 3.8+** ([Laadi alla](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Paigaldusjuhend](../../../Workshop))
-- **Git** ([Laadi alla](https://git-scm.com/downloads))
-- **Visual Studio Code** (soovitatav) ([Laadi alla](https://code.visualstudio.com/))
+- **Python 3.11+** ([Allalaadimine](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Paigaldusjuhend](#1-install-foundry-local))
+- **Git** ([Allalaadimine](https://git-scm.com/downloads))
+- **Visual Studio Code** (soovitatav) ([Allalaadimine](https://code.visualstudio.com/))
 
-### Seadistamine 3 sammuga
+### Seadistamine kolme sammuga
 
-#### 1. Paigalda Foundry Local
+#### 1. Foundry Locali installimine
 
 **Windows:**
 ```powershell
@@ -176,29 +176,29 @@ brew install foundrylocal
 **Paigalduse kontrollimine:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Veendu, et Azure AI Foundry Local töötab fikseeritud portiga**
+**Käivita selle näite jaoks Foundry Local kindlal pordil**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**Kontrolli toimimist:**
+**Kontrolli, kas see töötab:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**Saadaval olevate mudelite leidmine**
-Et näha, millised mudelid on saadaval sinu Foundry Local instantsis, saad päringu teha mudelite lõpp-punkti:
+**Saadaolevate mudelite leidmine**
+Et näha, millised mudelid on sinu Foundry Locali eksemplaris saadaval, saad pärida mudelite lõpp-punkti:
 
 ```bash
 # cmd/bash/powershell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Klooni repositoorium ja paigalda sõltuvused
+#### 2. Repositooriumi kloonimine ja sõltuvuste installimine
 
 ```bash
 # Clone repository
@@ -235,106 +235,106 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Käivita oma esimene näidis
+#### 3. Esimese näite käivitamine
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Õnnestus!** Sa peaksid nägema voogesituse vastust Edge AI kohta.
+**✅ Edu!** Ekraanil peaks ilmuma voogvastus Edge AI kohta.
 
 ---
 
-## 📦 Töötoa ressursid
+## 📦 Töötoa materjalid
 
-### Python näidised
+### Pythoni näited
 
-Järjestikused praktilised näited, mis demonstreerivad iga kontseptsiooni:
+Järk-järgulised praktilised näited iga kontseptsiooni tutvustamiseks:
 
-| Sessioon | Näidis | Kirjeldus | Käitusaeg |
-|----------|--------|-----------|-----------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Põhiline ja voogesituse vestlus | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG sisestustega | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG kvaliteedi hindamine | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Mitme mudeli võrdlemine | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs LLM võrdlus | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Mitme agendi süsteem | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Kavatsuste põhine suunamine | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Mitmeastmeline torustik | ~60s |
+| Sessioon | Näide | Kirjeldus | Käivitusaeg |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Lihtne vestlus ja voogedastus | ~30 s |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG manustustega | ~45 s |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG-i kvaliteedi hindamine | ~60 s |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Mitme mudeli võrdlus | ~2–3 min |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM-i ja LLM-i võrdlus | ~45 s |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Mitme agendiga süsteem | ~60 s |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Kavatsuspõhine suunamine | ~45 s |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Mitmeastmeline konveier | ~60 s |
 
-### Jupyter Notebookid
+### Jupyteri märkmikud
 
-Interaktiivne uurimine koos selgituste ja visualisatsioonidega:
+Interaktiivne uurimine selgituste ja visualiseeringutega:
 
-| Sessioon | Notebook | Kirjeldus | Raskusaste |
-|----------|----------|-----------|------------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Vestluse põhitõed ja voogesitus | ⭐ Algaja |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG süsteemi loomine | ⭐⭐ Kesktase |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG kvaliteedi hindamine | ⭐⭐ Kesktase |
+| Sessioon | Märkmik | Kirjeldus | Raskusaste |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Vestluse alused ja voogedastus | ⭐ Algaja |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG-süsteemi loomine | ⭐⭐ Kesktase |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG-i kvaliteedi hindamine | ⭐⭐ Kesktase |
 | 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Mudelite võrdlemine | ⭐⭐ Kesktase |
 | 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Mudelite võrdlus | ⭐⭐ Kesktase |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agendi orkestreerimine | ⭐⭐⭐ Edasijõudnud |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Kavatsuste suunamine | ⭐⭐⭐ Edasijõudnud |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Torustiku orkestreerimine | ⭐⭐⭐ Edasijõudnud |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agentide orkestreerimine | ⭐⭐⭐ Edasijõudnu |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Kavatsuspõhine suunamine | ⭐⭐⭐ Edasijõudnu |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Konveieri orkestreerimine | ⭐⭐⭐ Edasijõudnu |
 
 ### Dokumentatsioon
 
 Põhjalikud juhendid ja viited:
 
-| Dokument | Kirjeldus | Kasuta millal |
-|----------|-----------|---------------|
-| [QUICK_START.md](./QUICK_START.md) | Kiire seadistamise juhend | Alustades nullist |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Käskude ja API kiirviide | Vajad kiireid vastuseid |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK mustrid ja näited | Koodi kirjutamine |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Keskkonnamuutujate juhend | Näidiste konfigureerimine |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Levinud probleemid ja lahendused | Tõrkeotsing |
+| Dokument | Kirjeldus | Kasutusaeg |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Kiirjuhend seadistamiseks | Kui alustad nullist |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Käskude ja API spikker | Kui vajad kiiret vastust |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK mustrid ja näited | Koodi kirjutamisel |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Keskkonnamuutujate juhend | Näidete konfigureerimisel |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Levinud probleemid ja lahendused | Probleemide silumisel |
 
 ---
 
-## 🎓 Õppeprogrammi soovitused
+## 🎓 Soovitused õpperaja valimiseks
 
-### Algajatele (3-4 tundi)
-1. ✅ Sessioon 1: Alustamine (keskendu seadistamisele ja põhilisele vestlusele)
-2. ✅ Sessioon 2: RAG põhitõed (jäta hindamine esialgu vahele)
-3. ✅ Sessioon 3: Lihtne võrdlemine (ainult 2 mudelit)
-4. ⏭️ Jäta sessioonid 4-6 esialgu vahele
-5. 🔄 Naase sessioonide 4-6 juurde pärast esimese rakenduse loomist
+### Algajatele (3–4 tundi)
+1. ✅ Sessioon 1: alustamine (keskendu seadistamisele ja lihtsale vestlusele)
+2. ✅ Sessioon 2: RAG-i alused (jäta hindamine esialgu vahele)
+3. ✅ Sessioon 3: lihtne võrdlemine (ainult 2 mudelit)
+4. ⏭️ Jäta sessioonid 4–6 praegu vahele
+5. 🔄 Naase sessioonide 4–6 juurde pärast esimese rakenduse loomist
 
-### Kesktasemel arendajatele (3 tundi)
-1. ⚡ Sessioon 1: Kiire seadistuse valideerimine
-2. ✅ Sessioon 2: Täielik RAG torustik koos hindamisega
-3. ✅ Sessioon 3: Täielik võrdluskomplekt
-4. ✅ Sessioon 4: Mudeli optimeerimine
-5. ✅ Sessioonid 5-6: Keskendu arhitektuurimustritele
+### Kesktaseme arendajatele (3 tundi)
+1. ⚡ Sessioon 1: kiire seadistuse kontroll
+2. ✅ Sessioon 2: täielik RAG-konveier koos hindamisega
+3. ✅ Sessioon 3: täielik võrdluskomplekt
+4. ✅ Sessioon 4: mudelite optimeerimine
+5. ✅ Sessioonid 5–6: keskendu arhitektuurimustritele
 
-### Edasijõudnud praktikutele (2-3 tundi)
-1. ⚡ Sessioonid 1-3: Kiire ülevaade ja valideerimine
-2. ✅ Sessioon 4: Optimeerimise süvauuring
-3. ✅ Sessioon 5: Mitme agendi arhitektuur
-4. ✅ Sessioon 6: Tootmismustrid ja skaleerimine
-5. 🚀 Laienda: Loo kohandatud suunamisloogika ja hübriidjuurutused
+### Edasijõudnud praktikutele (2–3 tundi)
+1. ⚡ Sessioonid 1–3: kiire kordamine ja kontrollimine
+2. ✅ Sessioon 4: optimeerimise süvavaatlus
+3. ✅ Sessioon 5: mitme agendiga arhitektuur
+4. ✅ Sessioon 6: tootmiskeskkonna mustrid ja skaleerimine
+5. 🚀 Laienda: loo kohandatud suunamisloogika ja hübriidjuurutused
 
 ---
 
-## Töötoa sessioonipakett (Keskendunud 30-minutilised laborid)
+## Töötoa sessioonide komplekt (Keskendunud 30-minutilised laborid)
 
-Kui järgite tihendatud 6-sessioonilist töötoa formaati, kasutage neid spetsiaalseid juhendeid (igaüks vastab ja täiendab laiemat mooduli dokumentatsiooni ülal):
+Kui järgid kuue sessiooniga lühendatud töötoa vormi, kasuta neid spetsiaalseid juhendeid (igaüks neist vastab ühele ülaltoodud laiemate moodulite dokumendile ja täiendab seda):
 
 | Töötoa sessioon | Juhend | Põhifookus |
-|-----------------|--------|------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Paigaldamine, valideerimine, phi & GPT-OSS-20B käitamine, kiirendus |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Käskude kujundamine, RAG mustrid, CSV ja dokumentide sidumine, migratsioon |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face integratsioon, võrdlemine, mudeli valik |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, Chainlit RAG, ONNX kiirendus |
-| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Agendi rollid, mälu, tööriistad, orkestreerimine |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Marsruutimine, ahelate loomine, skaleerimine Azure'i suunas |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Installimine, valideerimine, phi ja GPT-OSS-20B käivitamine, kiirendus |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Viipade koostamine, RAG-i mustrid, CSV ja dokumentidega maandamine, migreerimine |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face'i integratsioon, võrdlemine, mudelite valimine |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs. LLM, WebGPU, Chainlit RAG, ONNX-kiirendus |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Agentide rollid, mälu, tööriistad, orkestreerimine |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Suunamine, aheldamine, Azure'i skaleerimise teekond |
 
-Iga sessioonifail sisaldab: kokkuvõtet, õpieesmärke, 30-minutilist demo voogu, algprojekt, valideerimise kontrollnimekirja, tõrkeotsingut ja viiteid ametlikule Foundry Local Python SDK-le.
+Iga seansifail sisaldab kokkuvõtet, õpieesmärke, 30-minutilise demo töövoogu, alustajaprojekti, valideerimise kontroll-loendit, tõrkeotsingut ja viiteid ametlikule Foundry Local Python SDK-le.
 
 ### Näidisskriptid
 
@@ -356,158 +356,161 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Kui Foundry Local teenus töötab teisel (Windows) masinal või virtuaalmasinal macOS-i peal, eksportige lõpp-punkt:
+Kui käitate Foundry Locali teenust muus (Windowsi) arvutis või virtuaalmasinas kui macOS-is, eksportige lõpp-punkt:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Sessioon | Skript(id) | Kirjeldus |
-|----------|------------|-----------|
+| Seanss | Skript(id) | Kirjeldus |
+|---------|-----------|-------------|
 | 1 | `samples/session01/chat_bootstrap.py` | Teenuse käivitamine ja voogedastusega vestlus |
-| 2 | `samples/session02/rag_pipeline.py` | Minimaalne RAG (mälu sisemised vektorid) |
-|   | `samples/session02/rag_eval_ragas.py` | RAG hindamine ragas mõõdikutega |
-| 3 | `samples/session03/benchmark_oss_models.py` | Mitme mudeli latentsuse ja läbilaskevõime testimine |
-| 4 | `samples/session04/model_compare.py` | SLM vs LLM võrdlus (latentsus ja näidisväljund) |
-| 5 | `samples/session05/agents_orchestrator.py` | Kahe agendi uurimis- ja toimetamisprotsess |
-| 6 | `samples/session06/models_router.py` | Kavatsusel põhinev marsruutimise demo |
-|   | `samples/session06/models_pipeline.py` | Mitmeastmeline plaani/teostamise/parandamise ahel |
+| 2 | `samples/session02/rag_pipeline.py` | Minimaalne RAG (mälus olevad embeddingud) |
+|   | `samples/session02/rag_eval_ragas.py` | RAG-i hindamine ragas-mõõdikutega |
+| 3 | `samples/session03/benchmark_oss_models.py` | Mitme mudeli latentsuse ja läbilaskevõime võrdlus |
+| 4 | `samples/session04/model_compare.py` | SLM-i ja LLM-i võrdlus (latentsus ja näidisväljund) |
+| 5 | `samples/session05/agents_orchestrator.py` | Kahe agendi uurimisest toimetamiseni ulatuv töövoog |
+| 6 | `samples/session06/models_router.py` | Kavatsuspõhise marsruutimise demo |
+|   | `samples/session06/models_pipeline.py` | Mitmeastmeline plaan/käivitamine/täiustamise ahel |
 
-### Keskkonnamuutujad (ühised näidistele)
+### Keskkonnamuutujad (Kõigi näidete jaoks ühised)
 
 | Muutuja | Eesmärk | Näide |
-|---------|---------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Vaikimisi ühe mudeli alias lihtsate näidiste jaoks | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Selge SLM vs suurem mudel võrdluseks | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Komadega eraldatud aliaste loend testimiseks | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Testi korduste arv mudeli kohta | `3` |
-| `BENCH_PROMPT` | Testimisel kasutatav küsimus | `Selgita lühidalt, mis on retrieval augmented generation.` |
-| `EMBED_MODEL` | Sentence-transformers vektorite mudel | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Testküsimuse ülekirjutamine RAG torujuhtme jaoks | `Miks kasutada RAG-i kohaliku inferentsiga?` |
-| `AGENT_QUESTION` | Agendi torujuhtme küsimuse ülekirjutamine | `Selgita, miks edge AI on oluline vastavuse jaoks.` |
-| `AGENT_MODEL_PRIMARY` | Mudeli alias uurimisagendi jaoks | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Mudeli alias toimetaja agendi jaoks (võib erineda) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Kui `1`, prindib iga lõpetamise kohta tokenite kasutuse | `1` |
-| `RETRY_ON_FAIL` | Kui `1`, proovib uuesti ajutiste vestlusvigade korral | `1` |
-| `RETRY_BACKOFF` | Sekundid, mida oodata enne uuesti proovimist | `1.0` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Vaikimisi ühe mudeli alias lihtsate näidete jaoks | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Selgesõnaline SLM võrreldes suurema mudeliga | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Komadega eraldatud aliaste loend võrdlustestimiseks | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Võrdluskorduste arv mudeli kohta | `3` |
+| `BENCH_PROMPT` | Võrdluses kasutatav prompt | `Explain retrieval augmented generation briefly.` |
+| `EMBED_MODEL` | Sentence-transformers-i embeddingumudel | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | RAG-toru päringu ülekirjutamine | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Agentide töövoo päringu ülekirjutamine | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Uurimisagendi mudeli alias | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Toimetajaagendi mudeli alias (võivad erineda) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Kui `1`, prindib iga vastuse kohta tokenikasutuse | `1` |
+| `RETRY_ON_FAIL` | Kui `1`, proovib ajutiste vestlusvigade korral ühe korra uuesti | `1` |
+| `RETRY_BACKOFF` | Sekundite arv enne uuesti proovimist | `1.0` |
 
-Kui muutujat ei ole määratud, kasutavad skriptid mõistlikke vaikeseadeid. Ühe mudeli demode jaoks vajate tavaliselt ainult `FOUNDRY_LOCAL_ALIAS`.
+Kui muutujat pole määratud, kasutavad skriptid mõistlikke vaikeväärtusi. Ühe mudeliga demode puhul on tavaliselt vaja ainult `FOUNDRY_LOCAL_ALIAS`.
 
 ### Abimoodul
 
-Kõik näidised jagavad nüüd abifaili `samples/workshop_utils.py`, mis pakub:
+Kõik näited kasutavad nüüd ühist abifunktsiooni `samples/workshop_utils.py` mis pakub:
 
-* Vahemällu salvestatud `FoundryLocalManager` + OpenAI kliendi loomist
-* `chat_once()` abifunktsiooni koos valikulise uuesti proovimise ja kasutuse printimisega
-* Lihtsat tokenite kasutuse aruandlust (lubage `SHOW_USAGE=1` abil)
+* Vahemällu salvestatud `FoundryLocalManager` + OpenAI kliendi loomine
+* `chat_once()` abifunktsioon koos valikulise uuesti proovimise ja kasutuse kuvamisega
+* Lihtne tokenikasutuse aruandlus (lülitage sisse `SHOW_USAGE=1`)
 
-See vähendab dubleerimist ja toob esile parimad tavad tõhusaks kohaliku mudeli orkestreerimiseks.
+See vähendab dubleerimist ja toob esile kohalike mudelite tõhusa orkestreerimise parimad tavad.
 
-## Valikulised täiustused (rist-sessioonid)
+## Valikulised täiustused (Seansside lõikes)
 
-| Teema | Täiustus | Sessioonid | Keskkond / Lüliti |
-|-------|----------|------------|-------------------|
-| Determinism | Fikseeritud temperatuur + stabiilsed küsimuste komplektid | 1–6 | Määrake `temperature=0`, `top_p=1` |
-| Tokenite kasutuse nähtavus | Järjepidev kulude/tõhususe õpetamine | 1–6 | `SHOW_USAGE=1` |
-| Esimese tokeni voog | Tajutud latentsuse mõõdik | 1,3,4,6 | `BENCH_STREAM=1` (testimine) |
-| Uuesti proovimise vastupidavus | Käsitleb ajutisi külmkäivitusi | Kõik | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Mitme mudeli agendid | Heterogeenne rollide spetsialiseerumine | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Kohanduv marsruutimine | Kavatsus + kulude heuristika | 6 | Laiendage marsruuterit eskalatsiooniloogikaga |
-| Vektormälu | Pikaajaline semantiline mälu | 2,5,6 | Integreerige FAISS/Chroma vektorite indeks |
-| Jälje eksport | Auditeerimine ja hindamine | 2,5,6 | Lisage JSON read iga sammu kohta |
-| Kvaliteedi rubriigid | Kvalitatiivne jälgimine | 3–6 | Sekundaarsed hindamisküsimused |
-| Suitsutestid | Kiire töötoa eelvalideerimine | Kõik | `python Workshop/tests/smoke.py` |
+| Teema | Täiustus | Seansid | Keskkonnamuutuja / Lüliti |
+|-------|-------------|----------|--------------|
+| Determinism | Fikseeritud temperatuur ja stabiilsed promptikomplektid | 1–6 | Määra `temperature=0`, `top_p=1` |
+| Tokenikasutuse nähtavus | Järjepidev kulu/tõhususe õpetamine | 1–6 | `SHOW_USAGE=1` |
+| Esimese tokeni voogedastus | Tajutava latentsuse mõõdik | 1,3,4,6 | `BENCH_STREAM=1` (võrdlusuuring) |
+| Uuesti proovimise vastupidavus | Talub ajutist külmkäivitust | Kõik | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Mitme mudeliga agendid | Rollide mitmekesine spetsialiseerumine | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Adaptiivne marsruutimine | Kavatsuse ja kulu heuristikad | 6 | Laienda marsruutijat eskaleerimisloogikaga |
+| Vektormälu | Pikaajaline semantiline meenutamine | 2,5,6 | Integreeri FAISS/Chroma embeddinguindeks |
+| Jälje eksportimine | Auditeerimine ja hindamine | 2,5,6 | Lisa iga etapi kohta JSON-ridu |
+| Kvaliteedikriteeriumid | Kvalitatiivne jälgimine | 3–6 | Teisesed hindamispromptid |
+| Suitsutestid | Kiire töötoa-eelne valideerimine | Kõik | `python Workshop/tests/smoke.py` |
 
-### Deterministlik kiire algus
+### Deterministlik kiirkäivitus
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Oodake stabiilseid tokenite arve korduvate identsete sisendite korral.
+Oodake korduvate identsete sisendite korral stabiilset tokenite arvu.
 
-### RAG hindamine (Sessioon 2)
+### RAG-i hindamine (Seanss 2)
 
-Kasutage `rag_eval_ragas.py`, et arvutada vastuse asjakohasus, usaldusväärsus ja konteksti täpsus väikese sünteetilise andmekogumi põhjal:
+Kasutage `rag_eval_ragas.py` vastuse asjakohasuse, usaldusväärsuse ja konteksti täpsuse arvutamiseks väikesel sünteetilisel andmestikul:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Laiendage, pakkudes suuremat JSONL-i küsimuste, kontekstide ja tõeste vastustega, seejärel teisendage Hugging Face `Dataset`-iks.
+Laiendage, lisades suurema küsimuste, kontekstide ja kuldstandardvastuste JSONL-faili ning teisendades selle seejärel Hugging Face'i `Dataset`.
 
-## CLI käsu täpsuse lisa
+## CLI-käskude täpsuse lisa
 
 Töötuba kasutab teadlikult ainult praegu dokumenteeritud / stabiilseid Foundry Local CLI käske.
 
 ### Viidatud stabiilsed käsud
 
 | Kategooria | Käsk | Eesmärk |
-|------------|------|---------|
-| Põhi | `foundry --version` | Näitab installitud versiooni |
-| Teenus | `foundry service start` | Käivitab kohaliku teenuse (kui mitte automaatselt) |
-| Teenus | `foundry service status` | Näitab teenuse olekut |
-| Mudelid | `foundry model list` | Loetleb kataloogi / saadaval olevad mudelid |
-| Mudelid | `foundry model download <alias>` | Laadib mudeli kaalud vahemällu |
-| Mudelid | `foundry model run <alias>` | Käivitab (laadib) mudeli kohapeal; kombineerige `--prompt` üheks tsükliks |
-| Mudelid | `foundry model unload <alias>` / `foundry model stop <alias>` | Eemaldab mudeli mälust (kui toetatud) |
-| Vahemälu | `foundry cache list` | Loetleb vahemällu salvestatud (laaditud) mudelid |
+|----------|---------|---------|
+| Põhikäsk | `foundry --version` | Kuva installitud versioon |
+| Teenus | `foundry server start` | Käivita kohalik teenus (kui seda ei käivitata automaatselt) |
+| Teenus | `foundry server status` | Kuva teenuse olek |
+| Mudelid | `foundry model list` | Loetle kataloogi / saadaolevad mudelid |
+| Mudelid | `foundry model download <alias>` | Laadi mudeli kaalud vahemällu alla |
+| Mudelid | `foundry run <alias>` | Käivita mudel; CLI laadib selle vajaduse korral alla |
+| Mudelid | `foundry model unload <alias>` | Eemalda mudel mälust |
+| Mudelid | `foundry complete <model> "<prompt>"` | Saada ühekordne prompt |
+| Teenus | `foundry server stop` | Peata Foundry Locali server |
+| Vahemälu | `foundry cache remove <alias>` | Eemalda vahemällu salvestatud mudel |
+| Vahemälu | `foundry cache list` | Loetle vahemällu salvestatud (allalaaditud) mudelid |
 
-### Ühe tsükli küsimuse mustrid
+### Ühekordse prompti muster
 
-Aegunud `model chat` alamkäsu asemel kasutage:
+Aegunud `model chat` alamkäsu asemel kasuta:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-See täidab ühe küsimuse/vastuse tsükli ja väljub.
+See käivitab ühe prompti/ja vastuse tsükli ning väljub seejärel.
 
-### Eemaldatud / välditud mustrid
+### Eemaldatud / Välditavad mustrid
 
 | Aegunud / Dokumenteerimata | Asendus / Juhised |
-|----------------------------|------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Kasutage lihtsat `foundry model list` + hiljutine tegevus / logid |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Kasutage testimisskripti + OS tööriistu (Task Manager / `nvidia-smi`) |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Kasuta lihtsat `foundry model list` |
+| `foundry model list --cached` | Kasuta `foundry cache list` |
+| `foundry model stats <model>` | Kasuta võrdluse Pythoni skripti ja operatsioonisüsteemi tööriistu (Tegumihaldur / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Testimine ja telemeetria
+### Võrdlusuuringud ja telemeetria
 
 - Latentsus, p95, tokenid/sekundis: `samples/session03/benchmark_oss_models.py`
-- Esimese tokeni latentsus (voog): määrake `BENCH_STREAM=1`
-- Ressursikasutus: OS monitorid (Task Manager, Activity Monitor, `nvidia-smi`).
+- Esimese tokeni latentsus (voogedastus): määra `BENCH_STREAM=1`
+- Ressursikasutus: operatsioonisüsteemi jälgimisvahendid (Tegumihaldur, Activity Monitor, `nvidia-smi`).
 
-Kui uued CLI telemeetria käsud stabiliseeruvad, saab neid hõlpsasti lisada sessioonide markdownidesse.
+Kui uued CLI telemeetriakäsud upstreamis stabiliseeruvad, saab need minimaalsete muudatustega lisada seansside Markdown-failidesse.
 
-### Automaatne lint-kaitse
+### Automaatne lint-kontroll
 
-Automaatne linter takistab aegunud CLI mustrite uuesti kasutuselevõttu markdown-failide koodiplokkides:
+Automaatne linter takistab aegunud CLI-mustrite tagasitulekut Markdown-failide piiritletud koodiplokkidesse:
 
 Skript: `Workshop/scripts/lint_markdown_cli.py`
 
-Aegunud mustrid blokeeritakse koodiplokkides.
+Aegunud mustrid on koodiplokkides keelatud.
 
-Soovitatud asendused:
+Soovitatavad asendused:
 | Aegunud | Asendus |
-|---------|---------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Testimisskript + süsteemitööriistad |
+| `model stats` | Võrdlusskript + süsteemitööriistad |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
-Käivitage kohapeal:
+Käivita kohalikult:
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` käivitub iga pushi ja PR-i korral.
+GitHubi toiming: `.github/workflows/markdown-cli-lint.yml` käivitatakse iga push'i ja PR-i korral.
 
 Valikuline pre-commit hook:
 ```bash
@@ -515,41 +518,41 @@ echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Kiire CLI → SDK migratsiooni tabel
+## CLI → SDK kiire üleminekutabel
 
-| Ülesanne | CLI ühe käsu lahendus | SDK (Python) ekvivalent | Märkused |
-|----------|-----------------------|-------------------------|----------|
-| Käivita mudel üks kord (küsimus) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK käivitab teenuse ja vahemälu automaatselt |
-| Laadi (vahemälu) mudel | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # käivitab allalaadimise/laadimise` | Manager valib parima variandi, kui alias viitab mitmele versioonile |
-| Loetle kataloog | `foundry model list` | `# kasutage manageri iga alias jaoks või hoidke teadaolevat loendit` | CLI koondab; SDK praegu iga aliasi instants |
-| Loetle vahemällu salvestatud mudelid | `foundry cache list` | `manager.list_cached_models()` | Pärast manageri initsialiseerimist (mis tahes alias) |
-| Hankige lõpp-punkti URL | (kaudselt) | `manager.endpoint` | Kasutatakse OpenAI-ühilduva kliendi loomiseks |
-| Soojenda mudel | `foundry model run <alias>` ja esimene küsimus | `chat_once(alias, messages=[...])` (abifunktsioon) | Abifunktsioonid käsitlevad esialgset külmlatentsuse soojendust |
-| Mõõda latentsust | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (või uus eksportija skript) | Eelistage skripti järjepidevate mõõdikute jaoks |
-| Peata / eemalda mudel | `foundry model unload <alias>` | (Pole avatud – taaskäivitage teenus / protsess) | Tavaliselt pole töövoo jaoks vajalik |
-| Tokenite kasutuse hankimine | (vaata väljundit) | `resp.usage.total_tokens` | Pakutakse, kui backend tagastab kasutuse objekti |
+| Ülesanne | CLI üherealine käsk | SDK (Python) vaste | Märkused |
+|------|---------------|-------------------------|-------|
+| Käivita mudel üks kord (prompt) | `foundry complete qwen3-0.6b "Hello"` | Initsialiseeri `FoundryLocalManager` koos `Configuration`, kasuta `manager.catalog.get_model("qwen3-0.6b")`, laadi alla/laadi see, kutsu välja `manager.start_web_service()`, seejärel kasuta `manager.urls[0] + "/v1"` | SDK 2.5.0 singleton ja valikuline veebiteenuse muster |
+| Laadi alla (vahemälu) mudel | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Lahenda mudel SDK kataloogist |
+| Loetle kataloogi | `foundry model list` | `# use manager for each alias or maintain known list` | CLI koondab; SDK puhul luuakse praegu iga aliase jaoks eraldi eksemplar |
+| Loetle vahemällu salvestatud mudelid | `foundry cache list` | Kasuta allalaaditud mudelite kontrollimiseks Foundry Local CLI-d | SDK 2.5.0 haldab mudeleid kataloogi kaudu |
+| Hangi lõpp-punkti URL | (kaudne) | `manager.urls[0] + "/v1"` | Vajalik on valikulise veebiteenuse seadistamine |
+| Soojenda mudel | `foundry run <alias>` seejärel esimene prompt | `chat_once(alias, messages=[...])` (utiliit) | Utiliidid soojendavad mudeli algse külmkäivituse latentsuse |
+| Mõõda latentsust | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (või uus eksportimisskript) | Ühtsete mõõdikute saamiseks eelista skripti |
+| Peata / eemalda mudel mälust | `foundry model unload <alias>` | (Pole saadaval – taaskäivita teenuse / protsess) | Töötoa töövoos pole see tavaliselt vajalik |
+| Hangi tokenikasutus | (vaata väljundit) | `resp.usage.total_tokens` | Saadaval, kui taustsüsteem tagastab usage-objekti |
 
-## Testimise markdowni eksport
+## Võrdlustulemuste eksport Markdowni
 
-Kasutage skripti `Workshop/scripts/export_benchmark_markdown.py`, et käivitada värske testimine (sama loogika nagu `samples/session03/benchmark_oss_models.py`) ja luua GitHub-sõbralik markdown-tabel ning toorandmed JSON-is.
+Kasuta skripti `Workshop/scripts/export_benchmark_markdown.py` uue võrdluse käivitamiseks (sama loogika nagu `samples/session03/benchmark_oss_models.py`) ning GitHubisõbraliku Markdown-tabeli ja töötlemata JSON-i väljastamiseks.
 
 ### Näide
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Loodud failid:
 | Fail | Sisu |
-|------|------|
-| `benchmark_report.md` | Markdown-tabel + tõlgendamise vihjed |
-| `benchmark_report.json` | Toormõõdikute massiiv (võrdlemiseks / trendide jälgimiseks) |
+|------|----------|
+| `benchmark_report.md` | Markdown-tabel + tõlgendamisvihjed |
+| `benchmark_report.json` | Töötlemata mõõdikute massiiv (erinevuste võrdlemiseks / trendide jälgimiseks) |
 
-Määrake keskkonnas `BENCH_STREAM=1`, et lisada esimese tokeni latentsus, kui toetatud.
+Määra `BENCH_STREAM=1` keskkonnas, et kaasata esimese tokeni latentsus, kui see on toetatud.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -10,7 +10,7 @@ Dis guide go show you di main things, tools, and best practices wey you need to 
 
 ## Overview
 
-AI Toolkit for Visual Studio Code na one strong extension wey dey make agent development and AI app creation easy. Di toolkit get plenty features wey go help you explore, test, and deploy AI models from different providers like Anthropic, OpenAI, GitHub, Google, and e still support local model execution with ONNX and Ollama.
+AI Toolkit for Visual Studio Code na one powerful extension wey dey make agent development and AI application creation easier. Di toolkit get plenty features for exploring, evaluating, and deploying AI models from providers like Microsoft Foundry Models, Anthropic, OpenAI, and Google, while e still support running local models with ONNX and Ollama.
 
 Wetin make AI Toolkit special na di way e cover di whole AI development process. E no be like di regular AI tools wey dey focus on only one part. AI Toolkit dey give you everything you need for model discovery, testing, agent development, evaluation, and deployment—all inside di VS Code environment wey you sabi.
 
@@ -53,10 +53,10 @@ By di end of dis guide, you go sabi:
 ## Key Features for Edge AI Development
 
 ### 1. Model Catalog and Discovery
-- **Multi-Provider Support**: Find AI models from Anthropic, OpenAI, GitHub, Google, and others
-- **Local Model Integration**: Easy discovery of ONNX and Ollama models for edge deployment
-- **GitHub Models**: Direct access to models wey dey GitHub
-- **Model Comparison**: Compare models side-by-side to choose di best one for edge devices
+- **Support for plenty providers**: Browse and use AI models from Microsoft Foundry Models, Anthropic, OpenAI, Google, and other providers
+- **Join local models**: Make am easy to find ONNX and Ollama models for edge deployment
+- **Microsoft Foundry Models**: Connect to models wey don deploy with Foundry project endpoint and API key or Microsoft Entra authentication
+- **Compare models**: Compare models side by side to find the best balance for edge device limits
 
 ### 2. Interactive Playground
 - **Interactive Testing Environment**: Test model features in one controlled space
@@ -190,11 +190,11 @@ Install di AI Toolkit extension from di Visual Studio Code Marketplace:
 - **Hardware Acceleration Tools**: CUDA, OpenVINO, or platform-specific accelerators
 
 ### Initial Configuration
-1. **Extension Activation**: Open VS Code and confirm AI Toolkit dey for Activity Bar
-2. **Model Provider Setup**: Configure access to GitHub, OpenAI, Anthropic, or other providers
-3. **Local Environment**: Set up Python environment and install packages
-4. **Hardware Acceleration**: Configure GPU/NPU acceleration if available
-5. **MCP Integration**: Set up Model Context Protocol servers if needed
+1. **Wetin go activate Extension**: Open VS Code and check say AI Toolkit dey show for Activity Bar
+2. **Setup for Model Provider**: Set access to Microsoft Foundry Models, OpenAI, Anthropic, or other model providers
+3. **Environment wey dey Local**: Set up Python environment and install packages wey you need
+4. **Hardware Acceleration**: Set up GPU/NPU acceleration if e dey available
+5. **MCP Integration**: Set up Model Context Protocol servers if you need am
 
 ### First-Time Setup Checklist
 - [ ] AI Toolkit extension installed and activated
@@ -208,20 +208,58 @@ Install di AI Toolkit extension from di Visual Studio Code Marketplace:
 
 ### Quick Start Guide
 
-We recommend say you start with models wey GitHub dey host for easy experience:
+Microsoft Foundry Models na di cloud-model way wey dis guide recommend. GitHub Models stop work on July 30, 2026, so im playground, catalog, and inference API no dey available again. Use di Foundry project endpoint and an API key or Microsoft Entra authentication instead.
 
-1. **Installation**: Follow di [installation guide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) to set up AI Toolkit
-2. **Model Discovery**: From di extension tree view, select **CATALOG > Models** to explore models
-3. **GitHub Models**: Start with GitHub-hosted models for better integration
-4. **Playground Testing**: From any model card, select **Try in Playground** to test model features
+1. **Installation**: Follow di [guide for installation](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) make you set up AI Toolkit for your device
+2. **Finding Models**: For extension tree view, select **CATALOG > Models** to explore di models wey dey available
+3. **Link up wit Foundry**: For Chat view, select **Manage Language Models**, choose **Add Models** > **Azure**, and enter di Foundry project endpoint and API key as di migration guide describe am.
+4. **Testing for Playground**: For any model card, select **Try am for Playground** to start testing wetin di model fit do
+
+Foundry project endpoint and OpenAI-compatible resource endpoint na different URLs. Project endpoint get this kind format `https://<resource>.services.ai.azure.com/api/projects/<project>` and dem dey use am with Foundry project SDK. But OpenAI SDK dey connect to `https://<resource>.openai.azure.com/openai/v1/`.
+
+For example, the Foundry project SDK fit use Microsoft Entra authentication:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+For applications wey dey use OpenAI SDK directly, set `model` make e be the deployment name. Set `AZURE_INFERENCE_CREDENTIAL` make e be the Foundry API key, or use Microsoft Entra token provider instead.
+
+**Policy for deployment review:** Dis review need at least eight months of runway from December 12, 2026. Deploy only exact GA Microsoft Foundry model/version/offer/region when official lifecycle evidence show say dem no go deprecate am before August 12, 2027. Check the live [schedule for when dem go retire Microsoft Foundry models](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) and [region availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Retirement date wey dey after the cutoff no prove say deprecation date go come later. If the sources no prove say the required runway dey, leave the deployment as placeholder and no claim say e comply.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Dis one dey maintain the familiar OpenAI SDK workflow: the resource endpoint dey identify the Foundry resource, the environment variable dey provide the key, and `model` dey name the deployment. For migration details, check [Move from GitHub Models go Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Start to use the Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), and [Move go the OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Step-by-Step Edge AI Development
 
 #### Step 1: Model Exploration and Selection
-1. Open AI Toolkit view for VS Code Activity Bar
-2. Browse Model Catalog for edge deployment models
-3. Filter by provider (GitHub, ONNX, Ollama) based on edge needs
-4. Use **Try in Playground** to test model features
+1. Open di AI Toolkit view for VS Code Activity Bar
+2. Browse di Model Catalog to find models wey fit edge deployment
+3. Filter by provider (Microsoft Foundry Models, ONNX, Ollama) wey match wetin you need for edge deployment
+4. Use **Try am for Playground** to test wetin di model fit do sharp-sharp
 
 #### Step 2: Agent Development
 1. Use **Prompt (Agent) Builder** to create edge-optimized AI agents
@@ -260,7 +298,8 @@ Prequisites
 
 - Visual Studio Code
 - AI Toolkit for Visual Studio Code
-- GitHub Fine-grained personal access token (PAT)
+- Endpoint wey belong to Microsoft Foundry project
+- Foundry API key or Microsoft Entra authentication
 - Foundry Local
 
 ## Best Practices for Edge AI Development
@@ -358,10 +397,15 @@ Prequisites
 ## Resources an Next Steps
 
 ### Official Documentation
-- [AI Toolkit Developer Documentation](https://aka.ms/AIToolkit/doc)
-- [Installation an Setup Guide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [VS Code Intelligent Apps Documentation](https://code.visualstudio.com/docs/intelligentapps)
-- [Model Context Protocol (MCP) Documentation](https://modelcontextprotocol.io/)
+- [Dokumenteshon for AI Toolkit Developer](https://aka.ms/AIToolkit/doc)
+- [Guide for Installation and Setup](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Dokumenteshon for VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
+- [Move from GitHub Models go Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models endpoints](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Timetable for retiring Microsoft Foundry model](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Move from Azure AI Inference SDK go OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Start wit Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Model Context Protocol (MCP) Dokumenteshon](https://modelcontextprotocol.io/)
 
 ### Community an Support
 - [AI Toolkit GitHub Repository](https://github.com/microsoft/vscode-ai-toolkit)
@@ -389,7 +433,7 @@ Prequisites
 
 ## Conclusion
 
-AI Toolkit for Visual Studio Code na better platform for modern AI development, e dey make agent development easy an e good well well for Edge AI applications. Wit plenty model catalog wey support providers like Anthropic, OpenAI, GitHub, an Google, plus local execution wit ONNX an Ollama, the toolkit dey flexible for different edge deployment scenarios.
+AI Toolkit for Visual Studio Code na complete platform wey dem build for modern AI development, e dey provide simpler ways to develop agents wey dey especially useful for Edge AI applications. E get model catalog wey support providers like Microsoft Foundry Models, Anthropic, OpenAI, and Google, plus local execution through ONNX and Ollama. This toolkit give the flexibility wey different edge deployment scenarios need.
 
 The toolkit strong because e dey combine everything—from model discovery an testing for Playground to agent development wit Prompt Builder, evaluation features, an MCP tool integration. For Edge AI developers, e mean say dem fit quickly test an prototype AI agents before dem deploy am for edge, an dem fit optimize am for resource-constrained environments.
 
@@ -409,6 +453,6 @@ Wit ongoing development an active community (1.8k+ GitHub stars), AI Toolkit dey
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

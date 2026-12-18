@@ -1,10 +1,10 @@
-# மல்டி-ஏஜென்ட் ஒர்கெஸ்ட்ரேஷன் சிஸ்டம் - Foundry Local
+# பல முகவர் ஒருங்கிணைப்பு அமைப்பு - Foundry Local
 
-Microsoft Foundry Local மூலம் இயக்கப்படும் ஒரு மேம்பட்ட மல்டி-ஏஜென்ட் சிஸ்டம், புத்திசாலியான ஏஜென்ட் ஒருங்கிணைப்பு, சிறப்பு பணிகளை ஒதுக்கல் மற்றும் கூட்டுறவு பிரச்சினை தீர்வு முறைகளை வெளிப்படுத்துகிறது.
+Microsoft Foundry Local மூலம் இயக்கப்படும் மேம்பட்ட பல முகவர் அமைப்பு. இது புத்திசாலித்தனமான முகவர் ஒருங்கிணைப்பு, சிறப்புப் பணிப் பகிர்வு, கூட்டுச் சிக்கல் தீர்வு ஆகியவற்றை எடுத்துக்காட்டுகிறது.
 
-## கண்ணோட்டம்
+## மேலோட்டம்
 
-இந்த மாதிரி Foundry Local-ஐப் பயன்படுத்தி மேம்பட்ட AI ஏஜென்ட் சிஸ்டங்களை உருவாக்குவது எப்படி என்பதை காட்டுகிறது, Microsoft-இன் அதிகாரப்பூர்வ முறைகளை செயல்படுத்துகிறது, செயல்பாட்டு அழைப்பு, ஏஜென்ட் ஒர்கெஸ்ட்ரேஷன் மற்றும் கூட்டுறவு AI வேலைவழிகளை உள்ளடக்கியது.
+Foundry Local-ஐப் பயன்படுத்தி அதிநவீன AI முகவர் அமைப்புகளை உருவாக்குவது எப்படி என்பதை இந்த மாதிரி எடுத்துக்காட்டுகிறது. செயல்பாட்டு அழைப்பு, முகவர் ஒருங்கிணைப்பு, கூட்டுச் AI பணிப்பாய்வுகள் ஆகியவற்றுக்கான Microsoft-இன் அதிகாரப்பூர்வ முறைகள் இதில் செயல்படுத்தப்பட்டுள்ளன.
 
 ## கட்டமைப்பு
 
@@ -33,43 +33,43 @@ Microsoft Foundry Local மூலம் இயக்கப்படும் ஒ
 
 ## முக்கிய அம்சங்கள்
 
-### 🤖 **புத்திசாலியான ஏஜென்ட் ஒருங்கிணைப்பு**
-- மாறும் பணிகளை பகுப்பாய்வு மற்றும் ஏஜென்ட் தேர்வு
-- தானியங்கி பணிச்சுமை பகிர்வு
-- முடிவுகளை தொகுத்தல் மற்றும் ஒருங்கிணைப்பு
-- ஏஜென்ட் இடையேயான தொடர்பு நெறிமுறைகள்
+### 🤖 **புத்திசாலித்தனமான முகவர் ஒருங்கிணைப்பு**
+- பணிகளை மாறும் வகையில் பகுப்பாய்வு செய்து முகவர்களைத் தேர்ந்தெடுத்தல்
+- பணிச்சுமையைத் தானாகப் பகிர்ந்தளித்தல்
+- முடிவுகளைத் திரட்டி ஒருங்கிணைத்தல்
+- முகவர்களுக்கிடையேயான தொடர்பு நெறிமுறைகள்
 
-### 🔧 **சிறப்பு ஏஜென்ட் வகைகள்**
-- **கோடு நிபுணர்**: நிரலாக்கம், பிழை திருத்தம், கோடு மதிப்பீடு
-- **தரவு பகுப்பாய்வாளர்**: தரவு செயலாக்கம், காட்சிப்படுத்தல், உள்ளடக்கங்கள்
+### 🔧 **சிறப்புப் பணிகளுக்கான முகவர் வகைகள்**
+- **குறியீட்டு நிபுணர்**: நிரலாக்கம், பிழைத்திருத்தம், குறியீட்டுப் பரிசீலனை
+- **தரவு ஆய்வாளர்**: தரவு செயலாக்கம், காட்சிப்படுத்தல், நுண்ணறிவுகள்
 - **ஆராய்ச்சி உதவியாளர்**: தகவல் சேகரிப்பு, சுருக்கம்
-- **எழுதும் நிபுணர்**: உள்ளடக்க உருவாக்கம், திருத்தம், ஆவணங்கள்
-- **பிரச்சினை தீர்க்கும் நிபுணர்**: சிக்கலான காரணம், முடிவெடுக்கும் திறன்
+- **எழுத்து நிபுணர்**: உள்ளடக்க உருவாக்கம், திருத்தம், ஆவணப்படுத்தல்
+- **சிக்கல் தீர்ப்பவர்**: சிக்கலான பகுத்தறிவு, முடிவெடுத்தல்
 
 ### ⚡ **மேம்பட்ட செயல்பாட்டு அழைப்பு**
 - Microsoft Foundry Local செயல்பாட்டு அழைப்பு முறைகள்
 - வகை-பாதுகாப்பான கருவி வரையறைகள்
-- தானியங்கி அளவுரு சரிபார்ப்பு
-- பிழை கையாளல் மற்றும் மீட்பு
-- கருவி சங்கிலி மற்றும் அமைப்பு
+- அளவுருக்களைத் தானாகச் சரிபார்த்தல்
+- பிழைகளைக் கையாளுதல் மற்றும் மீட்டெடுத்தல்
+- கருவிகளைத் தொடர் இணைப்பாகவும் கூட்டமைப்பாகவும் பயன்படுத்துதல்
 
-### 🎯 **சிறந்த பணி வழிமாற்று**
-- நோக்கம் வகைப்படுத்தல் மற்றும் பகுப்பாய்வு
-- ஏஜென்ட் திறன் பொருத்தம்
-- சுமை சமநிலை மற்றும் மேம்பாடு
-- மாற்று மற்றும் மீட்பு கையாளல்
+### 🎯 **புத்திசாலித்தனமான பணித் திசைவித்தல்**
+- நோக்க வகைப்படுத்தலும் பகுப்பாய்வும்
+- முகவர் திறன்களுடன் பொருத்துதல்
+- சுமை சமநிலைப்படுத்தலும் மேம்படுத்தலும்
+- மாற்று ஏற்பாடுகள் மற்றும் தேவையற்ற மீளமைப்பைக் கையாளுதல்
 
-## முன் தேவைகள்
+## முன்தேவைகள்
 
-### சிஸ்டம் தேவைகள்
-- **Python**: 3.9+ asyncio ஆதரவு கொண்டது
-- **மெமரி**: பல ஏஜென்ட்களுக்கு 16GB+ பரிந்துரைக்கப்படுகிறது
-- **சேமிப்பு**: பல மாதிரிகளுக்கு 15GB+ 
-- **CPU/GPU**: பல கோர் செயலி, GPU பரிந்துரைக்கப்படுகிறது
+### கணினி தேவைகள்
+- **Python**: asyncio ஆதரவுடன் 3.11–3.13
+- **நினைவகம்**: பல முகவர்களுக்காக 16GB+ பரிந்துரைக்கப்படுகிறது
+- **சேமிப்பிடம்**: பல மாதிரிகளுக்காக 15GB+
+- **CPU/GPU**: பல மையச் செயலி; GPU பரிந்துரைக்கப்படுகிறது
 
 ### சார்புகள்
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Foundry Local அமைப்பு
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## விரைவான தொடக்கம்
+## விரைவு தொடக்கம்
 
-### 1. அடிப்படை மல்டி-ஏஜென்ட் வேலைவழி
+### 1. அடிப்படை பல முகவர் பணிப்பாய்வு
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. தனிப்பயன் ஏஜென்ட் உருவாக்கம்
+### 2. தனிப்பயன் முகவர் உருவாக்கம்
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## திட்ட அமைப்பு
+## திட்டக் கட்டமைப்பு
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## ஏஜென்ட் வகைகள் விரிவான பார்வை
+## முகவர் வகைகள் பற்றிய விரிவான விளக்கம்
 
-### 1. கோடு நிபுணர் ஏஜென்ட்
+### 1. குறியீட்டு நிபுணர் முகவர்
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. ஆராய்ச்சி உதவியாளர் ஏஜென்ட்
+### 2. ஆராய்ச்சி உதவியாளர் முகவர்
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. தரவு பகுப்பாய்வு ஏஜென்ட்
+### 3. தரவுப் பகுப்பாய்வு முகவர்
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## ஒர்கெஸ்ட்ரேஷன் முறைகள்
+## ஒருங்கிணைப்பு முறைகள்
 
-### 1. தொடர் வேலைவழி
+### 1. வரிசைமுறை பணிப்பாய்வு
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. இணைச் செயல்பாடு
+### 2. இணைச் செயலாக்கம்
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. மாறும் ஏஜென்ட் தேர்வு
+### 3. மாறும் முகவர் தேர்வு
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## மேம்பட்ட ஒருங்கிணைப்பு அம்சங்கள்
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. முடிவுகளை ஒருங்கிணைப்பு
+### 2. முடிவுகளை ஒருங்கிணைத்தல்
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. தர உறுதிப்பாடு
+### 3. தர உத்தரவாதம்
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## செயல்திறன் மேம்பாடு
+## செயல்திறன் மேம்படுத்தல்
 
-### 1. மாதிரி சுமை சமநிலை
+### 1. மாதிரி சுமை சமநிலைப்படுத்தல்
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. கேஷிங் மற்றும் மெமரி
+### 2. தேக்ககமும் நினைவகமும்
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. ஒரே நேரத்தில் செயல்பாடு
+### 3. ஒரே நேரச் செயலாக்கம்
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## பயன்பாட்டு உதாரணங்கள்
+## பயன்பாட்டு எடுத்துக்காட்டுகள்
 
-### உதாரணம் 1: மென்பொருள் மேம்பாட்டு வேலைவழி
+### எடுத்துக்காட்டு 1: மென்பொருள் மேம்பாட்டுப் பணிப்பாய்வு
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### உதாரணம் 2: ஆராய்ச்சி மற்றும் பகுப்பாய்வு
+### எடுத்துக்காட்டு 2: ஆராய்ச்சியும் பகுப்பாய்வும்
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### உதாரணம் 3: பிரச்சினை தீர்க்கும் அமர்வு
+### எடுத்துக்காட்டு 3: சிக்கல் தீர்க்கும் அமர்வு
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## கட்டமைப்பு மற்றும் தனிப்பயனாக்கம்
+## உள்ளமைவும் தனிப்பயனாக்கமும்
 
-### ஏஜென்ட் கட்டமைப்பு
+### முகவர் உள்ளமைவு
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### வேலைவழி தனிப்பயனாக்கம்
+### பணிப்பாய்வுத் தனிப்பயனாக்கம்
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## கண்காணிப்பு மற்றும் பகுப்பாய்வு
+## கண்காணிப்பும் பகுப்பாய்வுகளும்
 
 ### செயல்திறன் கண்காணிப்பு
 ```python
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### தர அளவுகள்
+### தர அளவீடுகள்
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -622,50 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## கற்றல் முடிவுகள்
+## கற்றல் விளைவுகள்
 
-இந்த மாதிரியை முடித்த பிறகு, நீங்கள் புரிந்துகொள்வீர்கள்:
+இந்த மாதிரியை நிறைவு செய்த பிறகு, நீங்கள் புரிந்துகொள்வவை:
 
-1. **மல்டி-ஏஜென்ட் சிஸ்டம் கட்டமைப்பு**
-   - ஏஜென்ட் ஒருங்கிணைப்பு முறைகள்
-   - பணி பகிர்வு உத்திகள்
-   - முடிவுகளை ஒருங்கிணைக்கும் தொழில்நுட்பங்கள்
-   - ஏஜென்ட்களுக்கிடையிலான சூழல் மேலாண்மை
+1. **பல முகவர் அமைப்புக் கட்டமைப்பு**
+   - முகவர் ஒருங்கிணைப்பு முறைகள்
+   - பணிப் பகிர்வு உத்திகள்
+   - முடிவுகளை ஒருங்கிணைக்கும் நுட்பங்கள்
+   - முகவர்களுக்கிடையேயான சூழல் மேலாண்மை
 
 2. **Microsoft Foundry Local ஒருங்கிணைப்பு**
-   - செயல்பாட்டு அழைப்பு செயல்படுத்தல்
+   - செயல்பாட்டு அழைப்பு செயலாக்கம்
    - கருவி ஒருங்கிணைப்பு முறைகள்
-   - பல மாதிரி ஒர்கெஸ்ட்ரேஷன்
-   - செயல்திறன் மேம்பாடு
+   - பல மாதிரி ஒருங்கிணைப்பு
+   - செயல்திறன் மேம்படுத்தல்
 
-3. **மேம்பட்ட AI ஒர்கெஸ்ட்ரேஷன்**
-   - வேலைவழி வடிவமைப்பு மற்றும் செயல்பாடு
-   - தர உறுதிப்பாட்டு முறைமைகள்
-   - பிழை கையாளல் மற்றும் மீட்பு
-   - அளவீட்டு கருத்துக்கள்
+3. **மேம்பட்ட AI ஒருங்கிணைப்பு**
+   - பணிப்பாய்வு வடிவமைப்பும் செயலாக்கமும்
+   - தர உத்தரவாத வழிமுறைகள்
+   - பிழைகளைக் கையாளுதல் மற்றும் மீட்டெடுத்தல்
+   - அளவிடுதிறன் கருத்தாய்வுகள்
 
-4. **தயாரிப்பு சிஸ்டம் வடிவமைப்பு**
-   - கண்காணிப்பு மற்றும் பகுப்பாய்வு
-   - கட்டமைப்பு மேலாண்மை
-   - பாதுகாப்பு சிறந்த நடைமுறைகள்
-   - செயல்திறன் சீரமைப்பு
+4. **உற்பத்தி அமைப்பு வடிவமைப்பு**
+   - கண்காணிப்பும் பகுப்பாய்வுகளும்
+   - உள்ளமைவு மேலாண்மை
+   - பாதுகாப்புக்கான சிறந்த நடைமுறைகள்
+   - செயல்திறன் நுணுக்கச் சரிசெய்தல்
 
 ## அடுத்த படிகள்
 
-- **மாதிரி 10**: Foundry Local கருவி ஒருங்கிணைப்பு
-- **மேம்பட்ட தலைப்புகள்**: தனிப்பயன் ஏஜென்ட் மேம்பாடு
-- **அளவீடு**: பகிர்ந்த ஏஜென்ட் சிஸ்டங்கள்
-- **ஒருங்கிணைப்பு**: நிறுவன வேலைவழி ஒருங்கிணைப்பு
+- **மாதிரி 10**: கருவிகள் ஒருங்கிணைப்பாக Foundry Local
+- **மேம்பட்ட தலைப்புகள்**: தனிப்பயன் முகவர் மேம்பாடு
+- **அளவிடுதல்**: பரவலாக்கப்பட்ட முகவர் அமைப்புகள்
+- **ஒருங்கிணைப்பு**: நிறுவனப் பணிப்பாய்வு ஒருங்கிணைப்பு
 
-## பங்களிப்பு
+## பங்களித்தல்
 
-பங்களிப்பு வழிகாட்டலுக்கான முக்கிய களஞ்சிய வழிகாட்டுதல்களைப் பார்க்கவும்.
+பங்களிப்பு செய்வதற்கான வழிமுறைகளுக்கு முதன்மைக் களஞ்சிய வழிகாட்டுதல்களைப் பார்க்கவும்.
 
 ## உரிமம்
 
-இந்த மாதிரி Microsoft Foundry Local திட்டத்தின் அதே உரிமத்தைப் பின்பற்றுகிறது.
+இந்த மாதிரி, Microsoft Foundry Local திட்டத்தின் அதே உரிமத்தைப் பின்பற்றுகிறது.
 
 ---
 
-**குறிப்பு**:  
-இந்த ஆவணம் [Co-op Translator](https://github.com/Azure/co-op-translator) என்ற AI மொழிபெயர்ப்பு சேவையைப் பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சிக்கின்றோம், ஆனால் தானியக்க மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறான தகவல்கள் இருக்கக்கூடும் என்பதை தயவுசெய்து கவனத்தில் கொள்ளவும். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

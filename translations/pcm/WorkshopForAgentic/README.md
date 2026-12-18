@@ -43,11 +43,11 @@ Dis workshop fit run on different hardware environments:
 ## Wetin You Go Need
 
 ### Software Checklist ✅
-- **Python 3.10+** (Your coding language)
-- **Ollama** (Runs AI models for your machine)
-- **VS Code** (Your code editor)
-- **Python Extension** (Make VS Code sabi beta)
-- **Git** (For to grab code)
+- **Python 3.11+** (Di language wey you go use code)
+- **Ollama** (E dey run AI models for your machine)
+- **VS Code** (Di place wey you dey edit your code)
+- **Python Extension** (E dey make VS Code smarter)
+- **Git** (For getting code)
 
 ### Hardware Check 💻
 - **Fit I run am?**: 8GB RAM, 10GB free space (e fit work, but e fit slow)
@@ -58,11 +58,11 @@ Dis workshop fit run on different hardware environments:
 
 ### Step 1: Python Power-Up
 
-Make sure say you get Python 3.10 or newer:
+Yẹ́ ṣe dájú say you get Python 3.11 or nyere:
 
 ```bash
 python --version
-# E suppose show Python 3.10.x or pass dat one
+# Should show Python 3.11.x or higher
 ```
 
 No Python? Grab am from [python.org](https://python.org) — e free!
@@ -107,10 +107,19 @@ Serious, you don ready to run am. Make we start build some AI palava!
 Install all dependencies wey dis workshop need:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Dis one go install Microsoft Agent Framework plus all necessary packages. Grab coffee — first-time setup fit take small time! ☕*
+
+Run dis command from di repository root. Di requirements dey pin compatible Agent Framework
+and Ollama Python releases; DevUI and di Ollama integration na preview packages.
+Copy `WorkshopForAgentic/code/.env.example` to `WorkshopForAgentic/code/.env`
+and set `OLLAMA_CHAT_MODEL_ID` to `qwen3:8b`, wey dem list for di
+[Ollama model library](https://ollama.com/library/qwen3). Di search examples
+still need one Ollama API key inside `OLLAMA_API_KEY`: web search na hosted
+service and dey send search queries go Ollama, even though chat dey run locally.
+No ever commit your key. Start di Ollama server before you run di examples.
 
 ## Workshop Instructions
 
@@ -144,6 +153,6 @@ You see bug? Get idea? Drop Issue or PR! We love community vibes. ✨
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document na so dem translate am wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we try make e correct well, abeg sabi say automated translations fit get some errors or wrong tins. Di original document wey dem write for im own language na di correct source. For important matter, better make human professional translator do am. We no go take responsibility if person no understand well or if dem interpret am wrongly because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

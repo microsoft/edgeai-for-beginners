@@ -1,85 +1,85 @@
 # Chapter 07 : EdgeAI Samples
 
-Edge AI na di mix wey dey happen between artificial intelligence and edge computing, wey go make am possible to process things wey dey smart directly for device, no need to depend on cloud connection. Dis chapter go show five different EdgeAI setups for different platforms and frameworks, wey go show how flexible and strong AI models fit run for edge.
+Edge AI na when artificial intelligence join edge computing, so e fit process things smartly straight for device without depending on cloud connection. This chapter go look five different EdgeAI implementations across different platforms and frameworks, to show how flexible and powerful e be to run AI models for edge.
 
 ## 1. EdgeAI for NVIDIA Jetson Orin Nano
 
-NVIDIA Jetson Orin Nano na big step for edge AI computing wey people fit afford, e dey deliver up to 67 TOPS AI performance for small size wey be like credit card. Dis strong edge AI platform dey make generative AI development easy for hobby people, students, and professional developers.
+NVIDIA Jetson Orin Nano na big breakthrough for easy-to-access edge AI computing. E fit deliver up to 67 TOPS of AI performance for small size wey be like credit card. This powerful edge AI platform make generative AI development open to hobbyists, students, and professional developers.
 
-### Key Features
-- E dey deliver up to 67 TOPS AI performance—1.7X better pass di one wey dey before am
+### Main Features
+- E fit deliver up to 67 TOPS of AI performance—1.7X better pass the one wey come before am
 - 1024 CUDA cores and up to 32 Tensor Cores for AI processing
-- 6-core Arm Cortex-A78AE v8.2 64-bit CPU wey fit reach maximum speed of 1.5 GHz
-- E dey cost only $249, wey go make am easy for developers, students, and makers to use am
+- 6-core Arm Cortex-A78AE v8.2 64-bit CPU wey maximum frequency na 1.5 GHz
+- E cost just $249, so developers, students, and makers fit use the most affordable and easy-to-access platform
 
-### Applications
-Jetson Orin Nano sabi run modern generative AI models like vision transformers, big language models, and vision-language models. E dey specially design for GenAI use cases and now you fit run plenty LLMs for palm device. Popular use cases na AI-powered robots, smart drones, intelligent cameras, and autonomous edge devices.
+### Where Dem Fit Use Am
+Jetson Orin Nano dey very good to run modern generative AI models, including vision transformers, large language models, and vision-language models. Dem design am specially for GenAI use cases, and now you fit run some LLMs for device wey you fit hold for palm. Some popular uses na AI-powered robotics, smart drones, intelligent cameras, and autonomous edge devices.
 
-**Learn More**: [NVIDIA's Jetson Orin Nano SuperComputer: The Next Big Thing in EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**Learn More**: [NVIDIA's Jetson Orin Nano SuperComputer: The Next Big Thing for EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. EdgeAI for Mobile Apps with .NET MAUI and ONNX Runtime GenAI
+## 2. EdgeAI for Mobile Apps wit .NET MAUI and ONNX Runtime GenAI
 
-Dis solution dey show how to put Generative AI and Large Language Models (LLMs) inside mobile apps wey fit work for different platforms using .NET MAUI (Multi-platform App UI) and ONNX Runtime GenAI. Dis method go help .NET developers build strong AI-powered mobile apps wey go work well for Android and iOS devices.
+This solution show how to add Generative AI and Large Language Models (LLMs) inside mobile apps wey fit work across platforms, using .NET MAUI (Multi-platform App UI) and ONNX Runtime GenAI. This method help .NET developers build advanced mobile apps wey AI power, and wey fit run natively for Android and iOS devices.
 
-### Key Features
-- E dey use .NET MAUI framework, wey go make am possible to use one code for both Android and iOS apps
-- ONNX Runtime GenAI dey allow generative AI models to run directly for mobile devices
-- E dey support different hardware accelerators wey dey fit mobile devices, like CPU, GPU, and special mobile AI processors
-- E get platform-specific optimizations like CoreML for iOS and NNAPI for Android through ONNX Runtime
-- E dey do full generative AI process like pre and post processing, inference, logits processing, search and sampling, and KV cache management
+### Main Features
+- Dem build am on .NET MAUI framework, wey provide one codebase for both Android and iOS apps
+- ONNX Runtime GenAI integration make e possible to run generative AI models straight for mobile devices
+- E support different hardware accelerators wey dem tailor for mobile devices, including CPU, GPU, and special mobile AI processors
+- Platform-specific optimizations like CoreML for iOS and NNAPI for Android through ONNX Runtime
+- E implement the complete generative AI cycle, including pre and post processing, inference, logits processing, search and sampling, and KV cache management
 
-### Development Benefits
-With .NET MAUI, developers fit use di C# and .NET skills wey dem already get to build cross-platform AI apps. ONNX Runtime GenAI dey support plenty model types like Llama, Mistral, Phi, Gemma, and others. Optimized ARM64 kernels dey make INT4 quantized matrix multiplication fast, wey go make di mobile hardware perform well while still dey use di normal .NET development style.
+### Benefits for Development
+The .NET MAUI method allow developers to use the C# and .NET skills wey dem already get as dem dey build AI apps wey fit work across platforms. The ONNX Runtime GenAI framework support many model architectures, including Llama, Mistral, Phi, Gemma, and plenty others. Optimized ARM64 kernels speed up INT4 quantized matrix multiplication, so e fit perform well for mobile hardware while developers still enjoy the .NET development experience wey dem sabi.
 
-### Use Cases
-Dis solution dey perfect for developers wey wan build AI-powered mobile apps using .NET technologies, like smart chatbots, image recognition apps, language translation tools, and personalized recommendation systems wey dey work offline and dey protect privacy.
+### Where Dem Fit Use Am
+This solution good for developers wey wan build mobile apps wey AI power, using .NET technologies. Examples include intelligent chatbots, image recognition apps, language translation tools, and personalized recommendation systems wey run completely for the device, to improve privacy and work offline.
 
 **Learn More**: [.NET MAUI ONNX Runtime GenAI Example](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI for Azure with Small Language Models Engine
+## 3. EdgeAI for Azure wit Small Language Models Engine
 
-Microsoft Azure EdgeAI solution dey focus on how to deploy Small Language Models (SLMs) well for cloud-edge hybrid environments. Dis method dey connect di gap between big cloud AI services and edge deployment needs.
+Microsoft Azure-based EdgeAI solution focus on how to deploy Small Language Models (SLMs) well for cloud-edge hybrid environments. This method connect the gap between AI services wey work at cloud scale and the needs of edge deployment.
 
 ### Architecture Advantages
-- E dey work well with Azure AI services
-- Fit run SLMs/LLMs and multi-modal models for device and cloud with ONNX Runtime
-- E dey optimized for enterprise-level deployment
-- E dey support continuous model updates and management
+- E connect smoothly wit Azure AI services
+- Run SLMs/LLMs and multi-modal models for device and cloud wit ONNX Runtime
+- Dem optimize am for enterprise-scale deployment
+- E support continuous model updates and management
 
-### Use Cases
-Azure EdgeAI dey shine for enterprise-level AI deployment wey need cloud management. E dey good for things like smart document processing, real-time analytics, and hybrid AI workflows wey dey use both cloud and edge computing.
+### Where Dem Fit Use Am
+The Azure EdgeAI implementation dey work well for situations wey need AI deployment at enterprise level, together wit cloud management capabilities. This include intelligent document processing, real-time analytics, and hybrid AI workflows wey use both cloud and edge computing resources.
 
 **Learn More**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
-## [4. EdgeAI with Windows ML](./windowdeveloper.md)
+## [4. EdgeAI wit Windows ML](./windowdeveloper.md)
 
-Windows ML na Microsoft runtime wey dey optimized for fast on-device model inference and easy deployment, e dey serve as di base for Windows AI Foundry. Dis platform dey help developers create AI-powered Windows apps wey go use di full power of PC hardware.
+Windows ML na Microsoft latest runtime, wey dem optimize for fast on-device model inference and easy deployment. E serve as the foundation for Windows AI Foundry. This platform help developers create Windows apps wey AI power and wey fit use the full range of PC hardware.
 
 ### Platform Capabilities
-- E dey work for all Windows 11 PCs wey dey run version 24H2 (build 26100) or higher
-- E dey work for all x64 and ARM64 PC hardware, even PCs wey no get NPUs or GPUs
-- E dey allow developers bring their own models and deploy am well across silicon partner ecosystem like AMD, Intel, NVIDIA, and Qualcomm wey dey include CPU, GPU, NPU
-- With infrastructure APIs, developers no need to create different builds of their app to target different silicon
+- E work for all Windows 11 PCs wey dey run version 24H2 (build 26100) or higher
+- E work for all x64 and ARM64 PC hardware, even PCs wey no get NPUs or GPUs
+- E allow developers bring their own models and deploy dem well across the silicon partner ecosystem, including AMD, Intel, NVIDIA, and Qualcomm, for CPU, GPU, and NPU
+- As dem dey use infrastructure APIs, developers no need create different builds of their app to support different silicon
 
-### Developer Benefits
-Windows ML dey handle di hardware and execution providers, so developers fit focus on di code wey dem dey write. Plus, Windows ML dey update by itself to support di latest NPUs, GPUs, and CPUs as dem dey release. Di platform dey provide one framework for AI development across di different Windows hardware.
+### Benefits for Developers
+Windows ML hide the hardware and execution providers from you, so you fit focus on writing your code. Plus, Windows ML dey update by itself to support the latest NPUs, GPUs, and CPUs as dem dey come out. The platform provide one framework for AI development across the different Windows hardware ecosystem.
 
 **Learn More**: 
 - [Windows ML Overview](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI Development Guide](./windowdeveloper.md) - Full guide for Windows Edge AI development
+- [Windows EdgeAI Development Guide](./windowdeveloper.md) - Complete guide for Windows Edge AI development
 
-## [5. EdgeAI with Foundry Local Applications](./foundrylocal.md)
+## [5. EdgeAI wit Foundry Local Apps](./foundrylocal.md)
 
-Foundry Local dey allow Windows and Mac developers build Retrieval Augmented Generation (RAG) apps using local resources for .NET, wey dey mix local language models with semantic search. Dis method dey provide AI solutions wey dey focus on privacy and dey work only for local infrastructure.
+Foundry Local help Windows and Mac developers build Retrieval Augmented Generation (RAG) apps using local resources for .NET. E combine local language models wit semantic search capabilities. This method provide AI solutions wey put privacy first and dey work completely on local infrastructure.
 
 ### Technical Architecture
-- E dey mix Phi language model, Local Embeddings, and Semantic Kernel to create RAG setup
-- E dey use embeddings as vectors (arrays) of floating-point values wey dey represent content and di semantic meaning
-- Semantic Kernel dey act as di main controller, e dey mix Phi and Smart Components to create smooth RAG pipeline
-- E dey support local vector databases like SQLite and Qdrant
+- E combine Phi language model, Local Embeddings, and Semantic Kernel to create RAG scenario
+- E use embeddings as vector (arrays) wey be floating-point values wey represent content and the meaning wey e get
+- Semantic Kernel dey act as the main orchestrator, e join Phi and Smart Components to create RAG pipeline wey flow well
+- E support local vector databases, including SQLite and Qdrant
 
-### Implementation Benefits
-RAG, or Retrieval Augmented Generation, na just big grammar wey mean "find some info and put am inside di prompt". Dis local setup dey make sure say data dey private while e dey provide smart answers wey dey based on custom knowledge bases. Dis method dey useful for enterprise setups wey need data privacy and offline operation.
+### Benefits of Implementation
+RAG, or Retrieval Augmented Generation, na just big-big way to talk say “look for some information and put am inside the prompt”. This local implementation protect data privacy and still provide smart answers wey custom knowledge bases support. This method dey especially useful for enterprise situations wey need control over data and ability to work offline.
 
 **Learn More**: 
 - [Foundry Local](./foundrylocal.md)
@@ -87,12 +87,12 @@ RAG, or Retrieval Augmented Generation, na just big grammar wey mean "find some 
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local dey provide OpenAI‑compatible REST server wey ONNX Runtime dey power to run models locally for Windows. Below na quick summary wey don validate; check official docs for full details.
+Microsoft Foundry Local provide OpenAI-compatible REST server wey ONNX Runtime power, so e fit run models locally for Windows. Below na quick summary wey dem check say e correct; check official docs for full details.
 
-- Get started: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Start here: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architecture: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI reference: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Full Windows guide for dis repo: [foundrylocal.md](./foundrylocal.md)
+- Full Windows guide for this repo: [foundrylocal.md](./foundrylocal.md)
 
 Install or upgrade for Windows (cmd.exe):
 ```cmd
@@ -104,17 +104,19 @@ foundry --version
 Check CLI categories:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-Run model and find di dynamic endpoint:
+Run model and find the dynamic endpoint:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Quick REST check to list models (replace PORT from status):
+For the Windows Foundry Local v2.5.0 example, `qwen3-0.6b` na the CLI alias. The model and variant wey dey available fit depend on the target device; check the [Foundry Local guide](./foundrylocal.md) to see catalog details.
+
+Quick REST check to list models (change PORT from status):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
@@ -125,49 +127,49 @@ Tips:
 
 ## Windows EdgeAI Development Resources
 
-For developers wey dey target Windows platform, we don create full guide wey cover di complete Windows EdgeAI ecosystem. Dis resource dey provide detailed info about Windows AI Foundry, including APIs, tools, and best practices for EdgeAI development for Windows.
+We don create complete guide for developers wey dey target Windows platform specially. The guide cover the whole Windows EdgeAI ecosystem. E give detailed information about Windows AI Foundry, including APIs, tools, and best practices for EdgeAI development for Windows.
 
 ### Windows AI Foundry Platform
-Windows AI Foundry platform dey provide full tools and APIs wey dey specially design for Edge AI development for Windows devices. Dis include special support for NPU-accelerated hardware, Windows ML integration, and platform-specific optimization methods.
+Windows AI Foundry platform provide complete set of tools and APIs wey dem design specially for Edge AI development for Windows devices. This include special support for NPU-accelerated hardware, Windows ML integration, and optimization techniques wey fit Windows platform.
 
-**Comprehensive Guide**: [Windows EdgeAI Development Guide](../windowdeveloper.md)
+**Complete Guide**: [Windows EdgeAI Development Guide](./windowdeveloper.md)
 
-Dis guide dey cover:
-- Windows AI Foundry platform overview and components
-- Phi Silica API for fast inference for NPU hardware
+This guide cover:
+- Overview and parts of Windows AI Foundry platform
+- Phi Silica API for efficient inference on NPU hardware
 - Computer Vision APIs for image processing and OCR
 - Windows ML runtime integration and optimization
 - Foundry Local CLI for local development and testing
-- Hardware optimization methods for Windows devices
-- Practical examples and best practices
+- Hardware optimization strategies for Windows devices
+- Practical implementation examples and best practices
 
 ### [AI Toolkit for Edge AI Development](./aitoolkit.md)
-For developers wey dey use Visual Studio Code, di AI Toolkit extension dey provide full development environment wey dey specially design for building, testing, and deploying Edge AI apps. Dis toolkit dey make di whole Edge AI development process easy inside VS Code.
+For developers wey dey use Visual Studio Code, the AI Toolkit extension provide complete development environment wey dem design specially to build, test, and deploy Edge AI apps. This toolkit make the whole Edge AI development workflow inside VS Code easier.
 
 **Development Guide**: [AI Toolkit for Edge AI Development](./aitoolkit.md)
 
-Di AI Toolkit guide dey cover:
-- Model discovery and selection for edge deployment
-- Local testing and optimization process
+The AI Toolkit guide cover:
+- How to find and choose models for edge deployment
+- Local testing and optimization workflows
 - ONNX and Ollama integration for edge models
-- Model conversion and quantization methods
-- Agent development for edge setups
-- Performance check and monitoring
+- Model conversion and quantization techniques
+- Agent development for edge situations
+- Performance evaluation and monitoring
 - Deployment preparation and best practices
 
 ## Conclusion
 
-Dis five EdgeAI setups dey show how mature and different edge AI solutions don dey today. From hardware-accelerated edge devices like Jetson Orin Nano to software frameworks like ONNX Runtime GenAI and Windows ML, developers get plenty options to deploy smart apps for edge.
+These five EdgeAI implementations show say edge AI solutions wey dey available today don mature and come in different forms. From hardware-accelerated edge devices like Jetson Orin Nano to software frameworks like ONNX Runtime GenAI and Windows ML, developers get more options than before to deploy intelligent apps for edge. 
 
-Di main thing wey dey connect all dis platforms na di way dem dey make AI easy for developers wey get different levels of skills and needs. Whether na mobile apps, desktop software, or embedded systems, dis EdgeAI solutions dey provide di base for di next generation of smart apps wey go work well and keep things private for edge.
+The thing wey all these platforms get in common na say dem dey make AI capabilities available to more people, so developers wey get different skill levels and use cases fit access advanced machine learning. Whether na mobile apps, desktop software, or embedded systems you dey build, these EdgeAI solutions provide the foundation for the next generation of intelligent apps wey fit work well and protect privacy for edge.
 
-Each platform get im own special benefits: Jetson Orin Nano for hardware-accelerated edge computing, ONNX Runtime GenAI for cross-platform mobile development, Azure EdgeAI for enterprise cloud-edge integration, Windows ML for Windows-native apps, and Foundry Local for privacy-focused RAG setups. Together, dem dey form one complete ecosystem for EdgeAI development.
+Each platform get im own advantages: Jetson Orin Nano for hardware-accelerated edge computing, ONNX Runtime GenAI for mobile development across platforms, Azure EdgeAI for enterprise cloud-edge integration, Windows ML for Windows-native apps, and Foundry Local for RAG implementations wey put privacy first. Together, dem form complete ecosystem for EdgeAI development.
 
 [Next AI Toolkit](aitoolkit.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

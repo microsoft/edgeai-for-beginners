@@ -1,91 +1,93 @@
-# Peatükk 05: SLMOps - Põhjalik juhend väikeste keelemudelite haldamiseks
+# Peatükk 05: SLMOps – põhjalik juhend väikeste keelemudelite operatsioonide kohta
 
 ## Ülevaade
 
-SLMOps (Small Language Model Operations) esindab revolutsioonilist lähenemist tehisintellekti juurutamisele, mis keskendub efektiivsusele, kulutõhususele ja servapõhistele arvutusvõimalustele. See põhjalik juhend hõlmab SLM-i haldamise kogu elutsüklit, alates põhimõistete mõistmisest kuni tootmiskõlblike juurutuste rakendamiseni.
+SLMOps (väikeste keelemudelite operatsioonid) tähistab revolutsioonilist lähenemist tehisintellekti juurutamisele, mis seab esikohale tõhususe, kulutõhususe ja servtöötluse võimalused. See põhjalik juhend käsitleb SLM-i operatsioonide kogu elutsüklit alates põhikontseptsioonide mõistmisest kuni tootmiskeskkonda sobivate juurutuste rakendamiseni.
 
 ---
 
-## [Jaotis 1: Sissejuhatus SLMOps-i](./01.IntroduceSLMOps.md)
+## [1. jaotis: SLMOpsi sissejuhatus](./01.IntroduceSLMOps.md)
 
-**Tehisintellekti haldamise revolutsioon servas**
+**Tehisintellekti operatsioonide revolutsioon servas**
 
-See sissejuhatav peatükk tutvustab paradigmat, mis viib traditsioonilised suuremahulised tehisintellekti haldamise protsessid üle väikeste keelemudelite haldamisele (SLMOps). Saate teada, kuidas SLMOps lahendab AI juurutamise kriitilisi väljakutseid, säilitades samal ajal kulutõhususe ja privaatsuse nõuetele vastavuse.
+Selles aluseid loovas peatükis tutvustatakse paradigma muutust traditsioonilistelt suuremahulistelt tehisintellekti operatsioonidelt väikeste keelemudelite operatsioonidele (SLMOps). Saad teada, kuidas SLMOps lahendab tehisintellekti ulatusliku juurutamisega seotud kriitilisi probleeme, tagades samal ajal kulutõhususe ja privaatsusnõuete täitmise.
 
-**Mida õpite:**
-- SLMOps-i tekkimine ja tähtsus kaasaegses AI strateegias
+**Mida õpid:**
+- SLMOpsi teke ja tähtsus tänapäevases tehisintellekti strateegias
 - Kuidas SLM-id ühendavad jõudluse ja ressursitõhususe
-- Põhilised tööpõhimõtted, sealhulgas intelligentne ressursihaldus ja privaatsusele keskenduv arhitektuur
-- Reaalsed juurutamise väljakutsed ja nende lahendused
-- Strateegiline ärimõju ja konkurentsieelised
+- Peamised tööpõhimõtted, sealhulgas nutikas ressursihaldus ja privaatsuse esikohale seadmine arhitektuuris
+- Praktilise rakendamise probleemid ja nende lahendused
+- Strateegiline mõju äritegevusele ja konkurentsieelised
 
-**Peamine mõte:** SLMOps demokratiseerib AI juurutamise, muutes arenenud keeleprotsessimise võimalused kättesaadavaks organisatsioonidele, kellel on piiratud tehniline infrastruktuur, võimaldades kiiremaid arendustsükleid ja prognoositavamaid tegevuskulusid.
-
----
-
-## [Jaotis 2: Mudeli destilleerimine - teooriast praktikani](./02.SLMOps-Distillation.md)
-
-**Efektiivsete mudelite loomine teadmiste ülekande kaudu**
-
-Mudeli destilleerimine on põhitehnika väiksemate ja tõhusamate mudelite loomiseks, mis säilitavad suuremate mudelite jõudluse. See peatükk pakub põhjalikku juhendit destilleerimisprotsesside rakendamiseks, mis edastavad teadmisi suurtest õpetajamudelitest kompaktsetele õpilasmudelitele.
-
-**Mida õpite:**
-- Mudeli destilleerimise põhimõtted ja eelised
-- Kaheastmeline destilleerimisprotsess: sünteetiliste andmete genereerimine ja õpilasmudeli treenimine
-- Praktilised rakendusstrateegiad, kasutades tipptasemel mudeleid nagu DeepSeek V3 ja Phi-4-mini
-- Azure ML destilleerimisprotsessid koos praktiliste näidetega
-- Parimad tavad hüperparameetrite häälestamiseks ja hindamisstrateegiad
-- Reaalsed juhtumiuuringud, mis näitavad märkimisväärset kulu- ja jõudluse paranemist
-
-**Peamine mõte:** Mudeli destilleerimine võimaldab organisatsioonidel saavutada 85% vähenduse järeldusaegades ja 95% mälunõuete vähenemise, säilitades samal ajal 92% algse mudeli täpsusest, muutes arenenud AI võimalused praktiliselt juurutatavaks.
+**Peamine järeldus:** SLMOps muudab tehisintellekti juurutamise kättesaadavaks ka piiratud tehnilise taristuga organisatsioonidele, võimaldades kasutada täiustatud keeletöötlusvõimalusi ning kiirendada arendustsükleid ja muuta tegevuskulud prognoositavamaks.
 
 ---
 
-## [Jaotis 3: Peenhäälestamine - mudelite kohandamine konkreetseteks ülesanneteks](./03.SLMOps-Finetuing.md)
+## [2. jaotis: mudeli destilleerimine – teooriast praktikani](./02.SLMOps-Distillation.md)
 
-**Eeltreenitud mudelite kohandamine teie unikaalsetele vajadustele**
+**Tõhusate mudelite loomine teadmiste ülekandmise abil**
 
-Peenhäälestamine muudab üldotstarbelised mudelid spetsialiseeritud lahendusteks, mis on kohandatud teie konkreetsetele kasutusjuhtumitele ja valdkondadele. See peatükk hõlmab kõike alates põhiparameetrite kohandamisest kuni arenenud tehnikateni nagu LoRA ja QLoRA efektiivseks mudeli kohandamiseks.
+Mudeli destilleerimine on peamine meetod väiksemate ja tõhusamate mudelite loomiseks, säilitades samal ajal nende suuremate vastete jõudluse. Selles peatükis antakse põhjalik juhend destilleerimise töövoogude rakendamiseks, et kanda teadmisi suurtelt õpetajamudelitelt kompaktsetele õpilasmudelitele.
 
-**Mida õpite:**
-- Peenhäälestamise metoodikate ja nende rakenduste põhjalik ülevaade
-- Erinevad peenhäälestamise tüübid: täielik peenhäälestamine, parameetrite efektiivne peenhäälestamine (PEFT) ja ülesandespetsiifilised lähenemised
-- Praktiline rakendamine, kasutades Microsoft Olive'i koos praktiliste näidetega
-- Arenenud tehnikad, sealhulgas mitme adapteri treenimine ja hüperparameetrite optimeerimine
-- Parimad tavad andmete ettevalmistamiseks, treeningkonfiguratsiooniks ja ressursihalduseks
-- Levinud väljakutsed ja tõestatud lahendused edukate peenhäälestamise projektide jaoks
+**Mida õpid:**
+- Mudeli destilleerimise põhimõisted ja eelised
+- Kaheetapiline destilleerimisprotsess: sünteetiliste andmete loomine ja õpilasmudeli treenimine
+- Praktilised rakendusstrateegiad, kasutades tipptasemel mudeleid, nagu DeepSeek V3 ja Phi-4-mini
+- Azure ML-i destilleerimise töövood praktiliste näidetega
+- Hüperparameetrite häälestamise ja hindamisstrateegiate head tavad
+- Praktilised juhtumiuuringud, mis näitavad märkimisväärset kulude vähenemist ja jõudluse paranemist
 
-**Peamine mõte:** Peenhäälestamine tööriistadega nagu Microsoft Olive võimaldab organisatsioonidel tõhusalt kohandada eeltreenitud mudeleid konkreetsetele vajadustele, optimeerides samal ajal jõudlust ja ressursikasutust, muutes tipptasemel AI kättesaadavaks mitmesugustes rakendustes.
+**Peamine järeldus:** Mudeli destilleerimine võimaldab organisatsioonidel vähendada järelduste tegemise aega 85% ja mälunõudeid 95%, säilitades samal ajal 92% algse mudeli täpsusest, ning muuta täiustatud tehisintellekti võimalused praktiliselt juurutatavaks.
 
 ---
 
-## [Jaotis 4: Juurutamine - tootmiskõlblike mudelite rakendamine](./04.SLMOps.Deployment.md)
+## [3. jaotis: peenhäälestus – mudelite kohandamine konkreetsete ülesannete jaoks](./03.SLMOps-Finetuing.md)
 
-**Peenhäälestatud mudelite viimine tootmisse Foundry Localiga**
+**Eeltreenitud mudelite kohandamine sinu vajadustele**
 
-Viimane peatükk keskendub kriitilisele juurutamisfaasile, hõlmates mudeli konverteerimist, kvantiseerimist ja tootmiskonfiguratsiooni. Õpite, kuidas juurutada peenhäälestatud kvantiseeritud mudeleid, kasutades Foundry Locali, et saavutada optimaalne jõudlus ja ressursikasutus.
+Peenhäälestus muudab üldotstarbelised mudelid spetsiaalseteks lahendusteks, mis on kohandatud sinu konkreetsete kasutusjuhtude ja valdkondade jaoks. Selles peatükis käsitletakse kõike alates parameetrite põhjalikust kohandamisest kuni täiustatud meetoditeni, nagu LoRA ja QLoRA, mudelite tõhusaks kohandamiseks.
 
-**Mida õpite:**
-- Täielik keskkonna seadistamine ja tööriistade paigaldamise protseduurid
-- Mudeli konverteerimise ja kvantiseerimise tehnikad erinevate juurutamisskeemide jaoks
-- Foundry Locali juurutamiskonfiguratsioon mudelispetsiifiliste optimeerimistega
-- Jõudluse võrdlusuuringud ja kvaliteedi valideerimise metoodikad
-- Levinud juurutamisprobleemide lahendamine ja optimeerimisstrateegiad
-- Tootmise jälgimise ja hoolduse parimad tavad
+**Mida õpid:**
+- Põhjalik ülevaade peenhäälestuse meetoditest ja nende rakendustest
+- Peenhäälestuse eri tüübid: täielik peenhäälestus, parameetritõhus peenhäälestus (PEFT), ja ülesandepõhised lähenemisviisid
+- Praktiline rakendamine Microsoft Olive’i abil koos näidetega
+- Täiustatud meetodid, sealhulgas mitme adapteri treenimine ja hüperparameetrite optimeerimine
+- Andmete ettevalmistamise, treeningu seadistamise ja ressursihalduse head tavad
+- Levinud probleemid ja end tõestanud lahendused edukateks peenhäälestusprojektideks
 
-**Peamine mõte:** Õige juurutamiskonfiguratsioon koos kvantiseerimistehnikatega võib saavutada kuni 75% suuruse vähenemise, säilitades samal ajal vastuvõetava mudeli kvaliteedi, võimaldades tõhusaid tootmisjuurutusi erinevates riistvarakonfiguratsioonides.
+**Peamine järeldus:** Peenhäälestus selliste tööriistadega nagu Microsoft Olive võimaldab organisatsioonidel kohandada eeltreenitud mudeleid tõhusalt konkreetsete vajadustega, optimeerides samal ajal jõudlust ja ressursikasutust, ning muudab tipptasemel tehisintellekti kättesaadavaks paljudes eri rakendustes.
+
+---
+
+## [4. jaotis: juurutamine – mudeli juurutamine tootmiskeskkonda](./04.SLMOps.Deployment.md)
+
+**Peenhäälestatud mudelite viimine tootmiskeskkonda Foundry Localiga**
+
+Viimane peatükk keskendub kriitilisele juurutamisetapile ning käsitleb mudeli teisendamist, kvantimist ja tootmiskeskkonna seadistamist. Saad teada, kuidas juurutada peenhäälestatud kvanditud mudeleid Foundry Locali abil, et saavutada optimaalne jõudlus ja ressursikasutus.
+
+**Mida õpid:**
+- Keskkonna täieliku seadistamise ja tööriistade paigaldamise juhised
+- Mudeli teisendamise ja kvantimise meetodid eri juurutusstsenaariumide jaoks
+- Foundry Locali juurutuse seadistamine mudelipõhiste optimeeringutega
+- Jõudluse võrdlusanalüüsi ja kvaliteedi valideerimise meetodid
+- Levinud juurutusprobleemide tõrkeotsing ja optimeerimisstrateegiad
+- Tootmiskeskkonna jälgimise ja hoolduse head tavad
+
+**Peamine järeldus:** Sobiv juurutuse seadistamine koos kvantimismeetoditega võib vähendada mudeli mahtu kuni 75%, säilitades samal ajal vastuvõetava kvaliteedi, ning võimaldab tõhusalt juurutada tootmiskeskkonda mitmesugustel riistvarakonfiguratsioonidel.
 
 ---
 
 ## Alustamine
 
-See juhend on loodud selleks, et viia teid läbi kogu SLMOps-i teekonna, alates põhimõistete mõistmisest kuni tootmiskõlblike juurutuste rakendamiseni. Iga peatükk tugineb eelnevale, pakkudes nii teoreetilist arusaamist kui ka praktilisi rakendamisoskusi.
+See juhend aitab sul läbida SLMOpsi teekonna algusest lõpuni, alates põhikontseptsioonide mõistmisest kuni tootmiskeskkonda sobivate juurutuste rakendamiseni. Iga peatükk tugineb eelmisele ning pakub nii teoreetilisi teadmisi kui ka praktilisi rakendusoskusi.
 
-Olenemata sellest, kas olete andmeteadlane, kes otsib mudelite juurutamise optimeerimist, DevOps-i insener, kes rakendab AI haldust, või tehniline juht, kes hindab SLMOps-i oma organisatsiooni jaoks, see põhjalik juhend pakub teadmisi ja tööriistu, mis on vajalikud väikeste keelemudelite haldamise edukaks rakendamiseks.
+Oled sa andmeteadlane, kes soovib mudelite juurutamist optimeerida, DevOpsi insener, kes rakendab tehisintellekti operatsioone, või tehnoloogiajuht, kes hindab SLMOpsi sobivust oma organisatsioonile – see põhjalik juhend annab teadmised ja tööriistad, mida vajad väikeste keelemudelite operatsioonide edukaks rakendamiseks.
 
-**Valmis alustama?** Alustage 1. peatükist, et mõista SLMOps-i põhimõtteid ja luua alus edasijõudnud rakendustehnikatele, mida käsitletakse järgnevatel peatükkidel.
+**Kas oled valmis alustama?** Alusta 1. peatükist, et tutvuda SLMOpsi põhiprintsiipidega ja luua alus järgnevates peatükkides käsitletavatele täiustatud rakendusmeetoditele.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

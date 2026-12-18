@@ -1,20 +1,16 @@
-Speaker 1: Tere tulemast selle episoodi podcast’i kuulama! Mina olen saatejuht Lucy, ja täna on meiega AI valdkonna ekspert Ken, kellega räägime hiljuti palju tähelepanu pälvinud Ollamast. Ken, kas saaksite kõigepealt lühidalt tutvustada, mis on Ollama?  
-Speaker 2: Muidugi! Ollama on tööriist, mis võimaldab kasutajatel käivitada ja hallata suuri keelemudeleid (LLM) kohalikul masinal. See ei nõua pilveteenuseid ning rõhutab privaatsust, kontrolli ja kohandatavust. Arendajate ja ettevõtete jaoks pakub see paindlikku ja privaatsust soosivat alternatiivi, nagu näiteks ChatGPT pilveteenused.  
-Speaker 1: Kõlab väga ahvatlevalt. Mis on siis Ollama põhieelised?  
-Speaker 2: Peamised eelised on kolm. Esiteks privaatsus ja turvalisus. Kasutaja andmed jäävad alati kohalikku seadmesse, vältides riske, mis kaasnevad andmete lekkimisega kolmanda osapoole pilveteenuste kaudu, mis on eriti oluline meditsiini, finantsvaldkonna jt andmetundlike tööstusharude puhul. Teiseks võimekus töötada võrguühenduseta, nii et saab kasutada isegi ilma internetiühenduseta, sobides hästi piirkondadesse, kus võrk on ebastabiilne. Lõpuks kohandatavus – kasutajad saavad Modelfile süsteemi kaudu muuta mudeli parameetreid või isegi mudelit peenhäälestada konkreetsete ülesannete või tööstuse vajaduste jaoks.  
-Speaker 1: Need funktsioonid on tõesti kasulikud. Millised on siis Ollama praktilised kasutusvõimalused?  
-Speaker 2: Näiteks saavad ettevõtted arendada kohalikke vestlusroboteid, vähendades latentsust ja kohandades neid konkreetse tööstuse termineid silmas pidades; teadusasutused saavad privaatsust nõudvates keskkondades andmetega eksperimenteerida; juriidilise ja meditsiinilise sektori jaoks saab ehitada AI tööriistu, näiteks lepingute analüüsi või vastavuskontrolli teenuseid, ilma tundlikke andmeid avalikustamata. Lisaks saab seda sujuvalt integreerida olemasolevatesse süsteemidesse nagu CMS või CRM, ilma infrastruktuuri ümbertegemiseta.  
-Speaker 1: Kuidas Ollama erineb ChatGPT-st?  
-Speaker 2: ChatGPT tugevus on pilveteenuste skaleeritavuses ja globaalsetes mudelitreeningu andmetes, kuid Ollama rõhutab rohkem privaatsust ja kohalikku kontrolli. Kui projekt nõuab ranget andmekaitset või võrguühenduseta tööd, on Ollama parem valik; kui aga on vajalik suurhulk kasutajaid ja globaalne keeletoetus, siis võib ChatGPT sobida paremini.  
-Speaker 1: Mõistan. Kas tavalise kasutaja jaoks on Ollama kasutuselevõtt keeruline?  
-Speaker 2: Tegelikult mitte väga keeruline. Ollama installatsioon ja seadistamine on sarnased Dockeriga, sobides kasutajatele, kellel on teatav tehniline taust. Samuti on olemas põhjalik dokumentatsioon ja kogukonna tugi, mis võimaldab ka algajatel samm-sammult sellega hakkama saada. Siiski, täiesti AI mudelitega mittekursis kasutajatel võib nõuda veidi õppimisaega.  
-Speaker 1: Suur aitäh jagamast! Lõpetuseks, kas on teil kuulajatele mingeid soovitusi?  
-Speaker 2: Kui teie projekt hõlmab tundlikke andmeid või vajab võrguühenduseta funktsioone, tasub proovida Ollamat. Soovitan alustada lihtsatest ülesannetest, näiteks kohaliku teksti genereerimisest, ning järk-järgult avastada selle kohandamisvõimalusi. Meeles tuleb pidada, et privaatsus ja paindlikkus on Ollama põhiväärtused, kuid tööriista valikul tuleb lähtuda konkreetsetest vajadustest.  
-Speaker 1: Tänan Ken’i suurepärase selgituse eest! Tänane arutelu aitas meil paremini mõista Ollama potentsiaali. Kui olete AI tööriistadest huvitatud, ärge unustage jälgida meie kanalit – järgmisel korral räägime, kuidas AI abil igapäevatöö efektiivsust parandada. Mina olen Lucy, kohtumiseni järgmine kord!
+Kõneleja 1: Tere tulemast saatesse Future Bytes! Mina olen Lucy ja täna on minuga meie oma tehisintellektiekspert Ken. Ken, räägime Ollamast. Mis see lihtsate sõnadega on?
+Kõneleja 2: Aitäh, Lucy. Ollama on tööriist, mis võimaldab keelemudeleid oma arvutisse alla laadida ja seal käivitada, nii et sinu viibad ei pea kunagi sinu seadmest lahkuma.
+Kõneleja 1: Miks peaks keegi valima selle pilveteenuse asemel?
+Kõneleja 2: Kõige tähtsam on privaatsus. Sinu andmed jäävad sinu seadmesse, mis on oluline näiteks tervishoiu- ja finantsvaldkonnas. See töötab ka võrguühenduseta ning saad mudeleid oma ülesannete jaoks kohandada.
+Kõneleja 1: Kas alustamine on keeruline?
+Kõneleja 2: Mitte eriti. Installid selle, laadid ühe käsuga mudeli alla ja saadki vestlema hakata. Kui oled Dockerit kasutanud, tundub see tuttav.
+Kõneleja 1: Kas sul on nõuandeid kuulajatele, kes tahaksid seda proovida?
+Kõneleja 2: Alusta väikeselt. Vali väike mudel, proovi mõnd lihtsat ülesannet, näiteks märkmete kokkuvõtmist, ja liigu sealt edasi.
+Kõneleja 1: Väga hea nõuanne. Aitäh, Ken, ja aitäh kõigile, kes kuulasid saadet Future Bytes. Kuulmiseni järgmine kord!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palun arvestage, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument oma emakeeles on autoriteetne allikas. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta ühegi arusaamatuse ega valesti mõistmise eest, mis võib tuleneda selle tõlke kasutamisest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

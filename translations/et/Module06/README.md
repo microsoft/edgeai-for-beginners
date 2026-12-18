@@ -1,57 +1,57 @@
-# 6. peatükk: SLM Agentlikud Süsteemid: Põhjalik Ülevaade
+# Peatükk 06: SLM-i agendisüsteemid: põhjalik ülevaade
 
-Tehisintellekti maastik kogeb põhjalikku muutust, liikudes lihtsatest vestlusrobotitest keerukate AI-agentide suunas, mida juhivad Väikesed Keelemudelid (SLM-id). See põhjalik juhend uurib kolme olulist aspekti kaasaegsetes SLM-agentlikes süsteemides: põhimõisted ja juurutusstrateegiad, funktsioonikutsumise võimekus ning revolutsiooniline Mudeli Konteksti Protokolli (MCP) integreerimine.
+See peatükk tutvustab tehisintellekti agente ja väikeseid keelemudeleid (SLM-e) kolme õppetunni kaudu: agendi mõisted ja dokumenteeritud kohalik integratsioon, funktsioonide kutsumine ning Model Context Protocol (MCP). Näidetes eristatakse käivitatavat Pythoni koodi kontseptuaalsetest võrdlustest, et saaksite kontrollida iga API vastavust selle kehtivale dokumentatsioonile.
 
-## [1. osa: AI-agendid ja Väikeste Keelemudelite Alused](./01.IntroduceAgent.md)
+## [Jaotis 1: tehisintellekti agentide ja väikeste keelemudelite alused](./01.IntroduceAgent.md)
 
-Esimene osa loob aluse AI-agentide ja Väikeste Keelemudelite mõistmiseks, positsioneerides 2025. aasta AI-agentide aastaks pärast vestlusrobotite ajastut 2023. aastal ja kaaspilootide buumi 2024. aastal. Selles osas tutvustatakse **agentlikke AI-süsteeme**, mis mõtlevad, arutlevad, planeerivad, kasutavad tööriistu ja täidavad ülesandeid minimaalse inimsekkumisega.
+Esimeses jaotises tutvustatakse agentide mõisteid, väikeseid mudeleid ja servaarvutuse juurutamisega seotud kompromisse. See sisaldab üht dokumenteeritud Pythoni näidet Microsoft Agent Frameworki ühendamiseks Foundry Localiga. Võrdlused teiste käituskeskkondadega on kontseptuaalsed, mitte paigaldusjuhised ega kontrollitud API näited.
 
-### Olulised käsitletavad teemad:
-- **Agentide Klassifikatsiooni Raamistik**: Lihtsatest refleksagentidest õppivate agentideni, pakkudes terviklikku taksonoomiat erinevate arvutistsenaariumide jaoks
-- **SLM-i Põhitõed**: Väikeste Keelemudelite määratlemine kui mudelid, millel on vähem kui 10 miljardit parameetrit ja mis suudavad tarbijaseadmetel praktilist järeldust teha
-- **Täiustatud Optimeerimisstrateegiad**: GGUF-formaadi juurutamine, kvantiseerimistehnikad (Q4_K_M, Q5_K_S, Q8_0) ja servaoptimeeritud raamistikud nagu Llama.cpp ja Apple MLX
-- **SLM vs LLM Kaalutlused**: Näidates 10–30× kulude vähendamist SLM-idega, säilitades samas tõhususe 70–80% tüüpiliste agentide ülesannete jaoks
+### Käsitletavad põhimõisted:
+- **Agentide mõisted**: Kuidas mudelid, tööriistad ja rakendused koos toimivad
+- **SLM-i alused**: Kuidas kohaliku mudeli suurus ja võimekus mõjutavad seadme nõudeid
+- **Servaarvutuse juurutamise kompromissid**: Mudelivormingute, riistvara ja kohaliku inferentsiga seotud kaalutlused
+- **Dokumenteeritud integratsioon**: Pythoni näide agendi ühendamiseks Foundry Localiga
 
-Osa lõpeb praktiliste juurutusstrateegiatega, kasutades Ollama, VLLM-i ja Microsofti servalahendusi, kinnitades SLM-e kui tulevikku kulutõhusate ja privaatsust säilitavate agentlike AI-süsteemide juurutamisel.
+Õppetunnis kirjeldatakse teisi käituskeskkondade lahendusi kontseptuaalsel tasemel. Selles ei väideta, et üksnes kohalik töötlemine tagab privaatsuse, turvalisuse või võrguühenduseta toimimise.
 
-## [2. osa: Funktsioonikutsumine Väikestes Keelemudelites](./02.FunctionCalling.md)
+## [Jaotis 2: funktsioonide kutsumine väikestes keelemudelites](./02.FunctionCalling.md)
 
-Teine osa süveneb **funktsioonikutsumise võimekusse**, mehhanismi, mis muudab staatilised keelemudelid dünaamilisteks AI-agentideks, mis suudavad reaalses maailmas suhelda. See tehniline süvitsi minek hõlmab kogu töövoogu alates kavatsuse tuvastamisest kuni vastuse integreerimiseni.
+Teises jaotises uuritakse põhjalikult **funktsioonide kutsumise võimalusi**, mehhanismi, mis muudab staatilised keelemudelid dünaamilisteks tehisintellekti agentideks, mis suudavad pärismaailmaga suhelda. See tehniline süvavaatlus käsitleb kogu töövoogu alates kavatsuse tuvastamisest kuni vastuse integreerimiseni.
 
-### Põhivaldkonnad:
-- **Süstemaatiline Töövoog**: Tööriistade integreerimise, funktsioonide määratlemise, kavatsuse tuvastamise, JSON-väljundi genereerimise ja välise täitmise üksikasjalik uurimine
-- **Platvormispetsiifilised Juurutused**: Põhjalikud juhendid Phi-4-mini Ollama, Qwen3 funktsioonikutsumise ja Microsoft Foundry Local integreerimise kohta
-- **Täiustatud Näited**: Mitme agendi koostöösüsteemid, dünaamiline tööriistade valik ja ettevõtte integreerimismustrid koos põhjaliku veakäsitlusega
-- **Tootmiskaalutlused**: Kiiruse piiramine, auditi logimine, turvameetmed ja jõudluse optimeerimise strateegiad
+### Rakendamise põhivaldkonnad:
+- **Süstemaatiline töövoog**: Tööriistade integreerimise, funktsioonide määratlemise, kavatsuse tuvastamise, JSON-väljundi genereerimise ja välise käivitamise üksikasjalik käsitlus
+- **Foundry Locali integratsioon**: Pythoni näide, mis kasutab praegust SDK-d ja OpenAI-ga ühilduvat tööriistakutse päringu vormingut
+- **Kontseptuaalsed mustrid**: Kohandatud tööriistade, mitmeetapiliste töövoogude ja rakendusepoolse valideerimise näited
+- **Tootmiskeskkonna kaalutlused**: Päringupiirangud, auditilogimine, turvameetmed ja jõudluse optimeerimise strateegiad
 
-See osa pakub nii teoreetilist arusaamist kui ka praktilisi juurutusmustreid, võimaldades arendajatel luua tugevaid funktsioonikutsumise süsteeme, mis suudavad toime tulla kõigega alates lihtsatest API-kõnedest kuni keerukate mitmeastmeliste ettevõtte töövoogudeni.
+Õppetunnis eristatakse käivitatavat Foundry Locali näidet kontseptuaalsetest või väliselt majutatud integratsioonidest, mille jaoks on vaja eraldi ajakohast paketi- ja teenusekonfiguratsiooni.
 
-## [3. osa: Mudeli Konteksti Protokolli (MCP) Integreerimine](./03.IntroduceMCP.md)
+## [Jaotis 3: Model Context Protocol (MCP) integratsioon](./03.IntroduceMCP.md)
 
-Viimane osa tutvustab **Mudeli Konteksti Protokolli (MCP)**, revolutsioonilist raamistikku, mis standardiseerib, kuidas keelemudelid suhtlevad väliste tööriistade ja süsteemidega. Selles osas näidatakse, kuidas MCP loob silla AI-mudelite ja reaalse maailma vahel hästi määratletud protokollide kaudu.
+Viimases jaotises tutvustatakse **Model Context Protocoli (MCP-d)**, avatud standardit tehisintellektirakenduste ühendamiseks tööriistade ja andmetega. Näidetes kasutatakse ametlikku Pythoni SDK-d `mcp` versiooniga 2.3.0 ning käsitletakse stdio't ja praegust Streamable HTTP transporti.
 
-### Integreerimise Tõmbenumbrid:
-- **Protokolli Arhitektuur**: Kihiline süsteemidisain, mis hõlmab rakenduse, LLM-klienti, MCP-klienti ja tööriistade töötlemise kihte
-- **Mitme Tagapõhja Tugi**: Paindlik juurutus, mis toetab nii Ollama (kohalik arendus) kui ka vLLM (tootmine) tagapõhju
-- **Ühenduse Protokollid**: STDIO-režiim otsese protsessikommunikatsiooni jaoks ja SSE-režiim HTTP-põhise voogesituse jaoks
-- **Reaalse Maailma Rakendused**: Veebi automatiseerimise, andmetöötluse ja API integreerimise näited koos põhjaliku veakäsitlusega
+### Integratsiooni põhipunktid:
+- **Protokolli arhitektuur**: Hostid, kliendid, serverid ning nende pakutavad tööriistad, ressursid ja viibad
+- **Protokolli praegune voog**: Avastamise metaandmed, olekuta HTTP POST-päringud ja päringupõhised vastused
+- **Transpordiviisid**: stdio kohalike alamprotsesside jaoks ja Streamable HTTP võrgupääsuks; vana GET-voog on pärandlahendus
+- **Turvalisus**: Päritolu valideerimine, kohaliku liidese külge sidumine, autentimine, ebausaldusväärne tööriistaväljund ja liivakastimine
 
-MCP integreerimine näitab, kuidas SLM-e saab täiendada väliste võimekustega, kompenseerides nende väiksemat parameetrite arvu täiustatud funktsionaalsuse kaudu, säilitades samal ajal kohaliku juurutamise ja ressursitõhususe eelised.
+MCP ei sõltu mudeli suurusest ega pakkujast. Serveriga ühendamine ei muuda selle tööriistu automaatselt ohutuks; hostrakendus peab väljundeid valideerima ja õigusi kontrollima.
 
-## Strateegilised Mõjud
+## Strateegilised järeldused
 
-Koos esitlevad need kolm osa terviklikku raamistikku SLM-agentlike süsteemide mõistmiseks ja juurutamiseks. Arenemine põhimõistetest funktsioonikutsumise kaudu MCP integreerimiseni näitab selget teed AI juurutamise demokratiseerimise suunas, kus:
+Need kolm jaotist moodustavad terviku, mis liigub agentide alusteadmistest funktsioonide kutsumise kaudu MCP koostalitlusvõimeni:
 
-- **Tõhusus kohtub võimekusega** optimeeritud väikeste mudelite kaudu
-- **Kulutõhusus** võimaldab laialdast kasutuselevõttu
-- **Standardiseeritud protokollid** tagavad koostalitlusvõime
-- **Kohalik juurutus** säilitab privaatsuse ja vähendab latentsust
+- **Mudeli valik** tasakaalustab ülesande kvaliteedi ja seadme piiranguid
+- **Rakenduse juhitavad tööriistad** võivad mudeli võimekust laiendada
+- **MCP** pakub klientide ja serverite ühendamiseks ühist protokolli
+- **Turvakontrollid** jäävad rakenduse ja serveri vastutusalasse
 
-See areng ei tähista mitte ainult tehnoloogilist edasiminekut, vaid ka paradigmanihet, mis suunab AI-süsteemid muutuma kättesaadavamaks, tõhusamaks ja praktilisemaks. Need süsteemid suudavad tõhusalt toimida ressursipiirangutega keskkondades, pakkudes samal ajal keerukaid agentlikke võimekusi.
-
-SLM-ide kombinatsioon täiustatud juurutusstrateegiate, tugeva funktsioonikutsumise ja standardiseeritud tööriistade integreerimise protokollidega positsioneerib need süsteemid järgmise põlvkonna AI-agentide aluseks, mis muudavad meie suhtlemist ja kasu tehisintellektist erinevates tööstusharudes ja rakendustes.
+Õppetundides kasutatakse võimaluse korral dokumenteeritud kohalikku integratsiooni ning kontrollimata koodimustrid märgitakse selgelt kontseptuaalseteks. Enne näidete rakendusega kohandamist kontrollige pakettide versioone, mudeli võimekust ja turvakäitumist.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

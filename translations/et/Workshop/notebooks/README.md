@@ -1,97 +1,97 @@
-# Töötubade märkmikud
+# Töötoa märkmikud
 
-> **Interaktiivsed Jupyteri märkmikud praktiliseks Edge AI õppimiseks**
+> **Interaktiivsed Jupyteri märkmikud Edge AI praktiliseks õppimiseks**
 >
-> Progressiivsed, iseseisvas tempos juhendatud õppetunnid, mis arenevad lihtsatest jutukompleti näidetest kuni keerukate mitmeagendiliste süsteemideni, kasutades Microsoft Foundry Locali ja väikeseid keelemudeleid.
+> Järkjärgulised omas tempos läbitavad õpetused, mis viivad lihtsatest vestluse lõpetamistest täiustatud mitme agendiga süsteemideni, kasutades Microsoft Foundry Localit ja väikeseid keelemudeleid.
 
 ---
 
 ## 📖 Sissejuhatus
 
-Tere tulemast **EdgeAI algajate töötubade märkmike** kogumikku. Need interaktiivsed Jupyteri märkmikud pakuvad praktilist õppimiskogemust, kus kirjutate, käivitate ja katsetate Edge AI koodi reaalajas.
+Tere tulemast kogusse **EdgeAI for Beginnersi töötoa märkmikud** . Need interaktiivsed Jupyteri märkmikud pakuvad praktilist õpikogemust, kus kirjutate, käivitate ja katsetate Edge AI koodi reaalajas.
 
 ### Miks Jupyteri märkmikud?
 
-Erinevalt traditsioonilistest juhenditest pakuvad need märkmikud:
+Erinevalt tavalistest õpetustest pakuvad need märkmikud järgmist:
 
-- **Interaktiivne õppimine**: Käivitage koodiblokke ja näete koheseid tulemusi
-- **Katsetamine**: Muutke parameetreid ja jälgige muudatusi reaalajas
-- **Dokumentatsioon**: Selgitused ja markdown-rakud juhendavad teid kontseptsioonide kaudu
-- **Taaskäivitatavus**: Töökindlad näited, mida saate uuesti kasutada ja viidata
-- **Visualiseerimine**: Vaadake jõudlusmõõdikuid, manustusi ja tulemusi otse märkmikus
+- **Interaktiivne õpe**: Käivitage koodilahtrid ja vaadake kohe tulemusi
+- **Katsetamine**: Muutke parameetreid ja jälgige muutusi reaalajas
+- **Dokumentatsioon**: Tekstisisesed selgitused ja Markdowni lahtrid juhatavad teid mõistete juurde
+- **Korratavus**: Täielikud töötavad näited, millele saate viidata ja mida taaskasutada
+- **Visualiseerimine**: Vaadake jõudlusnäitajaid, manuseid ja tulemusi otse märkmikus
 
 ### Mis teeb need märkmikud eriliseks?
 
-Iga märkmik on loodud järgides **tootmisvalmis parimaid tavasid**:
+Iga märkmik on koostatud, järgides **tootmisvalmis parimaid tavasid**:
 
-✅ **Täpne vigade käsitlemine** - Delikaatne katkestamine ja informatiivsed veateated  
-✅ **Tüübi vihjed & dokumentatsioon** - Selged funktsioonide signatuurid ja dokumentatsioonitekstid  
-✅ **Jõudluse jälgimine** - Tokeni kasutuse jälgimine ja latentsuse mõõtmised  
-✅ **Mooduldisain** - Taaskasutatavad mustrid, mida saate oma projektides kohandada  
-✅ **Järk-järguline keerukus** - Süsteemne ehitamine varasemate õppesessioonide põhjal
+✅ **Põhjalik veakäsitlus** – sujuv toimimine tõrgete korral ja informatiivsed veateated  
+✅ **Tüübivihjed ja dokumentatsioon** – selged funktsioonide signatuurid ja docstringid  
+✅ **Jõudluse jälgimine** – tokenikasutuse jälgimine ja latentsusaja mõõtmine  
+✅ **Modulaarne ülesehitus** – korduvkasutatavad mustrid, mida saate oma projektidega kohandada  
+✅ **Järkjärguline keerukus** – tugineb süstemaatiliselt eelmistele sessioonidele
 
 ---
 
 ## 🎯 Õpieesmärgid
 
-### Põhioskused, mida arendate
+### Omandatavad põhioskused
 
-Nende märkmike läbimisega omandate:
+Neid märkmikke läbides omandate järgmised oskused:
 
-1. **Kohaliku AI-teenuse haldamine**
-   - Konfigureerige ja haldage Microsoft Foundry Local teenuseid
-   - Valige ja laadige sobivad mudelid vastavalt riistvarale
-   - Jälgige ressursikasutust ja optimeerige jõudlust
-   - Halduge teenuse leidmise ja tervisekontrolliga
+1. **Kohalike AI-teenuste haldamine**
+   - Microsoft Foundry Locali teenuste konfigureerimine ja haldamine
+   - Riistvarale sobivate mudelite valimine ja laadimine
+   - Ressursikasutuse jälgimine ja jõudluse optimeerimine
+   - Teenuste tuvastamise ja seisundi kontrollimise käsitlemine
 
-2. **AI rakenduste arendus**
-   - Rakendage kohalikus keskkonnas OpenAI-ühilduvaid jutukomplekte
-   - Looge voogedastuse liidesed parema kasutajakogemuse jaoks
-   - Kujundage tõhusaid sisendeid väikestele keelemudelitele
-   - Integreerige kohalikud mudelid rakendustesse
+2. **AI-rakenduste arendamine**
+   - OpenAI-ga ühilduvate vestluse lõpetamiste kohalik rakendamine
+   - Parema kasutuskogemuse tagamiseks voogliideste loomine
+   - Väikeste keelemudelite jaoks tõhusate viipade kujundamine
+   - Kohalike mudelite rakendustesse integreerimine
 
-3. **Taastekstimislaiendatud genereerimine (RAG)**
-   - Looge semantiline otsing vektorimanustustega
-   - Põhjendage LLM vastuseid domeenispetsiifiliste dokumentidega
-   - Hinnake RAG kvaliteeti RAGAS mõõdikutega
-   - Skaalake prototüübist tootmiseni
+3. **Otsinguga täiendatud genereerimine (RAG)**
+   - Semantilise otsingu loomine vektor-manustega
+   - LLM-i vastuste sidumine valdkonnapõhiste dokumentidega
+   - RAG-i kvaliteedi hindamine RAGAS-i mõõdikutega
+   - Prototüübist tootmiskeskkonnani skaleerimine
 
 4. **Jõudluse optimeerimine**
-   - Võrrelge systemaalselt mitut mudelit
-   - Mõõtke latentsust, läbilaskevõimet ja esimese tokeni aega
-   - Võrrelge väikesi ja suuri keelemudeleid
-   - Valige optimaalne mudel jõudluse ja kvaliteedi kompromisside põhjal
+   - Mitme mudeli süstemaatiline võrdlustestimine
+   - Latentsusaja, läbilaskevõime ja esimese tokeni aja mõõtmine
+   - Väikeste ja suurte keelemudelite võrdlemine
+   - Jõudluse põhjal optimaalsete mudelite valimine/ja kvaliteedi kompromissid
 
 5. **Mitme agendi orkestreerimine**
-   - Kujundage spetsialiseeritud agendid eri ülesannete jaoks
-   - Rakendage agendi mälu ja konteksti haldust
-   - Koordineerige mitut agenti keerulistes töövoogudes
-   - Looge koordinaatorite mustrid agendite koostööks
+   - Erinevate ülesannete jaoks spetsialiseeritud agentide kujundamine
+   - Agentide mälu ja konteksti haldamise rakendamine
+   - Mitme agendi koordineerimine keerukates töövoogudes
+   - Agentide koostöö koordinaatorimustrite loomine
 
-6. **Intelligentne mudelite marsruutimine**
-   - Rakendage kavatsuste tuvastamist ja mustrimatchimist
-   - Marsruutige päringud sobivatele mudelitele automaatselt
-   - Koostage mitmeastmelised töövood (planeeri → käivita → täienda)
-   - Kujundage skaleeritavaid mudelitööriistade arhitektuure
+6. **Arukas mudelite suunamine**
+   - Kavatsuse tuvastamise ja mustrite sobitamise rakendamine
+   - Päringute automaatne suunamine sobivatele mudelitele
+   - Mitmeetapiliste töötlusahelate loomine (plaani → teosta → täiusta)
+   - Skaleeritavate mudel-tööriistadena arhitektuuride kujundamine
 
 ---
 
 ## 🎓 Õpitulemused
 
-### Mida te ehitate
+### Mida te loote
 
-| Märkmik | Toodang | Nähtavad oskused | Raskusaste |
+| Märkmik | Tulemus | Näidatavad oskused | Raskusaste |
 |----------|-------------|---------------------|------------|
-| **Sessioon 01** | Vestlusrakendus voogedastusega | Teenuse seadistamine, põhilised kompletid, voogedastus UX | ⭐ Algaja |
-| **Sessioon 02 (RAG)** | RAG töövoog koos hindamisega | Manustused, semantiline otsing, kvaliteedimõõdikud | ⭐⭐ Kesktase |
-| **Sessioon 02 (Hindamine)** | RAG kvaliteedihindaja | RAGAS mõõdikud, süstemaatiline hindamine | ⭐⭐ Kesktase |
-| **Sessioon 03** | Mitmemudeline võrdlus | Jõudluse mõõtmine, mudelite võrdlus | ⭐⭐ Kesktase |
-| **Sessioon 04** | SLM vs LLM võrdleja | Kompromisside analüüs, optimeerimisstrateegiad | ⭐⭐⭐ Edasijõudnud |
-| **Sessioon 05** | Mitmeagendi orkestreerija | Agendi kujundus, mälu, koordineerimine | ⭐⭐⭐ Edasijõudnud |
-| **Sessioon 06 (Marsruutija)** | Intelligentsed marsruutimissüsteemid | Kavatsuste tuvastamine, mudelivalik | ⭐⭐⭐ Edasijõudnud |
-| **Sessioon 06 (Töövoog)** | Mitmeastmeline töövoog | Planeeri/käivita/täienda töövood | ⭐⭐⭐ Edasijõudnud |
+| **Sessioon 01** | Vestlusrakendus voogedastusega | Teenuse seadistamine, lihtsad lõpetamised, voogedastuse kasutuskogemus | ⭐ Algaja |
+| **Sessioon 02 (RAG)** | RAG-i töötlusahel hindamisega | Manused, semantiline otsing, kvaliteedimõõdikud | ⭐⭐ Kesktase |
+| **Sessioon 02 (Hindamine)** | RAG-i kvaliteedi hindaja | RAGAS-i mõõdikud, süstemaatiline hindamine | ⭐⭐ Kesktase |
+| **Sessioon 03** | Mitme mudeli võrdlustest | Jõudluse mõõtmine, mudelite võrdlus | ⭐⭐ Kesktase |
+| **Sessioon 04** | Väikeste ja suurte keelemudelite võrdleja | Kompromisside analüüs, optimeerimisstrateegiad | ⭐⭐⭐ Edasijõudnu |
+| **Sessioon 05** | Mitme agendi orkestreerija | Agentide kujundamine, mälu, koordineerimine | ⭐⭐⭐ Edasijõudnu |
+| **Sessioon 06 (Suunaja)** | Arukas suunamissüsteem | Kavatsuse tuvastamine, mudeli valimine | ⭐⭐⭐ Edasijõudnu |
+| **Sessioon 06 (Töötlusahel)** | Mitmeetapiline töötlusahel | Plaan/teosta/täienda töövooge | ⭐⭐⭐ Edasijõudnu |
 
-### Kompetentsuse areng
+### Pädevuse järkjärguline areng
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -104,245 +104,244 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Töötuba ajakava
+## 📅 Töötoa ajakava
 
-### 🚀 Poolpäevane töötuba (3,5 tundi)
+### 🚀 Poolepäevane töötuba (3,5 tundi)
 
-**Sobib ideaalselt: meeskonnatöö koolitused, hackathonid, konverentsi töötubadeks**
+**Sobib suurepäraselt: meeskonnakoolitusteks, häkatonideks, konverentsitöötubadeks**
 
-| Kellaaeg | Kestus | Sessioon | Teemad | Tegevused |
+| Aeg | Kestus | Sessioon | Teemad | Tegevused |
 |------|----------|---------|--------|------------|
-| **0:00** | 30 min | Seadistus & Sissejuhatus | Keskkonna seadistamine, Foundry Local paigaldus | Paigalda sõltuvused, kontrolli seadistust |
-| **0:30** | 30 min | Sessioon 01 | Põhilised jutukompletid, voogedastus | Käivita märkmik, muuda sisendeid |
-| **1:00** | 45 min | Sessioon 02 | RAG töövoog, manustused, hindamine | Ehita RAG süsteem, testi päringuid |
+| **0:00** | 30 min | Seadistamine ja sissejuhatus | Keskkonna seadistamine, Foundry Locali paigaldamine | Sõltuvuste paigaldamine, seadistuse kontrollimine |
+| **0:30** | 30 min | Sessioon 01 | Lihtsad vestluse lõpetamised, voogedastus | Märkmiku käivitamine, viipade muutmine |
+| **1:00** | 45 min | Sessioon 02 | RAG-i töötlusahel, manused, hindamine | RAG-süsteemi loomine, päringute testimine |
 | **1:45** | 15 min | Paus | ☕ Kohv ja küsimused | — |
-| **2:00** | 30 min | Sessioon 03 | Mitmemudeline võrdlus | Võrdle 3+ mudelit |
-| **2:30** | 30 min | Sessioon 04 | SLM vs LLM kompromissid | Analüüsi jõudlus/kvaliteet |
-| **3:00** | 30 min | Sessioon 05-06 | Mitmeagendilised süsteemid & marsruutimine | Uuri edasiarendatud mustreid |
+| **2:00** | 30 min | Sessioon 03 | Mitme mudeli võrdlustestimine | Vähemalt kolme mudeli võrdlemine |
+| **2:30** | 30 min | Sessioon 04 | Väikeste ja suurte keelemudelite kompromissid | Jõudluse analüüsimine/kvaliteet |
+| **3:00** | 30 min | Sessioonid 05–06 | Mitme agendiga süsteemid ja suunamine | Täiustatud mustrite uurimine |
 
-**Tulemus**: Osalejad lahkuvad 6 töötava Edge AI rakenduse ja tootmisvalmis koodimustritega.
+**Tulemus**: Osalejad lahkuvad kuue töötava Edge AI rakenduse ja tootmisvalmis koodimustritega.
 
 ---
 
-### 🎓 Täispäevane töötuba (6 tundi)
+### 🎓 Terve päeva töötuba (6 tundi)
 
-**Sobib ideaalselt: põhjalik koolitus, bootcampid, ülikoolikursused**
+**Sobib suurepäraselt: põhjalikuks koolituseks, intensiivkursusteks, ülikoolikursusteks**
 
-| Kellaaeg | Kestus | Sessioon | Teemad | Tegevused |
+| Aeg | Kestus | Sessioon | Teemad | Tegevused |
 |------|----------|---------|--------|------------|
-| **0:00** | 45 min | Seadistus & Teooria | Keskkonna seadistamine, Edge AI põhialused | Paigalda, kontrolli, arutle kasutusjuhtumite üle |
-| **0:45** | 45 min | Sessioon 01 | Sügav pilguheit jutukomplektidele | Rakenda põhilisi ja voogedastuse vestlusi |
-| **1:30** | 30 min | Paus | ☕ Kohv ja võrgustiku loomine | — |
-| **2:00** | 60 min | Sessioon 02 (mõlemad) | RAG töövoog + RAGAS hindamine | Ehita täielik RAG süsteem |
-| **3:00** | 30 min | Praktiline labor 1 | Kohandatud RAG oma domeenile | Rakenda oma dokumentidele |
-| **3:30** | 30 min | Lõunapaus | 🍽️ | — |
-| **4:00** | 45 min | Sessioon 03 | Võrdlusmetoodika | Süsteemne mudelite võrdlus |
-| **4:45** | 45 min | Sessioon 04 | Optimeerimisstrateegiad | SLM vs LLM analüüs |
-| **5:30** | 60 min | Sessioon 05-06 | Edasijõudnud orkestreerimine | Mitmeagendilised süsteemid, marsruutimine |
-| **6:30** | 30 min | Praktiline labor 2 | Ehita kohandatud agendisüsteem | Kujunda oma orkestreerija |
+| **0:00** | 45 min | Seadistamine ja teooria | Keskkonna seadistamine, Edge AI põhialused | Paigaldamine, kontrollimine, kasutusjuhtude arutelu |
+| **0:45** | 45 min | Sessioon 01 | Vestluse lõpetamiste põhjalik käsitlus | Lihtsa ja voogedastusega vestluse rakendamine |
+| **1:30** | 30 min | Paus | ☕ Kohv ja suhtlusvõrgustumine | — |
+| **2:00** | 60 min | Sessioon 02 (Mõlemad) | RAG-i töötlusahel ja RAGAS-i hindamine | Täieliku RAG-süsteemi loomine |
+| **3:00** | 30 min | Praktiline labor 1 | Teie valdkonna kohandatud RAG | Rakendamine oma dokumentidele |
+| **3:30** | 30 min | Lõuna | 🍽️ | — |
+| **4:00** | 45 min | Sessioon 03 | Võrdlustestimise metoodika | Süstemaatiline mudelite võrdlus |
+| **4:45** | 45 min | Sessioon 04 | Optimeerimisstrateegiad | Väikeste ja suurte keelemudelite analüüs |
+| **5:30** | 60 min | Sessioonid 05–06 | Täiustatud orkestreerimine | Mitme agendiga süsteemid, suunamine |
+| **6:30** | 30 min | Praktiline labor 2 | Kohandatud agendisüsteemi loomine | Oma orkestreerija kujundamine |
 
-**Tulemus**: Sügav Edge AI mustrite mõistmine pluss 2 kohandatud projekti.
+**Tulemus**: Edge AI mustrite põhjalik mõistmine ja kaks kohandatud projekti.
 
 ---
 
-### 📚 Iseseisev õppimine (2 nädalat)
+### 📚 Omas tempos õppimine (2 nädalat)
 
-**Sobib ideaalselt: iseseisvad õppijad, veebikursused, iseseisev õpe**
+**Sobib suurepäraselt: üksikõppijatele, veebikursustele, iseseisvaks õppimiseks**
 
-#### 1. nädal: Alused (6 tundi)
-
-| Päev | Fookus | Kestus | Märkmikud | Kodutöö |
-|-----|-------|----------|-----------|----------|
-| **Esmaspäev** | Seadistus & Alused | 1,5 tundi | Sessioon 01 | Muutke sisendeid, testige voogedastust |
-| **Kolmapäev** | RAG alused | 2 tundi | Sessioon 02 (mõlemad) | Lisage oma dokumendid |
-| **Reede** | Võrdlus | 1,5 tundi | Sessioon 03 | Võrrelge täiendavaid mudeleid |
-| **Laupäev** | Kordamine & Praktika | 1 tund | Kõik 1. nädalast | Täitke harjutusi, siluge vigu |
-
-#### 2. nädal: Edasijõudnud (5 tundi)
+#### 1. nädal: põhialused (6 tundi)
 
 | Päev | Fookus | Kestus | Märkmikud | Kodutöö |
 |-----|-------|----------|-----------|----------|
-| **Esmaspäev** | Optimeerimine | 1,5 tundi | Sessioon 04 | Dokumenteerige kompromissid |
-| **Kolmapäev** | Mitmeagendilised süsteemid | 2 tundi | Sessioon 05 | Kujundage kohandatud agendid |
-| **Reede** | Intelligentsed marsruudid | 1,5 tundi | Sessioon 06 (mõlemad) | Looge marsruutimise loogika |
-| **Laupäev** | Lõppprojekt | 2 tundi | Integreerimine | Kombineerige mitu mustrit |
+| **E** | Seadistamine ja alused | 1,5 tundi | Sessioon 01 | Viipade muutmine, voogedastuse testimine |
+| **K** | RAG-i põhialused | 2 tundi | Sessioon 02 (mõlemad) | Oma dokumentide lisamine |
+| **R** | Võrdlustestimine | 1,5 tundi | Sessioon 03 | Lisamudelite võrdlemine |
+| **L** | Kordamine ja harjutamine | 1 tund | Kõik 1. nädala teemad | Harjutuste lahendamine, vigade silumine |
 
-**Tulemus**: Edge AI mustrite valdamine ja portfoolioprojekt.
+#### 2. nädal: edasijõudnutele (5 tundi)
+
+| Päev | Fookus | Kestus | Märkmikud | Kodutöö |
+|-----|-------|----------|-----------|----------|
+| **E** | Optimeerimine | 1,5 tundi | Sessioon 04 | Kompromisside dokumenteerimine |
+| **K** | Mitme agendiga süsteemid | 2 tundi | Sessioon 05 | Kohandatud agentide kujundamine |
+| **R** | Arukas suunamine | 1,5 tundi | Sessioon 06 (mõlemad) | Suunamisloogika loomine |
+| **L** | Lõputöö | 2 tundi | Integreerimine | Mitme mustri ühendamine |
+
+**Tulemus**: Edge AI mustrite valdamine ja portfooliosse sobiv projekt.
 
 ---
 
 ## 📔 Märkmike kirjeldused
 
-### 📘 Sessioon 01: Jutuka algus
+### 📘 Sessioon 01: Vestluse algseadistus
 **Fail**: `session01_chat_bootstrap.ipynb`  
-**Kestus**: 20-30 minutit  
-**Eeldused**: Puuduvad  
+**Kestus**: 20–30 minutit  
+**Eeltingimused**: Puuduvad  
 **Raskusaste**: ⭐ Algaja
 
 **Mida õpite**:
-- Paigaldage ja konfigureerige Foundry Local Python SDK
-- Kasutage `FoundryLocalManager` automaatseks teenuste leidmiseks
-- Rakendage põhilised vestluskõnede lõpetused OpenAI-ühilduva API-ga
-- Looge voogedastuse vastused parema kasutajakogemuse tagamiseks
-- Haldage vigu ja teenuse kättesaamatusi ladusalt
+- Foundry Locali Python SDK paigaldamine ja konfigureerimine
+- Kasutage `FoundryLocalManager` teenuse automaatseks tuvastamiseks
+- Lihtsate vestluse lõpetamiste rakendamine OpenAI-ga ühilduva API abil
+- Voogvastuste loomine parema kasutuskogemuse tagamiseks
+- Vigade ja teenuse kättesaamatuse sujuv käsitlemine
 
-**Põhikontseptsioonid**: Teenuse haldus, jutukompletid, voogedastus, vigade käsitlemine
+**Põhimõisted**: Teenusehaldus, vestluse lõpetamised, voogedastus, veakäsitlus
 
-**Te ehitate**: Interaktiivne juturakendus koos voogedastuse toega
+**Mida loote**: Interaktiivne vestlusrakendus voogedastuse toega
 
 ---
 
-### 📗 Sessioon 02: RAG töövoog
+### 📗 Sessioon 02: RAG-i töötlusahel
 **Fail**: `session02_rag_pipeline.ipynb`  
-**Kestus**: 30-45 minutit  
-**Eeldused**: Sessioon 01  
+**Kestus**: 30–45 minutit  
+**Eeltingimused**: Sessioon 01  
 **Raskusaste**: ⭐⭐ Kesktase
 
 **Mida õpite**:
-- Rakendage Taastekstimislaiendatud genereerimise (RAG) mustrit
-- Looge vektorimanustusi kasutades sentence-transformers raamistiku
-- Looge semantiline otsing kas kooskõlapõhise lähendusega
-- Põhjendage LLM vastuseid domeenidokumentidega
-- Kasutage valikuliste sõltuvuste kontrollimiseks importi kaitseid
+- Otsinguga täiendatud genereerimise rakendamine (RAG) muster
+- Vektormanuste loomine sentence-transformersiga
+- Semantilise otsingu loomine koosinus-sarnasuse abil
+- LLM-i vastuste sidumine valdkonna dokumentidega
+- Valikuliste sõltuvuste käsitlemine impordikontrollidega
 
-**Põhikontseptsioonid**: RAG arhitektuur, manustused, semantiline otsing, vektorsarnasus
+**Põhimõisted**: RAG-i arhitektuur, manused, semantiline otsing, vektorite sarnasus
 
-**Te ehitate**: Dokumentidel põhinev küsimuste-vastuste süsteem
+**Mida loote**: Dokumentidele tuginev küsimuste-vastuste süsteem
 
 ---
 
-### 📗 Sessioon 02: RAG hindamine RAGAS-iga
+### 📗 Sessioon 02: RAG-i hindamine RAGAS-iga
 **Fail**: `session02_rag_eval_ragas.ipynb`  
-**Kestus**: 30-45 minutit  
-**Eeldused**: Sessioon 02 RAG töövoog  
+**Kestus**: 30–45 minutit  
+**Eeltingimused**: Sessioon 02: RAG-i töötlusahel  
 **Raskusaste**: ⭐⭐ Kesktase
 
 **Mida õpite**:
-- Hinnake RAG kvaliteeti tööstuslike standardite mõõdikute alusel
-- Mõõtke konteksti asjakohasust, vastuseks asjakohasust, usaldusväärsust
-- Kasutage RAGAS raamistiku süstemaatiliseks hindamiseks
-- Tuvastage ja parandage RAG kvaliteediprobleeme
-- Looge hindamisdomeenid oma domeeni jaoks
+- RAG-i kvaliteedi hindamine valdkonna standardmõõdikutega
+- Konteksti asjakohasuse, vastuse asjakohasuse ja tõepärasuse mõõtmine
+- RAGAS-i raamistiku kasutamine süstemaatiliseks hindamiseks
+- RAG-i kvaliteediprobleemide tuvastamine ja parandamine
+- Oma valdkonna hindamisandmestike loomine
 
-**Põhikontseptsioonid**: RAG hindamine, RAGAS mõõdikud, kvaliteedi mõõtmine, süstemaatiline testimine
+**Põhimõisted**: RAG-i hindamine, RAGAS-i mõõdikud, kvaliteedi mõõtmine, süstemaatiline testimine
 
-**Te ehitate**: RAG kvaliteedihindamise raamistik
+**Mida loote**: RAG-i kvaliteedi hindamise raamistik
 
 ---
 
-### 📙 Sessioon 03: OSS mudelite võrdlus
+### 📙 Sessioon 03: Avatud lähtekoodiga mudelite võrdlustestimine
 **Fail**: `session03_benchmark_oss_models.ipynb`  
-**Kestus**: 30-45 minutit  
-**Eeldused**: Sessioon 01  
+**Kestus**: 30–45 minutit  
+**Eeltingimused**: Sessioon 01  
 **Raskusaste**: ⭐⭐ Kesktase
 
 **Mida õpite**:
-- Süsteemselt võrdle mitut mudelit
-- Mõõda latentsust, läbilaskevõimet, esimese tokeni aega
-- Rakenda ladusat katkestamist mudelirikkete korral
-- Võrdle jõudlust mudelseeriate kaupa
-- Visualiseeri ja analüüsi võrdluse tulemusi
+- Mitme mudeli süstemaatiline võrdlustestimine
+- Latentsusaja, läbilaskevõime ja esimese tokeni aja mõõtmine
+- Mudelitõrgete korral sujuva toimimise rakendamine
+- Jõudluse võrdlemine eri mudeliperede vahel
+- Võrdlustesti tulemuste visualiseerimine ja analüüsimine
 
-**Põhikontseptsioonid**: Jõudluse võrdlus, latentsuse mõõtmine, mudelite võrdlus, statistiline analüüs
+**Põhimõisted**: Jõudluse võrdlustestimine, latentsusaja mõõtmine, mudelite võrdlemine, statistiline analüüs
 
-**Te ehitate**: Mitme mudeli võrdluse paket
+**Mida loote**: Mitme mudeli võrdlustestide komplekt
 
 ---
 
-### 📙 Sessioon 04: Mudelite võrdlus (SLM vs LLM)
+### 📙 Sessioon 04: Mudelite võrdlus (Väike ja suur keelemudel)
 **Fail**: `session04_model_compare.ipynb`  
-**Kestus**: 30-45 minutit  
-**Eeldused**: Sessioonid 01, 03  
-**Raskusaste**: ⭐⭐⭐ Edasijõudnud
+**Kestus**: 30–45 minutit  
+**Eeltingimused**: Sessioonid 01 ja 03  
+**Raskusaste**: ⭐⭐⭐ Edasijõudnu
 
 **Mida õpite**:
-- Võrrelge väikeseid ja suuri keelemudeleid
-- Analüüsige jõudluse ja kvaliteedi kompromisse
-- Mõõtke edge-seadmete sobivuse mõõdikuid
-- Valige optimaalsed mudelid juurutuse piirangute jaoks
-- Dokumenteerige mudelivaliku otsustuskriteeriumid
+- Väikeste ja suurte keelemudelite võrdlemine
+- Jõudluse ja kvaliteedi kompromisside analüüsimine
+- Servas kasutamiseks sobivuse mõõdikute mõõtmine
+- Juurutuspiirangutele optimaalsete mudelite valimine
+- Mudeli valiku kriteeriumide dokumenteerimine
 
-**Põhikontseptsioonid**: Mudeli valik, kompromisside analüüs, optimeerimisstrateegiad, juurutuse planeerimine
+**Põhimõisted**: Mudeli valik, kompromisside analüüs, optimeerimisstrateegiad, juurutuse kavandamine
 
-**Te ehitate**: SLM vs LLM võrdlusraamistik
+**Mida loote**: Väikeste ja suurte keelemudelite võrdlusraamistik
 
 ---
 
 ### 📕 Sessioon 05: Mitme agendi orkestreerija
 **Fail**: `session05_agents_orchestrator.ipynb`  
-**Kestus**: 45-60 minutit  
-**Eeldused**: Sessioonid 01-02  
-**Raskusaste**: ⭐⭐⭐ Edasijõudnud
+**Kestus**: 45–60 minutit  
+**Eeltingimused**: Sessioonid 01–02  
+**Raskusaste**: ⭐⭐⭐ Edasijõudnu
 
 **Mida õpite**:
-- Kujundage spetsialiseeritud agendid erinevateks ülesanneteks
-- Rakendage agendi mälu ja konteksti haldus
-- Looge koordinaatormustrid agentide koostöö jaoks
-- Haldage agentide suhtlust ja tööülekandeid
-- Jälgige mitme agendi süsteemi jõudlust
+- Erinevate ülesannete jaoks spetsialiseeritud agentide kujundamine
+- Agentide mälu ja konteksti haldamise rakendamine
+- Agentide koostöö koordinaatorimustrite loomine
+- Agentidevahelise suhtluse ja üleandmiste käsitlemine
+- Mitme agendiga süsteemi jõudluse jälgimine
 
-**Põhikontseptsioonid**: Agendi arhitektuur, koordinaatori mustrid, mälu haldus, agentide orkestreerimine
+**Põhimõisted**: Agendi arhitektuur, koordinaatorimustrid, mäluhaldus, agentide orkestreerimine
 
-**Te ehitate**: Mitmeagendilise süsteemi koos koordinaatori ja spetsialistidega
+**Mida loote**: Mitme agendiga süsteem koordinaatori ja spetsialistidega
 
 ---
 
-### 📕 Sessioon 06: Mudelite marsruutija
+### 📕 Sessioon 06: Mudelite suunaja
 **Fail**: `session06_models_router.ipynb`  
-**Kestus**: 30-45 minutit  
-**Eeldused**: Sessioonid 01, 03  
-**Raskusaste**: ⭐⭐⭐ Edasijõudnud
+**Kestus**: 30–45 minutit  
+**Eeltingimused**: Sessioonid 01 ja 03  
+**Raskusaste**: ⭐⭐⭐ Edasijõudnu
 
 **Mida õpite**:
-- Rakendage kavatsuste tuvastamist ja mustrimatchimist
-- Looge märksõnapõhised mudelite marsruutimised
-- Marsruutige päringud sobivatele mudelitele automaatselt
-- Konfigureerige mitme mudeli registrid
-- Jälgige marsruutimisotsuseid ja jõudlust
+- Kavatsuse tuvastamise ja mustrite sobitamise rakendamine
+- Märksõnapõhise mudelite suunamise loomine
+- Päringute automaatne suunamine sobivatele mudelitele
+- Mitme mudeliga registrite konfigureerimine
+- Suunamisotsuste ja jõudluse jälgimine
 
-**Põhikontseptsioonid**: Kavatsuste tuvastamine, mudeli marsruutimine, mustri sobitamine, intelligentne valik
+**Põhimõisted**: Kavatsuse tuvastamine, mudelite suunamine, mustrite sobitamine, arukas valimine
 
-**Te ehitate**: Intelligentsed mudelite marsruutimissüsteem
+**Mida loote**: Arukas mudelite suunamissüsteem
 
 ---
 
-### 📕 Sessioon 06: Mitmeastmeline töövoog
+### 📕 Sessioon 06: Mitmeetapiline töötlusahel
 **Fail**: `session06_models_pipeline.ipynb`  
-**Kestus**: 30-45 minutit  
-**Eeldused**: Sessioonid 01, 06 marsruutija  
-**Raskusaste**: ⭐⭐⭐ Edasijõudnud
+**Kestus**: 30–45 minutit  
+**Eeltingimused**: Sessioonid 01 ja 06: suunaja  
+**Raskusaste**: ⭐⭐⭐ Edasijõudnu
 
 **Mida õpite**:
-- Looge mitmeastmelised AI töövood (planeeri → käivita → täienda)
-- Integreerige marsruutija intelligentseks mudelivalikuks
-- Rakendage töövoogude vigade käsitlemine ja taastumine
-- Jälgige töövoo jõudlust ja etappe
-- Kujundage skaleeritavad mudel-tööriistade arhitektuurid
+- Mitmeetapiliste AI töötlusahelate loomine (plaani → teosta → täiusta)
+- Suunaja integreerimine arukaks mudelivalikuks
+- Töötlusahela veakäsitluse ja taastumise rakendamine
+- Töötlusahela jõudluse ja etappide jälgimine
+- Skaleeritavate mudel-tööriistadena arhitektuuride kujundamine
 
+**Põhimõisted**: Töötlusahela arhitektuur, mitmeetapiline töötlus, veast taastumine, skaleeritavuse mustrid
 
-**Põhimõisted**: Torujuhtme arhitektuur, mitmeastmeline töötlemine, vigade taastumine, skaleeritavuse mustrid
-
-**Sa ehitad**: Mitmeastmeline intelligentne torujuhe koos marsruutimisega
+**Mida loote**: Arukas mitmeetapiline suunamisega töötlusahel
 
 ---
 
 ## 🚀 Alustamine
 
-### Nõuded
+### Eeltingimused
 
 **Süsteeminõuded**:
-- **OS**: Windows 10/11, macOS 11+ või Linux (Ubuntu 20.04+)
-- **RAM**: vähemalt 8GB, soovitatav 16GB+
-- **Salvestusruum**: mudelite jaoks vähemalt 10GB vaba ruumi
-- **Riistvara**: CPU AVX2-ga; GPU (CUDA, Qualcomm NPU) valikuline
+- **Operatsioonisüsteem**: Windows 10/11, macOS 11+ või Linux (Ubuntu 20.04+)
+- **RAM**: vähemalt 8 GB, soovitatavalt 16 GB või rohkem
+- **Salvestusruum**: mudelite jaoks vähemalt 10 GB vaba ruumi
+- **Riistvara**: AVX2-ga protsessor; GPU (CUDA, Qualcomm NPU) valikuline
 
 **Tarkvaranõuded**:
-- **Python 3.8+** koos pipiga
-- **Jupyter Notebook** või **VS Code** koos Jupyteri laiendiga
-- **Microsoft Foundry Local** installitud ja konfigureeritud
+- **Python 3.11+** koos pipiga
+- **Jupyter Notebook** või **VS Code** Jupyteri laiendusega
+- **Microsoft Foundry Local** paigaldatud ja konfigureeritud
 - **Git** (hoidla kloonimiseks)
 
-### Paigaldusjuhised
+### Paigaldamise juhised
 
 #### 1. Paigalda Foundry Local
 
@@ -362,229 +361,242 @@ brew install foundrylocal
 foundry --version
 ```
 
-#### 2. Loo Python keskkond
+#### 2. Seadista Pythoni keskkond
 
 ```bash
-# Liigu kausta Workshop
+# Navigate to Workshop directory
 cd Workshop
 
-# Loo virtuaalne keskkond
+# Create virtual environment
 python -m venv .venv
 
-# Aktiveeri virtuaalne keskkond
+# Activate virtual environment
 # Windows
 .venv\Scripts\activate
 # macOS/Linux
 source .venv/bin/activate
 
-# Paigalda sõltuvused
+# Install dependencies
 pip install -r requirements.txt
 ```
 
 #### 3. Käivita Foundry Local
 
 ```bash
-# Lae mudel (vajadusel laeb automaatselt alla)
-foundry model run phi-4-mini
+# Load a model (auto-downloads if needed)
+foundry run phi-4-mini
 
-# Kontrolli, kas teenus töötab
-foundry service status
+# Verify service is running
+foundry server status
 ```
 
-#### 4. Ava Jupyter
+#### 4. Käivita Jupyter
 
 ```bash
-# Käivita Jupyter Notebook
+# Start Jupyter Notebook
 jupyter notebook notebooks/
 
-# Või kasuta VS Code'i koos Jupyter laiendiga
+# Or use VS Code with Jupyter extension
 code notebooks/
 ```
 
-### Kiire kontroll
+### Kiirkontroll
 
-Käivita see Python rakus seadistuse kontrollimiseks:
+Käivita seadistuse kontrollimiseks see Pythoni lahtris:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initsialiseeri haldur (leiab teenuse automaatselt)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Sea OpenAI klient
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
+
+# Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
-# Testi vestluse lõpetamist
+# Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Oodatav väljund**: Tervituse vastus kohalikust mudelist.
+**Oodatav väljund**: Kohaliku mudeli tervitav vastus.
 
 ---
 
-## 📝 Töötuba: parimad tavad
+## 📝 Töötoa head tavad
 
 ### Juhendajatele
 
 **Enne töötuba**:
-- ✅ Saada paigaldusjuhised 1 nädal ette
-- ✅ Testi kõiki märkmikke sihtseadmel
-- ✅ Valmista ette tõrkeotsingu juhend tavapäraste probleemide jaoks
-- ✅ Hoia varumudeleid valmis (phi-3.5-mini, kui phi-4-mini ebaõnnestub)
-- ✅ Loo ühine vestluskanal küsimusteks
+- ✅ Saada paigaldusjuhised nädal aega ette
+- ✅ Testi kõiki märkmikke sihtriistvaral
+- ✅ Koosta levinud probleemide tõrkeotsingu juhend
+- ✅ Hoia varumudelid valmis (phi-3.5-mini juhuks, kui phi-4-mini ei tööta)
+- ✅ Loo küsimuste jaoks ühine vestluskanal
 
 **Töötoa ajal**:
-- ✅ Alusta kiire keskkonna kontrolliga (5 minutit)
-- ✅ Jaga tõrkeotsingu ressursse kohe
-- ✅ Julgusta eksperimenteerimist ja muudatusi
-- ✅ Kasuta pauside strateegilist paigutamist (iga kahe seansi järel)
-- ✅ Hoia assistendid saadaval individuaalseks abiks
+- ✅ Alusta keskkonna kiire kontrolliga (5 minutit)
+- ✅ Jaga tõrkeotsingu materjale kohe
+- ✅ Julgusta katsetama ja muudatusi tegema
+- ✅ Kasuta pause läbimõeldult (iga 2 sessiooni järel)
+- ✅ Võimalda juhendajate abi individuaalselt
 
 **Pärast töötuba**:
-- ✅ Jaga terveid töömärkmikke ja lahendusi
-- ✅ Paku linke lisamaterjalidele
-- ✅ Koosta tagasiside küsitlus parenduseks
-- ✅ Paku järelkordamiste tunde küsimusteks
+- ✅ Jaga täielikke töökorras märkmikke ja lahendusi
+- ✅ Jaga linke lisamaterjalidele
+- ✅ Koosta täiustamiseks tagasisideküsitlus
+- ✅ Paku järelküsimuste jaoks konsultatsiooniaegu
 
 ### Õppijatele
 
-**Maksimeeri õppimist**:
-- ✅ Lõpeta seadistamine enne töötuba
-- ✅ Käivita ise iga koodirakk (ära ainult loe)
-- ✅ Katseta parameetreid ja küsimusi
-- ✅ Tee märkmeid tähelepanekute ja raskuste kohta
-- ✅ Küsi abi takistuste korral (kaasalased võivad sama küsimusega)
+**Õpi võimalikult palju**:
+- ✅ Tee seadistus enne töötoa algust lõpuni
+- ✅ Käivita iga koodilahter ise (ära piirdu lugemisega)
+- ✅ Katseta parameetrite ja viipadega
+- ✅ Tee märkmeid tähelepanekute ja probleemide kohta
+- ✅ Küsi abi, kui jääd hätta (tõenäoliselt on teistel sama küsimus)
 
-**Tavalised vead, mida vältida**:
-- ❌ Järjekorrast mööda hiilimine (käivita järjestikku)
-- ❌ Vigade sõnumite tähelepanuta jätmine
-- ❌ Kiirustamine arusaamata sisu
-- ❌ Markdown selgituste ignoreerimine
+**Levinud vead, mida vältida**:
+- ❌ Koodilahtrite käivitamine vales järjekorras (käivita järjest)
+- ❌ Veateadete hooletu lugemine
+- ❌ Kiirustamine ilma sisust aru saamata
+- ❌ Markdown-selgituste eiramine
 - ❌ Muudetud märkmike salvestamata jätmine
 
-**Silumise nipid**:
-1. **Teenust ei käivitata**: Kontrolli `foundry service status`
-2. **Importimisvead**: Veendu, et virtuaalne keskkond on aktiivne
-3. **Mudelit ei leitud**: Käivita `foundry model ls` laetud mudelite loendamiseks
-4. **Aeglane töö**: Kontrolli RAMi kasutust, sulge muud rakendused
-5. **Ebakorrektsed tulemused**: Taaskäivita kernel ja käivita kõik rakud algusest peale
+**Silumisnõuanded**:
+1. **Teenus ei tööta**: Kontrolli `foundry server status`
+2. **Impordivead**: Veendu, et virtuaalkeskkond on aktiveeritud
+3. **Mudel puudub**: Käivita `foundry model list` laaditud mudelite loetlemiseks
+4. **Aeglane jõudlus**: Kontrolli RAM-i kasutust ja sulge muud rakendused
+5. **Ootamatud tulemused**: Taaskäivita kernel ja käivita kõik lahtrid algusest peale
 
 ---
 
 ## 🔗 Lisamaterjalid
 
-### Töötuba materjalid
+### Töötoa materjalid
 
-- **[Töötoa peamine juhend](../Readme.md)** - Ülevaade, õppimise eesmärgid, karjäärivõimalused
-- **[Python näited](../../../../Workshop/samples)** - Vastavad Python skriptid igale sessioonile
-- **[Sessioonijuhendid](../../../../Workshop)** - Üksikasjalikud markdown juhendid (Sessioon01-06)
-- **[Skriptid](../../../../Workshop/scripts)** - Kontrolli- ja testimisriistad
-- **[Tõrkeotsing](./TROUBLESHOOTING.md)** - Tavapärased probleemid ja lahendused
-- **[Kiire algus](./quickstart.md)** - Kiiresti otsast alustamise juhend
+- **[Töötoa põhijuhend](../Readme.md)** - Ülevaade, õpieesmärgid, karjäärivõimalused
+- **[Pythoni näited](../../../../Workshop/samples)** - Iga sessiooni vastavad Pythoni skriptid
+- **[Sessioonide juhendid](../../../../Workshop)** - Üksikasjalikud Markdown-juhendid (Session01-06)
+- **[Skriptid](../../../../Workshop/scripts)** - Kontrollimis- ja testimisutiliidid
+- **[Tõrkeotsing](./TROUBLESHOOTING.md)** - Levinud probleemid ja lahendused
+- **[Kiirstart](./quickstart.md)** - Kiirjuhend alustamiseks
 
 ### Dokumentatsioon
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Microsofti ametlik dokumentatsioon
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK viide
-- **[Sentence Transformers](https://www.sbert.net/)** - Sisutamise mudelite dokumentatsioon
-- **[RAGAS raamistik](https://docs.ragas.io/)** - RAG hindamismõõdikud
+- **[Foundry Locali dokumentatsioon](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Microsofti ametlik dokumentatsioon
+- **[OpenAI Pythoni SDK](https://github.com/openai/openai-python)** - OpenAI SDK viitedokumentatsioon
+- **[Sentence Transformers](https://www.sbert.net/)** - Manustamismudelite dokumentatsioon
+- **[RAGAS Framework](https://docs.ragas.io/)** - RAG-i hindamismõõdikud
 
 ### Kogukond
 
-- **[GitHub Arutelud](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Küsi küsimusi, jaga projekte
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Reaalajas kogukonna tugi
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Tehniline Q&A
+- **[GitHubi arutelud](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Esita küsimusi ja jaga projekte
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Kogukonna reaalajas tugi
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Tehnilised küsimused ja vastused
 
 ---
 
-## 🎯 Õppeteekonna soovitused
+## 🎯 Soovituslik õpitee
 
-### Algajate rada (Alusta siit)
+### Algajate õpitee (Alusta siit)
 
-1. **Sessioon 01** - Vestluse alustus
-2. **Sessioon 02** - RAG torujuhe
-3. **Sessioon 03** - Mudelite võrdlus
+1. **Sessioon 01** - Vestluse alglaadimine
+2. **Sessioon 02** - RAG-töövoog
+3. **Sessioon 03** - Mudelite võrdluskatse
 
 **Aeg**: ~2 tundi | **Fookus**: Põhimustrid
 
 ---
 
-### Kesktaseme rada
+### Kesktaseme õpitee
 
-1. Lõpeta algajate rada
-2. **Sessioon 02** - RAG hindamine
-3. **Sessioon 04** - Mudelite võrdlemine
+1. Läbi algajate õpitee
+2. **Sessioon 02** - RAG-i hindamine
+3. **Sessioon 04** - Mudelite võrdlus
 
 **Aeg**: ~4 tundi | **Fookus**: Kvaliteet ja optimeerimine
 
 ---
 
-### Edasijõudnute rada (Täispikk töötuba)
+### Edasijõudnute õpitee (Kogu töötuba)
 
-1. Lõpeta kesktaseme rada
-2. **Sessioon 05** - Mitme agendi orkestreerija
-3. **Sessioon 06** - Mudelite marsruutija
-4. **Sessioon 06** - Mitmeastmeline torujuhe
+1. Läbi kesktaseme õpitee
+2. **Sessioon 05** - Mitme agendiga orkestraator
+3. **Sessioon 06** - Mudelisuunaja
+4. **Sessioon 06** - Mitmeastmeline töövoog
 
-**Aeg**: ~6 tundi | **Fookus**: Tootmismustrid
+**Aeg**: ~6 tundi | **Fookus**: Tootmiskeskkonna mustrid
 
 ---
 
-### Kohandatud projekti rada
+### Kohandatud projekti õpitee
 
-1. Lõpeta algajate rada (sessioonid 01-03)
-2. Vali ÜKS edasijõudnud sessioon eesmärgipõhiselt:
-   - **RAG rakenduse ehitus?** → Sessioon 02 hindamine
-   - **Töökiiruse optimeerimine?** → Sessioon 04 võrdlus
-   - **Kompleksne töövoog?** → Sessioon 05 orkestreerija
-   - **Skaleeritav arhitektuur?** → Sessioon 06 marsruutija + torujuhe
+1. Läbi algajate õpitee (Sessioonid 01–03)
+2. Vali oma eesmärgi põhjal ÜKS edasijõudnute sessioon:
+   - **RAG-rakenduse loomine?** → Sessioon 02: hindamine
+   - **Jõudluse optimeerimine?** → Sessioon 04: võrdlus
+   - **Keerukad töövood?** → Sessioon 05: orkestraator
+   - **Skaleeritav arhitektuur?** → Sessioon 06: suunaja + töövoog
 
-**Aeg**: ~3 tundi | **Fookus**: Projekti spetsiifilised oskused
+**Aeg**: ~3 tundi | **Fookus**: Projektipõhised oskused
 
 ---
 
 ## 📊 Edu mõõdikud
 
-Jälgi oma edenemist nende verstapostidega:
+Jälgi oma edusamme järgmiste verstapostide abil:
 
-- [ ] **Seadistamine lõpetatud** - Foundry Local töötab, kõik sõltuvused paigaldatud
-- [ ] **Esimene vestlus** - Sessioon 01 lõpetatud, voogedastus töötab
-- [ ] **RAG ehitatud** - Sessioon 02 lõpetatud, dokumentide KKV süsteem toimib
-- [ ] **Mudelite võrdlus tehtud** - Sessioon 03 lõpetatud, soorituse andmed kogutud
-- [ ] **Kompromissid analüüsitud** - Sessioon 04 lõpetatud, mudeli valiku kriteeriumid dokumenteeritud
-- [ ] **Agendid orkestreeritud** - Sessioon 05 lõpetatud, mitmeagendisüsteem töötab
-- [ ] **Marsruutimine rakendatud** - Sessioon 06 lõpetatud, intelligentne mudelivalik toimib
-- [ ] **Kohandatud projekt** - Töötoa mustrite rakendamine oma juhtumil
+- [ ] **Seadistus valmis** - Foundry Local töötab ja kõik sõltuvused on paigaldatud
+- [ ] **Esimene vestlus** - Sessioon 01 läbitud, voogedastusega vestlus töötab
+- [ ] **RAG loodud** - Sessioon 02 läbitud, dokumentide küsimuste-vastuste süsteem töötab
+- [ ] **Mudelid võrdlustestitud** - Sessioon 03 läbitud, jõudlusandmed kogutud
+- [ ] **Kompromissid analüüsitud** - Sessioon 04 läbitud, mudeli valikukriteeriumid dokumenteeritud
+- [ ] **Agendid orkestreeritud** - Sessioon 05 läbitud, mitme agendiga süsteem töötab
+- [ ] **Suunamine rakendatud** - Sessioon 06 läbitud, nutikas mudelivalik töötab
+- [ ] **Kohandatud projekt** - Rakendasid töötoa mustreid enda kasutusjuhul
 
 ---
 
-## 🤝 Panustamine
+## 🤝 Kaasaitamine
 
-Leidsid vea või on ettepanek? Ootame panuseid!
+Leidsid probleemi või soovid midagi soovitada? Ootame kaastööd!
 
-- **Teata vigadest**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Pane etteparandusi**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Esita PR-e**: Järgi [panustamisjuhiseid](../../AGENTS.md)
+- **Teata probleemist**: [GitHubi probleemid](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Soovita täiustusi**: [GitHubi arutelud](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Esita PR-e**: Järgi [Kaasaitamise juhised](../../AGENTS.md)
 
 ---
 
 ## 📄 Litsents
 
-See töötuba on osa [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) hoidlast ja on litsentseeritud all [MIT litsentsi](../../../../LICENSE) alusel.
+See töötuba on osa hoidlast [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) ja seda levitatakse litsentsi alusel [MIT License](../../../../LICENSE).
 
 ---
 
-**Valmis tootmiskõlblike Edge AI rakenduste ehitamiseks?**  
-**Alusta [sessioonist 01: Vestluse alustus](./session01_chat_bootstrap.ipynb) →**
+**Kas oled valmis looma tootmiskeskkonnaks sobivaid Edge AI rakendusi?**  
+**Alusta siit: [Sessioon 01: vestluse alglaadimine](./session01_chat_bootstrap.ipynb) →**
 
 ---
 

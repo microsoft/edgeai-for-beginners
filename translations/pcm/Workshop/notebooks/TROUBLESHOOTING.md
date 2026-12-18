@@ -1,41 +1,41 @@
-# Workshop Notebooks - Troubleshooting Guide
+# Workshop Notebooks - Gida fọ́rọ̀ṣòro
 
-## Table of Contents
+## Atọ́ka Àkóónú
 
-- [Common Issues and Solutions](../../../../Workshop/notebooks)
-- [Session 04 Specific Issues](../../../../Workshop/notebooks)
-- [Session 05 Specific Issues](../../../../Workshop/notebooks)
-- [Session 06 Specific Issues](../../../../Workshop/notebooks)
-- [Hardware-Specific Issues](../../../../Workshop/notebooks)
-- [Diagnostic Commands](../../../../Workshop/notebooks)
-- [Getting Help](../../../../Workshop/notebooks)
+- [Àwọn ìṣòro tó wọ́pọ̀ àti ojútùú wọn](#common-issues-and-solutions)
+- [Àwọn ìṣòro pàtó ti Session 04](#session-04-specific-issues)
+- [Àwọn ìṣòro pàtó ti Session 05](#session-05-specific-issues)
+- [Àwọn ìṣòro pàtó ti Session 06](#session-06-specific-issues)
+- [Àwọn ìṣòro tó jẹ mọ́ hardware](#hardware-specific-issues)
+- [Àwọn àṣẹ ìṣàyẹ̀wò](#diagnostic-commands)
+- [Bí o ṣe lè rí ìrànlọ́wọ́](#getting-help)
 
 ---
 
-## Common Issues and Solutions
+## Àwọn ìṣòro tó wọ́pọ̀ àti ojútùú wọn
 
-### 🔴 CUDA Out of Memory
+### 🔴 CUDA Kò Ní Memory Tó
 
-**Error Message:**
+**Ọ̀rọ̀ àṣìṣe:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Root Cause:** GPU no get enough VRAM to load di model.
+**Ohun tó fa á:** GPU kò ní VRAM tó láti gbé model wọlé.
 
-**Solutions:**
+**Àwọn ojútùú:**
 
-#### Option 1: Use CPU Variants (Recommended)
+#### Ọ̀nà 1: Lo CPU Variants (A ṣeduro èyí)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Option 2: Use Smaller Models on GPU
+#### Ọ̀nà 2: Lo Àwọn Model Kékeré lórí GPU
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,98 +43,98 @@ CATALOG = {
 }
 ```
 
-#### Option 3: Clear GPU Memory
+#### Ọ̀nà 3: Pa GPU Memory Rẹ́
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Option 4: Increase GPU Memory (if possible)
-- Close browser tabs, video editors, or other GPU apps
-- Reduce Windows visual effects
-- Use dedicated GPU if you get integrated + dedicated
+#### Ọ̀nà 4: Mú GPU Memory Kún Sí I (bí ó bá ṣeé ṣe)
+- Pa browser tabs, video editors tàbí àwọn app GPU míì
+- Dín àwọn visual effects Windows kù
+- Lo GPU tó yà sọ́tọ̀ bí o bá ní integrated àti dedicated
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Àṣìṣe Asopọ̀
 
-**Error Message:**
+**Ọ̀rọ̀ àṣìṣe:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Root Cause:** Foundry Local service no dey run or e no dey accessible.
+**Ohun tó fa á:** Iṣẹ́ Foundry Local kò ṣiṣẹ́ tàbí o kò lè wọlé sí i.
 
-**Solutions:**
+**Àwọn ojútùú:**
 
-#### Step 1: Check Service Status
+#### Ìgbésẹ̀ 1: Ṣàyẹ̀wò Ipò Iṣẹ́
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Step 2: Start Service if Stopped
+#### Ìgbésẹ̀ 2: Bẹ̀rẹ̀ Iṣẹ́ Bí Ó Bá Dúró
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Step 3: Verify Endpoint
+#### Ìgbésẹ̀ 3: Jẹ́rìí Endpoint
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### Step 4: Load Required Models
+#### Ìgbésẹ̀ 4: Gbé Àwọn Model Tó Ṣe Pàtàkì Wọlé
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Step 5: Restart Notebook Kernel
-After you start di service and load models, restart di notebook kernel and re-run all cells.
+#### Ìgbésẹ̀ 5: Tun Notebook Kernel Bẹ̀rẹ̀
+Lẹ́yìn tó o bá bẹ̀rẹ̀ iṣẹ́ náà tí o sì gbé àwọn model wọlé, tún notebook kernel bẹ̀rẹ̀, kí o sì tún ṣiṣẹ́ gbogbo àwọn cell.
 
 ---
 
-### 🔴 Model Not Found in Catalog
+### 🔴 A Kò Rí Model Nínú Catalog
 
-**Error Message:**
+**Ọ̀rọ̀ àṣìṣe:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Root Cause:** Model no dey downloaded or e no dey loaded for Foundry Local.
+**Ohun tó fa á:** A kò tíì download tàbí load model sínú Foundry Local.
 
-**Solutions:**
+**Àwọn ojútùú:**
 
-#### Option 1: Download and Load Models
+#### Ọ̀nà 1: Download àti Load Àwọn Model
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Option 2: Use Auto-Selection Mode
-Update your CATALOG make e use base model names (without `-cpu` suffix):
+#### Ọ̀nà 2: Lo Auto-Selection Mode
+Ṣe àtúnṣe CATALOG rẹ kí ó lo àwọn orúkọ base model (láìsí `-cpu` suffix):
 
 ```python
 CATALOG = {
@@ -144,240 +144,241 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK go automatically select di best variant (CPU, GPU, or NPU) for your hardware.
+Foundry Local SDK máa yan variant tó dára jù fúnra rẹ̀ (CPU, GPU tàbí NPU) fún hardware rẹ.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Failed Loading Model
+### 🔴 HttpResponseError: 500 - Gbé Model Kò Ṣeé Ṣe
 
-**Error Message:**
+**Ọ̀rọ̀ àṣìṣe:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Root Cause:** Model file don corrupt or e no dey compatible with hardware.
+**Ohun tó fa á:** File model ti bàjẹ́ tàbí kò bá hardware mu.
 
-**Solutions:**
+**Àwọn ojútùú:**
 
-#### Redownload Model
+#### Download Model Náà Lẹ́ẹ̀kan Sí I
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### Use Different Variant
+#### Lo Variant Mìíràn
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: A Kò Rí Module
 
-**Error Message:**
+**Ọ̀rọ̀ àṣìṣe:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Root Cause:** foundry-local-sdk package no dey installed.
+**Ohun tó fa á:** A kò fi package foundry-local-sdk sínú ẹ̀rọ.
 
-**Solutions:**
+**Àwọn ojútùú:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Slow First Request
+### � Ìbéèrè Àkọ́kọ́ Tó Lọ́ra
 
-**Symptom:** First completion dey take 30+ seconds, di next requests dey fast.
+**Ohun tó ṣẹlẹ̀:** Completion àkọ́kọ́ gba ìṣẹ́jú-àáyá 30 tàbí jù bẹ́ẹ̀ lọ, àwọn ìbéèrè tó tẹ̀lé sì yára.
 
-**Root Cause:** Na normal behavior - di service dey load di model into memory for first request.
+**Ohun tó fa á:** Èyí jẹ́ ohun tó máa ń ṣẹlẹ̀ - iṣẹ́ náà ń gbé model sínú memory nígbà ìbéèrè àkọ́kọ́.
 
-**Solutions:**
+**Àwọn ojútùú:**
 
-#### Pre-load Models
+#### Gbé Àwọn Model Wọlé Ṣáájú
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Keep Service Running
+#### Jẹ́ Kí Iṣẹ́ Náà Máa Ṣiṣẹ́
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Session 04 Specific Issues
+## Àwọn ìṣòro pàtó ti Session 04
 
-### Wrong Port Configuration
+### Ìṣètò Port Kò Tọ́
 
-**Issue:** Notebook dey connect to wrong port (55769 vs 59959 vs 57127)
+**Ìṣòro:** Notebook náà ń lo endpoint tó ti gbọ́ tàbí tí kò tọ́.
 
-**Solution:**
+**Ojútùú:**
 
-1. Check which port Foundry Local dey use:
+1. Ṣàyẹ̀wò endpoint tí Foundry Local ń lò:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Update Cell 10 for di notebook:
+2. Ṣe àtúnṣe Cell 10 nínú notebook náà:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Restart kernel and re-run cells 6, 8, 10, 12, 16, 20, 22
+3. Tun kernel bẹ̀rẹ̀, kí o sì tún ṣiṣẹ́ àwọn cell 6, 8, 10, 12, 16, 20, 22
 
 ---
 
-### Wrong Model Selection
+### Yíyan Model Kò Tọ́
 
-**Issue:** Notebook dey show gpt-oss-20b or qwen2.5-7b instead of qwen2.5-3b
+**Ìṣòro:** Notebook náà ń fi gpt-oss-20b tàbí qwen2.5-7b hàn dípò qwen2.5-1.5b
 
-**Solution:**
+**Ojútùú:**
 
-1. Restart notebook kernel (e go clear old variable state)
-2. Re-run Cell 10 (Set Model Aliases)
-3. Re-run Cell 12 (Display Configuration)
-4. **Verify:** Cell 12 suppose show `LLM Model: qwen2.5-3b`
+1. Tun notebook kernel bẹ̀rẹ̀ (ó máa pa ipò variable àtijọ́ rẹ́)
+2. Tún Cell 10 ṣiṣẹ́ (Ṣètò Model Aliases)
+3. Tún Cell 12 ṣiṣẹ́ (Fi Configuration Hàn)
+4. **Jẹ́rìí:** Cell 12 yẹ kí ó fi hàn `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnostic Cell Fails
+### Diagnostic Cell Kò Ṣiṣẹ́
 
-**Issue:** Cell 16 dey show "❌ Foundry Local service no dey found!"
+**Ìṣòro:** Cell 16 fi “❌ A kò rí iṣẹ́ Foundry Local hàn!"
 
-**Solution:**
+**Ojútùú:**
 
-1. Verify say service dey run:
+1. Jẹ́rìí pé iṣẹ́ náà ń ṣiṣẹ́:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. Test endpoint manually:
+2. Dán endpoint wò fúnra rẹ:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. If curl dey work but notebook no dey:
-   - Restart notebook kernel
-   - Re-run cells in order: 6, 8, 10, 12, 14, 16
+3. Bí curl bá ṣiṣẹ́ ṣùgbọ́n notebook kò ṣiṣẹ́:
+   - Tun notebook kernel bẹ̀rẹ̀
+   - Tún àwọn cell ṣiṣẹ́ ní ìtẹ̀lé yìí: 6, 8, 10, 12, 14, 16
 
-4. If curl no dey work:
-   - Start service: `foundry service start`
-   - Load models: `foundry model run phi-4-mini` and `foundry model run qwen2.5-3b`
+4. Bí curl kò bá ṣiṣẹ́:
+   - Bẹ̀rẹ̀ iṣẹ́ náà: `foundry server start`
+   - Gbé àwọn model wọlé: `foundry run phi-4-mini` àti `foundry run qwen2.5-1.5b`
 
 ---
 
-### Pre-flight Check Fails
+### Pre-flight Check Kò Ṣiṣẹ́
 
-**Issue:** Cell 20 dey show connection errors even though diagnostic pass
+**Ìṣòro:** Cell 20 ń fi àṣìṣe asopọ̀ hàn bó tilẹ̀ jẹ́ pé diagnostic kọjá
 
-**Solution:**
+**Ojútùú:**
 
-1. Check say models dey loaded:
+1. Ṣàyẹ̀wò pé a ti load àwọn model:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. If models dey miss:
+2. Bí àwọn model kò bá sí:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Re-run Cell 20 after models dey loaded
+3. Tún Cell 20 ṣiṣẹ́ lẹ́yìn tí a bá ti load àwọn model
 
 ---
 
-### Comparison Fails with None Values
+### Ìfiwéra Kò Ṣiṣẹ́, Ó Ń Fi None Hàn
 
-**Issue:** Cell 22 complete but e dey show latency as None
+**Ìṣòro:** Cell 22 parí ṣùgbọ́n ó fi None hàn fún latency
 
-**Solution:**
+**Ojútùú:**
 
-1. Check say pre-flight pass first (Cell 20)
-2. Re-run Cell 22 - models fit need warm up for first request
-3. Verify say both models dey loaded: `foundry model ls`
+1. Ṣàyẹ̀wò pé pre-flight ti kọjá kọ́kọ́ (Cell 20)
+2. Tún Cell 22 ṣiṣẹ́ - ó lè gba àkókò díẹ̀ kí àwọn model tó múra fún ìbéèrè àkọ́kọ́
+3. Jẹ́rìí pé a ti load àwọn model méjèèjì: `foundry model list`
 
 ---
 
-## Session 05 Specific Issues
+## Àwọn ìṣòro pàtó ti Session 05
 
-### Agent Using Wrong Model
+### Agent Ń Lo Model Tí Kò Tọ́
 
-**Issue:** Agent no dey use di expected model
+**Ìṣòro:** Agent kò lo model tí o retí
 
-**Solution:**
+**Ojútùú:**
 
-Verify configuration:
+Jẹ́rìí configuration:
 ```python
 # Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Restart kernel if models no correct.
+Tun kernel bẹ̀rẹ̀ bí àwọn model kò bá tọ́.
 
 ---
 
-### Memory Context Overflow
+### Memory Context Kún Jù
 
-**Issue:** Agent responses dey reduce quality over time
+**Ìṣòro:** Ìdáhùn agent ń burú sí i bí àkókò ṣe ń lọ
 
-**Solution:** E don already dey handled automatically - agents dey keep only last 6 messages for memory.
+**Ojútùú:** A ti bójú tó èyí fúnra rẹ̀ - àwọn agent máa ń pa àwọn message 6 tó kẹ́yìn mọ́ sínú memory nìkan.
 
 ---
 
-## Session 06 Specific Issues
+## Àwọn ìṣòro pàtó ti Session 06
 
-### CPU vs GPU Model Confusion
+### Ìdàrúdàpọ̀ Model CPU àti GPU
 
-**Issue:** CUDA errors dey show when you dey use default configuration
+**Ìṣòro:** O ń rí àwọn àṣìṣe CUDA nígbà tó o bá lo configuration àkọ́kọ́
 
-**Solution:** Di default configuration now dey use CPU models. If you see CUDA errors:
+**Ojútùú:** Configuration àkọ́kọ́ ti ń lo àwọn model CPU báyìí. Bí o bá rí àwọn àṣìṣe CUDA:
 
-1. Verify say you dey use di default CPU catalog:
+1. Jẹ́rìí pé o ń lo catalog CPU àkọ́kọ́:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. Restart kernel and re-run all cells
+2. Tun kernel bẹ̀rẹ̀, kí o sì tún ṣiṣẹ́ gbogbo àwọn cell
 
 ---
 
-### Intent Detection Not Working
+### Ìṣàyẹ̀wò Èrò Kò Ṣiṣẹ́
 
-**Issue:** Prompts dey go wrong models
+**Ìṣòro:** A ń darí prompts sí àwọn model tí kò tọ́
 
-**Solution:**
+**Ojútùú:**
 
-Test intent detection:
+Dán ìṣàyẹ̀wò èrò wò:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
@@ -385,62 +386,62 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Update RULES if patterns need adjustment.
+Ṣe àtúnṣe RULES bí àwọn pattern bá nílò àtúnṣe.
 
 ---
 
-## Hardware-Specific Issues
+## Àwọn ìṣòro tó jẹ mọ́ hardware
 
 ### NVIDIA GPU
 
-**Check GPU Status:**
+**Ṣàyẹ̀wò Ipò GPU:**
 ```bash
 nvidia-smi
 ```
 
-**Common Issues:**
-- **Driver outdated**: Update NVIDIA drivers
-- **CUDA version mismatch**: Reinstall Foundry Local
-- **GPU memory fragmented**: Restart system
+**Àwọn ìṣòro tó wọ́pọ̀:**
+- **Driver ti gbọ́**: Ṣe àtúnṣe àwọn NVIDIA driver
+- **CUDA version kò bá ara mu**: Tun Foundry Local fi sí ẹ̀rọ
+- **GPU memory ti pínyà káàkiri**: Tun system bẹ̀rẹ̀
 
 ### Qualcomm NPU
 
-**Check NPU Status:**
+**Ṣàyẹ̀wò Ipò NPU:**
 ```bash
 foundry device info
 ```
 
-**Common Issues:**
-- **NPU drivers no dey installed**: Install Qualcomm NPU drivers
-- **NPU variant no dey available**: Use CPU variant
-- **Windows version too old**: Update to latest Windows 11
+**Àwọn ìṣòro tó wọ́pọ̀:**
+- **A kò fi NPU driver sí ẹ̀rọ**: Fi Qualcomm NPU driver sí ẹ̀rọ
+- **NPU variant kò sí**: Lo CPU variant
+- **Windows version ti gbọ́ jù**: Ṣe àtúnṣe sí Windows 11 tuntun jù
 
-### CPU-Only Systems
+### Àwọn System Tó Ní CPU Nìkan
 
-**Recommended Models:**
+**Àwọn Model Tí A Ṣeduro:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**Performance Tips:**
-- Use smallest models
-- Reduce max_tokens
-- Get patience for first request
+**Àwọn Ìmọ̀ràn Fún Iṣẹ́ Tó Yára:**
+- Lo àwọn model tó kéré jù
+- Dín kù max_tokens
+- Ní sùúrù sí i fún ìbéèrè àkọ́kọ́
 
 ---
 
-## Diagnostic Commands
+## Àwọn àṣẹ ìṣàyẹ̀wò
 
-### Check Everything
+### Ṣàyẹ̀wò Ohun Gbogbo
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
-### In Python
+### Nínú Python
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,96 +475,96 @@ except Exception as e:
 
 ---
 
-## Getting Help
+## Bí o ṣe lè rí ìrànlọ́wọ́
 
-### 1. Check Logs
+### 1. Ṣàyẹ̀wò Logs
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
 ### 2. GitHub Issues
-- Search existing issues: https://github.com/microsoft/Foundry-Local/issues
-- Create new issue with:
-  - Error message (full text)
-  - Output of `foundry service status`
-  - Output of `foundry --version`
-  - GPU/NPU info (nvidia-smi, etc.)
-  - Steps to reproduce
+- Wá àwọn issue tó ti wà tẹ́lẹ̀: https://github.com/microsoft/Foundry-Local/issues
+- Ṣẹ̀dá issue tuntun pẹ̀lú:
+  - Ọ̀rọ̀ àṣìṣe (ọ̀rọ̀ rẹ̀ lápapọ̀)
+  - Àbájáde ti `foundry server status`
+  - Àbájáde ti `foundry --version`
+  - GPU/ìsọfúnni NPU (nvidia-smi àti bẹ́ẹ̀ bẹ́ẹ̀ lọ.)
+  - Àwọn ìgbésẹ̀ láti tún ìṣòro náà ṣẹlẹ̀
 
-### 3. Documentation
-- **Main Repository**: https://github.com/microsoft/Foundry-Local
+### 3. Ìwé Ìtọ́sọ́nà
+- **Repository Àkọ́kọ́**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Troubleshooting**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Ìtọ́kasí CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Fọ́rọ̀ṣòro**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Quick Fixes Checklist
+## Àtòjọ Ṣíṣe Àtúnṣe Kíákíá
 
-When things dey go wrong, try these in order:
+Tí nǹkan bá lọ kò dáa, gbìyànjú àwọn wọ̀nyí ní ìtẹ̀lé:
 
-- [ ] Check say service dey run: `foundry service status`
-- [ ] Restart service: `foundry service stop && foundry service start`
-- [ ] Verify say model dey: `foundry model ls | grep phi-4-mini`
-- [ ] Load required models: `foundry model run phi-4-mini`
-- [ ] Check GPU memory: `nvidia-smi` (if NVIDIA)
-- [ ] Try CPU variant: Use `phi-4-mini-cpu` instead of `phi-4-mini`
-- [ ] Restart notebook kernel
-- [ ] Clear notebook outputs and re-run all cells
-- [ ] Reinstall SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Reboot system (last resort)
+- [ ] Ṣàyẹ̀wò pé iṣẹ́ náà ń ṣiṣẹ́: `foundry server status`
+- [ ] Tun iṣẹ́ náà bẹ̀rẹ̀: `foundry server stop && foundry server start`
+- [ ] Jẹ́rìí pé model náà wà: `foundry model list | grep phi-4-mini`
+- [ ] Gbé àwọn model tó yẹ wọlé: `foundry run phi-4-mini`
+- [ ] Ṣàyẹ̀wò GPU memory: `nvidia-smi` (bí NVIDIA bá jẹ́)
+- [ ] Lo base alias tó lè ṣiṣẹ́ lórí CPU bíi `qwen3-0.6b`; jẹ́ kí catalog yan variant náà
+- [ ] Tun notebook kernel bẹ̀rẹ̀
+- [ ] Pa àwọn àbájáde notebook rẹ́, kí o sì tún ṣiṣẹ́ gbogbo àwọn cell
+- [ ] Tun SDK fi sí ẹ̀rọ: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Tun system bẹ̀rẹ̀ (ṣe èyí bí ọ̀nà ìkẹyìn)
 
 ---
 
-## Prevention Tips
+## Àwọn Ìmọ̀ràn Láti Dènà Ìṣòro
 
-### Best Practices
+### Àwọn Ọ̀nà Tó Dára Jù Lọ
 
-1. **Always check service first:**
+1. **Máa kọ́kọ́ ṣàyẹ̀wò iṣẹ́ náà ní gbogbo ìgbà:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Use CPU variants by default:**
+2. **Máa lo CPU variants gẹ́gẹ́ bí àṣàyàn àkọ́kọ́:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Pre-load models before running notebooks:**
+3. **Gbé àwọn model wọlé ṣáájú kí o tó ṣiṣẹ́ notebook:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Keep service running:**
-   - No dey stop/start service anyhow
-   - Let am dey run for background between sessions
+4. **Jẹ́ kí iṣẹ́ náà máa ṣiṣẹ́:**
+   - Má ṣe dá iṣẹ́ dúró tàbí/bẹ̀rẹ̀ rẹ̀ láìnídìí
+   - Jẹ́ kí ó máa ṣiṣẹ́ ní abẹ́lẹ̀ láàárín àwọn ìgbà iṣẹ́
 
-5. **Monitor resources:**
-   - Check GPU memory before you run
-   - Close apps wey no dey necessary for GPU
-   - Use Task Manager / nvidia-smi
+5. **Bójútó àwọn ohun èlò system:**
+   - Ṣàyẹ̀wò GPU memory kí o tó ṣiṣẹ́
+   - Pa àwọn app GPU tí kò pọndandan
+   - Lo Task Manager / nvidia-smi
 
-6. **Update regularly:**
+6. **Máa ṣe àtúnṣe déédéé:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**Last Updated:** October 8, 2025
+**Ìgbà Tí A Ṣe Àtúnṣe Kẹ́yìn:** October 8, 2025
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for di native language na di main source wey you go fit trust. For important mata, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

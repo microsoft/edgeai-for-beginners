@@ -1,212 +1,211 @@
-# Sissejuhatus Edge AI-sse algajatele
+# Serva-AI sissejuhatus algajatele
 
-![Edge AI Sissejuhatus](../../translated_images/et/cover.eb18d1b9605d754b.webp)
+![Sissejuhatus serva-AI-sse](../../translated_images/et/cover.eb18d1b9605d754b.webp)
 
-Tere tulemast oma teekonnale **Edge Artificial Intelligence'i** maailma – revolutsiooniline lähenemine, mis toob tehisintellekti võimekuse otse sinna, kus andmeid luuakse ja otsuseid tuleb teha. See sissejuhatus loob aluse mõistmaks, miks Edge AI esindab intelligentse arvutuse tulevikku ja kuidas selle rakendamist omandada.
+Tere tulemast teekonnale, kus tutvud **serva-tehisintellektiga** – revolutsioonilise lähenemisviisiga, mis toob tehisintellekti võimalused otse sinna, kus andmeid luuakse ja otsuseid tuleb teha. See sissejuhatus loob aluse mõistmaks, miks serva-AI on intelligentse andmetöötluse tulevik ja kuidas saad õppida seda rakendama.
 
-## Mis on Edge AI?
+## Mis on serva-AI?
 
-Edge AI tähistab põhimõttelist muutust traditsioonilisest pilvepõhisest AI töötlemisest **kohalikule, seadmesiseselt toimuvale intelligentsusele**. Selle asemel, et saata andmeid kaugetesse serveritesse, töötleb Edge AI teavet otse ääreseadmetes – nutitelefonides, IoT sensorites, tööstusseadmetes, autonoomsetes sõidukites ja manussüsteemides.
+Serva-AI tähendab põhjalikku üleminekut traditsiooniliselt pilvepõhiselt tehisintellekti andmetöötluselt **kohalikule seadmesisesele intelligentsusele**. Selle asemel, et saata andmeid kaugel asuvatesse serveritesse, töötleb serva-AI teavet otse servaseadmetes – nutitelefonides, asjade interneti andurites, tööstusseadmetes, autonoomsetes sõidukites ja manussüsteemides.
 
-### Edge AI paradigma
+### Serva-AI paradigma
 
 ```
 Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-See paradigmanihe kõrvaldab vajaduse andmete saatmiseks pilve, võimaldades:
-- **Hetkelisi vastuseid** (alla millisekundi latentsus)
-- **Parendatud privaatsust** (andmed ei lahku seadmest)
-- **Usaldusväärset toimimist** (töötab ilma internetiühenduseta)
-- **Vähendatud kulusid** (minimaalne ribalaiuse ja pilvearvutuse kasutus)
+Kui rakendus teeb järeldusi kohapeal, selle asemel et pilveteenust välja kutsuda, saab see vältida võrgu edasi-tagasi päringut:
+- **Väiksem latentsus** kui mudel ja vajalikud andmed on kohapeal saadaval; tegelik reageerimisaeg sõltub seadmest ja töökoormusest
+- **Suurem kontroll andmete üle** sest rakendus saab neid töödelda kohapeal, selle asemel et saata pilveteenusesse
+- **Võrguühenduseta toimimine** kui rakendus, mudel ja selle sõltuvused ei vaja võrguühendust
+- **Vähem andmeedastust** ja potentsiaalselt väiksem pilvearvutuse kasutus, arvestades samas kohaliku riistvara, energiakulu ja hoolduskulusid
 
-## Miks Edge AI on praegu oluline
+## Miks on serva-AI praegu oluline?
 
-### Innovatsiooni täiuslik torm
+### Uuenduste täiuslik torm
 
-Kolm tehnoloogilist suundumust on ühinenud, muutes Edge AI mitte ainult võimalikuks, vaid hädavajalikuks:
+Kolm tehnoloogilist suundumust on kokku langenud ja muutnud serva-AI mitte lihtsalt võimalikuks, vaid hädavajalikuks:
 
-1. **Riistvara revolutsioon**: Kaasaegsed kiibistikud (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) pakuvad AI kiirendust kompaktsetes ja energiasäästlikes pakettides
-2. **Mudelite optimeerimine**: Väikesed keelemudelid (SLM-id) nagu Phi-4, Gemma ja Mistral saavutavad 80-90% suurte mudelite jõudlusest vaid 10-20% suuruses
-3. **Reaalmaailma nõudlus**: Tööstused vajavad hetkelist, privaatset ja usaldusväärset AI-d, mida pilvelahendused ei suuda pakkuda
+1. **Riistvararevolutsioon**: Tänapäevased kiibistikud (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) sisaldavad nüüd kompaktsetes ja energiatõhusates pakettides tehisintellekti kiirendust
+2. **Mudelite optimeerimine**: Väikesed keelemudelid (SLM-id) võivad vähendada juurutusnõudeid, kuid kvaliteet ja ressursikasutus sõltuvad mudelist, ülesandest, riistvarast ja optimeerimismeetodist
+3. **Nõudlus päriselus**: Tööstusharud vajavad kohest, privaatset ja töökindlat tehisintellekti, mida pilvelahendused ei suuda pakkuda
 
 ### Olulised ärilised ajendid
 
-**Privaatsus ja vastavus**
-- Tervishoid: Patsientide andmed peavad jääma kohapeale (HIPAA vastavus)
-- Finantssektor: Tehingute töötlemine nõuab andmete suveräänsust
-- Tööstus: Omanike protsessid vajavad kaitset avalikustamise eest
+**Privaatsus ja vastavus nõuetele**
+- Tervishoid: kaitse patsiendiandmeid ja järgi organisatsiooni ning juurutuse suhtes kehtivaid nõudeid
+- Finantsvaldkond: rakenda tehingute töötlemisel andmehalduse ja andmete asukoha nõudeid
+- Tootmine: kaitse operatiiv- ja omandiandmeid volitamata juurdepääsu eest
 
 **Jõudlusnõuded**
-- Autonoomsed sõidukid: Elutähtsad otsused millisekundites
-- Tööstusautomaatika: Reaalajas kvaliteedikontroll ja ohutuse jälgimine
-- Mängud ja AR/VR: Kaasahaaravad kogemused nõuavad nullperceptiivset latentsust
+- Autonoomsed sõidukid: elu päästvad otsused millisekunditega
+- Tööstusautomaatika: reaalajas kvaliteedikontroll ja ohutuse jälgimine
+- Mängimine ja AR/VR: kaasahaaravad kogemused nõuavad tajutava viivituseta toimimist
 
 **Majanduslik tõhusus**
-- Telekommunikatsioon: Miljonite IoT sensorite lugemite töötlemine kohapeal
-- Jaekaubandus: Kauplusesisene analüütika ilma massiivsete ribalaiuse kuludeta
-- Nutikad linnad: Hajutatud intelligentsus tuhandete seadmete vahel
+- Telekommunikatsioon: miljonite asjade interneti andurite näitude kohalik töötlemine
+- Jaekaubandus: kauplusesisene analüütika ilma suurte ribalaiuskuludeta
+- Nutikad linnad: hajutatud intelligentsus tuhandetes seadmetes
 
-## Tööstused, mida Edge AI muudab
+## Serva-AI muudab tööstusharusid
 
-### 🏭 **Tööstus ja Industry 4.0**
-- **Ennetav hooldus**: AI mudelid tööstusseadmetes ennustavad rikkeid enne nende tekkimist
-- **Kvaliteedikontroll**: Reaalajas defektide tuvastamine tootmisliinidel
-- **Ohutuse jälgimine**: Kohene ohtude tuvastamine ja reageerimine
-- **Tarneahel**: Intelligentsed varude haldamise süsteemid igas sõlmes
+### 🏭 **Tootmine ja Industry 4.0**
+- **Ennustav hooldus**: Tööstusseadmetes töötavad tehisintellektimudelid ennustavad rikkeid enne nende tekkimist
+- **Kvaliteedikontroll**: Tootmisliinidel reaalajas toimuv defektide tuvastamine
+- **Ohutuse jälgimine**: Ohtude viivitamatu tuvastamine ja neile reageerimine
+- **Tarneahel**: Arukas laohaldus igas tarneahela punktis
 
-**Reaalmaailma mõju**: Siemens kasutab Edge AI-d ennetavas hoolduses, vähendades seisakuid 30-50% ja hoolduskulusid 25%.
+**Kasutusnäide**: Kohalik mudel saab analüüsida seadmeandurite andmeid ja aidata märgistada tingimusi, mida hooldusmeeskond peaks uurima.
 
 ### 🏥 **Tervishoid ja meditsiiniseadmed**
-- **Diagnostiline kuvamine**: AI-põhine röntgeni ja MRI analüüs otse hoolduskohas
-- **Patsiendi jälgimine**: Jätkuv tervise hindamine kantavate seadmete kaudu
-- **Kirurgiline abi**: Reaalajas juhendamine protseduuride ajal
+- **Diagnostiline kuvamine**: Tehisintellektil põhinev röntgeni- ja MRT-piltide analüüs ravikohas
+- **Patsientide jälgimine**: Tervise pidev hindamine kantavate seadmete abil
+- **Kirurgiline abi**: Protseduuride ajal reaalajas antavad juhised
 - **Ravimite avastamine**: Molekulaarsete simulatsioonide kohalik töötlemine
 
-**Reaalmaailma mõju**: Philipsi Edge AI lahendused võimaldavad radioloogidel diagnoosida seisundeid 40% kiiremini, säilitades samal ajal 99% täpsuse.
+**Kasutusnäide**: Pildivoo töötlus võib käivitada mudeli seadme lähedal, et aidata pilte kliiniliseks ülevaatuseks tähtsuse järjekorda seada. Kliiniline kasutus eeldab nõuetekohast valideerimist ja järelevalvet.
 
 ### 🚗 **Autonoomsed süsteemid ja transport**
-- **Isejuhtivad sõidukid**: Hetkelised otsused navigeerimiseks ja ohutuseks
-- **Liikluse haldamine**: Intelligentsed ristmike kontrolli ja voolu optimeerimise süsteemid
-- **Laevastiku haldamine**: Reaalajas marsruutide optimeerimine ja sõidukite tervise jälgimine
+- **Isejuhtivad sõidukid**: Navigeerimist ja ohutust puudutavate otsuste tegemine sekundi murdosaga
+- **Liikluse korraldamine**: Arukas ristmike juhtimine ja liiklusvoo optimeerimine
+- **Sõidukipargi haldus**: Marsruutide reaalajas optimeerimine ja sõidukite seisukorra jälgimine
 - **Logistika**: Autonoomsed laorobotid ja kohaletoimetamissüsteemid
 
-**Reaalmaailma mõju**: Tesla Full Self-Driving süsteem töötleb sensorite andmeid kohapeal, tehes üle 40 otsuse sekundis ohutuks autonoomseks navigeerimiseks.
+**Kasutusnäide**: Sõiduk saab navigeerimise ja juhiabisüsteemide toetamiseks anduriandmeid kohapeal töödelda. Ohutuskriitilised süsteemid vajavad põhjalikku valideerimist.
 
-### 🏙️ **Nutikad linnad ja infrastruktuur**
-- **Avalik ohutus**: Reaalajas ohtude tuvastamine ja hädaolukordadele reageerimine
-- **Energiahaldus**: Nutivõrgu optimeerimine ja taastuvenergia integreerimine
+### 🏙️ **Nutikad linnad ja taristu**
+- **Avalik ohutus**: Ohtude reaalajas tuvastamine ja hädaolukordadele reageerimine
+- **Energiahaldus**: Nutikate elektrivõrkude optimeerimine ja taastuvenergia lõimimine
 - **Keskkonnaseire**: Õhukvaliteedi, mürasaaste ja kliima jälgimine
-- **Linnaplaneerimine**: Liiklusvoo analüüs ja infrastruktuuri optimeerimine
+- **Linnaplaneerimine**: Liiklusvoo analüüs ja taristu optimeerimine
 
-**Reaalmaailma mõju**: Singapuri nutika linna algatus kasutab üle 100 000 Edge AI sensori liikluse haldamiseks, vähendades pendelrände aega 25%.
+**Kasutusnäide**: Liiklussüsteem saab kaamera- või anduriandmeid kohapeal töödelda ja jagada ainult liikluse korraldamiseks vajalikku teavet.
 
-### 📱 **Tarbija tehnoloogia ja mobiil**
-- **Nutitelefoni AI**: Täiustatud fotograafia, häälassistendid ja personaliseerimine
-- **Nutikodu**: Intelligentsed automatiseerimis- ja turvasüsteemid
-- **Kantavad seadmed**: Tervise jälgimine ja treeningu optimeerimine
-- **Mängud**: Reaalajas graafika täiustamine ja mängukogemuse optimeerimine
+### 📱 **Tarbijatehnoloogia ja mobiilseadmed**
+- **Nutitelefoni tehisintellekt**: Täiustatud fotograafia, hääleassistendid ja isikupärastamine
+- **Nutikad kodud**: Arukas automaatika ja turvasüsteemid
+- **Kantavad seadmed**: Tervise jälgimine ja füüsilise vormi optimeerimine
+- **Mängimine**: Graafika täiustamine ja mängimise optimeerimine reaalajas
 
-**Reaalmaailma mõju**: Apple'i Neural Engine töötleb 15,8 triljonit operatsiooni sekundis kohapeal, võimaldades funktsioone nagu reaalajas keele tõlkimine ja arvutuslik fotograafia.
+**Kasutusnäide**: Telefonid ja arvutid saavad piltide täiustamise või tõlkimise taoliste funktsioonide jaoks pilti- ja keelemudeleid kohapeal käitada.
 
-## Väikesed keelemudelid: Edge AI mootor
+## Väikesed keelemudelid: serva-AI mootor
 
 ### Mis on väikesed keelemudelid (SLM-id)?
 
-SLM-id on **kompresseeritud ja optimeeritud versioonid** suurtest keelemudelitest, mis on spetsiaalselt loodud äärele paigutamiseks:
+Väikesed keelemudelid (SLM-id) on keelemudelid, mis on loodud või kohandatud kasutama vähem ressursse kui paljud suured keelemudelid. Nende suurus ja võimekus on mudeliti erinev:
 
-- **Phi-4**: 14B parameetrit, optimeeritud loogika ja koodi genereerimise jaoks
-- **Gemma 2B/7B**: Google'i tõhusad mudelid mitmekesiste NLP ülesannete jaoks
-- **Mistral-7B**: Kõrge jõudlusega mudel, millel on ärisõbralik litsents
-- **Qwen seeria**: Alibaba mitmekeelsed mudelid, optimeeritud mobiilseks kasutamiseks
+- **Phi-4**: 14B parameetriga mudeliperekonna liige, mis on loodud arutlus- ja keeletöötlusülesannete jaoks
+- **Gemma 3**: Google'i mudeliperekond, mille eri variantidel on erinev suurus ja võimekus
+- **Mistral**: Keelemudelite perekond; kontrolli valitud mudeli litsentsi ja juurutusnõudeid
+- **Qwen**: Mitmekeelne mudeliperekond, mille võimekus ja litsentsid sõltuvad versioonist
 
-### SLM-i eelised
+### SLM-ide eelised
 
 | Võimekus | Suured keelemudelid | Väikesed keelemudelid |
-|----------|----------------------|----------------------|
-| **Suurus** | 70B-405B parameetrit | 1B-14B parameetrit |
-| **Mälu** | 40-200GB RAM | 2-16GB RAM |
-| **Järeldamise kiirus** | 2-10 sekundit | 50-500ms |
-| **Paigutus** | Kõrgtasemel serverid | Nutitelefonid, manusseadmed |
-| **Kulu** | $1000+ kuus | Ühekordne riistvara kulu |
-| **Privaatsus** | Andmed saadetakse pilve | Töötlemine jääb kohalikuks |
+|------------|----------------------|----------------------|
+| **Suurus** | Sageli suur, kuid sõltub mudelist | Sageli väiksem, kuid sõltub mudelist |
+| **Mälu** | Sõltub mudelist, kontekstist ja teeninduskeskkonna seadistusest | Sõltub mudelist, kvantimisest, kontekstist ja käituskeskkonnast |
+| **Järelduste kiirus** | Mõõda seda valitud mudeli ja töökoormuse puhul | Mõõda seda sihtseadmes ja töökoormuse puhul |
+| **Juurutus** | Tavaliselt majutatakse serverites | Saab käitada nõuetele vastavates arvutites, telefonides või manusseadmetes |
+| **Kulu** | Võib hõlmata jooksvaid majutus- ja kasutuskulusid | Vähendab osa pilves järelduste tegemise kuludest, kuid kasutab endiselt kohalikku riistvara ja energiat |
+| **Privaatsus** | Andmete käitlemine sõltub teenusest ja konfiguratsioonist | Kui rakendus on vastavalt seadistatud, võib kohalik töötlus hoida andmeid seadmes |
 
-### Jõudluse reaalsuskontroll
+### Jõudluse tegelikkuse kontroll
 
-Kaasaegsed SLM-id saavutavad märkimisväärseid võimekusi:
-- **90% GPT-3.5 jõudlusest** paljudes ülesannetes
-- **Reaalajas vestlusvõimekus**
-- **Koodi genereerimine ja silumine**
-- **Mitmekeelne tõlkimine**
-- **Dokumentide analüüs ja kokkuvõtete loomine**
+SLM-id saavad piiratud võimekusega riistvaral kasulikku tööd teha, kuid pole ühtainsat jõudlusnäitajat, mis kehtiks kõigi mudelite ja ülesannete puhul. Võrdle kandidaate tüüpiliste viipadega ning mõõda latentsust, kvaliteeti ja ressursikasutust riistvaral, millele kavatsed lahenduse juurutada.
+
+Olenevalt mudelist ja käituskeskkonnast saavad SLM-rakendused toetada vestlust, koodiabi, tõlkimist ja dokumentide kokkuvõtete tegemist.
 
 ## Õpieesmärgid
 
-Selle EdgeAI algajatele mõeldud kursuse läbimisega saavutate:
+Pärast selle algajatele mõeldud EdgeAI kursuse läbimist oskad:
 
 ### 🎯 **Põhiteadmised**
-- Mõistate Edge AI kasutuselevõtu tehnilisi ja ärilisi ajendeid
-- Võrdlete ääre- ja pilvepõhiseid AI arhitektuure ning nende sobivaid kasutusjuhtumeid
-- Tuvastate erinevate SLM-i perekondade omadused ja võimekused
-- Analüüsite riistvaranõudeid Edge AI paigutamiseks
+- Mõista serva-AI kasutuselevõtu tehnilisi ja ärilisi ajendeid
+- Võrrelda serva- ja pilvepõhise tehisintellekti arhitektuure ning nende sobivaid kasutusjuhtumeid
+- Teha kindlaks eri SLM-perekondade omadused ja võimekuse
+- Analüüsida serva-AI juurutuse riistvaranõudeid
 
 ### 🛠️ **Tehnilised oskused**
-- Paigutate SLM-e mitmesugustel platvormidel (Windows, mobiil, manussüsteemid, pilve-ääre hübriid)
-- Optimeerite mudeleid äärepiirangute jaoks, kasutades kvantiseerimist, kärpimist ja kompressiooni
-- Rakendate tootmisvalmis Edge AI rakendusi koos jälgimise ja skaleerimisega
-- Loote mitmeagendilisi süsteeme ja funktsioonikutsumise raamistikke keerukate töövoogude jaoks
+- Juurutada SLM-e eri platvormidel (Windows, mobiilseadmed, manusseadmed, pilve ja serva hübriidlahendused)
+- Optimeerida mudeleid servaseadmete piirangute jaoks kvantimise, kärpimise ja tihendamise abil
+- Rakendada tootmiskõlblikke serva-AI rakendusi koos seire ja skaleerimisega
+- Luua keerukate töövoogude jaoks mitmeagendilisi süsteeme ja funktsioonikutse raamistikke
 
 ### 🏗️ **Praktiline rakendamine**
-- Loote vestlusrakendusi kohalike mudelite vahetamise ja vestluse haldamisega
-- Arendate RAG (Retrieval-Augmented Generation) süsteeme kohaliku dokumenditöötlusega
-- Ehitate mudeliruute, mis valivad intelligentselt spetsialiseeritud AI mudelite vahel
-- Kujundate API raamistikke voogedastuse, tervise jälgimise ja vigade käsitlemisega
+- Luua vestlusrakendusi, milles saab kohalikke mudeleid vahetada ja vestlusi hallata
+- Arendada RAG-i (otsingupõhine genereerimine) süsteeme koos kohaliku dokumenditöötlusega
+- Luua mudelisuunajaid, mis valivad arukalt spetsialiseeritud tehisintellektimudelite vahel
+- Kavandada API-raamistikke, mis toetavad voogedastust, seisundi jälgimist ja veakäsitlust
 
-### 🚀 **Tootmise paigutus**
-- Loote SLMOps torustikke mudelite versioonimiseks, testimiseks ja paigutamiseks
-- Rakendate turvalisuse parimaid tavasid Edge AI rakenduste jaoks
-- Kujundate skaleeritavaid arhitektuure, mis tasakaalustavad ääre- ja pilvetöötlust
-- Loote jälgimise ja hooldusstrateegiaid tootmise Edge AI süsteemide jaoks
+### 🚀 **Tootmiskeskkonda juurutamine**
+- Luua SLMOps-töövooge mudelite versioonihalduse, testimise ja juurutamise jaoks
+- Rakendada serva-AI rakenduste turbe parimaid tavasid
+- Kavandada skaleeritavaid arhitektuure, mis tasakaalustavad servas ja pilves toimuvat töötlust
+- Luua tootmiskeskkonna serva-AI süsteemide seire- ja hooldusstrateegiaid
 
 ## Õpitulemused
 
-Kursuse lõpetamisel olete valmis:
+Kursuse läbimisel oled valmis:
 
 ### **Tehniline meisterlikkus**
-✅ **Paigutama tootmisvalmis Edge AI lahendusi** Windowsi, mobiili ja manussüsteemide platvormidel  
-✅ **Optimeerima AI mudeleid äärepiirangute jaoks**, saavutades 75% suuruse vähendamise 85% jõudluse säilitamisega  
-✅ **Looma intelligentseid agendisüsteeme** funktsioonikutsumise ja mitme mudeli orkestreerimisega  
-✅ **Kujundama skaleeritavaid ääre-pilve hübriidarhitektuure** ettevõtte rakenduste jaoks  
+✅ **Juurutama tootmiskõlblikke serva-AI lahendusi** Windowsi, mobiil- ja manustatud platvormidel  
+✅ **Hindama mudelite optimeerimist servaseadmete piirangute jaoks**, sealhulgas selle mõju suurusele, latentsusele ja ülesande kvaliteedile
+✅ **Ehitama intelligentseid agendisüsteeme** funktsioonikutsete ja mitme mudeli orkestreerimisega  
+✅ **Looma skaleeritavaid serva ja pilve hübriidarhitektuure** ettevõtterakenduste jaoks
 
-### **Tööstuslikud rakendused**
-✅ **Kujundama tööstuslahendusi** ennetava hoolduse ja kvaliteedikontrolli jaoks  
-✅ **Arendama tervishoiurakendusi** privaatsust tagava patsiendiandmete töötlemisega  
-✅ **Ehita automaatikasüsteeme** reaalajas otsuste tegemiseks ja ohutuseks  
-✅ **Looma nutika linna infrastruktuuri** liikluse, ohutuse ja keskkonna jälgimiseks  
+### **Valdkondlikud rakendused**
+✅ **Kavandama tootmislahendusi** ennustava hoolduse ja kvaliteedikontrolli jaoks  
+✅ **Arendama tervishoiurakendusi** patsiendiandmete privaatsusnõuetele vastavaks töötlemiseks  
+✅ **Ehitama autotööstuse süsteeme** reaalajas otsuste tegemiseks ja ohutuse tagamiseks  
+✅ **Looma nutika linna taristut** liikluse, ohutuse ja keskkonna jälgimiseks
 
 ### **Karjääri edendamine**
-✅ **EdgeAI lahenduste arhitekt**: Kujundage terviklikke Edge AI strateegiaid  
-✅ **ML insener (Edge spetsialiseerumine)**: Optimeerige ja paigutage mudeleid ääre keskkondadesse  
-✅ **IoT AI arendaja**: Looge intelligentsed IoT süsteemid kohaliku töötlemisega  
-✅ **Mobiilse AI arendaja**: Ehitage AI-põhiseid mobiilirakendusi kohaliku järeldamisega  
+✅ **Serva-AI lahenduste arhitekt**: Kavanda terviklikke serva-AI strateegiaid  
+✅ **Masinõppeinsener (serva-arvutuse spetsialiseerumisega)**: Optimeeri ja juuruta mudeleid servakeskkondadesse  
+✅ **Asjade interneti tehisintellekti arendaja**: Loo arukaid kohaliku töötlusega asjade interneti süsteeme  
+✅ **Mobiilse tehisintellekti arendaja**: Loo kohaliku järelduste tegemisega tehisintellektil põhinevaid mobiilirakendusi
 
-## Kursuse arhitektuur
+## Kursuse ülesehitus
 
-See kursus järgib **progressiivse meisterlikkuse lähenemist**:
+See kursus järgib **järk-järgulise meisterlikkuse saavutamise lähenemisviisi**:
 
-### **1. etapp: Põhi** (Moodulid 01-02)
-Looge kontseptuaalne arusaam ja uurige mudelite perekondi
+### **1. etapp: alused** (Moodulid 01–02)
+Loo kontseptuaalne arusaam ja tutvu mudeliperekondadega
 
-### **2. etapp: Rakendamine** (Moodulid 03-04) 
-Omandage paigutamise ja optimeerimise tehnikad
+### **2. etapp: rakendamine** (Moodulid 03–04) 
+Õpi põhjalikult juurutus- ja optimeerimistehnikaid
 
-### **3. etapp: Tootmine** (Moodulid 05-06)
-Õppige SLMOps-i ja täiustatud agendiraamistikke
+### **3. etapp: tootmiskeskkond** (Moodulid 05–06)
+Õpi SLMOps-i ja täiustatud agendiraamistikke
 
-### **4. etapp: Spetsialiseerumine** (Moodulid 07-08)
-Platvormispetsiifiline rakendamine ja põhjalikud näidised
+### **4. etapp: spetsialiseerumine** (Moodulid 07–08)
+Platvormipõhine rakendamine ja põhjalikud näited
 
 ## Edu mõõdikud
 
-Jälgige oma edusamme nende konkreetsete tulemustega:
+Jälgi oma edusamme järgmiste konkreetsete tulemuste abil:
 
-- **Portfoolio projektid**: 10+ tootmisvalmis rakendust mitmes tööstuses
-- **Jõudluse võrdlusalused**: Mudelid töötavad <500ms järeldamise ajaga ääreseadmetes
-- **Paigutamise sihid**: Rakendused töötavad Windowsi, mobiili ja manussüsteemide platvormidel
-- **Ettevõtte valmisolek**: Lahendused jälgimise, skaleerimise ja turvalisuse raamistikuga
+- **Portfelliprojektid**: Loo ja dokumenteeri üks või mitu näidisrakendust
+- **Jõudluse võrdlusnäitajad**: Mõõda mudeli latentsust ja ressursikasutust valitud servaseadmes
+- **Juurutuse sihtplatvormid**: Windowsis, mobiil- ja manustatud platvormidel töötavad rakendused
+- **Ettevõttevalmidus**: Seire, skaleerimise ja turberaamistikega lahendused
 
 ## Alustamine
 
-Valmis oma arusaama AI paigutamisest muutma? Teekond algab **[Moodul 01: EdgeAI põhialused](./Module01/README.md)**, kus uurite tehnilisi aluseid, mis muudavad Edge AI võimalikuks, ja analüüsite reaalmaailma juhtumiuuringuid tööstuse liidritelt.
+Kas oled valmis muutma oma arusaama tehisintellekti juurutamisest? Sinu teekond algab moodulist **[Moodul 01: serva-AI alused](./Module01/README.md)**, kus tutvud serva-AI võimalikuks tegevate tehniliste alustega ning uurid valdkonna liidrite tegelikke juhtumiuuringuid.
 
-**Järgmine samm**: [📚 Moodul 01 - EdgeAI põhialused →](./Module01/README.md)
-
----
-
-**AI tulevik on kohalik, kohene ja privaatne. Omandage Edge AI, et luua järgmise põlvkonna intelligentsed rakendused.**
+**Järgmine samm**: [📚 Moodul 01 – serva-AI alused →](./Module01/README.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsuse, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+**Tehisintellekti tulevik on kohalik, kohene ja privaatne. Õpi serva-AI-d valdama, et luua järgmise põlvkonna intelligentseid rakendusi.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

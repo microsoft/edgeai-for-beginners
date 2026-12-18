@@ -43,10 +43,10 @@ See töötuba toetab erinevaid riistvarakeskkondi:
 ## Mida Sa Vaja Läheb
 
 ### Tarkvara Kontrollnimekiri ✅
-- **Python 3.10+** (Sinu programmeerimiskeel)
-- **Ollama** (Käivita AI mudeleid oma masinas)
+- **Python 3.11+** (Sinu programmeerimiskeel)
+- **Ollama** (Käitab tehisintellekti mudeleid sinu arvutis)
 - **VS Code** (Sinu koodiredaktor)
-- **Python laiendus** (Muudab VS Code targemaks)
+- **Python Extension** (Muudab VS Code'i nutikamaks)
 - **Git** (Koodi hankimiseks)
 
 ### Riistvara Kontroll 💻
@@ -58,11 +58,11 @@ See töötuba toetab erinevaid riistvarakeskkondi:
 
 ### Samm 1: Pythoni jõudmine
 
-Veendu, et sul on Python 3.10 või uuem:
+Veenduge, et teil oleks Python 3.11 või uuem:
 
 ```bash
 python --version
-# Peaks näitama Python 3.10.x või uuemat versiooni
+# Should show Python 3.11.x or higher
 ```
 
 Pole Pythoni? Võta see kätte [python.org](https://python.org) — tasuta!
@@ -107,10 +107,19 @@ Tõsiselt, oled valmis. Alustame AI-võluga!
 Paigalda kõik vajaminevad sõltuvused töötoa jaoks:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *See paigaldab Microsoft Agent Frameworki ja kõik vajalikud paketid. Võta kohvikruus — esmakordsel seadistamisel võib natuke aega võtta! ☕*
+
+Käivita see käsk hoidla juurkataloogist. Nõuete fail määrab kindlaks ühilduvad Agent Frameworki
+ja Ollama Pythoni versioonid; DevUI ja Ollama integratsioon on eelvaatepaketid.
+Kopeeri `WorkshopForAgentic/code/.env.example` faili `WorkshopForAgentic/code/.env`
+ja määra `OLLAMA_CHAT_MODEL_ID` väärtuseks `qwen3:8b`, mis on loetletud
+[Ollama mudelite teegis](https://ollama.com/library/qwen3). Otsingu näited
+vajavad samuti Ollama API-võtit failis `OLLAMA_API_KEY`: veebiotsing on majutatud
+teenus ja saadab otsingupäringud Ollamale, kuigi vestlus toimub kohapeal.
+Ära kunagi lisa oma võtit commit'i. Käivita Ollama server enne näidete käivitamist.
 
 ## Töötoa Juhised
 
@@ -144,6 +153,6 @@ Leidsid vea? On idee? Lisa Issue või PR! Me armastame kogukondlikku vaimu. ✨
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle esialgses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tingitud arusaamatuste ega väärtõlgenduste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

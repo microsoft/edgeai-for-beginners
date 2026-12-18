@@ -4,6 +4,11 @@
 
 Dis kain collection dey show how to use **Foundry Local SDK** and **Shell Command** to build AI apps wey fit work well for production. Each sample dey show different ways to do edge AI development, from simple REST integration to advanced multi-agent systems.
 
+Python examples dey use Foundry Local Python SDK 2.5.0. Dem initialize
+`FoundryLocalManager`, download am yourself/load one catalog model, start the
+optional HTTP service, then use `manager.urls[0]` for requests wey dey compatible with OpenAI.
+External clients fit use the endpoint wey come from `foundry server status`.
+
 ## Development Approach: SDK vs Shell Commands
 
 ### Use Foundry Local SDK When:
@@ -44,6 +49,6 @@ Based on agent lifecycle management, dependency tracking, and least-privilege re
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

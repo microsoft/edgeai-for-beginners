@@ -11,11 +11,15 @@ Dis sample dey show:
 - Strong error handling and fallback system
 - Code wey fit work for production
 
+Di Azure cloud path dey use di GA Microsoft Foundry Models v1 API. Set di
+resource endpoint wey no get path; di sample dey add `/openai/v1/` and e no
+need one `api-version` setting.
+
 ## Prerequisites
 
-- **Foundry Local**: E don dey installed and dey run (for local inference)
-- **Python**: Version 3.8 or higher wey get OpenAI SDK
-- **Azure OpenAI**: Valid endpoint and API key (for cloud inference)
+- **Foundry Local**: Don install (SDK go load the model wey dem select and fit start the optional HTTP service)
+- **Python**: 3.11–3.13 wit the shared Module08 requirements and OpenAI SDK
+- **Azure OpenAI**: Endpoint and API key wey dey valid (for cloud inference)
 
 ## Installation
 
@@ -31,10 +35,13 @@ Dis sample dey show:
    pip install -r requirements.txt
    ```
 
-3. **Start Foundry Local (for local mode):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Choose one local model (if you like):** put `MODEL` as one catalog alias; the default na `qwen3-0.6b`.
+
+Di streaming example dey warn wen di model no return any text wey person fit see or e reach im
+output limit. HTTP success response no always mean say di answer don complete.
+Wit di default Foundry Local Qwen3 model, di quickstart add di switch wey dem document
+`/no_think` switch and e dey use at least 512 output tokens so di short demo get space
+for text wey person fit see. Other providers and model aliases keep di settings wey dem already get.
 
 ## Usage Scenarios
 
@@ -43,16 +50,7 @@ Dis sample dey show:
 **Option 1: Use FoundryLocalManager (Recommended)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**Option 2: Manual Configuration**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,7 +60,6 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
@@ -75,20 +72,24 @@ Dis sample dey use factory pattern to create correct clients:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
@@ -113,19 +114,16 @@ for chunk in stream:
 
 ### Foundry Local Configuration
 
-| Variable | Description | Default | Required |
+| Variable | Wetin e mean | Default | E required? |
 |----------|-------------|---------|----------|
-| `MODEL` | Model alias wey you go use | `phi-4-mini` | No |
-| `BASE_URL` | Foundry Local endpoint | `http://localhost:8000` | No |
-| `API_KEY` | API key (optional for local) | `""` | No |
+| `MODEL` | Foundry Local alias or Azure deployment name | `qwen3-0.6b` | No |
 
 ### Azure OpenAI Configuration
 
-| Variable | Description | Default | Required |
+| Variable | Wetin e mean | Default | E must dey |
 |----------|-------------|---------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI resource endpoint | - | Yes |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API key | - | Yes |
-| `AZURE_OPENAI_API_VERSION` | API version | `2024-08-01-preview` | No |
 | `MODEL` | Azure deployment name | `your-deployment-name` | Yes |
 
 ## Advanced Features
@@ -134,16 +132,15 @@ for chunk in stream:
 
 Dis sample dey automatically detect correct service based on environment variables:
 
-1. **Azure Mode**: If `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY` dey set
-2. **Foundry SDK Mode**: If Foundry Local SDK dey available
-3. **Manual Mode**: E go fallback to manual configuration
+1. **Azure Mode**: If `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY` don set
+2. **Foundry Local**: Dem dey use am by default when dem never configure Azure credentials
 
 ### Error Handling
 
-- E go fallback well from SDK to manual configuration
-- E dey show clear error message for troubleshooting
-- E dey handle exception well for network wahala
-- E dey validate required environment variables
+- Error messages wey clear and go help find wetin cause problem
+- Error messages wey clear and go help find wetin cause problem
+- Proper way to handle exceptions for network wahala
+- Check say all required environment variables don set
 
 ## Performance Considerations
 
@@ -165,12 +162,12 @@ Dis sample dey automatically detect correct service based on environment variabl
 
 ### Common Issues
 
-1. **"Could not use Foundry SDK" warning:**
+1. **SDK import wahala:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Azure authentication errors:**
+2. **Azure authentication wahala:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
@@ -179,10 +176,6 @@ Dis sample dey automatically detect correct service based on environment variabl
 
 3. **Model no dey available:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
@@ -190,12 +183,10 @@ Dis sample dey automatically detect correct service based on environment variabl
 ### Health Checks
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## Next Steps
@@ -207,14 +198,15 @@ curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deploy
 
 ## References
 
-- [Azure OpenAI Documentation](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK Reference](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [OpenAI Python SDK Documentation](https://github.com/openai/openai-python)
-- [Streaming Completions Guide](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [Azure OpenAI Dokumenteshọn](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry Models v1 API life cycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Foundry Local SDK Referens](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [OpenAI Python SDK Dokumenteshọn](https://github.com/openai/openai-python)
+- [Streaming Completions Gaid](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

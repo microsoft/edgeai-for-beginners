@@ -1,15 +1,15 @@
-# Sample 04: Production Chat Applications wit Chainlit
+# Sample 04: Production Chat Applications wey use Chainlit
 
-Dis na beta sample wey show different ways to build chat apps wey fit work well for production, using Microsoft Foundry Local. E get modern web interface, streaming response, and latest browser technology.
+Sample wey show different ways to build chat applications wey ready for production, using Microsoft Foundry Local. E get modern web interfaces, streaming responses, and advanced browser technologies.
 
-## Wetin dey inside
+## Wetín Dey Inside
 
-- **🚀 Chainlit Chat App** (`app.py`): Chat app wey don ready for production wit streaming
-- **🌐 WebGPU Demo** (`webgpu-demo/`): AI inference wey dey run for browser wit hardware acceleration
-- **🎨 Open WebUI Integration** (`open-webui-guide.md`): ChatGPT-style professional interface
-- **📚 Educational Notebook** (`chainlit_app.ipynb`): Materials wey dey teach interactive learning
+- **🚀 Chainlit Chat App** (`app.py`): Chat application wey ready for production, with streaming
+- **🌐 WebGPU Demo** (`webgpu-demo/`): AI inference for browser with hardware acceleration
+- **🎨 Open WebUI Integration** (`open-webui-guide.md`): Professional interface wey resemble ChatGPT
+- **📚 Educational Notebook** (`chainlit_app.ipynb`): Learning materials wey you fit interact with
 
-## How to start quick
+## Quick Start
 
 ### 1. Chainlit Chat Application
 
@@ -18,7 +18,7 @@ Dis na beta sample wey show different ways to build chat apps wey fit work well 
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -43,7 +43,7 @@ E go open for: `http://localhost:5173`
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -52,36 +52,37 @@ E go open for: `http://localhost:3000`
 
 ## Architecture Patterns
 
-### Local vs Cloud Decision Matrix
+### Decision Matrix for Local vs Cloud
 
-| Scenario | Recommendation | Reason |
+| Scenario | Wetin We Recommend | Reason |
 |----------|----------------|--------|
-| **Sensitive Data wey need privacy** | 🏠 Local (Foundry) | Data no go comot from device |
-| **Complex Reasoning** | ☁️ Cloud (Azure OpenAI) | Big models dey available |
-| **Real-time Chat** | 🏠 Local (Foundry) | E dey fast, response quick |
-| **Document Analysis** | 🔄 Hybrid | Local for extraction, cloud for analysis |
-| **Code Generation** | 🏠 Local (Foundry) | Privacy + models wey dey specialized |
+| **Data Wey Need Privacy** | 🏠 Local (Foundry) | Data no dey ever comot from device |
+| **Complex Reasoning** | ☁️ Cloud (Azure OpenAI) | Access to bigger models |
+| **Real-time Chat** | 🏠 Local (Foundry) | Lower latency, responses dey faster |
+| **Document Analysis** | 🔄 Hybrid | Use Local to extract, use cloud to analyze |
+| **Code Generation** | 🏠 Local (Foundry) | Privacy + special models |
 | **Research Tasks** | ☁️ Cloud (Azure OpenAI) | E need wide knowledge base |
 
 ### Technology Comparison
 
-| Technology | Use Case | Pros | Cons |
+| Technology | Use Case | Advantages | Disadvantages |
 |------------|----------|------|------|
-| **Chainlit** | Python developers, quick prototyping | Easy to setup, streaming dey | Na only Python |
-| **WebGPU** | Maximum privacy, offline use | E dey native for browser, no need server | Model size dey limited |
+| **Chainlit** | Python developers, quick prototyping | Easy to set up, e support streaming | Na Python only |
+| **WebGPU** | Maximum privacy, offline use | E dey work inside browser, no server needed | Model size dey limited |
 | **Open WebUI** | Production deployment, teams | Professional UI, user management | E need Docker |
 
-## Wetin you need
+## Wetin You Need Before You Start
 
-- **Foundry Local**: E don install and dey run ([Download](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ wit virtual environment
-- **Model**: At least one wey don load (`foundry model run phi-4-mini`)
-- **Browser**: Chrome/Edge wey get WebGPU support for demo
-- **Docker**: For Open WebUI (optional)
+- **Foundry Local**: Don install am and e dey run ([Download](https://aka.ms/foundry-local-installer))
+- **Python**: 3.11 to 3.13 with virtual environment
+- **Chainlit**: 2.12.0, install am from `Module08/requirements.txt`
+- **Model**: Local model wey compatible, like `qwen3-0.6b`
+- **Browser**: Chrome/Edge wey support WebGPU for demos
+- **Docker**: For Open WebUI (no compulsory)
 
 ## Installation & Setup
 
-### 1. Python Environment Setup
+### 1. Set Up Python Environment
 
 ```cmd
 # Navigate to Module08 directory
@@ -95,20 +96,20 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Foundry Local Setup
+### 2. Set Up Foundry Local
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Sample Applications
@@ -116,13 +117,13 @@ foundry service ps
 ### Chainlit Chat Application
 
 **Features:**
-- 🚀 **Real-time Streaming**: Tokens dey show as dem dey generate
-- 🛡️ **Strong Error Handling**: E dey recover well if error happen
-- 🎨 **Modern UI**: Professional chat interface wey don ready
-- 🔧 **Flexible Configuration**: Environment variables and auto-detection
-- 📱 **Responsive Design**: E dey work for desktop and mobile
+- 🚀 **Real-time Streaming**: Tokens dey appear as dem dey generate am
+- 🛡️ **Strong Error Handling**: E fit recover well and continue work when problem happen
+- 🎨 **Modern UI**: Professional chat interface wey ready to use
+- 🔧 **Flexible Configuration**: Environment variables and automatic detection
+- 📱 **Responsive Design**: E dey work for desktop and mobile devices
 
-**How to start quick:**
+**Quick Start:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,7 +133,7 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
@@ -140,13 +141,13 @@ chainlit run samples\04\app.py -w --port 8080
 ### WebGPU Browser Demo
 
 **Features:**
-- 🌐 **Browser-native AI**: No need server, e dey run for browser
-- ⚡ **WebGPU Acceleration**: Hardware acceleration if e dey available
-- 🔒 **Maximum Privacy**: Data no go comot from your device
-- 🎯 **Zero Install**: E dey work for any browser wey fit support am
-- 🔄 **Graceful Fallback**: E go use CPU if WebGPU no dey
+- 🌐 **AI wey dey run inside browser**: No server needed; e dey run completely inside browser
+- ⚡ **WebGPU Acceleration**: Hardware acceleration when e dey available
+- 🔒 **Maximum Privacy**: Data no dey ever comot from your device
+- 🎯 **No Installation Needed**: E dey work for any compatible browser
+- 🔄 **Smooth Fallback**: E go use CPU if WebGPU no dey available
 
-**How to run:**
+**How to Run Am:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
@@ -156,16 +157,16 @@ python -m http.server 5173
 ### Open WebUI Integration
 
 **Features:**
-- 🎨 **ChatGPT-style Interface**: Professional and familiar UI
-- 👥 **Multi-user Support**: User accounts and conversation history
+- 🎨 **Interface wey resemble ChatGPT**: Professional, familiar UI
+- 👥 **Support for Multiple Users**: User accounts and conversation history
 - 📁 **File Processing**: Upload and analyze documents
-- 🔄 **Model Switching**: Easy to switch between different models
-- 🐳 **Docker Deployment**: Containerized setup wey don ready for production
+- 🔄 **Model Switching**: E easy to switch between different models
+- 🐳 **Docker Deployment**: Containerized setup wey ready for production
 
 **Quick Setup:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -177,23 +178,23 @@ docker run -d --name open-webui -p 3000:8080 \
 | Variable | Description | Default | Example |
 |----------|-------------|---------|----------|
 | `MODEL` | Model alias wey you go use | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local endpoint | Auto-detected | `http://localhost:51211` |
-| `API_KEY` | API key (optional for local) | `""` | `your-api-key` |
+| `BASE_URL` | Foundry Local endpoint | E detect am automatically | `http://localhost:<port>` |
+| `API_KEY` | API key (no compulsory for local use) | `""` | `your-api-key` |
 
 ## Troubleshooting
 
-### Common Issues
+### Common Problems
 
 **Chainlit Application:**
 
 1. **Service no dey available:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
 2. **Port conflicts:**
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Python environment wahala:**
+3. **Python environment problems:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -221,16 +222,16 @@ docker run -d --name open-webui -p 3000:8080 \
    - Update to Chrome/Edge 113+
    - Enable WebGPU: `chrome://flags/#enable-unsafe-webgpu`
    - Check GPU status: `chrome://gpu`
-   - Demo go fallback to CPU automatically
+   - Demo go switch to CPU automatically
 
-2. **Model loading errors:**
+2. **Problems loading model:**
    - Make sure say internet dey for model download
-   - Check browser console for CORS errors
-   - Confirm say you dey serve via HTTP (no be file://)
+   - Check browser console make you find CORS errors
+   - Make sure say you dey serve am through HTTP (no be file://)
 
 **Open WebUI:**
 
-1. **Connection refused:**
+1. **Connection no gree:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -245,7 +246,7 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Models no dey show:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
@@ -256,9 +257,9 @@ docker run -d --name open-webui -p 3000:8080 \
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -273,29 +274,29 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 
 ## Advanced Usage
 
-### Performance Optimization
+### Make Performance Better
 
 **Chainlit:**
-- Use streaming to make performance look better
-- Do connection pooling for high concurrency
-- Cache model responses for repeated queries
-- Monitor memory usage if conversation history dey long
+- Use streaming make e feel say e dey perform better
+- Use connection pooling make e handle plenty users at once
+- Cache model responses for queries wey repeat
+- Monitor memory usage when conversation history long
 
 **WebGPU:**
 - Use WebGPU for maximum privacy and speed
-- Do model quantization to make models smaller
+- Use model quantization make smaller models fit work
 - Use Web Workers for background processing
 - Cache compiled models for browser storage
 
 **Open WebUI:**
-- Use persistent volumes for conversation history
+- Use persistent volumes to keep conversation history
 - Set resource limits for Docker container
-- Do backup plans for user data
-- Setup reverse proxy for SSL termination
+- Use backup plans for user data
+- Set up reverse proxy to handle SSL termination
 
 ### Integration Patterns
 
-**Hybrid Local/Cloud:**
+**Local Hybrid/Cloud:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -326,42 +327,42 @@ async def analyze_document(file_path: str):
 
 ## Production Deployment
 
-### Security Considerations
+### Security Matters
 
-- **API Keys**: Use environment variables, no hardcode am
-- **Network**: Use HTTPS for production, consider VPN for team access
-- **Access Control**: Setup authentication for Open WebUI
-- **Data Privacy**: Check wetin dey local and wetin dey go cloud
-- **Updates**: Keep Foundry Local and containers updated
+- **API Keys**: Use environment variables; no put am directly for code
+- **Network**: Use HTTPS for production; think about VPN for team access
+- **Access Control**: Set up authentication for Open WebUI
+- **Data Privacy**: Check which data dey stay local and which one dey go cloud
+- **Updates**: Keep Foundry Local and containers up to date
 
 ### Monitoring and Maintenance
 
-- **Health Checks**: Setup endpoint monitoring
-- **Logging**: Gather logs from all components
-- **Metrics**: Track response times, error rates, resource usage
-- **Backup**: Do regular backup for conversation data and configurations
+- **Health Checks**: Set up endpoint monitoring
+- **Logging**: Gather logs from all components for one place
+- **Metrics**: Track response times, error rates, and resource usage
+- **Backup**: Back up conversation data and configurations regularly
 
 ## References and Resources
 
 ### Documentation
-- [Chainlit Documentation](https://docs.chainlit.io/) - Complete framework guide
+- [Chainlit Documentation](https://docs.chainlit.io/) - Complete guide to the framework
 - [Foundry Local Documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Official Microsoft docs
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU integration
 - [Open WebUI Documentation](https://docs.openwebui.com/) - Advanced configuration
 
 ### Sample Files
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Production Chainlit application
+- [`app.py`](../../../../../Module08/samples/04/app.py) - Chainlit application wey ready for production
 - [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Educational notebook
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Browser-based AI inference
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - AI inference wey run inside browser
 - [`open-webui-guide.md`](./open-webui-guide.md) - Complete Open WebUI setup
 
 ### Related Samples
-- [Session 4 Documentation](../../04.CuttingEdgeModels.md) - Complete session guide
+- [Session 4 Documentation](../../04.CuttingEdgeModels.md) - Complete guide for the session
 - [Foundry Local Samples](https://github.com/microsoft/foundry-local/tree/main/samples) - Official samples
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

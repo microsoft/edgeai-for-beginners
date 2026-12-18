@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 If you dey benchmark from macOS against Windows host service, set:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Flow (30 min)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Run & Quick Probe (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Benchmark Script (8 min)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Run:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Compare Performance (5 min)
 
 Talk about di trade-offs: load time, memory footprint (check Task Manager / `nvidia-smi` / OS resource monitor), output quality vs speed. Use di Python benchmark script (Session 3) for latency & throughput; repeat am after you enable GPU acceleration.
@@ -166,8 +162,8 @@ Make di sample better by:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 All di target models suppose show and respond to probe chat request.
@@ -179,11 +175,9 @@ All di target models suppose show and respond to probe chat request.
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Edge platform team dey choose default SLM for embedded summarizer | Create latency + p95 + tokens/sec comparison for di candidate models | Inline `PROMPT` var + environment `BENCH_MODELS` list |
 
 ### Scenario Narrative
-
 Product engineering team need to choose default lightweight summarization model for offline meeting-notes feature. Dem dey run controlled deterministic benchmarks (temperature=0) across fixed prompt set (check example below) and collect latency + throughput metrics with and without GPU acceleration.
 
 ### Example Prompt Set JSON (expandable)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -224,11 +218,11 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Troubleshooting
 
-| Issue | Cause | Fix |
+| Wahala | Wetin cause am | How to fix am |
 |-------|-------|-----|
-| OOM on mistral-7b | RAM/GPU no reach | Stop other models; try smaller variant |
-| Slow first response | Cold load | Keep am warm with small lightweight prompt |
-| Download stalls | Network no stable | Retry; prefetch during off-peak |
+| OOM for mistral-7b-v0.2 | RAM wey no do/GPU | Stop other models; try smaller variant |
+| First response dey slow | Cold load | Keep am warm with small prompt wey you send from time to time |
+| Download dey hang | Network no stable | Try again; prefetch when network no busy |
 
 ## References
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Deterministic Prompt Set Example
 
 ```json
@@ -280,6 +273,6 @@ Loop di static list instead of random prompts for comparable metrics across comm
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,21 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V1.0.0 BLOCK -->
+
 ## Security
 
-Microsoft dey take di security of dia software products and services serious, wey include all di source code repositories wey dey dia GitHub organizations.
+Microsoft dey take the security of our software products and services seriously, wey
+e include all source code repositories for our GitHub organizations.
 
-**Abeg no report security wahala through public GitHub issues.**
+**Abeg no report security vulnerabilities through public GitHub issues.**
 
-For security reporting information, locations, contact information, and policies, abeg check di latest guidance for Microsoft repositories for [https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+For information about how to report security issues, locations, contact information, and policies,
+abeg check the latest guidance for Microsoft repositories for
+[https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di one wey you go take as di main source. For important mata, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,41 +1,41 @@
-# Töötuba Märkmikud - Tõrkeotsingu juhend
+# Töötoa märkmikud – tõrkeotsingu juhend
 
 ## Sisukord
 
-- [Levinumad probleemid ja lahendused](../../../../Workshop/notebooks)
-- [Sessioon 04 spetsiifilised probleemid](../../../../Workshop/notebooks)
-- [Sessioon 05 spetsiifilised probleemid](../../../../Workshop/notebooks)
-- [Sessioon 06 spetsiifilised probleemid](../../../../Workshop/notebooks)
-- [Riistvaraspetsiifilised probleemid](../../../../Workshop/notebooks)
-- [Diagnostika käsud](../../../../Workshop/notebooks)
-- [Abi saamine](../../../../Workshop/notebooks)
+- [Levinud probleemid ja lahendused](#common-issues-and-solutions)
+- [Seansi 04 konkreetsed probleemid](#session-04-specific-issues)
+- [Seansi 05 konkreetsed probleemid](#session-05-specific-issues)
+- [Seansi 06 konkreetsed probleemid](#session-06-specific-issues)
+- [Riistvarapõhised probleemid](#hardware-specific-issues)
+- [Diagnostikakäsud](#diagnostic-commands)
+- [Abi saamine](#getting-help)
 
 ---
 
-## Levinumad probleemid ja lahendused
+## Levinud probleemid ja lahendused
 
-### 🔴 CUDA mälu otsas
+### 🔴 CUDA mälu on otsas
 
 **Veateade:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Põhjus:** GPU-l pole piisavalt VRAM-i mudeli laadimiseks.
+**Algpõhjus:** GPU-l pole mudeli laadimiseks piisavalt videomälu.
 
 **Lahendused:**
 
-#### Variant 1: Kasuta CPU versioone (soovitatav)
+#### Valik 1: kasuta CPU-versioone (Soovitatav)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Variant 2: Kasuta väiksemaid mudeleid GPU-l
+#### Valik 2: kasuta GPU-l väiksemaid mudeleid
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,25 +43,25 @@ CATALOG = {
 }
 ```
 
-#### Variant 3: Tühjenda GPU mälu
+#### Valik 3: vabasta GPU mälu
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Variant 4: Suurenda GPU mälu (kui võimalik)
-- Sulge brauseri vahekaardid, video redaktorid või muud GPU rakendused
-- Vähenda Windowsi visuaalseid efekte
-- Kasuta eraldiseisvat GPU-d, kui sul on integreeritud + eraldiseisev GPU
+#### Valik 4: suurenda GPU mälu (kui võimalik)
+- Sulge brauseri vahelehed, videotöötlusprogrammid ja muud GPU-d kasutavad rakendused
+- Vähenda Windowsi visuaalefekte
+- Kasuta spetsiaalset GPU-d, kui sul on nii integreeritud kui ka spetsiaalne GPU
 
 ---
 
-### 🔴 APIConnectionError: Ühenduse viga
+### 🔴 APIConnectionError: ühenduse viga
 
 **Veateade:**
 ```
@@ -69,72 +69,72 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Põhjus:** Foundry Local teenus ei tööta või pole kättesaadav.
+**Algpõhjus:** Foundry Locali teenus ei tööta või pole kättesaadav.
 
 **Lahendused:**
 
-#### Samm 1: Kontrolli teenuse olekut
+#### 1. samm: kontrolli teenuse olekut
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Samm 2: Käivita teenus, kui see on peatatud
+#### 2. samm: käivita peatatud teenus
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Samm 3: Kontrolli lõpp-punkti
+#### 3. samm: kontrolli lõpp-punkti
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### Samm 4: Laadi vajalikud mudelid
+#### 4. samm: laadi vajalikud mudelid
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Samm 5: Taaskäivita märkmiku kernel
-Pärast teenuse käivitamist ja mudelite laadimist taaskäivita märkmiku kernel ja käivita kõik lahtrid uuesti.
+#### 5. samm: taaskäivita märkmiku kernel
+Pärast teenuse käivitamist ja mudelite laadimist taaskäivita märkmiku kernel ning käivita kõik lahtrid uuesti.
 
 ---
 
-### 🔴 Mudelit ei leitud kataloogist
+### 🔴 Mudelit kataloogist ei leitud
 
 **Veateade:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Põhjus:** Mudel pole alla laaditud või Foundry Localis laaditud.
+**Algpõhjus:** Mudelit pole Foundry Localis alla laaditud ega laaditud.
 
 **Lahendused:**
 
-#### Variant 1: Laadi ja käivita mudelid
+#### Valik 1: laadi mudelid alla ja laadi need sisse
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Variant 2: Kasuta automaatse valiku režiimi
-Uuenda oma CATALOG-i, et kasutada baasmudeli nimesid (ilma `-cpu` järelliiteta):
+#### Valik 2: kasuta automaatse valiku režiimi
+Muuda CATALOG nii, et kasutusel oleksid baasmudelite nimed (ilma `-cpu` järelliiteta):
 
 ```python
 CATALOG = {
@@ -144,25 +144,25 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK valib automaatselt parima variandi (CPU, GPU või NPU) vastavalt riistvarale.
+Foundry Local SDK valib automaatselt parima variandi (CPU, GPU või NPU) sinu riistvara jaoks.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Mudeli laadimine ebaõnnestus
+### 🔴 HttpResponseError: 500 – mudeli laadimine nurjus
 
 **Veateade:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Põhjus:** Mudelifail on rikutud või riistvaraga kokkusobimatu.
+**Algpõhjus:** Mudelifail on rikutud või riistvaraga ühildumatu.
 
 **Lahendused:**
 
-#### Laadi mudel uuesti
+#### Laadi mudel uuesti alla
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
@@ -171,162 +171,163 @@ foundry model download phi-3.5-mini
 #### Kasuta teist varianti
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: Moodulit ei leitud
+### 🔴 ImportError: moodulit ei leitud
 
 **Veateade:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Põhjus:** foundry-local-sdk pakett pole installitud.
+**Algpõhjus:** Pakett foundry-local-sdk pole installitud.
 
 **Lahendused:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Esimene päring aeglane
+### � Esimene päring on aeglane
 
-**Sümptom:** Esimene päring võtab 30+ sekundit, järgnevad päringud on kiired.
+**Sümptom:** Esimese päringu täitmine võtab üle 30 sekundi, järgnevad päringud on kiired.
 
-**Põhjus:** See on normaalne käitumine - teenus laadib mudeli mällu esimesel päringul.
+**Algpõhjus:** See on tavapärane: teenus laadib mudeli esimese päringu korral mällu.
 
 **Lahendused:**
 
-#### Laadi mudelid ette
+#### Laadi mudelid eellaadimisega sisse
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 #### Hoia teenus töös
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Sessioon 04 spetsiifilised probleemid
+## Seansi 04 konkreetsed probleemid
 
 ### Vale pordi konfiguratsioon
 
-**Probleem:** Märkmik ühendub vale porti (55769 vs 59959 vs 57127)
+**Probleem:** Märkmik kasutab aegunud või valet lõpp-punkti.
 
 **Lahendus:**
 
-1. Kontrolli, millist porti Foundry Local kasutab:
+1. Kontrolli, millist lõpp-punkti Foundry Local kasutab:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Uuenda lahtrit 10 märkmikus:
+2. Uuenda märkmiku lahtrit 10:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Taaskäivita kernel ja käivita lahtrid 6, 8, 10, 12, 16, 20, 22 uuesti
+3. Taaskäivita kernel ja käivita lahtrid 6, 8, 10, 12, 16, 20 ja 22 uuesti
 
 ---
 
 ### Vale mudeli valik
 
-**Probleem:** Märkmik kuvab gpt-oss-20b või qwen2.5-7b asemel qwen2.5-3b
+**Probleem:** Märkmikus kuvatakse qwen2.5-1.5b asemel gpt-oss-20b või qwen2.5-7b
 
 **Lahendus:**
 
-1. Taaskäivita märkmiku kernel (kustutab vana muutujate oleku)
-2. Käivita lahter 10 uuesti (Määra mudeli aliased)
+1. Taaskäivita märkmiku kernel (see tühjendab vanade muutujate oleku)
+2. Käivita lahter 10 uuesti (Määra mudelite aliased)
 3. Käivita lahter 12 uuesti (Kuva konfiguratsioon)
-4. **Kontrolli:** Lahter 12 peaks näitama `LLM Model: qwen2.5-3b`
+4. **Kontrolli:** Lahtris 12 peaks olema näha `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnostika lahter ebaõnnestub
+### Diagnostikalahter nurjub
 
-**Probleem:** Lahter 16 kuvab "❌ Foundry Local teenust ei leitud!"
+**Probleem:** Lahtris 16 kuvatakse „❌ Foundry Locali teenust ei leitud!"
 
 **Lahendus:**
 
 1. Kontrolli, kas teenus töötab:
 ```bash
-foundry service status
+foundry server status
 ```
 
 2. Testi lõpp-punkti käsitsi:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. Kui curl töötab, aga märkmik ei tööta:
+3. Kui curl töötab, kuid märkmik mitte:
    - Taaskäivita märkmiku kernel
-   - Käivita lahtrid järjekorras: 6, 8, 10, 12, 14, 16
+   - Käivita lahtrid järjekorras uuesti: 6, 8, 10, 12, 14, 16
 
-4. Kui curl ei tööta:
-   - Käivita teenus: `foundry service start`
-   - Laadi mudelid: `foundry model run phi-4-mini` ja `foundry model run qwen2.5-3b`
+4. Kui curl nurjub:
+   - Käivita teenus: `foundry server start`
+   - Laadi mudelid: `foundry run phi-4-mini` ja `foundry run qwen2.5-1.5b`
 
 ---
 
-### Eelkontroll ebaõnnestub
+### Eelkontroll nurjub
 
-**Probleem:** Lahter 20 kuvab ühenduse vead, kuigi diagnostika õnnestus
+**Probleem:** Lahtris 20 kuvatakse ühenduse vigu, kuigi diagnostika läbis kontrolli
 
 **Lahendus:**
 
 1. Kontrolli, kas mudelid on laaditud:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
 2. Kui mudelid puuduvad:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Käivita lahter 20 uuesti pärast mudelite laadimist
+3. Kui mudelid on laaditud, käivita lahter 20 uuesti
 
 ---
 
-### Võrdlus ebaõnnestub None väärtustega
+### Võrdlus nurjub väärtustega None
 
-**Probleem:** Lahter 22 lõpetab, kuid kuvab latentsuse kui None
+**Probleem:** Lahtri 22 käivitamine lõpeb, kuid latentsuse väärtus on None
 
 **Lahendus:**
 
-1. Kontrolli, et eelkontroll õnnestus (lahter 20)
-2. Käivita lahter 22 uuesti - mudelid võivad vajada esimesel päringul soojenemist
-3. Kontrolli, et mõlemad mudelid on laaditud: `foundry model ls`
+1. Kontrolli esmalt, kas eelkontroll õnnestus (lahtris 20)
+2. Käivita lahter 22 uuesti – mudelid võivad vajada esimese päringu ajal soojenemist
+3. Kontrolli, kas mõlemad mudelid on laaditud: `foundry model list`
 
 ---
 
-## Sessioon 05 spetsiifilised probleemid
+## Seansi 05 konkreetsed probleemid
 
-### Agent kasutab vale mudelit
+### Agent kasutab valet mudelit
 
-**Probleem:** Agent ei kasuta oodatud mudelit
+**Probleem:** Agent ei kasuta eeldatud mudelit
 
 **Lahendus:**
 
@@ -337,33 +338,33 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Taaskäivita kernel, kui mudelid on valed.
+Kui mudelid on valed, taaskäivita kernel.
 
 ---
 
-### Mälu konteksti ületäitumine
+### Mälukonteksti ületäitumine
 
-**Probleem:** Agendi vastused halvenevad aja jooksul
+**Probleem:** Agendi vastused muutuvad aja jooksul kehvemaks
 
-**Lahendus:** Juba automaatselt lahendatud - agendid hoiavad mälus ainult viimased 6 sõnumit.
+**Lahendus:** See on juba automaatselt lahendatud – agendid hoiavad mälus ainult viimased 6 sõnumit.
 
 ---
 
-## Sessioon 06 spetsiifilised probleemid
+## Seansi 06 konkreetsed probleemid
 
-### CPU vs GPU mudeli segadus
+### Segadus CPU- ja GPU-mudelite vahel
 
-**Probleem:** CUDA vead ilmnevad, kui kasutatakse vaikekonfiguratsiooni
+**Probleem:** Vaikekonfiguratsiooni kasutamisel ilmnevad CUDA vead
 
-**Lahendus:** Vaikekonfiguratsioon kasutab nüüd CPU mudeleid. Kui näed CUDA vigu:
+**Lahendus:** Vaikekonfiguratsioon kasutab nüüd CPU-mudeleid. Kui näed CUDA vigu:
 
-1. Kontrolli, et kasutad vaikimisi CPU kataloogi:
+1. Kontrolli, kas kasutad CPU vaikekataloogi:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -371,13 +372,13 @@ CATALOG = {
 
 ---
 
-### Kavatsuste tuvastamine ei tööta
+### Kavatsuse tuvastamine ei tööta
 
-**Probleem:** Käsud suunatakse valedele mudelitele
+**Probleem:** Viibad suunatakse valedele mudelitele
 
 **Lahendus:**
 
-Testi kavatsuste tuvastamist:
+Testi kavatsuse tuvastamist:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
@@ -385,11 +386,11 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Uuenda REEGLID, kui mustrid vajavad kohandamist.
+Vajaduse korral muuda mustreid ja uuenda RULES-i.
 
 ---
 
-## Riistvaraspetsiifilised probleemid
+## Riistvarapõhised probleemid
 
 ### NVIDIA GPU
 
@@ -398,49 +399,49 @@ Uuenda REEGLID, kui mustrid vajavad kohandamist.
 nvidia-smi
 ```
 
-**Levinumad probleemid:**
-- **Draiver aegunud**: Uuenda NVIDIA draivereid
-- **CUDA versiooni sobimatus**: Paigalda Foundry Local uuesti
-- **GPU mälu killustunud**: Taaskäivita süsteem
+**Levinud probleemid:**
+- **Draiver on aegunud**: Uuenda NVIDIA draivereid
+- **CUDA versioon ei ühti**: Installi Foundry Local uuesti
+- **GPU mälu on killustunud**: Taaskäivita süsteem
 
-### Qualcomm NPU
+### Qualcommi NPU
 
 **Kontrolli NPU olekut:**
 ```bash
 foundry device info
 ```
 
-**Levinumad probleemid:**
-- **NPU draiverid pole installitud**: Paigalda Qualcomm NPU draiverid
+**Levinud probleemid:**
+- **NPU draiverid pole installitud**: Installi Qualcommi NPU draiverid
 - **NPU variant pole saadaval**: Kasuta CPU varianti
-- **Windowsi versioon liiga vana**: Uuenda uusimale Windows 11 versioonile
+- **Windowsi versioon on liiga vana**: Uuenda uusimale Windows 11 versioonile
 
-### Ainult CPU süsteemid
+### Ainult CPU-ga süsteemid
 
-**Soovitatud mudelid:**
+**Soovitatavad mudelid:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
 **Jõudluse näpunäited:**
-- Kasuta väikseimaid mudeleid
-- Vähenda max_tokens väärtust
-- Ole kannatlik esimese päringu puhul
+- Kasuta kõige väiksemaid mudeleid
+- Vähenda max_tokens
+- Ole esimese päringu ajal kannatlikum
 
 ---
 
-## Diagnostika käsud
+## Diagnostikakäsud
 
 ### Kontrolli kõike
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### Pythonis
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -479,7 +480,7 @@ except Exception as e:
 ### 1. Kontrolli logisid
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
@@ -487,74 +488,74 @@ foundry service logs
 
 ### 2. GitHubi probleemid
 - Otsi olemasolevaid probleeme: https://github.com/microsoft/Foundry-Local/issues
-- Loo uus probleem koos:
-  - Veateade (täistekst)
-  - `foundry service status` väljund
-  - `foundry --version` väljund
-  - GPU/NPU info (nvidia-smi jne)
-  - Sammud probleemi taastamiseks
+- Loo uus probleem, lisades:
+  - Veateade (täistekstina)
+  - Väljund käsust `foundry server status`
+  - Väljund käsust `foundry --version`
+  - GPU/NPU teave (nvidia-smi jne)
+  - Probleemi taasesitamise sammud
 
 ### 3. Dokumentatsioon
-- **Peamine repo:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI viide:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Tõrkeotsing:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Peamine hoidla**: https://github.com/microsoft/Foundry-Local
+- **Pythoni SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI viitedokumentatsioon**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Tõrkeotsing**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
 ## Kiirparanduste kontrollnimekiri
 
-Kui midagi läheb valesti, proovi neid järjekorras:
+Probleemide korral proovi järgmisi samme selles järjekorras:
 
-- [ ] Kontrolli, kas teenus töötab: `foundry service status`
-- [ ] Taaskäivita teenus: `foundry service stop && foundry service start`
-- [ ] Kontrolli, kas mudel eksisteerib: `foundry model ls | grep phi-4-mini`
-- [ ] Laadi vajalikud mudelid: `foundry model run phi-4-mini`
-- [ ] Kontrolli GPU mälu: `nvidia-smi` (kui NVIDIA)
-- [ ] Proovi CPU varianti: Kasuta `phi-4-mini-cpu` asemel `phi-4-mini`
+- [ ] Kontrolli, kas teenus töötab: `foundry server status`
+- [ ] Taaskäivita teenus: `foundry server stop && foundry server start`
+- [ ] Kontrolli, kas mudel on olemas: `foundry model list | grep phi-4-mini`
+- [ ] Laadi vajalikud mudelid: `foundry run phi-4-mini`
+- [ ] Kontrolli GPU mälu: `nvidia-smi` (NVIDIA korral)
+- [ ] Kasuta CPU-võimekusega baasmudeli aliast, näiteks `qwen3-0.6b`; lase kataloogil variant valida
 - [ ] Taaskäivita märkmiku kernel
 - [ ] Tühjenda märkmiku väljundid ja käivita kõik lahtrid uuesti
-- [ ] Paigalda SDK uuesti: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Taaskäivita süsteem (viimane võimalus)
+- [ ] Installi SDK uuesti: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Taaskäivita süsteem (viimase abinõuna)
 
 ---
 
-## Ennetamise näpunäited
+## Ennetusnõuanded
 
-### Parimad praktikad
+### Head tavad
 
-1. **Kontrolli alati esmalt teenust:**
+1. **Kontrolli alati kõigepealt teenust:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
 2. **Kasuta vaikimisi CPU variante:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Laadi mudelid enne märkmike käivitamist:**
+3. **Laadi mudelid enne märkmike käivitamist eellaadimisega sisse:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
 4. **Hoia teenus töös:**
-   - Ära peata/käivita teenust tarbetult
-   - Lase sel töötada taustal sessioonide vahel
+   - Ära peata ega/käivita teenust tarbetult
+   - Jäta see seansside vahel taustal töötama
 
 5. **Jälgi ressursse:**
    - Kontrolli GPU mälu enne käivitamist
-   - Sulge mittevajalikud GPU rakendused
-   - Kasuta Task Manageri / nvidia-smi
+   - Sulge mittevajalikud GPU-d kasutavad rakendused
+   - Kasuta tegumihaldurit / nvidia-smi
 
 6. **Uuenda regulaarselt:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
@@ -563,5 +564,7 @@ Kui midagi läheb valesti, proovi neid järjekorras:
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
