@@ -1,38 +1,38 @@
-# Foundry Local को टूल्स इंटीग्रेशन के रूप में उपयोग करना
+# टूल्स एकीकरण के रूप में Foundry Local
 
-Microsoft Foundry Local को बड़े अनुप्रयोगों में कॉल करने योग्य टूल्स के रूप में एकीकृत करने के लिए एक व्यापक ढांचा, जो टूल-आधारित AI इंटीग्रेशन के लिए Microsoft के आधिकारिक पैटर्न का पालन करता है।
+बड़े अनुप्रयोगों के भीतर कॉल किए जा सकने वाले टूल्स के रूप में Microsoft Foundry Local को एकीकृत करने का व्यापक ढाँचा, जो टूल-आधारित AI एकीकरण के लिए Microsoft के आधिकारिक पैटर्न का पालन करता है।
 
-## परिचय
+## अवलोकन
 
-यह उदाहरण दिखाता है कि Foundry Local मॉडल्स को पुन: उपयोग योग्य टूल्स के रूप में कैसे प्रस्तुत किया जा सकता है, जिन्हें मौजूदा अनुप्रयोगों, वर्कफ़्लो और विकास परिवेशों में एकीकृत किया जा सकता है। यह टूल इंटीग्रेशन और फंक्शन कॉलिंग के लिए Microsoft द्वारा अनुशंसित पैटर्न को प्रदर्शित करता है।
+यह नमूना दिखाता है कि Foundry Local मॉडल को पुनः उपयोग किए जा सकने वाले टूल्स के रूप में कैसे उपलब्ध कराया जाए, ताकि उन्हें मौजूदा अनुप्रयोगों, वर्कफ़्लो और विकास परिवेशों में एकीकृत किया जा सके। यह टूल एकीकरण और फ़ंक्शन कॉलिंग के लिए Microsoft के अनुशंसित पैटर्न प्रस्तुत करता है।
 
 ## मुख्य अवधारणाएँ
 
-### 🔧 **टूल-फर्स्ट आर्किटेक्चर**
-- Foundry Local मॉडल्स को कॉल करने योग्य फंक्शन्स के रूप में उपयोग करना
-- मानकीकृत टूल इंटरफेस और स्कीमाज
+### 🔧 **टूल-प्रथम आर्किटेक्चर**
+- कॉल किए जा सकने वाले फ़ंक्शन के रूप में Foundry Local मॉडल
+- मानकीकृत टूल इंटरफ़ेस और स्कीमा
 - मौजूदा कोडबेस के साथ सहज एकीकरण
 - टाइप-सुरक्षित टूल परिभाषाएँ और सत्यापन
 
-### ⚡ **फंक्शन कॉलिंग पैटर्न**
-- Microsoft Foundry Local फंक्शन कॉलिंग का कार्यान्वयन
+### ⚡ **फ़ंक्शन कॉलिंग पैटर्न**
+- Microsoft Foundry Local फ़ंक्शन कॉलिंग का कार्यान्वयन
 - OpenAI-संगत टूल परिभाषाएँ
-- स्वचालित पैरामीटर सत्यापन और रूपांतरण
-- त्रुटि प्रबंधन और प्रतिक्रिया स्वरूपण
+- पैरामीटर का स्वचालित सत्यापन और रूपांतरण
+- त्रुटि प्रबंधन और प्रतिक्रिया फ़ॉर्मैटिंग
 
-### 🔌 **इंटीग्रेशन फ्रेमवर्क्स**
-- **LangChain इंटीग्रेशन**: नेटिव LangChain टूल समर्थन
-- **Semantic Kernel**: Microsoft Semantic Kernel फंक्शन्स
-- **REST API**: HTTP-आधारित टूल एंडपॉइंट्स
-- **CLI टूल्स**: कमांड-लाइन इंटरफेस इंटीग्रेशन
-- **Jupyter Notebooks**: इंटरैक्टिव विकास उपकरण
+### 🔌 **एकीकरण फ़्रेमवर्क**
+- **LangChain एकीकरण**: मूल LangChain टूल समर्थन
+- **Semantic Kernel**: Microsoft Semantic Kernel फ़ंक्शन
+- **REST API**: HTTP-आधारित टूल एंडपॉइंट
+- **CLI टूल्स**: कमांड-लाइन इंटरफ़ेस एकीकरण
+- **Jupyter Notebooks**: इंटरैक्टिव विकास टूल्स
 
-### 🎯 **उपयोग के मामले**
+### 🎯 **उपयोग के मामले के पैटर्न**
 - कोड विश्लेषण और निर्माण टूल्स
-- सामग्री प्रसंस्करण और सारांशण
+- सामग्री प्रसंस्करण और सारांश
 - डेटा विश्लेषण और विज़ुअलाइज़ेशन
-- शोध और जानकारी पुनर्प्राप्ति
-- निर्णय समर्थन प्रणाली
+- अनुसंधान और जानकारी पुनर्प्राप्ति
+- निर्णय समर्थन प्रणालियाँ
 
 ## आर्किटेक्चर
 
@@ -69,20 +69,20 @@ Microsoft Foundry Local को बड़े अनुप्रयोगों �
 ## आवश्यकताएँ
 
 ### सिस्टम आवश्यकताएँ
-- **Python**: 3.9+ (asyncio समर्थन के साथ)
-- **Node.js**: v18+ (JavaScript इंटीग्रेशन के लिए)
+- **Python**: asyncio समर्थन के साथ 3.11–3.13
+- **Node.js**: v18+ (JavaScript एकीकरणों के लिए)
 - **मेमोरी**: 12GB+ अनुशंसित
-- **स्टोरेज**: मॉडल्स और टूल्स के लिए 10GB+
+- **स्टोरेज**: मॉडल और टूल्स के लिए 10GB+
 
 ### मुख्य निर्भरताएँ
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### फ्रेमवर्क-विशिष्ट निर्भरताएँ
+### फ़्रेमवर्क-विशिष्ट निर्भरताएँ
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## त्वरित शुरुआत
 
-### 1. बुनियादी टूल निर्माण
+### 1. बुनियादी टूल बनाना
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. LangChain इंटीग्रेशन
+### 2. LangChain एकीकरण
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. REST API इंटीग्रेशन
+### 3. REST API एकीकरण
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -226,7 +230,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 
 ## मुख्य टूल पैटर्न
 
-### 1. फंक्शन-आधारित टूल्स
+### 1. फ़ंक्शन-आधारित टूल्स
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## इंटीग्रेशन उदाहरण
+## एकीकरण के उदाहरण
 
-### LangChain इंटीग्रेशन
+### LangChain एकीकरण
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### Semantic Kernel इंटीग्रेशन
+### Semantic Kernel एकीकरण
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### FastAPI इंटीग्रेशन
+### FastAPI एकीकरण
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### कमांड-लाइन इंटीग्रेशन
+### कमांड-लाइन एकीकरण
 ```python
 import typer
 from rich.console import Console
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## उन्नत पैटर्न
 
-### 1. टूल कंपोज़िशन
+### 1. टूल संयोजन
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. संदर्भ-संवेदनशील टूल्स
+### 2. संदर्भ-जागरूक टूल्स
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -659,8 +654,8 @@ from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. बैच प्रोसेसिंग
+### 3. बैच प्रसंस्करण
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## निगरानी और अवलोकन
+## निगरानी और अवलोकनीयता
 
 ### 1. टूल मेट्रिक्स
 ```python
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. उपयोग विश्लेषिकी
+### 3. उपयोग विश्लेषण
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -737,46 +732,50 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 ## सीखने के परिणाम
 
-इस उदाहरण को पूरा करने के बाद, आप समझेंगे:
+इस नमूने को पूरा करने के बाद, आप समझेंगे:
 
-1. **टूल इंटीग्रेशन पैटर्न**
-   - फंक्शन-आधारित और क्लास-आधारित टूल डिज़ाइन
-   - Microsoft Foundry Local इंटीग्रेशन पैटर्न
+1. **टूल एकीकरण पैटर्न**
+   - फ़ंक्शन-आधारित और क्लास-आधारित टूल डिज़ाइन
+   - Microsoft Foundry Local एकीकरण पैटर्न
    - स्कीमा सत्यापन और टाइप सुरक्षा
    - त्रुटि प्रबंधन और पुनर्प्राप्ति
 
-2. **फ्रेमवर्क इंटीग्रेशन**
+2. **फ़्रेमवर्क एकीकरण**
    - LangChain टूल विकास
-   - Semantic Kernel फंक्शन इंटीग्रेशन
-   - REST API फ्रेमवर्क इंटीग्रेशन
-   - CLI एप्लिकेशन विकास
+   - Semantic Kernel फ़ंक्शन एकीकरण
+   - REST API फ़्रेमवर्क एकीकरण
+   - CLI अनुप्रयोग विकास
 
-3. **उत्पादन विचार**
+3. **प्रोडक्शन संबंधी विचार**
    - प्रदर्शन अनुकूलन रणनीतियाँ
    - कैशिंग और संसाधन प्रबंधन
-   - निगरानी और अवलोकन
+   - निगरानी और अवलोकनीयता
    - सुरक्षा और सत्यापन
 
 4. **उन्नत टूल पैटर्न**
-   - टूल कंपोज़िशन और चेनिंग
-   - संदर्भ-संवेदनशील प्रसंस्करण
+   - टूल संयोजन और चेनिंग
+   - संदर्भ-जागरूक प्रसंस्करण
    - बैच और स्ट्रीमिंग संचालन
-   - कस्टम इंटीग्रेशन विकास
+   - कस्टम एकीकरण विकास
 
-## अगले कदम
+## अगले चरण
 
-- **इंटीग्रेशन प्रोजेक्ट्स**: अपने पसंदीदा फ्रेमवर्क्स के साथ कस्टम इंटीग्रेशन बनाएं
-- **टूल विकास**: अपने डोमेन के लिए विशेष टूल्स बनाएं
-- **प्रदर्शन ट्यूनिंग**: अपने विशिष्ट उपयोग मामलों के लिए अनुकूलित करें
-- **उत्पादन परिनियोजन**: एंटरप्राइज़ उपयोग के लिए टूल्स को स्केल करें
+- **एकीकरण प्रोजेक्ट**: अपने पसंदीदा फ़्रेमवर्क के साथ कस्टम एकीकरण बनाएँ
+- **टूल विकास**: अपने क्षेत्र के लिए विशेष टूल बनाएँ
+- **प्रदर्शन ट्यूनिंग**: अपने विशिष्ट उपयोग के मामलों के लिए अनुकूलित करें
+- **प्रोडक्शन परिनियोजन**: एंटरप्राइज़ उपयोग के लिए टूल्स को स्केल करें
 
 ## योगदान
 
-योगदान निर्देशों के लिए मुख्य रिपॉजिटरी दिशानिर्देश देखें।
+योगदान संबंधी निर्देशों के लिए मुख्य रिपॉज़िटरी दिशानिर्देश देखें।
 
 ## लाइसेंस
 
-यह उदाहरण Microsoft Foundry Local प्रोजेक्ट के समान लाइसेंस का पालन करता है।
+यह नमूना Microsoft Foundry Local प्रोजेक्ट वाले ही लाइसेंस के अंतर्गत है।
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,461 +1,445 @@
-# モジュール08：Microsoft Foundry Local実践 - 完全な開発者ツールキット
+# モジュール 08: Microsoft Foundry Local を実践する - 開発者向け完全ツールキット
 
 ## 概要
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) は、次世代のエッジAI開発を代表するもので、開発者がAIアプリケーションをローカルで構築、展開、スケールできる強力なツールを提供しながら、Azure AI Foundryとのシームレスな統合を維持します。このモジュールではインストールから高度なエージェント開発まで、Foundry Localの包括的な内容を提供します。
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) は、エッジ AI 開発の次世代を担うもので、開発者は Azure AI Foundry とのシームレスな統合を維持しながら、AI アプリケーションをローカルで構築、デプロイ、拡張するための強力なツールを利用できます。このモジュールでは、インストールから高度なエージェント開発まで、Foundry Local を包括的に解説します。
 
-**主要技術:**
-- Microsoft Foundry Local CLIおよびSDK
-- Azure AI Foundryとの統合
+**主要なテクノロジ:**
+- Microsoft Foundry Local CLI と SDK
+- Azure AI Foundry との統合
 - デバイス上でのモデル推論
 - ローカルモデルのキャッシュと最適化
 - エージェントベースのアーキテクチャ
 
 ## 学習目標
 
-このモジュールを修了すると、以下を達成できます：
+このモジュールを完了すると、次のことができるようになります。
 
-- **Foundry Localをマスターする**：Windows 11開発のためのインストール・設定・最適化
-- <strong>多様なモデルを展開する</strong>：CLIコマンドでphi、qwen、deepseek、GPTモデルをローカルで実行
-- <strong>本番ソリューションを構築する</strong>：高度なプロンプトエンジニアリングとデータ統合によるAIアプリケーション作成
-- <strong>オープンソースのエコシステムを活用する</strong>：Hugging Faceモデルやコミュニティ貢献の統合
-- **AIエージェントを開発する**：基盤技術とオーケストレーション機能を備えた知能エージェントの構築
-- <strong>エンタープライズパターンを実装する</strong>：モジュール式でスケーラブルな本番向けAIソリューションの作成
+- **Foundry Local を習得する**: Windows 11 開発環境にインストール、設定し、最適化する
+- <strong>多様なモデルをデプロイする</strong>: CLI コマンドを使って、phi、qwen、deepseek、GPT モデルをローカルで実行する
+- <strong>本番環境向けソリューションを構築する</strong>: 高度なプロンプトエンジニアリングとデータ統合を用いて AI アプリケーションを作成する
+- <strong>オープンソースエコシステムを活用する</strong>: Hugging Face モデルとコミュニティの貢献を統合する
+- **AI エージェントを開発する**: グラウンディングとオーケストレーション機能を備えたインテリジェントエージェントを構築する
+- <strong>エンタープライズパターンを実装する</strong>: 本番環境にデプロイできるモジュール式でスケーラブルな AI ソリューションを作成する
 
 ## セッション構成
 
-### [1: Foundry Localの始め方](./01.FoundryLocalSetup.md)
-<strong>フォーカス</strong>：インストール、CLIセットアップ、モデル展開、ハードウェア最適化
+### [1: Foundry Local を使い始める](./01.FoundryLocalSetup.md)
+<strong>重点項目</strong>: インストール、CLI の設定、モデルのデプロイ、ハードウェアの最適化
 
-<strong>主要トピック</strong>：完全インストール • CLIコマンド • モデルキャッシュ • ハードウェアアクセラレーション • マルチモデル展開
+<strong>主なトピック</strong>: 完全なインストール • CLI コマンド • モデルのキャッシュ • ハードウェアアクセラレーション • 複数モデルのデプロイ
 
-<strong>サンプル</strong>：[RESTチャットクイックスタート](./samples/01/README.md) • [OpenAI SDK統合](./samples/02/README.md) • [モデル探索＆ベンチマーク](./samples/03/README.md)
+<strong>サンプル</strong>: [REST チャットのクイックスタート](./samples/01/README.md) • [OpenAI SDK 統合](./samples/02/README.md) • [モデルの検出とベンチマーク](./samples/03/README.md)
 
-<strong>所要時間</strong>：2-3時間 | <strong>レベル</strong>：初心者
-
----
-
-### [2: Azure AI FoundryでAIソリューション構築](./02.AzureAIFoundryIntegration.md)
-<strong>フォーカス</strong>：高度なプロンプトエンジニアリング、データ統合、クラウド接続
-
-<strong>主要トピック</strong>：プロンプトエンジニアリング • データ統合 • Azureワークフロー • パフォーマンス最適化 • モニタリング
-
-<strong>サンプル</strong>：[Chainlit RAG アプリケーション](./samples/04/README.md)
-
-<strong>所要時間</strong>：2-3時間 | <strong>レベル</strong>：中級
+<strong>所要時間</strong>: 2～3 時間 | <strong>レベル</strong>: 初級
 
 ---
 
-### [3: Foundry Localのオープンソースモデル](./03.OpenSourceModels.md)
-<strong>フォーカス</strong>：Hugging Face統合、BYOM戦略、コミュニティモデル
+### [2: Azure AI Foundry で AI ソリューションを構築する](./02.AzureAIFoundryIntegration.md)
+<strong>重点項目</strong>: 高度なプロンプトエンジニアリング、データ統合、クラウド接続
 
-<strong>主要トピック</strong>：HuggingFace統合 • Bring-your-own-model(独自モデル持込み) • Model Mondaysの洞察 • コミュニティ貢献 • モデル選択
+<strong>主なトピック</strong>: プロンプトエンジニアリング • データ統合 • Azure ワークフロー • パフォーマンス最適化 • モニタリング
 
-<strong>サンプル</strong>：[マルチエージェントオーケストレーション](./samples/05/README.md)
+<strong>サンプル</strong>: [Chainlit RAG アプリケーション](./samples/04/README.md)
 
-<strong>所要時間</strong>：2-3時間 | <strong>レベル</strong>：中級
-
----
-
-### [4: 最先端モデルの探求](./04.CuttingEdgeModels.md)
-<strong>フォーカス</strong>：LLMとSLMの比較、EdgeAI実装、高度なデモ
-
-<strong>主要トピック</strong>：モデル比較 • エッジ対クラウド推論 • Phi + ONNX Runtime • Chainlit RAGアプリ • WebGPU最適化
-
-<strong>サンプル</strong>：[Models-as-Toolsルーター](./samples/06/README.md)
-
-<strong>所要時間</strong>：3-4時間 | <strong>レベル</strong>：上級
+<strong>所要時間</strong>: 2～3 時間 | <strong>レベル</strong>: 中級
 
 ---
 
-### [5: AIパワードエージェントを迅速に構築](./05.AIPoweredAgents.md)
-<strong>フォーカス</strong>：エージェントアーキテクチャ、システムプロンプト、基盤技術、オーケストレーション
+### [3: Foundry Local のオープンソースモデル](./03.OpenSourceModels.md)
+<strong>重点項目</strong>: Hugging Face との統合、BYOM 戦略、コミュニティモデル
 
-<strong>主要トピック</strong>：エージェント設計パターン • システムプロンプトエンジニアリング • 基盤技術 • マルチエージェントシステム • 本番展開
+<strong>主なトピック</strong>: Hugging Face との統合 • 独自モデルの持ち込み • Model Mondays の知見 • コミュニティの貢献 • モデルの選択
 
-<strong>サンプル</strong>：[マルチエージェントオーケストレーション](./samples/05/README.md) • [高度なマルチエージェントシステム](./samples/09/README.md)
+<strong>サンプル</strong>: [マルチエージェントのオーケストレーション](./samples/05/README.md)
 
-<strong>所要時間</strong>：3-4時間 | <strong>レベル</strong>：上級
-
----
-
-### [6: Foundry Local - Models as Tools](./06.ModelsAsTools.md)
-<strong>フォーカス</strong>：モジュール化されたAIソリューション、エンタープライズスケール、生産性パターン
-
-<strong>主要トピック</strong>：モデルをツールとして • デバイス上展開 • SDK/API統合 • エンタープライズアーキテクチャ • スケーリング戦略
-
-<strong>サンプル</strong>：[Models-as-Toolsルーター](./samples/06/README.md) • [Foundryツールフレームワーク](./samples/10/README.md)
-
-<strong>所要時間</strong>：3-4時間 | <strong>レベル</strong>：エキスパート
+<strong>所要時間</strong>: 2～3 時間 | <strong>レベル</strong>: 中級
 
 ---
 
-### [7: 直接API統合パターン](./samples/07/README.md)
-<strong>フォーカス</strong>：SDK依存無しの純粋なREST API統合で最大の制御性を実現
+### [4: 最先端モデルを探る](./04.CuttingEdgeModels.md)
+<strong>重点項目</strong>: LLM と SLM、EdgeAI の実装、高度なデモ
 
-<strong>主要トピック</strong>：HTTPクライアント実装 • カスタム認証 • モデルヘルスモニタリング • ストリーミング応答 • 本番エラー処理
+<strong>主なトピック</strong>: モデルの比較 • エッジとクラウドの推論 • Phi と ONNX Runtime • Chainlit RAG アプリ • WebGPU の最適化
 
-<strong>サンプル</strong>：[直接APIクライアント](./samples/07/README.md)
+<strong>サンプル</strong>: [モデルをツールとして使うルーター](./samples/06/README.md)
 
-<strong>所要時間</strong>：2-3時間 | <strong>レベル</strong>：中級
+<strong>所要時間</strong>: 3～4 時間 | <strong>レベル</strong>: 上級
 
 ---
 
-### [8: Windows 11ネイティブチャットアプリケーション](./samples/08/README.md)
-<strong>フォーカス</strong>：Foundry Local統合によるモダンなネイティブチャットアプリの構築
+### [5: AI 搭載エージェントをすばやく構築する](./05.AIPoweredAgents.md)
+<strong>重点項目</strong>: エージェントのアーキテクチャ、システムプロンプト、グラウンディング、オーケストレーション
 
-<strong>主要トピック</strong>：Electron開発 • Fluent Design System • ネイティブWindows統合 • リアルタイムストリーミング • チャットインターフェース設計
+<strong>主なトピック</strong>: エージェント設計パターン • システムプロンプトのエンジニアリング • グラウンディング手法 • マルチエージェントシステム • 本番環境へのデプロイ
 
-<strong>サンプル</strong>：[Windows 11チャットアプリケーション](./samples/08/README.md)
+<strong>サンプル</strong>: [マルチエージェントのオーケストレーション](./samples/05/README.md) • [高度なマルチエージェントシステム](./samples/09/README.md)
 
-<strong>所要時間</strong>：3-4時間 | <strong>レベル</strong>：上級
+<strong>所要時間</strong>: 3～4 時間 | <strong>レベル</strong>: 上級
+
+---
+
+### [6: Foundry Local - モデルをツールとして使う](./06.ModelsAsTools.md)
+<strong>重点項目</strong>: モジュール式 AI ソリューション、エンタープライズ規模への拡張、本番環境向けパターン
+
+<strong>主なトピック</strong>: モデルをツールとして利用 • デバイス上へのデプロイ • SDK/API 統合 • エンタープライズアーキテクチャ • スケーリング戦略
+
+<strong>サンプル</strong>: [モデルをツールとして使うルーター](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
+
+<strong>所要時間</strong>: 3～4 時間 | <strong>レベル</strong>: エキスパート
+
+---
+
+### [7: 直接 API 統合パターン](./samples/07/README.md)
+<strong>重点項目</strong>: 最大限の制御を実現する、SDK に依存しない純粋な REST API 統合
+
+<strong>主なトピック</strong>: HTTP クライアントの実装 • カスタム認証 • モデルのヘルスモニタリング • ストリーミング応答 • 本番環境でのエラー処理
+
+<strong>サンプル</strong>: [直接 API クライアント](./samples/07/README.md)
+
+<strong>所要時間</strong>: 2～3 時間 | <strong>レベル</strong>: 中級
+
+---
+
+### [8: Windows 11 ネイティブチャットアプリケーション](./samples/08/README.md)
+<strong>重点項目</strong>: Foundry Local と統合した最新のネイティブチャットアプリケーションを構築する
+
+<strong>主なトピック</strong>: Electron 開発 • Fluent Design System • Windows ネイティブ統合 • リアルタイムストリーミング • チャットインターフェイス設計
+
+<strong>サンプル</strong>: [Windows 11 チャットアプリケーション](./samples/08/README.md)
+
+<strong>所要時間</strong>: 3～4 時間 | <strong>レベル</strong>: 上級
 
 ---
 
 ### [9: 高度なマルチエージェントオーケストレーション](./samples/09/README.md)
-<strong>フォーカス</strong>：洗練されたエージェント調整、専門タスクの委任、協調AIワークフロー
+<strong>重点項目</strong>: 高度なエージェント連携、専門タスクの委任、協調型 AI ワークフロー
 
-<strong>主要トピック</strong>：知能的エージェント調整 • ファンクションコールパターン • エージェント間コミュニケーション • ワークフローオーケストレーション • 品質保証メカニズム
+<strong>主なトピック</strong>: インテリジェントなエージェント連携 • 関数呼び出しパターン • エージェント間通信 • ワークフローオーケストレーション • 品質保証の仕組み
 
-<strong>サンプル</strong>：[高度なマルチエージェントシステム](./samples/09/README.md)
+<strong>サンプル</strong>: [高度なマルチエージェントシステム](./samples/09/README.md)
 
-<strong>所要時間</strong>：4-5時間 | <strong>レベル</strong>：エキスパート
+<strong>所要時間</strong>: 4～5 時間 | <strong>レベル</strong>: エキスパート
 
 ---
 
-### [10: Foundry Localをツールフレームワークとして](./samples/10/README.md)
-<strong>フォーカス</strong>：既存アプリケーションやフレームワークへのFoundry Local統合のためのツールファーストアーキテクチャ
+### [10: Foundry Local をツールフレームワークとして使う](./samples/10/README.md)
+<strong>重点項目</strong>: 既存のアプリケーションやフレームワークに Foundry Local を統合するための、ツール優先のアーキテクチャ
 
-<strong>主要トピック</strong>：LangChain統合 • Semantic Kernel関数 • REST APIフレームワーク • CLIツール • Jupyter統合 • 本番展開パターン
+<strong>主なトピック</strong>: LangChain 統合 • Semantic Kernel 関数 • REST API フレームワーク • CLI ツール • Jupyter 統合 • 本番環境へのデプロイパターン
 
-<strong>サンプル</strong>：[Foundryツールフレームワーク](./samples/10/README.md)
+<strong>サンプル</strong>: [Foundry Tools Framework](./samples/10/README.md)
 
-<strong>所要時間</strong>：4-5時間 | <strong>レベル</strong>：エキスパート
+<strong>所要時間</strong>: 4～5 時間 | <strong>レベル</strong>: エキスパート
 
 ## 前提条件
 
+Foundry Local は既定で動的ポートを割り当てます。v2
+SDK を使用する Python サンプルでは、オプションの HTTP サービスを起動し、その URL を `manager.urls`から読み取ります。外部
+クライアントでは、次の場所に表示されるポートが必要になることがあります。 `foundry server status`.
+
 ### システム要件
-- <strong>オペレーティングシステム</strong>：Windows 11 (22H2以降)
-- <strong>メモリ</strong>：16GB RAM（大型モデルの場合は32GB推奨）
-- <strong>ストレージ</strong>：モデルキャッシュ用に50GBの空き容量
-- <strong>ハードウェア</strong>：NPU対応デバイス推奨（Copilot+ PC）、GPUは任意
-- <strong>ネットワーク</strong>：初期モデルダウンロード用に高速インターネット接続が必要
+- <strong>オペレーティングシステム</strong>: Windows 11 (22H2 以降)
+- <strong>メモリ</strong>: 16GB RAM (大規模モデルには 32GB を推奨)
+- <strong>ストレージ</strong>: モデルのキャッシュ用に 50GB の空き容量
+- <strong>ハードウェア</strong>: NPU 搭載デバイスを推奨 (Copilot+ PC)。GPU は任意
+- <strong>ネットワーク</strong>: 初回のモデルダウンロードに高速インターネット接続
 
 ### 開発環境
+- AI Toolkit 拡張機能を備えた Visual Studio Code
+- Python 3.11～3.13 と pip (共有の Module08 要件との互換性あり)
+- バージョン管理用の Git
+- PowerShell またはコマンドプロンプト
+- Azure CLI (クラウド統合時は任意)
 
-- AI Toolkit拡張機能付きVisual Studio Code
-- Python 3.10以上およびpip
-- バージョン管理用Git
-- PowerShellまたはコマンドプロンプト
-- Azure CLI（クラウド統合の場合はオプション）
-
-### 知識の前提条件
-- AI/MLの基本概念の理解
+### 必要な知識
+- AI の基礎知識/ML の概念
 - コマンドラインの基本操作
-- Pythonプログラミングの基礎知識
-- REST APIの概念
-- プロンプト送信とモデル推論の基本知識
+- Python プログラミングの基礎
+- REST API の概念
+- プロンプトとモデル推論の基礎知識
 
-## モジュールのタイムライン
+## モジュールの所要時間
 
-<strong>推定総時間</strong>: 30-38時間
+<strong>各セクションの推定時間の合計</strong>: 10 個のセクションの推定時間をすべて合算すると 28～38 時間です。複数のセクションで同じサンプルを再利用するため、この合計は、それぞれ異なるサンプルを一度ずつ完了するのに必要な時間を表すものではありません。
 
-| セッション | フォーカス領域 | サンプル | 時間 | 難易度 |
+| セッション | 重点分野 | サンプル | 時間 | 難易度 |
 |---------|------------|---------|------|------------|
-|  1 | セットアップと基本 | 01, 02, 03 | 2-3時間 | 初級 |
-|  2 | AIソリューション | 04 | 2-3時間 | 中級 |
-|  3 | オープンソース | 05 | 2-3時間 | 中級 |
-|  4 | 高度なモデル | 06 | 3-4時間 | 上級 |
-|  5 | AIエージェント | 05, 09 | 3-4時間 | 上級 |
-|  6 | エンタープライズツール | 06, 10 | 3-4時間 | エキスパート |
-|  7 | 直接API統合 | 07 | 2-3時間 | 中級 |
-|  8 | Windows 11チャットアプリ | 08 | 3-4時間 | 上級 |
-|  9 | 高度なマルチエージェント | 09 | 4-5時間 | エキスパート |
-| 10 | ツールフレームワーク | 10 | 4-5時間 | エキスパート |
+|  1 | セットアップと基礎 | 01, 02, 03 | 2～3 時間 | 初級 |
+|  2 | AI ソリューション | 04 | 2～3 時間 | 中級 |
+|  3 | オープンソース | 05 | 2～3 時間 | 中級 |
+|  4 | 高度なモデル | 06 | 3～4 時間 | 上級 |
+|  5 | AI エージェント | 05, 09 | 3～4 時間 | 上級 |
+|  6 | エンタープライズツール | 06, 10 | 3～4 時間 | エキスパート |
+|  7 | 直接 API 統合 | 07 | 2～3 時間 | 中級 |
+|  8 | Windows 11 チャットアプリ | 08 | 3～4 時間 | 上級 |
+|  9 | 高度なマルチエージェント | 09 | 4～5 時間 | エキスパート |
+| 10 | ツールフレームワーク | 10 | 4～5 時間 | エキスパート |
 
-## 重要なリソース
+## 主なリソース
 
-**公式ドキュメンテーション:**
+**公式ドキュメント:**
 - [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - ソースコードと公式サンプル
-- [Azure AI Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - セットアップと使用方法の完全ガイド
-- [Model Mondays Series](https://aka.ms/model-mondays) - 週間モデルハイライトとチュートリアル
+- [Azure AI Foundry ドキュメント](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - セットアップと使用方法の完全ガイド
+- [Model Mondays シリーズ](https://aka.ms/model-mondays) - 毎週のモデル紹介とチュートリアル
 
 **コミュニティとサポート:**
-- [Foundry Local Discussions](https://github.com/microsoft/Foundry-Local/discussions) - コミュニティQ&Aおよび機能リクエスト
+- [Foundry Local のディスカッション](https://github.com/microsoft/Foundry-Local/discussions) - コミュニティでの Q&A と機能のリクエスト
 - [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) - 最新ニュースとベストプラクティス
 
 ## 学習成果
 
-このモジュールを修了すると、以下が可能になります：
+このモジュールを完了すると、次の能力を身につけることができます。
 
-### 技術的習熟
-- <strong>展開および管理</strong>: 開発および本番環境でFoundry Localのインストールを管理
-- <strong>モデル統合</strong>: Microsoft、Hugging Face、コミュニティ各種の多様なモデルファミリーとシームレスに連携
-- <strong>アプリケーション構築</strong>: 高度な機能と最適化を備えた本番対応のAIアプリケーションを作成
-- <strong>エージェント開発</strong>: グラウンディング、推論、ツール連携を備えた高度なAIエージェントを実装
+### 技術的な習熟
+- <strong>デプロイと管理</strong>: 開発環境と本番環境における Foundry Local のインストール
+- <strong>モデルの統合</strong>: Microsoft、Hugging Face、コミュニティの提供元による多様なモデルファミリーをシームレスに活用する
+- <strong>アプリケーションの構築</strong>: 高度な機能と最適化を備えた、本番環境対応の AI アプリケーションを作成する
+- <strong>エージェントの開発</strong>: グラウンディング、推論、ツール統合を備えた高度な AI エージェントを実装する
 
-### 戦略的理解
-- <strong>アーキテクチャの意思決定</strong>: ローカルとクラウド展開の選択を情報に基づき判断
-- <strong>パフォーマンス最適化</strong>: さまざまなハードウェア構成にわたる推論性能を最適化
-- <strong>エンタープライズスケーリング</strong>: ローカルプロトタイプからエンタープライズ展開までスケール可能なアプリケーションを設計
-- <strong>プライバシーとセキュリティ</strong>: ローカル推論によるプライバシー保護型AIソリューションを実装
+### 戦略的な理解
+- <strong>アーキテクチャの選択</strong>: ローカルとクラウドのどちらにデプロイするかを、十分な情報に基づいて選択する
+- <strong>パフォーマンスの最適化</strong>: さまざまなハードウェア構成で推論パフォーマンスを最適化する
+- <strong>エンタープライズ規模への拡張</strong>: ローカルのプロトタイプからエンタープライズへのデプロイまで拡張できるアプリケーションを設計する
+- <strong>プライバシーとセキュリティ</strong>: ローカル推論を用いたプライバシー保護型 AI ソリューションを実装する
 
 ### イノベーション能力
-- <strong>迅速なプロトタイピング</strong>: 10のサンプルパターン全てでAIアプリケーションのコンセプトを迅速に構築・テスト
-- <strong>コミュニティ統合</strong>: オープンソースモデルを活用し、エコシステムに貢献
-- <strong>高度なパターン</strong>: RAG、エージェント、ツール連携など最先端のAIパターンを実装
-- <strong>フレームワーク習熟</strong>: LangChain、Semantic Kernel、Chainlit、Electronとのエキスパートレベル統合
-- <strong>本番展開</strong>: ローカルプロトタイプからエンタープライズシステムまでスケーラブルなAIソリューションを展開
-- <strong>将来対応開発</strong>: 新興のAI技術とパターンに対応したアプリケーションを構築
+- <strong>迅速なプロトタイピング</strong>: 10 種類すべてのサンプルパターンを用いて、AI アプリケーションのコンセプトをすばやく構築し、テストする
+- <strong>コミュニティとの連携</strong>: オープンソースモデルを活用し、エコシステムに貢献する
+- <strong>高度なパターン</strong>: RAG、エージェント、ツール統合など、最先端の AI パターンを実装する
+- <strong>フレームワークの習得</strong>: LangChain、Semantic Kernel、Chainlit、Electron とのエキスパートレベルの統合
+- <strong>本番環境へのデプロイ</strong>: ローカルのプロトタイプからエンタープライズシステムまで、スケーラブルな AI ソリューションをデプロイする
+- <strong>将来を見据えた開発</strong>: 新たな AI テクノロジとパターンに対応できるアプリケーションを構築する
 
-## はじめに
+## 始め方
 
-1. <strong>環境設定</strong>: 推奨ハードウェアを備えたWindows 11を準備（前提条件参照）
-2. **Foundry Localのインストール**: セッション1に従い完全なインストールと設定を実施
-3. **サンプル01の実行**: 基本的なREST API統合から開始してセットアップを検証
-4. <strong>サンプルの進行</strong>: すべてのサンプル01-10を完了し包括的な習熟を目指す
+1. <strong>環境のセットアップ</strong>: 推奨ハードウェアを備えた Windows 11 環境を用意する (「前提条件」を参照)
+2. **Foundry Local のインストール**: 完全なインストールと設定については、セッション 1 に従う
+3. **サンプル 01 を実行する**: 基本的な REST API 統合から始めて、セットアップを確認する
+4. <strong>サンプルを順に進める</strong>: 包括的な習得のため、サンプル 01～10 を完了する
 
-## 成功指標
+## 成功の指標
 
-10の包括的なサンプルを通じて進捗を追跡：
+包括的な 10 個すべてのサンプルを通じて、進捗を確認しましょう。
 
-### 基礎レベル（サンプル01-03）
-- [ ] Foundry Localのインストールと設定に成功
-- [ ] REST API統合を完了（サンプル01）
-- [ ] OpenAI SDK対応の実装（サンプル02）
-- [ ] モデルの検出とベンチマークを実行（サンプル03）
+### 基礎レベル (サンプル 01～03)
+- [ ] Foundry Local を正常にインストールして設定する
+- [ ] REST API 統合を完了する (サンプル 01)
+- [ ] OpenAI SDK との互換性を実装する (サンプル 02)
+- [ ] モデルの検出とベンチマークを実施する (サンプル 03)
 
-### アプリケーションレベル（サンプル04-06）
-- [ ] 4つ以上の異なるモデルファミリーを展開・実行
-- [ ] 機能的なRAGチャットアプリケーションを構築（サンプル04）
-- [ ] マルチエージェントオーケストレーションシステムを作成（サンプル05）
-- [ ] インテリジェントモデルルーティングを実装（サンプル06）
+### アプリケーションレベル (サンプル 04～06)
+- [ ] 少なくとも 4 種類の異なるモデルファミリーをデプロイして実行する
+- [ ] 実用的な RAG チャットアプリケーションを構築する (サンプル 04)
+- [ ] マルチエージェントオーケストレーションシステムを作成する (サンプル 05)
+- [ ] インテリジェントなモデルルーティングを実装する (サンプル 06)
 
-### 高度な統合レベル（サンプル07-10）
-- [ ] 本番対応のAPIクライアントを構築（サンプル07）
-- [ ] Windows 11ネイティブチャットアプリを開発（サンプル08）
-- [ ] 高度なマルチエージェントシステムを実装（サンプル09）
-- [ ] 包括的なツールフレームワークを作成（サンプル10）
+### 高度な統合レベル (サンプル 07～10)
+- [ ] 本番環境対応の API クライアントを構築する (サンプル 07)
+- [ ] Windows 11 ネイティブチャットアプリケーションを開発する (サンプル 08)
+- [ ] 高度なマルチエージェントシステムを実装する (サンプル 09)
+- [ ] 包括的なツールフレームワークを作成する (サンプル 10)
 
-### 習熟の指標
-- [ ] 10のサンプルすべてをエラーなしで実行
-- [ ] 3つ以上のサンプルを特定のユースケース向けにカスタマイズ
-- [ ] 2つ以上のサンプルを本番環境に近い環境で展開
-- [ ] サンプルコードの改善や拡張に貢献
-- [ ] Foundry Localのパターンを個人またはプロジェクトに統合
+### 習熟度の指標
+- [ ] 10 個すべてのサンプルをエラーなく実行する
+- [ ] 少なくとも 3 つのサンプルを特定のユースケースに合わせてカスタマイズする
+- [ ] 本番環境に近い環境に 2 つ以上のサンプルをデプロイする
+- [ ] サンプルコードの改善や拡張に貢献する
+- [ ] Foundry Local のパターンを個人の/プロジェクトや業務上のプロジェクトに統合する
 
-## クイックスタートガイド - 全10サンプル
+## クイックスタートガイド - 全 10 サンプル
 
-### 環境設定（全サンプル共通の必須事項）
+### 環境のセットアップ (すべてのサンプルで必要)
 
 ```powershell
-# 1. Module08 をクローンして移動する
+# 1. Clone and navigate to Module08
 cd Module08
 
-# 2. Python の仮想環境を作成する
+# 2. Create Python virtual environment
 py -m venv .venv
 .\.venv\Scripts\activate
 
-# 3. 基本的な依存関係をインストールする
+# 3. Install base dependencies
 pip install -r requirements.txt
 
-# 4. Foundry Local をインストールする（未インストールの場合）
+# 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Foundry Local のインストールを確認する
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### 基礎コアサンプル（01-06）
+### コア基盤サンプル (01-06)
 
-**サンプル01: RESTチャットのクイックスタート**
+**サンプル 01: REST チャットのクイックスタート**
 ```powershell
-# Foundry Local サービスを起動
-foundry model run phi-4-mini
-
-# REST チャットデモを実行
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**サンプル02: OpenAI SDK統合**
+**サンプル 02: OpenAI SDK 統合**
 ```powershell
-# モデルが実行中であることを確認してください
-foundry status
-
-# SDKデモを実行する
+# Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**サンプル03: モデル検出とベンチマーク**
+**サンプル 03: モデルの検出とベンチマーク**
 ```powershell
-# 包括的なモデルテストを実行する
+# Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
-# または個々のコンポーネントを実行する
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+# Or run individual components
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**サンプル04: Chainlit RAGアプリケーション**
+**サンプル 04: Chainlit RAG アプリケーション**
 ```powershell
-# Chainlitの依存関係をインストールします
-pip install chainlit langchain chromadb
-
-# RAGチャットアプリケーションを起動します
+# Start RAG chat application
 chainlit run samples/04/app.py -w
-# http://localhost:8000 でブラウザを開きます
+# Opens browser at http://localhost:<port>
 ```
 
-**サンプル05: マルチエージェントオーケストレーション**
+**サンプル 05: マルチエージェントのオーケストレーション**
 ```powershell
-# エージェントコーディネーターデモを実行する
+# Run agent coordinator demo
 python -m samples.05.agents.coordinator
 
-# 特定のエージェント例を実行する
+# Run specific agent examples
 python samples/05/examples/specialists_demo.py
 ```
 
-**サンプル06: ツールとしてのモデルルーター**
+**サンプル 06: モデルをツールとして使うルーター**
 ```powershell
-# 環境を設定する
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
-# インテリジェントルーターを実行する
+# Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### 高度な統合サンプル（07-10）
+### 高度な統合サンプル (07-10)
 
-**サンプル07: 直接APIクライアント**
+**サンプル 07: 直接 API クライアント**
 ```powershell
-# サンプルディレクトリに移動します
+# Navigate to sample directory
 cd samples/07
 
-# 追加の依存関係をインストールします
+# Install additional dependencies
 pip install -r requirements.txt
 
-# 基本的なAPI例を実行します
+# Run basic API examples
 python examples/basic_usage.py
 
-# ストリーミングレスポンスを試します
+# Try streaming responses
 python examples/streaming.py
 
-# 本番パターンをテストします
+# Test production patterns
 python examples/production.py
 ```
 
-**サンプル08: Windows 11チャットアプリケーション**
+**サンプル 08: Windows 11 チャットアプリケーション**
 ```powershell
-# サンプルディレクトリに移動
+# Navigate to sample directory
 cd samples/08
 
-# Node.jsの依存関係をインストール
+# Install Node.js dependencies
 npm install
 
-# Electronアプリケーションを起動
+# Start Electron application
 npm start
 
-# または本番環境用にビルド
+# Or build for production
 npm run build
 ```
 
-**サンプル09: 高度なマルチエージェントシステム**
+**サンプル 09: 高度なマルチエージェントシステム**
 ```powershell
-# サンプルディレクトリに移動する
+# Navigate to sample directory
 cd samples/09
 
-# エージェントシステムの依存関係をインストールする
+# Install agent system dependencies
 pip install -r requirements.txt
 
-# 基本的なコーディネーション例を実行する
+# Run basic coordination example
 python examples/basic_coordination.py
 
-# 複雑なワークフローを試す
+# Try complex workflow
 python examples/complex_workflow.py
 
-# インタラクティブエージェントデモ
+# Interactive agent demo
 python examples/interactive_demo.py
 ```
 
-**サンプル10: Foundryツールフレームワーク**
+**サンプル 10: Foundry Tools フレームワーク**
 ```powershell
-# サンプルディレクトリに移動
+# Navigate to sample directory
 cd samples/10
 
-# フレームワークの依存関係をインストール
+# Install framework dependencies
 pip install -r requirements.txt
 
-# 基本的なツールデモを実行
+# Run basic tools demo
 python examples/basic_tools.py
 
-# REST APIサーバーを起動
+# Start REST API server
 python examples/rest_api_server.py
-# APIはhttp://localhost:8080で利用可能
+# API available at http://localhost:8080
 
-# CLIアプリケーションを試す
+# Try CLI application
 python examples/cli_application.py --help
 
-# Jupyterノートブックを起動
+# Launch Jupyter notebook
 jupyter notebook examples/jupyter_notebook.ipynb
 
-# LangChain統合をテスト
+# Test LangChain integration
 python examples/langchain_demo.py
 ```
 
 ### よくある問題のトラブルシューティング
 
-**Foundry Localの接続エラー**
+**Foundry Local の接続エラー**
 ```powershell
-# サービスの状態を確認する
-foundry status
+# Check service status
+foundry model ls
 
-# 必要に応じて再起動する
+# Restart if needed
 foundry restart
 
-# エンドポイントのアクセス可能性を確認する
-curl http://localhost:5273/v1/models
+# Verify endpoint accessibility
+curl http://localhost:<port>/v1/models
 ```
 
-<strong>モデル読み込みの問題</strong>
+<strong>モデルの読み込みに関する問題</strong>
 ```powershell
-# 利用可能なモデルを確認する
-foundry model list --cached
-
-# 欠落しているモデルをダウンロードする
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# 必要に応じて強制的にリロードする
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
-<strong>依存関係の問題</strong>
+<strong>依存関係に関する問題</strong>
 ```powershell
-# pipをアップグレードして再インストールする
+# Upgrade pip and reinstall
 python -m pip install --upgrade pip
 pip install -r requirements.txt --force-reinstall
 
-# Node.jsのサンプル用
+# For Node.js samples
 npm cache clean --force
 npm install
 ```
 
 ## まとめ
 
-
-このモジュールは、Microsoftのエンタープライズグレードのツールとオープンソースエコシステムの柔軟性と革新性を融合した、エッジAI開発の最先端を表しています。Foundry Localの10の包括的なサンプルすべてを習得することで、AIアプリケーション開発の最前線に立つことができます。
+このモジュールは、Microsoft のエンタープライズグレードのツールとオープンソースエコシステムの柔軟性および革新性を組み合わせた、エッジ AI 開発の最先端を体現しています。包括的な 10 個のサンプルを通じて Foundry Local を習得することで、AI アプリケーション開発の最前線に立つことができます。
 
 **完全な学習パス:**
-- <strong>基礎</strong> (サンプル01-03): API統合とモデル管理
-- <strong>応用</strong> (サンプル04-06): RAG、エージェント、およびインテリジェントルーティング
-- <strong>上級</strong> (サンプル07-10): 本番環境フレームワークとエンタープライズ統合
+- <strong>基礎</strong> (サンプル 01～03): API 統合とモデル管理
+- <strong>アプリケーション</strong> (サンプル 04～06): RAG、エージェント、インテリジェントなルーティング 
+- <strong>上級</strong> (サンプル 07～10): 運用環境向けフレームワークとエンタープライズ統合
 
-Azure OpenAI統合（セッション2）については、個別のサンプルREADMEファイルで必要な環境変数およびAPIバージョンの設定をご確認ください。
+Azure OpenAI との統合については (セッション 2)、必要な環境変数と API バージョンの設定については、各サンプルの README ファイルを参照してください。
 
 ---
 

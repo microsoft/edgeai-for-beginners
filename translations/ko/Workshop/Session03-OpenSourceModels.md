@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS에서 Windows 호스트 서비스를 벤치마킹할 때 설정:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## 데모 흐름 (30분)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. 실행 및 간단한 탐색 (5분)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. 벤치마크 스크립트 (8분)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. 성능 비교 (5분)
 
 로드 시간, 메모리 사용량(Task Manager / `nvidia-smi` / OS 리소스 모니터 관찰), 출력 품질과 속도 간의 트레이드오프를 논의합니다. Python 벤치마크 스크립트(Session 3)를 사용하여 지연 시간 및 처리량을 측정하고 GPU 가속을 활성화한 후 반복합니다.
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 모든 대상 모델이 나타나고 프로브 채팅 요청에 응답해야 합니다.
@@ -222,11 +218,11 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## 문제 해결
 
-| 문제 | 원인 | 해결책 |
-|------|------|--------|
-| mistral-7b에서 OOM 발생 | RAM/GPU 부족 | 다른 모델 중지; 더 작은 변형 시도 |
-| 첫 응답 느림 | 초기 로드 | 가벼운 프롬프트를 주기적으로 실행하여 예열 유지 |
-| 다운로드 중단 | 네트워크 불안정 | 재시도; 비혼잡 시간에 미리 가져오기 |
+| 문제 | 원인 | 해결 방법 |
+|-------|-------|-----|
+| mistral-7b-v0.2에서 메모리 부족(OOM) | RAM 부족/GPU | 다른 모델을 중지하고 더 작은 변형을 시도하세요 |
+| 첫 응답이 느림 | 초기 로딩 | 주기적으로 가벼운 프롬프트를 보내 웜 상태를 유지하세요 |
+| 다운로드가 멈춤 | 네트워크 불안정 | 재시도하고 한가한 시간대에 미리 다운로드하세요 |
 
 ## 참고 자료
 
@@ -262,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### 결정론적 프롬프트 세트 예제
 
 ```json
@@ -278,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있지만, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서의 원어 버전을 권위 있는 출처로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 책임을 지지 않습니다.
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

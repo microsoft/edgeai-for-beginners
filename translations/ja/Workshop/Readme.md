@@ -1,79 +1,79 @@
-# 初心者向けEdgeAIワークショップ
+# 初心者のためのEdgeAI - ワークショップ
 
-> **実用的なエッジAIアプリケーションを構築するためのハンズオン学習パス**
+> **本番環境に対応したEdge AIアプリケーションを構築するための実践的な学習パス**
 >
-> Microsoft Foundry Localを使用して、チャット完了からマルチエージェントのオーケストレーションまで、6つの段階的なセッションでローカルAIデプロイメントを習得しましょう。
+> 6つの段階的なセッションを通じて、最初のチャット補完からマルチエージェントのオーケストレーションまで、Microsoft Foundry LocalによるローカルAIデプロイを習得します。
 
 ---
 
 ## 🎯 はじめに
 
-**EdgeAI for Beginners Workshop**へようこそ！このワークショップは、理論的なエッジAIの概念を実践的なスキルに変えるためのハンズオンガイドです。Microsoft Foundry LocalとSmall Language Models (SLMs)を使用した段階的な演習を通じて、ローカルハードウェア上で動作するインテリジェントなアプリケーションの構築方法を学びます。
+ようこそ、 **初心者のためのEdgeAIワークショップ** へ。ローカルハードウェアだけで動作するインテリジェントなアプリケーションを構築するための実践的なガイドです。このワークショップでは、Microsoft Foundry Localと小規模言語モデルを使った、段階的に難易度が上がる演習を通じて、Edge AIの理論を実践的なスキルへと変えていきます。 (SLM).
 
-### なぜこのワークショップなのか？
+### このワークショップを開催する理由
 
-**エッジAI革命が到来**
+**Edge AI革命の到来**
 
-世界中の組織が、クラウド依存型AIからエッジコンピューティングへと移行しています。その理由は以下の3つです：
+世界中の組織が、次の3つの重要な理由から、クラウド依存型AIからエッジコンピューティングへと移行しています。
 
-1. **プライバシーとコンプライアンス** - 敏感なデータをクラウドに送信せずにローカルで処理（HIPAA、GDPR、金融規制）
-2. **パフォーマンス** - ネットワーク遅延を排除（ローカル50-500ms vs クラウド500-2000msの往復）
-3. **コスト管理** - トークンごとのAPIコストを削減し、クラウドの費用をかけずにスケール可能
+1. <strong>プライバシーとコンプライアンス</strong> - クラウドに送信せず、機密データをローカルで処理 (HIPAA、GDPR、金融規制)
+2. <strong>パフォーマンス</strong> - ネットワーク遅延を解消 (ローカルなら50～500ミリ秒、クラウド往復なら500～2,000ミリ秒)
+3. <strong>コスト管理</strong> - トークンごとのAPI料金をなくし、クラウド費用をかけずにスケール
 
-**しかし、エッジAIは異なる**
+**しかし、Edge AIは一筋縄ではいきません**
 
-オンプレミスでAIを実行するには新しいスキルが必要です：
-- リソース制約に合わせたモデル選択と最適化
-- ローカルサービス管理とハードウェアアクセラレーション
-- 小型モデル向けのプロンプトエンジニアリング
-- エッジデバイス向けのプロダクションデプロイメントパターン
+AIをオンプレミスで実行するには、新たなスキルが必要です。
+- リソース制約に合わせたモデルの選択と最適化
+- ローカルサービスの管理とハードウェアアクセラレーション
+- 小規模モデル向けのプロンプトエンジニアリング
+- エッジデバイス向けの本番デプロイパターン
 
-**このワークショップでそのスキルを習得**
+**このワークショップで、これらのスキルを習得できます**
 
-6つの集中セッション（合計約3時間）で、「Hello World」からプロダクション対応のマルチエージェントシステムのデプロイメントまで進みます。すべてローカルマシン上で実行されます。
+6つの集中セッションを通じて、基本的なローカルチャットのサンプルから、モデル比較、検索拡張、マルチエージェントのパターンへと進みます。環境や利用可能な時間に応じて、任意の演習を選択できます。
 
 ---
 
 ## 📚 学習目標
 
-このワークショップを完了することで、以下のスキルを習得できます：
+このワークショップを修了すると、次のことができるようになります。
 
-### コアコンピテンシー
+### 中核となる能力
 1. **ローカルAIサービスのデプロイと管理**
-   - Microsoft Foundry Localのインストールと設定
-   - エッジデプロイメントに適したモデルの選択
-   - モデルライフサイクルの管理（ダウンロード、ロード、キャッシュ）
+   - Microsoft Foundry Localのインストールと構成
+   - エッジデプロイに適したモデルの選択
+   - モデルのライフサイクル管理 (ダウンロード、読み込み、キャッシュ)
    - リソース使用状況の監視とパフォーマンスの最適化
 
-2. **AI搭載アプリケーションの構築**
-   - OpenAI互換のチャット完了をローカルで実装
-   - Small Language Models向けの効果的なプロンプト設計
-   - ストリーミングレスポンスを活用したUX改善
-   - ローカルモデルを既存アプリケーションに統合
+2. **AIを活用したアプリケーションの構築**
+   - OpenAI互換のチャット補完をローカルで実装
+   - 小規模言語モデル向けの効果的なプロンプト設計
+   - ユーザー体験を向上させるストリーミング応答の処理
+   - 既存アプリケーションへのローカルモデルの統合
 
-3. **RAG（Retrieval Augmented Generation）システムの作成**
-   - 埋め込みを使用したセマンティック検索の構築
-   - LLMレスポンスをドメイン固有の知識に基づかせる
-   - 業界標準の指標を使用したRAG品質評価
-   - プロトタイプからプロダクションへのスケールアップ
+3. **RAG (検索拡張生成) システムの構築**
+   - 埋め込みを使ったセマンティック検索の構築
+   - ドメイン固有の知識に基づいたLLMの応答
+   - 業界標準の指標によるRAG品質の評価
+   - プロトタイプから本番環境へのスケール
 
-4. **モデルパフォーマンスの最適化**
-   - ユースケースに適した複数モデルのベンチマーク
-   - レイテンシ、スループット、初回トークン時間の測定
-   - スピードと品質のトレードオフに基づく最適モデルの選択
-   - 実際のシナリオでのSLMとLLMのトレードオフ比較
+4. <strong>モデルパフォーマンスの最適化</strong>
+   - ユースケースに応じた複数モデルのベンチマーク
+   - レイテンシ、スループット、初回トークンまでの時間の測定
+   - 速度に基づいた最適なモデルの選択/品質のトレードオフ
+   - 実際のシナリオにおけるSLMとLLMのトレードオフの比較
 
-5. **マルチエージェントシステムのオーケストレーション**
-   - 異なるタスク向けの専門エージェント設計
+5. <strong>マルチエージェントシステムのオーケストレーション</strong>
+   - タスクごとに特化したエージェントの設計
    - エージェントのメモリとコンテキスト管理の実装
-   - 複雑なワークフローでのエージェントの調整
-   - 複数モデル間でのリクエストのインテリジェントなルーティング
+   - 複雑なワークフローにおけるエージェントの連携
+   - 複数のモデル間でリクエストをインテリジェントにルーティング
 
-6. **プロダクション対応ソリューションのデプロイ**
-   - エラーハンドリングとリトライロジックの実装
+6. <strong>本番環境に対応したソリューションのデプロイ</strong>
+   - エラー処理と再試行ロジックの実装
    - トークン使用量とシステムリソースの監視
-   - モデルをツールとして活用したスケーラブルなアーキテクチャの構築
-   - エッジからハイブリッド（エッジ＋クラウド）への移行計画
+   - モデルをツールとして活用するパターンによるスケーラブルなアーキテクチャの構築
+   - エッジからハイブリッドへの移行計画 (エッジ + クラウド)
 
 ---
 
@@ -81,80 +81,80 @@
 
 ### 構築するもの
 
-ワークショップ終了時には以下を構築しています：
+このワークショップの最後には、次のものを作成できています。
 
-| セッション | 成果物 | 実証スキル |
-|------------|--------|------------|
-| **1** | ストリーミング対応のチャットアプリケーション | サービスセットアップ、基本的な完了、ストリーミングUX |
-| **2** | 評価付きRAGシステム | 埋め込み、セマンティック検索、品質指標 |
-| **3** | マルチモデルベンチマークスイート | パフォーマンス測定、モデル比較 |
+| セッション | 成果物 | 実証するスキル |
+|---------|-------------|---------------------|
+| **1** | ストリーミング対応チャットアプリケーション | サービスのセットアップ、基本的な補完、ストリーミングUX |
+| **2** | 評価機能付きRAGシステム | 埋め込み、セマンティック検索、品質指標 |
+| **3** | マルチモデルのベンチマークスイート | パフォーマンス測定、モデル比較 |
 | **4** | SLMとLLMの比較ツール | トレードオフ分析、最適化戦略 |
-| **5** | マルチエージェントオーケストレーター | エージェント設計、メモリ管理、調整 |
-| **6** | インテリジェントルーティングシステム | 意図検出、モデル選択、スケーラビリティ |
+| **5** | マルチエージェントオーケストレーター | エージェント設計、メモリ管理、連携 |
+| **6** | インテリジェントなルーティングシステム | 意図の検出、モデル選択、スケーラビリティ |
 
-### コンピテンシーマトリックス
+### スキル習得マトリックス
 
-| スキルレベル | セッション1-2 | セッション3-4 | セッション5-6 |
-|--------------|---------------|---------------|---------------|
-| **初心者** | ✅ セットアップと基礎 | ⚠️ 難しい | ❌ 高度すぎる |
-| **中級者** | ✅ 簡単な復習 | ✅ コア学習 | ⚠️ ストレッチ目標 |
-| **上級者** | ✅ 簡単に進行 | ✅ 洗練 | ✅ プロダクションパターン |
+| スキルレベル | セッション1～2 | セッション3～4 | セッション5～6 |
+|-------------|-------------|-------------|-------------|
+| <strong>初級</strong> | ✅ セットアップと基礎 | ⚠️ 難易度高め | ❌ 難しすぎる |
+| <strong>中級</strong> | ✅ 簡単な復習 | ✅ 中核となる学習内容 | ⚠️ 挑戦課題 |
+| <strong>上級</strong> | ✅ 余裕を持って取り組める | ✅ 応用・洗練 | ✅ 本番環境向けパターン |
 
-### キャリア対応スキル
+### キャリアに役立つスキル
 
-**このワークショップ終了後、以下が可能になります：**
+**このワークショップを修了すると、次のことに取り組めるようになります。:**
 
-✅ **プライバシー重視のアプリケーション構築**
-- PHI/PIIをローカルで処理するヘルスケアアプリ
-- コンプライアンス要件を満たす金融サービス
-- データ主権が必要な政府システム
+✅ <strong>プライバシーを最優先するアプリケーションの構築</strong>
+- PHIを扱う医療アプリ/PIIをローカルで処理
+- コンプライアンス要件のある金融サービス
+- データ主権の要件がある政府システム
 
-✅ **エッジ環境向けの最適化**
+✅ <strong>エッジ環境に合わせた最適化</strong>
 - リソースが限られたIoTデバイス
 - オフライン優先のモバイルアプリケーション
 - 低レイテンシのリアルタイムシステム
 
-✅ **インテリジェントなアーキテクチャ設計**
+✅ <strong>インテリジェントなアーキテクチャの設計</strong>
 - 複雑なワークフロー向けのマルチエージェントシステム
-- ハイブリッドエッジクラウドデプロイメント
-- コスト最適化されたAIインフラ
+- エッジとクラウドのハイブリッドデプロイ
+- コストを最適化したAIインフラストラクチャ
 
-✅ **エッジAIイニシアチブのリード**
-- プロジェクトのエッジAIの実現可能性を評価
+✅ **Edge AIイニシアチブの主導**
+- プロジェクトにおけるEdge AIの実現可能性の評価
 - 適切なモデルとフレームワークの選択
 - スケーラブルなローカルAIソリューションの設計
 
 ---
 
-## 🗺️ ワークショップ構成
+## 🗺️ ワークショップの構成
 
-### セッション概要（6セッション × 30分 = 3時間）
+### セッション概要 (6セッション × 30分 = 3時間)
 
-| セッション | トピック | フォーカス | 所要時間 |
-|------------|----------|------------|----------|
-| **1** | Foundry Localの始め方 | インストール、検証、初回完了 | 30分 |
-| **2** | RAGを活用したAIソリューション構築 | プロンプト設計、埋め込み、評価 | 30分 |
-| **3** | オープンソースモデル | モデル発見、ベンチマーク、選択 | 30分 |
-| **4** | 最先端モデル | SLM vs LLM、最適化、フレームワーク | 30分 |
-| **5** | AI搭載エージェント | エージェント設計、オーケストレーション、メモリ | 30分 |
-| **6** | ツールとしてのモデル | ルーティング、チェイニング、スケーリング戦略 | 30分 |
+| セッション | トピック | 内容 | 所要時間 |
+|---------|-------|-------|----------|
+| **1** | Foundry Localを使い始める | インストール、動作確認、最初の補完 | 30分 |
+| **2** | RAGによるAIソリューションの構築 | プロンプトエンジニアリング、埋め込み、評価 | 30分 |
+| **3** | オープンソースモデル | モデルの探索、ベンチマーク、選択 | 30分 |
+| **4** | 最先端モデル | SLMとLLM、最適化、フレームワーク | 30分 |
+| **5** | AIエージェント | エージェント設計、オーケストレーション、メモリ | 30分 |
+| **6** | ツールとしてのモデル | ルーティング、連鎖、スケーリング戦略 | 30分 |
 
 ---
 
 ## 🚀 クイックスタート
 
-### 必要条件
+### 前提条件
 
 **システム要件:**
-- **OS**: Windows 10/11、macOS 11+、またはLinux (Ubuntu 20.04+)
-- **RAM**: 最低8GB、推奨16GB以上
-- **ストレージ**: モデル用に10GB以上の空き容量
-- **CPU**: AVX2対応の最新プロセッサ
-- **GPU** (オプション): CUDA対応またはQualcomm NPUによるアクセラレーション
+- **OS**: Windows 10/11、macOS 11以降、またはLinux (Ubuntu 20.04以降)
+- **RAM**: 最小8GB、推奨16GB以上
+- <strong>ストレージ</strong>: モデル用に10GB以上の空き容量
+- **CPU**: AVX2に対応した最新のプロセッサ
+- **GPU** (任意)：アクセラレーション用のCUDA互換GPUまたはQualcomm NPU
 
 **ソフトウェア要件:**
-- **Python 3.8+** ([ダウンロード](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([インストールガイド](../../../Workshop))
+- **Python 3.11+** ([ダウンロード](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([インストールガイド](#1-install-foundry-local))
 - **Git** ([ダウンロード](https://git-scm.com/downloads))
 - **Visual Studio Code** (推奨) ([ダウンロード](https://code.visualstudio.com/))
 
@@ -173,32 +173,32 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**インストール確認:**
+**インストールを確認:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Azure AI Foundry Localが固定ポートで動作していることを確認**
+**この例では、明示的なポートを指定してFoundry Localを起動します**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**動作確認:**
+**動作を確認:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**利用可能なモデルの確認**
-Foundry Localインスタンスで利用可能なモデルを確認するには、モデルエンドポイントをクエリします：
+<strong>利用可能なモデルを探す</strong>
+Foundry Localインスタンスで利用可能なモデルを確認するには、モデルエンドポイントに問い合わせます。
 
 ```bash
 # cmd/bash/powershell
@@ -235,109 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. 初回サンプルを実行
+#### 3. 最初のサンプルを実行
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ 成功！** エッジAIに関するストリーミングレスポンスが表示されるはずです。
+**✅ 成功!** Edge AIについてのストリーミング応答が表示されます。
 
 ---
 
-## 📦 ワークショップリソース
+## 📦 ワークショップのリソース
 
 ### Pythonサンプル
 
-各コンセプトを実証する段階的なハンズオン例：
+各コンセプトを実演する段階的なハンズオン例：
 
 | セッション | サンプル | 説明 | 実行時間 |
-|------------|----------|------|----------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | 基本＆ストリーミングチャット | ~30秒 |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | 埋め込みを使用したRAG | ~45秒 |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG品質評価 | ~60秒 |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | マルチモデルベンチマーク | ~2-3分 |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs LLM比較 | ~45秒 |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | マルチエージェントシステム | ~60秒 |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | 意図に基づくルーティング | ~45秒 |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | マルチステップパイプライン | ~60秒 |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | 基本的なチャットとストリーミング | ~約30秒 |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | 埋め込みを使ったRAG | ~約45秒 |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG品質の評価 | ~約60秒 |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | マルチモデルのベンチマーク | ~約2～3分 |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLMとLLMの比較 | ~約45秒 |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | マルチエージェントシステム | ~約60秒 |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | 意図に基づくルーティング | ~約45秒 |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | マルチステップのパイプライン | ~約60秒 |
 
 ### Jupyterノートブック
 
-説明とビジュアルを含むインタラクティブな探索：
+解説と可視化を含むインタラクティブな探索：
 
 | セッション | ノートブック | 説明 | 難易度 |
-|------------|--------------|------|--------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | チャットの基礎＆ストリーミング | ⭐ 初心者 |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | チャットの基礎とストリーミング | ⭐ 初級 |
 | 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAGシステムの構築 | ⭐⭐ 中級 |
 | 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG品質の評価 | ⭐⭐ 中級 |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | モデルベンチマーク | ⭐⭐ 中級 |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | モデル比較 | ⭐⭐ 中級 |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | エージェントオーケストレーション | ⭐⭐⭐ 上級 |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | 意図ルーティング | ⭐⭐⭐ 上級 |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | パイプラインオーケストレーション | ⭐⭐⭐ 上級 |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | モデルのベンチマーク | ⭐⭐ 中級 |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | モデルの比較 | ⭐⭐ 中級 |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | エージェントのオーケストレーション | ⭐⭐⭐ 上級 |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | 意図に基づくルーティング | ⭐⭐⭐ 上級 |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | パイプラインのオーケストレーション | ⭐⭐⭐ 上級 |
 
 ### ドキュメント
 
 包括的なガイドとリファレンス：
 
-| ドキュメント | 説明 | 使用タイミング |
-|--------------|------|---------------|
-| [QUICK_START.md](./QUICK_START.md) | クイックセットアップガイド | 初めて始めるとき |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | コマンド＆APIチートシート | すぐに答えが必要なとき |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDKパターン＆例 | コードを書くとき |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | 環境変数ガイド | サンプルを設定するとき |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | よくある問題と解決策 | 問題をデバッグするとき |
+| ドキュメント | 説明 | 利用する場面 |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | 短時間で始めるためのセットアップガイド | 初めてセットアップするとき |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | コマンドとAPIのチートシート | すぐに答えが必要なとき |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDKのパターンと例 | コードを書くとき |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | 環境変数ガイド | サンプルを構成するとき |
+| [ノートブック/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | よくある問題と解決策 | 問題をデバッグするとき |
 
 ---
 
-## 🎓 学習パスのおすすめ
+## 🎓 推奨学習パス
 
-### 初心者向け（3-4時間）
-1. ✅ セッション1：始め方（セットアップと基本チャットに集中）
-2. ✅ セッション2：RAGの基礎（評価は最初はスキップ）
-3. ✅ セッション3：簡単なベンチマーク（モデル2つのみ）
-4. ⏭️ セッション4-6は一旦スキップ
-5. 🔄 最初のアプリケーションを構築した後にセッション4-6に戻る
+### 初心者向け (3～4時間)
+1. ✅ セッション1：はじめに (セットアップと基本的なチャットに集中)
+2. ✅ セッション2：RAGの基礎 (最初は評価を省略)
+3. ✅ セッション3：基本的なベンチマーク (モデルは2つだけ)
+4. ⏭️ セッション4～6はひとまずスキップ
+5. 🔄 最初のアプリケーションを構築した後、セッション4～6に戻る
 
-### 中級開発者向け（3時間）
-1. ⚡ セッション1：セットアップの簡単な確認
-2. ✅ セッション2：RAGパイプラインを評価付きで完成
-3. ✅ セッション3：完全なベンチマークスイート
-4. ✅ セッション4：モデル最適化
-5. ✅ セッション5-6：アーキテクチャパターンに集中
+### 中級開発者向け (3時間)
+1. ⚡ セッション1：セットアップを手早く確認
+2. ✅ セッション2：評価を含むRAGパイプライン全体
+3. ✅ セッション3：ベンチマークスイート全体
+4. ✅ セッション4：モデルの最適化
+5. ✅ セッション5～6：アーキテクチャパターンに重点を置く
 
-### 上級者向け（2-3時間）
-1. ⚡ セッション1-3：簡単な復習と確認
-2. ✅ セッション4：最適化の深掘り
+### 上級者向け (2～3時間)
+1. ⚡ セッション1～3：手早く復習して確認
+2. ✅ セッション4：最適化を深く掘り下げる
 3. ✅ セッション5：マルチエージェントアーキテクチャ
-4. ✅ セッション6：プロダクションパターンとスケーリング
-5. 🚀 拡張：カスタムルーティングロジックとハイブリッドデプロイメントを構築
+4. ✅ セッション6：本番環境向けパターンとスケーリング
+5. 🚀 発展：独自のルーティングロジックとハイブリッドデプロイを構築
 
 ---
 
-## ワークショップセッションパック（集中30分ラボ）
+## ワークショップセッションパック (30分の集中ラボ)
 
-凝縮された6セッション形式のワークショップを進める場合、以下の専用ガイドを使用してください（各ガイドは上記のモジュールドキュメントを補完します）：
+全6セッションの短縮ワークショップ形式で進める場合は、専用ガイドを利用してください (各ガイドは、上記のより広範なモジュールドキュメントに対応し、それを補完します):
 
-| ワークショップセッション | ガイド | コアフォーカス |
-|--------------------------|--------|----------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | インストール、検証、phi & GPT-OSS-20Bの実行、アクセラレーション |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | プロンプト設計、RAGパターン、CSV＆ドキュメントの基盤化、移行 |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face統合、ベンチマーク、モデル選択 |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM、WebGPU、Chainlit RAG、
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Azureへのルーティング、チェーン、スケーリングパス |
+| ワークショップセッション | ガイド | 主な内容 |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | インストール、動作確認、phiとGPT-OSS-20Bの実行、アクセラレーション |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | プロンプトエンジニアリング、RAGパターン、CSVとドキュメントに基づくグラウンディング、移行 |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Faceとの統合、ベンチマーク、モデル選択 |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLMとLLM、WebGPU、Chainlit RAG、ONNXアクセラレーション |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | エージェントの役割、メモリ、ツール、オーケストレーション |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | ルーティング、連鎖、Azureへのスケーリングパス |
 
-各セッションファイルには以下が含まれます：概要、学習目標、30分のデモフロー、スタータープロジェクト、検証チェックリスト、トラブルシューティング、公式Foundry Local Python SDKへの参照。
+各セッションファイルには、概要、学習目標、30分間のデモ手順、スタータープロジェクト、検証チェックリスト、トラブルシューティング、および公式 Foundry Local Python SDK への参照が含まれます。
 
 ### サンプルスクリプト
 
-ワークショップ依存関係のインストール（Windows）:
+ワークショップの依存関係をインストール (Windows):
 
 ```powershell
 cd Workshop
@@ -355,149 +356,152 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Foundry LocalサービスをmacOSから異なる（Windows）マシンやVMで実行する場合、エンドポイントをエクスポート:
+Foundry Local サービスを別の (Windows) macOS からマシンまたは VM で実行する場合は、エンドポイントをエクスポートします:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| セッション | スクリプト | 説明 |
-|-----------|------------|------|
-| 1 | `samples/session01/chat_bootstrap.py` | サービスのブートストラップとストリーミングチャット |
-| 2 | `samples/session02/rag_pipeline.py` | 最小限のRAG（インメモリ埋め込み） |
-|   | `samples/session02/rag_eval_ragas.py` | RAG評価（ragasメトリクス使用） |
-| 3 | `samples/session03/benchmark_oss_models.py` | 複数モデルのレイテンシとスループットベンチマーク |
-| 4 | `samples/session04/model_compare.py` | SLMとLLMの比較（レイテンシとサンプル出力） |
-| 5 | `samples/session05/agents_orchestrator.py` | 2エージェントの研究→編集パイプライン |
-| 6 | `samples/session06/models_router.py` | 意図ベースのルーティングデモ |
-|   | `samples/session06/models_pipeline.py` | 複数ステップの計画/実行/改良チェーン |
+| セッション | スクリプト(数) | 説明 |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | サービスの初期化とストリーミングチャット |
+| 2 | `samples/session02/rag_pipeline.py` | 最小限の RAG (インメモリ埋め込み) |
+|   | `samples/session02/rag_eval_ragas.py` | ragas メトリクスによる RAG 評価 |
+| 3 | `samples/session03/benchmark_oss_models.py` | 複数モデルのレイテンシとスループットのベンチマーク |
+| 4 | `samples/session04/model_compare.py` | SLM と LLM の比較 (レイテンシとサンプル出力) |
+| 5 | `samples/session05/agents_orchestrator.py` | 2エージェントによる調査 → 編集パイプライン |
+| 6 | `samples/session06/models_router.py` | インテントベースのルーティングデモ |
+|   | `samples/session06/models_pipeline.py` | 複数ステップの計画/実行/改善チェーン |
 
-### 環境変数（サンプル共通）
+### 環境変数 (サンプル共通)
 
-| 変数 | 目的 | 例 |
-|------|------|----|
-| `FOUNDRY_LOCAL_ALIAS` | 基本サンプル用のデフォルト単一モデルエイリアス | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | 比較用の明示的SLMと大規模モデル | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | ベンチマークするエイリアスのカンマ区切りリスト | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | モデルごとのベンチマーク繰り返し回数 | `3` |
+| 変数 | 用途 | 例 |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | 基本サンプル用のデフォルトの単一モデルエイリアス | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | 比較用の明示的な SLM と大規模モデル | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | ベンチマーク対象エイリアスのカンマ区切りリスト | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | モデルごとのベンチマーク反復回数 | `3` |
 | `BENCH_PROMPT` | ベンチマークで使用するプロンプト | `Explain retrieval augmented generation briefly.` |
-| `EMBED_MODEL` | Sentence-transformers埋め込みモデル | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | RAGパイプラインのテストクエリを上書き | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | エージェントパイプラインクエリを上書き | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | 研究エージェント用モデルエイリアス | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | 編集エージェント用モデルエイリアス（異なる可能性あり） | `gpt-oss-20b` |
-| `SHOW_USAGE` | `1`の場合、完了ごとにトークン使用量を表示 | `1` |
-| `RETRY_ON_FAIL` | `1`の場合、一時的なチャットエラーで1回再試行 | `1` |
-| `RETRY_BACKOFF` | 再試行前に待機する秒数 | `1.0` |
+| `EMBED_MODEL` | Sentence-transformers の埋め込みモデル | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | RAG パイプラインのテストクエリを上書き | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | エージェントパイプラインのクエリを上書き | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | 調査エージェントのモデルエイリアス | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | 編集エージェントのモデルエイリアス (異なる場合があります) | `gpt-oss-20b` |
+| `SHOW_USAGE` | 場合 `1`、完了ごとにトークン使用量を出力します | `1` |
+| `RETRY_ON_FAIL` | 場合 `1`、一時的なチャットエラー時に1回再試行します | `1` |
+| `RETRY_BACKOFF` | 再試行までの待機秒数 | `1.0` |
 
-変数が設定されていない場合、スクリプトは適切なデフォルト値にフォールバックします。単一モデルデモでは通常、`FOUNDRY_LOCAL_ALIAS`のみが必要です。
+変数が設定されていない場合、スクリプトは妥当なデフォルト値を使用します。単一モデルのデモでは、通常必要なのは `FOUNDRY_LOCAL_ALIAS`.
 
 ### ユーティリティモジュール
 
-すべてのサンプルは共通のヘルパー`samples/workshop_utils.py`を共有し、以下を提供します：
+すべてのサンプルで、共通のヘルパー `samples/workshop_utils.py` を提供するようになりました:
 
-* キャッシュされた`FoundryLocalManager` + OpenAIクライアントの作成
-* 再試行と使用量表示オプション付き`chat_once()`ヘルパー
-* シンプルなトークン使用量レポート（`SHOW_USAGE=1`で有効化）
+* キャッシュ済み `FoundryLocalManager` + OpenAI クライアントの作成
+* `chat_once()` 任意の再試行と使用量出力に対応するヘルパー
+* シンプルなトークン使用量レポート (有効化するには `SHOW_USAGE=1`)
 
-これにより重複が削減され、効率的なローカルモデルオーケストレーションのベストプラクティスが強調されます。
+これにより重複が減り、ローカルモデルを効率的にオーケストレーションするベストプラクティスが明確になります。
 
-## オプションの拡張機能（セッション間）
+## 任意の拡張機能 (セッション横断)
 
-| テーマ | 拡張機能 | セッション | 環境変数 / トグル |
-|-------|----------|------------|------------------|
-| 決定論 | 固定温度 + 安定したプロンプトセット | 1–6 | `temperature=0`, `top_p=1`を設定 |
-| トークン使用量の可視化 | 一貫したコスト/効率の教育 | 1–6 | `SHOW_USAGE=1` |
-| ストリーミング最初のトークン | 知覚レイテンシメトリクス | 1,3,4,6 | `BENCH_STREAM=1`（ベンチマーク） |
-| 再試行の耐性 | 一時的なコールドスタートを処理 | 全て | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| 複数モデルエージェント | 異種役割の専門化 | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| 適応型ルーティング | 意図 + コストヒューリスティクス | 6 | ルーターを拡張してエスカレーションロジックを追加 |
-| ベクトルメモリ | 長期的なセマンティックリコール | 2,5,6 | FAISS/Chroma埋め込みインデックスを統合 |
-| トレースエクスポート | 監査と評価 | 2,5,6 | ステップごとにJSONラインを追加 |
-| 品質ルーブリック | 定性的な追跡 | 3–6 | 二次スコアリングプロンプト |
-| スモークテスト | ワークショップ前の簡易検証 | 全て | `python Workshop/tests/smoke.py` |
+| テーマ | 拡張機能 | セッション | 環境変数 / 切り替え |
+|-------|-------------|----------|--------------|
+| 決定性 | 固定温度と安定したプロンプトセット | 1–6 | 設定 `temperature=0`, `top_p=1` |
+| トークン使用量の可視化 | 一貫したコスト/効率性の指導 | 1–6 | `SHOW_USAGE=1` |
+| 最初のトークンをストリーミング | 体感レイテンシの指標 | 1,3,4,6 | `BENCH_STREAM=1` (ベンチマーク) |
+| 再試行の耐障害性 | 一時的なコールドスタートに対応 | すべて | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| 複数モデルのエージェント | 役割に応じた異種の専門化 | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| 適応型ルーティング | インテントとコストのヒューリスティクス | 6 | エスカレーションロジックでルーターを拡張 |
+| ベクトルメモリ | 長期的な意味記憶 | 2,5,6 | FAISS を統合/Chroma 埋め込みインデックス |
+| トレースのエクスポート | 監査と評価 | 2,5,6 | 各ステップで JSON 行を追加 |
+| 品質評価基準 | 定性的な追跡 | 3–6 | 二次評価用プロンプト |
+| スモークテスト | ワークショップ前の簡易検証 | すべて | `python Workshop/tests/smoke.py` |
 
 ### 決定論的クイックスタート
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-同一入力を繰り返しても安定したトークン数を期待できます。
+同一の入力を繰り返し使用すると、トークン数が安定することを確認してください。
 
-### RAG評価（セッション2）
+### RAG 評価 (セッション2)
 
-`rag_eval_ragas.py`を使用して、小規模な合成データセットで回答の関連性、忠実性、コンテキスト精度を計算します：
+を使用して `rag_eval_ragas.py` 小規模な合成データセットで、回答の関連性、忠実性、コンテキスト精度を計算します:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-質問、コンテキスト、正解の大規模なJSONLを提供し、Hugging Faceの`Dataset`に変換して拡張します。
+質問、コンテキスト、正解を含むより大きな JSONL を指定し、それを Hugging Face の `Dataset`.
 
-## CLIコマンド精度付録
+## CLI コマンド精度の付録
 
-ワークショップでは、現在文書化されている安定したFoundry Local CLIコマンドのみを使用します。
+このワークショップでは意図的に、現在ドキュメント化されている / 安定版の Foundry Local CLI コマンドのみを使用します。
 
-### 参照された安定コマンド
+### 参照している安定版コマンド
 
-| カテゴリ | コマンド | 目的 |
-|----------|---------|------|
-| コア | `foundry --version` | インストールされたバージョンを表示 |
-| サービス | `foundry service start` | ローカルサービスを開始（自動でない場合） |
-| サービス | `foundry service status` | サービスステータスを表示 |
-| モデル | `foundry model list` | カタログ / 利用可能なモデルをリスト表示 |
+| カテゴリ | コマンド | 用途 |
+|----------|---------|---------|
+| コア | `foundry --version` | インストール済みバージョンを表示 |
+| サービス | `foundry server start` | ローカルサービスを起動 (自動で起動しない) |
+| サービス | `foundry server status` | サービスの状態を表示 |
+| モデル | `foundry model list` | カタログを一覧表示 / 利用可能なモデル |
 | モデル | `foundry model download <alias>` | モデルの重みをキャッシュにダウンロード |
-| モデル | `foundry model run <alias>` | モデルをローカルで起動（ロード）; `--prompt`と組み合わせてワンショット実行 |
-| モデル | `foundry model unload <alias>` / `foundry model stop <alias>` | メモリからモデルをアンロード（サポートされている場合） |
-| キャッシュ | `foundry cache list` | キャッシュされた（ダウンロード済み）モデルをリスト表示 |
+| モデル | `foundry run <alias>` | モデルを実行。必要に応じて CLI がダウンロード |
+| モデル | `foundry model unload <alias>` | メモリからモデルをアンロード |
+| モデル | `foundry complete <model> "<prompt>"` | 単発のプロンプトを送信 |
+| サービス | `foundry server stop` | Foundry Local サーバーを停止 |
+| キャッシュ | `foundry cache remove <alias>` | キャッシュ済みモデルを削除 |
+| キャッシュ | `foundry cache list` | キャッシュ済みモデルを一覧表示 (ダウンロード済み) モデル |
 
-### ワンショットプロンプトパターン
+### 単発プロンプトのパターン
 
-非推奨の`model chat`サブコマンドの代わりに以下を使用：
+非推奨の `model chat` サブコマンドではなく、次を使用します:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-これにより、単一のプロンプト/レスポンスサイクルが実行され、終了します。
+これにより単一のプロンプト/応答サイクルを実行して終了します。
 
-### 削除された / 避けるべきパターン
+### 削除済み / 避けるべきパターン
 
-| 非推奨 / 未文書 | 推奨 / ガイダンス |
-|-----------------|------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | 通常の`foundry model list` + 最近のアクティビティ / ログを使用 |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | ベンチマークPythonスクリプト + OSツール（タスクマネージャー / `nvidia-smi`）を使用 |
+| 非推奨 / 未文書化 | 置き換え方法 / ガイダンス |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | 通常の `foundry model list` |
+| `foundry model list --cached` | を使用 `foundry cache list` |
+| `foundry model stats <model>` | ベンチマーク用 Python スクリプトと OS ツールを使用 (タスク マネージャー / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
 ### ベンチマークとテレメトリ
 
 - レイテンシ、p95、トークン/秒: `samples/session03/benchmark_oss_models.py`
-- 最初のトークンレイテンシ（ストリーミング）: `BENCH_STREAM=1`を設定
-- リソース使用量: OSモニター（タスクマネージャー、アクティビティモニター、`nvidia-smi`）。
+- 最初のトークンまでのレイテンシ (ストリーミング): 設定 `BENCH_STREAM=1`
+- リソース使用量: OS の監視ツール (タスク マネージャー、アクティビティモニタ、 `nvidia-smi`).
 
-新しいCLIテレメトリコマンドが上流で安定化した場合、セッションマークダウンに最小限の編集で組み込むことができます。
+上流で新しい CLI テレメトリコマンドが安定したら、セッションの Markdown を最小限の編集で更新して取り込めます。
 
-### 自動リントガード
+### 自動リンターガード
 
-自動リントツールが、マークダウンファイルのコードブロック内で非推奨のCLIパターンの再導入を防ぎます：
+自動リンターにより、Markdown ファイルのフェンス付きコードブロック内に非推奨の CLI パターンが再導入されるのを防ぎます:
 
 スクリプト: `Workshop/scripts/lint_markdown_cli.py`
 
-非推奨パターンはコードフェンス内でブロックされます。
+非推奨のパターンはコードフェンス内で禁止されます。
 
-推奨される置き換え:
-| 非推奨 | 推奨 |
-|--------|------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+推奨される置き換え方法:
+| 非推奨 | 置き換え方法 |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | ベンチマークスクリプト + システムツール |
+| `model stats` | ベンチマークスクリプトとシステムツール |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
@@ -506,49 +510,49 @@ foundry model run <alias> --prompt "Your question here"
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml`が各プッシュとPRで実行されます。
+GitHub Action: `.github/workflows/markdown-cli-lint.yml` すべての push と PR で実行されます。
 
-オプションのプリコミットフック:
+任意の pre-commit フック:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## クイックCLI → SDK移行表
+## CLI から SDK へのクイック移行表
 
-| タスク | CLIワンライナー | SDK（Python）相当 | 備考 |
-|-------|----------------|------------------|------|
-| モデルを一度実行（プロンプト） | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDKはサービスとキャッシュを自動的にブートストラップ |
-| モデルをダウンロード（キャッシュ） | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | エイリアスが複数のビルドにマッピングされる場合、マネージャーが最適なバリアントを選択 |
-| カタログをリスト表示 | `foundry model list` | `# use manager for each alias or maintain known list` | CLIは集約; SDKは現在エイリアスごとのインスタンス化 |
-| キャッシュされたモデルをリスト表示 | `foundry cache list` | `manager.list_cached_models()` | マネージャー初期化後（任意のエイリアス） |
-| エンドポイントURLを取得 | （暗黙的） | `manager.endpoint` | OpenAI互換クライアントを作成するために使用 |
-| モデルをウォームアップ | `foundry model run <alias>`その後最初のプロンプト | `chat_once(alias, messages=[...])`（ユーティリティ） | ユーティリティは初期コールドレイテンシウォームアップを処理 |
-| レイテンシを測定 | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models`（または新しいエクスポータースクリプト） | 一貫したメトリクスのためにスクリプトを推奨 |
-| モデルを停止 / アンロード | `foundry model unload <alias>` | （公開されていない – サービス / プロセスを再起動） | ワークショップフローでは通常不要 |
-| トークン使用量を取得 | （出力を表示） | `resp.usage.total_tokens` | バックエンドが使用量オブジェクトを返す場合に提供 |
+| タスク | CLI のワンライナー | SDK (Python) 相当 | 注記 |
+|------|---------------|-------------------------|-------|
+| モデルを1回実行 (プロンプト) | `foundry complete qwen3-0.6b "Hello"` | 初期化 `FoundryLocalManager` を `Configuration`とともに使用し、 `manager.catalog.get_model("qwen3-0.6b")`でダウンロードして/ロードし、呼び出し、 `manager.start_web_service()`を使用 `manager.urls[0] + "/v1"` | SDK 2.5.0 のシングルトンと任意の Web サービスパターン |
+| ダウンロード (キャッシュ) モデル | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | SDK カタログからモデルを解決 |
+| カタログを一覧表示 | `foundry model list` | `# use manager for each alias or maintain known list` | CLI は集約表示しますが、SDK では現在エイリアスごとにインスタンスを作成します |
+| キャッシュ済みモデルを一覧表示 | `foundry cache list` | Foundry Local CLI を使ってダウンロード済みモデルを確認 | SDK 2.5.0 はカタログを通じてモデルを管理 |
+| エンドポイント URL を取得 | (暗黙的) | `manager.urls[0] + "/v1"` | 任意の Web サービスの設定が必要 |
+| モデルをウォームアップ | `foundry run <alias>` その後、最初のプロンプト | `chat_once(alias, messages=[...])` (ユーティリティ) | ユーティリティが初回のコールドレイテンシのウォームアップを処理 |
+| レイテンシを測定 | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (または新しいエクスポータースクリプト) | 一貫したメトリクスを得るにはスクリプトを推奨 |
+| 停止 / モデルをアンロード | `foundry model unload <alias>` | (公開されていません – サービス / プロセスを再起動) | 通常、ワークショップの進行では不要 |
+| トークン使用量を取得 | (出力を表示) | `resp.usage.total_tokens` | バックエンドが使用量オブジェクトを返す場合に提供 |
 
-## ベンチマークマークダウンエクスポート
+## ベンチマークの Markdown エクスポート
 
-スクリプト`Workshop/scripts/export_benchmark_markdown.py`を使用して新しいベンチマークを実行（`samples/session03/benchmark_oss_models.py`と同じロジック）、GitHubフレンドリーなマークダウンテーブルと生のJSONを生成します。
+スクリプトを使用して `Workshop/scripts/export_benchmark_markdown.py` 新しいベンチマークを実行し (と同じロジックで `samples/session03/benchmark_oss_models.py`) GitHub で見やすい Markdown 表と生の JSON を出力します。
 
 ### 例
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 生成されたファイル:
 | ファイル | 内容 |
-|---------|------|
-| `benchmark_report.md` | マークダウンテーブル + 解釈のヒント |
-| `benchmark_report.json` | 生のメトリクス配列（差分 / トレンド追跡用） |
+|------|----------|
+| `benchmark_report.md` | Markdown 表と解釈のヒント |
+| `benchmark_report.json` | 生のメトリクス配列 (差分比較用 / 傾向追跡) |
 
-環境で`BENCH_STREAM=1`を設定すると、サポートされている場合は最初のトークンレイテンシが含まれます。
+設定 `BENCH_STREAM=1` サポートされている場合に最初のトークンまでのレイテンシを含めるには、環境変数で指定します。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてご参照ください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当社は一切の責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

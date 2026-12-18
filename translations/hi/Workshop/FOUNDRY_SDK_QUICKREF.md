@@ -1,10 +1,13 @@
 # Foundry Local SDK - त्वरित संदर्भ
 
+उदाहरण Foundry Local Python SDK 2.5.0 को लक्षित करते हैं। उत्पाद GA है, लेकिन PyPI
+इस Python पैकेज को Alpha के रूप में वर्गीकृत करता है; Foundry Local CLI Preview है।
+
 ## स्थापना
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## बुनियादी उपयोग पैटर्न
+## मूल उपयोग पैटर्न
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## वर्कशॉप यूटिल्स (सरल)
+## वर्कशॉप यूटिलिटीज़ (सरलीकृत)
 
 ```python
 from workshop_utils import chat_once
@@ -110,19 +120,23 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## सामान्य मॉडल उपनाम
 
-| उपनाम | आकार | सर्वोत्तम उपयोग |
-|-------|------|-----------------|
-| `phi-4-mini` | ~4B | सामान्य, सारांश |
-| `phi-3.5-mini` | ~3.5B | कोड, पुनर्गठन |
-| `qwen2.5-0.5b` | ~0.5B | तेज वर्गीकरण |
-| `qwen2.5-coder-0.5b` | ~0.5B | कोड निर्माण |
-| `gemma-2b` | ~2B | रचनात्मक लेखन |
+| उपनाम | आकार | किसके लिए उपयुक्त |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | CPU पर चल सकने वाला छोटा चैट मॉडल |
+| `phi-4-mini` | ~4B | सामान्य उपयोग, सारांश |
+| `phi-3.5-mini` | ~3.5B | कोड, रीफ़ैक्टरिंग |
+| `qwen2.5-0.5b` | ~0.5B | तेज़ वर्गीकरण |
+| `qwen2.5-coder-0.5b` | ~0.5B | कोड जनरेशन |
+| `qwen3-1.7b` | 1.7B | रचनात्मक लेखन |
 
 ## त्रुटि प्रबंधन
 
@@ -130,13 +144,13 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,33 +160,33 @@ except Exception as e:
 ### कनेक्शन त्रुटि
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### मॉडल नहीं मिला
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### आयात त्रुटि
+### इंपोर्ट त्रुटि
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## उन्नत: कई मॉडल
+## उन्नत: अनेक मॉडल
 
 ```python
 from workshop_utils import get_client
@@ -195,37 +209,36 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## प्रदर्शन सुझाव
+## प्रदर्शन संबंधी सुझाव
 
-1. **क्लाइंट कैश करें**: `FoundryLocalManager` उदाहरणों का पुन: उपयोग करें
-2. **बैच अनुरोध**: कई प्रॉम्प्ट को क्रमिक रूप से संसाधित करें
-3. **max_tokens समायोजित करें**: कम = तेज प्रतिक्रिया
-4. **मॉडल पहले से लोड करें**: उत्पादन उपयोग से पहले डाउनलोड करें
-5. **उपयोग की निगरानी करें**: `SHOW_USAGE=1` के साथ टोकन ट्रैक करें
+1. **क्लाइंट कैश करें**: इनका पुनः उपयोग करें `FoundryLocalManager` इंस्टेंस
+2. **अनुरोधों को बैच में भेजें**: एकाधिक प्रॉम्प्ट को क्रमिक रूप से प्रोसेस करें
+3. **समायोजित करें max_tokens**: कम मान = तेज़ प्रतिक्रियाएँ
+4. **मॉडल पहले से लोड करें**: प्रोडक्शन में उपयोग से पहले डाउनलोड करें
+5. **उपयोग पर नज़र रखें**: टोकन ट्रैक करें `SHOW_USAGE=1`
 
 ## संसाधन
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Issues**: https://github.com/microsoft/Foundry-Local/issues
+- **समस्याएँ**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**त्वरित प्रारंभ:**
+**त्वरित शुरुआत:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को आधिकारिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

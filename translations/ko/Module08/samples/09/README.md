@@ -1,10 +1,10 @@
 # 다중 에이전트 오케스트레이션 시스템 - Foundry Local
 
-Microsoft Foundry Local이 제공하는 고급 다중 에이전트 시스템으로, 지능형 에이전트 조정, 전문화된 작업 위임, 협업 문제 해결 패턴을 시연합니다.
+Microsoft Foundry Local 기반의 고급 다중 에이전트 시스템으로, 지능형 에이전트 조정, 전문화된 작업 위임, 협업 문제 해결 패턴을 보여 줍니다.
 
 ## 개요
 
-이 샘플은 Foundry Local을 사용하여 정교한 AI 에이전트 시스템을 구축하는 방법을 보여주며, 함수 호출, 에이전트 오케스트레이션, 협업 AI 워크플로우에 대한 Microsoft의 공식 패턴을 구현합니다.
+이 샘플은 Foundry Local을 사용해 정교한 AI 에이전트 시스템을 구축하는 방법을 소개하며, 함수 호출, 에이전트 오케스트레이션, 협업 AI 워크플로를 위한 Microsoft의 공식 패턴을 구현합니다.
 
 ## 아키텍처
 
@@ -35,41 +35,41 @@ Microsoft Foundry Local이 제공하는 고급 다중 에이전트 시스템으�
 
 ### 🤖 **지능형 에이전트 조정**
 - 동적 작업 분석 및 에이전트 선택
-- 자동 작업 분배
+- 자동 작업량 분배
 - 결과 집계 및 종합
 - 에이전트 간 통신 프로토콜
 
 ### 🔧 **전문화된 에이전트 유형**
-- **Code Expert**: 프로그래밍, 디버깅, 코드 리뷰
-- **Data Analyst**: 데이터 처리, 시각화, 인사이트 도출
-- **Research Assistant**: 정보 수집, 요약
-- **Writing Specialist**: 콘텐츠 작성, 편집, 문서화
-- **Problem Solver**: 복잡한 추론, 의사 결정
+- **코드 전문가**: 프로그래밍, 디버깅, 코드 검토
+- **데이터 분석가**: 데이터 처리, 시각화, 인사이트 도출
+- **연구 보조자**: 정보 수집, 요약
+- **글쓰기 전문가**: 콘텐츠 제작, 편집, 문서화
+- **문제 해결사**: 복잡한 추론, 의사 결정
 
 ### ⚡ **고급 함수 호출**
 - Microsoft Foundry Local 함수 호출 패턴
-- 타입 안전한 도구 정의
-- 자동 매개변수 검증
+- 타입 안전 도구 정의
+- 자동 매개 변수 유효성 검사
 - 오류 처리 및 복구
-- 도구 체이닝 및 구성
+- 도구 연결 및 구성
 
 ### 🎯 **스마트 작업 라우팅**
 - 의도 분류 및 분석
-- 에이전트 능력 매칭
+- 에이전트 기능 매칭
 - 부하 분산 및 최적화
-- 대체 및 중복 처리
+- 대체 처리 및 중복성 관리
 
-## 사전 요구사항
+## 필수 조건
 
-### 시스템 요구사항
-- **Python**: asyncio 지원이 포함된 3.9 이상
-- **메모리**: 다중 에이전트를 위해 16GB 이상 권장
-- **저장소**: 다중 모델을 위해 15GB 이상
+### 시스템 요구 사항
+- **Python**: asyncio 지원이 포함된 3.11–3.13
+- <strong>메모리</strong>: 여러 에이전트를 사용할 경우 16GB 이상 권장
+- **저장 공간**: 여러 모델을 위해 15GB 이상
 - **CPU/GPU**: 멀티코어 프로세서, GPU 권장
 
 ### 종속성
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Foundry Local 설정
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## 빠른 시작
 
-### 1. 기본 다중 에이전트 워크플로우
+### 1. 기본 다중 에이전트 워크플로
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. 사용자 정의 에이전트 생성
+### 2. 사용자 지정 에이전트 만들기
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## 에이전트 유형 심층 분석
+## 에이전트 유형 자세히 알아보기
 
-### 1. Code Expert 에이전트
+### 1. 코드 전문가 에이전트
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Research Assistant 에이전트
+### 2. 연구 보조자 에이전트
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Data Analysis 에이전트
+### 3. 데이터 분석 에이전트
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -281,7 +278,7 @@ class DataAgent(BaseAgent):
 
 ## 오케스트레이션 패턴
 
-### 1. 순차 워크플로우
+### 1. 순차 워크플로
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## 고급 조정 기능
@@ -428,10 +437,10 @@ class QualityController:
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## 사용 예제
 
-### 예제 1: 소프트웨어 개발 워크플로우
+### 예제 1: 소프트웨어 개발 워크플로
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## 구성 및 사용자 정의
+## 구성 및 사용자 지정
 
 ### 에이전트 구성
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### 워크플로우 사용자 정의
+### 워크플로 사용자 지정
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -622,14 +631,14 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## 학습 결과
+## 학습 내용
 
-이 샘플을 완료한 후, 다음을 이해할 수 있습니다:
+이 샘플을 완료하면 다음 내용을 이해하게 됩니다.
 
 1. **다중 에이전트 시스템 아키텍처**
    - 에이전트 조정 패턴
    - 작업 분배 전략
-   - 결과 종합 기술
+   - 결과 종합 기법
    - 에이전트 간 컨텍스트 관리
 
 2. **Microsoft Foundry Local 통합**
@@ -639,31 +648,35 @@ print(f"Completeness: {quality_report.completeness_score}")
    - 성능 최적화
 
 3. **고급 AI 오케스트레이션**
-   - 워크플로우 설계 및 실행
+   - 워크플로 설계 및 실행
    - 품질 보증 메커니즘
    - 오류 처리 및 복구
-   - 확장성 고려사항
+   - 확장성 고려 사항
 
 4. **프로덕션 시스템 설계**
    - 모니터링 및 분석
    - 구성 관리
    - 보안 모범 사례
-   - 성능 조정
+   - 성능 튜닝
 
 ## 다음 단계
 
-- **샘플 10**: Foundry Local을 도구로 통합
-- **고급 주제**: 사용자 정의 에이전트 개발
-- **확장**: 분산 에이전트 시스템
-- **통합**: 엔터프라이즈 워크플로우 통합
+- **샘플 10**: 도구 통합으로서의 Foundry Local
+- **고급 주제**: 사용자 지정 에이전트 개발
+- <strong>확장</strong>: 분산 에이전트 시스템
+- <strong>통합</strong>: 엔터프라이즈 워크플로 통합
 
 ## 기여
 
-기여 지침은 메인 저장소 가이드를 참조하세요.
+기여 방법은 기본 리포지토리 지침을 참조하세요.
 
 ## 라이선스
 
-이 샘플은 Microsoft Foundry Local 프로젝트와 동일한 라이선스를 따릅니다.
+이 샘플에는 Microsoft Foundry Local 프로젝트와 동일한 라이선스가 적용됩니다.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

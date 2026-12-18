@@ -43,11 +43,11 @@
 ## 必要なもの
 
 ### ソフトウェアチェックリスト ✅
-- **Python 3.10+**（あなたのコーディング言語）
-- **Ollama**（ローカルでAIモデルを動かす）
-- **VS Code**（コードエディター）
-- **Python拡張機能**（VS Codeを賢くする）
-- **Git**（コード取得用）
+- **Python 3.11+** (コーディングに使う言語)
+- **Ollama** (お使いのマシンでAIモデルを実行)
+- **VS Code** (コードエディター)
+- **Python Extension** (VS Codeをより便利にする)
+- **Git** (コードの取得に使用)
 
 ### ハードウェアチェック 💻
 - **動かせる？**：8GB RAM、10GB空き容量（動作するが遅いかも）
@@ -58,11 +58,11 @@
 
 ### ステップ1：Pythonパワーアップ
 
-Python 3.10以上があるか確認：
+Python 3.11以降がインストールされていることを確認してください:
 
 ```bash
 python --version
-# Python 3.10.x 以上を表示する必要があります
+# Should show Python 3.11.x or higher
 ```
 
 Pythonがない？[python.org](https://python.org)から無料で入手できます！
@@ -107,10 +107,19 @@ VS Codeで：
 ワークショップに必要な依存関係をすべてインストール：
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *これでMicrosoft Agent Frameworkと必要なパッケージが全てインストールされます。初回セットアップには数分かかるのでコーヒーを用意して☕*
+
+このコマンドはリポジトリのルートから実行してください。requirementsでは、互換性のあるAgent Framework
+とOllama Pythonのリリースが固定されており、DevUIとOllama統合はプレビューパッケージです。
+コピー `WorkshopForAgentic/code/.env.example` を `WorkshopForAgentic/code/.env`
+にコピーし、次に `OLLAMA_CHAT_MODEL_ID` を `qwen3:8b`に設定します。これは
+[Ollamaのモデルライブラリ](https://ollama.com/library/qwen3)。検索例でも
+Ollama APIキーを `OLLAMA_API_KEY`に設定する必要があります。ウェブ検索はホスト型の
+サービスであり、チャットはローカルで実行されるものの、検索クエリはOllamaに送信されます。
+キーをコミットしないでください。例を実行する前にOllamaサーバーを起動してください。
 
 ## ワークショップ手順
 
@@ -145,5 +154,5 @@ MITライセンス — クールなものを作って、共有して、世界を
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免責事項**：
-本書類はAI翻訳サービス［Co-op Translator］(https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性には努めておりますが、自動翻訳には誤りや不正確な表現が含まれる場合があります。原文の言語による文書が公式の情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨いたします。本翻訳の使用により生じた誤解や誤訳については、一切の責任を負いかねます。
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

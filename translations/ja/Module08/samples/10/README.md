@@ -1,37 +1,37 @@
-# Foundry Localをツールとして統合
+# Foundry Localのツール統合
 
-Microsoft Foundry Localを呼び出し可能なツールとして、より大規模なアプリケーションに統合するための包括的なフレームワーク。Microsoftの公式なツールベースAI統合パターンに従っています。
+Microsoftの公式なツールベースAI統合パターンに従い、より大規模なアプリケーション内で呼び出し可能なツールとしてMicrosoft Foundry Localを統合するための包括的なフレームワークです。
 
 ## 概要
 
-このサンプルは、Foundry Localモデルを再利用可能なツールとして公開し、既存のアプリケーション、ワークフロー、開発環境に統合する方法を示しています。Microsoftが推奨するツール統合と関数呼び出しのパターンを紹介します。
+このサンプルでは、Foundry Localモデルを再利用可能なツールとして公開し、既存のアプリケーション、ワークフロー、開発環境に統合する方法を紹介します。ツール統合と関数呼び出しに関するMicrosoft推奨のパターンを示します。
 
-## 主要なコンセプト
+## 主な概念
 
-### 🔧 **ツール優先のアーキテクチャ**
-- Foundry Localモデルを呼び出し可能な関数として利用
-- 標準化されたツールインターフェースとスキーマ
+### 🔧 <strong>ツールファーストのアーキテクチャ</strong>
+- 呼び出し可能な関数としてのFoundry Localモデル
+- 標準化されたツールインターフェイスとスキーマ
 - 既存のコードベースとのシームレスな統合
 - 型安全なツール定義と検証
 
-### ⚡ **関数呼び出しパターン**
-- Microsoft Foundry Localの関数呼び出し実装
+### ⚡ <strong>関数呼び出しのパターン</strong>
+- Microsoft Foundry Localの関数呼び出しの実装
 - OpenAI互換のツール定義
-- 自動パラメータ検証と変換
-- エラーハンドリングとレスポンスフォーマット
+- パラメーターの自動検証と変換
+- エラー処理とレスポンスの書式設定
 
-### 🔌 **統合フレームワーク**
-- **LangChain統合**: ネイティブなLangChainツールサポート
-- **Semantic Kernel**: Microsoft Semantic Kernel関数
+### 🔌 <strong>統合フレームワーク</strong>
+- **LangChainとの統合**: LangChainネイティブのツールサポート
+- **Semantic Kernel**: Microsoft Semantic Kernelの関数
 - **REST API**: HTTPベースのツールエンドポイント
-- **CLIツール**: コマンドラインインターフェース統合
-- **Jupyter Notebooks**: インタラクティブな開発ツール
+- **CLIツール**: コマンドラインインターフェイスとの統合
+- **Jupyter Notebook**: 対話型開発ツール
 
-### 🎯 **ユースケースパターン**
-- コード分析と生成ツール
-- コンテンツ処理と要約
+### 🎯 <strong>ユースケースのパターン</strong>
+- コード分析および生成ツール
+- コンテンツの処理と要約
 - データ分析と可視化
-- リサーチと情報検索
+- 調査と情報検索
 - 意思決定支援システム
 
 ## アーキテクチャ
@@ -69,20 +69,20 @@ Microsoft Foundry Localを呼び出し可能なツールとして、より大規
 ## 前提条件
 
 ### システム要件
-- **Python**: 3.9以上、asyncioサポート付き
-- **Node.js**: v18以上（JavaScript統合用）
-- **メモリ**: 推奨12GB以上
-- **ストレージ**: モデルとツール用に10GB以上
+- **Python**: asyncioをサポートする3.11～3.13
+- **Node.js**: v18以降 (JavaScript統合の場合)
+- <strong>メモリ</strong>: 12GB以上を推奨
+- <strong>ストレージ</strong>: モデルとツール用に10GB以上
 
 ### コア依存関係
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
 ### フレームワーク固有の依存関係
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## クイックスタート
 
-### 1. 基本的なツール作成
+### 1. 基本的なツールの作成
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. LangChain統合
+### 2. LangChainとの統合
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. REST API統合
+### 3. REST APIとの統合
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -170,7 +174,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 # }
 ```
 
-## プロジェクト構造
+## プロジェクト構成
 
 ```
 10/
@@ -224,7 +228,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## コアツールパターン
+## コアとなるツールのパターン
 
 ### 1. 関数ベースのツール
 ```python
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -367,41 +371,33 @@ async def generate_code(
 
 ## 統合例
 
-### LangChain統合
+### LangChainとの統合
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### Semantic Kernel統合
+### Semantic Kernelとの統合
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### FastAPI統合
+### FastAPIとの統合
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### コマンドライン統合
+### コマンドラインとの統合
 ```python
 import typer
 from rich.console import Console
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## 高度なパターン
 
-### 1. ツールの構成
+### 1. ツールの合成
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -630,7 +625,7 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## パフォーマンス最適化
+## パフォーマンスの最適化
 
 ### 1. キャッシュ戦略
 ```python
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. モデルプール管理
+### 2. モデルプールの管理
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## モニタリングと可観測性
+## 監視と可観測性
 
-### 1. ツールメトリクス
+### 1. ツールのメトリクス
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -737,46 +732,50 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 ## 学習成果
 
-このサンプルを完了すると、以下の内容を理解できます：
+このサンプルを完了すると、次のことを理解できます。
 
-1. **ツール統合パターン**
+1. <strong>ツール統合のパターン</strong>
    - 関数ベースおよびクラスベースのツール設計
-   - Microsoft Foundry Local統合パターン
+   - Microsoft Foundry Localの統合パターン
    - スキーマ検証と型安全性
-   - エラーハンドリングと回復
+   - エラー処理と復旧
 
-2. **フレームワーク統合**
-   - LangChainツール開発
-   - Semantic Kernel関数統合
-   - REST APIフレームワーク統合
-   - CLIアプリケーション開発
+2. <strong>フレームワーク統合</strong>
+   - LangChainツールの開発
+   - Semantic Kernel関数の統合
+   - REST APIフレームワークとの統合
+   - CLIアプリケーションの開発
 
-3. **本番環境の考慮事項**
+3. <strong>本番環境での考慮事項</strong>
    - パフォーマンス最適化戦略
    - キャッシュとリソース管理
-   - モニタリングと可観測性
+   - 監視と可観測性
    - セキュリティと検証
 
-4. **高度なツールパターン**
-   - ツールの構成と連鎖
-   - コンテキスト対応処理
-   - バッチおよびストリーミング操作
-   - カスタム統合開発
+4. <strong>高度なツールのパターン</strong>
+   - ツールの合成と連鎖
+   - コンテキスト対応の処理
+   - バッチ処理とストリーミング処理
+   - カスタム統合の開発
 
 ## 次のステップ
 
-- **統合プロジェクト**: 好みのフレームワークでカスタム統合を構築
-- **ツール開発**: 専門分野向けのツールを作成
-- **パフォーマンス調整**: 特定のユースケースに最適化
-- **本番展開**: エンタープライズ用途にツールをスケール
+- <strong>統合プロジェクト</strong>: お好みのフレームワークを使ってカスタム統合を構築する
+- <strong>ツール開発</strong>: 分野に特化したツールを作成する
+- <strong>パフォーマンスのチューニング</strong>: 特定のユースケースに合わせて最適化する
+- <strong>本番環境へのデプロイ</strong>: エンタープライズでの利用に向けてツールをスケールする
 
 ## コントリビューション
 
-コントリビューションの手順については、メインリポジトリのガイドラインを参照してください。
+貢献方法については、メインリポジトリのガイドラインを参照してください。
 
 ## ライセンス
 
-このサンプルは、Microsoft Foundry Localプロジェクトと同じライセンスに従います。
+このサンプルには、Microsoft Foundry Localプロジェクトと同じライセンスが適用されます。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

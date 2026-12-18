@@ -10,7 +10,7 @@ Visual Studio Code用AIツールキットはこのギャップを埋め、エッ
 
 ## 概要
 
-Visual Studio Code用AIツールキットは、エージェント開発とAIアプリケーション作成を効率化する強力な拡張機能です。Anthropic、OpenAI、GitHub、Googleなど幅広いプロバイダーからのAIモデルの探索、評価、展開を統合的にサポートし、ONNXやOllamaを用いたローカルモデル実行も可能です。
+Visual Studio Code 向け AI Toolkit は、エージェント開発と AI アプリケーションの作成を効率化する強力な拡張機能です。このツールキットは、Microsoft Foundry Models、Anthropic、OpenAI、Google などのプロバイダーが提供する AI モデルの探索、評価、デプロイに対応する包括的な機能を備え、ONNX と Ollama を使用したローカルでのモデル実行もサポートします。
 
 AIツールキットの特長は、従来の単一機能に焦点を当てたAI開発ツールとは異なり、モデル探索、実験、エージェント開発、評価、展開を一つのVS Code環境で完結できる包括的な開発ライフサイクルを提供する点です。
 
@@ -53,10 +53,10 @@ AIツールキットの特長は、従来の単一機能に焦点を当てたAI�
 ## エッジAI開発の主な機能
 
 ### 1. モデルカタログと探索
-- <strong>マルチプロバイダー対応</strong>: Anthropic、OpenAI、GitHub、Googleなどのモデルを閲覧・利用可能
-- <strong>ローカルモデル統合</strong>: エッジ展開向けONNXとOllamaモデルの簡単な探索
-- **GitHubモデル**: GitHubのモデルホスティングと直接統合しアクセスを効率化
-- <strong>モデル比較</strong>: エッジデバイスの制約に最適なバランスを見つけるためのモデル比較機能
+- <strong>マルチプロバイダー対応</strong>: Microsoft Foundry Models、Anthropic、OpenAI、GoogleなどのプロバイダーのAIモデルを閲覧して利用できます
+- <strong>ローカルモデルの統合</strong>: エッジ環境へのデプロイに向けて、ONNXおよびOllamaモデルを簡単に見つけられます
+- **Microsoft Foundry Models**: FoundryプロジェクトのエンドポイントとAPIキー、またはMicrosoft Entra認証を使用して、デプロイ済みモデルに接続できます
+- <strong>モデルの比較</strong>: モデルを並べて比較し、エッジデバイスの制約に最適なバランスを見つけられます
 
 ### 2. インタラクティブプレイグラウンド
 - <strong>インタラクティブなテスト環境</strong>: モデル能力を制御された環境で即座に試験可能
@@ -190,11 +190,11 @@ Visual Studio Code MarketplaceからAIツールキット拡張機能を直接イ
 - <strong>ハードウェアアクセラレーションツール</strong>: CUDA、OpenVINO、またはプラットフォーム固有のアクセラレータ
 
 ### 初期設定
-1. <strong>拡張機能の有効化</strong>: VS Codeを開き、アクティビティバーにAIツールキットが表示されていることを確認
-2. <strong>モデルプロバイダーの設定</strong>: GitHub、OpenAI、Anthropicなどのモデルプロバイダーへのアクセスを設定
-3. <strong>ローカル環境設定</strong>: Python環境セットアップと必要パッケージのインストール
-4. <strong>ハードウェアアクセラレーション設定</strong>: GPU/NPUアクセラレーションが利用可能なら設定
-5. **MCP統合**: 必要に応じてModel Context Protocolサーバーを設定
+1. <strong>拡張機能の有効化</strong>: VS Codeを開き、AI Toolkitがアクティビティ バーに表示されることを確認する
+2. <strong>モデルプロバイダーの設定</strong>: Microsoft Foundry Models、OpenAI、Anthropic、その他のモデルプロバイダーへのアクセスを設定する
+3. <strong>ローカル環境</strong>: Python環境をセットアップし、必要なパッケージをインストールする
+4. <strong>ハードウェアアクセラレーション</strong>: GPUを設定する/利用可能な場合はNPUアクセラレーションを設定する
+5. **MCP連携**: 必要に応じてModel Context Protocolサーバーをセットアップする
 
 ### 初回セットアップチェックリスト
 - [ ] AIツールキット拡張機能がインストール・有効化されている
@@ -208,27 +208,64 @@ Visual Studio Code MarketplaceからAIツールキット拡張機能を直接イ
 
 ### クイックスタートガイド
 
-最もスムーズな体験にはGitHubホストモデルから始めることをお勧めします：
+このガイドでは、クラウドモデルの利用方法として Microsoft Foundry Models を推奨します。GitHub Models は 2026 年 7 月 30 日に提供を終了したため、プレイグラウンド、カタログ、推論 API は利用できなくなりました。代わりに、Foundry プロジェクトのエンドポイントと API キーまたは Microsoft Entra 認証を使用してください。
 
-1. <strong>インストール</strong>: お使いのデバイスにAIツールキットをセットアップするには[インストールガイド](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)に従ってください
-2. <strong>モデル探索</strong>: 拡張機能のツリー表示から **CATALOG > Models** を選び利用可能なモデルを探します
-3. **GitHubモデル**: 統合に最適なGitHubホストモデルから開始
-4. <strong>プレイグラウンドテスト</strong>: 任意のモデルカードで **Try in Playground** を選択しモデル機能を試す
+1. <strong>インストール</strong>: 次の [インストールガイド](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) に従って、デバイスに AI Toolkit をセットアップします
+2. <strong>モデルの検出</strong>: 拡張機能のツリービューから **カタログ > モデル** 利用可能なモデルを確認できます
+3. **Foundry に接続**: チャットビューで <strong>言語モデルの管理</strong>, を選択し、 <strong>モデルの追加</strong> > **Azure**, を選択して、移行ガイドの説明に従って Foundry プロジェクトのエンドポイントと API キーを入力します。
+4. <strong>プレイグラウンドでのテスト</strong>: 任意のモデルカードから <strong>プレイグラウンドで試す</strong> を選択して、モデルの機能を試してみましょう
+
+Foundry プロジェクト エンドポイントと OpenAI 互換リソース エンドポイントは異なる URL です。プロジェクト エンドポイントの形式は `https://<resource>.services.ai.azure.com/api/projects/<project>` で、Foundry プロジェクト SDK とともに使用します。一方、OpenAI SDK は次のエンドポイントに接続します `https://<resource>.openai.azure.com/openai/v1/`.
+
+たとえば、Foundry プロジェクト SDK では Microsoft Entra 認証を使用できます:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+OpenAI SDK を直接使用するアプリケーションでは、 `model` をデプロイ名に設定します。続いて、 `AZURE_INFERENCE_CREDENTIAL` を Foundry API キーに設定するか、代わりに Microsoft Entra トークン プロバイダーを使用します。
+
+**デプロイレビュー方針:** このレビューでは、2026年12月12日から少なくとも8か月の余裕期間が必要です。正確なGA版 Microsoft Foundry モデルの/バージョン/オファー/リージョンを、公式のライフサイクル情報が2027年8月12日より前に非推奨にならないことを示している場合に限りデプロイしてください。最新の [Microsoft Foundry モデルの廃止スケジュール](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) および [リージョンの提供状況](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)を確認してください。廃止日が基準日より後であっても、非推奨日がそれより後になることの根拠にはなりません。情報源から必要な余裕期間が確認できない場合は、デプロイをプレースホルダーのままにし、要件に準拠していると主張しないでください。
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+これにより、使い慣れた OpenAI SDK のワークフローが維持されます。リソースエンドポイントは Foundry リソースを識別し、環境変数はキーを指定し、 `model` がデプロイを指定します。移行の詳細については [GitHub Models から Microsoft Foundry Models への移行](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Microsoft Foundry SDK を使い始める](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)、および [OpenAI SDK への移行](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### ステップバイステップ エッジAI開発
 
 #### ステップ1: モデル探索と選択
-1. VS CodeのアクティビティバーでAIツールキットビューを開く
-2. エッジ展開に適したモデルをモデルカタログで閲覧
-3. エッジ要件に基づきプロバイダー（GitHub、ONNX、Ollama）で絞り込み
-4. **Try in Playground** を使って即座にモデル機能をテスト
+1. VS Code のアクティビティ バーで AI Toolkit ビューを開く
+2. エッジ デプロイに適したモデルをモデル カタログで探す
+3. プロバイダーで絞り込む (Microsoft Foundry Models、ONNX、Ollama) エッジの要件に基づいて
+4. 使用して <strong>プレイグラウンドで試す</strong> モデルの機能をすぐにテストできます
 
 #### ステップ2: エージェント開発
 1. **Prompt (Agent) Builder** でエッジ最適化されたAIエージェントを作成
 2. 自然言語説明からスタータープロンプトを生成
 3. モデル応答に基づいてプロンプトを繰り返し改良
 4. MCPツールを統合してエージェント機能を強化
-
 
 #### ステップ 3: テストと評価
 1. **Bulk Run** を使用して選択したモデル間で複数のプロンプトをテストする
@@ -260,8 +297,9 @@ Visual Studio Code MarketplaceからAIツールキット拡張機能を直接イ
 前提条件
 
 - Visual Studio Code
-- Visual Studio Code 用 AI Toolkit
-- GitHub の詳細なパーソナルアクセストークン（PAT）
+- Visual Studio Code 向け AI Toolkit
+- Microsoft Foundry プロジェクト エンドポイント
+- Foundry API キーまたは Microsoft Entra 認証
 - Foundry Local
 
 ## エッジAI開発のベストプラクティス
@@ -359,10 +397,15 @@ Visual Studio Code MarketplaceからAIツールキット拡張機能を直接イ
 ## リソースと次のステップ
 
 ### 公式ドキュメント
-- [AI Toolkit Developer Documentation](https://aka.ms/AIToolkit/doc)
-- [Installation and Setup Guide](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [VS Code Intelligent Apps Documentation](https://code.visualstudio.com/docs/intelligentapps)
-- [Model Context Protocol (MCP) Documentation](https://modelcontextprotocol.io/)
+- [AI Toolkit 開発者向けドキュメント](https://aka.ms/AIToolkit/doc)
+- [インストールとセットアップガイド](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [VS Code インテリジェント アプリ ドキュメント](https://code.visualstudio.com/docs/intelligentapps)
+- [GitHub Models から Microsoft Foundry Models への移行](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models のエンドポイント](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Microsoft Foundry モデルの廃止スケジュール](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Azure AI Inference SDK から OpenAI SDK への移行](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Microsoft Foundry SDK を使い始める](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [モデル コンテキスト プロトコル (MCP) ドキュメント](https://modelcontextprotocol.io/)
 
 ### コミュニティとサポート
 - [AI Toolkit GitHub Repository](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ Visual Studio Code MarketplaceからAIツールキット拡張機能を直接イ
 
 ## 結論
 
-Visual Studio Code 用 AI Toolkit は、モダンなAI開発のための包括的なプラットフォームを表し、特にエッジAIアプリケーションに価値の高いエージェント開発機能を提供します。Anthropic、OpenAI、GitHub、Google などのプロバイダーをサポートする豊富なモデルカタログと、ONNX や Ollama によるローカル実行の組み合わせにより、多様なエッジ展開シナリオに求められる柔軟性を備えています。
+AI Toolkit for Visual Studio Codeは、最新のAI開発に向けた包括的なプラットフォームであり、特にエッジAIアプリケーションで役立つ、効率化されたエージェント開発機能を提供します。Microsoft Foundry Models、Anthropic、OpenAI、Googleなどのプロバイダーに対応したモデルカタログと、ONNXおよびOllamaによるローカル実行を組み合わせることで、さまざまなエッジ展開シナリオに必要な柔軟性を実現します。
 
 このツールキットの強みは、モデルの発見や実験（Playground）から、Prompt Builder を使った高度なエージェント開発、包括的な評価機能、シームレスな MCP ツール統合に至るまで、一体化されたアプローチにあります。エッジAI開発者にとっては、エッジ展開前の迅速なプロトタイプ作成とテストが可能であり、迅速な反復とリソース制約のある環境への最適化を実現します。
 
