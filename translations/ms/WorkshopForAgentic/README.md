@@ -43,11 +43,11 @@ Bengkel ini menyokong pelbagai persekitaran perkakasan:
 ## Apa Yang Anda Perlukan
 
 ### Senarai Semak Perisian ✅
-- **Python 3.10+** (Bahasa pengaturcaraan anda)
-- **Ollama** (Jalankan model AI pada mesin anda)
-- **VS Code** (Penyunting kod anda)
-- **Sambungan Python** (Membuat VS Code lebih bijak)
-- **Git** (Untuk dapatkan kod)
+- **Python 3.11+** (Bahasa pengaturcaraan anda)
+- **Ollama** (Menjalankan model AI pada komputer anda)
+- **VS Code** (Editor kod anda)
+- **Sambungan Python** (Menjadikan VS Code lebih pintar)
+- **Git** (Untuk mendapatkan kod)
 
 ### Semakan Perkakasan 💻
 - **Bolehkah saya jalankan ini?**: 8GB RAM, 10GB ruang kosong (boleh, tapi mungkin perlahan)
@@ -58,11 +58,11 @@ Bengkel ini menyokong pelbagai persekitaran perkakasan:
 
 ### Langkah 1: Kuasa Python
 
-Pastikan anda ada Python 3.10 atau lebih baru:
+Pastikan anda menggunakan Python 3.11 atau yang lebih baharu:
 
 ```bash
 python --version
-# Harus menunjukkan Python 3.10.x atau lebih tinggi
+# Should show Python 3.11.x or higher
 ```
 
 Tiada Python? Dapatkan dari [python.org](https://python.org) — ia percuma!
@@ -107,10 +107,19 @@ Betul-betul, anda sudah sedia untuk bertindak. Mari bina magik AI!
 Pasang semua kebergantungan yang diperlukan untuk bengkel:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Ini akan memasang Microsoft Agent Framework dan semua pakej perlu. Ambil kopi — persediaan pertama mungkin ambil masa beberapa minit! ☕*
+
+Jalankan arahan ini dari root repositori. Requirements menetapkan keluaran Agent Framework yang serasi
+dan keluaran Python Ollama; DevUI dan integrasi Ollama ialah pakej pratonton.
+Salin `WorkshopForAgentic/code/.env.example` ke `WorkshopForAgentic/code/.env`
+dan tetapkan `OLLAMA_CHAT_MODEL_ID` kepada `qwen3:8b`, yang disenaraikan dalam
+[pustaka model Ollama](https://ollama.com/library/qwen3). Contoh carian
+juga memerlukan kunci API Ollama dalam `OLLAMA_API_KEY`: carian web ialah perkhidmatan terhos
+dan menghantar pertanyaan carian kepada Ollama, walaupun sembang berjalan secara setempat.
+Jangan sekali-kali commit kunci anda. Mulakan pelayan Ollama sebelum menjalankan contoh.
 
 ## Arahan Bengkel
 
@@ -144,6 +153,6 @@ Jumpa pepijat? Ada idea? Buat Isu atau PR! Kami suka suasana komuniti. ✨
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya hendaklah dianggap sebagai sumber rujukan yang sah. Bagi maklumat yang penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

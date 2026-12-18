@@ -1,26 +1,26 @@
-# Panduan Pantas Bengkel
+# Panduan Mula Pantas Bengkel
 
 ## Prasyarat
 
 ### 1. Pasang Foundry Local
 
-Ikuti panduan pemasangan rasmi:  
+Ikuti panduan pemasangan rasmi:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Pasang Kebergantungan Python
 
-Dari direktori Bengkel:
+Dari direktori Workshop:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,31 +36,31 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Menjalankan Sampel Bengkel
+## Menjalankan Contoh Workshop
 
-### Sesi 01: Chat Asas
+### Sesi 01: Sembang Asas
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Pembolehubah Persekitaran:**  
+**Pemboleh Ubah Persekitaran:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Sesi 02: RAG Pipeline
+### Sesi 02: Saluran Paip RAG
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Pembolehubah Persekitaran:**  
+**Pemboleh Ubah Persekitaran:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,7 +72,7 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Nota**: Memerlukan kebergantungan tambahan yang dipasang melalui `requirements.txt`
+**Nota**: Memerlukan kebergantungan tambahan yang dipasang menggunakan `requirements.txt`
 
 ### Sesi 03: Penanda Aras
 
@@ -81,15 +81,15 @@ cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Pembolehubah Persekitaran:**  
+**Pemboleh Ubah Persekitaran:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Output**: JSON dengan metrik latensi, throughput, dan token pertama
+**Output**: JSON dengan metrik latensi, daya pemprosesan dan token pertama
 
 ### Sesi 04: Perbandingan Model
 
@@ -98,43 +98,43 @@ cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Pembolehubah Persekitaran:**  
+**Pemboleh Ubah Persekitaran:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sesi 05: Orkestrasi Multi-Ejen
+### Sesi 05: Orkestrasi Berbilang Ejen
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Pembolehubah Persekitaran:**  
+**Pemboleh Ubah Persekitaran:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sesi 06: Router Model
+### Sesi 06: Penghala Model
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Ujian logik penghalaan** dengan pelbagai niat (kod, ringkasan, klasifikasi)
+**Menguji logik penghalaan** dengan berbilang niat (kod, ringkasan, pengelasan)
 
-### Sesi 06: Pipeline
+### Sesi 06: Saluran Paip
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Pipeline pelbagai langkah yang kompleks** dengan perancangan, pelaksanaan, dan penambahbaikan
+**Saluran paip berbilang langkah yang kompleks** dengan perancangan, pelaksanaan dan pemurnian
 
 ## Skrip
 
@@ -143,7 +143,7 @@ python -m session06.models_pipeline
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
@@ -151,38 +151,38 @@ python export_benchmark_markdown.py \
 
 **Output**: Jadual Markdown + metrik JSON
 
-### Lint Corak CLI Markdown
+### Corak CLI Lint Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Tujuan**: Mengesan corak CLI yang tidak lagi digunakan dalam dokumentasi
+**Tujuan**: Mengesan corak CLI yang tidak lagi disyorkan dalam dokumentasi
 
-## Ujian
+## Pengujian
 
-### Ujian Asap
+### Ujian Asas
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Ujian**: Fungsi asas sampel utama
+**Menguji**: Fungsi asas bagi contoh utama
 
 ## Penyelesaian Masalah
 
-### Perkhidmatan Tidak Berfungsi
+### Perkhidmatan Tidak Berjalan
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Ralat Import Modul
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Model Tidak Ditemui
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Rujukan Pembolehubah Persekitaran
+## Rujukan Pemboleh Ubah Persekitaran
 
 ### Konfigurasi Teras
-| Pembolehubah | Lalai | Penerangan |
-|--------------|-------|------------|
-| `FOUNDRY_LOCAL_ALIAS` | Berbeza | Alias model untuk digunakan |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Ganti titik akhir perkhidmatan |
-| `SHOW_USAGE` | `0` | Tunjukkan statistik penggunaan token |
-| `RETRY_ON_FAIL` | `1` | Aktifkan logik percubaan semula |
-| `RETRY_BACKOFF` | `1.0` | Kelewatan percubaan semula awal (saat) |
+| Pemboleh ubah | Lalai | Perihalan |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Berbeza-beza | Alias model yang hendak digunakan |
+| `FOUNDRY_LOCAL_ENDPOINT` | (kosong) | Sambung ke perkhidmatan serasi OpenAI yang sedia ada |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL pengikatan perkhidmatan SDK setempat (pilihan) |
+| `SHOW_USAGE` | `0` | Paparkan statistik penggunaan token |
+| `RETRY_ON_FAIL` | `1` | Dayakan logik percubaan semula |
+| `RETRY_BACKOFF` | `1.0` | Kelewatan awal percubaan semula (saat) |
 
 ### Khusus Sesi
-| Pembolehubah | Lalai | Penerangan |
-|--------------|-------|------------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model embedding |
-| `RAG_QUESTION` | Lihat sampel | Soalan ujian RAG |
-| `BENCH_MODELS` | Berbeza | Model yang dipisahkan dengan koma |
-| `BENCH_ROUNDS` | `3` | Iterasi penanda aras |
-| `BENCH_PROMPT` | Lihat sampel | Prompt penanda aras |
+| Pemboleh ubah | Lalai | Perihalan |
+|----------|---------|-------------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model pembenaman |
+| `RAG_QUESTION` | Lihat contoh | Soalan ujian RAG |
+| `BENCH_MODELS` | Berbeza-beza | Model dipisahkan koma |
+| `BENCH_ROUNDS` | `3` | Ulangan penanda aras |
+| `BENCH_PROMPT` | Lihat contoh | Prompt penanda aras |
 | `BENCH_STREAM` | `0` | Ukur latensi token pertama |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Model ejen utama |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Model ejen utama |
 | `AGENT_MODEL_EDITOR` | Utama | Model ejen editor |
-| `SLM_ALIAS` | `phi-4-mini` | Model bahasa kecil |
+| `SLM_ALIAS` | `qwen3-0.6b` | Model bahasa kecil |
 | `LLM_ALIAS` | `qwen2.5-7b` | Model bahasa besar |
-| `COMPARE_PROMPT` | Lihat sampel | Prompt perbandingan |
+| `COMPARE_PROMPT` | Lihat contoh | Prompt perbandingan |
 
 ## Model yang Disyorkan
 
-### Pembangunan & Ujian
-- **phi-4-mini** - Kualiti dan kelajuan seimbang
-- **qwen2.5-0.5b** - Sangat pantas untuk klasifikasi
-- **gemma-2-2b** - Kualiti baik, kelajuan sederhana
+### Pembangunan & Pengujian
+- **qwen3-0.6b** - Titik permulaan kecil yang mampu dijalankan pada CPU
+- **phi-4-mini** - Keseimbangan kualiti dan kelajuan
+- **qwen2.5-0.5b** - Sangat pantas untuk pengelasan
+- **qwen3-1.7b** - Pilihan Qwen 3 yang lebih besar
 
 ### Senario Pengeluaran
 - **phi-4-mini** - Tujuan umum
-- **deepseek-coder-1.3b** - Penjanaan kod
+- **qwen2.5-coder-0.5b** - Penjanaan kod
 - **qwen2.5-7b** - Respons berkualiti tinggi
 
 ## Dokumentasi SDK
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Mendapatkan Bantuan
+## Dapatkan Bantuan
 
-1. Semak status perkhidmatan: `foundry service status`  
-2. Lihat log: Semak log perkhidmatan Foundry Local  
-3. Semak dokumen SDK: https://github.com/microsoft/Foundry-Local  
-4. Semak kod sampel: Semua sampel mempunyai docstring terperinci  
+1. Semak status perkhidmatan: `foundry server status`
+2. Lihat log: Semak log perkhidmatan Foundry Local
+3. Semak dokumentasi SDK: https://github.com/microsoft/Foundry-Local
+4. Semak kod contoh: Semua contoh mempunyai docstring terperinci
 
 ## Langkah Seterusnya
 
-1. Lengkapkan semua sesi bengkel mengikut urutan  
-2. Bereksperimen dengan model yang berbeza  
-3. Ubah suai sampel untuk kes penggunaan anda  
+1. Lengkapkan semua sesi bengkel mengikut turutan
+2. Cuba model yang berbeza
+3. Ubah suai contoh mengikut kes penggunaan anda
 
 ---
 
-**Tarikh Dikemas Kini**: 2025-01-08  
-**Versi Bengkel**: Terkini  
-**SDK**: Foundry Local Python SDK
+**Kemas Kini Terakhir**: 2025-01-08  
+**Versi Workshop**: Terkini  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,15 +1,15 @@
 # Foundry Local sebagai Contoh API
 
-Contoh ini menunjukkan cara menggunakan Microsoft Foundry Local sebagai perkhidmatan REST API tanpa bergantung pada OpenAI SDK. Ia memaparkan corak integrasi HTTP langsung untuk kawalan dan penyesuaian maksimum.
+Contoh ini menggunakan SDK Python Foundry Local v2 untuk memuatkan model katalog dan memulakan perkhidmatan HTTP pilihan, kemudian menunjukkan corak integrasi HTTP secara langsung.
 
 ## Gambaran Keseluruhan
 
-Berdasarkan corak rasmi Microsoft Foundry Local, contoh ini menyediakan:
-- Integrasi REST API langsung dengan FoundryLocalManager
+Berdasarkan corak rasmi Foundry Local daripada Microsoft, contoh ini menyediakan:
+- Integrasi API REST secara langsung dengan FoundryLocalManager
 - Pelaksanaan klien HTTP tersuai
 - Pengurusan model dan pemantauan kesihatan
 - Pengendalian respons penstriman dan bukan penstriman
-- Pengendalian ralat dan logik ulang cuba yang sedia untuk produksi
+- Pengendalian ralat dan logik percubaan semula sedia untuk pengeluaran
 
 ## Prasyarat
 
@@ -21,8 +21,9 @@ Berdasarkan corak rasmi Microsoft Foundry Local, contoh ini menyediakan:
 
 2. **Kebergantungan Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Gunakan Python 3.11–3.13 bersama keperluan Module08 yang dikongsi.
 
 ## Seni Bina
 
@@ -38,52 +39,51 @@ Berdasarkan corak rasmi Microsoft Foundry Local, contoh ini menyediakan:
 
 ## Ciri Utama
 
-### 1. **Integrasi HTTP Langsung**
-- Panggilan REST API tulen tanpa kebergantungan SDK
-- Pengesahan dan header tersuai
-- Kawalan penuh terhadap pengendalian permintaan/respons
+### 1. **Integrasi HTTP Secara Langsung**
+- Panggilan API REST tulen tanpa kebergantungan SDK
+- Pengesahan dan pengepala tersuai
+- Kawalan penuh terhadap/pengendalian respons
 
 ### 2. **Pengurusan Model**
 - Pemuatan dan pemunggahan model secara dinamik
-- Pemantauan kesihatan dan pemeriksaan status
+- Pemantauan kesihatan dan semakan status
 - Pengumpulan metrik prestasi
 
-### 3. **Corak Produksi**
-- Mekanisme ulang cuba dengan backoff eksponen
-- Circuit breaker untuk toleransi kesalahan
-- Log dan pemantauan yang komprehensif
+### 3. **Corak Pengeluaran**
+- Mekanisme percubaan semula dengan tempoh menunggu eksponen
+- Pemutus litar untuk toleransi terhadap kerosakan
+- Pengelogan dan pemantauan menyeluruh
 
-### 4. **Pengendalian Respons Fleksibel**
+### 4. **Pengendalian Respons yang Fleksibel**
 - Respons penstriman untuk aplikasi masa nyata
-- Pemprosesan batch untuk senario throughput tinggi
-- Penguraian dan pengesahan respons tersuai
+- Pemprosesan kelompok untuk senario daya pemprosesan tinggi
+- Penghuraian dan pengesahan respons tersuai
 
 ## Contoh Penggunaan
 
 ### Integrasi API Asas
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### Integrasi Penstriman
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Pemantauan Kesihatan
@@ -115,15 +115,15 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Integrasi Microsoft Foundry Local
 
-Contoh ini mengikuti corak rasmi Microsoft:
+Contoh ini mengikut corak SDK Python Foundry Local v2.5.0:
 
-1. **Integrasi SDK**: Menggunakan `FoundryLocalManager` untuk pengurusan perkhidmatan
-2. **Endpoint REST**: Panggilan langsung ke `/v1/chat/completions` dan endpoint lain
-3. **Pengesahan**: Pengendalian kunci API yang betul untuk perkhidmatan tempatan
-4. **Pengurusan Model**: Penyenaraian katalog, muat turun, dan corak pemuatan
-5. **Pengendalian Ralat**: Kod ralat dan respons yang disyorkan oleh Microsoft
+1. **Integrasi SDK**: Memulakan `Configuration` dan menggunakan `FoundryLocalManager` singleton
+2. **Titik Akhir REST**: Panggilan terus kepada `/v1/chat/completions` dan titik akhir lain
+3. **Pengesahan**: Menggunakan nilai kunci API perkhidmatan setempat `none`
+4. **Pengurusan Model**: Carian katalog, muat turun, pemuatan dan pemunggahan melalui pemegang model
+5. **Pengendalian Ralat**: Kod dan respons ralat yang disyorkan Microsoft
 
-## Memulakan
+## Langkah Bermula
 
 1. **Pasang Kebergantungan**
    ```bash
@@ -140,75 +140,71 @@ Contoh ini mengikuti corak rasmi Microsoft:
    python examples/streaming.py
    ```
 
-4. **Persediaan Produksi**
+4. **Persediaan Pengeluaran**
    ```bash
    python examples/production.py
    ```
 
 ## Konfigurasi
 
-Pembolehubah persekitaran untuk penyesuaian:
-- `FOUNDRY_MODEL`: Model lalai untuk digunakan (lalai: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Tempoh tamat permintaan dalam saat (lalai: 30)
-- `FOUNDRY_RETRIES`: Bilangan percubaan ulang (lalai: 3)
-- `FOUNDRY_LOG_LEVEL`: Tahap log (lalai: "INFO")
+Pemboleh ubah persekitaran untuk penyesuaian:
+- `FOUNDRY_MODEL`: Model lalai untuk digunakan (lalai: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Had masa permintaan dalam saat (lalai: 30)
+- `FOUNDRY_RETRIES`: Bilangan percubaan semula (lalai: 3)
+- `FOUNDRY_LOG_LEVEL`: Tahap pengelogan (lalai: "INFO")
 
 ## Amalan Terbaik
 
 1. **Pengurusan Sambungan**: Gunakan semula sambungan HTTP untuk prestasi yang lebih baik
-2. **Pengendalian Ralat**: Laksanakan logik ulang cuba yang betul dengan backoff eksponen
-3. **Pemantauan Sumber**: Jejaki penggunaan memori model dan prestasi
-4. **Keselamatan**: Gunakan pengesahan yang betul walaupun untuk perkhidmatan tempatan
-5. **Ujian**: Sertakan ujian unit dan integrasi
+2. **Pengendalian Ralat**: Laksanakan logik percubaan semula yang betul dengan tempoh menunggu eksponen
+3. **Pemantauan Sumber**: Jejak penggunaan memori dan prestasi model
+4. **Keselamatan**: Gunakan pengesahan yang betul walaupun untuk perkhidmatan setempat
+5. **Pengujian**: Sertakan ujian unit dan integrasi
 
 ## Penyelesaian Masalah
 
-### Isu Biasa
+### Isu Lazim
 
-**Perkhidmatan Tidak Berjalan**
+**Perkhidmatan Tidak Memberi Respons**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Isu Pemuatan Model**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
-**Kesalahan Sambungan**
-- Sahkan Foundry Local berjalan pada port yang betul
-- Periksa tetapan firewall
-- Pastikan header pengesahan yang betul
+**Ralat Sambungan**
+- Pastikan alias model yang dipilih wujud dalam katalog SDK
+- Semak tetapan tembok api
+- Pastikan pengepala pengesahan ditetapkan dengan betul
 
 ## Pengoptimuman Prestasi
 
-1. **Pengumpulan Sambungan**: Gunakan objek sesi untuk permintaan berganda
-2. **Operasi Asinkron**: Manfaatkan asyncio untuk permintaan serentak
-3. **Caching**: Cache respons model di mana sesuai
-4. **Pemantauan**: Jejaki masa respons dan sesuaikan tempoh tamat
+1. **Pengumpulan Sambungan**: Gunakan objek sesi untuk berbilang permintaan
+2. **Operasi Tak Segerak**: Manfaatkan asyncio untuk permintaan serentak
+3. **Penyinggahan**: Singgah respons model apabila sesuai
+4. **Pemantauan**: Jejak masa respons dan laraskan had masa
 
 ## Hasil Pembelajaran
 
 Selepas melengkapkan contoh ini, anda akan memahami:
-- Integrasi REST API langsung dengan Foundry Local
+- Integrasi API REST secara langsung dengan Foundry Local
 - Corak pelaksanaan klien HTTP tersuai
-- Pengendalian ralat dan pemantauan yang sedia untuk produksi
+- Pengendalian ralat dan pemantauan sedia untuk pengeluaran
 - Seni bina perkhidmatan Microsoft Foundry Local
-- Teknik pengoptimuman prestasi untuk perkhidmatan AI tempatan
+- Teknik pengoptimuman prestasi untuk perkhidmatan AI setempat
 
 ## Langkah Seterusnya
 
-- Terokai Contoh 08: Aplikasi Chat Windows 11
-- Cuba Contoh 09: Orkestrasi Multi-Agent
-- Pelajari Contoh 10: Foundry Local sebagai Integrasi Alat
+- Terokai Contoh 08: Aplikasi Sembang Windows 11
+- Cuba Contoh 09: Orkestrasi Berbilang Ejen
+- Pelajari Contoh 10: Integrasi Foundry Local sebagai Alat
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

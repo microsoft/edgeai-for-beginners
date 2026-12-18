@@ -1,454 +1,222 @@
-# Windows 11 Chat Sample - Foundry Local
+# Contoh Sembang Windows 11 - Foundry Local
 
-Aplikasi sembang moden untuk Windows 11 yang mengintegrasikan Microsoft Foundry Local dengan antara muka asli yang menarik. Dibangunkan menggunakan Electron dan mengikuti corak rasmi Microsoft Foundry Local.
+Sampel Electron ini menyediakan antara muka sembang desktop ringkas untuk model yang berjalan
+pada komputer anda. Electron menggabungkan antara muka web dengan aplikasi desktop.
+Mulakan di sini untuk meneroka pemuatan model, permintaan sembang dan jambatan terhad
+antara antara muka dengan proses aplikasi utama.
 
-## Gambaran Keseluruhan
-
-Contoh ini menunjukkan cara untuk mencipta aplikasi sembang yang sedia untuk pengeluaran, yang memanfaatkan model AI tempatan melalui Foundry Local, memberikan pengguna perbualan AI yang fokus pada privasi tanpa kebergantungan kepada awan.
-
-## Ciri-ciri
-
-### 🎨 **Reka Bentuk Asli Windows 11**
-- Integrasi Sistem Reka Bentuk Fluent
-- Kesan bahan Mica dan ketelusan
-- Sokongan tema asli Windows 11
-- Susun atur responsif untuk semua saiz skrin
-- Penukaran automatik mod Gelap/Terang
-
-### 🤖 **Integrasi Model AI**
-- Integrasi perkhidmatan Foundry Local
-- Sokongan pelbagai model dengan pertukaran pantas
-- Respons penstriman masa nyata
-- Penukaran model tempatan dan awan
-- Pemantauan kesihatan model dan status
-
-### 💬 **Pengalaman Sembang**
-- Penunjuk menaip masa nyata
-- Sejarah mesej yang berterusan
-- Eksport perbualan sembang
-- Arahan sistem tersuai
-- Cabang dan pengurusan perbualan
-
-### ⚡ **Ciri-ciri Prestasi**
-- Pemuatan malas dan pengvirtualan
-- Rendering dioptimumkan untuk perbualan panjang
-- Pra-pemuatan model latar belakang
-- Pengurusan memori yang cekap
-- Animasi dan peralihan yang lancar
-
-## Seni Bina
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
+Sampel ini menggunakan Foundry Local JavaScript SDK **2.5.0**. Ia memulakan
+perkhidmatan HTTP setempat pilihan SDK dan menghantar permintaan serasi OpenAI menggunakan **model yang telah diselesaikan
+ID**, bukan alias katalog. Ia tidak menggunakan model awan atau memerlukan kunci awan.
 
 ## Prasyarat
 
-### Keperluan Sistem
-- **OS**: Windows 11 (22H2 atau lebih baru disyorkan)
-- **RAM**: Minimum 8GB, 16GB+ disyorkan untuk model yang lebih besar
-- **Storan**: Ruang kosong 10GB+ untuk model
-- **GPU**: Pilihan tetapi disyorkan untuk inferens yang lebih pantas
+Gunakan Windows 11 pada perkakasan x64 atau ARM64, dengan sekurang-kurangnya 8 GB RAM dan 10 GB ruang
+storan kosong. Model yang lebih besar memerlukan lebih banyak memori. Akses Internet diperlukan untuk memasang
+kebergantungan dan memuat turun model; balasan dijana secara setempat.
 
-### Kebergantungan Perisian
-- **Node.js**: v18.0.0 atau lebih baru
-- **Foundry Local**: Versi terkini dari Microsoft
-- **Git**: Untuk klon dan pembangunan
+Pasang [Node.js 26 LTS](https://nodejs.org/en/download) dengan npm **11.21.3 atau lebih baharu**,
+dan Git. Node.js 26.15.0 dan npm 11.21.3 digunakan untuk semakan di bawah. Pakej ini
+menyokong Node.js 22.12 atau lebih baharu, tetapi gunakan keluaran LTS yang disokong dan bukan keluaran yang
+telah tamat tempoh sokongannya. Electron ialah kebergantungan projek, jadi anda tidak perlu memasang
+Electron secara global.
 
-## Pemasangan
+Untuk semakan katalog baris perintah pilihan, pasang Foundry Local **2.5.0**
+mengikut arahan di [Foundry Local](https://foundrylocal.ai).
+Aplikasi ini menggunakan pengurus SDK sendiri; memulakan pelayan CLI yang berasingan tidak
+mengkonfigurasi titik akhir aplikasi.
 
-### 1. Pasang Foundry Local
+## Sediakan dan jalankan
+
+Buka PowerShell dalam repositori yang telah diklon, kemudian beralih ke direktori sampel.
+Jalankan perintah seterusnya dalam direktori ini supaya perintah menggunakan manifes sampel.
+
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Klon dan Sediakan
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Konfigurasi Persekitaran
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Jalankan Aplikasi
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Struktur Projek
+`npm ci` memasang versi kebergantungan yang tepat dalam `package-lock.json`.
+Manifes itu turut merekodkan kelulusan skrip pemasangan asli Foundry Local yang telah disemak
+untuk keluaran npm terkini. Sampel ini membina pemasang NSIS dan
+fail boleh laku mudah alih, jadi ia tidak memerlukan pakej pemasang Squirrel daripada electron-builder.
+Fail `.npmrc` sampel ini menetapkan `legacy-peer-deps=true`, yang menghalang npm daripada memasang
+pakej rakan sebaya yang tidak digunakan itu secara automatik. Jalankan perintah npm dari direktori ini
+supaya npm menggunakan tetapan tersebut.
 
-```
+Pelancaran pertama memuat turun dan memuatkan `qwen3-0.6b` sebelum membuka tetingkap.
+Proses ini mungkin mengambil masa beberapa minit. Ketersediaan katalog bergantung pada perkakasan anda
+dan boleh berubah; model setempat yang disenaraikan bukan jaminan tentang sebarang dasar kitar hayat atau
+penyahgunaan awan.
+
+Pilih **Model setempat** dan **Muatkan model** untuk menukar model. Masukkan soalan dan
+pilih **Hantar mesej**. Balasan dipaparkan apabila penjanaan selesai (antara muka ini
+tidak menstrim token). **Perbualan baharu** mengosongkan konteks sembang semasa.
+Menukar model juga memulakan perbualan baharu.
+
+### Versi kebergantungan
+
+Fail kunci merekodkan versi yang diuji di bawah (disemak pada 13 Disember 2026).
+Electron dan OpenAI menggunakan julat caret dalam manifes, membolehkan kemas kini dalam
+versi major yang sama apabila anda mengemas kini fail kunci dengan sengaja. `npm ci`
+terus menggunakan versi yang diuji.
+
+| Pakej | Versi diuji | Keluaran GA terkini yang disemak |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+Keluaran GA terkini Electron 45.7.0 dan OpenAI 7.74.0 belum lagi
+disahkan dengan sampel ini. Pakej pratonton tidak diperlukan. Aplikasi ini menggunakan
+modul terbina dalam Node.js `crypto.randomUUID()` dan bukannya kebergantungan UUID yang berasingan.
+
+## Cara sampel ini berfungsi
+
+Perender ialah halaman web yang dipaparkan dalam Electron. Ia tidak boleh mengakses Node.js atau
+model secara langsung. Skrip preload mendedahkan set kecil kaedah
+komunikasi antara proses (IPC) supaya halaman boleh meminta pemuatan model dan sembang.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Penjelasan Ciri Utama
+SDK menyelesaikan alias katalog, memuat turun dan memuatkan model yang dipilih, serta
+memulakan perkhidmatan web terbenamnya. Proses utama menyerahkan `model.id` kepada klien OpenAI.
+Handle model kekal dalam proses utama; hanya maklumat model yang boleh disiri
+merentasi jambatan IPC.
 
-### Integrasi Windows 11
+OpenAI SDK masih menyokong `chat.completions.create()`, yang sepadan dengan
+titik akhir `/v1/chat/completions` Foundry Local. Mengemas kini klien tidak memerlukan
+sampel ini beralih kepada API awan. `electron-store` kini mendedahkan eksport lalai modul ES
+yang diakses sebagai `.default` daripada proses utama CommonJS.
 
-**Sistem Reka Bentuk Fluent**
-- Bahan latar belakang Mica
-- Kesan ketelusan Acrylic
-- Sudut bulat dan jarak moden
-- Palet warna asli Windows 11
-- Token warna semantik untuk kebolehaksesan
+## Pembangunan dan pembungkusan
 
-**Ciri Asli Windows**
-- Integrasi senarai lompat untuk sembang terkini
-- Pemberitahuan Windows untuk mesej baru
-- Kemajuan bar tugas untuk operasi model
-- Integrasi dulang sistem dengan tindakan pantas
-- Sokongan pengesahan Windows Hello
+Gunakan mod pembangunan untuk membuka alat pembangun Electron. Ujian unit menggunakan pelari ujian
+terbina dalam Node.js dan tidak memerlukan rangka kerja ujian yang berasingan.
 
-### Pengurusan Model AI
-
-**Model Tempatan**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Sokongan Hibrid Awan/Tempatan**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Ciri Antara Muka Sembang
-
-**Penstriman Masa Nyata**
-- Paparan respons token demi token
-- Animasi menaip yang lancar
-- Permintaan boleh dibatalkan
-- Penunjuk menaip dan status
-
-**Pengurusan Perbualan**
-- Sejarah sembang yang berterusan
-- Eksport/Import perbualan
-- Carian dan penapisan mesej
-- Cabang perbualan
-- Arahan sistem tersuai untuk setiap perbualan
-
-**Kebolehaksesan**
-- Navigasi penuh papan kekunci
-- Keserasian pembaca skrin
-- Sokongan mod kontras tinggi
-- Saiz fon yang boleh disesuaikan
-- Integrasi input suara
-
-## Contoh Penggunaan
-
-### Integrasi Sembang Asas
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Pengurusan Model
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Tetapan dan Penyesuaian
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Pilihan Konfigurasi
-
-### Tetapan Aplikasi
-- **Tema**: Mod Auto, Terang, Gelap
-- **Model**: Pemilihan model lalai
-- **Prestasi**: Tetapan inferens
-- **Privasi**: Polisi pengekalan data
-- **Pemberitahuan**: Amaran mesej
-- **Pintasan**: Pintasan papan kekunci
-
-### Tetapan Sembang
-- **Penstriman**: Aktifkan/nyahaktifkan respons masa nyata
-- **Panjang Konteks**: Memori perbualan
-- **Suhu**: Kreativiti respons
-- **Token Maksimum**: Had panjang respons
-- **Arahan Sistem**: Tingkah laku pembantu lalai
-
-### Tetapan Model
-- **Muat Turun Automatik**: Kemas kini model automatik
-- **Saiz Cache**: Had storan model tempatan
-- **Mod Prestasi**: Keutamaan CPU vs GPU
-- **Pemeriksaan Kesihatan**: Selang pemantauan
-
-## Pembangunan
-
-### Membina dari Sumber
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Ujian asap membuka aplikasi sebenar dengan profil tetapan sementara,
+memuatkan SDK asli, menyemak katalog dan jambatan preload, kemudian keluar. Ujian ini
+tidak memuat turun model atau menjana balasan, dan tidak mengubah sembang yang disimpan
+oleh anda. Ujian unit juga menghantar permintaan OpenAI SDK sebenar ke pelayan ujian setempat; semakan itu
+bukan ujian inferens model. Tiada perintah lint JavaScript yang
+dikonfigurasikan.
 
-# Create installer
+Bina pada Windows untuk sasaran Windows, menggunakan seni bina yang sama dengan
+mesin tempat anda memasang kebergantungan (x64 pada x64, ARM64 pada ARM64). Langkah
+pemasangan SDK menyediakan pustaka asli untuk mesin itu; jangan gunakan semula direktorinya
+`node_modules` untuk seni bina lain. Ikon Electron lalai digunakan;
+tiada ikon tersuai atau aset pemasang diperlukan. Arkib aplikasi Electron
+(ASAR) dinyahdayakan untuk sampel ini supaya laluan pustaka asli SDK merujuk kepada
+fail sebenar pada cakera.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Penyahpepijatan
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Output pemasang tidak ditandatangani dan sampel pendidikan ini tidak mempunyai perkhidmatan
+penerbitan kemas kini atau kebergantungan pengemas kini automatik. Ini bukan aplikasi
+yang sedia untuk pengeluaran.
 
-# View developer tools
-# Press F12 in the application
-```
+Pada Windows 11 x64, pemasangan bersih, semua 10 ujian API/unit, ujian asap Electron,
+titik akhir HTTP asli, `/v1/models` binaan tidak dibungkus, serta pembungkusan NSIS
+dan mudah alih berjaya. Selepas kemas kini kebergantungan alat binaan yang diterangkan
+di bawah, pemasangan bersih, ujian API/unit, ujian asap, binaan tidak dibungkus,
+serta pembungkusan NSIS dan mudah alih sekali lagi berjaya. Binaan tidak dibungkus
+mengandungi fail yang sama seperti sebelum kemas kini. Muat turun model dan inferens
+sembang, pemasangan fail boleh laku yang dijana dan operasi ARM64 belum
+disahkan.
 
-### Pengujian
-```bash
-# Run unit tests
-npm test
+### Penggantian kebergantungan alat binaan
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, keluaran stabil terkini, bergantung pada versi
+`tar`, `glob` dan `minimatch` yang mempunyai nasihat keselamatan diketahui. Pakej ini hanya
+digunakan oleh alat binaan, bukan oleh aplikasi yang sedang berjalan. Medan `overrides` ini
+dalam `package.json` mengemas kini builder kepada versi lebih baharu yang sudah digunakan oleh
+versi major seterusnya electron-builder:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Penggantian | Kesan |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Menggantikan `glob` 7 dengan `glob` 14.0.6 atau lebih baharu |
+| `@electron/universal` `^3.0.6` | Menggunakan ASAR 4; hanya diperlukan untuk binaan universal macOS |
+| `minimatch` `^11.0.8` bagi `app-builder-lib` | Menggantikan `minimatch` 10 |
+| `tar` `^8.0.2` builder untuk `app-builder-lib` | Builder mengekstrak alat binaan yang dimuat turun menggunakan `tar` |
 
-## Pengoptimuman Prestasi
+Entri `node-gyp` ini mengekalkan `node-gyp` pada `tar` 7. node-gyp 12.4.0, yang digunakan oleh
+`@electron/rebuild` 4.2.1, tidak dapat memuat turun pengepala Node.js dengan `tar` 8.
+node-gyp 13.2.0 menambah sokongan `tar` 8. Apabila versi itu tersedia, tambah penggantian
+`node-gyp` `^13.2.0` , buang entri `tar` 7 dan naikkan julat
+`engines.node` agar sepadan dengan node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Sampel ini menggunakan pustaka asli prabina, jadi pembungkusan tidak menjalankan node-gyp.
 
-### Pengurusan Memori
-- Pengvirtualan mesej yang cekap
-- Pengumpulan sampah automatik
-- Pemantauan memori model
-- Pembersihan sumber semasa keluar
+Jalankan `npm audit` untuk menyemak nasihat kebergantungan. Pada 13 Disember 2026, audit penuh
+melaporkan **1 penemuan berisiko tinggi:** 1 penemuan berisiko tinggi: `tar` 7.5.24, yang hanya digunakan oleh `node-gyp`
+melalui `@electron/rebuild`. `npm audit --omit=dev` melaporkan **sifar**. Jangan
+jalankan `npm audit fix --force` secara membuta tuli: tindakan itu boleh mengubah rantaian alat yang telah diuji.
 
-### Pengoptimuman Rendering
-- Penatalan maya untuk perbualan panjang
-- Pemuatan malas sejarah mesej
-- Kemas kini React/DOM yang dioptimumkan
-- Animasi dipercepat GPU
+## Penyelesaian masalah dan penyimpanan data
 
-### Pengoptimuman Rangkaian
-- Pengumpulan sambungan
-- Pengelompokan permintaan
-- Logik percubaan semula automatik
-- Sokongan mod luar talian
+Jika permulaan gagal, aplikasi memaparkan dialog ralat. Semak mesej,
+ruang cakera yang tersedia, akses rangkaian untuk muat turun awal dan katalog model
+yang tersedia. Anda boleh memeriksa alias yang tersedia dengan `foundry model list` jika
+CLI pilihan dipasang. Jika alias lalai tidak tersedia, kemas kini nilai lalai dalam
+`model` sebelum pelancaran pertama. `electron.js` Tetapan dan sejarah perbualan disimpan oleh
 
-## Pertimbangan Keselamatan
+pakej `electron-store` dalam direktori data aplikasi bagi setiap pengguna Electron. Storan ini
+tidak disulitkan **tidak disulitkan**. Menutup
+aplikasi akan menyahmuat model semasa dan melupuskan pengurus SDKnya.
+Jangan masukkan maklumat sensitif ke dalam sampel pendidikan ini.
 
-### Privasi Data
-- Seni bina tempatan terlebih dahulu
-- Tiada penghantaran data awan (mod tempatan)
-- Penyimpanan perbualan yang disulitkan
-- Pengurusan kelayakan yang selamat
+Jika anda telah melancarkan versi terdahulu, menukar nilai lalai sumber tidak akan
+menggantikan pilihan model yang disimpan. Apabila aplikasi ditutup, buat sandaran dan buang
+fail `config.json` daripada folder `Foundry Local Chat` atau
+`foundry-local-chat-windows11` dalam `%APPDATA%` untuk menetapkan semula tetapan
+dan sejarah. Nama folder yang tepat bergantung pada cara Electron dilancarkan.
 
-### Keselamatan Aplikasi
-- Proses renderer yang diasingkan
-- Polisi Keselamatan Kandungan (CSP)
-- Tiada pelaksanaan kod jauh
-- Komunikasi IPC yang selamat
+Penukaran awan, eksport perbualan, kesan Mica, kemas kini automatik dan
+ujian hujung ke hujung tidak dilaksanakan atau dikonfigurasikan dalam sampel ini. Dasar
+Keselamatan Kandungan menyekat sambungan rangkaian perender; permintaan model
+dibuat hanya oleh proses utama.
 
-## Penyelesaian Masalah
+## Teruskan pembelajaran
 
-### Isu Biasa
-
-**Foundry Local Tidak Bermula**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Kegagalan Memuatkan Model**
-- Sahkan ruang cakera yang mencukupi
-- Periksa sambungan internet untuk muat turun
-- Pastikan pemacu GPU dikemas kini
-- Cuba varian model yang berbeza
-
-**Isu Prestasi**
-- Pantau sumber sistem
-- Laraskan tetapan model
-- Aktifkan pecutan perkakasan
-- Tutup aplikasi lain yang menggunakan sumber intensif
-
-### Mod Debug
-Aktifkan log debug dengan menetapkan pembolehubah persekitaran:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Menyumbang
-
-### Persediaan Pembangunan
-1. Fork repositori
-2. Cipta cabang ciri
-3. Pasang kebergantungan: `npm install`
-4. Lakukan perubahan dan uji
-5. Hantar permintaan tarik
-
-### Gaya Kod
-- Konfigurasi ESLint disediakan
-- Prettier untuk pemformatan kod
-- TypeScript untuk keselamatan jenis
-- Komen JSDoc untuk dokumentasi
-
-## Hasil Pembelajaran
-
-Selepas melengkapkan contoh ini, anda akan memahami:
-
-1. **Pembangunan Asli Windows 11**
-   - Pelaksanaan Sistem Reka Bentuk Fluent
-   - Integrasi asli Windows
-   - Amalan terbaik keselamatan Electron
-
-2. **Integrasi Model AI**
-   - Seni bina perkhidmatan Foundry Local
-   - Pengurusan kitaran hayat model
-   - Pemantauan dan pengoptimuman prestasi
-
-3. **Sistem Sembang Masa Nyata**
-   - Pengendalian respons penstriman
-   - Pengurusan keadaan perbualan
-   - Corak pengalaman pengguna
-
-4. **Pembangunan Aplikasi Pengeluaran**
-   - Pengendalian ralat dan pemulihan
-   - Pengoptimuman prestasi
-   - Pertimbangan keselamatan
-   - Strategi pengujian
-
-## Langkah Seterusnya
-
-- **Contoh 09**: Sistem Orkestrasi Multi-Ejen
-- **Contoh 10**: Foundry Local sebagai Integrasi Alat
-- **Topik Lanjutan**: Penalaan model tersuai
-- **Penghantaran**: Corak penghantaran perusahaan
-
-## Lesen
-
-Contoh ini mengikuti lesen yang sama seperti projek Microsoft Foundry Local.
+Terokai [sampel 09](../09/README.md) untuk orkestrasi berbilang ejen, atau
+[sampel 10](../10/README.md) untuk penyepaduan alat. Untuk API SDK, lihat dokumentasi
+[Foundry Local JavaScript SDK v2](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

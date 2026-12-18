@@ -1,37 +1,37 @@
-# Buku Panduan Pemecahan Masalah - Workshop Notebooks
+# Notebook Workshop - Panduan Pemecahan Masalah
 
 ## Daftar Isi
 
-- [Masalah Umum dan Solusi](../../../../Workshop/notebooks)
-- [Masalah Khusus Sesi 04](../../../../Workshop/notebooks)
-- [Masalah Khusus Sesi 05](../../../../Workshop/notebooks)
-- [Masalah Khusus Sesi 06](../../../../Workshop/notebooks)
-- [Masalah Khusus Perangkat Keras](../../../../Workshop/notebooks)
-- [Perintah Diagnostik](../../../../Workshop/notebooks)
-- [Mendapatkan Bantuan](../../../../Workshop/notebooks)
+- [Masalah Umum dan Solusinya](#common-issues-and-solutions)
+- [Masalah Khusus Sesi 04](#session-04-specific-issues)
+- [Masalah Khusus Sesi 05](#session-05-specific-issues)
+- [Masalah Khusus Sesi 06](#session-06-specific-issues)
+- [Masalah Khusus Perangkat Keras](#hardware-specific-issues)
+- [Perintah Diagnostik](#diagnostic-commands)
+- [Mendapatkan Bantuan](#getting-help)
 
 ---
 
-## Masalah Umum dan Solusi
+## Masalah Umum dan Solusinya
 
-### 🔴 CUDA Out of Memory
+### 🔴 Kehabisan Memori CUDA
 
 **Pesan Kesalahan:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Penyebab Utama:** GPU tidak memiliki cukup VRAM untuk memuat model.
+**Akar Penyebab:** GPU tidak memiliki VRAM yang cukup untuk memuat model.
 
 **Solusi:**
 
-#### Opsi 1: Gunakan Varian CPU (Direkomendasikan)
+#### Opsi 1: Gunakan Varian CPU (Disarankan)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -43,25 +43,25 @@ CATALOG = {
 }
 ```
 
-#### Opsi 3: Bersihkan Memori GPU
+#### Opsi 3: Kosongkan Memori GPU
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Opsi 4: Tingkatkan Memori GPU (jika memungkinkan)
+#### Opsi 4: Tambah Memori GPU (jika memungkinkan)
 - Tutup tab browser, editor video, atau aplikasi GPU lainnya
 - Kurangi efek visual Windows
-- Gunakan GPU khusus jika Anda memiliki GPU terintegrasi + khusus
+- Gunakan GPU khusus jika Anda memiliki GPU terintegrasi dan khusus
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Kesalahan Koneksi
 
 **Pesan Kesalahan:**
 ```
@@ -69,39 +69,39 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Penyebab Utama:** Layanan Foundry Local tidak berjalan atau tidak dapat diakses.
+**Akar Penyebab:** Layanan Foundry Local tidak berjalan atau tidak dapat diakses.
 
 **Solusi:**
 
 #### Langkah 1: Periksa Status Layanan
 ```bash
-foundry service status
+foundry server status
 ```
 
 #### Langkah 2: Mulai Layanan jika Berhenti
 ```bash
-foundry service start
+foundry server start
 ```
 
 #### Langkah 3: Verifikasi Endpoint
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
 #### Langkah 4: Muat Model yang Diperlukan
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Langkah 5: Restart Kernel Notebook
-Setelah memulai layanan dan memuat model, restart kernel notebook dan jalankan ulang semua sel.
+#### Langkah 5: Mulai Ulang Kernel Notebook
+Setelah memulai layanan dan memuat model, mulai ulang kernel notebook dan jalankan kembali semua sel.
 
 ---
 
@@ -109,32 +109,32 @@ Setelah memulai layanan dan memuat model, restart kernel notebook dan jalankan u
 
 **Pesan Kesalahan:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Penyebab Utama:** Model belum diunduh atau dimuat di Foundry Local.
+**Akar Penyebab:** Model belum diunduh atau dimuat di Foundry Local.
 
 **Solusi:**
 
 #### Opsi 1: Unduh dan Muat Model
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 #### Opsi 2: Gunakan Mode Pemilihan Otomatis
-Perbarui CATALOG Anda untuk menggunakan nama model dasar (tanpa akhiran `-cpu`):
+Perbarui CATALOG agar menggunakan nama model dasar (tanpa `-cpu` akhiran):
 
 ```python
 CATALOG = {
@@ -144,7 +144,7 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK akan secara otomatis memilih varian terbaik (CPU, GPU, atau NPU) untuk perangkat keras Anda.
+Foundry Local SDK akan memilih varian terbaik secara otomatis (CPU, GPU, atau NPU) untuk perangkat keras Anda.
 
 ---
 
@@ -155,170 +155,171 @@ Foundry Local SDK akan secara otomatis memilih varian terbaik (CPU, GPU, atau NP
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Penyebab Utama:** File model rusak atau tidak kompatibel dengan perangkat keras.
+**Akar Penyebab:** File model rusak atau tidak kompatibel dengan perangkat keras.
 
 **Solusi:**
 
 #### Unduh Ulang Model
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### Gunakan Varian yang Berbeda
+#### Gunakan Varian Lain
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: Modul Tidak Ditemukan
 
 **Pesan Kesalahan:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Penyebab Utama:** Paket foundry-local-sdk tidak terinstal.
+**Akar Penyebab:** Paket foundry-local-sdk belum diinstal.
 
 **Solusi:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
 ### � Permintaan Pertama Lambat
 
-**Gejala:** Penyelesaian pertama membutuhkan waktu lebih dari 30 detik, permintaan berikutnya lebih cepat.
+**Gejala:** Penyelesaian pertama memerlukan waktu 30+ detik, sedangkan permintaan berikutnya berlangsung cepat.
 
-**Penyebab Utama:** Ini adalah perilaku normal - layanan sedang memuat model ke dalam memori pada permintaan pertama.
+**Akar Penyebab:** Ini perilaku normal - layanan sedang memuat model ke memori pada permintaan pertama.
 
 **Solusi:**
 
 #### Muat Model Sebelumnya
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Biarkan Layanan Berjalan
+#### Biarkan Layanan Tetap Berjalan
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
 ## Masalah Khusus Sesi 04
 
-### Konfigurasi Port Salah
+### Konfigurasi Port yang Salah
 
-**Masalah:** Notebook terhubung ke port yang salah (55769 vs 59959 vs 57127)
+**Masalah:** Notebook menggunakan endpoint yang sudah usang atau keliru.
 
 **Solusi:**
 
-1. Periksa port mana yang digunakan Foundry Local:
+1. Periksa endpoint yang digunakan Foundry Local:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Perbarui Sel 10 di notebook:
+2. Perbarui Cell 10 di notebook:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Restart kernel dan jalankan ulang sel 6, 8, 10, 12, 16, 20, 22
+3. Mulai ulang kernel dan jalankan kembali sel 6, 8, 10, 12, 16, 20, 22
 
 ---
 
-### Pemilihan Model Salah
+### Pemilihan Model yang Salah
 
-**Masalah:** Notebook menunjukkan gpt-oss-20b atau qwen2.5-7b alih-alih qwen2.5-3b
+**Masalah:** Notebook menampilkan gpt-oss-20b atau qwen2.5-7b, bukan qwen2.5-1.5b
 
 **Solusi:**
 
-1. Restart kernel notebook (membersihkan status variabel lama)
-2. Jalankan ulang Sel 10 (Set Model Aliases)
-3. Jalankan ulang Sel 12 (Tampilkan Konfigurasi)
-4. **Verifikasi:** Sel 12 harus menunjukkan `LLM Model: qwen2.5-3b`
+1. Mulai ulang kernel notebook (menghapus status variabel lama)
+2. Jalankan kembali Cell 10 (Atur Alias Model)
+3. Jalankan kembali Cell 12 (Tampilkan Konfigurasi)
+4. **Verifikasi:** Cell 12 seharusnya menampilkan `LLM Model: qwen2.5-1.5b`
 
 ---
 
 ### Sel Diagnostik Gagal
 
-**Masalah:** Sel 16 menunjukkan "❌ Foundry Local service not found!"
+**Masalah:** Cell 16 menampilkan "❌ Layanan Foundry Local tidak ditemukan!"
 
 **Solusi:**
 
-1. Verifikasi layanan berjalan:
+1. Pastikan layanan sedang berjalan:
 ```bash
-foundry service status
+foundry server status
 ```
 
 2. Uji endpoint secara manual:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 3. Jika curl berfungsi tetapi notebook tidak:
-   - Restart kernel notebook
-   - Jalankan ulang sel secara berurutan: 6, 8, 10, 12, 14, 16
+   - Mulai ulang kernel notebook
+   - Jalankan kembali sel secara berurutan: 6, 8, 10, 12, 14, 16
 
 4. Jika curl gagal:
-   - Mulai layanan: `foundry service start`
-   - Muat model: `foundry model run phi-4-mini` dan `foundry model run qwen2.5-3b`
+   - Mulai layanan: `foundry server start`
+   - Muat model: `foundry run phi-4-mini` dan `foundry run qwen2.5-1.5b`
 
 ---
 
-### Pemeriksaan Awal Gagal
+### Pemeriksaan Pra-penerbangan Gagal
 
-**Masalah:** Sel 20 menunjukkan kesalahan koneksi meskipun diagnostik berhasil
+**Masalah:** Cell 20 menampilkan kesalahan koneksi meskipun diagnostik berhasil
 
 **Solusi:**
 
-1. Periksa model sudah dimuat:
+1. Pastikan model sudah dimuat:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. Jika model hilang:
+2. Jika ada model yang belum dimuat:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Jalankan ulang Sel 20 setelah model dimuat
+3. Jalankan kembali Cell 20 setelah model dimuat
 
 ---
 
 ### Perbandingan Gagal dengan Nilai None
 
-**Masalah:** Sel 22 selesai tetapi menunjukkan latensi sebagai None
+**Masalah:** Cell 22 selesai tetapi menampilkan latensi sebagai None
 
 **Solusi:**
 
-1. Periksa bahwa pemeriksaan awal berhasil terlebih dahulu (Sel 20)
-2. Jalankan ulang Sel 22 - model mungkin perlu pemanasan pada permintaan pertama
-3. Verifikasi kedua model sudah dimuat: `foundry model ls`
+1. Pastikan pemeriksaan pra-penerbangan berhasil terlebih dahulu (Cell 20)
+2. Jalankan kembali Cell 22 - model mungkin perlu pemanasan pada permintaan pertama
+3. Pastikan kedua model sudah dimuat: `foundry model list`
 
 ---
 
@@ -337,37 +338,37 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Restart kernel jika model tidak benar.
+Mulai ulang kernel jika model tidak sesuai.
 
 ---
 
-### Overflow Konteks Memori
+### Konteks Memori Meluap
 
-**Masalah:** Respons agen menurun seiring waktu
+**Masalah:** Respons agen memburuk seiring waktu
 
-**Solusi:** Sudah ditangani secara otomatis - agen hanya menyimpan 6 pesan terakhir dalam memori.
+**Solusi:** Sudah ditangani secara otomatis - agen hanya menyimpan 6 pesan terakhir di memori.
 
 ---
 
 ## Masalah Khusus Sesi 06
 
-### Kebingungan Model CPU vs GPU
+### Kebingungan Model CPU dan GPU
 
-**Masalah:** Mendapatkan kesalahan CUDA saat menggunakan konfigurasi default
+**Masalah:** Muncul kesalahan CUDA saat menggunakan konfigurasi default
 
-**Solusi:** Konfigurasi default sekarang menggunakan model CPU. Jika Anda melihat kesalahan CUDA:
+**Solusi:** Konfigurasi default kini menggunakan model CPU. Jika Anda melihat kesalahan CUDA:
 
-1. Verifikasi Anda menggunakan katalog CPU default:
+1. Pastikan Anda menggunakan katalog CPU default:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. Restart kernel dan jalankan ulang semua sel
+2. Mulai ulang kernel dan jalankan kembali semua sel
 
 ---
 
@@ -391,7 +392,7 @@ Perbarui RULES jika pola perlu disesuaikan.
 
 ## Masalah Khusus Perangkat Keras
 
-### NVIDIA GPU
+### GPU NVIDIA
 
 **Periksa Status GPU:**
 ```bash
@@ -399,11 +400,11 @@ nvidia-smi
 ```
 
 **Masalah Umum:**
-- **Driver usang**: Perbarui driver NVIDIA
-- **Ketidaksesuaian versi CUDA**: Instal ulang Foundry Local
-- **Memori GPU terfragmentasi**: Restart sistem
+- **Driver sudah usang**: Perbarui driver NVIDIA
+- **Versi CUDA tidak cocok**: Instal ulang Foundry Local
+- **Memori GPU terfragmentasi**: Mulai ulang sistem
 
-### Qualcomm NPU
+### NPU Qualcomm
 
 **Periksa Status NPU:**
 ```bash
@@ -411,36 +412,36 @@ foundry device info
 ```
 
 **Masalah Umum:**
-- **Driver NPU tidak terinstal**: Instal driver Qualcomm NPU
+- **Driver NPU belum diinstal**: Instal driver NPU Qualcomm
 - **Varian NPU tidak tersedia**: Gunakan varian CPU
 - **Versi Windows terlalu lama**: Perbarui ke Windows 11 terbaru
 
-### Sistem Hanya CPU
+### Sistem Khusus CPU
 
-**Model yang Direkomendasikan:**
+**Model yang Disarankan:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**Tips Performa:**
+**Kiat Performa:**
 - Gunakan model terkecil
 - Kurangi max_tokens
-- Tingkatkan kesabaran untuk permintaan pertama
+- Bersabarlah lebih lama saat permintaan pertama
 
 ---
 
 ## Perintah Diagnostik
 
-### Periksa Semua
+### Periksa Semuanya
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
-### Dalam Python
+### Di Python
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -479,72 +480,72 @@ except Exception as e:
 ### 1. Periksa Log
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
 ### 2. Masalah GitHub
-- Cari masalah yang ada: https://github.com/microsoft/Foundry-Local/issues
+- Cari masalah yang sudah ada: https://github.com/microsoft/Foundry-Local/issues
 - Buat masalah baru dengan:
   - Pesan kesalahan (teks lengkap)
-  - Output dari `foundry service status`
-  - Output dari `foundry --version`
-  - Info GPU/NPU (nvidia-smi, dll.)
+  - Keluaran dari `foundry server status`
+  - Keluaran dari `foundry --version`
+  - GPU/info NPU (nvidia-smi, dll.)
   - Langkah-langkah untuk mereproduksi
 
 ### 3. Dokumentasi
 - **Repositori Utama**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Referensi CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
 - **Pemecahan Masalah**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Daftar Perbaikan Cepat
+## Daftar Periksa Perbaikan Cepat
 
-Ketika terjadi masalah, coba langkah-langkah ini secara berurutan:
+Jika terjadi masalah, cobalah langkah-langkah ini secara berurutan:
 
-- [ ] Periksa layanan berjalan: `foundry service status`
-- [ ] Restart layanan: `foundry service stop && foundry service start`
-- [ ] Verifikasi model ada: `foundry model ls | grep phi-4-mini`
-- [ ] Muat model yang diperlukan: `foundry model run phi-4-mini`
-- [ ] Periksa memori GPU: `nvidia-smi` (jika NVIDIA)
-- [ ] Coba varian CPU: Gunakan `phi-4-mini-cpu` alih-alih `phi-4-mini`
-- [ ] Restart kernel notebook
-- [ ] Bersihkan output notebook dan jalankan ulang semua sel
-- [ ] Instal ulang SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Restart sistem (upaya terakhir)
+- [ ] Pastikan layanan sedang berjalan: `foundry server status`
+- [ ] Mulai ulang layanan: `foundry server stop && foundry server start`
+- [ ] Pastikan model tersedia: `foundry model list | grep phi-4-mini`
+- [ ] Muat model yang diperlukan: `foundry run phi-4-mini`
+- [ ] Periksa memori GPU: `nvidia-smi` (jika menggunakan NVIDIA)
+- [ ] Gunakan alias dasar yang mendukung CPU seperti `qwen3-0.6b`; biarkan katalog memilih variannya
+- [ ] Mulai ulang kernel notebook
+- [ ] Hapus keluaran notebook dan jalankan kembali semua sel
+- [ ] Instal ulang SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Nyalakan ulang sistem (sebagai upaya terakhir)
 
 ---
 
-## Tips Pencegahan
+## Kiat Pencegahan
 
 ### Praktik Terbaik
 
 1. **Selalu periksa layanan terlebih dahulu:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
 2. **Gunakan varian CPU secara default:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Muat model sebelum menjalankan notebook:**
+3. **Muat model terlebih dahulu sebelum menjalankan notebook:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Biarkan layanan berjalan:**
-   - Jangan hentikan/mulai layanan secara tidak perlu
-   - Biarkan berjalan di latar belakang antara sesi
+4. **Biarkan layanan tetap berjalan:**
+   - Jangan hentikan/lalu mulai layanan tanpa perlu
+   - Biarkan berjalan di latar belakang di antara sesi
 
 5. **Pantau sumber daya:**
    - Periksa memori GPU sebelum menjalankan
@@ -554,7 +555,7 @@ Ketika terjadi masalah, coba langkah-langkah ini secara berurutan:
 6. **Perbarui secara berkala:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
@@ -563,5 +564,7 @@ Ketika terjadi masalah, coba langkah-langkah ini secara berurutan:
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,29 @@
-# Session 5 Sample: Multi-Agent Orchestration
+# Halimbawa ng Sesyon 5: Orkestrasyon ng Maraming Ahente
 
-Ang sample na ito ay nagpapakita ng pattern na coordinator + specialists gamit ang OpenAI-compatible endpoint ng Foundry Local.
+Ipinapakita ng halimbawang ito ang padron ng tagapag-ugnay at mga espesyalista gamit ang endpoint na tugma sa OpenAI ng Foundry Local.
 
 ## Patakbuhin (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry model run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
-## Beripikahin
-```cmd
-curl http://localhost:8000/v1/models
-```
+Dina-download at nilo-load ng SDK ang default na `qwen3-0.6b` modelo, pagkatapos ay sinisimulan nito ang opsyonal na serbisyo nitong HTTP.
 
-## Pag-aayos ng Problema
-- Kung ang VS Code ay nag-flag ng `import specialists` bilang hindi mahanap sa `coordinator.py`, siguraduhing patakbuhin ito bilang module at ang interpreter ay nakaturo sa `Module08/.venv`:
+## Pag-troubleshoot
+- Kung minamarkahan ng VS Code ang `import specialists` hindi nalutas sa `coordinator.py`, tiyaking pinapatakbo mo ito bilang module at nakaturo ang interpreter sa `Module08/.venv`:
 	- Patakbuhin: `python -m samples.05.agents.coordinator`
-	- Piliin ang interpreter: `Module08/.venv/Scripts/python.exe` (Ctrl+Shift+P → Python: Select Interpreter)
+	- Pumili ng interpreter: `Module08/.venv/Scripts/python.exe` (Ctrl+Shift+P → Python: Select Interpreter)
 
-## Mga Sanggunian
-- Foundry Local (Learn): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Azure AI Agents overview: https://learn.microsoft.com/azure/ai-services/agents/overview
-- Function calling sample (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
+## Mga sanggunian
+- Foundry Local (Matuto): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- Pangkalahatang-ideya ng Azure AI Agents: https://learn.microsoft.com/azure/ai-services/agents/overview
+- Halimbawa ng pagtawag sa function (Foundry Local): https://github.com/microsoft/Foundry-Local/tree/main/samples/python/functioncalling
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

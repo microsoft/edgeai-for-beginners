@@ -1,15 +1,15 @@
 # Foundry Local bilang Halimbawa ng API
 
-Ang halimbawang ito ay nagpapakita kung paano gamitin ang Microsoft Foundry Local bilang REST API service nang hindi umaasa sa OpenAI SDK. Ipinapakita nito ang mga direktang pattern ng HTTP integration para sa maximum na kontrol at pagpapasadya.
+Ginagamit ng halimbawang ito ang Foundry Local v2 Python SDK upang mag-load ng mga modelo mula sa catalog at simulan ang opsyonal nitong HTTP service, at pagkatapos ay ipinapakita ang mga pattern ng direktang integrasyon sa HTTP.
 
 ## Pangkalahatang-ideya
 
-Batay sa mga opisyal na pattern ng Microsoft Foundry Local, ang halimbawang ito ay nagbibigay ng:
-- Direktang REST API integration gamit ang FoundryLocalManager
-- Pasadyang HTTP client implementation
+Batay sa mga opisyal na pattern ng Foundry Local ng Microsoft, ibinibigay ng halimbawang ito ang mga sumusunod:
+- Direktang integrasyon sa REST API gamit ang FoundryLocalManager
+- Pasadyang implementasyon ng HTTP client
 - Pamamahala ng modelo at pagsubaybay sa kalusugan
-- Paghawak ng streaming at non-streaming na tugon
-- Error handling at retry logic na handa para sa produksyon
+- Pangangasiwa sa mga streaming at hindi streaming na tugon
+- Pangangasiwa ng error at lohika sa muling pagsubok na handa para sa produksyon
 
 ## Mga Kinakailangan
 
@@ -21,8 +21,9 @@ Batay sa mga opisyal na pattern ng Microsoft Foundry Local, ang halimbawang ito 
 
 2. **Mga Dependency ng Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Gamitin ang Python 3.11–3.13 kasama ang mga kinakailangan sa shared na Module08.
 
 ## Arkitektura
 
@@ -36,54 +37,53 @@ Batay sa mga opisyal na pattern ng Microsoft Foundry Local, ang halimbawang ito 
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## Mga Pangunahing Tampok
+## Mahahalagang Feature
 
-### 1. **Direktang HTTP Integration**
-- Purong REST API calls nang walang dependency sa SDK
-- Pasadyang authentication at headers
-- Buong kontrol sa paghawak ng request/response
+### 1. **Direktang Integrasyon sa HTTP**
+- Mga purong tawag sa REST API nang walang dependency sa SDK
+- Pasadyang authentication at mga header
+- Ganap na kontrol sa pangangasiwa ng/kahilingan at tugon
 
 ### 2. **Pamamahala ng Modelo**
 - Dynamic na pag-load at pag-unload ng modelo
-- Pagsubaybay sa kalusugan at status checks
-- Koleksyon ng performance metrics
+- Pagsubaybay sa kalusugan at pagsusuri ng status
+- Pangangalap ng mga sukatan ng performance
 
 ### 3. **Mga Pattern para sa Produksyon**
-- Retry mechanisms na may exponential backoff
+- Mga mekanismo ng muling pagsubok na may palugit na exponential backoff
 - Circuit breaker para sa fault tolerance
-- Komprehensibong logging at monitoring
+- Komprehensibong pag-log at pagsubaybay
 
-### 4. **Flexible na Paghawak ng Tugon**
-- Streaming responses para sa real-time na aplikasyon
-- Batch processing para sa high-throughput na mga senaryo
-- Pasadyang parsing at validation ng tugon
+### 4. **Flexible na Pangangasiwa sa Tugon**
+- Mga streaming na tugon para sa mga real-time na application
+- Pagproseso ng batch para sa mga sitwasyong nangangailangan ng mataas na throughput
+- Pasadyang pag-parse at pagpapatunay ng tugon
 
 ## Mga Halimbawa ng Paggamit
 
-### Pangunahing API Integration
+### Pangunahing Integrasyon sa API
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Streaming Integration
+### Integrasyon ng Streaming
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Pagsubaybay sa Kalusugan
@@ -113,19 +113,19 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Microsoft Foundry Local Integration
+## Integrasyon sa Microsoft Foundry Local
 
-Ang halimbawang ito ay sumusunod sa mga opisyal na pattern ng Microsoft:
+Sinusunod ng halimbawang ito ang pattern ng Foundry Local v2.5.0 Python SDK:
 
-1. **SDK Integration**: Gumagamit ng `FoundryLocalManager` para sa pamamahala ng serbisyo
-2. **REST Endpoints**: Direktang tawag sa `/v1/chat/completions` at iba pang endpoints
-3. **Authentication**: Tamang paghawak ng API key para sa mga lokal na serbisyo
-4. **Pamamahala ng Modelo**: Catalog listing, pag-download, at pag-load ng mga pattern
-5. **Error Handling**: Mga error code at tugon na inirerekomenda ng Microsoft
+1. **Integrasyon sa SDK**: Nag-i-initialize ng `Configuration` at ginagamit ang `FoundryLocalManager` singleton
+2. **Mga REST Endpoint**: Mga direktang tawag sa `/v1/chat/completions` at iba pang endpoint
+3. **Authentication**: Ginagamit ang halaga ng API key ng lokal na serbisyo `none`
+4. **Pamamahala ng Modelo**: Paghahanap sa catalog, pag-download, pag-load, at pag-unload gamit ang mga model handle
+5. **Pangangasiwa ng Error**: Mga code ng error at tugon na inirerekomenda ng Microsoft
 
 ## Pagsisimula
 
-1. **I-install ang Mga Dependency**
+1. **Mag-install ng mga Dependency**
    ```bash
    pip install -r requirements.txt
    ```
@@ -140,75 +140,71 @@ Ang halimbawang ito ay sumusunod sa mga opisyal na pattern ng Microsoft:
    python examples/streaming.py
    ```
 
-4. **Setup para sa Produksyon**
+4. **Pag-setup para sa Produksyon**
    ```bash
    python examples/production.py
    ```
 
-## Konpigurasyon
+## Configuration
 
-Mga environment variable para sa pagpapasadya:
-- `FOUNDRY_MODEL`: Default na modelong gagamitin (default: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Timeout ng request sa segundo (default: 30)
-- `FOUNDRY_RETRIES`: Bilang ng mga retry attempt (default: 3)
-- `FOUNDRY_LOG_LEVEL`: Logging level (default: "INFO")
+Mga variable ng environment para sa pag-customize:
+- `FOUNDRY_MODEL`: Default na modelong gagamitin (default: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Timeout ng kahilingan sa segundo (default: 30)
+- `FOUNDRY_RETRIES`: Bilang ng mga pagtatangkang muli (default: 3)
+- `FOUNDRY_LOG_LEVEL`: Antas ng pag-log (default: "INFO")
 
 ## Mga Pinakamahusay na Kasanayan
 
-1. **Pamamahala ng Koneksyon**: Gamitin muli ang mga HTTP connection para sa mas mahusay na performance
-2. **Error Handling**: Magpatupad ng tamang retry logic na may exponential backoff
+1. **Pamamahala ng Koneksyon**: Gumamit muli ng mga koneksyong HTTP para sa mas mahusay na performance
+2. **Pangangasiwa ng Error**: Magpatupad ng wastong lohika sa muling pagsubok na may palugit na exponential backoff
 3. **Pagsubaybay sa Resource**: Subaybayan ang paggamit ng memorya ng modelo at performance
-4. **Seguridad**: Gumamit ng tamang authentication kahit para sa mga lokal na serbisyo
-5. **Pagsusuri**: Isama ang parehong unit at integration tests
+4. **Seguridad**: Gumamit ng wastong authentication kahit para sa mga lokal na serbisyo
+5. **Pagsubok**: Magsama ng mga unit test at integration test
 
-## Pag-aayos ng Problema
+## Pag-troubleshoot
 
-### Karaniwang Mga Isyu
+### Mga Karaniwang Isyu
 
-**Hindi Tumatakbo ang Serbisyo**
+**Hindi Tumutugon ang Serbisyo**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Mga Isyu sa Pag-load ng Modelo**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Mga Error sa Koneksyon**
-- Siguraduhing tumatakbo ang Foundry Local sa tamang port
+- Tiyaking umiiral sa SDK catalog ang alias ng napiling modelo
 - Suriin ang mga setting ng firewall
-- Siguraduhing tama ang authentication headers
+- Tiyaking wasto ang mga header ng authentication
 
 ## Pag-optimize ng Performance
 
-1. **Connection Pooling**: Gumamit ng session objects para sa maraming request
-2. **Async Operations**: Gamitin ang asyncio para sa sabay-sabay na mga request
-3. **Caching**: I-cache ang mga tugon ng modelo kung naaangkop
-4. **Pagsubaybay**: Subaybayan ang response times at ayusin ang timeouts
+1. **Pag-pool ng Koneksyon**: Gumamit ng mga session object para sa maraming kahilingan
+2. **Mga Asynchronous na Operasyon**: Gamitin ang asyncio para sa magkakasabay na kahilingan
+3. **Pag-cache**: I-cache ang mga tugon ng modelo kung naaangkop
+4. **Pagsubaybay**: Subaybayan ang mga oras ng pagtugon at isaayos ang mga timeout
 
-## Mga Natutunan
+## Mga Kinalabasan ng Pagkatuto
 
-Pagkatapos makumpleto ang halimbawang ito, mauunawaan mo:
-- Direktang REST API integration gamit ang Foundry Local
-- Mga pattern ng pasadyang HTTP client implementation
-- Error handling at monitoring na handa para sa produksyon
+Pagkatapos makumpleto ang halimbawang ito, mauunawaan mo ang mga sumusunod:
+- Direktang integrasyon sa REST API gamit ang Foundry Local
+- Mga pattern ng pasadyang implementasyon ng HTTP client
+- Pangangasiwa ng error at pagsubaybay na handa para sa produksyon
 - Arkitektura ng serbisyo ng Microsoft Foundry Local
-- Mga teknik sa pag-optimize ng performance para sa lokal na AI services
+- Mga teknik sa pag-optimize ng performance para sa mga lokal na serbisyo ng AI
 
 ## Mga Susunod na Hakbang
 
-- Tuklasin ang Halimbawa 08: Windows 11 Chat Application
-- Subukan ang Halimbawa 09: Multi-Agent Orchestration
-- Alamin ang Halimbawa 10: Foundry Local bilang Tools Integration
+- Tuklasin ang Sample 08: Windows 11 Chat Application
+- Subukan ang Sample 09: Multi-Agent Orchestration
+- Alamin ang Sample 10: Foundry Local bilang Integrasyon ng Tools
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,37 +1,37 @@
 # Foundry Local sebagai Integrasi Alat
 
-Kerangka kerja komprehensif untuk mengintegrasikan Microsoft Foundry Local sebagai alat yang boleh dipanggil dalam aplikasi yang lebih besar, mengikut pola rasmi Microsoft untuk integrasi AI berasaskan alat.
+Rangka kerja komprehensif untuk mengintegrasikan Microsoft Foundry Local sebagai alat yang boleh dipanggil dalam aplikasi yang lebih besar, mengikut corak rasmi Microsoft untuk integrasi AI berasaskan alat.
 
 ## Gambaran Keseluruhan
 
-Contoh ini menunjukkan cara untuk mendedahkan model Foundry Local sebagai alat yang boleh digunakan semula dan diintegrasikan ke dalam aplikasi, aliran kerja, dan persekitaran pembangunan sedia ada. Ia mempamerkan pola yang disyorkan oleh Microsoft untuk integrasi alat dan pemanggilan fungsi.
+Sampel ini menunjukkan cara mendedahkan model Foundry Local sebagai alat boleh guna semula yang boleh diintegrasikan ke dalam aplikasi, aliran kerja dan persekitaran pembangunan sedia ada. Sampel ini memaparkan corak yang disyorkan Microsoft untuk integrasi alat dan panggilan fungsi.
 
 ## Konsep Utama
 
-### 🔧 **Seni Bina Berasaskan Alat**
+### 🔧 **Seni Bina Berteraskan Alat**
 - Model Foundry Local sebagai fungsi yang boleh dipanggil
-- Antara muka dan skema alat yang standard
+- Antara muka dan skema alat yang dipiawaikan
 - Integrasi lancar dengan pangkalan kod sedia ada
-- Definisi alat yang selamat jenis dan pengesahan
+- Takrifan dan pengesahan alat yang selamat dari segi jenis
 
-### ⚡ **Pola Pemanggilan Fungsi**
-- Pelaksanaan pemanggilan fungsi Microsoft Foundry Local
-- Definisi alat yang serasi dengan OpenAI
-- Pengesahan dan penukaran parameter secara automatik
+### ⚡ **Corak Panggilan Fungsi**
+- Pelaksanaan panggilan fungsi Microsoft Foundry Local
+- Takrifan alat yang serasi dengan OpenAI
+- Pengesahan dan penukaran parameter automatik
 - Pengendalian ralat dan pemformatan respons
 
-### 🔌 **Kerangka Integrasi**
-- **Integrasi LangChain**: Sokongan alat asli LangChain
+### 🔌 **Rangka Kerja Integrasi**
+- **Integrasi LangChain**: Sokongan alat LangChain asli
 - **Semantic Kernel**: Fungsi Microsoft Semantic Kernel
 - **REST API**: Titik akhir alat berasaskan HTTP
-- **Alat CLI**: Integrasi antara muka baris arahan
-- **Jupyter Notebooks**: Alat pembangunan interaktif
+- **Alat CLI**: Integrasi antara muka baris perintah
+- **Buku nota Jupyter**: Alat pembangunan interaktif
 
-### 🎯 **Pola Kes Penggunaan**
+### 🎯 **Corak Kes Penggunaan**
 - Alat analisis dan penjanaan kod
-- Pemprosesan kandungan dan ringkasan
-- Analisis data dan visualisasi
-- Penyelidikan dan pengambilan maklumat
+- Pemprosesan dan peringkasan kandungan
+- Analisis dan visualisasi data
+- Penyelidikan dan pemerolehan maklumat
 - Sistem sokongan keputusan
 
 ## Seni Bina
@@ -69,20 +69,20 @@ Contoh ini menunjukkan cara untuk mendedahkan model Foundry Local sebagai alat y
 ## Prasyarat
 
 ### Keperluan Sistem
-- **Python**: 3.9+ dengan sokongan asyncio
+- **Python**: 3.11–3.13 dengan sokongan asyncio
 - **Node.js**: v18+ (untuk integrasi JavaScript)
 - **Memori**: Disyorkan 12GB+
 - **Storan**: 10GB+ untuk model dan alat
 
 ### Kebergantungan Teras
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Kebergantungan Khusus Kerangka
+### Kebergantungan Khusus Rangka Kerja
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,7 +94,7 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## Permulaan Pantas
+## Mula Pantas
 
 ### 1. Penciptaan Alat Asas
 ```python
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. Integrasi REST API
@@ -224,7 +228,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Pola Alat Teras
+## Corak Alat Teras
 
 ### 1. Alat Berasaskan Fungsi
 ```python
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### Integrasi LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Integrasi Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Integrasi Baris Arahan
+### Integrasi Baris Perintah
 ```python
 import typer
 from rich.console import Console
@@ -561,9 +556,9 @@ if __name__ == "__main__":
     app()
 ```
 
-## Pola Lanjutan
+## Corak Lanjutan
 
-### 1. Komposisi Alat
+### 1. Penggabungan Alat
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -632,7 +627,7 @@ result = await doc_processing_chain.execute({
 
 ## Pengoptimuman Prestasi
 
-### 1. Strategi Caching
+### 1. Strategi Penyimpanan Cache
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Pengurusan Kolam Model
+### 2. Pengurusan Kumpulan Model
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Pemprosesan Batch
+### 3. Pemprosesan Kelompok
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Pemantauan dan Pemerhatian
+## Pemantauan dan Kebolehcerapan
 
 ### 1. Metrik Alat
 ```python
@@ -737,46 +732,50 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 ## Hasil Pembelajaran
 
-Selepas melengkapkan contoh ini, anda akan memahami:
+Selepas melengkapkan sampel ini, anda akan memahami:
 
-1. **Pola Integrasi Alat**
+1. **Corak Integrasi Alat**
    - Reka bentuk alat berasaskan fungsi dan kelas
-   - Pola integrasi Microsoft Foundry Local
+   - Corak integrasi Microsoft Foundry Local
    - Pengesahan skema dan keselamatan jenis
-   - Pengendalian ralat dan pemulihan
+   - Pengendalian dan pemulihan ralat
 
-2. **Integrasi Kerangka**
+2. **Integrasi Rangka Kerja**
    - Pembangunan alat LangChain
    - Integrasi fungsi Semantic Kernel
-   - Integrasi kerangka REST API
+   - Integrasi rangka kerja REST API
    - Pembangunan aplikasi CLI
 
-3. **Pertimbangan Pengeluaran**
+3. **Pertimbangan untuk Pengeluaran**
    - Strategi pengoptimuman prestasi
-   - Pengurusan caching dan sumber
-   - Pemantauan dan pemerhatian
+   - Pengurusan cache dan sumber
+   - Pemantauan dan kebolehcerapan
    - Keselamatan dan pengesahan
 
-4. **Pola Alat Lanjutan**
-   - Komposisi dan rantaian alat
+4. **Corak Alat Lanjutan**
+   - Penggabungan dan perantaian alat
    - Pemprosesan sedar konteks
-   - Operasi batch dan penstriman
+   - Operasi kelompok dan penstriman
    - Pembangunan integrasi tersuai
 
 ## Langkah Seterusnya
 
-- **Projek Integrasi**: Bina integrasi tersuai dengan kerangka pilihan anda
+- **Projek Integrasi**: Bina integrasi tersuai dengan rangka kerja pilihan anda
 - **Pembangunan Alat**: Cipta alat khusus untuk domain anda
-- **Penalaan Prestasi**: Optimumkan untuk kes penggunaan spesifik anda
-- **Pengeluaran**: Skala alat untuk penggunaan perusahaan
+- **Penalaan Prestasi**: Optimumkan untuk kes penggunaan khusus anda
+- **Pelaksanaan Pengeluaran**: Skalakan alat untuk penggunaan perusahaan
 
 ## Menyumbang
 
-Lihat garis panduan repositori utama untuk arahan sumbangan.
+Rujuk garis panduan repositori utama untuk arahan sumbangan.
 
 ## Lesen
 
-Contoh ini mengikuti lesen yang sama seperti projek Microsoft Foundry Local.
+Sampel ini menggunakan lesen yang sama seperti projek Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

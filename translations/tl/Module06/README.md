@@ -1,57 +1,57 @@
-# Kabanata 06: SLM Agentic Systems: Isang Komprehensibong Pangkalahatang-ideya
+# Kabanata 06: Mga Agentic System na SLM: Komprehensibong Pangkalahatang-ideya
 
-Ang tanawin ng artificial intelligence ay dumaranas ng isang mahalagang pagbabago habang lumilipat tayo mula sa simpleng chatbots patungo sa mas sopistikadong AI agents na pinapagana ng Small Language Models (SLMs). Ang komprehensibong gabay na ito ay sumisiyasat sa tatlong mahahalagang aspeto ng modernong SLM agentic systems: mga pangunahing konsepto at estratehiya sa deployment, kakayahan sa pagtawag ng function, at ang rebolusyonaryong integrasyon ng Model Context Protocol (MCP).
+Ipinapakilala ng kabanatang ito ang mga AI agent at Small Language Model (SLM) sa pamamagitan ng tatlong aralin: mga konsepto ng agent at isang dokumentadong lokal na integrasyon, pagtawag ng function, at ang Model Context Protocol (MCP). Tinutukoy ng mga halimbawa kung alin ang naipapatakbong Python at alin ang mga konseptuwal na paghahambing para masuri mo ang bawat API batay sa kasalukuyang dokumentasyon nito.
 
-## [Seksyon 1: AI Agents at Small Language Models Foundation](./01.IntroduceAgent.md)
+## [Seksyon 1: Mga Batayan ng AI Agent at Small Language Model](./01.IntroduceAgent.md)
 
-Ang unang seksyon ay nagtatatag ng pangunahing kaalaman tungkol sa AI agents at Small Language Models, na itinatakda ang 2025 bilang taon ng AI agents kasunod ng chatbot era noong 2023 at ang pag-usbong ng copilot noong 2024. Ang seksyon na ito ay nagpapakilala sa **agentic AI systems** na nag-iisip, nangangatuwiran, nagpaplano, gumagamit ng mga tool, at nagsasagawa ng mga gawain na may minimal na input mula sa tao.
+Ipinapakilala ng unang seksyon ang mga konsepto ng agent, maliliit na modelo, at mga kompromiso sa edge deployment. May kasama itong isang dokumentadong Python halimbawa na gumagamit ng Microsoft Agent Framework kasama ang Foundry Local. Konseptuwal ang mga paghahambing sa iba pang runtime, hindi mga tagubilin sa pag-install o beripikadong halimbawa ng API.
 
-### Mga Pangunahing Konseptong Tinalakay:
-- **Agent Classification Framework**: Mula sa simpleng reflex agents hanggang sa learning agents, nagbibigay ng komprehensibong taxonomy para sa iba't ibang computing scenarios
-- **SLM Fundamentals**: Pagpapakahulugan sa Small Language Models bilang mga modelo na may mas mababa sa 10 bilyong parameters na kayang magsagawa ng praktikal na inference sa mga consumer devices
-- **Advanced Optimization Strategies**: Pagtalakay sa GGUF format deployment, mga teknik sa quantization (Q4_K_M, Q5_K_S, Q8_0), at mga edge-optimized frameworks tulad ng Llama.cpp at Apple MLX
-- **SLM vs LLM Trade-offs**: Pagpapakita ng 10-30× na pagbawas sa gastos gamit ang SLMs habang pinapanatili ang pagiging epektibo para sa 70-80% ng karaniwang mga gawain ng agent
+### Mga Pangunahing Konseptong Tatalakayin:
+- **Mga konsepto ng agent**: Kung paano nagtutulungan ang mga modelo, tool, at application
+- **Mga batayan ng SLM**: Kung paano naaapektuhan ng laki at kakayahan ng lokal na modelo ang mga kinakailangan ng device
+- **Mga kompromiso sa edge deployment**: Mga konsiderasyon para sa mga format ng modelo, hardware, at lokal na inference
+- **Dokumentadong integrasyon**: Isang Python halimbawa para ikonekta ang isang agent sa Foundry Local
 
-Ang seksyon ay nagtatapos sa mga praktikal na estratehiya sa deployment gamit ang Ollama, VLLM, at mga solusyon ng Microsoft para sa edge, na itinatakda ang SLMs bilang hinaharap ng cost-effective at privacy-preserving agentic AI deployment.
+Inilalarawan ng aralin ang iba pang pamamaraan ng runtime sa konseptuwal na antas. Hindi nito sinasabing sapat na ang lokal na pagproseso upang matiyak ang privacy, seguridad, o operasyon nang walang internet.
 
-## [Seksyon 2: Pagtawag ng Function sa Small Language Models](./02.FunctionCalling.md)
+## [Seksyon 2: Pagtawag ng Function sa Small Language Model](./02.FunctionCalling.md)
 
-Ang ikalawang seksyon ay sumisiyasat nang malalim sa **kakayahan sa pagtawag ng function**, ang mekanismo na nagbabago sa static na language models patungo sa dynamic na AI agents na may kakayahang makipag-ugnayan sa totoong mundo. Ang teknikal na talakayan na ito ay sumasaklaw sa kumpletong workflow mula sa intent detection hanggang sa response integration.
+Malalim na sinisiyasat ng ikalawang seksyon ang **mga kakayahan sa pagtawag ng function**, ang mekanismong nagbabago sa mga static na language model upang maging mga dynamic na AI agent na kayang makipag-ugnayan sa totoong mundo. Sinasaklaw ng teknikal na masusing pagsusuring ito ang buong daloy ng trabaho, mula sa pagtukoy ng layunin hanggang sa pagsasama ng tugon.
 
-### Mga Pangunahing Lugar ng Implementasyon:
-- **Systematic Workflow**: Detalyadong pagsusuri sa tool integration, function definition, intent detection, JSON output generation, at external execution
-- **Platform-Specific Implementations**: Komprehensibong gabay para sa Phi-4-mini gamit ang Ollama, Qwen3 function calling, at Microsoft Foundry Local integration
-- **Advanced Examples**: Mga sistema ng multi-agent collaboration, dynamic tool selection, at enterprise integration patterns na may komprehensibong error handling
-- **Production Considerations**: Rate limiting, audit logging, mga hakbang sa seguridad, at mga estratehiya sa performance optimization
+### Mga Pangunahing Bahagi ng Implementasyon:
+- **Sistematikong daloy ng trabaho**: Detalyadong pagtalakay sa integrasyon ng tool, depinisyon ng function, pagtukoy ng layunin, pagbuo ng JSON output, at panlabas na pagpapatupad
+- **Integrasyon sa Foundry Local**: Isang Python halimbawa na gumagamit ng kasalukuyang SDK at istruktura ng kahilingan sa pagtawag ng tool na compatible sa OpenAI
+- **Mga konseptuwal na padron**: Mga halimbawa ng mga custom na tool, maraming-hakbang na daloy ng trabaho, at pagpapatunay sa panig ng application
+- **Mga konsiderasyon sa produksyon**: Paglilimita sa rate, pag-log ng audit, mga hakbang sa seguridad, at mga estratehiya sa pag-optimize ng performance
 
-Ang seksyon na ito ay nagbibigay ng parehong teoretikal na kaalaman at praktikal na mga pattern ng implementasyon, na nagbibigay-daan sa mga developer na bumuo ng matibay na function-calling systems na kayang humawak ng lahat mula sa simpleng API calls hanggang sa masalimuot na multi-step enterprise workflows.
+Ipinagkakaiba sa aralin ang naipapatakbong halimbawa ng Foundry Local sa mga konseptuwal o naka-host sa labas na integrasyon, na nangangailangan ng sarili nitong napapanahong pag-setup ng package at serbisyo.
 
-## [Seksyon 3: Model Context Protocol (MCP) Integration](./03.IntroduceMCP.md)
+## [Seksyon 3: Model Context Protocol (MCP) na Integrasyon](./03.IntroduceMCP.md)
 
-Ang huling seksyon ay nagpapakilala sa **Model Context Protocol (MCP)**, isang rebolusyonaryong framework na nag-i-standardize kung paano nakikipag-ugnayan ang language models sa mga external na tool at sistema. Ang seksyon na ito ay nagpapakita kung paano nililikha ng MCP ang tulay sa pagitan ng AI models at ng totoong mundo sa pamamagitan ng maayos na mga protocol.
+Ipinapakilala ng huling seksyon ang **Model Context Protocol (MCP)**, isang bukas na pamantayan para ikonekta ang mga AI application sa mga tool at datos. Ginagamit ng mga halimbawa nito ang opisyal na Python SDK `mcp` 2.3.0 at tinatalakay ang stdio at ang kasalukuyang Streamable HTTP transport.
 
-### Mga Highlight ng Integrasyon:
-- **Protocol Architecture**: Layered system design na sumasaklaw sa application, LLM client, MCP client, at tool processing layers
-- **Multi-Backend Support**: Flexible na implementasyon na sumusuporta sa parehong Ollama (local development) at vLLM (production) backends
-- **Connection Protocols**: STDIO mode para sa direktang komunikasyon ng proseso at SSE mode para sa HTTP-based streaming
-- **Real-World Applications**: Mga halimbawa ng web automation, data processing, at API integration na may komprehensibong error handling
+### Mga Tampok ng Integrasyon:
+- **Arkitektura ng protocol**: Mga host, client, server, at mga tool, resource, at prompt na inilalantad ng mga ito
+- **Kasalukuyang daloy ng protocol**: Metadata para sa pagtuklas, mga stateless na kahilingan sa HTTP POST, at mga tugong para sa saklaw ng kahilingan
+- **Mga transport**: stdio para sa mga lokal na subprocess at Streamable HTTP para sa access sa network; legacy na ang lumang GET stream
+- **Seguridad**: Pagpapatunay ng Origin, lokal na binding, authentication, hindi pinagkakatiwalaang output ng tool, at sandboxing
 
-Ang MCP integration ay nagpapakita kung paano maaaring mapahusay ang SLMs gamit ang mga external na kakayahan, na bumabawi sa kanilang mas maliit na parameter count sa pamamagitan ng pinahusay na functionality habang pinapanatili ang mga benepisyo ng local deployment at resource efficiency.
+Hindi nakadepende ang MCP sa laki o provider ng modelo. Hindi awtomatikong ginagawang ligtas ng pagkonekta sa isang server ang mga tool nito; kailangang patunayan ng host application ang mga output at kontrolin ang mga pahintulot.
 
 ## Mga Estratehikong Implikasyon
 
-Sama-sama, ang tatlong seksyon na ito ay nagtatanghal ng isang komprehensibong framework para sa pag-unawa at implementasyon ng SLM agentic systems. Ang ebolusyon mula sa mga pangunahing konsepto hanggang sa pagtawag ng function at integrasyon ng MCP ay nagpapakita ng malinaw na landas patungo sa democratized AI deployment kung saan:
+Sama-samang binubuo ng tatlong seksyong ito ang pagtalakay mula sa mga batayan ng agent, patungo sa pagtawag ng function, hanggang sa interoperability ng MCP:
 
-- **Ang kahusayan ay nakakatugon sa kakayahan** sa pamamagitan ng optimized small models
-- **Ang pagiging cost-effective** ay nagbibigay-daan sa malawakang paggamit
-- **Ang standardized protocols** ay nagsisiguro ng interoperability
-- **Ang local deployment** ay nagpoprotekta sa privacy at binabawasan ang latency
+- **Pagpili ng modelo** binabalanse ang kalidad ng gawain at mga limitasyon ng device
+- **Mga tool na kontrolado ng application** ay maaaring magpalawak sa mga kakayahan ng modelo
+- **MCP** nagbibigay ng iisang protocol para sa pagkonekta ng mga client at server
+- **Mga kontrol sa seguridad** ay nananatiling responsibilidad ng application at server
 
-Ang progresyong ito ay kumakatawan hindi lamang sa isang teknolohikal na pag-unlad kundi sa isang pagbabago ng paradigma patungo sa mas accessible, efficient, at praktikal na AI systems na maaaring gumana nang epektibo sa mga environment na may limitadong resources habang naghahatid ng sopistikadong agentic capabilities.
-
-Ang kombinasyon ng SLMs sa advanced deployment strategies, matibay na pagtawag ng function, at standardized tool integration protocols ay nagpoposisyon sa mga sistemang ito bilang pundasyon para sa susunod na henerasyon ng AI agents na magbabago kung paano tayo nakikipag-ugnayan at nakikinabang mula sa artificial intelligence sa iba't ibang industriya at aplikasyon.
+Ginagamit sa mga aralin ang dokumentadong lokal na integrasyon kung mayroon nito, at malinaw na tinutukoy bilang konseptuwal ang mga padron ng code na hindi beripikado. Kumpirmahin ang mga bersyon ng package, kakayahan ng modelo, at gawi sa seguridad bago iakma ang mga halimbawa sa isang application.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

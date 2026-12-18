@@ -15,17 +15,17 @@ Bandingkan Large Language Models (LLMs) dan Small Language Models (SLMs) untuk s
 ## Prasyarat
 
 - Sesi 1–3 selesai
-- `chainlit` terinstal (sudah ada di `requirements.txt` untuk Modul08)
-- Browser yang mendukung WebGPU (Edge / Chrome terbaru di Windows 11)
-- Foundry Local berjalan (`foundry service status`)
+- `chainlit` terinstal (sudah ada di `requirements.txt` untuk Module08)
+- Browser yang mendukung WebGPU (Edge / Chrome versi terbaru di Windows 11)
+- Foundry Local sedang berjalan (`foundry server status`)
 
 ### Catatan Lintas Platform
 
 Windows tetap menjadi lingkungan target utama. Untuk pengembang macOS yang menunggu binary native:
 1. Jalankan Foundry Local di VM Windows 11 (Parallels / UTM) ATAU workstation Windows jarak jauh.
-2. Ekspos layanan (port default 5273) dan atur di macOS:
+2. Paparkan layanan hanya di jaringan tepercaya, gunakan URL yang ditampilkan oleh `foundry server status`, lalu atur endpoint di macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. Gunakan langkah-langkah lingkungan virtual Python yang sama seperti sesi sebelumnya.
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### 1. Bandingkan Phi (SLM) vs GPT-OSS-20B (LLM) (6 menit)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Pantau: kedalaman respons, akurasi faktual, kekayaan gaya, latensi.
@@ -79,10 +79,10 @@ Sesuaikan starter `04-webgpu-inference` (buat `samples/04-cutting-edge/webgpu_de
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -108,6 +108,7 @@ Buka file di browser; amati roundtrip lokal dengan latensi rendah.
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -262,6 +279,6 @@ Gunakan kerangka pengukuran yang konsisten di seluruh model untuk perbandingan y
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

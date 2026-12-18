@@ -1,38 +1,38 @@
-# Foundry Local bilang Pagsasama ng Mga Tool
+# Foundry Local bilang Integrasyon ng mga Tool
 
-Isang komprehensibong balangkas para sa pagsasama ng Microsoft Foundry Local bilang mga maaring tawaging tool sa loob ng mas malalaking aplikasyon, alinsunod sa opisyal na mga pattern ng Microsoft para sa integrasyon ng AI na nakabatay sa tool.
+Isang komprehensibong balangkas para maisama ang Microsoft Foundry Local bilang mga tool na maaaring tawagin sa loob ng mas malalaking application, alinsunod sa mga opisyal na pattern ng Microsoft para sa integrasyong AI na nakabatay sa mga tool.
 
 ## Pangkalahatang-ideya
 
-Ipinapakita ng sample na ito kung paano gawing reusable tools ang mga modelo ng Foundry Local na maaaring isama sa mga umiiral na aplikasyon, workflows, at development environments. Ipinapakita nito ang mga inirerekomendang pattern ng Microsoft para sa integrasyon ng tool at pagtawag ng mga function.
+Ipinapakita ng halimbawang ito kung paano ilantad ang mga modelo ng Foundry Local bilang mga magagamit-muling tool na maaaring isama sa mga kasalukuyang application, workflow, at kapaligiran ng development. Ipinakikita nito ang mga inirerekomendang pattern ng Microsoft para sa integrasyon ng mga tool at pagtawag ng function.
 
-## Mga Pangunahing Konsepto
+## Mahahalagang Konsepto
 
-### 🔧 **Arkitektura na Nakatuon sa Tool**
-- Mga modelo ng Foundry Local bilang maaring tawaging mga function
-- Standardized na mga interface at schema ng tool
-- Walang kahirap-hirap na integrasyon sa mga umiiral na codebase
-- Type-safe na mga depinisyon ng tool at validation
+### 🔧 **Arkitekturang Inuuna ang mga Tool**
+- Mga modelo ng Foundry Local bilang mga function na maaaring tawagin
+- Mga standardized na interface at schema ng tool
+- Walang putol na integrasyon sa mga kasalukuyang codebase
+- Mga depinisyon at pagpapatunay ng tool na ligtas sa uri ng data
 
 ### ⚡ **Mga Pattern ng Pagtawag ng Function**
-- Implementasyon ng pagtawag ng function ng Microsoft Foundry Local
-- Mga depinisyon ng tool na compatible sa OpenAI
-- Awtomatikong validation at conversion ng parameter
+- Implementasyon ng pagtawag ng function sa Microsoft Foundry Local
+- Mga depinisyon ng tool na tugma sa OpenAI
+- Awtomatikong pagpapatunay at conversion ng parameter
 - Paghawak ng error at pag-format ng tugon
 
-### 🔌 **Mga Framework ng Integrasyon**
-- **LangChain Integration**: Suporta sa native na LangChain tool
+### 🔌 **Mga Framework para sa Integrasyon**
+- **Integrasyon sa LangChain**: Katutubong suporta sa tool ng LangChain
 - **Semantic Kernel**: Mga function ng Microsoft Semantic Kernel
-- **REST API**: Mga endpoint na nakabatay sa HTTP
-- **CLI Tools**: Integrasyon sa command-line interface
-- **Jupyter Notebooks**: Mga interactive na tool para sa pag-develop
+- **REST API**: Mga endpoint ng tool na nakabatay sa HTTP
+- **Mga Tool ng CLI**: Integrasyon ng interface ng command line
+- **Mga Jupyter Notebook**: Mga interactive na tool sa development
 
-### 🎯 **Mga Pattern ng Paggamit**
+### 🎯 **Mga Pattern ng Gamit**
 - Mga tool para sa pagsusuri at pagbuo ng code
-- Pagproseso at pagbuod ng nilalaman
-- Pagsusuri ng datos at visualization
+- Pagproseso at pagbubuod ng nilalaman
+- Pagsusuri at pagsasalarawan ng datos
 - Pananaliksik at pagkuha ng impormasyon
-- Mga sistema ng suporta sa desisyon
+- Mga sistema ng suporta sa pagpapasya
 
 ## Arkitektura
 
@@ -69,20 +69,20 @@ Ipinapakita ng sample na ito kung paano gawing reusable tools ang mga modelo ng 
 ## Mga Kinakailangan
 
 ### Mga Kinakailangan sa Sistema
-- **Python**: 3.9+ na may suporta sa asyncio
-- **Node.js**: v18+ (para sa mga integrasyon sa JavaScript)
-- **Memory**: Inirerekomenda ang 12GB+
-- **Storage**: 10GB+ para sa mga modelo at tool
+- **Python**: 3.11–3.13 na may suporta sa asyncio
+- **Node.js**: v18 pataas (para sa mga integrasyong JavaScript)
+- **Memorya**: Inirerekomenda ang 12GB pataas
+- **Imbakan**: 10GB pataas para sa mga modelo at tool
 
 ### Mga Pangunahing Dependency
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Mga Dependency na Tukoy sa Framework
+### Mga Dependency na Partikular sa Framework
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## Mabilisang Pagsisimula
 
-### 1. Pangunahing Paglikha ng Tool
+### 1. Paglikha ng Pangunahing Tool
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. Integrasyon sa REST API
+### 3. Integrasyon ng REST API
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. Mga Tool na Nakabatay sa Class
+### 2. Mga Tool na Nakabatay sa Klase
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Mga Streaming Tool
+### 3. Mga Tool para sa Streaming
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### Integrasyon sa LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Integrasyon sa Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Integrasyon sa Command-Line
+### Integrasyon sa Command Line
 ```python
 import typer
 from rich.console import Console
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## Mga Advanced na Pattern
 
-### 1. Komposisyon ng Tool
+### 1. Pagbubuo ng mga Tool
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Pagkakabit ng Tool
+### 3. Pagkakadena ng mga Tool
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,9 +625,9 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## Pag-optimize ng Performance
+## Pag-optimize ng Pagganap
 
-### 1. Mga Estratehiya sa Caching
+### 1. Mga Estratehiya sa Pag-cache
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Pamamahala ng Model Pool
+### 2. Pamamahala ng Pool ng Modelo
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Batch Processing
+### 3. Pagproseso ng Batch
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Monitoring at Observability
+## Pagsubaybay at Pagmamasid
 
 ### 1. Mga Sukatan ng Tool
 ```python
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Monitoring ng Kalusugan
+### 2. Pagsubaybay sa Kalusugan
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Mga Natutunan
+## Mga Matututuhan
 
-Pagkatapos makumpleto ang sample na ito, mauunawaan mo ang:
+Pagkatapos makumpleto ang halimbawang ito, mauunawaan mo ang mga sumusunod:
 
 1. **Mga Pattern ng Integrasyon ng Tool**
-   - Disenyo ng tool na nakabatay sa function at class
+   - Disenyo ng tool na nakabatay sa function at klase
    - Mga pattern ng integrasyon ng Microsoft Foundry Local
-   - Validation ng schema at type safety
-   - Paghawak ng error at pag-recover
+   - Pagpapatunay ng schema at kaligtasan ng uri ng data
+   - Paghawak at pagbawi mula sa error
 
 2. **Integrasyon ng Framework**
-   - Pag-develop ng tool sa LangChain
+   - Pagbuo ng tool sa LangChain
    - Integrasyon ng function sa Semantic Kernel
    - Integrasyon ng framework ng REST API
-   - Pag-develop ng aplikasyon sa CLI
+   - Pagbuo ng application ng CLI
 
-3. **Mga Pagsasaalang-alang sa Produksyon**
-   - Mga estratehiya sa pag-optimize ng performance
-   - Pamamahala ng caching at resources
-   - Monitoring at observability
-   - Seguridad at validation
+3. **Mga Pagsasaalang-alang para sa Produksyon**
+   - Mga estratehiya sa pag-optimize ng pagganap
+   - Pag-cache at pamamahala ng mga resource
+   - Pagsubaybay at pagmamasid
+   - Seguridad at pagpapatunay
 
 4. **Mga Advanced na Pattern ng Tool**
-   - Komposisyon at pagkakabit ng tool
+   - Pagbubuo at pagkakadena ng mga tool
    - Pagproseso na may kamalayan sa konteksto
    - Mga operasyon sa batch at streaming
-   - Pag-develop ng custom na integrasyon
+   - Pagbuo ng pasadyang integrasyon
 
 ## Mga Susunod na Hakbang
 
-- **Mga Proyekto ng Integrasyon**: Bumuo ng mga custom na integrasyon gamit ang iyong mga paboritong framework
-- **Pag-develop ng Tool**: Gumawa ng mga espesyal na tool para sa iyong domain
-- **Pag-tune ng Performance**: I-optimize para sa iyong partikular na mga kaso ng paggamit
-- **Deployment sa Produksyon**: I-scale ang mga tool para sa paggamit sa enterprise
+- **Mga Proyekto sa Integrasyon**: Bumuo ng mga pasadyang integrasyon gamit ang mga framework na gusto mo
+- **Pagbuo ng Tool**: Gumawa ng mga espesyalisadong tool para sa iyong larangan
+- **Pag-aayos ng Pagganap**: I-optimize para sa mga partikular mong gamit
+- **Pag-deploy sa Produksyon**: Palakihin ang saklaw ng mga tool para magamit sa buong negosyo
 
 ## Pag-aambag
 
-Tingnan ang mga alituntunin ng pangunahing repository para sa mga tagubilin sa pag-aambag.
+Tingnan ang mga pangunahing alituntunin ng repository para sa mga tagubilin sa pag-aambag.
 
 ## Lisensya
 
-Ang sample na ito ay sumusunod sa parehong lisensya ng proyekto ng Microsoft Foundry Local.
+Saklaw ang halimbawang ito ng parehong lisensya ng proyekto ng Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

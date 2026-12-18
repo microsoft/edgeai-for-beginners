@@ -1,8 +1,8 @@
-# Bab 05 : SLMOps - Panduan Lengkap Operasi Model Bahasa Kecil
+# Bab 05: SLMOps - Panduan Lengkap Operasi Model Bahasa Kecil
 
 ## Ikhtisar
 
-SLMOps (Small Language Model Operations) adalah pendekatan revolusioner dalam penerapan AI yang mengutamakan efisiensi, hemat biaya, dan kemampuan komputasi di edge. Panduan lengkap ini mencakup seluruh siklus hidup operasi SLM, mulai dari memahami konsep dasar hingga menerapkan implementasi siap produksi.
+SLMOps (Operasi Model Bahasa Kecil) merupakan pendekatan revolusioner untuk penerapan AI yang mengutamakan efisiensi, efektivitas biaya, dan kemampuan komputasi edge. Panduan komprehensif ini membahas seluruh siklus hidup operasi SLM, mulai dari memahami konsep dasar hingga menerapkan deployment yang siap produksi.
 
 ---
 
@@ -10,82 +10,84 @@ SLMOps (Small Language Model Operations) adalah pendekatan revolusioner dalam pe
 
 **Merevolusi Operasi AI di Edge**
 
-Bab dasar ini memperkenalkan perubahan paradigma dari operasi AI skala besar tradisional ke Operasi Model Bahasa Kecil (SLMOps). Anda akan menemukan bagaimana SLMOps mengatasi tantangan kritis dalam penerapan AI skala besar sambil tetap menjaga efisiensi biaya dan kepatuhan privasi.
+Bab dasar ini memperkenalkan pergeseran paradigma dari operasi AI berskala besar tradisional ke Operasi Model Bahasa Kecil (SLMOps). Anda akan mengetahui bagaimana SLMOps menjawab tantangan penting dalam menerapkan AI pada skala besar sekaligus menjaga efisiensi biaya dan kepatuhan privasi.
 
-**Apa yang Akan Anda Pelajari:**
+**Yang Akan Anda Pelajari:**
 - Kemunculan dan pentingnya SLMOps dalam strategi AI modern
 - Bagaimana SLM menjembatani kesenjangan antara kinerja dan efisiensi sumber daya
-- Prinsip operasional inti termasuk manajemen sumber daya yang cerdas dan arsitektur yang mengutamakan privasi
-- Tantangan implementasi di dunia nyata dan solusinya
-- Dampak bisnis strategis dan keunggulan kompetitif
+- Prinsip operasional inti, termasuk pengelolaan sumber daya yang cerdas dan arsitektur yang mengutamakan privasi
+- Tantangan penerapan di dunia nyata beserta solusinya
+- Dampak strategis terhadap bisnis dan keunggulan kompetitif
 
-**Intisari Penting:** SLMOps mendemokratisasi penerapan AI dengan membuat kemampuan pemrosesan bahasa canggih dapat diakses oleh organisasi dengan infrastruktur teknis terbatas, memungkinkan siklus pengembangan yang lebih cepat dan biaya operasional yang lebih terprediksi.
+**Inti Penting:** SLMOps mendemokratisasi penerapan AI dengan menyediakan kemampuan pemrosesan bahasa tingkat lanjut bagi organisasi yang memiliki infrastruktur teknis terbatas, sehingga memungkinkan siklus pengembangan yang lebih cepat dan biaya operasional yang lebih terprediksi.
 
 ---
 
 ## [Bagian 2: Distilasi Model - Dari Teori ke Praktik](./02.SLMOps-Distillation.md)
 
-**Menciptakan Model Efisien Melalui Transfer Pengetahuan**
+**Menciptakan Model Efisien melalui Transfer Pengetahuan**
 
-Distilasi model adalah teknik utama untuk menciptakan model yang lebih kecil dan lebih efisien yang tetap mempertahankan kinerja model yang lebih besar. Bab ini memberikan panduan lengkap untuk menerapkan alur kerja distilasi yang mentransfer pengetahuan dari model guru besar ke model siswa yang lebih ringkas.
+Distilasi model merupakan teknik utama untuk menciptakan model yang lebih kecil dan efisien, tetapi tetap mempertahankan kinerja model yang lebih besar. Bab ini memberikan panduan komprehensif untuk menerapkan alur kerja distilasi yang mentransfer pengetahuan dari model guru berukuran besar ke model siswa yang ringkas.
 
-**Apa yang Akan Anda Pelajari:**
+**Yang Akan Anda Pelajari:**
 - Konsep dasar dan manfaat distilasi model
 - Proses distilasi dua tahap: pembuatan data sintetis dan pelatihan model siswa
-- Strategi implementasi praktis menggunakan model mutakhir seperti DeepSeek V3 dan Phi-4-mini
+- Strategi penerapan praktis menggunakan model mutakhir seperti DeepSeek V3 dan Phi-4-mini
 - Alur kerja distilasi Azure ML dengan contoh langsung
-- Praktik terbaik untuk penyetelan hyperparameter dan strategi evaluasi
-- Studi kasus dunia nyata yang menunjukkan peningkatan biaya dan kinerja yang signifikan
+- Praktik terbaik untuk penyetelan hiperparameter dan strategi evaluasi
+- Studi kasus nyata yang menunjukkan peningkatan signifikan dalam biaya dan kinerja
 
-**Intisari Penting:** Distilasi model memungkinkan organisasi mencapai pengurangan waktu inferensi hingga 85% dan penurunan kebutuhan memori hingga 95% sambil mempertahankan akurasi model asli sebesar 92%, membuat kemampuan AI canggih dapat diterapkan secara praktis.
-
----
-
-## [Bagian 3: Fine-Tuning - Menyesuaikan Model untuk Tugas Spesifik](./03.SLMOps-Finetuing.md)
-
-**Mengadaptasi Model Pra-latih untuk Kebutuhan Unik Anda**
-
-Fine-tuning mengubah model umum menjadi solusi khusus yang disesuaikan dengan kasus penggunaan dan domain spesifik Anda. Bab ini mencakup segala hal mulai dari penyesuaian parameter dasar hingga teknik canggih seperti LoRA dan QLoRA untuk kustomisasi model yang efisien.
-
-**Apa yang Akan Anda Pelajari:**
-- Ikhtisar lengkap metodologi fine-tuning dan aplikasinya
-- Berbagai jenis fine-tuning: full fine-tuning, parameter-efficient fine-tuning (PEFT), dan pendekatan spesifik tugas
-- Implementasi langsung menggunakan Microsoft Olive dengan contoh praktis
-- Teknik canggih termasuk pelatihan multi-adapter dan optimasi hyperparameter
-- Praktik terbaik untuk persiapan data, konfigurasi pelatihan, dan manajemen sumber daya
-- Tantangan umum dan solusi terbukti untuk proyek fine-tuning yang sukses
-
-**Intisari Penting:** Fine-tuning dengan alat seperti Microsoft Olive memungkinkan organisasi untuk secara efisien mengadaptasi model pra-latih sesuai kebutuhan spesifik sambil mengoptimalkan kinerja dan keterbatasan sumber daya, membuat AI mutakhir dapat diakses di berbagai aplikasi.
+**Inti Penting:** Distilasi model memungkinkan organisasi mengurangi waktu inferensi sebesar 85% dan kebutuhan memori sebesar 95% sambil mempertahankan 92% akurasi model asli, sehingga kemampuan AI tingkat lanjut dapat diterapkan secara praktis.
 
 ---
 
-## [Bagian 4: Penerapan - Implementasi Model Siap Produksi](./04.SLMOps.Deployment.md)
+## [Bagian 3: Penyetelan Halus - Menyesuaikan Model untuk Tugas Tertentu](./03.SLMOps-Finetuing.md)
 
-**Membawa Model yang Telah Di-tuning ke Produksi dengan Foundry Local**
+**Menyesuaikan Model Pralatih dengan Kebutuhan Unik Anda**
 
-Bab terakhir berfokus pada fase penerapan yang kritis, mencakup konversi model, kuantisasi, dan konfigurasi produksi. Anda akan belajar cara menerapkan model yang telah di-tuning dan dikuantisasi menggunakan Foundry Local untuk kinerja dan pemanfaatan sumber daya yang optimal.
+Penyetelan halus mengubah model serbaguna menjadi solusi khusus yang disesuaikan dengan kasus penggunaan dan bidang Anda. Bab ini membahas segala hal, mulai dari penyesuaian parameter dasar hingga teknik lanjutan seperti LoRA dan QLoRA untuk kustomisasi model yang efisien.
 
-**Apa yang Akan Anda Pelajari:**
-- Prosedur pengaturan lingkungan lengkap dan instalasi alat
-- Teknik konversi dan kuantisasi model untuk berbagai skenario penerapan
-- Konfigurasi penerapan Foundry Local dengan optimasi spesifik model
-- Metodologi benchmarking kinerja dan validasi kualitas
-- Pemecahan masalah umum dalam penerapan dan strategi optimasi
-- Praktik terbaik untuk pemantauan dan pemeliharaan produksi
+**Yang Akan Anda Pelajari:**
+- Ikhtisar komprehensif metodologi penyetelan halus dan penerapannya
+- Berbagai jenis penyetelan halus: penyetelan halus penuh, penyetelan halus yang efisien dari segi parameter (PEFT), dan pendekatan khusus tugas
+- Penerapan langsung menggunakan Microsoft Olive dengan contoh praktis
+- Teknik lanjutan, termasuk pelatihan multi-adapter dan optimisasi hiperparameter
+- Praktik terbaik untuk persiapan data, konfigurasi pelatihan, dan pengelolaan sumber daya
+- Tantangan umum dan solusi terbukti untuk proyek penyetelan halus yang sukses
 
-**Intisari Penting:** Konfigurasi penerapan yang tepat dengan teknik kuantisasi dapat mencapai pengurangan ukuran hingga 75% sambil mempertahankan kualitas model yang dapat diterima, memungkinkan penerapan produksi yang efisien di berbagai konfigurasi perangkat keras.
+**Inti Penting:** Penyetelan halus dengan alat seperti Microsoft Olive memungkinkan organisasi menyesuaikan model pralatih secara efisien untuk kebutuhan tertentu sekaligus mengoptimalkan kinerja dan keterbatasan sumber daya, sehingga AI mutakhir dapat digunakan dalam beragam aplikasi.
+
+---
+
+## [Bagian 4: Deployment - Implementasi Model Siap Produksi](./04.SLMOps.Deployment.md)
+
+**Menerapkan Model yang Telah Disetel Halus ke Produksi dengan Foundry Local**
+
+Bab terakhir berfokus pada tahap deployment yang penting, mencakup konversi model, kuantisasi, dan konfigurasi produksi. Anda akan mempelajari cara menerapkan model terkuantisasi yang telah disetel halus menggunakan Foundry Local untuk mengoptimalkan kinerja dan pemanfaatan sumber daya.
+
+**Yang Akan Anda Pelajari:**
+- Prosedur lengkap penyiapan lingkungan dan instalasi alat
+- Teknik konversi dan kuantisasi model untuk berbagai skenario deployment
+- Konfigurasi deployment Foundry Local dengan optimisasi khusus model
+- Metodologi tolok ukur kinerja dan validasi kualitas
+- Pemecahan masalah deployment umum dan strategi optimisasi
+- Praktik terbaik pemantauan dan pemeliharaan produksi
+
+**Inti Penting:** Konfigurasi deployment yang tepat dengan teknik kuantisasi dapat mengurangi ukuran hingga 75% dengan tetap mempertahankan kualitas model yang memadai, sehingga memungkinkan deployment produksi yang efisien di berbagai konfigurasi perangkat keras.
 
 ---
 
 ## Memulai
 
-Panduan ini dirancang untuk membawa Anda melalui perjalanan SLMOps secara lengkap, mulai dari memahami konsep dasar hingga menerapkan implementasi siap produksi. Setiap bab dibangun di atas bab sebelumnya, memberikan pemahaman teoretis dan keterampilan implementasi praktis.
+Panduan ini dirancang untuk memandu Anda melalui seluruh perjalanan SLMOps, mulai dari memahami konsep dasar hingga menerapkan deployment yang siap produksi. Setiap bab dibangun berdasarkan bab sebelumnya, dengan memberikan pemahaman teoretis sekaligus keterampilan penerapan praktis.
 
-Apakah Anda seorang data scientist yang ingin mengoptimalkan penerapan model, seorang engineer DevOps yang menerapkan operasi AI, atau seorang pemimpin teknis yang mengevaluasi SLMOps untuk organisasi Anda, panduan lengkap ini menyediakan pengetahuan dan alat yang diperlukan untuk berhasil menerapkan Operasi Model Bahasa Kecil.
+Baik Anda seorang ilmuwan data yang ingin mengoptimalkan deployment model, teknisi DevOps yang menerapkan operasi AI, maupun pemimpin teknis yang mengevaluasi SLMOps untuk organisasi Anda, panduan komprehensif ini menyediakan pengetahuan dan alat yang diperlukan untuk menerapkan Operasi Model Bahasa Kecil dengan sukses.
 
-**Siap memulai?** Mulailah dengan Bab 1 untuk memahami prinsip dasar SLMOps dan bangun fondasi Anda untuk teknik implementasi lanjutan yang dibahas di bab-bab berikutnya.
+**Siap memulai?** Mulailah dengan Bab 1 untuk memahami prinsip dasar SLMOps dan membangun landasan bagi teknik penerapan lanjutan yang dibahas dalam bab-bab berikutnya.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

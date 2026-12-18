@@ -1,21 +1,21 @@
-# Sesi 6: Foundry Local – Model Sebagai Alat
+# Sesi 6: Foundry Local – Model sebagai Alat
 
 ## Abstrak
 
-Anggap model sebagai alat yang boleh digabungkan dalam lapisan operasi AI tempatan. Sesi ini menunjukkan cara untuk menghubungkan beberapa panggilan SLM/LLM khusus, mengarahkan tugas secara selektif, dan mendedahkan permukaan SDK yang disatukan kepada aplikasi. Anda akan membina router model ringan + perancang tugas, mengintegrasikannya ke dalam skrip aplikasi, dan menggariskan laluan penskalaan ke Azure AI Foundry untuk beban kerja pengeluaran.
+Anggap model sebagai alat boleh gubah dalam lapisan operasi AI setempat. Sesi ini menunjukkan cara merangkaikan berbilang panggilan SLM khusus/LLM, menghala tugas secara terpilih dan mendedahkan permukaan SDK bersatu kepada aplikasi. Anda akan membina penghala model + perancang tugas yang ringan, menyepadukannya ke dalam skrip aplikasi dan menggariskan laluan penskalaan ke Azure AI Foundry untuk beban kerja pengeluaran.
 
 ## Objektif Pembelajaran
 
-- **Konsepsikan** model sebagai alat atomik dengan keupayaan yang diisytiharkan
-- **Arahkan** permintaan berdasarkan niat / penilaian heuristik
-- **Rantai** output merentasi tugas berbilang langkah (pecahkan → selesaikan → perbaiki)
-- **Integrasikan** API klien bersatu untuk aplikasi hiliran
+- **Fahami konsep** model sebagai alat atomik dengan keupayaan yang diisytiharkan
+- **Halakan** permintaan berdasarkan niat / pemarkahan heuristik
+- **Rangkaikan** output merentas tugas berbilang langkah (uraikan → selesaikan → perhalus)
+- **Sepadukan** API klien bersatu untuk aplikasi hiliran
 - **Skalakan** reka bentuk ke awan (kontrak serasi OpenAI yang sama)
 
 ## Prasyarat
 
-- Sesi 1–5 telah diselesaikan
-- Beberapa model tempatan telah di-cache (contohnya, `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Sesi 1–5 telah selesai
+- Berbilang model setempat telah dicache (cth., `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Petikan Persekitaran Merentas Platform
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,18 +32,17 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Akses perkhidmatan Jauh/VM dari macOS:
+Akses perkhidmatan VM jauh dari macOS:/Akses perkhidmatan VM jauh dari macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Aliran Demo (30 min)
 
-## Aliran Demo (30 minit)
-
-### 1. Pengisytiharan Keupayaan Alat (5 minit)
+### 1. Pengisytiharan Keupayaan Alat (5 min)
 
 Cipta `samples/06-tools/models_catalog.py`:
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Pengesanan Niat & Penghalaan (8 minit)
+### 2. Pengesanan Niat & Penghalaan (8 min)
 
 Cipta `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Rantaian Tugas Berbilang Langkah (7 minit)
+### 3. Perangkaian Tugas Berbilang Langkah (7 min)
 
 Cipta `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Cipta `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,43 +176,42 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Projek Permulaan: Sesuaikan `06-models-as-tools` (5 minit)
+### 4. Projek Permulaan: Sesuaikan `06-models-as-tools` (5 min)
 
 Penambahbaikan:
-- Tambah sokongan token penstriman (kemas kini UI progresif)
-- Tambah penilaian keyakinan: pertindihan leksikal atau rubrik prompt
-- Eksport JSON jejak (niat → model → latensi → penggunaan token)
+- Tambahkan sokongan token penstriman (kemas kini UI berperingkat)
+- Tambahkan pemarkahan keyakinan: pertindihan leksikal atau rubrik prompt
+- Eksport JSON jejak (niat → model → kependaman → penggunaan token)
 - Laksanakan penggunaan semula cache untuk sublangkah berulang
 
-### 5. Laluan Penskalaan ke Azure (5 minit)
+### 5. Laluan Penskalaan ke Azure (5 min)
 
-| Lapisan | Tempatan (Foundry) | Awan (Azure AI Foundry) | Strategi Peralihan |
-|---------|---------------------|-------------------------|---------------------|
-| Penghalaan | Python Heuristik | Perkhidmatan mikro tahan lama | Bekas & gunakan API |
-| Model | SLMs di-cache | Penggunaan terurus | Peta nama tempatan ke ID penggunaan |
-| Pemerhatian | Statistik CLI/manual | Log pusat & metrik | Tambah acara jejak berstruktur |
-| Keselamatan | Hanya hos tempatan | Pengesahan Azure / rangkaian | Perkenalkan peti kunci untuk rahsia |
-| Kos | Sumber peranti | Penagihan penggunaan | Tambah pengawal belanjawan |
+| Lapisan | Setempat (Foundry) | Awan (Azure AI Foundry) | Strategi Peralihan |
+|-------|-----------------|--------------------------|---------------------|
+| Penghalaan | Python heuristik | Perkhidmatan mikro tahan lama | Bekunkan dalam kontena & gunakan API |
+| Model | SLM dicache | Penggunaan terurus | Petakan nama setempat kepada ID penggunaan |
+| Kebolehcerapan | Statistik CLI/manual | Pengelogan & metrik berpusat | Tambahkan peristiwa jejak berstruktur |
+| Keselamatan | Hos setempat sahaja | Pengesahan Azure / rangkaian | Perkenalkan peti kunci untuk rahsia |
+| Kos | Sumber peranti | Pengebilan berdasarkan penggunaan | Tambahkan perlindungan belanjawan |
 
 ## Senarai Semak Pengesahan
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Jangka pemilihan model berdasarkan niat dan output akhir yang diperbaiki.
+Jangkakan pemilihan model berasaskan niat dan output akhir yang diperhalus.
 
 ## Penyelesaian Masalah
 
 | Masalah | Punca | Penyelesaian |
-|---------|-------|--------------|
-| Semua tugas diarahkan ke model yang sama | Peraturan lemah | Perkayakan set regex INTENT_RULES |
-| Saluran gagal di pertengahan langkah | Model tidak dimuatkan | Jalankan `foundry model run <model>` |
-| Kohesi output rendah | Tiada fasa pembaikan | Tambah langkah ringkasan/pengesahan |
+|---------|-------|-----|
+| Semua tugas dihalakan kepada model yang sama | Peraturan lemah | Perkayakan INTENT_RULES set regex |
+| Saluran paip gagal di pertengahan langkah | Model belum dimuatkan | Jalankan `foundry run <model>` |
+| Kesepaduan output rendah | Tiada fasa perhalusan | Tambahkan pemeringkasan/laluan pengesahan |
 
 ## Rujukan
 
@@ -212,28 +221,27 @@ Jangka pemilihan model berdasarkan niat dan output akhir yang diperbaiki.
 
 ---
 
-**Tempoh Sesi**: 30 minit  
-**Kesukaran**: Pakar
+**Tempoh Sesi**: 30 min  
+**Tahap Kesukaran**: Pakar
 
-## Senario Contoh & Pemetaan Bengkel
+## Pemetaan Senario Contoh & Bengkel
 
-| Skrip / Buku Nota Bengkel | Senario | Objektif | Sumber Dataset / Katalog |
-|---------------------------|---------|----------|---------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Pembantu pemaju yang mengendalikan prompt niat campuran (refaktor, ringkasan, klasifikasi) | Penghalaan niat heuristik → alias model dengan penggunaan token | `CATALOG` sebaris + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Perancangan & pembaikan berbilang langkah untuk tugas bantuan pengekodan kompleks | Pecahkan → pelaksanaan khusus → langkah pembaikan ringkasan | `CATALOG` yang sama; langkah-langkah diperoleh daripada output pelan |
+| Skrip Bengkel / Buku Nota | Senario | Objektif | Set Data / Sumber Katalog |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Pembantu pembangun yang mengendalikan prompt dengan niat bercampur (pemfaktoran semula, pemeringkasan, pengelasan) | Penghalaan niat heuristik → alias model dengan penggunaan token | Sebaris `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Perancangan berbilang langkah & perhalusan untuk tugas bantuan pengekodan yang kompleks | Uraikan → pelaksanaan khusus → langkah perhalusan pemeringkasan | Sama `CATALOG`; langkah diterbitkan daripada output rancangan |
 
 ### Naratif Senario
-Alat produktiviti kejuruteraan menerima tugas heterogen: refaktor kod, ringkaskan nota seni bina, klasifikasikan maklum balas. Untuk meminimumkan latensi & penggunaan sumber, model umum kecil merancang dan meringkaskan, model khusus kod mengendalikan refaktor, dan model ringan yang mampu mengklasifikasikan melabelkan maklum balas. Skrip saluran menunjukkan rantaian + pembaikan; skrip penghala mengasingkan penghalaan prompt tunggal adaptif.
+Alat produktiviti kejuruteraan menerima pelbagai tugas: memfaktorkan semula kod, meringkaskan nota seni bina dan mengelaskan maklum balas. Untuk meminimumkan kependaman & penggunaan sumber, model umum kecil merancang dan meringkaskan, model khusus kod mengendalikan pemfaktoran semula, dan model ringan yang mampu mengelaskan melabel maklum balas. Skrip saluran paip menunjukkan perangkaian + perhalusan; skrip penghala mengasingkan penghalaan adaptif prompt tunggal.
 
-### Snapshot Katalog
+### Petikan Katalog
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-
 
 ### Contoh Prompt Ujian
 ```json
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
 ### Sambungan Jejak (Pilihan)
-Tambah baris JSON jejak per langkah untuk `models_pipeline.py`:
+Tambahkan baris JSON jejak bagi setiap langkah untuk `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,24 +265,23 @@ trace.append({
 })
 ```
 
-
 ### Heuristik Eskalasi (Idea)
-Jika pelan mengandungi kata kunci seperti "optimumkan", "keselamatan", atau panjang langkah > 280 aksara → eskalasi ke model lebih besar (contohnya, `gpt-oss-20b`) untuk langkah itu sahaja.
+Jika rancangan mengandungi kata kunci seperti "optimize", "security" atau panjang langkah > 280 aksara → eskalasi kepada model yang lebih besar (cth., `gpt-oss-20b`) untuk langkah itu sahaja.
 
 ### Penambahbaikan Pilihan
 
-| Kawasan | Penambahbaikan | Nilai | Petunjuk |
-|---------|----------------|-------|----------|
-| Cache | Penggunaan semula objek pengurus + klien | Latensi lebih rendah, kurang overhead | Gunakan `workshop_utils.get_client` |
-| Metrik Penggunaan | Tangkap token & latensi per langkah | Profiling & pengoptimuman | Ukur setiap panggilan yang diarahkan; simpan dalam senarai jejak |
-| Penghalaan Adaptif | Keyakinan / kesedaran kos | Perdagangan kualiti-kos yang lebih baik | Tambah penilaian: jika prompt > N aksara atau regex sepadan domain → eskalasi ke model lebih besar |
-| Pendaftaran Keupayaan Dinamik | Katalog muat semula panas | Tiada keperluan untuk memulakan semula | Muatkan `catalog.json` semasa runtime; pantau cap masa fail |
-| Strategi Sandaran | Ketahanan semasa kegagalan | Ketersediaan lebih tinggi | Cuba utama → pada pengecualian alias sandaran |
-| Saluran Penstriman | Maklum balas awal | Penambahbaikan UX | Alirkan setiap langkah dan penampan input pembaikan akhir |
-| Vektor Embedding Niat | Penghalaan lebih halus | Ketepatan niat lebih tinggi | Embed prompt, kluster & peta centroid → keupayaan |
-| Eksport Jejak | Rantaian boleh diaudit | Pematuhan/pelaporan | Emit baris JSON: langkah, niat, model, latensi_ms, token |
-| Simulasi Kos | Anggaran pra-awan | Perancangan belanjawan | Tetapkan kos/tokens notional per model & agregat per tugas |
-| Mod Deterministik | Repro reprodusibiliti | Penanda aras stabil | Env: `temperature=0`, kiraan langkah tetap |
+| Bidang | Penambahbaikan | Nilai | Petunjuk |
+|------|-------------|-------|------|
+| Pengecachingan | Gunakan semula objek pengurus + klien | Kependaman lebih rendah, overhed lebih sedikit | Gunakan `workshop_utils.get_client` |
+| Metrik Penggunaan | Rekod token & kependaman bagi setiap langkah | Pemprofilan & pengoptimuman | Catat masa setiap panggilan yang dihalakan; simpan dalam senarai jejak |
+| Penghalaan Adaptif | Keyakinan / peka kos | Keseimbangan kualiti-kos yang lebih baik | Tambahkan pemarkahan: jika prompt > N aksara atau regex sepadan dengan domain → eskalasi kepada model yang lebih besar |
+| Pendaftaran Keupayaan Dinamik | Muat semula katalog secara langsung | Tiada penggunaan semula selepas mula semula | Muatkan `catalog.json` semasa masa jalan; pantau cap masa fail |
+| Strategi Sandaran | Keteguhan semasa kegagalan | Ketersediaan lebih tinggi | Cuba yang utama → jika berlaku pengecualian, gunakan alias sandaran |
+| Saluran Paip Penstriman | Maklum balas awal | Penambahbaikan UX | Strim setiap langkah dan tampan input perhalusan akhir |
+| Benaman Vektor Niat | Penghalaan yang lebih terperinci | Ketepatan niat lebih tinggi | Benamkan prompt, kelompokkan & petakan sentroid → keupayaan |
+| Eksport Jejak | Rantaian yang boleh diaudit | Pematuhan/pelaporan | Pancarkan baris JSON: langkah, niat, model, latency_ms, token |
+| Simulasi Kos | Anggaran sebelum awan | Perancangan belanjawan | Tetapkan kos anggaran/token bagi setiap model & agregat bagi setiap tugas |
+| Mod Deterministik | Kebolehulangan yang boleh dihasilkan semula | Penanda aras yang stabil | Persekitaran: `temperature=0`, bilangan langkah tetap |
 
 #### Contoh Struktur Jejak
 
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Lakaran Eskalasi Adaptif
+#### Gambaran Eskalasi Adaptif
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Muat Semula Panas Katalog Model
+#### Muat Semula Katalog Model Secara Langsung
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

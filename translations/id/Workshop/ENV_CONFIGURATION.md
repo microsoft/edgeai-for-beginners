@@ -1,10 +1,10 @@
 # Panduan Konfigurasi Lingkungan
 
-## Ikhtisar
+## Ringkasan
 
-Contoh Workshop menggunakan variabel lingkungan untuk konfigurasi, yang terpusat dalam file `.env` di root repositori. Hal ini memungkinkan penyesuaian yang mudah tanpa perlu mengubah kode.
+Sampel Workshop menggunakan variabel lingkungan untuk konfigurasi, yang dipusatkan di `.env` file di akar repositori. Ini memungkinkan penyesuaian dengan mudah tanpa mengubah kode.
 
-## Panduan Cepat
+## Mulai Cepat
 
 ### 1. Verifikasi Prasyarat
 
@@ -13,15 +13,15 @@ Contoh Workshop menggunakan variabel lingkungan untuk konfigurasi, yang terpusat
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Konfigurasi Lingkungan
+### 2. Konfigurasikan Lingkungan
 
-File `.env` sudah dikonfigurasi dengan pengaturan default yang sesuai. Sebagian besar pengguna tidak perlu mengubah apa pun.
+File `.env` sudah dikonfigurasi dengan nilai bawaan yang sesuai. Sebagian besar pengguna tidak perlu mengubah apa pun.
 
 **Opsional**: Tinjau dan sesuaikan pengaturan:
 ```bash
@@ -49,80 +49,80 @@ python -m session01.chat_bootstrap "Your question here"
 
 ### Konfigurasi Inti
 
-| Variabel | Default | Deskripsi |
+| Variabel | Nilai Bawaan | Deskripsi |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Model default untuk contoh |
-| `FOUNDRY_LOCAL_ENDPOINT` | (kosong) | Menimpa endpoint layanan |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Model bawaan untuk sampel |
+| `FOUNDRY_LOCAL_ENDPOINT` | (kosong) | Terhubung ke layanan yang kompatibel dengan OpenAI yang sudah ada |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL pengikatan layanan web SDK lokal opsional |
 | `PYTHONPATH` | Jalur Workshop | Jalur pencarian modul Python |
 
-**Kapan harus mengatur FOUNDRY_LOCAL_ENDPOINT:**
-- Instance Foundry Local jarak jauh
-- Konfigurasi port khusus
-- Pemisahan pengembangan/produksi
+**Kapan harus diatur FOUNDRY_LOCAL_ENDPOINT:**
+- Instans Foundry Local jarak jauh
+- Gunakan HTTPS untuk host non-loopback; HTTP hanya diterima untuk localhost atau IP loopback.
 
 **Contoh:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Variabel Khusus Sesi
 
-#### Sesi 02: RAG Pipeline
-| Variabel | Default | Tujuan |
+#### Sesi 02: Pipeline RAG
+| Variabel | Nilai Bawaan | Tujuan |
 |----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model embedding |
-| `RAG_QUESTION` | Sudah dikonfigurasi | Pertanyaan uji |
+| `RAG_QUESTION` | Sudah dikonfigurasi sebelumnya | Pertanyaan pengujian |
 
 #### Sesi 03: Benchmarking
-| Variabel | Default | Tujuan |
+| Variabel | Nilai Bawaan | Tujuan |
 |----------|---------|---------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Model untuk benchmarking |
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Model yang akan di-benchmark |
 | `BENCH_ROUNDS` | `3` | Iterasi per model |
-| `BENCH_PROMPT` | Sudah dikonfigurasi | Prompt uji |
-| `BENCH_STREAM` | `0` | Mengukur latensi token pertama |
+| `BENCH_PROMPT` | Sudah dikonfigurasi sebelumnya | Prompt pengujian |
+| `BENCH_STREAM` | `0` | Ukur latensi token pertama |
 
 #### Sesi 04: Perbandingan Model
-| Variabel | Default | Tujuan |
+| Variabel | Nilai Bawaan | Tujuan |
 |----------|---------|---------|
-| `SLM_ALIAS` | `phi-4-mini` | Model bahasa kecil |
+| `SLM_ALIAS` | `qwen3-0.6b` | Model bahasa kecil |
 | `LLM_ALIAS` | `qwen2.5-7b` | Model bahasa besar |
-| `COMPARE_PROMPT` | Sudah dikonfigurasi | Prompt perbandingan |
-| `COMPARE_RETRIES` | `2` | Upaya ulang |
+| `COMPARE_PROMPT` | Sudah dikonfigurasi sebelumnya | Prompt perbandingan |
+| `COMPARE_RETRIES` | `2` | Upaya percobaan ulang |
 
 #### Sesi 05: Orkestrasi Multi-Agen
-| Variabel | Default | Tujuan |
+| Variabel | Nilai Bawaan | Tujuan |
 |----------|---------|---------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Model agen peneliti |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Model agen editor |
-| `AGENT_QUESTION` | Sudah dikonfigurasi | Pertanyaan uji |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Model agen peneliti |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Model agen editor |
+| `AGENT_QUESTION` | Sudah dikonfigurasi sebelumnya | Pertanyaan pengujian |
 
 ### Konfigurasi Keandalan
 
-| Variabel | Default | Tujuan |
+| Variabel | Nilai Bawaan | Tujuan |
 |----------|---------|---------|
 | `SHOW_USAGE` | `1` | Cetak penggunaan token |
-| `RETRY_ON_FAIL` | `1` | Aktifkan logika ulang |
-| `RETRY_BACKOFF` | `1.0` | Penundaan ulang (detik) |
+| `RETRY_ON_FAIL` | `1` | Aktifkan logika percobaan ulang |
+| `RETRY_BACKOFF` | `1.0` | Jeda percobaan ulang (detik) |
 
 ## Konfigurasi Umum
 
 ### Pengaturan Pengembangan (Iterasi Cepat)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Pengaturan Produksi (Fokus Kualitas)
+### Pengaturan Produksi (Fokus pada Kualitas)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
@@ -131,59 +131,59 @@ SHOW_USAGE=0
 
 ### Pengaturan Benchmarking
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
 ### Spesialisasi Multi-Agen
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Pengembangan Jarak Jauh
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Model yang Direkomendasikan
 
 ### Berdasarkan Kasus Penggunaan
 
-**Tujuan Umum:**
-- `phi-4-mini` - Keseimbangan kualitas dan kecepatan
+**Penggunaan Umum:**
+- `phi-4-mini` - Kualitas dan kecepatan seimbang
 
-**Respon Cepat:**
-- `qwen2.5-0.5b` - Sangat cepat, baik untuk klasifikasi
-- `phi-4-mini` - Cepat dengan kualitas baik
+**Respons Cepat:**
+- `qwen2.5-0.5b` - Sangat cepat, bagus untuk klasifikasi
+- `phi-4-mini` - Cepat dengan kualitas bagus
 
 **Kualitas Tinggi:**
 - `qwen2.5-7b` - Kualitas terbaik, penggunaan sumber daya lebih tinggi
-- `phi-4-mini` - Kualitas baik, sumber daya lebih rendah
+- `phi-4-mini` - Kualitas bagus, kebutuhan sumber daya lebih rendah
 
-**Generasi Kode:**
-- `deepseek-coder-1.3b` - Spesialisasi untuk kode
-- `phi-4-mini` - Pengkodean tujuan umum
+**Pembuatan Kode:**
+- `qwen2.5-coder-0.5b` - Dikhususkan untuk kode
+- `phi-4-mini` - Pengodean untuk penggunaan umum
 
 ### Berdasarkan Ketersediaan Sumber Daya
 
-**Sumber Daya Rendah (< 8GB RAM):**
+**Sumber Daya Rendah (< RAM 8GB):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Sumber Daya Sedang (8-16GB RAM):**
+**Sumber Daya Menengah (RAM 8–16GB):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Sumber Daya Tinggi (16GB+ RAM):**
+**Sumber Daya Tinggi (RAM 16GB+):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
@@ -192,20 +192,23 @@ LLM_ALIAS=qwen2.5-14b
 
 ## Konfigurasi Lanjutan
 
-### Endpoint Khusus
+### Endpoint Kustom
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Temperatur & Sampling (Menimpa di Kode)
+### Temperatur & Pengambilan Sampel (Ganti di Kode)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Pengaturan Hybrid Azure OpenAI
+### Pengaturan Hibrida Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,8 +225,11 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Sampel cloud Azure menggunakan API Foundry Models v1 yang tersedia secara umum di
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; tidak diperlukan `api-version` pengaturan bertanggal.
+Lihat [siklus hidup API v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Pemecahan Masalah
 
@@ -260,14 +266,14 @@ pwd  # Should be in Workshop or repository root
 **Solusi:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -276,7 +282,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ### Model Tidak Ditemukan
 
 **Gejala:**
-- Kesalahan "Model tidak ditemukan"
+- Kesalahan "Model not found"
 - "Alias tidak dikenali"
 
 **Solusi:**
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Kesalahan Impor
 
 **Gejala:**
-- Kesalahan "Modul tidak ditemukan"
+- Kesalahan "Module not found"
 
 **Solusi:**
 
@@ -307,7 +313,7 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Pengujian Konfigurasi
+## Menguji Konfigurasi
 
 ### Verifikasi Pemuatan Lingkungan
 
@@ -336,27 +342,35 @@ print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Praktik Keamanan Terbaik
+## Praktik Terbaik Keamanan
 
-### 1. Jangan Pernah Menyimpan Rahasia
+### 1. Jangan Pernah Meng-commit Rahasia
 
 ```bash
 # .gitignore should include:
@@ -373,7 +387,7 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Putar Ulang Kunci API
+### 3. Rotasi Kunci API
 
 ```bash
 # For Azure OpenAI or other cloud services
@@ -383,8 +397,11 @@ except Exception as e:
 ### 4. Gunakan Konfigurasi Khusus Lingkungan
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -393,23 +410,23 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ## Dokumentasi SDK
 
 - **Repositori Utama**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **Dokumentasi API**: Periksa repositori SDK untuk yang terbaru
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Dokumentasi API**: Periksa repositori SDK untuk versi terbaru
 
 ## Sumber Daya Tambahan
 
 - `QUICK_START.md` - Panduan memulai
-- `Workshop/samples/*/README.md` - Panduan khusus contoh
+- `Workshop/samples/*/README.md` - Panduan khusus sampel
 
 ---
 
 **Terakhir Diperbarui**: 2025-01-08  
 **Versi**: 2.0  
-**SDK**: Foundry Local Python SDK (terbaru)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

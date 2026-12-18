@@ -1,193 +1,134 @@
-# EdgeAI untuk Pemula: Laluan Pembelajaran dan Jadual Kajian
+# EdgeAI untuk Pemula: Laluan Pembelajaran dan Jadual Belajar
 
-### Laluan Pembelajaran Tumpuan (1 minggu)
+Kursus ini merangkumi pengenalan dan Modul 01–08. Gunakan laluan di bawah untuk
+memilih urutan yang sesuai dengan matlamat anda, kemudian pilih latihan dan
+contoh yang berkaitan.
 
-| Hari | Fokus | Anggaran Jam |
-|------|-------|--------------|
-| Hari 0 | Modul 0: Pengenalan kepada EdgeAI | 1-2 jam |
-| Hari 1 | Modul 1: Asas EdgeAI | 3 jam |
-| Hari 2 | Modul 2: Asas SLM | 3 jam |
-| Hari 3 | Modul 3: Penggunaan SLM | 2 jam |
-| Hari 4-5 | Modul 4: Pengoptimuman Model (6 rangka kerja) | 4 jam |
-| Hari 6 | Modul 5: SLMOps | 3 jam |
-| Hari 7 | Modul 6-7: Ejen AI & Alat Pembangunan | 4 jam |
-| Hari 8 | Modul 8: Toolkit Tempatan Foundry (Pelaksanaan Moden) | 1 jam |
-
-### Laluan Pembelajaran Tumpuan (2 minggu)
-
-| Hari | Fokus | Anggaran Jam |
-|------|-------|--------------|
-| Hari 1-2 | Modul 1: Asas EdgeAI | 3 jam |
-| Hari 3-4 | Modul 2: Asas SLM | 3 jam |
-| Hari 5-6 | Modul 3: Penggunaan SLM | 2 jam |
-| Hari 7-8 | Modul 4: Pengoptimuman Model | 4 jam |
-| Hari 9-10 | Modul 5: SLMOps | 3 jam |
-| Hari 11-12 | Modul 6: Ejen AI | 2 jam |
-| Hari 13-14 | Modul 7: Alat Pembangunan | 3 jam |
-
-### Kajian Separuh Masa (4 minggu)
-
-| Minggu | Fokus | Anggaran Jam |
-|--------|-------|--------------|
-| Minggu 1 | Modul 1-2: Asas & Asas SLM | 6 jam |
-| Minggu 2 | Modul 3-4: Penggunaan & Pengoptimuman | 6 jam |
-| Minggu 3 | Modul 5-6: SLMOps & Ejen AI | 5 jam |
-| Minggu 4 | Modul 7: Alat Pembangunan & Integrasi | 3 jam |
-
-| Hari | Fokus | Anggaran Jam |
-|------|-------|--------------|
-| Hari 0 | Modul 0: Pengenalan kepada EdgeAI | 1-2 jam |
-| Hari 1-2 | Modul 1: Asas EdgeAI | 3 jam |
-| Hari 3-4 | Modul 2: Asas SLM | 3 jam |
-| Hari 5-6 | Modul 3: Penggunaan SLM | 2 jam |
-| Hari 7-8 | Modul 4: Pengoptimuman Model | 4 jam |
-| Hari 9-10 | Modul 5: SLMOps | 3 jam |
-| Hari 11-12 | Modul 6: Sistem Ejen SLM | 2 jam |
-| Hari 13-14 | Modul 7: Contoh Pelaksanaan EdgeAI | 2 jam |
-
-| Modul | Tarikh Siap | Jam Dihabiskan | Pengajaran Utama |
-|-------|------------|----------------|------------------|
-| Modul 0: Pengenalan kepada EdgeAI | | | |
-| Modul 1: Asas EdgeAI | | | |
-| Modul 2: Asas SLM | | | |
-| Modul 3: Penggunaan SLM | | | |
-| Modul 4: Pengoptimuman Model (6 rangka kerja) | | | |
-| Modul 5: SLMOps | | | |
-| Modul 6: Sistem Ejen SLM | | | |
-| Modul 7: Contoh Pelaksanaan EdgeAI | | | |
-| Latihan Praktikal | | | |
-| Mini-Projek | | | |
-
-### Kajian Separuh Masa (4 minggu)
-
-| Minggu | Fokus | Anggaran Jam |
-|--------|-------|--------------|
-| Minggu 1 | Modul 1-2: Asas & Asas SLM | 6 jam |
-| Minggu 2 | Modul 3-4: Penggunaan & Pengoptimuman | 6 jam |
-| Minggu 3 | Modul 5-6: SLMOps & Ejen AI | 5 jam |
-| Minggu 4 | Modul 7: Alat Pembangunan & Integrasi | 3 jam |
+Repositori ini tidak menetapkan satu jumlah tempoh yang disahkan. Module08 menyenaraikan
+anggaran bagi setiap bahagian, tetapi beberapa bahagian menggunakan semula contoh yang sama. Anggap anggaran tersebut
+sebagai panduan untuk setiap bahagian, bukan masa yang diperlukan untuk mengikuti satu
+kursus lengkap dari awal hingga akhir.
 
 ## Pengenalan
 
-Selamat datang ke panduan kajian EdgeAI untuk Pemula! Dokumen ini direka untuk membantu anda menavigasi bahan kursus dengan berkesan dan memaksimumkan pengalaman pembelajaran anda. Ia menyediakan laluan pembelajaran yang terstruktur, jadual kajian yang disyorkan, ringkasan konsep utama, dan sumber tambahan untuk memperdalam pemahaman anda tentang teknologi Edge AI.
+Selamat datang ke panduan belajar EdgeAI untuk Pemula! Dokumen ini direka untuk membantu anda menavigasi bahan kursus dengan berkesan dan memaksimumkan pengalaman pembelajaran anda. Dokumen ini menyediakan laluan pembelajaran berstruktur, jadual belajar yang dicadangkan, ringkasan konsep utama dan sumber tambahan untuk mendalami pemahaman anda tentang teknologi Edge AI.
 
-Ini adalah kursus ringkas selama 20 jam yang menyampaikan pengetahuan penting tentang EdgeAI dalam format yang efisien masa, menjadikannya sesuai untuk profesional sibuk dan pelajar yang ingin memperoleh kemahiran praktikal dengan cepat dalam bidang yang sedang berkembang ini.
+Gunakan panduan ini untuk merancang pembelajaran anda, bukan sebagai kursus yang tempohnya tetap. Masa yang diperlukan
+bergantung pada modul, contoh pilihan dan latihan yang anda
+selesaikan.
 
 ## Gambaran Keseluruhan Kursus
 
-Kursus ini disusun dalam lapan modul komprehensif:
+Kursus ini bermula dengan pengenalan, diikuti lapan modul:
 
-0. **Pengenalan kepada EdgeAI** - Asas dan penetapan konteks dengan aplikasi industri dan objektif pembelajaran
-1. **Asas dan Transformasi EdgeAI** - Memahami konsep utama dan perubahan teknologi
-2. **Asas Model Bahasa Kecil (SLM)** - Meneroka pelbagai keluarga SLM dan seni bina mereka
+0. **Pengenalan kepada EdgeAI** - Asas dan konteks industri, termasuk aplikasi dan objektif pembelajaran
+1. **Asas dan Transformasi EdgeAI** - Memahami konsep teras dan anjakan teknologi
+2. **Asas Model Bahasa Kecil** - Meneroka pelbagai keluarga SLM dan seni binanya
 3. **Penggunaan Model Bahasa Kecil** - Melaksanakan strategi penggunaan praktikal
-4. **Penukaran Format Model dan Kuantisasi** - Pengoptimuman lanjutan dengan 6 rangka kerja termasuk OpenVINO
-5. **SLMOps - Operasi Model Bahasa Kecil** - Pengurusan kitaran hayat pengeluaran dan penggunaan
-6. **Sistem Ejen SLM** - Ejen AI, panggilan fungsi, dan Protokol Konteks Model
-7. **Contoh Pelaksanaan EdgeAI** - Toolkit AI, pembangunan Windows, dan pelaksanaan khusus platform
-8. **Microsoft Foundry Local – Toolkit Pembangun Lengkap** - Pembangunan tempatan pertama dengan integrasi Azure hibrid (Modul 08)
+4. **Penukaran Format Model dan Pengkuantitian** - Pengoptimuman lanjutan dengan 6 rangka kerja termasuk OpenVINO
+5. **SLMOps - Operasi Model Bahasa Kecil** - Pengurusan kitar hayat pengeluaran dan penggunaan
+6. **Sistem Ejen SLM** - Ejen AI, panggilan fungsi dan Model Context Protocol
+7. **Contoh Pelaksanaan EdgeAI** - AI Toolkit, pembangunan Windows dan pelaksanaan khusus platform
+8. **Microsoft Foundry Local – Kit Alat Pembangun Lengkap** - Pembangunan yang mengutamakan setempat dengan penyepaduan Azure hibrid (Modul 08)
 
-## Cara Menggunakan Panduan Kajian Ini
+## Cara Menggunakan Panduan Belajar Ini
 
-- **Pembelajaran Progresif**: Ikuti modul secara berurutan untuk pengalaman pembelajaran yang paling koheren
-- **Titik Pemeriksaan Pengetahuan**: Gunakan soalan penilaian diri selepas setiap bahagian
-- **Latihan Praktikal**: Lengkapkan latihan yang disarankan untuk mengukuhkan konsep teori
-- **Sumber Tambahan**: Terokai bahan tambahan untuk topik yang paling menarik minat anda
+- **Pembelajaran Berperingkat**: Ikuti modul mengikut urutan untuk pengalaman pembelajaran yang paling tersusun
+- **Titik Semakan Pengetahuan**: Gunakan soalan penilaian kendiri selepas setiap bahagian
+- **Latihan Amali**: Selesaikan latihan yang dicadangkan untuk mengukuhkan konsep teori
+- **Sumber Tambahan**: Terokai bahan tambahan tentang topik yang paling menarik minat anda
 
-## Cadangan Jadual Kajian
+## Cadangan Jadual Belajar
 
-### Laluan Pembelajaran Tumpuan (1 minggu)
+### Laluan Pembelajaran Intensif
 
-| Hari | Fokus | Anggaran Jam |
-|------|-------|--------------|
-| Hari 0 | Modul 0: Pengenalan kepada EdgeAI | 1-2 jam |
-| Hari 1-2 | Modul 1: Asas EdgeAI | 6 jam |
-| Hari 3-4 | Modul 2: Asas SLM | 8 jam |
-| Hari 5 | Modul 3: Penggunaan SLM | 3 jam |
-| Hari 6 | Modul 8: Toolkit Tempatan Foundry | 3 jam |
+Ikuti pengenalan dan Modul 01–08 mengikut urutan. Tumpukan perhatian pada objektif pembelajaran setiap
+modul, kemudian pilih latihan yang sesuai dengan
+pengalaman dan persediaan yang tersedia kepada anda.
 
-### Kajian Separuh Masa (3 minggu)
+### Laluan Pembelajaran Sambilan
 
-| Minggu | Fokus | Anggaran Jam |
-|--------|-------|--------------|
-| Minggu 1 | Modul 0: Pengenalan + Modul 1: Asas EdgeAI | 7-9 jam |
-| Minggu 2 | Modul 2: Asas SLM | 7-8 jam |
-| Minggu 3 | Modul 3: Penggunaan SLM (3j) + Modul 8: Toolkit Tempatan Foundry (2-3j) | 5-6 jam |
+| Sesi belajar | Fokus |
+|-------------|-------|
+| 1 | Modul 01–02: Asas Edge AI dan keluarga model SLM |
+| 2 | Modul 03–04: Penggunaan setempat dan awan serta pengoptimuman model |
+| 3 | Modul 05–07: SLMOps, ejen AI dan pelaksanaan platform |
+| 4 | Modul 08: Contoh Foundry Local dan topik lanjutan pilihan |
 
 ## Modul 0: Pengenalan kepada EdgeAI
 
 ### Objektif Pembelajaran Utama
 
-- Memahami apa itu Edge AI dan mengapa ia penting dalam landskap teknologi masa kini
-- Mengenal pasti industri utama yang diubah oleh Edge AI dan kes penggunaan spesifik mereka
-- Memahami kelebihan Model Bahasa Kecil (SLM) untuk penggunaan di edge
-- Menetapkan jangkaan pembelajaran dan hasil yang jelas untuk keseluruhan kursus
-- Mengenali peluang kerjaya dan keperluan kemahiran dalam bidang Edge AI
+- Fahami maksud Edge AI dan sebab kepentingannya dalam landskap teknologi hari ini
+- Kenal pasti industri utama yang diubah oleh Edge AI dan kes penggunaan khususnya
+- Fahami kelebihan Model Bahasa Kecil (SLM) untuk penggunaan di pinggir
+- Tetapkan jangkaan dan hasil pembelajaran yang jelas bagi keseluruhan kursus
+- Kenal pasti peluang kerjaya dan keperluan kemahiran dalam bidang Edge AI
 
-### Fokus Kajian
+### Bidang Fokus Pembelajaran
 
-#### Bahagian 1: Paradigma dan Definisi Edge AI
-- **Konsep Utama**: 
-  - Edge AI vs. pemprosesan AI berasaskan awan tradisional
-  - Konvergensi perkakasan, pengoptimuman model, dan permintaan perniagaan
-  - Penggunaan AI secara masa nyata, privasi terpelihara, dan kos yang efisien
+#### Bahagian 1: Paradigma dan Takrifan Edge AI
+- **Konsep Keutamaan**: 
+  - Pemprosesan Edge AI berbanding AI awan tradisional
+  - Pertemuan perkakasan, pengoptimuman model dan keperluan perniagaan
+  - Penggunaan AI masa nyata yang melindungi privasi dan menjimatkan kos
 
 #### Bahagian 2: Aplikasi Industri
-- **Konsep Utama**: 
+- **Konsep Keutamaan**: 
   - Pembuatan & Industri 4.0: Penyelenggaraan ramalan dan kawalan kualiti
-  - Penjagaan Kesihatan: Pengimejan diagnostik dan pemantauan pesakit
-  - Sistem Autonomi: Kenderaan pandu sendiri dan pengangkutan
-  - Bandar Pintar: Pengurusan trafik dan keselamatan awam
-  - Teknologi Pengguna: Telefon pintar, peranti boleh pakai, dan rumah pintar
+  - Penjagaan kesihatan: Pengimejan diagnostik dan pemantauan pesakit
+  - Sistem autonomi: Kenderaan pandu sendiri dan pengangkutan
+  - Bandar pintar: Pengurusan trafik dan keselamatan awam
+  - Teknologi pengguna: Telefon pintar, peranti boleh pakai dan rumah pintar
 
 #### Bahagian 3: Asas Model Bahasa Kecil
-- **Konsep Utama**: 
+- **Konsep Keutamaan**: 
   - Ciri-ciri SLM dan perbandingan prestasi
-  - Kecekapan parameter vs. kompromi keupayaan
-  - Kekangan penggunaan edge dan strategi pengoptimuman
+  - Pertukaran antara kecekapan parameter dengan keupayaan
+  - Kekangan penggunaan di pinggir dan strategi pengoptimuman
 
-#### Bahagian 4: Rangka Pembelajaran dan Laluan Kerjaya
-- **Konsep Utama**: 
-  - Seni bina kursus dan pendekatan penguasaan progresif
+#### Bahagian 4: Rangka Kerja Pembelajaran dan Laluan Kerjaya
+- **Konsep Keutamaan**: 
+  - Seni bina kursus dan pendekatan penguasaan berperingkat
   - Kemahiran teknikal dan matlamat pelaksanaan praktikal
   - Peluang kemajuan kerjaya dan aplikasi industri
 
-### Soalan Penilaian Diri
+### Soalan Penilaian Kendiri
 
-1. Apakah tiga trend teknologi utama yang telah memungkinkan Edge AI?
-2. Bandingkan kelebihan dan cabaran Edge AI vs. AI berasaskan awan.
-3. Namakan tiga industri di mana Edge AI memberikan nilai perniagaan kritikal dan jelaskan mengapa.
-4. Bagaimana Model Bahasa Kecil menjadikan Edge AI praktikal untuk penggunaan dunia nyata?
+1. Apakah tiga trend teknologi utama yang membolehkan Edge AI?
+2. Bandingkan kelebihan dan cabaran Edge AI dengan AI berasaskan awan.
+3. Namakan tiga industri yang mendapat manfaat perniagaan penting daripada Edge AI dan jelaskan sebabnya.
+4. Bagaimanakah Model Bahasa Kecil menjadikan Edge AI praktikal untuk penggunaan di dunia sebenar?
 5. Apakah kemahiran teknikal utama yang akan anda kembangkan sepanjang kursus ini?
-6. Terangkan pendekatan pembelajaran empat fasa yang digunakan dalam kursus ini.
+6. Huraikan pendekatan pembelajaran empat fasa yang digunakan dalam kursus ini.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Penyelidikan Industri**: Pilih satu aplikasi industri dan kaji pelaksanaan Edge AI dunia nyata (30 minit)
-2. **Penerokaan Model**: Layari Model Bahasa Kecil yang tersedia di Hugging Face dan bandingkan jumlah parameter dan keupayaan mereka (30 minit)
-3. **Perancangan Pembelajaran**: Semak struktur kursus lengkap dan buat jadual kajian peribadi anda (15 minit)
+1. **Penyelidikan Industri**: Pilih satu aplikasi industri dan kaji pelaksanaan Edge AI sebenar (30 minit)
+2. **Penerokaan Model**: Semak imbas Model Bahasa Kecil yang tersedia di Hugging Face dan bandingkan bilangan parameternya serta keupayaannya (30 minit)
+3. **Perancangan Pembelajaran**: Semak struktur kursus lengkap dan sediakan jadual belajar peribadi anda (15 minit)
 
 ### Bahan Tambahan
 
 - [Gambaran Keseluruhan Pasaran Edge AI - McKinsey](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-age-of-ai)
 - [Gambaran Keseluruhan Model Bahasa Kecil - Hugging Face](https://huggingface.co/blog/small-language-models)
-- [Asas Pengkomputeran Edge](https://www.edgecomputing.org/)
+- [Edge Computing Foundation](https://www.edgecomputing.org/)
 
 ## Modul 1: Asas dan Transformasi EdgeAI
 
 ### Objektif Pembelajaran Utama
 
-- Memahami perbezaan antara AI berasaskan awan dan AI berasaskan edge
-- Menguasai teknik pengoptimuman utama untuk persekitaran yang terhad sumber
-- Menganalisis aplikasi dunia nyata teknologi EdgeAI
-- Menyediakan persekitaran pembangunan untuk projek EdgeAI
+- Fahami perbezaan antara AI berasaskan awan dengan AI berasaskan pinggir
+- Kuasai teknik pengoptimuman teras untuk persekitaran yang mempunyai sumber terhad
+- Analisis aplikasi sebenar teknologi EdgeAI
+- Sediakan persekitaran pembangunan untuk projek EdgeAI
 
-### Fokus Kajian
+### Bidang Fokus Pembelajaran
 
 #### Bahagian 1: Asas EdgeAI
-- **Konsep Utama**: 
-  - Paradigma pengkomputeran Edge vs. Awan
-  - Teknik kuantisasi model
+- **Konsep Keutamaan**: 
+  - Paradigma pengkomputeran pinggir berbanding awan
+  - Teknik pengkuantitian model
   - Pilihan pecutan perkakasan (NPU, GPU, CPU)
   - Kelebihan privasi dan keselamatan
 
@@ -196,123 +137,123 @@ Kursus ini disusun dalam lapan modul komprehensif:
   - [GitHub ONNX Runtime](https://github.com/microsoft/onnxruntime)
   - [Dokumentasi Edge Impulse](https://docs.edgeimpulse.com)
 
-#### Bahagian 2: Kajian Kes Dunia Nyata
-- **Konsep Utama**: 
+#### Bahagian 2: Kajian Kes Dunia Sebenar
+- **Konsep Keutamaan**: 
   - Ekosistem model Microsoft Phi & Mu
-  - Pelaksanaan praktikal merentasi industri
+  - Pelaksanaan praktikal merentas industri
   - Pertimbangan penggunaan
 
 #### Bahagian 3: Panduan Pelaksanaan Praktikal
-- **Konsep Utama**: 
+- **Konsep Keutamaan**: 
   - Penyediaan persekitaran pembangunan
-  - Alat kuantisasi dan pengoptimuman
+  - Alat pengkuantitian dan pengoptimuman
   - Kaedah penilaian untuk pelaksanaan EdgeAI
 
 #### Bahagian 4: Perkakasan Penggunaan Edge
-- **Konsep Utama**: 
+- **Konsep Keutamaan**: 
   - Perbandingan platform perkakasan
   - Strategi pengoptimuman untuk perkakasan tertentu
   - Pertimbangan penggunaan
 
-### Soalan Penilaian Diri
+### Soalan Penilaian Kendiri
 
-1. Bandingkan dan bezakan AI berasaskan awan dengan pelaksanaan AI berasaskan edge.
-2. Terangkan tiga teknik utama untuk mengoptimumkan model untuk penggunaan edge.
-3. Apakah kelebihan utama menjalankan model AI di edge?
-4. Terangkan proses kuantisasi model dan bagaimana ia mempengaruhi prestasi.
-5. Jelaskan bagaimana pecutan perkakasan yang berbeza (NPU, GPU, CPU) mempengaruhi penggunaan EdgeAI.
+1. Bandingkan dan bezakan pelaksanaan AI berasaskan awan dengan AI berasaskan pinggir.
+2. Terangkan tiga teknik utama untuk mengoptimumkan model bagi penggunaan di pinggir.
+3. Apakah kelebihan utama menjalankan model AI di pinggir?
+4. Huraikan proses mengkuantitikan model dan kesannya terhadap prestasi.
+5. Terangkan bagaimana pemecut perkakasan yang berbeza (NPU, GPU, CPU) mempengaruhi penggunaan EdgeAI.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Penyediaan Persekitaran Cepat**: Konfigurasikan persekitaran pembangunan minimum dengan pakej penting (30 minit)
-2. **Penerokaan Model**: Muat turun dan periksa model bahasa kecil yang telah dilatih (1 jam)
-3. **Kuantisasi Asas**: Cuba kuantisasi mudah pada model kecil (1 jam)
+1. **Penyediaan Persekitaran Pantas**: Konfigurasikan persekitaran pembangunan minimum dengan pakej penting (30 minit)
+2. **Penerokaan Model**: Muat turun dan periksa model bahasa kecil pralatih (1 jam)
+3. **Pengkuantitian Asas**: Cuba pengkuantitian mudah pada model kecil (1 jam)
 
 ## Modul 2: Asas Model Bahasa Kecil
 
 ### Objektif Pembelajaran Utama
 
-- Memahami prinsip seni bina pelbagai keluarga SLM
-- Membandingkan keupayaan model merentasi skala parameter yang berbeza
-- Menilai model berdasarkan kecekapan, keupayaan, dan keperluan penggunaan
-- Mengenali kes penggunaan yang sesuai untuk pelbagai keluarga model
+- Fahami prinsip seni bina bagi pelbagai keluarga SLM
+- Bandingkan keupayaan model merentas skala parameter yang berbeza
+- Nilai model berdasarkan kecekapan, keupayaan dan keperluan penggunaan
+- Kenal pasti kes penggunaan yang sesuai untuk pelbagai keluarga model
 
-### Fokus Kajian
+### Bidang Fokus Pembelajaran
 
 #### Bahagian 1: Keluarga Model Microsoft Phi
-- **Konsep Utama**: 
+- **Konsep Keutamaan**: 
   - Evolusi falsafah reka bentuk
-  - Seni bina kecekapan pertama
+  - Seni bina yang mengutamakan kecekapan
   - Keupayaan khusus
 
 #### Bahagian 2: Keluarga Qwen
-- **Konsep Utama**: 
+- **Konsep Keutamaan**: 
   - Sumbangan sumber terbuka
   - Pilihan penggunaan yang boleh diskalakan
   - Seni bina penaakulan lanjutan
 
 #### Bahagian 3: Keluarga Gemma
-- **Konsep Utama**: 
-  - Inovasi yang didorong oleh penyelidikan
+- **Konsep Keutamaan**: 
+  - Inovasi dipacu penyelidikan
   - Keupayaan multimodal
   - Pengoptimuman mudah alih
 
 #### Bahagian 4: Keluarga BitNET
-- **Konsep Utama**: 
-  - Teknologi kuantisasi 1-bit
+- **Konsep Keutamaan**: 
+  - Teknologi pengkuantitian 1-bit
   - Rangka kerja pengoptimuman inferens
-  - Pertimbangan kelestarian
+  - Pertimbangan kemampanan
 
 #### Bahagian 5: Model Microsoft Mu
-- **Konsep Utama**: 
-  - Seni bina pertama peranti
-  - Integrasi sistem dengan Windows
-  - Operasi yang memelihara privasi
+- **Konsep Keutamaan**: 
+  - Seni bina yang mengutamakan peranti
+  - Penyepaduan sistem dengan Windows
+  - Operasi yang melindungi privasi
 
 #### Bahagian 6: Phi-Silica
-- **Konsep Utama**: 
-  - Seni bina yang dioptimumkan NPU
+- **Konsep Keutamaan**: 
+  - Seni bina yang dioptimumkan untuk NPU
   - Metrik prestasi
-  - Integrasi pembangun
+  - Penyepaduan pembangun
 
-### Soalan Penilaian Diri
+### Soalan Penilaian Kendiri
 
 1. Bandingkan pendekatan seni bina keluarga model Phi dan Qwen.
-2. Terangkan bagaimana teknologi kuantisasi BitNET berbeza daripada kuantisasi tradisional.
-3. Apakah kelebihan unik model Mu untuk integrasi Windows?
-4. Terangkan bagaimana Phi-Silica memanfaatkan perkakasan NPU untuk pengoptimuman prestasi.
-5. Untuk aplikasi mudah alih dengan sambungan terhad, keluarga model mana yang paling sesuai dan mengapa?
+2. Terangkan perbezaan teknologi pengkuantitian BitNET daripada pengkuantitian tradisional.
+3. Apakah kelebihan unik model Mu untuk penyepaduan dengan Windows?
+4. Huraikan cara Phi-Silica memanfaatkan perkakasan NPU untuk mengoptimumkan prestasi.
+5. Bagi aplikasi mudah alih dengan sambungan terhad, keluarga model manakah yang paling sesuai dan mengapa?
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Perbandingan Model**: Penanda aras pantas dua model SLM yang berbeza (1 jam)
-2. **Penjanaan Teks Mudah**: Pelaksanaan asas penjanaan teks dengan model kecil (1 jam)
-3. **Pengoptimuman Pantas**: Terapkan satu teknik pengoptimuman untuk meningkatkan kelajuan inferens (1 jam)
+1. **Perbandingan Model**: Penanda aras pantas bagi dua model SLM yang berbeza (1 jam)
+2. **Penjanaan Teks Mudah**: Pelaksanaan asas penjanaan teks menggunakan model kecil (1 jam)
+3. **Pengoptimuman Pantas**: Gunakan satu teknik pengoptimuman untuk meningkatkan kelajuan inferens (1 jam)
 
 ## Modul 3: Penggunaan Model Bahasa Kecil
 
 ### Objektif Pembelajaran Utama
 
-- Memilih model yang sesuai berdasarkan kekangan penggunaan
-- Menguasai teknik pengoptimuman untuk pelbagai senario penggunaan
-- Melaksanakan SLM dalam persekitaran tempatan dan awan
-- Merancang konfigurasi sedia pengeluaran untuk aplikasi EdgeAI
+- Pilih model yang sesuai berdasarkan kekangan penggunaan
+- Kuasai teknik pengoptimuman untuk pelbagai senario penggunaan
+- Laksanakan SLM dalam persekitaran setempat dan awan
+- Reka konfigurasi sedia pengeluaran untuk aplikasi EdgeAI
 
-### Fokus Kajian
+### Bidang Fokus Pembelajaran
 
-#### Seksyen 1: Pembelajaran Lanjutan SLM
+#### Bahagian 1: Pembelajaran Lanjutan SLM
 - **Konsep Keutamaan**: 
-  - Kerangka klasifikasi parameter
+  - Rangka kerja pengelasan parameter
   - Teknik pengoptimuman lanjutan
   - Strategi pemerolehan model
 
-#### Seksyen 2: Penggunaan Persekitaran Tempatan
+#### Bahagian 2: Penggunaan dalam Persekitaran Setempat
 - **Konsep Keutamaan**: 
   - Penggunaan platform Ollama
-  - Penyelesaian tempatan Microsoft Foundry
-  - Analisis perbandingan kerangka kerja
+  - Penyelesaian setempat Microsoft Foundry
+  - Analisis perbandingan rangka kerja
 
-#### Seksyen 3: Penggunaan Awan Berkontena
+#### Bahagian 3: Penggunaan Awan Berkontena
 - **Konsep Keutamaan**: 
   - Inferens berprestasi tinggi vLLM
   - Orkestrasi kontena
@@ -320,501 +261,500 @@ Kursus ini disusun dalam lapan modul komprehensif:
 
 ### Soalan Penilaian Kendiri
 
-1. Apakah faktor yang perlu dipertimbangkan semasa memilih antara penggunaan tempatan dan awan?
-2. Bandingkan Ollama dan Microsoft Foundry Local sebagai pilihan penggunaan.
-3. Terangkan manfaat kontena untuk penggunaan SLM.
-4. Apakah metrik prestasi utama yang perlu dipantau untuk SLM yang digunakan di edge?
-5. Huraikan aliran kerja penggunaan lengkap dari pemilihan model hingga pelaksanaan pengeluaran.
+1. Apakah faktor yang perlu dipertimbangkan apabila memilih antara penggunaan setempat dengan penggunaan awan?
+2. Bandingkan Ollama dengan Microsoft Foundry Local sebagai pilihan penggunaan.
+3. Terangkan manfaat pengkontenaan untuk penggunaan SLM.
+4. Apakah metrik prestasi utama yang perlu dipantau bagi SLM yang digunakan di pinggir?
+5. Huraikan aliran kerja penggunaan lengkap daripada pemilihan model hingga pelaksanaan pengeluaran.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Penggunaan Tempatan Asas**: Gunakan SLM mudah dengan Ollama (1 jam)
-2. **Semakan Prestasi**: Jalankan penanda aras pantas pada model yang digunakan (30 minit)
-3. **Integrasi Mudah**: Cipta aplikasi minimal yang menggunakan model yang digunakan (1 jam)
+1. **Penggunaan Setempat Asas**: Gunakan SLM ringkas menggunakan Ollama (1 jam)
+2. **Semakan Prestasi**: Jalankan penanda aras pantas pada model yang telah digunakan (30 minit)
+3. **Penyepaduan Mudah**: Cipta aplikasi minimum yang menggunakan model anda yang telah digunakan (1 jam)
 
-## Modul 4: Penukaran Format Model dan Kuantisasi
+## Modul 4: Penukaran Format Model dan Pengkuantitian
 
 ### Objektif Pembelajaran Utama
 
-- Kuasai teknik kuantisasi lanjutan dari ketepatan 1-bit hingga 8-bit
+- Kuasai teknik pengkuantitian lanjutan daripada ketepatan 1-bit hingga 8-bit
 - Fahami strategi penukaran format (GGUF, ONNX)
-- Laksanakan pengoptimuman merentasi enam kerangka kerja (Llama.cpp, Olive, OpenVINO, MLX, sintesis aliran kerja)
-- Gunakan model yang dioptimumkan untuk persekitaran edge pengeluaran merentasi perkakasan Intel, Apple, dan pelbagai platform
+- Laksanakan pengoptimuman merentas enam rangka kerja (Llama.cpp, Olive, OpenVINO, MLX, sintesis aliran kerja)
+- Gunakan model yang dioptimumkan untuk persekitaran pinggir pengeluaran merentas perkakasan Intel, Apple dan berbilang platform
 
-### Fokus Kajian
+### Bidang Fokus Pembelajaran
 
-#### Seksyen 1: Asas Kuantisasi
+#### Bahagian 1: Asas Pengkuantitian
 - **Konsep Keutamaan**: 
-  - Kerangka klasifikasi ketepatan
-  - Perdagangan antara prestasi dan ketepatan
+  - Rangka kerja pengelasan ketepatan
+  - Pertukaran antara prestasi dengan ketepatan
   - Pengoptimuman jejak memori
 
-#### Seksyen 2: Pelaksanaan Llama.cpp
+#### Bahagian 2: Pelaksanaan Llama.cpp
 - **Konsep Keutamaan**: 
   - Penggunaan merentas platform
   - Pengoptimuman format GGUF
   - Teknik pecutan perkakasan
 
-#### Seksyen 3: Suite Microsoft Olive
+#### Bahagian 3: Suit Microsoft Olive
 - **Konsep Keutamaan**: 
-  - Pengoptimuman yang sedar perkakasan
-  - Penggunaan gred perusahaan
+  - Pengoptimuman yang mengambil kira perkakasan
+  - Penggunaan bertaraf perusahaan
   - Aliran kerja pengoptimuman automatik
 
-#### Seksyen 4: Toolkit OpenVINO
+#### Bahagian 4: Kit Alat OpenVINO
 - **Konsep Keutamaan**: 
   - Pengoptimuman perkakasan Intel
-  - Kerangka Pemampatan Rangkaian Neural (NNCF)
+  - Rangka Kerja Pemampatan Rangkaian Neural (NNCF)
   - Penggunaan inferens merentas platform
   - OpenVINO GenAI untuk penggunaan LLM
 
-#### Seksyen 5: Kerangka Apple MLX
+#### Bahagian 5: Rangka Kerja Apple MLX
 - **Konsep Keutamaan**: 
   - Pengoptimuman Apple Silicon
   - Seni bina memori bersatu
   - Keupayaan penalaan halus LoRA
 
-#### Seksyen 6: Sintesis Aliran Kerja Pembangunan Edge AI
+#### Bahagian 6: Sintesis Aliran Kerja Pembangunan Edge AI
 - **Konsep Keutamaan**: 
   - Seni bina aliran kerja bersatu
-  - Pokok keputusan pemilihan kerangka kerja
+  - Pepohon keputusan pemilihan rangka kerja
   - Pengesahan kesediaan pengeluaran
-  - Strategi masa depan
+  - Strategi memastikan kesesuaian untuk masa hadapan
 
 ### Soalan Penilaian Kendiri
 
-1. Bandingkan strategi kuantisasi merentasi tahap ketepatan yang berbeza (1-bit hingga 8-bit).
-2. Terangkan kelebihan format GGUF untuk penggunaan di edge.
-3. Bagaimana pengoptimuman yang sedar perkakasan dalam Microsoft Olive meningkatkan kecekapan penggunaan?
+1. Bandingkan strategi pengkuantitian merentas tahap ketepatan yang berbeza (1-bit hingga 8-bit).
+2. Terangkan kelebihan format GGUF untuk penggunaan di pinggir.
+3. Bagaimanakah pengoptimuman yang mengambil kira perkakasan dalam Microsoft Olive meningkatkan kecekapan penggunaan?
 4. Apakah manfaat utama NNCF OpenVINO untuk pemampatan model?
-5. Huraikan bagaimana Apple MLX memanfaatkan seni bina memori bersatu untuk pengoptimuman.
-6. Bagaimana sintesis aliran kerja membantu dalam memilih kerangka pengoptimuman yang optimum?
+5. Huraikan cara Apple MLX memanfaatkan seni bina memori bersatu untuk pengoptimuman.
+6. Bagaimanakah sintesis aliran kerja membantu memilih rangka kerja pengoptimuman yang optimum?
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Kuantisasi Model**: Terapkan tahap kuantisasi yang berbeza pada model dan bandingkan hasilnya (1 jam)
-2. **Pengoptimuman OpenVINO**: Gunakan NNCF untuk memampatkan model untuk perkakasan Intel (1 jam)
-3. **Perbandingan Kerangka Kerja**: Uji model yang sama merentasi tiga kerangka pengoptimuman yang berbeza (1 jam)
-4. **Penanda Aras Prestasi**: Ukur kesan pengoptimuman pada kelajuan inferens dan penggunaan memori (1 jam)
+1. **Pengkuantitian Model**: Gunakan tahap pengkuantitian yang berbeza pada model dan bandingkan hasilnya (1 jam)
+2. **Pengoptimuman OpenVINO**: Gunakan NNCF untuk memampatkan model bagi perkakasan Intel (1 jam)
+3. **Perbandingan Rangka Kerja**: Uji model yang sama merentas tiga rangka kerja pengoptimuman yang berbeza (1 jam)
+4. **Penanda Aras Prestasi**: Ukur kesan pengoptimuman terhadap kelajuan inferens dan penggunaan memori (1 jam)
 
 ## Modul 5: SLMOps - Operasi Model Bahasa Kecil
 
 ### Objektif Pembelajaran Utama
 
-- Fahami prinsip pengurusan kitaran hayat SLMOps
-- Kuasai teknik distilasi dan penalaan halus untuk penggunaan di edge
-- Laksanakan strategi penggunaan pengeluaran dengan pemantauan
-- Bina aliran kerja operasi dan penyelenggaraan SLM gred perusahaan
+- Fahami prinsip pengurusan kitar hayat SLMOps
+- Kuasai teknik pendistilan dan penalaan halus untuk pelaksanaan pada peranti pinggir
+- Laksanakan strategi penggunaan produksi dengan pemantauan
+- Bina aliran kerja operasi dan penyelenggaraan SLM bertaraf perusahaan
 
 ### Fokus Kajian
 
-#### Seksyen 1: Pengenalan kepada SLMOps
+#### Bahagian 1: Pengenalan kepada SLMOps
 - **Konsep Keutamaan**: 
   - Peralihan paradigma SLMOps dalam operasi AI
-  - Seni bina yang mengutamakan kos dan privasi
-  - Kesan strategik perniagaan dan kelebihan daya saing
+  - Kecekapan kos dan seni bina yang mengutamakan privasi
+  - Kesan strategik terhadap perniagaan dan kelebihan daya saing
 
-#### Seksyen 2: Distilasi Model
+#### Bahagian 2: Pendlstilan Model
 - **Konsep Keutamaan**: 
   - Teknik pemindahan pengetahuan
-  - Pelaksanaan proses distilasi dua peringkat
-  - Aliran kerja distilasi Azure ML
+  - Pelaksanaan proses pendistilan dua peringkat
+  - Aliran kerja pendistilan Azure ML
 
-#### Seksyen 3: Strategi Penalaan Halus
+#### Bahagian 3: Strategi Penalaan Halus
 - **Konsep Keutamaan**: 
   - Penalaan halus yang cekap parameter (PEFT)
   - Kaedah lanjutan LoRA dan QLoRA
-  - Latihan multi-adapter dan pengoptimuman hiperparameter
+  - Latihan berbilang penyesuai dan pengoptimuman hiperparameter
 
-#### Seksyen 4: Penggunaan Pengeluaran
+#### Bahagian 4: Penggunaan Produksi
 - **Konsep Keutamaan**: 
-  - Penukaran model dan kuantisasi untuk pengeluaran
+  - Penukaran dan pengkuantitian model untuk produksi
   - Konfigurasi penggunaan Foundry Local
   - Penanda aras prestasi dan pengesahan kualiti
 
 ### Soalan Penilaian Kendiri
 
-1. Bagaimana SLMOps berbeza daripada MLOps tradisional?
-2. Terangkan manfaat distilasi model untuk penggunaan di edge.
-3. Apakah pertimbangan utama untuk penalaan halus SLM dalam persekitaran yang terhad sumber?
-4. Huraikan aliran kerja penggunaan pengeluaran lengkap untuk aplikasi AI di edge.
+1. Apakah perbezaan SLMOps daripada MLOps tradisional?
+2. Terangkan manfaat pendistilan model untuk penggunaan pada peranti pinggir.
+3. Apakah pertimbangan utama untuk menala halus SLM dalam persekitaran yang mempunyai sumber terhad?
+4. Huraikan saluran paip penggunaan produksi yang lengkap untuk aplikasi AI pinggir.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Distilasi Asas**: Cipta model yang lebih kecil daripada model guru yang lebih besar (1 jam)
-2. **Eksperimen Penalaan Halus**: Talaan halus model untuk domain tertentu (1 jam)
-3. **Aliran Kerja Penggunaan**: Sediakan aliran kerja CI/CD asas untuk penggunaan model (1 jam)
+1. **Pendlstilan Asas**: Hasilkan model yang lebih kecil daripada model guru yang lebih besar (1 jam)
+2. **Eksperimen Penalaan Halus**: Tala halus model untuk domain tertentu (1 jam)
+3. **Saluran Paip Penggunaan**: Sediakan CI asas/Saluran paip CD untuk penggunaan model (1 jam)
 
-## Modul 6: Sistem Agentik SLM - Ejen AI dan Panggilan Fungsi
+## Modul 6: Sistem Agenik SLM - Agen AI dan Panggilan Fungsi
 
 ### Objektif Pembelajaran Utama
 
-- Bina ejen AI pintar untuk persekitaran edge menggunakan Model Bahasa Kecil
+- Bina agen AI pintar untuk persekitaran pinggir menggunakan Model Bahasa Kecil
 - Laksanakan keupayaan panggilan fungsi dengan aliran kerja sistematik
-- Kuasai integrasi Protokol Konteks Model (MCP) untuk interaksi alat yang standard
-- Cipta sistem agentik yang canggih dengan campur tangan manusia yang minimum
+- Kuasai Model Context Protocol (MCP) integrasi untuk interaksi alat yang piawai
+- Cipta sistem agenik yang canggih dengan campur tangan manusia yang minimum
 
 ### Fokus Kajian
 
-#### Seksyen 1: Ejen AI dan Asas SLM
+#### Bahagian 1: Asas Agen AI dan SLM
 - **Konsep Keutamaan**: 
-  - Kerangka klasifikasi ejen (refleks, berasaskan model, berasaskan matlamat, ejen pembelajaran)
-  - Analisis perdagangan SLM vs LLM
-  - Corak reka bentuk ejen khusus edge
-  - Pengoptimuman sumber untuk ejen
+  - Rangka kerja pengelasan agen (agen refleks, berasaskan model, berasaskan matlamat dan pembelajaran)
+  - Analisis pertukaran antara SLM dengan LLM
+  - Corak reka bentuk agen khusus pinggir
+  - Pengoptimuman sumber untuk agen
 
-#### Seksyen 2: Panggilan Fungsi dalam Model Bahasa Kecil
+#### Bahagian 2: Panggilan Fungsi dalam Model Bahasa Kecil
 - **Konsep Keutamaan**: 
   - Pelaksanaan aliran kerja sistematik (pengesanan niat, output JSON, pelaksanaan luaran)
   - Pelaksanaan khusus platform (Phi-4-mini, model Qwen terpilih, Microsoft Foundry Local)
-  - Contoh lanjutan (kerjasama multi-ejen, pemilihan alat dinamik)
-  - Pertimbangan pengeluaran (had kadar, log audit, langkah keselamatan)
+  - Contoh lanjutan (kerjasama berbilang agen, pemilihan alat dinamik)
+  - Pertimbangan produksi (pengehadan kadar, pengelogan audit, langkah keselamatan)
 
-#### Seksyen 3: Integrasi Protokol Konteks Model (MCP)
+#### Bahagian 3: Model Context Protocol (MCP) Integrasi
 - **Konsep Keutamaan**: 
   - Seni bina protokol dan reka bentuk sistem berlapis
-  - Sokongan multi-backend (Ollama untuk pembangunan, vLLM untuk pengeluaran)
-  - Protokol sambungan (mod STDIO dan SSE)
+  - Sokongan berbilang bahagian belakang (Ollama untuk pembangunan, vLLM untuk produksi)
+  - Protokol sambungan (Mod STDIO dan SSE)
   - Aplikasi dunia sebenar (automasi web, pemprosesan data, integrasi API)
 
 ### Soalan Penilaian Kendiri
 
-1. Apakah pertimbangan seni bina utama untuk ejen AI di edge?
-2. Bagaimana panggilan fungsi meningkatkan keupayaan ejen?
-3. Terangkan peranan Protokol Konteks Model dalam komunikasi ejen.
+1. Apakah pertimbangan seni bina utama untuk agen AI pinggir?
+2. Bagaimanakah panggilan fungsi meningkatkan keupayaan agen?
+3. Terangkan peranan Model Context Protocol dalam komunikasi agen.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Ejen Mudah**: Bina ejen AI asas dengan panggilan fungsi (1 jam)
-2. **Integrasi MCP**: Laksanakan MCP dalam aplikasi ejen (30 minit)
+1. **Agen Ringkas**: Bina agen AI asas dengan panggilan fungsi (1 jam)
+2. **Integrasi MCP**: Laksanakan MCP dalam aplikasi agen (30 minit)
 
-## Bengkel: Laluan Pembelajaran Praktikal
+## Bengkel: Laluan Pembelajaran Amali
 
 ### Objektif Pembelajaran Utama
 
-- Bina aplikasi AI sedia pengeluaran menggunakan SDK Foundry Local dan amalan terbaik
-- Laksanakan pengendalian ralat yang komprehensif dan corak maklum balas pengguna
-- Cipta aliran RAG dengan penilaian kualiti dan pemantauan prestasi
-- Bangunkan sistem multi-ejen dengan corak penyelaras
-- Kuasai penghalaan model pintar untuk pemilihan model berdasarkan tugas
-- Gunakan penyelesaian AI tempatan dengan seni bina yang menjaga privasi
+- Bina aplikasi AI sedia produksi menggunakan Foundry Local SDK dan amalan terbaik
+- Laksanakan pengendalian ralat menyeluruh dan corak maklum balas pengguna
+- Cipta saluran paip RAG dengan penilaian kualiti dan pemantauan prestasi
+- Bangunkan sistem berbilang agen dengan corak penyelaras
+- Kuasai penghalaan model pintar untuk pemilihan model berdasarkan tugasan
+- Gunakan penyelesaian AI yang mengutamakan setempat dengan seni bina yang memelihara privasi
 
 ### Fokus Kajian
 
-#### Sesi 01: Memulakan dengan Foundry Local
+#### Sesi 01: Bermula dengan Foundry Local
 - **Konsep Keutamaan**:
   - Integrasi SDK FoundryLocalManager dan penemuan perkhidmatan automatik
   - Pelaksanaan sembang asas dan penstriman
   - Corak pengendalian ralat dan maklum balas pengguna
-  - Konfigurasi berdasarkan persekitaran
+  - Konfigurasi berasaskan persekitaran
 
 #### Sesi 02: Membina Penyelesaian AI dengan RAG
 - **Konsep Keutamaan**:
-  - Penyisipan vektor dalam memori dengan sentence-transformers
-  - Pelaksanaan aliran RAG (ambil → jana)
+  - Pembenaman vektor dalam memori menggunakan sentence-transformers
+  - Pelaksanaan saluran paip RAG (dapatkan semula → jana)
   - Penilaian kualiti dengan metrik RAGAS
   - Keselamatan import untuk kebergantungan pilihan
 
 #### Sesi 03: Model Sumber Terbuka
 - **Konsep Keutamaan**:
-  - Strategi penanda aras multi-model
-  - Pengukuran kependaman dan throughput
-  - Kemerosotan yang anggun dan pemulihan ralat
-  - Perbandingan prestasi merentasi keluarga model
+  - Strategi penanda aras berbilang model
+  - Pengukuran kependaman dan daya pemprosesan
+  - Pengurangan fungsi secara terkawal dan pemulihan ralat
+  - Perbandingan prestasi merentas keluarga model
 
-#### Sesi 04: Model Terkini
+#### Sesi 04: Model Termaju
 - **Konsep Keutamaan**:
-  - Metodologi perbandingan SLM vs LLM
-  - Petunjuk jenis dan pemformatan output yang komprehensif
-  - Pengendalian ralat per model
+  - Metodologi perbandingan SLM dengan LLM
+  - Petunjuk jenis dan pemformatan output menyeluruh
+  - Pengendalian ralat mengikut model
   - Hasil berstruktur untuk analisis
 
-#### Sesi 05: Ejen Berkuasa AI
+#### Sesi 05: Agen Dikuasakan AI
 - **Konsep Keutamaan**:
-  - Orkestrasi multi-ejen dengan corak penyelaras
-  - Pengurusan memori ejen dan penjejakan keadaan
-  - Pengendalian ralat aliran dan log peringkat
+  - Orkestrasi berbilang agen dengan corak penyelaras
+  - Pengurusan memori agen dan penjejakan keadaan
+  - Pengendalian ralat saluran paip dan pengelogan peringkat
   - Pemantauan prestasi dan statistik
 
 #### Sesi 06: Model sebagai Alat
 - **Konsep Keutamaan**:
-  - Pengesanan niat dan padanan corak
-  - Algoritma penghalaan model berdasarkan kata kunci
-  - Aliran kerja berbilang langkah (rancang → laksanakan → perbaiki)
-  - Dokumentasi fungsi yang komprehensif
+  - Pengesanan niat dan pemadanan corak
+  - Algoritma penghalaan model berasaskan kata kunci
+  - Saluran paip berbilang langkah (rancang → laksanakan → perhalus)
+  - Dokumentasi fungsi yang menyeluruh
 
 ### Soalan Penilaian Kendiri
 
-1. Bagaimana FoundryLocalManager mempermudah pengurusan perkhidmatan berbanding panggilan REST manual?
+1. Bagaimanakah FoundryLocalManager memudahkan pengurusan perkhidmatan berbanding panggilan REST manual?
 2. Terangkan kepentingan pengawal import untuk kebergantungan pilihan seperti sentence-transformers.
-3. Apakah strategi yang memastikan kemerosotan yang anggun dalam penanda aras multi-model?
-4. Bagaimana corak penyelaras mengatur ejen pakar berganda?
+3. Apakah strategi yang memastikan pengurangan fungsi secara terkawal dalam penanda aras berbilang model?
+4. Bagaimanakah corak penyelaras mengorkestrasi beberapa agen pakar?
 5. Huraikan komponen penghala model pintar.
-6. Apakah elemen utama pengendalian ralat sedia pengeluaran?
+6. Apakah elemen utama pengendalian ralat sedia produksi?
 
-### Latihan Praktikal
+### Latihan Amali
 
 1. **Aplikasi Sembang**: Laksanakan sembang penstriman dengan pengendalian ralat (45 minit)
-2. **Aliran RAG**: Bina RAG minimal dengan penilaian kualiti (1 jam)
-3. **Penanda Aras Model**: Bandingkan 3+ model berdasarkan prestasi (1 jam)
-4. **Sistem Multi-Ejen**: Cipta penyelaras dengan 2 ejen pakar (1.5 jam)
-5. **Penghala Pintar**: Bina pemilihan model berdasarkan tugas (1 jam)
-6. **Penggunaan Pengeluaran**: Tambah pemantauan dan pengendalian ralat yang komprehensif (45 minit)
+2. **Saluran Paip RAG**: Bina RAG minimum dengan penilaian kualiti (1 jam)
+3. **Penanda Aras Model**: Bandingkan prestasi 3+ model (1 jam)
+4. **Sistem Berbilang Agen**: Cipta penyelaras dengan 2 agen pakar (1.5 jam)
+5. **Penghala Pintar**: Bina pemilihan model berasaskan tugasan (1 jam)
+6. **Penggunaan Produksi**: Tambah pemantauan dan pengendalian ralat menyeluruh (45 minit)
 
 ### Peruntukan Masa
 
-**Pembelajaran Tertumpu (1 minggu)**:
+**Pembelajaran Intensif (1 minggu)**:
 - Hari 1: Sesi 01-02 (Sembang + RAG) - 3 jam
 - Hari 2: Sesi 03-04 (Penanda Aras + Perbandingan) - 3 jam
-- Hari 3: Sesi 05-06 (Ejen + Penghalaan) - 3 jam
-- Hari 4: Latihan praktikal dan pengesahan - 2 jam
+- Hari 3: Sesi 05-06 (Agen + Penghalaan) - 3 jam
+- Hari 4: Latihan amali dan pengesahan - 2 jam
 
 **Kajian Separuh Masa (2 minggu)**:
-- Minggu 1: Sesi 01-03 (6 jam keseluruhan)
-- Minggu 2: Sesi 04-06 + latihan (5 jam keseluruhan)
+- Minggu 1: Sesi 01–03
+- Minggu 2: Sesi 04–06 dan latihan terpilih
 
 ## Modul 7: Contoh Pelaksanaan EdgeAI
 
 ### Objektif Pembelajaran Utama
 
-- Kuasai AI Toolkit untuk Visual Studio Code untuk aliran kerja pembangunan EdgeAI yang komprehensif
-- Dapatkan kepakaran dalam platform Windows AI Foundry dan strategi pengoptimuman NPU
-- Laksanakan EdgeAI merentasi pelbagai platform perkakasan dan senario penggunaan
-- Bina aplikasi EdgeAI sedia pengeluaran dengan pengoptimuman khusus platform
+- Kuasai AI Toolkit for Visual Studio Code untuk aliran kerja pembangunan EdgeAI yang menyeluruh
+- Tingkatkan kepakaran dalam platform Windows AI Foundry dan strategi pengoptimuman NPU
+- Laksanakan EdgeAI merentas berbilang platform perkakasan dan senario penggunaan
+- Bina aplikasi EdgeAI sedia produksi dengan pengoptimuman khusus platform
 
 ### Fokus Kajian
 
-#### Seksyen 1: AI Toolkit untuk Visual Studio Code
+#### Bahagian 1: AI Toolkit for Visual Studio Code
 - **Konsep Keutamaan**: 
-  - Persekitaran pembangunan Edge AI yang komprehensif dalam VS Code
-  - Katalog model dan penemuan untuk penggunaan di edge
-  - Ujian tempatan, pengoptimuman, dan aliran kerja pembangunan ejen
-  - Pemantauan prestasi dan penilaian untuk senario edge
+  - Persekitaran pembangunan Edge AI yang menyeluruh dalam VS Code
+  - Katalog dan penemuan model untuk penggunaan pinggir
+  - Aliran kerja ujian setempat, pengoptimuman dan pembangunan agen
+  - Pemantauan dan penilaian prestasi untuk senario pinggir
 
-#### Seksyen 2: Panduan Pembangunan Windows EdgeAI
+#### Bahagian 2: Panduan Pembangunan Windows EdgeAI
 - **Konsep Keutamaan**: 
-  - Gambaran keseluruhan platform Windows AI Foundry yang komprehensif
+  - Gambaran keseluruhan menyeluruh platform Windows AI Foundry
   - API Phi Silica untuk inferens NPU yang cekap
-  - API Penglihatan Komputer untuk pemprosesan imej dan OCR
-  - CLI Foundry Local untuk pembangunan dan ujian tempatan
+  - API Computer Vision untuk pemprosesan imej dan OCR
+  - Foundry Local CLI untuk pembangunan dan pengujian setempat
 
-#### Seksyen 3: Pelaksanaan Khusus Platform
+#### Bahagian 3: Pelaksanaan Khusus Platform
 - **Konsep Keutamaan**: 
-  - Penggunaan NVIDIA Jetson Orin Nano (67 TOPS prestasi AI)
+  - Penggunaan NVIDIA Jetson Orin Nano (Prestasi AI 67 TOPS)
   - Aplikasi mudah alih dengan .NET MAUI dan ONNX Runtime GenAI
-  - Penyelesaian Azure EdgeAI dengan seni bina hibrid awan-edge
+  - Penyelesaian Azure EdgeAI dengan seni bina hibrid awan-pinggir
   - Pengoptimuman Windows ML dengan sokongan perkakasan sejagat
-  - Aplikasi Foundry Local dengan pelaksanaan RAG yang menjaga privasi
+  - Aplikasi Foundry Local dengan pelaksanaan RAG yang mengutamakan privasi
 
 ### Soalan Penilaian Kendiri
 
-1. Bagaimana AI Toolkit mempermudah aliran kerja pembangunan EdgeAI?
-2. Bandingkan strategi penggunaan merentasi pelbagai platform perkakasan.
-3. Apakah kelebihan Windows AI Foundry untuk pembangunan di edge?
-4. Jelaskan peranan pengoptimuman NPU dalam aplikasi AI tepi moden.
-5. Bagaimana API Phi Silica memanfaatkan perkakasan NPU untuk pengoptimuman prestasi?
-6. Bandingkan manfaat pelaksanaan tempatan vs. awan untuk aplikasi yang sensitif terhadap privasi.
+1. Bagaimanakah AI Toolkit memperkemas aliran kerja pembangunan EdgeAI?
+2. Bandingkan strategi penggunaan merentas platform perkakasan yang berbeza.
+3. Apakah kelebihan Windows AI Foundry untuk pembangunan pinggir?
+4. Terangkan peranan pengoptimuman NPU dalam aplikasi AI pinggir moden.
+5. Bagaimanakah API Phi Silica memanfaatkan perkakasan NPU untuk pengoptimuman prestasi?
+6. Bandingkan manfaat penggunaan setempat dengan awan untuk aplikasi sensitif privasi.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Persediaan Alat AI**: Konfigurasi Alat AI dan optimumkan model (1 jam)
-2. **Windows AI Foundry**: Bina aplikasi AI Windows mudah menggunakan API Phi Silica (1 jam)
-3. **Pelaksanaan Merentas Platform**: Laksanakan model yang sama pada dua platform berbeza (1 jam)
+1. **Persediaan AI Toolkit**: Konfigurasikan AI Toolkit dan optimumkan model (1 jam)
+2. **Windows AI Foundry**: Bina aplikasi Windows ringkas menggunakan API Phi Silica (1 jam)
+3. **Penggunaan Merentas Platform**: Gunakan model yang sama pada dua platform berbeza (1 jam)
 4. **Pengoptimuman NPU**: Uji prestasi NPU dengan alat Windows AI Foundry (30 minit)
 
-## Modul 8: Microsoft Foundry Local – Alat Pembangun Lengkap (Moden)
+## Modul 8: Microsoft Foundry Local – Kit Alat Pembangun Lengkap (Dimodenkan)
 
 ### Objektif Pembelajaran Utama
 
-- Pasang dan konfigurasi Foundry Local dengan integrasi SDK moden
-- Laksanakan sistem multi-ejen maju dengan corak penyelaras
-- Bina penghala model pintar dengan pemilihan automatik berdasarkan tugas
-- Laksanakan penyelesaian AI sedia pengeluaran dengan pemantauan menyeluruh
-- Integrasi dengan Azure AI Foundry untuk senario pelaksanaan hibrid
+- Pasang dan konfigurasikan Foundry Local dengan integrasi SDK moden
+- Laksanakan sistem berbilang agen lanjutan dengan corak penyelaras
+- Bina penghala model pintar dengan pemilihan automatik berasaskan tugasan
+- Gunakan penyelesaian AI sedia produksi dengan pemantauan menyeluruh
+- Integrasikan dengan Azure AI Foundry untuk senario penggunaan hibrid
 - Kuasai corak SDK moden dengan FoundryLocalManager dan klien OpenAI
 
-### Kawasan Fokus Kajian
+### Fokus Kajian
 
-#### Seksyen 1: Pemasangan dan Konfigurasi Moden
+#### Bahagian 1: Pemasangan dan Konfigurasi Moden
 - **Konsep Keutamaan**: 
   - Integrasi SDK FoundryLocalManager
   - Penemuan perkhidmatan automatik dan pemantauan kesihatan
-  - Corak konfigurasi berdasarkan persekitaran
-  - Pertimbangan pelaksanaan pengeluaran
+  - Corak konfigurasi berasaskan persekitaran
+  - Pertimbangan penggunaan produksi
 
-#### Seksyen 2: Sistem Multi-Ejen Maju
+#### Bahagian 2: Sistem Berbilang Agen Lanjutan
 - **Konsep Keutamaan**: 
-  - Corak penyelaras dengan ejen pakar
-  - Pengkhususan ejen untuk pengambilan, penaakulan, dan pelaksanaan
+  - Corak penyelaras dengan agen pakar
+  - Pengkhususan agen untuk mendapatkan semula, penaakulan dan pelaksanaan
   - Mekanisme gelung maklum balas untuk penambahbaikan
   - Pemantauan prestasi dan penjejakan statistik
 
-#### Seksyen 3: Penghala Model Pintar
+#### Bahagian 3: Penghalaan Model Pintar
 - **Konsep Keutamaan**: 
-  - Algoritma pemilihan model berdasarkan kata kunci
-  - Sokongan pelbagai model (umum, penaakulan, kod, kreatif)
+  - Algoritma pemilihan model berasaskan kata kunci
+  - Sokongan berbilang model (umum, penaakulan, kod, kreatif)
   - Konfigurasi pemboleh ubah persekitaran untuk fleksibiliti
   - Pemeriksaan kesihatan perkhidmatan dan pengendalian ralat
 
-#### Seksyen 4: Pelaksanaan Sedia Pengeluaran
+#### Bahagian 4: Pelaksanaan Sedia Produksi
 - **Konsep Keutamaan**: 
   - Pengendalian ralat menyeluruh dan mekanisme sandaran
   - Pemantauan permintaan dan penjejakan prestasi
-  - Contoh interaktif Jupyter notebook dengan penanda aras
+  - Contoh buku nota Jupyter interaktif dengan penanda aras
   - Corak integrasi dengan aplikasi sedia ada
 
 ### Soalan Penilaian Kendiri
 
-1. Bagaimana pendekatan FoundryLocalManager moden berbeza daripada panggilan REST manual?
-2. Jelaskan corak penyelaras dan bagaimana ia mengatur ejen pakar.
-3. Bagaimana penghala pintar memilih model yang sesuai berdasarkan kandungan pertanyaan?
-4. Apakah komponen utama sistem ejen AI sedia pengeluaran?
-5. Bagaimana anda melaksanakan pemantauan kesihatan menyeluruh untuk perkhidmatan Foundry Local?
-6. Bandingkan manfaat pendekatan moden vs. corak pelaksanaan tradisional.
+1. Apakah perbezaan pendekatan FoundryLocalManager moden daripada panggilan REST manual?
+2. Terangkan corak penyelaras dan cara corak ini mengorkestrasi agen pakar.
+3. Bagaimanakah penghala pintar memilih model yang sesuai berdasarkan kandungan pertanyaan?
+4. Apakah komponen utama sistem agen AI sedia produksi?
+5. Bagaimanakah pemantauan kesihatan menyeluruh dilaksanakan untuk perkhidmatan Foundry Local?
+6. Bandingkan manfaat pendekatan moden dengan corak pelaksanaan tradisional.
 
-### Latihan Praktikal
+### Latihan Amali
 
-1. **Persediaan SDK Moden**: Konfigurasi FoundryLocalManager dengan penemuan perkhidmatan automatik (30 minit)
-2. **Sistem Multi-Ejen**: Jalankan penyelaras maju dengan ejen pakar (30 minit)
-3. **Penghala Pintar**: Uji penghala model dengan jenis pertanyaan yang berbeza (30 minit)
-4. **Eksplorasi Interaktif**: Gunakan Jupyter notebook untuk meneroka ciri-ciri maju (45 minit)
-5. **Pelaksanaan Pengeluaran**: Laksanakan corak pemantauan dan pengendalian ralat (30 minit)
-6. **Integrasi Hibrid**: Konfigurasi senario sandaran Azure AI Foundry (30 minit)
+1. **Persediaan SDK Moden**: Konfigurasikan FoundryLocalManager dengan penemuan perkhidmatan automatik (30 minit)
+2. **Sistem Berbilang Agen**: Jalankan penyelaras lanjutan dengan agen pakar (30 minit)
+3. **Penghalaan Pintar**: Uji penghala model dengan pelbagai jenis pertanyaan (30 minit)
+4. **Penerokaan Interaktif**: Gunakan buku nota Jupyter untuk meneroka ciri lanjutan (45 minit)
+5. **Penggunaan Produksi**: Laksanakan corak pemantauan dan pengendalian ralat (30 minit)
+6. **Integrasi Hibrid**: Konfigurasikan senario sandaran Azure AI Foundry (30 minit)
+
 
 ## Panduan Peruntukan Masa
 
-Untuk membantu anda memanfaatkan garis masa kursus 30 jam yang diperluaskan (termasuk Bengkel), berikut adalah cadangan pecahan masa:
+Rancang masa berdasarkan topik dan kerja amali yang anda pilih. Repositori ini
+tidak menyediakan jumlah keseluruhan yang disahkan untuk kursus dan Bengkel.
 
-| Aktiviti | Peruntukan Masa | Penerangan |
-|----------|----------------|-------------|
-| Membaca Bahan Teras | 12 jam | Fokus pada konsep penting dalam setiap modul |
-| Latihan Praktikal | 10 jam | Pelaksanaan praktikal teknik utama (termasuk Bengkel) |
-| Penilaian Kendiri | 3 jam | Uji pemahaman anda melalui soalan dan refleksi |
-| Projek Mini | 5 jam | Terapkan pengetahuan kepada pelaksanaan praktikal kecil |
+| Aktiviti | Fokus yang dicadangkan |
+|----------|-----------------|
+| Bahan teras | Baca modul yang sepadan dengan matlamat pembelajaran anda. |
+| Latihan amali | Pilih latihan untuk persekitaran masa jalan dan perkakasan yang tersedia kepada anda. |
+| Penilaian kendiri | Gunakan soalan selepas setiap bahagian untuk menyemak pemahaman anda. |
+| Projek mini | Gunakan satu atau lebih konsep kursus dalam projek praktikal kecil. |
 
-### Kawasan Fokus Utama Berdasarkan Kekangan Masa
+### Pilih Skop Pembelajaran
 
-**Jika anda hanya mempunyai 10 jam:**
-- Lengkapkan Modul 0 (Pengenalan) dan Modul 1, 2, dan 3 (konsep teras EdgeAI)
-- Lakukan sekurang-kurangnya satu latihan praktikal setiap modul
-- Fokus pada memahami konsep teras daripada butiran pelaksanaan
+**Untuk pengenalan ringkas:**
+- Baca pengenalan dan pilih konsep teras daripada Modul 01–03.
+- Selesaikan satu latihan yang boleh dijalankan dalam persekitaran anda.
 
-**Jika anda boleh meluangkan masa penuh 20 jam:**
-- Lengkapkan semua lapan modul (termasuk Pengenalan)
-- Lakukan latihan praktikal utama dari setiap modul
-- Lengkapkan satu projek mini dari Modul 7
-- Terokai sekurang-kurangnya 2-3 sumber tambahan
+**Untuk gambaran keseluruhan kursus:**
+- Ikuti objektif pembelajaran dalam Modul 01–08.
+- Pilih latihan amali dan projek mini berdasarkan minat anda.
 
-**Jika anda mempunyai lebih daripada 20 jam:**
-- Lengkapkan semua modul (termasuk Pengenalan) dengan latihan terperinci
-- Bina pelbagai projek mini
-- Terokai teknik pengoptimuman maju dalam Modul 4
-- Laksanakan pelaksanaan pengeluaran dari Modul 5
+**Untuk latihan lebih mendalam:**
+- Selesaikan contoh pilihan dan buku nota selain pelajaran modul.
+- Sertakan bahan Workshop atau WorkshopForAgentic jika berkaitan.
 
 ## Sumber Penting
 
-Sumber yang dipilih dengan teliti ini memberikan nilai paling tinggi untuk masa belajar anda yang terhad:
+Sumber terpilih ini memberikan nilai paling tinggi untuk masa pembelajaran anda yang terhad:
 
-### Dokumentasi Wajib Baca
-- [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - Alat pengoptimuman model paling efisien
-- [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - Cara terpantas untuk melaksanakan SLM secara tempatan
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Rujukan untuk model yang dioptimumkan untuk tepi
-- [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) - Kit alat pengoptimuman komprehensif Intel
-- [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Persekitaran pembangunan EdgeAI bersepadu
+### Dokumentasi Wajib Dibaca
+- [Bermula dengan ONNX Runtime](https://onnxruntime.ai/docs/get-started/with-python.html) - Alat pengoptimuman model yang paling cekap
+- [Mula Pantas Ollama](https://github.com/ollama/ollama#get-started) - Cara terpantas untuk menggunakan SLM secara setempat
+- [Model Microsoft Phi](https://ai.azure.com/explore/models?q=phi) - Semak katalog model Phi semasa
+- [Dokumentasi OpenVINO](https://docs.openvino.ai/2025/index.html) - Kit alat pengoptimuman menyeluruh Intel
+- [AI Toolkit untuk VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Persekitaran pembangunan EdgeAI bersepadu
 - [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Platform pembangunan EdgeAI khusus Windows
 
-### Alat Penjimat Masa
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Akses model dan pelaksanaan pantas
+### Alat Penjimatan Masa
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) - Akses dan penggunaan model yang pantas
 - [Gradio](https://www.gradio.app/docs/interface) - Pembangunan UI pantas untuk demo AI
-- [Microsoft Olive](https://github.com/microsoft/Olive) - Pengoptimuman model yang dipermudahkan
-- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Inferens CPU yang efisien
+- [Microsoft Olive](https://github.com/microsoft/Olive) - Pengoptimuman model yang dipermudah
+- [Llama.cpp](https://github.com/ggml-ai/llama.cpp) - Inferens CPU yang cekap
 - [OpenVINO NNCF](https://github.com/openvinotoolkit/nncf) - Rangka kerja pemampatan rangkaian neural
-- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Kit alat pelaksanaan model bahasa besar
+- [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) - Kit alat penggunaan model bahasa besar
 
 ## Templat Penjejakan Kemajuan
 
-Gunakan templat ringkas ini untuk menjejaki kemajuan pembelajaran anda melalui kursus 20 jam:
+Gunakan templat ini untuk menjejaki kemajuan pembelajaran anda:
 
-| Modul | Tarikh Selesai | Masa Diluangkan | Pengajaran Utama |
+| Modul | Tarikh Selesai | Jam Diluangkan | Pengajaran Utama |
 |--------|----------------|-------------|---------------|
 | Modul 0: Pengenalan kepada EdgeAI | | | |
 | Modul 1: Asas EdgeAI | | | |
 | Modul 2: Asas SLM | | | |
-| Modul 3: Pelaksanaan SLM | | | |
+| Modul 3: Penggunaan SLM | | | |
 | Modul 4: Pengoptimuman Model | | | |
 | Modul 5: SLMOps | | | |
 | Modul 6: Ejen AI | | | |
 | Modul 7: Alat Pembangunan | | | |
-| Bengkel: Pembelajaran Praktikal | | | |
-| Modul 8: Alat Foundry Local | | | |
-| Latihan Praktikal | | | |
+| Bengkel: Pembelajaran Amali | | | |
+| Modul 8: Foundry Local Toolkit | | | |
+| Latihan Amali | | | |
 | Projek Mini | | | |
 
 ## Idea Projek Mini
 
-Pertimbangkan untuk melengkapkan salah satu projek ini untuk mengamalkan konsep EdgeAI (setiap satu direka untuk mengambil masa 2-4 jam):
+Pertimbangkan untuk menyiapkan salah satu projek ini bagi mempraktikkan konsep EdgeAI (setiap satunya direka untuk disiapkan dalam masa 2-4 jam):
 
-### Projek Pemula (2-3 jam setiap satu)
-1. **Pembantu Teks Tepi**: Cipta alat pelengkap teks luar talian mudah menggunakan model bahasa kecil
+### Projek Peringkat Permulaan (2-3 jam setiap satu)
+1. **Pembantu Teks Edge**: Cipta alat pelengkapan teks luar talian yang ringkas menggunakan model bahasa kecil
 2. **Papan Pemuka Perbandingan Model**: Bina visualisasi asas metrik prestasi merentas SLM yang berbeza
-3. **Eksperimen Pengoptimuman**: Ukur kesan tahap kuantisasi yang berbeza pada model asas yang sama
+3. **Eksperimen Pengoptimuman**: Ukur kesan tahap pengkuantitian yang berbeza pada model asas yang sama
 
-### Projek Pertengahan (3-4 jam setiap satu)
-4. **Aliran Kerja Alat AI**: Gunakan Alat AI VS Code untuk mengoptimumkan dan melaksanakan model dari awal hingga akhir
+### Projek Peringkat Pertengahan (3-4 jam setiap satu)
+4. **Aliran Kerja AI Toolkit**: Gunakan AI Toolkit VS Code untuk mengoptimumkan dan menggunakan model dari mula hingga akhir
 5. **Aplikasi Windows AI Foundry**: Cipta aplikasi Windows menggunakan API Phi Silica dan pengoptimuman NPU
-6. **Pelaksanaan Merentas Platform**: Laksanakan model yang dioptimumkan yang sama pada Windows (OpenVINO) dan mudah alih (.NET MAUI)
-7. **Ejen Panggilan Fungsi**: Bina ejen AI dengan keupayaan panggilan fungsi untuk senario tepi
+6. **Penggunaan Merentas Platform**: Gunakan model teroptimum yang sama pada Windows (OpenVINO) dan peranti mudah alih (.NET MAUI)
+7. **Ejen Panggilan Fungsi**: Bina ejen AI dengan keupayaan panggilan fungsi untuk senario edge
 
 ### Projek Integrasi Lanjutan (4-5 jam setiap satu)
-8. **Saluran Pengoptimuman OpenVINO**: Laksanakan pengoptimuman model lengkap menggunakan NNCF dan kit alat GenAI
-9. **Saluran SLMOps**: Laksanakan kitaran hayat model lengkap dari latihan hingga pelaksanaan tepi
-10. **Sistem Tepi Multi-Model**: Laksanakan pelbagai model khusus yang bekerjasama pada perkakasan tepi
-11. **Sistem Integrasi MCP**: Bina sistem ejen menggunakan Protokol Konteks Model untuk interaksi alat
+8. **Saluran Paip Pengoptimuman OpenVINO**: Laksanakan pengoptimuman model lengkap menggunakan NNCF dan kit alat GenAI
+9. **Saluran Paip SLMOps**: Laksanakan kitar hayat model yang lengkap daripada latihan hingga penggunaan edge
+10. **Sistem Edge Berbilang Model**: Gunakan berbilang model khusus yang berfungsi bersama pada perkakasan edge
+11. **Sistem Integrasi MCP**: Bina sistem beragen menggunakan Model Context Protocol untuk berinteraksi dengan alat
 
 ## Rujukan
 
 - Microsoft Learn (Foundry Local)
-  - Gambaran Keseluruhan: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
-  - Memulakan: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
+  - Gambaran keseluruhan: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/
+  - Bermula: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started
   - Rujukan CLI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-cli
   - Integrasi dengan SDK inferens: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-  - Cara membuka WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
-  - Kompilasi model Hugging Face: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+  - Panduan cara Open WebUI: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-chat-application-with-open-web-ui
+  - Kompil model Hugging Face: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 - Azure AI Foundry
-  - Gambaran Keseluruhan: https://learn.microsoft.com/en-us/azure/ai-foundry/
+  - Gambaran keseluruhan: https://learn.microsoft.com/en-us/azure/ai-foundry/
   - Ejen (gambaran keseluruhan): https://learn.microsoft.com/en-us/azure/ai-services/agents/overview
 - Alat Pengoptimuman dan Inferens
-  - Microsoft Olive (dokumen): https://microsoft.github.io/Olive/
+  - Microsoft Olive (dokumentasi): https://microsoft.github.io/Olive/
   - Microsoft Olive (GitHub): https://github.com/microsoft/Olive
-  - ONNX Runtime (memulakan): https://onnxruntime.ai/docs/get-started/with-python.html
+  - ONNX Runtime (panduan permulaan): https://onnxruntime.ai/docs/get-started/with-python.html
   - Integrasi ONNX Runtime Olive: https://onnxruntime.ai/docs/performance/olive.html
-  - OpenVINO (dokumen): https://docs.openvino.ai/2025/index.html
-  - Apple MLX (dokumen): https://ml-explore.github.io/mlx/build/html/index.html
-- Rangka Kerja Pelaksanaan dan Model
+  - OpenVINO (dokumentasi): https://docs.openvino.ai/2025/index.html
+  - Apple MLX (dokumentasi): https://ml-explore.github.io/mlx/build/html/index.html
+- Rangka Kerja dan Model Penggunaan
   - Llama.cpp: https://github.com/ggml-ai/llama.cpp
   - Hugging Face Transformers: https://huggingface.co/docs/transformers/index
-  - vLLM (dokumen): https://docs.vllm.ai/
-  - Ollama (memulakan): https://github.com/ollama/ollama#get-started
+  - vLLM (dokumentasi): https://docs.vllm.ai/
+  - Ollama (panduan permulaan pantas): https://github.com/ollama/ollama#get-started
 - Alat Pembangun (Windows dan VS Code)
-  - Alat AI untuk VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
+  - AI Toolkit untuk VS Code: https://learn.microsoft.com/en-us/azure/ai-toolkit/overview
   - Windows ML (gambaran keseluruhan): https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview
 
 ## Komuniti Pembelajaran
 
-Sertai perbincangan dan berhubung dengan pelajar lain:
-- Perbincangan GitHub di [repositori EdgeAI untuk Pemula](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- [Komuniti Teknologi Microsoft](https://techcommunity.microsoft.com/)
+Sertai perbincangan dan berhubung dengan rakan pembelajar:
+- Perbincangan GitHub tentang repositori [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- [Microsoft Tech Community](https://techcommunity.microsoft.com/)
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/edge-ai)
 
 ## Kesimpulan
 
-EdgeAI mewakili sempadan pelaksanaan kecerdasan buatan, membawa keupayaan yang kuat terus ke peranti sambil menangani kebimbangan kritikal tentang privasi, kependaman, dan sambungan. Kursus 20 jam ini menyediakan anda dengan pengetahuan penting dan kemahiran praktikal untuk mula bekerja dengan teknologi EdgeAI dengan segera.
+EdgeAI membawa keupayaan AI lebih dekat kepada peranti dan perkhidmatan yang menggunakannya. Panduan ini membantu anda membina asas, berlatih dengan sampel terpilih dan meneroka topik lanjutan mengikut kadar anda sendiri.
 
-Kursus ini sengaja ringkas dan fokus pada konsep paling penting, membolehkan anda memperoleh kepakaran yang bernilai dengan cepat tanpa komitmen masa yang berlebihan. Ingat bahawa latihan praktikal, walaupun dengan contoh mudah, adalah kunci untuk mengukuhkan apa yang telah anda pelajari.
+Kursus ini sengaja diringkaskan dan memfokuskan konsep yang paling penting, supaya anda dapat memperoleh kepakaran berharga dengan cepat tanpa perlu meluangkan masa yang terlalu banyak. Ingat bahawa latihan amali, walaupun dengan contoh yang ringkas, ialah kunci untuk mengukuhkan perkara yang telah anda pelajari.
 
 Selamat belajar!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

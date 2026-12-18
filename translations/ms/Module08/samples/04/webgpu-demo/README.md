@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# Demo WebGPU + ONNX Runtime
 
-Demo ini menunjukkan cara menjalankan model AI secara langsung dalam pelayar menggunakan WebGPU untuk pecutan perkakasan dan ONNX Runtime Web.
+Demo ini menunjukkan cara menjalankan model AI terus dalam pelayar menggunakan WebGPU untuk pecutan perkakasan dan ONNX Runtime Web.
 
-## Apa Yang Ditunjukkan
+## Perkara yang Ditunjukkan
 
-- **AI Berasaskan Pelayar**: Jalankan model sepenuhnya dalam pelayar
+- **AI berasaskan pelayar**: Jalankan model sepenuhnya dalam pelayar
 - **Pecutan WebGPU**: Inferens dipercepatkan perkakasan apabila tersedia
-- **Privasi Utama**: Tiada data meninggalkan peranti anda
-- **Tanpa Pemasangan**: Berfungsi dalam mana-mana pelayar yang serasi
-- **Fallback Lancar**: Beralih kepada CPU jika WebGPU tidak tersedia
+- **Mengutamakan privasi**: Tiada data meninggalkan peranti anda
+- **Tanpa pemasangan**: Berfungsi dalam mana-mana pelayar yang serasi
+- **Sandaran lancar**: Beralih kepada CPU jika WebGPU tidak tersedia
 
 ## Keperluan
 
 **Keserasian Pelayar:**
-- Chrome/Edge 113+ dengan WebGPU diaktifkan
+- Chrome/Edge 113+ dengan WebGPU didayakan
 - Semak status WebGPU: `chrome://gpu`
-- Aktifkan WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+- Dayakan WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
 ## Menjalankan Demo
 
-### Pilihan 1: Pelayan Tempatan (Disyorkan)
+### Pilihan 1: Pelayan Setempat (Disyorkan)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Pilihan 2: VS Code Live Server
+### Pilihan 2: Live Server VS Code
 
 1. Pasang sambungan "Live Server" dalam VS Code
-2. Klik kanan `index.html` → "Open with Live Server"
-3. Demo akan dibuka secara automatik dalam pelayar
+2. Klik kanan `index.html` → "Buka dengan Live Server"
+3. Demo dibuka secara automatik dalam pelayar
 
-## Apa Yang Akan Anda Lihat
+## Perkara yang Akan Anda Lihat
 
-1. **Pengesanan WebGPU**: Memeriksa keserasian pelayar
-2. **Pemuatan Model**: Memuat turun dan memulakan pengklasifikasi MNIST
+1. **Pengesanan WebGPU**: Menyemak keserasian pelayar
+2. **Memuatkan Model**: Memuat turun dan memulakan pengelas MNIST
 3. **Pelaksanaan Inferens**: Menjalankan ramalan pada data sampel
 4. **Metrik Prestasi**: Menunjukkan masa pemuatan dan kelajuan inferens
 5. **Paparan Keputusan**: Keyakinan ramalan dan output mentah
 
-## Prestasi Dijangka
+## Prestasi yang Dijangka
 
-| Penyedia Pelaksanaan | Pemuatan Model | Inferens | Nota |
-|-----------------------|----------------|----------|------|
-| **WebGPU**           | ~2-5s         | ~10-50ms | Dipercepatkan perkakasan |
-| **CPU (WASM)**       | ~2-5s         | ~50-200ms| Fallback perisian |
+| Penyedia Pelaksanaan | Pemuatan Model | Inferens | Catatan |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2-5s | ~10-50ms | Dipercepatkan perkakasan |
+| **CPU (WASM)** | ~2-5s | ~50-200ms | Sandaran perisian |
 
 ## Penyelesaian Masalah
 
 **WebGPU Tidak Tersedia:**
 - Kemas kini kepada Chrome/Edge 113+
-- Aktifkan WebGPU dalam `chrome://flags`
+- Dayakan WebGPU dalam `chrome://flags`
 - Pastikan pemacu GPU terkini
-- Demo akan secara automatik beralih kepada CPU
+- Demo akan beralih kepada CPU secara automatik
 
 **Ralat Pemuatan:**
-- Pastikan anda menggunakan HTTP (bukan file://)
+- Pastikan anda menyediakannya melalui HTTP (bukan file://)
 - Semak sambungan rangkaian untuk muat turun model
 - Pastikan CORS tidak menyekat model ONNX
 
-**Isu Prestasi:**
+**Masalah Prestasi:**
 - WebGPU memberikan peningkatan kelajuan yang ketara berbanding CPU
-- Jalankan pertama mungkin lebih perlahan kerana muat turun model
-- Jalankan seterusnya menggunakan cache pelayar
+- Larian pertama mungkin lebih perlahan kerana model perlu dimuat turun
+- Larian seterusnya menggunakan cache pelayar
 
-## Integrasi dengan Foundry Local
+## Penyepaduan dengan Foundry Local
 
 Demo WebGPU ini melengkapi Foundry Local dengan menunjukkan:
 
-- **Inferens sisi klien** untuk privasi maksimum
+- **Inferens pada sisi klien** untuk privasi maksimum
 - **Keupayaan luar talian** apabila internet tidak tersedia  
-- **Penggunaan di tepi** untuk persekitaran dengan sumber terhad
-- **Seni bina hibrid** yang menggabungkan inferens tempatan dan pelayan
+- **Pelaksanaan di pinggir** untuk persekitaran dengan sumber terhad
+- **Seni bina hibrid** menggabungkan inferens setempat dan pelayan
 
-Untuk aplikasi produksi, pertimbangkan:
-- Gunakan Foundry Local untuk inferens sisi pelayan
-- Gunakan WebGPU untuk prapemprosesan/pemprosesan pasca sisi klien
-- Laksanakan penghalaan pintar antara inferens tempatan/jarak jauh
+Untuk aplikasi produksi, pertimbangkan untuk:
+- Menggunakan Foundry Local untuk inferens pada sisi pelayan
+- Menggunakan WebGPU untuk prapemprosesan pada sisi klien/pascapemprosesan
+- Melaksanakan penghalaan pintar antara inferens setempat/dan inferens jauh
 
 ## Butiran Teknikal
 
-**Model Digunakan:**
-- Pengklasifikasi digit MNIST (format ONNX)
-- Input: Imej skala kelabu 28x28
-- Output: Pengagihan kebarangkalian 10 kelas
+**Model yang Digunakan:**
+- Pengelas digit MNIST (Format ONNX)
+- Input: imej skala kelabu 28x28
+- Output: taburan kebarangkalian 10 kelas
 - Saiz: ~500KB (muat turun pantas)
 
 **ONNX Runtime Web:**
 - Penyedia pelaksanaan WebGPU untuk pecutan GPU
-- Penyedia pelaksanaan WASM untuk fallback CPU
+- Penyedia pelaksanaan WASM untuk sandaran CPU
 - Pengoptimuman automatik dan pengoptimuman graf
 
 **API Pelayar:**
 - WebGPU untuk akses perkakasan
-- Web Workers untuk pemprosesan latar belakang (peningkatan masa depan)
+- Web Workers untuk pemprosesan latar belakang (penambahbaikan pada masa hadapan)
 - WebAssembly untuk pengiraan yang cekap
 
 ## Langkah Seterusnya
 
 - Cuba dengan model ONNX tersuai
-- Laksanakan muat naik imej sebenar dan klasifikasi
+- Laksanakan muat naik imej dan pengelasan sebenar
 - Tambah inferens penstriman untuk model yang lebih besar
-- Integrasi dengan input kamera/mikrofon
+- Sepadukan dengan kamera/dan input mikrofon
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

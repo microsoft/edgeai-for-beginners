@@ -1,6 +1,6 @@
-# Sesi 3 Contoh: Penemuan Model dan Uji Cepat
+# Contoh Sesi 3: Penemuan Model dan Uji Cepat
 
-Sebuah alat bantu minimal untuk mencantumkan model dan memulai satu dengan log yang rinci.
+Helper sederhana untuk mencantumkan model dan memulai salah satunya dengan log verbose.
 
 ## Jalankan (cmd.exe)
 ```cmd
@@ -10,8 +10,12 @@ samples\03\list_and_bench.cmd
 ```
 
 ## Referensi
-- Referensi Foundry Local CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Foundry Local GitHub: https://github.com/microsoft/Foundry-Local
+- Referensi CLI Foundry Local: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- GitHub Foundry Local: https://github.com/microsoft/Foundry-Local
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

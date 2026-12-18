@@ -1,37 +1,35 @@
 # EdgeAI para sa mga Baguhan 
 
 
-![Course cover image](../../translated_images/tl/cover.eb18d1b9605d754b.webp)
+![Larawan ng pabalat ng kurso](../../translated_images/tl/cover.eb18d1b9605d754b.webp)
 
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Mga contributor sa GitHub](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
+[![Mga isyu sa GitHub](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
+[![Mga pull request sa GitHub](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
+[![Tinatanggap ang mga PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
+[![Mga fork sa GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
 
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord ng Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Sundin ang mga hakbang na ito upang makapagsimula gamit ang mga pinanggagalingang ito:
+Sundin ang mga hakbang na ito upang makapagsimula sa paggamit ng mga mapagkukunang ito:
 
-1. **I-fork ang Repositoryo**: I-click ang [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-2. **I-clone ang Repositoryo**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
-3. [**Sumali sa Azure AI Foundry Discord at makipagkita sa mga eksperto at kapwa developer**](https://discord.com/invite/ByRwuEEgH4)
+1. **I-fork ang Repository**: I-click ang [![Mga fork sa GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
+2. **I-clone ang Repository**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
+3. [**Sumali sa Discord ng Azure AI Foundry at makipagkilala sa mga eksperto at kapwa developer**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 Suporta sa Maramihang Wika
+### 🌐 Suporta sa Maraming Wika
 
-#### Sinusuportahan sa pamamagitan ng GitHub Action (Awtomatiko at Palaging Napapanahon)
+#### Mga pagsasaling pinananatili ng [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](./README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arabe](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Tsino (Pinasimple)](../zh-CN/README.md) | [Tsino (Tradisyonal, Hong Kong)](../zh-HK/README.md) | [Tsino (Tradisyonal, Macau)](../zh-MO/README.md) | [Tsino (Tradisyonal, Taiwan)](../zh-TW/README.md) | [Kroasyano](../hr/README.md) | [Tseko](../cs/README.md) | [Danish](../da/README.md) | [Olandes](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [Pranses](../fr/README.md) | [Aleman](../de/README.md) | [Griyego](../el/README.md) | [Hebreo](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italyano](../it/README.md) | [Hapon](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreano](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuges (Brazil)](../pt-BR/README.md) | [Portuges (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Ruso](../ru/README.md) | [Serbyo (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Espanyol](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](./README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turko](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
 
-> **Mas gusto mo bang i-clone nang Lokal?**
+> **Mas Gustong Mag-clone nang Lokal?**
 >
-> Kasama sa repositoryo na ito ang mahigit 50 wika na pagsasalin na labis na nagpapalaki ng laki ng pag-download. Para mag-clone nang walang mga pagsasalin, gamitin ang sparse checkout:
+> May mga salin sa mahigit 50 wika ang repository na ito, kaya mas lumalaki nang malaki ang laki ng ida-download. Upang mag-clone nang walang mga salin, gamitin ang sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -47,185 +45,185 @@ Sundin ang mga hakbang na ito upang makapagsimula gamit ang mga pinanggagalingan
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Ito ang magbibigay sa iyo ng lahat ng kailangan mo upang matapos ang kurso nang mas mabilis ang pag-download.
+> Makukuha mo rito ang lahat ng kailangan upang matapos ang kurso, at mas mabilis itong mada-download.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Kung nais mo ng karagdagang mga sinusuportahang wikang pagsasalin ay nakalista [dito](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**Kung nais mo ng mga karagdagang salin, nakalista ang mga sinusuportahang wika [dito](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 ## Panimula
 
-Maligayang pagdating sa **EdgeAI para sa mga Baguhan** – ang iyong komprehensibong paglalakbay sa makabagong mundo ng Edge Artificial Intelligence. Hinihigpit ng kursong ito ang pagitan ng malalakas na kakayahan ng AI at praktikal, totoong mundo na paglalapat sa mga edge device, na nagbibigay kapangyarihan sa iyo upang mapakinabangan ang potensyal ng AI mismo kung saan nalilikha ang data at kailangang gumawa ng mga desisyon.
+Maligayang pagdating sa **EdgeAI para sa mga Baguhan** — ang komprehensibong paglalakbay mo tungo sa nagbabagong mundo ng Edge Artificial Intelligence. Pinagdurugtong ng kursong ito ang makapangyarihang kakayahan ng AI at ang praktikal na pag-deploy nito sa mga edge device sa totoong mundo, upang magamit mo ang potensyal ng AI kung saan mismo nalilikha ang datos at kailangang gumawa ng mga pagpapasya.
 
-### Ano ang Iyong Matututuhan
+### Mga Matututuhan Mo
 
-Pinagdaraan ka ng kursong ito mula sa mga batayang konsepto hanggang sa mga implementasyong handa na para sa produksyon, kabilang ang:
-- **Small Language Models (SLMs)** na inangkop para sa edge deployment
-- **Hardware-aware optimization** sa iba't ibang platform
-- **Real-time inference** na may kakayahang pangalagaan ang privacy
-- **Production deployment** na mga estratehiya para sa enterprise applications
+Dadalhin ka ng kursong ito mula sa mga pangunahing konsepto hanggang sa mga implementasyong handa para sa produksyon, kabilang ang:
+- **Maliliit na Language Model (SLM)** na in-optimize para sa pag-deploy sa edge
+- **Pag-optimize na isinasaalang-alang ang hardware** sa iba’t ibang platform
+- **Real-time na inference** na may mga kakayahang nagpoprotekta sa privacy
+- **Pag-deploy sa produksyon** mga estratehiya para sa mga enterprise application
 
 ### Bakit Mahalaga ang EdgeAI
 
-Ang Edge AI ay kumakatawan sa isang paradigm shift na sumasaklaw sa mahahalagang hamon ng modernong panahon:
-- **Privacy & Security**: Iproseso ang sensitibong data nang lokal nang hindi inilalantad sa cloud
-- **Real-time Performance**: Alisin ang network latency para sa mga aplikasyong kritikal ang oras
-- **Cost Efficiency**: Bawasan ang gastos sa bandwidth at cloud computing
-- **Resilient Operations**: Panatilihing gumagana kahit may outage sa network
-- **Regulatory Compliance**: Tiyakin ang pagsunod sa mga kinakailangan sa data sovereignty
+Kinakatawan ng Edge AI ang malaking pagbabago sa pamamaraan na tumutugon sa mahahalagang hamon sa kasalukuyan:
+- **Privacy at Seguridad**: Iproseso ang sensitibong datos nang lokal nang hindi inilalantad ito sa cloud
+- **Real-time na Pagganap**: Alisin ang latency ng network para sa mga application na sensitibo sa oras
+- **Matipid na Gastos**: Bawasan ang mga gastusin sa bandwidth at cloud computing
+- **Matatag na Operasyon**: Panatilihin ang paggana kahit may pagkaantala sa network
+- **Pagsunod sa mga Regulasyon**: Tuparin ang mga kinakailangan sa soberanya ng datos
 
 ### Edge AI
 
-Ang Edge AI ay tumutukoy sa pagpapatakbo ng mga AI algorithm at mga language model nang lokal sa hardware, malapit sa kung saan nalilikha ang data nang hindi umaasa sa mga cloud resource para sa inference. Pinabababa nito ang latency, pinababuti ang privacy, at pinapayagan ang real-time na paggawa ng desisyon.
+Ang Edge AI ay tumutukoy sa lokal na pagpapatakbo ng mga algorithm ng AI at language model sa hardware na malapit sa lugar kung saan nalilikha ang datos, nang hindi umaasa sa mga mapagkukunan ng cloud para sa inference. Binabawasan nito ang latency, pinahuhusay ang privacy, at nagbibigay-daan sa paggawa ng mga pagpapasya sa real time.
 
 ### Mga Pangunahing Prinsipyo:
-- **On-device inference**: Tumakbo ang AI models sa mga edge device (telepono, router, microcontroller, industrial PC)
-- **Offline capability**: Gumagana kahit walang tuloy-tuloy na koneksyon sa internet
-- **Low latency**: Agad na tugon na angkop para sa real-time na mga sistema
-- **Data sovereignty**: Pinapanatili ang sensitibong data nang lokal, pinapahusay ang seguridad at pagsunod
+- **Inference sa device**: Tumatakbo ang mga AI model sa mga edge device (mga telepono, router, microcontroller, pang-industriyang PC)
+- **Kakayahang gumana offline**: Gumagana nang walang tuloy-tuloy na koneksyon sa internet
+- **Mababang latency**: Agad na mga tugon na angkop para sa mga real-time na sistema
+- **Soberanya ng datos**: Pinananatili sa lokal ang sensitibong datos, kaya napapahusay ang seguridad at pagsunod sa mga regulasyon
 
-### Small Language Models (SLMs)
+### Maliliit na Language Model (SLM)
 
-Ang mga SLM tulad ng Phi-4, Mistral-7B, at Gemma ay mga inangkop na bersyon ng mas malalaking LLM—na sinanay o dinaig upang:
-- **Bawasan ang memory footprint**: Epektibong paggamit ng limitadong memorya ng edge device
-- **Mababang compute demand**: Inangkop para sa CPU at edge GPU performance
-- **Mas mabilis na pagsisimula**: Mabilis na initialization para sa mga responsive na aplikasyon
+Ang mga SLM gaya ng Phi-4, Mistral-7B, at Gemma ay mga in-optimize na bersyon ng mas malalaking LLM—sinasanay o dinidistil upang magkaroon ng:
+- **Mas maliit na kinakailangang memorya**: Mahusay na paggamit ng limitadong memorya ng edge device
+- **Mas mababang pangangailangan sa pag-compute**: In-optimize para sa pagganap ng CPU at edge GPU
+- **Mas mabilis na pagsisimula**: Mabilis na pagsisimula para sa mga application na tumutugon agad
 
-Pinapagana nila ang makapangyarihang kakayahan ng NLP habang tumutugon sa mga limitasyon ng:
-- **Embedded systems**: Mga IoT devices at industrial controllers
-- **Mobile devices**: Mga smartphone at tablet na may kakayahang offline
-- **IoT Devices**: Sensors at smart devices na may limitadong resources
-- **Edge servers**: Lokal na processing units na may limitadong GPU resources
-- **Personal Computers**: Desktop at laptop deployment scenarios
+Nagbibigay-daan ang mga ito sa makapangyarihang kakayahan sa NLP habang natutugunan ang mga limitasyon ng:
+- **Mga naka-embed na sistema**: Mga IoT device at pang-industriyang controller
+- **Mga mobile device**: Mga smartphone at tablet na may kakayahang gumana offline
+- **Mga IoT Device**: Mga sensor at smart device na may limitadong mapagkukunan
+- **Mga edge server**: Mga lokal na yunit ng pagproseso na may limitadong mapagkukunan ng GPU
+- **Mga Personal na Computer**: Mga sitwasyon ng pag-deploy sa desktop at laptop
 
-## Mga Module ng Kurso at Navigasyon
+## Mga Module ng Kurso at Nabigasyon
 
-| Module | Paksa | Pokus na Lugar | Pangunahing Nilalaman | Antas | Tagal |
-|--------|-------|----------------|----------------------|-------|-------|
-| [📖 00 ](./introduction.md) | [Panimula sa EdgeAI](./introduction.md) | Pundasyon at Konteksto | EdgeAI Overview • Industry Applications • SLM Introduction • Learning Objectives | Baguhan | 1-2 oras |
-| [📚 01](../../Module01) | [Mga Pangunahing Kaalaman sa EdgeAI](./Module01/README.md) | Paghahambing ng Cloud vs Edge AI | EdgeAI Fundamentals • Real World Case Studies • Implementation Guide • Edge Deployment | Baguhan | 3-4 oras |
-| [🧠 02](../../Module02) | [Mga Pundasyon ng SLM Model](./Module02/README.md) | Mga pamilya ng modelo at arkitektura | Phi Family • Qwen Family • Gemma Family • BitNET • μModel • Phi-Silica | Baguhan | 4-5 oras |
-| [🚀 03](../../Module03) | [Praktis ng SLM Deployment](./Module03/README.md) | Lokal at cloud deployment | Advanced Learning • Local Environment • Cloud Deployment | Katamtaman | 4-5 oras |
-| [⚙️ 04](../../Module04) | [Model Optimization Toolkit](./Module04/README.md) | Cross-platform optimization | Introduction • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Workflow Synthesis | Katamtaman | 5-6 oras |
-| [🔧 05](../../Module05) | [SLMOps Production](./Module05/README.md) | Operasyon para sa produksyon | SLMOps Introduction • Model Distillation • Fine-tuning • Production Deployment | Advanced | 5-6 oras |
-| [🤖 06](../../Module06) | [AI Agents & Function Calling](./Module06/README.md) | Agent frameworks at MCP | Agent Introduction • Function Calling • Model Context Protocol | Advanced | 4-5 oras |
-| [💻 07](../../Module07) | [Pagpapatupad ng Platform](./Module07/README.md) | Mga halimbawa ng cross-platform | AI Toolkit • Foundry Local • Windows Development | Advanced | 3-4 oras |
-| [🏭 08](../../Module08) | [Foundry Local Toolkit](./Module08/README.md) | Mga sample na handa para sa produksyon | Mga sample na aplikasyon (tingnan ang mga detalye sa ibaba) | Eksperto | 8-10 oras |
+| Module | Paksa | Pokus | Pangunahing Nilalaman | Antas | Tagal |
+|--------|-------|------------|-------------|--------|----------|
+| [📖 00 ](./introduction.md) | [Panimula sa EdgeAI](./introduction.md) | Mga Pundasyon at Konteksto | Pangkalahatang-ideya ng EdgeAI • Mga Aplikasyon sa Industriya • Panimula sa SLM • Mga Layunin sa Pagkatuto | Baguhan | 1–2 oras |
+| [📚 01](../../Module01) | [Mga Pangunahing Kaalaman sa EdgeAI](./Module01/README.md) | Paghahambing ng Cloud at Edge AI | Mga Pangunahing Kaalaman sa EdgeAI • Mga Pag-aaral ng Kaso sa Tunay na Mundo • Gabay sa Implementasyon • Pag-deploy sa Edge | Baguhan | 3–4 na oras |
+| [🧠 02](../../Module02) | [Mga Pundasyon ng SLM Model](./Module02/README.md) | Mga pamilya at arkitektura ng modelo | Pamilya ng Phi • Pamilya ng Qwen • Pamilya ng Gemma • BitNET • μModel • Phi-Silica | Baguhan | 4–5 oras |
+| [🚀 03](../../Module03) | [Pagsasanay sa Pag-deploy ng SLM](./Module03/README.md) | Lokal at cloud na pag-deploy | Mas Maunlad na Pagkatuto • Lokal na Kapaligiran • Pag-deploy sa Cloud | Katamtaman | 4–5 oras |
+| [⚙️ 04](../../Module04) | [Toolkit sa Pag-optimize ng Modelo](./Module04/README.md) | Pag-optimize sa iba’t ibang platform | Panimula • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • Pagbubuo ng Workflow | Katamtaman | 5–6 na oras |
+| [🔧 05](../../Module05) | [SLMOps sa Produksyon](./Module05/README.md) | Mga operasyon sa produksyon | Panimula sa SLMOps • Distilasyon ng Modelo • Fine-tuning • Pag-deploy sa Produksyon | Maunlad | 5–6 na oras |
+| [🤖 06](../../Module06) | [Mga AI Agent at Function Calling](./Module06/README.md) | Mga framework ng agent at MCP | Panimula sa Agent • Function Calling • Model Context Protocol | Maunlad | 4–5 oras |
+| [💻 07](../../Module07) | [Implementasyon sa mga Platform](./Module07/README.md) | Mga sample sa iba’t ibang platform | AI Toolkit • Foundry Local • Pag-develop para sa Windows | Maunlad | 3–4 na oras |
+| [🏭 08](../../Module08) | [Toolkit ng Foundry Local](./Module08/README.md) | Mga sample na handa para sa produksyon | Mga sample application (tingnan ang mga detalye sa ibaba) | Eksperto | Nag-iiba; tingnan ang mga pagtatantya sa bawat seksyon |
 
-### 🏭 **Module 08: Mga Sample na Aplikasyon**
+### 🏭 **Module 08: Mga Sample Application**
 
-- [01: REST Chat Quickstart](./Module08/samples/01/README.md)
-- [02: OpenAI SDK Integration](./Module08/samples/02/README.md)
-- [03: Model Discovery & Benchmarking](./Module08/samples/03/README.md)
-- [04: Chainlit RAG Application](./Module08/samples/04/README.md)
-- [05: Multi-Agent Orchestration](./Module08/samples/05/README.md)
-- [06: Models-as-Tools Router](./Module08/samples/06/README.md)
-- [07: Direct API Client](./Module08/samples/07/README.md)
-- [08: Windows 11 Chat App](./Module08/samples/08/README.md)
-- [09: Advanced Multi-Agent System](./Module08/samples/09/README.md)
-- [10: Foundry Tools Framework](./Module08/samples/10/README.md)
+- [01: Mabilisang Pagsisimula sa REST Chat](./Module08/samples/01/README.md)
+- [02: Integrasyon ng OpenAI SDK](./Module08/samples/02/README.md)
+- [03: Pagtuklas at Pag-benchmark ng Modelo](./Module08/samples/03/README.md)
+- [04: RAG Application gamit ang Chainlit](./Module08/samples/04/README.md)
+- [05: Orkestrasyon ng Maraming Agent](./Module08/samples/05/README.md)
+- [06: Router para sa Models-as-Tools](./Module08/samples/06/README.md)
+- [07: Direktang API Client](./Module08/samples/07/README.md)
+- [08: Chat App para sa Windows 11](./Module08/samples/08/README.md)
+- [09: Advanced na Sistema ng Maraming Agent](./Module08/samples/09/README.md)
+- [10: Framework ng Foundry Tools](./Module08/samples/10/README.md)
 
-### 🎓 **Workshop: Hands-On Learning Path**
+### 🎓 **Workshop: Praktikal na Landas sa Pagkatuto**
 
-Komprehensibong mga materyales ng hands-on workshop na may mga implementasyong handa na para sa produksyon:
+Komprehensibong mga materyal para sa praktikal na workshop, na may mga implementasyong handa para sa produksyon:
 
-- **[Workshop Guide](./Workshop/Readme.md)** - Kumpletong mga layunin sa pag-aaral, resulta, at pag-navigate sa mga pinanggagalingan
-- **Python Samples** (6 na sesyon) - Napapanahon at may mga best practice, error handling, at kumpletong dokumentasyon
-- **Jupyter Notebooks** (8 interaktibo) - Hakbang-hakbang na mga tutorial na may benchmark at pagsubaybay sa performance
-- **Session Guides** - Detalyadong mga markdown guide para sa bawat sesyon ng workshop
-- **Validation Tools** - Mga script upang beripikahin ang kalidad ng code at magsagawa ng smoke test
+- **[Gabay sa Workshop](./Workshop/Readme.md)** - Kumpletong mga layunin sa pagkatuto, kinalabasan, at gabay sa mga mapagkukunan
+- **Mga Python Sample** (6 na sesyon) - Na-update alinsunod sa pinakamahuhusay na kasanayan, pangangasiwa ng error, at komprehensibong dokumentasyon
+- **Mga Jupyter Notebook** (8 interaktibo) - Mga tutorial na sunod-sunod ang hakbang, kasama ang mga benchmark at pagsubaybay sa pagganap
+- **Mga Gabay sa Sesyon** - Mga detalyadong gabay sa Markdown para sa bawat sesyon ng workshop
+- **Mga Tool sa Pagpapatunay** - Mga script para beripikahin ang kalidad ng code at magpatakbo ng mga smoke test
 
-**Ano ang Iyong Bubuoin:**
-- Lokal na AI chat applications na may streaming support
-- RAG pipelines na may quality evaluation (RAGAS)
-- Multi-model benchmarking at paghahambing na mga tool
-- Multi-agent orchestration systems
-- Matalinong routing ng modelo na batay sa mga task na pinili
+**Ang Gagawin Mo:**
+- Mga lokal na AI chat application na sumusuporta sa streaming
+- Mga RAG pipeline na may pagsusuri ng kalidad (RAGAS)
+- Mga tool para sa pag-benchmark at paghahambing ng maraming modelo
+- Mga sistema ng orkestrasyon ng maraming agent
+- Matalinong pagruruta ng modelo na pumipili batay sa gawain
 
-### 🎙️ **Workshop For Agentic: Hands-On - The AI Podcast Studio**
-Bumuo ng AI-powered na podcast production pipeline mula sa simula! Itinuturo ka ng immersive workshop na ito na lumikha ng kumpletong multi-agent na sistema na nagbabago ng mga ideya sa mga propesyonal na podcast episodes.
+### 🎙️ **Workshop para sa Agentic: Praktikal na Pagkatuto - Ang AI Podcast Studio**
 
-**[🎬 Simulan ang AI Podcast Studio Workshop](./WorkshopForAgentic/README.md)**
+Bumuo mula sa simula ng AI-powered na pipeline para sa paggawa ng podcast! Itinuturo sa iyo ng nakaka-engganyong workshop na ito kung paano lumikha ng kumpletong sistema ng maraming agent na nagbabago ng mga ideya tungo sa mga propesyonal na episode ng podcast.
 
-**Ang Iyong Misyon**: Ilunsad ang "Future Bytes" — isang tech podcast na pinapalakas ng mga AI agent na ikaw mismo ang gagawa. Walang cloud dependencies, walang gastos sa API — lahat ay tumatakbo lokal sa iyong makina.
+**[🎬 Simulan ang Workshop ng AI Podcast Studio](./WorkshopForAgentic/README.md)**
 
-**Ano ang Natatangi Dito:**
-- **🤖 Totoong Multi-Agent Orchestration** - Bumuo ng mga espesyalistang AI agent na nagreresearch, nagsusulat, at gumagawa ng audio
-- **🎯 Kumpletong Production Pipeline** - Mula sa pagpili ng paksa hanggang sa huling podcast audio output
-- **💻 100% Lokal na Deployment** - Gumagamit ng Ollama at lokal na mga modelo (Qwen-3-8B) para sa buong privacy at kontrol
-- **🎤 Text-to-Speech Integration** - I-transform ang mga script sa natural na tunog ng multi-speaker na talakayan
-- **✋ Human-in-the-Loop Workflows** - Mga approval gate na nagtitiyak ng kalidad habang pinapanatili ang automation
+**Misyon Mo**: Ilunsad ang "Future Bytes" — isang tech podcast na pinapagana nang buo ng mga AI agent na ikaw mismo ang bubuo. Walang pag-asa sa cloud, walang gastos sa API — lahat ay tatakbo nang lokal sa makina mo.
 
-**Tatlong-Aktong Paglalakbay sa Pagkatuto:**
+**Mga Natatanging Katangian Nito:**
+- **🤖 Tunay na Orkestrasyon ng Maraming Agent** - Bumuo ng mga espesyalisadong AI agent na magsasaliksik, magsusulat, at gagawa ng audio
+- **🎯 Kumpletong Pipeline ng Produksyon** - Mula sa pagpili ng paksa hanggang sa huling audio output ng podcast
+- **💻 100% Lokal na Pag-deploy** - Gumagamit ng Ollama at mga lokal na modelo (Qwen-3-8B) para sa ganap na privacy at kontrol
+- **🎤 Pagsasama ng Text-to-Speech** - Ginagawang natural-pakinggan at may maraming tagapagsalita ang mga script
+- **✋ Mga Workflow na may Pakikilahok ng Tao** - Tinitiyak ng mga hakbang ng pag-apruba ang kalidad habang pinananatili ang automation
 
-| Akt | Pokus | Mga Pangunahing Kasanayan | Tagal |
-|-----|-------|--------------------------|-------|
-| **[Akt 1: Kilalanin ang Iyong AI Assistants](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Bumuo ng iyong unang AI agent | Integrasyon ng tool • Web search • Paglutas ng problema • Agentic reasoning | 2-3 oras |
-| **[Akt 2: Tipunin ang Iyong Production Team](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Orkestrahin ang maramihang agent | Koordinasyon ng team • Approval workflows • DevUI interface • Pangangalaga ng tao | 3-4 oras |
-| **[Akt 3: Buhayin ang Iyong Podcast](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Bumuo ng podcast audio | Text-to-speech • Multi-speaker synthesis • Long-form audio • Buong automation | 2-3 oras |
+**Paglalakbay sa Pagkatuto sa Tatlong Yugto:**
 
-**Mga Teknolohiyang Ginagamit:**
-- **Microsoft Agent Framework** - Multi-agent orchestration at koordinasyon
-- **Ollama** - Lokal na AI model runtime (walang kailangan na cloud)
-- **Qwen-3-8B** - Open-source na language model na pinahusay para sa agentic na gawain
-- **Text-to-Speech APIs** - Natural na synthesis ng boses para sa paggawa ng podcast
+| Yugto | Pokus | Mahahalagang Kasanayan | Tagal |
+|-----|-------|------------|----------|
+| **[Yugto 1: Kilalanin ang Iyong mga AI Assistant](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | Buuin ang iyong unang AI agent | Pagsasama ng mga tool • Paghahanap sa web • Paglutas ng problema • Agentic na pangangatwiran | 2-3 oras |
+| **[Yugto 2: Buuin ang Iyong Pangkat sa Produksyon](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | Isaayos ang maraming agent | Koordinasyon ng pangkat • Mga workflow ng pag-apruba • Interface ng DevUI • Pangangasiwa ng tao | 3-4 na oras |
+| **[Yugto 3: Buhayin ang Iyong Podcast](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | Gumawa ng audio ng podcast | Text-to-speech • Sintesis ng maraming tagapagsalita • Mahahabang audio • Ganap na automation | 2-3 oras |
+
+**Mga Teknolohiyang Ginamit:**
+- **Microsoft Agent Framework** - Orkestrasyon at koordinasyon ng maraming agent
+- **Ollama** - Runtime para sa lokal na AI model (hindi kailangan ng cloud)
+- **Qwen-3-8B** - Open-source na language model na in-optimize para sa mga agentic na gawain
+- **Mga Text-to-Speech API** - Sintesis ng natural na boses para sa paggawa ng podcast
 
 **Suporta sa Hardware:**
-- ✅ **CPU Mode** - Gumagana sa kahit anong modernong kompyuter (8GB+ RAM ang inirerekomenda)
-- 🚀 **GPU Acceleration** - Malaking bilis ng inference gamit ang NVIDIA/AMD GPUs
-- ⚡ **NPU Support** - Next-generation neural processing unit acceleration
+- ✅ **CPU Mode** - Gumagana sa anumang makabagong computer (Inirerekomenda ang 8GB+ RAM)
+- 🚀 **Pagpapabilis gamit ang GPU** - Mas mabilis nang malaki ang inference gamit ang mga NVIDIA/AMD GPU
+- ⚡ **Suporta sa NPU** - Pagpapabilis gamit ang susunod na henerasyong neural processing unit
 
-**Perpekto Para sa:**
-- Mga developer na nag-aaral ng multi-agent AI system
-- Sinumang interesado sa AI automation at workflows
-- Mga tagalikha ng nilalaman na sumusubok ng AI-assisted production
-- Mga estudyante na nag-aaral ng praktikal na AI orchestration patterns
+**Angkop Para sa:**
+- Mga developer na nag-aaral tungkol sa mga multi-agent AI system
+- Sinumang interesado sa AI automation at mga workflow
+- Mga content creator na sumusubok sa produksiyong tinutulungan ng AI
+- Mga estudyanteng nag-aaral ng mga praktikal na pattern ng AI orchestration
 
-**Simulan ang Paggawa**: [🎙️ Ang AI Podcast Studio Workshop →](./WorkshopForAgentic/README.md)
+**Simulan ang Pagbuo**: [🎙️ Workshop ng AI Podcast Studio →](./WorkshopForAgentic/README.md)
 
 ### 📊 **Buod ng Landas sa Pagkatuto**
-- **Kabuuang Tagal**: 36-45 na oras
-- **Landas para sa Baguhan**: Mga Module 01-02 (7-9 na oras)  
-- **Landas para sa Intermediate**: Mga Module 03-04 (9-11 na oras)
-- **Landas para sa Advanced**: Mga Module 05-07 (12-15 na oras)
-- **Landas para sa Eksperto**: Module 08 (8-10 na oras)
+- **Landas para sa Baguhan**: Mga Module 01-02, na sumasaklaw sa mga batayan ng Edge AI at mga pamilya ng modelong SLM
+- **Landas para sa Nasa Gitnang Antas**: Mga Module 03-04, na sumasaklaw sa lokal at cloud na deployment at pag-optimize ng modelo
+- **Abansadong Landas**: Mga Module 05-07, na sumasaklaw sa SLMOps, mga AI agent, at pagpapatupad ng platform
+- **Landas para sa Eksperto**: Module 08, na may sampung sample ng Foundry Local
 
-## Ano ang Iyong Bubuuin
+## Ang Iyong Bubuuin
 
-### 🎯 Pangunahing Kasanayan
-- **Edge AI Architecture**: Disenyo ng lokal-na-una na mga AI system na may cloud integration
-- **Model Optimization**: Pag-quantize at compression ng mga modelo para sa edge deployment (85% bilis na pagpapabilis, 75% pagbabawas ng laki)
-- **Multi-Platform Deployment**: Windows, mobile, embedded, at cloud-edge hybrid na sistema
-- **Production Operations**: Monitoring, scaling, at pagpapanatili ng edge AI sa production
+### 🎯 Mga Pangunahing Kakayahan
+- **Arkitektura ng Edge AI**: Magdisenyo ng mga AI system na inuuna ang lokal na pagproseso, na may integrasyon sa cloud
+- **Pag-optimize ng Modelo**: I-quantize at i-compress ang mga modelo para sa edge deployment, pagkatapos ay sukatin ang kalidad at performance sa target na device
+- **Deployment sa Maraming Platform**: Mga Windows, mobile, embedded, at hybrid na cloud-edge system
+- **Mga Operasyon sa Produksyon**: Pagsubaybay, pagpapalawak, at pagpapanatili ng Edge AI sa produksyon
 
-### 🏗️ Praktikal na Mga Proyekto
-- **Foundry Local Chat Apps**: Native na Windows 11 na aplikasyon na may model switching
-- **Multi-Agent Systems**: Coordinator na may mga specialista na agent para sa mga kumplikadong workflows  
-- **RAG Applications**: Lokal na pagproseso ng dokumento gamit ang vector search
-- **Model Routers**: Matalinong pagpili sa pagitan ng mga modelo base sa pagsusuri ng gawain
-- **API Frameworks**: Production-ready na mga kliyente na may streaming at health monitoring
-- **Cross-Platform Tools**: Mga pattern ng integrasyon ng LangChain/Semantic Kernel
+### 🏗️ Mga Praktikal na Proyekto
+- **Mga Foundry Local Chat App**: Native na application para sa Windows 11 na may pagpapalit-palit ng modelo
+- **Mga Multi-Agent System**: Coordinator na may mga espesyalisadong agent para sa masalimuot na workflow  
+- **Mga RAG Application**: Lokal na pagproseso ng dokumento gamit ang vector search
+- **Mga Model Router**: Matalinong pagpili ng modelo batay sa pagsusuri ng gawain
+- **Mga API Framework**: Mga client na handa sa produksyon, na may streaming at pagsubaybay sa kalusugan
+- **Mga Tool sa Iba't Ibang Platform**: LangChain/Mga pattern ng integrasyon sa Semantic Kernel
 
 ### 🏢 Mga Aplikasyon sa Industriya
-**Manufacturing** • **Healthcare** • **Autonomous Vehicles** • **Smart Cities** • **Mobile Apps**
+**Pagmamanupaktura** • **Pangangalagang Pangkalusugan** • **Mga Sasakyang Awtomatikong Nagmamaneho** • **Mga Smart City** • **Mga Mobile App**
 
-## Mabilisang Simula
+## Mabilis na Pagsisimula
 
-**Inirerekomendang Landas sa Pag-aaral** (20-30 oras kabuuan):
+**Inirerekomendang Landas sa Pagkatuto** (nakadepende ang oras sa mga module, sample, at pagsasanay na pipiliin mo):
 
-0. **📖 Panimula** ([Introduction.md](./introduction.md)): Batayan ng EdgeAI + konteksto ng industriya + framework ng pagkatuto
-1. **📚 Pundasyon** (Mga Module 01-02): Mga konsepto ng EdgeAI + mga pamilya ng SLM model
-2. **⚙️ Optimization** (Mga Module 03-04): Deployment + quantization frameworks  
-3. **🚀 Produksyon** (Mga Module 05-06): SLMOps + AI agents + function calling
-4. **💻 Implementasyon** (Mga Module 07-08): Mga sample ng platform + Foundry Local toolkit
+0. **📖 Panimula** ([Introduction.md](./introduction.md)): Mga batayan ng EdgeAI + konteksto ng industriya + balangkas sa pagkatuto
+1. **📚 Mga Pundasyon** (Mga Module 01-02): Mga konsepto ng EdgeAI + mga pamilya ng modelong SLM
+2. **⚙️ Pag-optimize** (Mga Module 03-04): Mga framework ng deployment + quantization  
+3. **🚀 Produksyon** (Mga Module 05-06): SLMOps + mga AI agent + pagtawag sa function
+4. **💻 Pagpapatupad** (Mga Module 07-08): Mga sample ng platform + toolkit ng Foundry Local
 
-Bawat module ay may teorya, hands-on na pagsasanay, at ready-to-use na mga code sample para sa production.
+May teorya, mga praktikal na pagsasanay, at mga sample ng code na handa sa produksyon sa bawat module.
 
 ## Epekto sa Karera
 
-**Mga Teknikal na Papel**: EdgeAI Solutions Architect • ML Engineer (Edge) • IoT AI Developer • Mobile AI Developer
+**Mga Teknikal na Posisyon**: Arkitekto ng mga Solusyon sa EdgeAI • ML Engineer (Edge) • IoT AI Developer • Mobile AI Developer
 
-**Mga Industriya**: Manufacturing 4.0 • Healthcare Tech • Autonomous Systems • FinTech • Consumer Electronics
+**Mga Sektor ng Industriya**: Manufacturing 4.0 • Teknolohiya sa Pangangalagang Pangkalusugan • Mga Autonomous System • FinTech • Consumer Electronics
 
-**Mga Proyektong Portfolio**: Multi-agent systems • Production RAG apps • Cross-platform deployment • Performance optimization
+**Mga Proyekto para sa Portfolio**: Mga multi-agent system • Mga RAG app na handa sa produksyon • Deployment sa iba't ibang platform • Pag-optimize ng performance
 
 ## Istruktura ng Repository
 
@@ -238,28 +236,28 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
-## Mga Tampok sa Kurso
+## Mga Tampok ng Kurso
 
-✅ **Progressive Learning**: Teorya → Praktika → Production deployment  
-✅ **Totoong Case Studies**: Microsoft, Japan Airlines, mga implementasyon sa negosyo  
-✅ **Hands-on Samples**: 50+ na halimbawa, 10 kumpletong Foundry Local demos  
-✅ **Performance Focus**: 85% na pagpapabuti sa bilis, 75% pagbabawas ng laki  
-✅ **Multi-Platform**: Windows, mobile, embedded, cloud-edge hybrid  
-✅ **Production Ready**: Monitoring, scaling, seguridad, compliance frameworks
+✅ **Sunod-sunod na Pagkatuto**: Teorya → Pagsasanay → Deployment sa produksyon  
+✅ **Mga Tunay na Pag-aaral ng Kaso**: Microsoft, Japan Airlines, mga pagpapatupad sa mga negosyo  
+✅ **Mga Praktikal na Sample**: 10 sample ng Foundry Local, 6 na Workshop Python session, at 8 notebook
+✅ **Nakatuon sa Performance**: Sukatin ang kalidad ng modelo, latency, at paggamit ng mga resource sa target mong device
+✅ **Maraming Platform**: Windows, mobile, embedded, hybrid na cloud-edge  
+✅ **Handa sa Produksyon**: Mga framework para sa pagsubaybay, pagpapalawak, seguridad, at pagsunod sa mga pamantayan
 
-📖 **[Available na Gabay sa Pag-aaral](STUDY_GUIDE.md)**: May istrukturang 20-oras na landas sa pagkatuto na may gabay sa alokasyon ng oras at mga tool sa self-assessment.
+📖 **[May Gabay sa Pag-aaral](STUDY_GUIDE.md)**: Mga nakaayos na landas sa pagkatuto at mga tool para sa sariling pagtatasa; pumili ng mga aktibidad na akma sa oras na mayroon ka.
 
 ---
 
-**Ang EdgeAI ay kinakatawan ang hinaharap ng AI deployment**: lokal-na-una, nagpapahalaga sa privacy, at epektibo. Masterin ang mga kasanayang ito upang bumuo ng susunod na henerasyon ng mga intelligent na aplikasyon.
+**Kinakatawan ng EdgeAI ang kinabukasan ng deployment ng AI**: inuuna ang lokal na pagproseso, nangangalaga sa privacy, at mahusay. Hasain ang mga kasanayang ito upang bumuo ng susunod na henerasyon ng mga matatalinong application.
 
-## Iba Pang Mga Kurso
+## Iba Pang Kurso
 
-Gumagawa rin ang aming koponan ng iba pang mga kurso! Tingnan ang:
+Gumagawa ang aming team ng iba pang kurso! Tingnan ang:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -268,15 +266,15 @@ Gumagawa rin ang aming koponan ng iba pang mga kurso! Tingnan ang:
 [![LangChain para sa mga Baguhan](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
+### Azure / Edge / MCP / Mga Agent
 [![AZD para sa mga Baguhan](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI para sa mga Baguhan](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP para sa mga Baguhan](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents para sa mga Baguhan](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Mga AI Agent para sa mga Baguhan](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generative AI Series
+### Serye ng Generative AI
 [![Generative AI para sa mga Baguhan](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
@@ -284,36 +282,36 @@ Gumagawa rin ang aming koponan ng iba pang mga kurso! Tingnan ang:
 
 ---
  
-### Core Learning
+### Pangunahing Pagkatuto
 [![ML para sa mga Baguhan](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Data Science para sa mga Baguhan](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI para sa mga Baguhan](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Cybersecurity para sa mga Baguhan](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev para sa mga Baguhan](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Web Development para sa mga Baguhan](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT para sa mga Baguhan](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![XR Development para sa mga Baguhan](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Copilot Series
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### Serye ng Copilot
+[![Copilot para sa AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot para sa C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Pakikipagsapalaran sa Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## Paghingi ng Tulong
 
-Kung ikaw ay nahirapan o may mga tanong tungkol sa paggawa ng mga AI na app, sumali sa:
+Kung nahihirapan ka o may mga tanong tungkol sa pagbuo ng mga AI app, sumali sa:
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Kung mayroon kang puna tungkol sa produkto o mga error habang gumagawa, bisitahin ang:
+Kung mayroon kang puna tungkol sa produkto o may nakitang error habang gumagawa, bisitahin ang:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Pagtatakwil**:  
-Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Habang nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mga mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,164 +1,164 @@
 # EdgeAI para sa mga Baguhan - Workshop
 
-> **Praktikal na Landas ng Pag-aaral para sa Paggawa ng Production-Ready Edge AI Applications**
+> **Praktikal na Landas sa Pagkatuto para Bumuo ng mga Edge AI Application na Handa sa Produksyon**
 >
-> Masterin ang lokal na AI deployment gamit ang Microsoft Foundry Local, mula sa unang chat completion hanggang sa multi-agent orchestration sa 6 na progresibong sesyon.
+> Hasain ang kasanayan sa lokal na pag-deploy ng AI gamit ang Microsoft Foundry Local, mula sa unang chat completion hanggang sa pag-oorkestra ng maraming agent sa 6 na sunod-sunod na sesyon.
 
 ---
 
 ## 🎯 Panimula
 
-Maligayang pagdating sa **EdgeAI para sa mga Baguhan Workshop** - ang iyong praktikal na gabay sa paggawa ng mga intelligent na aplikasyon na tumatakbo nang buo sa lokal na hardware. Ang workshop na ito ay nagbabago ng mga teoretikal na konsepto ng Edge AI sa mga kasanayan sa totoong mundo sa pamamagitan ng mga progresibong hamon gamit ang Microsoft Foundry Local at Small Language Models (SLMs).
+Maligayang pagdating sa **EdgeAI para sa mga Baguhan Workshop** — ang praktikal at hands-on na gabay mo sa pagbuo ng mga matalinong application na ganap na tumatakbo sa lokal na hardware. Ginagawa ng workshop na ito na mga kasanayang magagamit sa totoong mundo ang mga teoretikal na konsepto ng Edge AI sa pamamagitan ng mga ehersisyong unti-unting nagiging mas mahirap, gamit ang Microsoft Foundry Local at Small Language Models (SLM).
 
-### Bakit Itong Workshop?
+### Bakit ang Workshop na Ito?
 
-**Narito na ang Edge AI Revolution**
+**Narito na ang Rebolusyon ng Edge AI**
 
-Ang mga organisasyon sa buong mundo ay lumilipat mula sa cloud-dependent AI patungo sa edge computing para sa tatlong mahahalagang dahilan:
+Lumilipat ang mga organisasyon sa buong mundo mula sa AI na nakadepende sa cloud tungo sa edge computing dahil sa tatlong mahahalagang dahilan:
 
-1. **Privacy at Pagsunod** - Iproseso ang sensitibong data nang lokal nang hindi ipinapadala sa cloud (HIPAA, GDPR, mga regulasyon sa pananalapi)
-2. **Pagganap** - Tanggalin ang network latency (50-500ms lokal kumpara sa 500-2000ms cloud round-trip)
-3. **Kontrol sa Gastos** - Alisin ang per-token API costs at mag-scale nang walang gastos sa cloud
+1. **Privacy at Pagsunod sa mga Regulasyon** — Iproseso ang sensitibong data nang lokal nang hindi ito ipinapadala sa cloud (HIPAA, GDPR, mga regulasyong pinansyal)
+2. **Pagganap** — Alisin ang pagkaantala ng network (50–500ms sa lokal kumpara sa 500–2000ms na balikan sa cloud)
+3. **Pagkontrol sa Gastos** — Alisin ang mga bayarin sa API kada token at palawakin ang paggamit nang walang gastos sa cloud
 
-**Ngunit Iba ang Edge AI**
+**Pero Naiiba ang Edge AI**
 
-Ang pagpapatakbo ng AI on-premises ay nangangailangan ng mga bagong kasanayan:
-- Pagpili at pag-optimize ng modelo para sa mga limitasyon ng resources
-- Pamamahala ng lokal na serbisyo at hardware acceleration
+Nangangailangan ng mga bagong kasanayan ang pagpapatakbo ng AI sa sariling lugar:
+- Pagpili at pag-optimize ng modelo para sa limitadong mapagkukunan
+- Pamamahala ng lokal na serbisyo at pagpapabilis ng hardware
 - Prompt engineering para sa mas maliliit na modelo
-- Mga pattern ng deployment para sa mga edge device
+- Mga paraan ng pag-deploy sa produksyon para sa mga edge device
 
-**Ang Workshop na Ito ay Nagbibigay ng Mga Kasanayang Iyon**
+**Itinuturo ng Workshop na Ito ang mga Kasanayang Iyan**
 
-Sa 6 na nakatutok na sesyon (~3 oras kabuuan), magpapatuloy ka mula sa "Hello World" hanggang sa pag-deploy ng production-ready multi-agent systems - lahat ay tumatakbo nang lokal sa iyong makina.
+Sa anim na nakatuong sesyon, uusad ka mula sa isang simpleng lokal na chat sample tungo sa paghahambing ng mga modelo, retrieval, at mga pattern para sa maraming agent. Piliin ang mga opsyonal na ehersisyo ayon sa setup mo at sa oras na mayroon ka.
 
 ---
 
-## 📚 Mga Layunin sa Pag-aaral
+## 📚 Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng workshop na ito, magagawa mo ang:
+Pagkatapos makumpleto ang workshop na ito, magagawa mong:
 
-### Pangunahing Kasanayan
-1. **I-deploy at Pamahalaan ang Lokal na AI Services**
-   - I-install at i-configure ang Microsoft Foundry Local
+### Mga Pangunahing Kakayahan
+1. **Mag-deploy at Mamahala ng mga Lokal na AI Service**
+   - Mag-install at mag-configure ng Microsoft Foundry Local
    - Pumili ng angkop na mga modelo para sa edge deployment
-   - Pamahalaan ang lifecycle ng modelo (download, load, cache)
-   - Subaybayan ang paggamit ng resources at i-optimize ang pagganap
+   - Pamahalaan ang lifecycle ng modelo (pag-download, pag-load, pag-cache)
+   - Subaybayan ang paggamit ng mga resource at i-optimize ang pagganap
 
-2. **Gumawa ng AI-Powered Applications**
-   - Magpatupad ng OpenAI-compatible chat completions nang lokal
-   - Magdisenyo ng epektibong prompts para sa Small Language Models
-   - Pangasiwaan ang streaming responses para sa mas mahusay na UX
-   - Isama ang lokal na mga modelo sa mga umiiral na aplikasyon
+2. **Bumuo ng mga Application na Pinapagana ng AI**
+   - Magpatupad ng mga lokal na chat completion na tugma sa OpenAI
+   - Magdisenyo ng mabisang prompt para sa Small Language Models
+   - Pamahalaan ang mga streaming response para sa mas mahusay na UX
+   - Isama ang mga lokal na modelo sa mga umiiral nang application
 
-3. **Gumawa ng RAG (Retrieval Augmented Generation) Systems**
-   - Gumawa ng semantic search gamit ang embeddings
-   - I-ground ang LLM responses sa domain-specific knowledge
-   - Suriin ang kalidad ng RAG gamit ang industry-standard metrics
-   - Mag-scale mula prototype hanggang production
+3. **Gumawa ng mga RAG (Retrieval Augmented Generation) system**
+   - Bumuo ng semantic search gamit ang mga embedding
+   - Ibatay ang mga tugon ng LLM sa kaalamang partikular sa domain
+   - Suriin ang kalidad ng RAG gamit ang mga pamantayang sukatan ng industriya
+   - Palawakin mula prototype tungo sa produksyon
 
 4. **I-optimize ang Pagganap ng Modelo**
-   - Mag-benchmark ng maraming modelo para sa iyong use case
-   - Sukatin ang latency, throughput, at first-token time
-   - Pumili ng optimal na mga modelo batay sa speed/quality tradeoffs
-   - Ihambing ang SLM vs LLM trade-offs sa totoong mga senaryo
+   - I-benchmark ang maraming modelo para sa gamit mo
+   - Sukatin ang latency, throughput, at oras bago ang unang token
+   - Pumili ng pinakamainam na mga modelo batay sa bilis/mga kompromiso sa kalidad
+   - Ihambing ang mga kompromiso ng SLM at LLM sa mga totoong sitwasyon
 
-5. **Mag-orchestrate ng Multi-Agent Systems**
-   - Magdisenyo ng mga specialized agents para sa iba't ibang gawain
-   - Magpatupad ng agent memory at context management
-   - Mag-coordinate ng mga agents sa mga kumplikadong workflows
-   - Mag-route ng mga request nang matalino sa iba't ibang modelo
+5. **Mag-orchestrate ng mga Multi-Agent System**
+   - Magdisenyo ng mga espesyalisadong agent para sa iba't ibang gawain
+   - Magpatupad ng memorya ng agent at pamamahala ng konteksto
+   - I-ugnay ang mga agent sa masasalimuot na workflow
+   - Matalinong iruta ang mga kahilingan sa iba't ibang modelo
 
-6. **Mag-deploy ng Production-Ready Solutions**
-   - Magpatupad ng error handling at retry logic
-   - Subaybayan ang token usage at system resources
-   - Gumawa ng scalable architectures gamit ang model-as-tools patterns
-   - Magplano ng migration paths mula edge patungo sa hybrid (edge + cloud)
+6. **Mag-deploy ng mga Solusyong Handa sa Produksyon**
+   - Magpatupad ng paghawak sa error at lohika para sa muling pagsubok
+   - Subaybayan ang paggamit ng token at mga resource ng system
+   - Bumuo ng mga scalable na arkitektura gamit ang mga pattern na model-as-tools
+   - Magplano ng mga landas ng paglipat mula edge patungong hybrid (edge + cloud)
 
 ---
 
-## 🎓 Mga Resulta ng Pag-aaral
+## 🎓 Mga Kinalabasan ng Pagkatuto
 
-### Ano ang Iyong Mabubuo
+### Ang Bubuuin Mo
 
 Sa pagtatapos ng workshop na ito, makakagawa ka ng:
 
-| Sesyon | Output | Mga Kasanayang Naipakita |
-|--------|--------|--------------------------|
-| **1** | Chat application na may streaming | Setup ng serbisyo, basic completions, streaming UX |
-| **2** | RAG system na may evaluation | Embeddings, semantic search, quality metrics |
-| **3** | Multi-model benchmark suite | Pagsukat ng pagganap, paghahambing ng modelo |
-| **4** | SLM vs LLM comparator | Pagsusuri ng trade-off, optimization strategies |
-| **5** | Multi-agent orchestrator | Disenyo ng agent, memory management, coordination |
-| **6** | Intelligent routing system | Intent detection, model selection, scalability |
+| Sesyon | Maipapakitang Gawa | Mga Kasanayang Naipapakita |
+|---------|-------------|---------------------|
+| **1** | Chat application na may streaming | Pag-setup ng serbisyo, mga pangunahing completion, UX ng streaming |
+| **2** | RAG system na may pagsusuri | Mga embedding, semantic search, mga sukatan ng kalidad |
+| **3** | Suite para sa pag-benchmark ng maraming modelo | Pagsukat ng pagganap, paghahambing ng modelo |
+| **4** | Paghahambing ng SLM at LLM | Pagsusuri ng mga kompromiso, mga estratehiya sa pag-optimize |
+| **5** | Orchestrator ng maraming agent | Disenyo ng agent, pamamahala ng memorya, koordinasyon |
+| **6** | Matalinong sistema ng pagruruta | Pagtukoy sa layunin, pagpili ng modelo, scalability |
 
-### Competency Matrix
+### Talahanayan ng mga Kakayahan
 
-| Antas ng Kasanayan | Sesyon 1-2 | Sesyon 3-4 | Sesyon 5-6 |
-|--------------------|------------|------------|------------|
-| **Baguhan** | ✅ Setup at mga basic | ⚠️ Hamon | ❌ Masyadong advanced |
-| **Intermediate** | ✅ Mabilis na review | ✅ Core learning | ⚠️ Stretch goals |
-| **Advanced** | ✅ Madali lang | ✅ Refinement | ✅ Production patterns |
+| Antas ng Kasanayan | Sesyon 1–2 | Sesyon 3–4 | Sesyon 5–6 |
+|-------------|-------------|-------------|-------------|
+| **Baguhan** | ✅ Pag-setup at mga batayan | ⚠️ Mapanghamon | ❌ Masyadong advanced |
+| **Katamtaman** | ✅ Mabilisang pagbabalik-aral | ✅ Pangunahing pagkatuto | ⚠️ Mga hamong dagdag |
+| **Advanced** | ✅ Madaling matatapos | ✅ Pagpapahusay | ✅ Mga pattern para sa produksyon |
 
-### Mga Kasanayang Handa sa Karera
+### Mga Kasanayang Magagamit sa Karera
 
-**Pagkatapos ng workshop na ito, handa ka nang:**
+**Pagkatapos ng workshop na ito, magiging handa kang:**
 
-✅ **Gumawa ng Privacy-First Applications**
-- Mga healthcare apps na humahawak ng PHI/PII nang lokal
-- Mga serbisyo sa pananalapi na may mga kinakailangan sa pagsunod
-- Mga sistema ng gobyerno na may pangangailangan sa data sovereignty
+✅ **Bumuo ng mga Application na Inuuna ang Privacy**
+- Mga app sa pangangalagang pangkalusugan na humahawak ng PHI/PII nang lokal
+- Mga serbisyong pinansyal na may mga kinakailangan sa pagsunod sa regulasyon
+- Mga sistema ng pamahalaan na nangangailangan ng soberanya ng data
 
-✅ **Mag-optimize para sa Edge Environments**
-- Mga IoT device na may limitadong resources
-- Offline-first na mga mobile application
-- Mga low-latency real-time systems
+✅ **Mag-optimize para sa mga Edge Environment**
+- Mga IoT device na limitado ang resource
+- Mga mobile application na inuuna ang paggamit nang offline
+- Mga real-time system na may mababang latency
 
-✅ **Magdisenyo ng Intelligent Architectures**
-- Multi-agent systems para sa mga kumplikadong workflows
-- Hybrid edge-cloud deployments
-- Cost-optimized AI infrastructure
+✅ **Magdisenyo ng mga Matalinong Arkitektura**
+- Mga multi-agent system para sa masasalimuot na workflow
+- Mga hybrid na deployment sa edge at cloud
+- Imprastraktura ng AI na na-optimize ang gastos
 
-✅ **Pangunahan ang Edge AI Initiatives**
-- Suriin ang feasibility ng Edge AI para sa mga proyekto
-- Pumili ng angkop na mga modelo at frameworks
-- Magdisenyo ng scalable local AI solutions
+✅ **Manguna sa mga Inisyatiba sa Edge AI**
+- Suriin kung praktikal gamitin ang Edge AI sa mga proyekto
+- Pumili ng angkop na mga modelo at framework
+- Magdisenyo ng mga scalable na lokal na solusyon sa AI
 
 ---
 
-## 🗺️ Estruktura ng Workshop
+## 🗺️ Istruktura ng Workshop
 
-### Overview ng Sesyon (6 Sesyon × 30 Minuto = 3 Oras)
+### Pangkalahatang-ideya ng mga Sesyon (6 na Sesyon × 30 Minuto = 3 Oras)
 
 | Sesyon | Paksa | Pokus | Tagal |
-|--------|-------|-------|-------|
-| **1** | Pagsisimula sa Foundry Local | Install, validate, first completions | 30 min |
-| **2** | Paggawa ng AI Solutions gamit ang RAG | Prompt engineering, embeddings, evaluation | 30 min |
-| **3** | Open Source Models | Model discovery, benchmarking, selection | 30 min |
-| **4** | Cutting Edge Models | SLM vs LLM, optimization, frameworks | 30 min |
-| **5** | AI-Powered Agents | Disenyo ng agent, orchestration, memory | 30 min |
-| **6** | Models as Tools | Routing, chaining, scaling strategies | 30 min |
+|---------|-------|-------|----------|
+| **1** | Pagsisimula sa Foundry Local | Pag-install, pagpapatunay, mga unang completion | 30 min |
+| **2** | Pagbuo ng mga Solusyon sa AI gamit ang RAG | Prompt engineering, mga embedding, pagsusuri | 30 min |
+| **3** | Mga Open Source Model | Pagtuklas, pag-benchmark, at pagpili ng modelo | 30 min |
+| **4** | Mga Makabagong Modelo | SLM at LLM, pag-optimize, mga framework | 30 min |
+| **5** | Mga Agent na Pinapagana ng AI | Disenyo ng agent, pag-oorkestra, memorya | 30 min |
+| **6** | Mga Modelo bilang Tool | Pagruruta, pag-uugnay, mga estratehiya sa pagpapalawak | 30 min |
 
 ---
 
-## 🚀 Mabilis na Pagsisimula
+## 🚀 Mabilisang Pagsisimula
 
 ### Mga Kinakailangan
 
-**System Requirements:**
+**Mga Kinakailangan ng System:**
 - **OS**: Windows 10/11, macOS 11+, o Linux (Ubuntu 20.04+)
-- **RAM**: Minimum na 8GB, inirerekomenda ang 16GB+
-- **Storage**: 10GB+ libreng espasyo para sa mga modelo
-- **CPU**: Modernong processor na may AVX2 support
-- **GPU** (opsyonal): CUDA-compatible o Qualcomm NPU para sa acceleration
+- **RAM**: 8GB minimum, 16GB+ ang inirerekomenda
+- **Imbakan**: 10GB+ na bakanteng espasyo para sa mga modelo
+- **CPU**: Makabagong processor na may suporta sa AVX2
+- **GPU** (opsyonal): Tugma sa CUDA o Qualcomm NPU para sa pagpapabilis
 
-**Software Requirements:**
-- **Python 3.8+** ([I-download](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Installation Guide](../../../Workshop))
+**Mga Kinakailangan sa Software:**
+- **Python 3.11+** ([I-download](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Gabay sa Pag-install](#1-install-foundry-local))
 - **Git** ([I-download](https://git-scm.com/downloads))
 - **Visual Studio Code** (inirerekomenda) ([I-download](https://code.visualstudio.com/))
 
-### Setup sa 3 Hakbang
+### Pag-setup sa 3 Hakbang
 
 #### 1. I-install ang Foundry Local
 
@@ -173,39 +173,39 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**I-verify ang Installation:**
+**I-verify ang Pag-install:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Siguraduhing tumatakbo ang Azure AI Foundry Local na may fixed port**
+**Simulan ang Foundry Local para sa halimbawang ito gamit ang tahasang port**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**I-verify na gumagana ito:**
+**Tiyaking gumagana ito:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**Paghanap ng Available na Mga Modelo**
-Upang makita kung aling mga modelo ang available sa iyong Foundry Local instance, maaari mong i-query ang models endpoint:
+**Paghahanap ng mga Available na Modelo**
+Para makita kung aling mga modelo ang available sa instance mo ng Foundry Local, maaari mong i-query ang endpoint ng mga modelo:
 
 ```bash
 # cmd/bash/powershell
 foundry model list
 ```
 
-Gamit ang Web Endpoint 
+Paggamit ng Web Endpoint 
 
 ```bash
 # Windows PowerShell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Clone Repository at I-install ang Dependencies
+#### 2. I-clone ang Repository at I-install ang mga Dependency
 
 ```bash
 # Clone repository
@@ -235,110 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Patakbuhin ang Iyong Unang Sample
+#### 3. Patakbuhin ang Una Mong Sample
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Tagumpay!** Makikita mo ang isang streaming response tungkol sa edge AI.
+**✅ Tagumpay!** Dapat kang makakita ng streaming response tungkol sa edge AI.
 
 ---
 
-## 📦 Mga Resources ng Workshop
+## 📦 Mga Resource ng Workshop
 
-### Python Samples
+### Mga Python Sample
 
-Mga progresibong hands-on na halimbawa na nagpapakita ng bawat konsepto:
+Mga sunod-sunod na hands-on na halimbawa na nagpapakita ng bawat konsepto:
 
-| Sesyon | Sample | Deskripsyon | Run Time |
-|--------|--------|-------------|----------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Basic & streaming chat | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG gamit ang embeddings | ~45s |
+| Sesyon | Sample | Paglalarawan | Oras ng Pagpapatakbo |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Pangunahing chat at streaming | ~30s |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG gamit ang mga embedding | ~45s |
 | 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Pagsusuri ng kalidad ng RAG | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Multi-model benchmarking | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs LLM comparison | ~45s |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Pag-benchmark ng maraming modelo | ~2–3m |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Paghahambing ng SLM at LLM | ~45s |
 | 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Multi-agent system | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Intent-based routing | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Multi-step pipeline | ~60s |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Pagruruta batay sa layunin | ~45s |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Pipeline na maraming hakbang | ~60s |
 
-### Jupyter Notebooks
+### Mga Jupyter Notebook
 
-Interactive na pag-explore na may mga paliwanag at visualizations:
+Interaktibong paggalugad na may mga paliwanag at visualization:
 
-| Sesyon | Notebook | Deskripsyon | Hirap |
-|--------|----------|-------------|-------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Chat basics & streaming | ⭐ Baguhan |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Gumawa ng RAG system | ⭐⭐ Intermediate |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Suriin ang kalidad ng RAG | ⭐⭐ Intermediate |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Model benchmarking | ⭐⭐ Intermediate |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Paghahambing ng modelo | ⭐⭐ Intermediate |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Agent orchestration | ⭐⭐⭐ Advanced |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Intent routing | ⭐⭐⭐ Advanced |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Pipeline orchestration | ⭐⭐⭐ Advanced |
+| Sesyon | Notebook | Paglalarawan | Antas ng Hirap |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Mga batayan ng chat at streaming | ⭐ Baguhan |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Bumuo ng RAG system | ⭐⭐ Katamtaman |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Suriin ang kalidad ng RAG | ⭐⭐ Katamtaman |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Pag-benchmark ng modelo | ⭐⭐ Katamtaman |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Paghahambing ng modelo | ⭐⭐ Katamtaman |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Pag-oorkestra ng agent | ⭐⭐⭐ Advanced |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Pagruruta ng layunin | ⭐⭐⭐ Advanced |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Pag-oorkestra ng pipeline | ⭐⭐⭐ Advanced |
 
 ### Dokumentasyon
 
-Komprehensibong mga gabay at sanggunian:
+Mga komprehensibong gabay at sanggunian:
 
-| Dokumento | Deskripsyon | Kailan Gagamitin |
-|-----------|-------------|------------------|
-| [QUICK_START.md](./QUICK_START.md) | Mabilisang setup guide | Kapag nagsisimula |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Command & API cheat sheet | Kapag kailangan ng mabilisang sagot |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Mga pattern ng SDK at halimbawa | Kapag nagsusulat ng code |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Gabay sa environment variable | Kapag kino-configure ang mga sample |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Mga karaniwang isyu at solusyon | Kapag nagde-debug ng problema |
-
----
-
-## 🎓 Mga Rekomendasyon sa Landas ng Pag-aaral
-
-### Para sa mga Baguhan (3-4 oras)
-1. ✅ Sesyon 1: Pagsisimula (pokus sa setup at basic chat)
-2. ✅ Sesyon 2: Mga Basic ng RAG (laktawan ang evaluation sa simula)
-3. ✅ Sesyon 3: Simpleng Benchmarking (2 modelo lang)
-4. ⏭️ Laktawan ang Sesyon 4-6 sa ngayon
-5. 🔄 Bumalik sa Sesyon 4-6 pagkatapos gumawa ng unang aplikasyon
-
-### Para sa Intermediate Developers (3 oras)
-1. ⚡ Sesyon 1: Mabilisang validation ng setup
-2. ✅ Sesyon 2: Kumpletuhin ang RAG pipeline na may evaluation
-3. ✅ Sesyon 3: Buong benchmarking suite
-4. ✅ Sesyon 4: Optimization ng modelo
-5. ✅ Sesyon 5-6: Pokus sa mga pattern ng arkitektura
-
-### Para sa Advanced Practitioners (2-3 oras)
-1. ⚡ Sesyon 1-3: Mabilisang review at validation
-2. ✅ Sesyon 4: Malalimang pag-aaral sa optimization
-3. ✅ Sesyon 5: Multi-agent architecture
-4. ✅ Sesyon 6: Mga pattern ng production at scaling
-5. 🚀 Palawakin: Gumawa ng custom routing logic at hybrid deployments
+| Dokumento | Paglalarawan | Gamitin Kapag |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Gabay sa mabilis na pag-setup | Nagsisimula sa simula |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Cheat sheet ng mga command at API | Kailangan ng mabilis na sagot |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Mga pattern at halimbawa ng SDK | Nagsusulat ng code |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Gabay sa mga environment variable | Kino-configure ang mga sample |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Mga karaniwang problema at solusyon | Nagde-debug ng mga problema |
 
 ---
 
-## Workshop Session Pack (Nakatuon na 30‑Minutong Labs)
+## 🎓 Mga Rekomendasyon sa Landas ng Pagkatuto
 
-Kung sinusunod mo ang condensed na 6-session workshop format, gamitin ang mga dedikadong gabay na ito (bawat isa ay tumutugma at umaakma sa mas malawak na module docs sa itaas):
+### Para sa mga Baguhan (3–4 na oras)
+1. ✅ Sesyon 1: Pagsisimula (ituon ang pansin sa pag-setup at pangunahing chat)
+2. ✅ Sesyon 2: Mga Batayan ng RAG (laktawan muna ang pagsusuri)
+3. ✅ Sesyon 3: Simpleng Pag-benchmark (2 modelo lang)
+4. ⏭️ Laktawan muna ang mga Sesyon 4–6
+5. 🔄 Balikan ang mga Sesyon 4–6 pagkatapos buuin ang unang application
 
-| Workshop Session | Gabay | Pangunahing Pokus |
-|------------------|-------|-------------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Install, validate, patakbuhin ang phi & GPT-OSS-20B, acceleration |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompt engineering, RAG patterns, CSV & document grounding, migration |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face integration, benchmarking, model selection |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, Chainlit RAG, ONNX acceleration |
-| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Mga role ng agent, memory, tools, orchestration |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Routing, chaining, scaling path to Azure |
+### Para sa mga Developer na may Katamtamang Karanasan (3 oras)
+1. ⚡ Sesyon 1: Mabilisang pagpapatunay ng setup
+2. ✅ Sesyon 2: Kumpletong RAG pipeline na may pagsusuri
+3. ✅ Sesyon 3: Kumpletong suite sa pag-benchmark
+4. ✅ Sesyon 4: Pag-optimize ng modelo
+5. ✅ Mga Sesyon 5–6: Ituon ang pansin sa mga pattern ng arkitektura
 
-Ang bawat session file ay naglalaman ng: abstract, mga layunin sa pag-aaral, 30-minutong demo flow, starter project, validation checklist, troubleshooting, at mga reference sa opisyal na Foundry Local Python SDK.
+### Para sa mga Advanced na Practitioner (2–3 oras)
+1. ⚡ Mga Sesyon 1–3: Mabilisang pagbabalik-aral at pagpapatunay
+2. ✅ Sesyon 4: Masusing pag-aaral sa pag-optimize
+3. ✅ Sesyon 5: Arkitektura ng maraming agent
+4. ✅ Sesyon 6: Mga pattern para sa produksyon at pagpapalawak
+5. 🚀 Palawakin: Bumuo ng sarili mong lohika sa pagruruta at mga hybrid na deployment
 
-### Sample Scripts
+---
 
-I-install ang workshop dependencies (Windows):
+## Pakete ng mga Sesyon ng Workshop (Mga Nakatuong Lab na Tig-30 Minuto)
+
+Kung susundin mo ang pinaikling format ng workshop na may 6 na sesyon, gamitin ang mga nakalaang gabay na ito (bawat isa ay tumutugma at umaakma sa mas malawak na mga dokumento ng module sa itaas):
+
+| Sesyon ng Workshop | Gabay | Pangunahing Pokus |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Pag-install, pagpapatunay, pagpapatakbo ng phi at GPT-OSS-20B, pagpapabilis |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompt engineering, mga pattern ng RAG, pag-ground sa CSV at mga dokumento, paglipat |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Pagsasama sa Hugging Face, pag-benchmark, pagpili ng modelo |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM at LLM, WebGPU, Chainlit RAG, pagpapabilis gamit ang ONNX |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Mga papel ng agent, memorya, tool, pag-oorkestra |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Pagruruta, pag-uugnay, landas ng pagpapalawak patungong Azure |
+
+Kasama sa bawat session file ang: abstrak, mga layunin sa pagkatuto, 30-minutong daloy ng demo, panimulang proyekto, checklist ng pagpapatunay, pag-troubleshoot, at mga sanggunian sa opisyal na Foundry Local Python SDK.
+
+### Mga Halimbawang Script
+
+I-install ang mga dependency ng workshop (Windows):
 
 ```powershell
 cd Workshop
@@ -356,149 +356,152 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Kung ang Foundry Local service ay tumatakbo sa ibang (Windows) machine o VM mula sa macOS, i-export ang endpoint:
+Kung pinapatakbo ang serbisyo ng Foundry Local sa ibang (Windows) machine o VM mula sa macOS, i-export ang endpoint:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Session | Script(s) | Deskripsyon |
+| Sesyon | Script(s) | Paglalarawan |
 |---------|-----------|-------------|
-| 1 | `samples/session01/chat_bootstrap.py` | Bootstrap service & streaming chat |
-| 2 | `samples/session02/rag_pipeline.py` | Minimal RAG (in-memory embeddings) |
-|   | `samples/session02/rag_eval_ragas.py` | Pagsusuri ng RAG gamit ang ragas metrics |
-| 3 | `samples/session03/benchmark_oss_models.py` | Multi-model latency & throughput benchmarking |
-| 4 | `samples/session04/model_compare.py` | Paghahambing ng SLM vs LLM (latency & sample output) |
-| 5 | `samples/session05/agents_orchestrator.py` | Dalawang-agent research → editorial pipeline |
-| 6 | `samples/session06/models_router.py` | Demo ng intent-based routing |
-|   | `samples/session06/models_pipeline.py` | Multi-step plan/execute/refine chain |
+| 1 | `samples/session01/chat_bootstrap.py` | Pagsisimula ng serbisyo at streaming chat |
+| 2 | `samples/session02/rag_pipeline.py` | Minimal na RAG (mga embedding na nasa memorya) |
+|   | `samples/session02/rag_eval_ragas.py` | Pagsusuri ng RAG gamit ang mga sukatan ng ragas |
+| 3 | `samples/session03/benchmark_oss_models.py` | Pag-benchmark ng latency at throughput ng maraming modelo |
+| 4 | `samples/session04/model_compare.py` | Paghahambing ng SLM at LLM (latency at halimbawang output) |
+| 5 | `samples/session05/agents_orchestrator.py` | Pipeline ng pananaliksik → editoryal na proseso na may dalawang ahente |
+| 6 | `samples/session06/models_router.py` | Demo ng pagruruta batay sa layunin |
+|   | `samples/session06/models_pipeline.py` | Planong may maraming hakbang/isagawa/chain ng pagpino |
 
-### Environment Variables (Karaniwan sa Lahat ng Sample)
+### Mga Variable ng Environment (Karaniwan sa Lahat ng Sample)
 
-| Variable | Layunin | Halimbawa |
+| Variable | Gamit | Halimbawa |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Default na single model alias para sa mga basic na sample | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Explicit SLM vs mas malaking model para sa paghahambing | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Listahan ng mga alias para sa benchmarking | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Pag-uulit ng benchmark kada model | `3` |
-| `BENCH_PROMPT` | Prompt na ginagamit sa benchmarking | `Explain retrieval augmented generation briefly.` |
-| `EMBED_MODEL` | Sentence-transformers embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Override test query para sa RAG pipeline | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Override agents pipeline query | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Model alias para sa research agent | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Model alias para sa editor agent (maaaring magkaiba) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Kapag `1`, ipinapakita ang token usage kada completion | `1` |
-| `RETRY_ON_FAIL` | Kapag `1`, subukang muli kapag may transient chat errors | `1` |
-| `RETRY_BACKOFF` | Segundong paghihintay bago subukang muli | `1.0` |
+| `FOUNDRY_LOCAL_ALIAS` | Default na alias ng iisang modelo para sa mga pangunahing sample | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Tahasan na pagpili sa pagitan ng SLM at mas malaking modelo para sa paghahambing | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Listahan ng mga alias na pinaghihiwalay ng kuwit para i-benchmark | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Bilang ng mga pag-uulit ng benchmark para sa bawat modelo | `3` |
+| `BENCH_PROMPT` | Prompt na gagamitin sa pag-benchmark | `Explain retrieval augmented generation briefly.` |
+| `EMBED_MODEL` | Modelo ng embedding na sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | Palitan ang test query para sa RAG pipeline | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Palitan ang query para sa pipeline ng mga ahente | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Alias ng modelo para sa ahente ng pananaliksik | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Alias ng modelo para sa ahente ng editor (maaaring magkaiba) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Kapag `1`, ipinapakita ang paggamit ng token sa bawat completion | `1` |
+| `RETRY_ON_FAIL` | Kapag `1`, subukang muli nang isang beses kapag nagkaroon ng pansamantalang error sa chat | `1` |
+| `RETRY_BACKOFF` | Mga segundong hihintayin bago muling subukan | `1.0` |
 
-Kung ang variable ay hindi na-set, ang mga script ay babalik sa mga default na setting. Para sa single-model demos, karaniwang kailangan mo lang ang `FOUNDRY_LOCAL_ALIAS`.
+Kung hindi nakatakda ang isang variable, gagamit ang mga script ng angkop na default. Para sa mga demo na iisang modelo lang ang gamit, karaniwan ay kailangan mo lang `FOUNDRY_LOCAL_ALIAS`.
 
 ### Utility Module
 
-Ang lahat ng sample ay gumagamit ng helper `samples/workshop_utils.py` na nagbibigay ng:
+Gumagamit na ngayon ang lahat ng sample ng iisang helper `samples/workshop_utils.py` na nagbibigay ng:
 
-* Cached `FoundryLocalManager` + OpenAI client creation
-* `chat_once()` helper na may optional retry + usage printing
-* Simpleng token usage reporting (i-enable gamit ang `SHOW_USAGE=1`)
+* Naka-cache na `FoundryLocalManager` + paggawa ng OpenAI client
+* `chat_once()` helper na may opsyonal na muling pagsubok at pagpapakita ng paggamit
+* Simpleng pag-uulat ng paggamit ng token (i-enable gamit ang `SHOW_USAGE=1`)
 
-Pinapadali nito ang proseso at ipinapakita ang pinakamahusay na mga kasanayan para sa epektibong local model orchestration.
+Binabawasan nito ang pag-uulit at itinatampok ang pinakamahuhusay na kagawian para sa mahusay na pagsasaayos ng mga lokal na modelo.
 
-## Optional Enhancements (Cross-Session)
+## Mga Opsyonal na Pagpapahusay (Sa Iba't Ibang Sesyon)
 
-| Tema | Enhancement | Mga Session | Env / Toggle |
+| Tema | Pagpapahusay | Mga Sesyon | Environment / Pang-on/off |
 |-------|-------------|----------|--------------|
-| Determinism | Fixed temperature + stable prompt sets | 1–6 | Set `temperature=0`, `top_p=1` |
-| Token Usage Visibility | Consistent cost/efficiency teaching | 1–6 | `SHOW_USAGE=1` |
-| Streaming First Token | Perceived latency metric | 1,3,4,6 | `BENCH_STREAM=1` (benchmark) |
-| Retry Resilience | Handles transient cold-start | Lahat | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Multi-Model Agents | Heterogeneous role specialization | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Adaptive Routing | Intent + cost heuristics | 6 | Palawakin ang router gamit ang escalation logic |
-| Vector Memory | Long-term semantic recall | 2,5,6 | Integrate FAISS/Chroma embedding index |
-| Trace Export | Auditing & evaluation | 2,5,6 | Magdagdag ng JSON lines kada step |
-| Quality Rubrics | Qualitative tracking | 3–6 | Secondary scoring prompts |
-| Smoke Tests | Mabilis na pre-workshop validation | Lahat | `python Workshop/tests/smoke.py` |
+| Determinismo | Nakapirming temperature at matatag na hanay ng mga prompt | 1–6 | Itakda `temperature=0`, `top_p=1` |
+| Pagpapakita ng Paggamit ng Token | Pare-parehong pagtuturo sa/kahusayan sa gastos | 1–6 | `SHOW_USAGE=1` |
+| Streaming ng Unang Token | Sukatan ng latency na nararanasan ng user | 1,3,4,6 | `BENCH_STREAM=1` (benchmark) |
+| Katatagan sa Muling Pagsubok | Pinangangasiwaan ang pansamantalang pagkaantala sa cold-start | Lahat | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Mga Ahenteng Gumagamit ng Maraming Modelo | Espesyalisasyon ng magkakaibang tungkulin | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Adaptive na Pagruruta | Mga heuristic batay sa layunin at gastos | 6 | Palawakin ang router gamit ang lohika ng escalation |
+| Vector Memory | Pangmatagalang semantikong pag-alala | 2,5,6 | Isama ang FAISS/Chroma embedding index |
+| Pag-export ng Trace | Pag-audit at pagsusuri | 2,5,6 | Magdagdag ng JSON lines sa bawat hakbang |
+| Mga Rubric sa Kalidad | Pagsubaybay na kwalitatibo | 3–6 | Mga pangalawang prompt para sa pagmamarka |
+| Mga Smoke Test | Mabilis na pagpapatunay bago ang workshop | Lahat | `python Workshop/tests/smoke.py` |
 
-### Deterministic Quick Start
+### Mabilis na Pagsisimula na Deterministiko
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Asahan ang stable na bilang ng token sa mga paulit-ulit na magkaparehong input.
+Asahang magiging matatag ang bilang ng token sa magkakaparehong input na paulit-ulit na ginagamit.
 
-### RAG Evaluation (Session 2)
+### Pagsusuri ng RAG (Sesyon 2)
 
-Gamitin ang `rag_eval_ragas.py` para kalkulahin ang answer relevancy, faithfulness, at context precision sa isang maliit na synthetic dataset:
+Gamitin ang `rag_eval_ragas.py` upang kalkulahin ang kaugnayan ng sagot, pagiging tapat, at katumpakan ng konteksto sa isang maliit na sintetikong dataset:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Palawakin sa pamamagitan ng pag-supply ng mas malaking JSONL ng mga tanong, konteksto, at ground truths, pagkatapos ay i-convert sa Hugging Face `Dataset`.
+Palawakin ito sa pamamagitan ng pagbibigay ng mas malaking JSONL na naglalaman ng mga tanong, konteksto, at ground truth, at pagkatapos ay i-convert ito sa Hugging Face `Dataset`.
 
-## CLI Command Accuracy Appendix
+## Apendise ng Katumpakan ng CLI Command
 
-Ang workshop ay sadyang gumagamit lamang ng kasalukuyang dokumentado / stable na Foundry Local CLI commands.
+Sadyang ginagamit lamang ng workshop ang mga / matatag na CLI command ng Foundry Local na kasalukuyang nakadokumento.
 
-### Stable Commands Referenced
+### Mga Matatag na Command na Binanggit
 
-| Kategorya | Command | Layunin |
+| Kategorya | Command | Gamit |
 |----------|---------|---------|
-| Core | `foundry --version` | Ipakita ang naka-install na bersyon |
-| Service | `foundry service start` | Simulan ang local service (kung hindi auto) |
-| Service | `foundry service status` | Ipakita ang status ng service |
-| Models | `foundry model list` | Ilista ang catalog / available na mga model |
-| Models | `foundry model download <alias>` | I-download ang model weights sa cache |
-| Models | `foundry model run <alias>` | I-launch (load) ang model locally; pagsamahin sa `--prompt` para sa one-shot |
-| Models | `foundry model unload <alias>` / `foundry model stop <alias>` | I-unload ang model mula sa memory (kung supported) |
-| Cache | `foundry cache list` | Ilista ang mga naka-cache (na-download) na model |
+| Pangunahin | `foundry --version` | Ipakita ang naka-install na bersyon |
+| Serbisyo | `foundry server start` | Simulan ang lokal na serbisyo (kung hindi ito awtomatikong nagsimula) |
+| Serbisyo | `foundry server status` | Ipakita ang status ng serbisyo |
+| Mga Modelo | `foundry model list` | Ilista ang katalogo / mga available na modelo |
+| Mga Modelo | `foundry model download <alias>` | I-download ang mga timbang ng modelo papunta sa cache |
+| Mga Modelo | `foundry run <alias>` | Magpatakbo ng modelo; ida-download ito ng CLI kung kinakailangan |
+| Mga Modelo | `foundry model unload <alias>` | I-unload ang modelo mula sa memorya |
+| Mga Modelo | `foundry complete <model> "<prompt>"` | Magpadala ng prompt na isang beses lang gagamitin |
+| Serbisyo | `foundry server stop` | Ihinto ang Foundry Local server |
+| Cache | `foundry cache remove <alias>` | Alisin ang naka-cache na modelo |
+| Cache | `foundry cache list` | Ilista ang mga naka-cache na (na-download na) modelo |
 
-### One‑Shot Prompt Pattern
+### Padron ng Prompt na Isang Beses Lang Gagamitin
 
-Sa halip na ang deprecated na `model chat` subcommand, gamitin:
+Sa halip na gumamit ng hindi na sinusuportahang `model chat` subcommand, gamitin ang:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Ito ay nag-eexecute ng isang prompt/response cycle pagkatapos ay mag-eexit.
+Isinasagawa nito ang iisang prompt/at tugon, saka lalabas.
 
-### Removed / Avoided Patterns
+### Inalis na / Mga Padron na Dapat Iwasan
 
-| Deprecated / Undocumented | Kapalit / Gabay |
+| Hindi na sinusuportahan / Hindi nakadokumento | Kapalit / Gabay |
 |---------------------------|------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Gamitin ang simpleng `foundry model list` + recent activity / logs |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Gamitin ang benchmark Python script + OS tools (Task Manager / `nvidia-smi`) |
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Gumamit ng payak na `foundry model list` |
+| `foundry model list --cached` | Gamitin ang `foundry cache list` |
+| `foundry model stats <model>` | Gamitin ang benchmark Python script at mga tool ng OS (Task Manager / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Benchmarking & Telemetry
+### Pag-benchmark at Telemetry
 
-- Latency, p95, tokens/sec: `samples/session03/benchmark_oss_models.py`
-- First-token latency (streaming): i-set ang `BENCH_STREAM=1`
-- Resource usage: OS monitors (Task Manager, Activity Monitor, `nvidia-smi`).
+- Latency, p95, mga token/seg: `samples/session03/benchmark_oss_models.py`
+- Latency ng unang token (streaming): itakda ang `BENCH_STREAM=1`
+- Paggamit ng mga resource: mga monitor ng OS (Task Manager, Activity Monitor, `nvidia-smi`).
 
-Kapag ang mga bagong CLI telemetry commands ay naging stable upstream, maaari itong isama nang may kaunting edits sa session markdowns.
+Kapag naging matatag na ang mga bagong CLI telemetry command sa upstream, maisasama ang mga ito sa pamamagitan ng kaunting pagbabago sa mga Markdown ng sesyon.
 
-### Automated Lint Guard
+### Awtomatikong Lint Guard
 
-Isang automated linter ang pumipigil sa muling pagpasok ng mga deprecated na CLI patterns sa loob ng fenced code blocks ng mga markdown file:
+Pinipigilan ng awtomatikong linter ang muling pagpasok ng mga hindi na sinusuportahang CLI pattern sa loob ng mga naka-fence na code block ng mga Markdown file:
 
 Script: `Workshop/scripts/lint_markdown_cli.py`
 
-Ang mga deprecated patterns ay naka-block sa loob ng code fences.
+Hinaharangan ang mga hindi na sinusuportahang pattern sa loob ng mga code fence.
 
 Mga inirerekomendang kapalit:
-| Deprecated | Kapalit |
+| Hindi na sinusuportahan | Kapalit |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Benchmark script + system tools |
+| `model stats` | Benchmark script at mga system tool |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
@@ -507,49 +510,49 @@ Patakbuhin nang lokal:
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` tumatakbo sa bawat push & PR.
+GitHub Action: `.github/workflows/markdown-cli-lint.yml` tumatakbo sa bawat push at PR.
 
-Optional pre-commit hook:
+Opsyonal na pre-commit hook:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Quick CLI → SDK Migration Table
+## Mabilisang Talahanayan ng Paglipat mula CLI patungong SDK
 
-| Gawain | CLI One-Liner | SDK (Python) Equivalent | Tala |
+| Gawain | CLI One-Liner | SDK (Python) Katumbas | Mga Tala |
 |------|---------------|-------------------------|-------|
-| Patakbuhin ang isang model (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | Ang SDK ay awtomatikong nagbo-bootstrap ng service & caching |
-| I-download (cache) ang model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Ang Manager ay pumipili ng pinakamahusay na variant kung ang alias ay may maraming build |
-| Ilista ang catalog | `foundry model list` | `# gamitin ang manager para sa bawat alias o panatilihin ang kilalang listahan` | Ang CLI ay nag-aaggregate; ang SDK ay kasalukuyang per-alias instantiation |
-| Ilista ang mga naka-cache na model | `foundry cache list` | `manager.list_cached_models()` | Pagkatapos ng manager init (anumang alias) |
-| Kunin ang endpoint URL | (implicit) | `manager.endpoint` | Ginagamit upang lumikha ng OpenAI-compatible client |
-| I-warm ang model | `foundry model run <alias>` pagkatapos ng unang prompt | `chat_once(alias, messages=[...])` (utility) | Ang mga utilities ay humahawak sa initial cold latency warmup |
-| Sukatin ang latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (o bagong exporter script) | Mas mainam ang script para sa consistent metrics |
-| I-stop / i-unload ang model | `foundry model unload <alias>` | (Hindi exposed – i-restart ang service / process) | Karaniwang hindi kailangan para sa workshop flow |
-| Kunin ang token usage | (tingnan ang output) | `resp.usage.total_tokens` | Ibinibigay kung ang backend ay nagbabalik ng usage object |
+| Magpatakbo ng modelo nang isang beses (prompt) | `foundry complete qwen3-0.6b "Hello"` | I-initialize `FoundryLocalManager` gamit ang `Configuration`, gamitin ang `manager.catalog.get_model("qwen3-0.6b")`, i-download/i-load ito, tawagin ang `manager.start_web_service()`, pagkatapos ay gamitin ang `manager.urls[0] + "/v1"` | Gumagamit ng singleton sa SDK 2.5.0 at opsyonal na pattern ng web service |
+| I-download (cache) modelo | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Kunin ang modelo mula sa katalogo ng SDK |
+| Ilista ang katalogo | `foundry model list` | `# use manager for each alias or maintain known list` | Pinagsasama-sama ng CLI ang mga resulta; kasalukuyang kailangang i-instantiate ang bawat alias sa SDK |
+| Ilista ang mga naka-cache na modelo | `foundry cache list` | Gamitin ang Foundry Local CLI para tingnan ang mga na-download na modelo | Pinamamahalaan ng SDK 2.5.0 ang mga modelo sa pamamagitan ng katalogo |
+| Kunin ang URL ng endpoint | (implicit) | `manager.urls[0] + "/v1"` | Nangangailangan ng pag-configure sa opsyonal na web service |
+| Paandarin muna ang isang modelo | `foundry run <alias>` pagkatapos ay ang unang prompt | `chat_once(alias, messages=[...])` (utility) | Pinaiinit ng mga utility ang modelo upang malampasan ang paunang cold latency |
+| Sukatin ang latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (o bagong exporter script) | Mas mainam ang script para sa magkakatugmang sukatan |
+| Ihinto / i-unload ang modelo | `foundry model unload <alias>` | (Hindi ito inilalantad – i-restart ang proseso ng serbisyo / proseso) | Karaniwang hindi ito kailangan sa daloy ng workshop |
+| Kunin ang paggamit ng token | (tingnan ang output) | `resp.usage.total_tokens` | Ibinibigay ito kung nagbabalik ang backend ng usage object |
 
-## Benchmark Markdown Export
+## Pag-export ng Benchmark bilang Markdown
 
-Gamitin ang script na `Workshop/scripts/export_benchmark_markdown.py` upang magpatakbo ng bagong benchmark (parehong logic ng `samples/session03/benchmark_oss_models.py`) at mag-emit ng GitHub-friendly Markdown table kasama ang raw JSON.
+Gamitin ang script `Workshop/scripts/export_benchmark_markdown.py` para magpatakbo ng bagong benchmark (kapareho ng lohika ng `samples/session03/benchmark_oss_models.py`) at gumawa ng Markdown table na madaling gamitin sa GitHub, pati na ng raw JSON.
 
 ### Halimbawa
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-Mga na-generate na file:
-| File | Nilalaman |
+Mga nabuong file:
+| File | Mga Nilalaman |
 |------|----------|
-| `benchmark_report.md` | Markdown table + mga hint sa interpretasyon |
-| `benchmark_report.json` | Raw metrics array (para sa diffing / trend tracking) |
+| `benchmark_report.md` | Markdown table at mga pahiwatig sa pagpapakahulugan |
+| `benchmark_report.json` | Array ng mga raw na sukatan (para sa paghahambing / pagsubaybay sa trend) |
 
-I-set ang `BENCH_STREAM=1` sa environment upang isama ang first-token latency kung supported.
+Itakda ang `BENCH_STREAM=1` sa environment para maisama ang latency ng unang token kung sinusuportahan ito.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

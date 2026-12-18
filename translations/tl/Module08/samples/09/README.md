@@ -1,10 +1,10 @@
-# Multi-Agent Orchestration System - Foundry Local
+# Sistema ng Orkestrasyon ng Maramihang Ahente - Foundry Local
 
-Isang advanced na sistema ng multi-agent na pinapagana ng Microsoft Foundry Local na nagpapakita ng koordinasyon ng matatalinong ahente, espesyalisadong pag-delegate ng mga gawain, at mga pattern ng kolaboratibong paglutas ng problema.
+Isang advanced na sistema ng maraming ahente na pinapagana ng Microsoft Foundry Local, na nagpapakita ng matalinong koordinasyon ng mga ahente, espesyalisadong pagtatalaga ng gawain, at mga pattern ng magkatuwang na paglutas ng problema.
 
 ## Pangkalahatang-ideya
 
-Ipinapakita ng sample na ito kung paano bumuo ng sopistikadong mga sistema ng AI agent gamit ang Foundry Local, na ipinatutupad ang mga opisyal na pattern ng Microsoft para sa function calling, agent orchestration, at kolaboratibong AI workflows.
+Ipinapakita ng halimbawang ito kung paano bumuo ng mga sopistikadong sistema ng AI agent gamit ang Foundry Local, sa pamamagitan ng pagpapatupad ng mga opisyal na pattern ng Microsoft para sa pagtawag ng function, orkestrasyon ng mga ahente, at magkatuwang na daloy ng trabaho ng AI.
 
 ## Arkitektura
 
@@ -31,62 +31,59 @@ Ipinapakita ng sample na ito kung paano bumuo ng sopistikadong mga sistema ng AI
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Pangunahing Tampok
+## Mga Pangunahing Tampok
 
-### 🤖 **Koordinasyon ng Matatalinong Ahente**
+### 🤖 **Matalinong Koordinasyon ng mga Ahente**
 - Dinamikong pagsusuri ng gawain at pagpili ng ahente
-- Awtomatikong pamamahagi ng workload
-- Pagsasama-sama at pag-synthesize ng resulta
-- Mga protocol para sa komunikasyon sa pagitan ng mga ahente
+- Awtomatikong pamamahagi ng gawain
+- Pagsasama-sama at pagbubuo ng mga resulta
+- Mga protocol sa komunikasyon sa pagitan ng mga ahente
 
-### 🔧 **Espesyalisadong Uri ng Ahente**
-- **Code Expert**: Programming, debugging, pagsusuri ng code
-- **Data Analyst**: Pagproseso ng datos, visualisasyon, mga insight
-- **Research Assistant**: Pagkolekta ng impormasyon, pagsasama-sama
-- **Writing Specialist**: Paglikha ng nilalaman, pag-edit, dokumentasyon
-- **Problem Solver**: Masalimuot na pangangatwiran, paggawa ng desisyon
+### 🔧 **Mga Espesyalisadong Uri ng Ahente**
+- **Eksperto sa Code**: Pagprograma, pag-debug, pagsusuri ng code
+- **Analista ng Datos**: Pagproseso ng datos, pagbuo ng biswalisasyon, mga insight
+- **Katulong sa Pananaliksik**: Pangangalap ng impormasyon, pagbubuod
+- **Espesyalista sa Pagsulat**: Paglikha ng nilalaman, pag-eedit, dokumentasyon
+- **Tagalutas ng Problema**: Masalimuot na pangangatwiran, pagpapasya
 
-### ⚡ **Advanced Function Calling**
-- Mga pattern ng Microsoft Foundry Local function calling
-- Type-safe na mga tool definition
-- Awtomatikong pag-validate ng parameter
-- Pag-handle ng error at pag-recover
-- Tool chaining at composition
+### ⚡ **Advanced na Pagtawag ng Function**
+- Mga pattern ng pagtawag ng function sa Microsoft Foundry Local
+- Mga depinisyon ng tool na ligtas sa uri
+- Awtomatikong pagpapatunay ng parameter
+- Pangangasiwa at pagbawi mula sa error
+- Pagkakadena at pagsasama-sama ng mga tool
 
-### 🎯 **Smart Task Routing**
-- Pagsusuri at klasipikasyon ng intensyon
-- Pagtutugma sa kakayahan ng ahente
-- Load balancing at optimization
-- Pag-handle ng fallback at redundancy
+### 🎯 **Matalinong Pagruruta ng Gawain**
+- Pag-uuri at pagsusuri ng layunin
+- Pagtutugma ng mga kakayahan ng ahente
+- Pagbabalanse at pag-optimize ng load
+- Pangangasiwa sa fallback at redundancy
 
 ## Mga Kinakailangan
 
-### Mga Kinakailangan sa Sistema
-- **Python**: 3.9+ na may suporta sa asyncio
-- **Memory**: 16GB+ inirerekomenda para sa maraming ahente
-- **Storage**: 15GB+ para sa maraming modelo
-- **CPU/GPU**: Multi-core processor, inirerekomenda ang GPU
+### Mga Kinakailangan sa System
+- **Python**: 3.11–3.13 na may suporta sa asyncio
+- **Memorya**: Inirerekomenda ang 16GB+ para sa maraming ahente
+- **Imbakan**: 15GB+ para sa maraming modelo
+- **CPU/GPU**: Multi-core na processor; inirerekomenda ang GPU
 
 ### Mga Dependency
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local Setup
+### Pag-setup ng Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Mabilisang Pagsisimula
 
-### 1. Pangunahing Multi-Agent Workflow
+### 1. Pangunahing Daloy ng Trabaho ng Maraming Ahente
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Paglikha ng Custom na Ahente
+### 2. Paglikha ng Pasadyang Ahente
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Pagsasama ng Function Calling
+### 3. Pagsasama ng Pagtawag ng Function
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## Estruktura ng Proyekto
+## Istruktura ng Proyekto
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Malalimang Pagsusuri sa Uri ng Ahente
+## Malalimang Pagtalakay sa mga Uri ng Ahente
 
-### 1. Code Expert Agent
+### 1. Ahenteng Eksperto sa Code
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Research Assistant Agent
+### 2. Ahenteng Katulong sa Pananaliksik
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Data Analysis Agent
+### 3. Ahenteng Tagasuri ng Datos
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Mga Pattern ng Orchestration
+## Mga Pattern ng Orkestrasyon
 
-### 1. Sequential Workflow
+### 1. Sunod-sunod na Daloy ng Trabaho
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Parallel Execution
+### 2. Magkakasabay na Pagpapatupad
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dynamic Agent Selection
+### 3. Dinamikong Pagpili ng Ahente
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Pagsasama ng Function Calling
+## Pagsasama ng Pagtawag ng Function
 
 ### Mga Pattern ng Microsoft Foundry Local
 ```python
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Mga Advanced na Tampok ng Koordinasyon
+## Mga Advanced na Tampok sa Koordinasyon
 
 ### 1. Pamamahala ng Konteksto
 ```python
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Pagsasama-sama ng Resulta
+### 2. Pagbubuo ng mga Resulta
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Pagtiyak ng Kalidad
+### 3. Pagtitiyak ng Kalidad
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -424,20 +433,20 @@ class QualityController:
 
 ## Pag-optimize ng Performance
 
-### 1. Model Load Balancing
+### 1. Pagbabalanse ng Load ng Modelo
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Caching at Memory
+### 2. Pag-cache at Memorya
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Concurrent Execution
+### 3. Sabayang Pagpapatupad
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Mga Halimbawa ng Paggamit
 
-### Halimbawa 1: Workflow sa Pag-develop ng Software
+### Halimbawa 1: Daloy ng Trabaho sa Pagbuo ng Software
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Halimbawa 3: Session ng Paglutas ng Problema
+### Halimbawa 3: Sesyon sa Paglutas ng Problema
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Konfigurasyon at Pag-customize
+## Pag-configure at Pagpapasadya
 
-### Konfigurasyon ng Ahente
+### Pag-configure ng Ahente
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Pag-customize ng Workflow
+### Pagpapasadya ng Daloy ng Trabaho
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Pag-monitor at Analytics
+## Pagsubaybay at Analitika
 
 ### Pagsubaybay sa Performance
 ```python
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Mga Natutunan
+## Mga Matututuhan
 
-Pagkatapos makumpleto ang sample na ito, mauunawaan mo ang:
+Pagkatapos makumpleto ang halimbawang ito, mauunawaan mo ang sumusunod:
 
-1. **Arkitektura ng Multi-Agent System**
+1. **Arkitektura ng Sistema ng Maraming Ahente**
    - Mga pattern ng koordinasyon ng ahente
    - Mga estratehiya sa pamamahagi ng gawain
-   - Mga teknik sa pagsasama-sama ng resulta
-   - Pamamahala ng konteksto sa pagitan ng mga ahente
+   - Mga pamamaraan sa pagbubuo ng mga resulta
+   - Pamamahala ng konteksto sa iba't ibang ahente
 
-2. **Pagsasama ng Microsoft Foundry Local**
-   - Implementasyon ng function calling
-   - Mga pattern ng integrasyon ng tool
-   - Orchestration ng multi-model
+2. **Pagsasama sa Microsoft Foundry Local**
+   - Pagpapatupad ng pagtawag ng function
+   - Mga pattern ng pagsasama ng tool
+   - Orkestrasyon ng maraming modelo
    - Pag-optimize ng performance
 
-3. **Advanced na AI Orchestration**
-   - Disenyo at pagpapatupad ng workflow
-   - Mga mekanismo ng pagtiyak ng kalidad
-   - Pag-handle ng error at pag-recover
+3. **Advanced na Orkestrasyon ng AI**
+   - Pagdidisenyo at pagpapatupad ng daloy ng trabaho
+   - Mga mekanismo ng pagtitiyak ng kalidad
+   - Pangangasiwa at pagbawi mula sa error
    - Mga konsiderasyon sa scalability
 
-4. **Disenyo ng Production System**
-   - Pag-monitor at analytics
-   - Pamamahala ng konfigurasyon
-   - Mga best practice sa seguridad
+4. **Disenyo ng Sistema para sa Produksyon**
+   - Pagsubaybay at analitika
+   - Pamamahala ng configuration
+   - Mga pinakamahusay na kasanayan sa seguridad
    - Pag-tune ng performance
 
 ## Mga Susunod na Hakbang
 
-- **Sample 10**: Foundry Local bilang Tools Integration
-- **Mga Advanced na Paksa**: Pag-develop ng custom na ahente
-- **Pag-scale**: Mga distributed agent system
-- **Integrasyon**: Integrasyon sa enterprise workflow
+- **Halimbawa 10**: Pagsasama ng Foundry Local bilang mga Tool
+- **Mga Advanced na Paksa**: Pagbuo ng pasadyang ahente
+- **Pagpapalawak**: Mga distributed na sistema ng ahente
+- **Pagsasama**: Pagsasama sa mga daloy ng trabaho ng enterprise
 
 ## Pag-aambag
 
-Tingnan ang mga patnubay ng pangunahing repository para sa mga instruksyon sa pag-aambag.
+Sumangguni sa mga alituntunin ng pangunahing repository para sa mga tagubilin sa pag-aambag.
 
 ## Lisensya
 
-Ang sample na ito ay sumusunod sa parehong lisensya ng Microsoft Foundry Local na proyekto.
+Saklaw ang halimbawang ito ng kaparehong lisensya ng proyektong Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

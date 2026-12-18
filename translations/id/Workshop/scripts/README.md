@@ -5,33 +5,33 @@ Direktori ini berisi skrip otomatisasi dan pendukung yang digunakan untuk menjag
 ## Isi
 
 | File | Tujuan |
-|------|--------|
-| `lint_markdown_cli.py` | Memeriksa kode markdown untuk memblokir pola perintah Foundry Local CLI yang sudah usang. |
-| `export_benchmark_markdown.py` | Menjalankan benchmark latensi multi-model dan menghasilkan laporan dalam format Markdown + JSON. |
+|------|---------|
+| `lint_markdown_cli.py` | Memeriksa blok kode Markdown untuk mencegah pola perintah Foundry Local CLI yang sudah tidak digunakan. |
+| `export_benchmark_markdown.py` | Menjalankan benchmark latensi multi-model dan menghasilkan laporan Markdown + JSON. |
 
-## 1. Linter Pola Markdown CLI
+## 1. Linter Pola CLI Markdown
 
-`lint_markdown_cli.py` memindai semua file `.md` non-terjemahan untuk pola Foundry Local CLI yang tidak diizinkan **di dalam blok kode berpagar** (``` ... ```). Prosa informatif masih dapat menyebutkan perintah yang sudah usang untuk konteks historis.
+`lint_markdown_cli.py` memindai semua file nonterjemahan `.md` untuk mencari pola Foundry Local CLI yang tidak diizinkan **di dalam blok kode berpagar** (``` ... ```). Teks penjelasan tetap boleh menyebutkan perintah yang sudah tidak digunakan untuk konteks historis.
 
-### Pola Usang (Diblokir di Dalam Blok Kode)
+### Pola yang Sudah Tidak Digunakan (Diblokir di Dalam Blok Kode Berpagar)
 
-Linter memblokir pola CLI yang sudah usang. Gunakan alternatif modern sebagai gantinya.
+Linter memblokir pola CLI yang sudah tidak digunakan. Gunakan alternatif modern.
 
-### Penggantian yang Diperlukan
-| Usang | Gunakan Sebagai Pengganti |
-|-------|---------------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
+### Pengganti yang Wajib Digunakan
+| Sudah Tidak Digunakan | Gunakan Sebagai Pengganti |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
 | `foundry model stats` | Skrip benchmark + alat sistem (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Kode Keluar
-| Kode | Makna |
-|------|-------|
-| 0 | Tidak ada pelanggaran yang terdeteksi |
-| 1 | Satu atau lebih pola usang ditemukan |
+| Kode | Arti |
+|------|---------|
+| 0 | Tidak ditemukan pelanggaran |
+| 1 | Ditemukan satu atau beberapa pola yang sudah tidak digunakan |
 
 ### Menjalankan Secara Lokal
 Dari root repositori (disarankan):
@@ -51,14 +51,14 @@ python Workshop/scripts/lint_markdown_cli.py --verbose
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Ini memblokir commit yang memperkenalkan pola usang.
+Ini memblokir commit yang memperkenalkan pola yang sudah tidak digunakan.
 
 ### Integrasi CI
-Workflow GitHub Action (`.github/workflows/markdown-cli-lint.yml`) menjalankan linter pada setiap push dan pull request ke cabang `main` dan `Reactor`. Job yang gagal harus diperbaiki sebelum merging.
+Alur kerja GitHub Action (`.github/workflows/markdown-cli-lint.yml`) menjalankan linter pada setiap push dan pull request ke cabang `main` dan `Reactor` . Pekerjaan yang gagal harus diperbaiki sebelum penggabungan.
 
-### Menambahkan Pola Usang Baru
+### Menambahkan Pola yang Sudah Tidak Digunakan
 1. Buka `lint_markdown_cli.py`.
-2. Tambahkan tuple `(regex, suggestion)` ke daftar `DEPRECATED`. Gunakan string mentah dan sertakan batas kata `\b` jika diperlukan.
+2. Tambahkan sebuah tuple `(regex, suggestion)` ke dalam `DEPRECATED` daftar. Gunakan string mentah dan sertakan `\b` batas kata jika sesuai.
 3. Jalankan linter secara lokal untuk memverifikasi deteksi.
 4. Commit dan push; CI akan menerapkan aturan baru.
 
@@ -67,28 +67,28 @@ Contoh penambahan:
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Mengizinkan Penyebutan Penjelasan
-Karena hanya blok kode berpagar yang ditegakkan, Anda dapat menjelaskan perintah usang dalam teks naratif dengan aman. Jika Anda *harus* menunjukkannya di dalam blok berpagar untuk perbandingan, tambahkan blok berpagar **tanpa** tanda backtick tiga (misalnya, indentasi atau kutipan) atau ubah ke bentuk pseudo.
+### Mengizinkan Penyebutan untuk Penjelasan
+Karena hanya blok kode berpagar yang diberlakukan, Anda dapat menjelaskan perintah yang sudah tidak digunakan dengan aman dalam teks naratif. Jika Anda *harus* menampilkannya di dalam blok berpagar sebagai perbandingan, tambahkan blok berpagar **tanpa** tiga backtick (misalnya, dengan indentasi atau tanda kutip) atau ubah menjadi bentuk semu.
 
-### Melewati File Tertentu (Lanjutan)
-Jika diperlukan, bungkus contoh warisan dalam file terpisah di luar repositori atau ubah nama dengan ekstensi berbeda saat menyusun. Pengabaian yang disengaja untuk salinan terjemahan dilakukan secara otomatis (jalur yang mengandung `translations`).
+### Mengecualikan File Tertentu (Lanjutan)
+Jika diperlukan, letakkan contoh lama dalam file terpisah di luar repositori atau ganti ekstensinya saat masih dalam tahap penyusunan. Pengecualian yang disengaja untuk salinan terjemahan dilakukan secara otomatis (jalur yang memuat `translations`).
 
 ### Pemecahan Masalah
-| Masalah | Penyebab | Resolusi |
-|---------|----------|----------|
-| Linter menandai baris yang Anda perbarui | Regex terlalu luas | Persempit pola dengan batas kata tambahan (`\b`) atau penanda |
-| CI gagal tetapi lokal berhasil | Versi Python berbeda atau perubahan belum di-commit | Jalankan ulang secara lokal, pastikan tree kerja bersih, periksa versi Python workflow (3.11) |
-| Perlu melewati sementara | Perbaikan darurat | Terapkan perbaikan segera setelahnya; pertimbangkan menggunakan cabang sementara dan PR lanjutan (hindari menambahkan saklar bypass) |
+| Masalah | Penyebab | Solusi |
+|-------|-------|-----------|
+| Linter menandai baris yang Anda perbarui | Regex terlalu luas | Persempit pola dengan batas kata tambahan (`\b`) atau jangkar |
+| CI gagal, tetapi lokal berhasil | Versi Python berbeda atau ada perubahan yang belum di-commit | Jalankan ulang secara lokal, pastikan working tree bersih, periksa versi Python pada alur kerja (3.11) |
+| Perlu melewati sementara | Hotfix darurat | Terapkan perbaikan segera setelahnya; pertimbangkan untuk menggunakan cabang sementara dan PR tindak lanjut (hindari penambahan opsi untuk melewati pemeriksaan) |
 
 ### Alasan
-Menjaga dokumentasi tetap selaras dengan permukaan CLI stabil *saat ini* mencegah friksi workshop, menghindari kebingungan peserta, dan memusatkan pengukuran kinerja melalui skrip Python yang terpelihara daripada subperintah CLI yang tidak konsisten.
+Menjaga dokumentasi tetap selaras dengan *permukaan CLI stabil saat ini* mencegah hambatan dalam workshop, menghindari kebingungan peserta, dan memusatkan pengukuran kinerja melalui skrip Python yang terpelihara alih-alih subperintah CLI yang terus berubah.
 
 ---
-Dipelihara sebagai bagian dari toolchain kualitas workshop. Untuk peningkatan (misalnya, saran perbaikan otomatis atau pembuatan laporan HTML), buka issue atau kirimkan PR.
+Dipelihara sebagai bagian dari toolchain kualitas workshop. Untuk penyempurnaan (misalnya, saran perbaikan otomatis atau pembuatan laporan HTML), buat issue atau kirimkan PR.
 
-## 2. Skrip Validasi Contoh
+## 2. Skrip Validasi Sampel
 
-`validate_samples.py` memvalidasi semua file contoh Python untuk sintaks, impor, dan kepatuhan terhadap praktik terbaik.
+`validate_samples.py` memvalidasi semua file sampel Python untuk sintaks, impor, dan kepatuhan terhadap praktik terbaik.
 
 ### Penggunaan
 ```bash
@@ -105,11 +105,11 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Apa yang Diperiksa
+### Yang diperiksa
 - ✅ Validitas sintaks Python
-- ✅ Impor yang diperlukan ada
-- ✅ Implementasi penanganan error (mode verbose)
-- ✅ Penggunaan type hints (mode verbose)
+- ✅ Impor yang diwajibkan tersedia
+- ✅ Penerapan penanganan kesalahan (mode verbose)
+- ✅ Penggunaan petunjuk tipe (mode verbose)
 - ✅ Docstring fungsi (mode verbose)
 - ✅ Tautan referensi SDK (mode verbose)
 
@@ -118,12 +118,12 @@ python scripts/validate_samples.py --summary
 - `SKIP_SYNTAX_CHECK=1` - Lewati validasi sintaks
 
 ### Kode Keluar
-- `0` - Semua contoh lolos validasi
-- `1` - Satu atau lebih contoh gagal
+- `0` - Semua sampel lolos validasi
+- `1` - Satu atau beberapa sampel gagal
 
-## 3. Penguji Contoh
+## 3. Runner Pengujian Sampel
 
-`test_samples.py` menjalankan uji coba pada semua contoh untuk memverifikasi bahwa mereka dapat dijalankan tanpa error.
+`test_samples.py` menjalankan pengujian smoke pada semua sampel untuk memastikan semuanya berjalan tanpa kesalahan.
 
 ### Penggunaan
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Prasyarat
-- Layanan Foundry Local berjalan: `foundry service start`
-- Model dimuat: `foundry model run phi-4-mini`
-- Dependensi terinstal: `pip install -r requirements.txt`
+- Layanan Foundry Local sedang berjalan: `foundry server start`
+- Model telah dimuat: `foundry run phi-4-mini`
+- Dependensi telah dipasang: `pip install -r requirements.txt`
 
-### Apa yang Diuji
-- ✅ Contoh dapat dijalankan tanpa error runtime
-- ✅ Output yang diperlukan dihasilkan
-- ✅ Penanganan error yang tepat saat gagal
-- ✅ Performa (waktu eksekusi)
+### Yang diuji
+- ✅ Sampel dapat dijalankan tanpa kesalahan runtime
+- ✅ Output yang diwajibkan dihasilkan
+- ✅ Penanganan kesalahan yang tepat saat terjadi kegagalan
+- ✅ Kinerja (waktu eksekusi)
 
 ### Variabel Lingkungan
 - `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model yang digunakan untuk pengujian
-- `TEST_TIMEOUT=30` - Timeout per contoh dalam detik
+- `TEST_TIMEOUT=30` - Batas waktu untuk setiap sampel dalam detik
 
-### Kegagalan yang Diharapkan
-Beberapa pengujian mungkin gagal jika dependensi opsional tidak terinstal (misalnya, `ragas`, `sentence-transformers`). Instal dengan:
+### Kegagalan yang Diperkirakan
+Beberapa pengujian mungkin gagal jika dependensi opsional tidak dipasang (misalnya, `ragas`, `sentence-transformers`). Pasang dengan:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Kode Keluar
 - `0` - Semua pengujian berhasil
-- `1` - Satu atau lebih pengujian gagal
+- `1` - Satu atau beberapa pengujian gagal
 
-## 4. Ekspor Benchmark Markdown
+## 4. Pengekspor Markdown Benchmark
 
 Skrip: `export_benchmark_markdown.py`
 
-Menghasilkan tabel performa yang dapat direproduksi untuk serangkaian model.
+Menghasilkan tabel kinerja yang dapat direproduksi untuk sekumpulan model.
 
 ### Penggunaan
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Output
 | File | Deskripsi |
-|------|-----------|
+|------|-------------|
 | `benchmark_report.md` | Tabel Markdown (rata-rata, p95, token/detik, token pertama opsional) |
-| `benchmark_report.json` | Array metrik mentah untuk perbandingan & riwayat |
+| `benchmark_report.json` | Array metrik mentah untuk membandingkan perbedaan & riwayat |
 
 ### Opsi
 | Flag | Deskripsi | Default |
-|------|-----------|---------|
+|------|-------------|---------|
 | `--models` | Alias model yang dipisahkan koma | (wajib) |
-| `--prompt` | Prompt yang digunakan setiap putaran | (wajib) |
+| `--prompt` | Prompt yang digunakan pada setiap putaran | (wajib) |
 | `--rounds` | Putaran per model | 3 |
 | `--output` | File output Markdown | `benchmark_report.md` |
 | `--json` | File output JSON | `benchmark_report.json` |
-| `--fail-on-empty` | Kode keluar non-nol jika semua benchmark gagal | mati |
+| `--fail-on-empty` | Keluar dengan kode bukan nol jika semua benchmark gagal | nonaktif |
 
 Variabel lingkungan `BENCH_STREAM=1` menambahkan pengukuran latensi token pertama.
 
 ### Catatan
-- Menggunakan kembali `workshop_utils` untuk bootstrap model & caching yang konsisten.
-- Jika dijalankan dari direktori kerja yang berbeda, skrip mencoba fallback jalur untuk menemukan `workshop_utils`.
-- Untuk perbandingan GPU: jalankan sekali, aktifkan akselerasi melalui konfigurasi CLI, jalankan ulang, dan bandingkan JSON.
+- Menggunakan kembali `workshop_utils` untuk inisialisasi model dan caching yang konsisten.
+- Jika dijalankan dari direktori kerja yang berbeda, skrip akan mencoba fallback jalur untuk menemukan `workshop_utils`.
+- Untuk perbandingan GPU: jalankan sekali, aktifkan akselerasi melalui konfigurasi CLI, jalankan ulang, lalu bandingkan JSON.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang penting, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

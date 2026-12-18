@@ -1,10 +1,10 @@
-# Sistem Orkestrasi Multi-Ejen - Foundry Local
+# Sistem Orkestrasi Berbilang Ejen - Foundry Local
 
-Sistem multi-ejen canggih yang dikuasakan oleh Microsoft Foundry Local, menunjukkan koordinasi ejen pintar, delegasi tugas khusus, dan corak penyelesaian masalah secara kolaboratif.
+Sistem berbilang ejen canggih yang dikuasakan oleh Microsoft Foundry Local, yang menunjukkan penyelarasan ejen pintar, pengagihan tugas khusus dan corak penyelesaian masalah secara kolaboratif.
 
-## Gambaran Umum
+## Gambaran Keseluruhan
 
-Contoh ini mempamerkan cara membina sistem ejen AI yang canggih menggunakan Foundry Local, dengan melaksanakan corak rasmi Microsoft untuk pemanggilan fungsi, orkestrasi ejen, dan aliran kerja AI kolaboratif.
+Sampel ini menunjukkan cara membina sistem ejen AI yang canggih menggunakan Foundry Local dengan melaksanakan corak rasmi Microsoft untuk panggilan fungsi, orkestrasi ejen dan aliran kerja AI kolaboratif.
 
 ## Seni Bina
 
@@ -33,7 +33,7 @@ Contoh ini mempamerkan cara membina sistem ejen AI yang canggih menggunakan Foun
 
 ## Ciri Utama
 
-### 🤖 **Koordinasi Ejen Pintar**
+### 🤖 **Penyelarasan Ejen Pintar**
 - Analisis tugas dinamik dan pemilihan ejen
 - Pengagihan beban kerja secara automatik
 - Penggabungan dan sintesis hasil
@@ -41,35 +41,35 @@ Contoh ini mempamerkan cara membina sistem ejen AI yang canggih menggunakan Foun
 
 ### 🔧 **Jenis Ejen Khusus**
 - **Pakar Kod**: Pengaturcaraan, penyahpepijatan, semakan kod
-- **Penganalisis Data**: Pemprosesan data, visualisasi, pandangan
-- **Pembantu Penyelidikan**: Pengumpulan maklumat, ringkasan
+- **Penganalisis Data**: Pemprosesan data, visualisasi, cerapan
+- **Pembantu Penyelidikan**: Pengumpulan maklumat, peringkasan
 - **Pakar Penulisan**: Penciptaan kandungan, penyuntingan, dokumentasi
-- **Penyelesai Masalah**: Penaakulan kompleks, membuat keputusan
+- **Penyelesai Masalah**: Penaakulan kompleks, pembuatan keputusan
 
-### ⚡ **Pemanggilan Fungsi Lanjutan**
-- Corak pemanggilan fungsi Microsoft Foundry Local
-- Definisi alat yang selamat jenis
+### ⚡ **Panggilan Fungsi Lanjutan**
+- Corak panggilan fungsi Microsoft Foundry Local
+- Takrif alat yang selamat dari segi jenis
 - Pengesahan parameter automatik
 - Pengendalian ralat dan pemulihan
-- Rantaian dan komposisi alat
+- Rantaian dan penggubahan alat
 
 ### 🎯 **Penghalaan Tugas Pintar**
 - Pengelasan dan analisis niat
-- Padanan keupayaan ejen
+- Pemadanan keupayaan ejen
 - Pengimbangan beban dan pengoptimuman
-- Pengendalian sandaran dan redundansi
+- Pengendalian sandaran dan lebihan
 
 ## Prasyarat
 
 ### Keperluan Sistem
-- **Python**: 3.9+ dengan sokongan asyncio
-- **Memori**: 16GB+ disyorkan untuk pelbagai ejen
-- **Storan**: 15GB+ untuk pelbagai model
+- **Python**: 3.11–3.13 dengan sokongan asyncio
+- **Memori**: 16GB+ disyorkan untuk berbilang ejen
+- **Storan**: 15GB+ untuk berbilang model
 - **CPU/GPU**: Pemproses berbilang teras, GPU disyorkan
 
 ### Kebergantungan
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Persediaan Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Permulaan Pantas
+## Mula Pantas
 
-### 1. Aliran Kerja Multi-Ejen Asas
+### 1. Aliran Kerja Asas Berbilang Ejen
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Integrasi Pemanggilan Fungsi
+### 3. Penyepaduan Panggilan Fungsi
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,7 +205,7 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Penjelasan Mendalam Jenis Ejen
+## Penerokaan Mendalam Jenis Ejen
 
 ### 1. Ejen Pakar Kod
 ```python
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Ejen Penganalisis Data
+### 3. Ejen Analisis Data
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -281,7 +278,7 @@ class DataAgent(BaseAgent):
 
 ## Corak Orkestrasi
 
-### 1. Aliran Kerja Berurutan
+### 1. Aliran Kerja Berjujukan
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Integrasi Pemanggilan Fungsi
+## Penyepaduan Panggilan Fungsi
 
 ### Corak Microsoft Foundry Local
 ```python
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Ciri Koordinasi Lanjutan
+## Ciri Penyelarasan Lanjutan
 
 ### 1. Pengurusan Konteks
 ```python
@@ -428,16 +437,16 @@ class QualityController:
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Caching dan Memori
+### 2. Penyimpanan Cache dan Memori
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -624,25 +633,25 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Hasil Pembelajaran
 
-Selepas melengkapkan contoh ini, anda akan memahami:
+Selepas melengkapkan sampel ini, anda akan memahami:
 
-1. **Seni Bina Sistem Multi-Ejen**
-   - Corak koordinasi ejen
+1. **Seni Bina Sistem Berbilang Ejen**
+   - Corak penyelarasan ejen
    - Strategi pengagihan tugas
    - Teknik sintesis hasil
-   - Pengurusan konteks antara ejen
+   - Pengurusan konteks merentas ejen
 
-2. **Integrasi Microsoft Foundry Local**
-   - Pelaksanaan pemanggilan fungsi
-   - Corak integrasi alat
-   - Orkestrasi pelbagai model
+2. **Penyepaduan Microsoft Foundry Local**
+   - Pelaksanaan panggilan fungsi
+   - Corak penyepaduan alat
+   - Orkestrasi berbilang model
    - Pengoptimuman prestasi
 
 3. **Orkestrasi AI Lanjutan**
    - Reka bentuk dan pelaksanaan aliran kerja
    - Mekanisme jaminan kualiti
    - Pengendalian ralat dan pemulihan
-   - Pertimbangan skalabiliti
+   - Pertimbangan kebolehskalaan
 
 4. **Reka Bentuk Sistem Pengeluaran**
    - Pemantauan dan analitik
@@ -652,18 +661,22 @@ Selepas melengkapkan contoh ini, anda akan memahami:
 
 ## Langkah Seterusnya
 
-- **Contoh 10**: Foundry Local sebagai Integrasi Alat
+- **Sampel 10**: Foundry Local sebagai Penyepaduan Alat
 - **Topik Lanjutan**: Pembangunan ejen tersuai
-- **Skalabiliti**: Sistem ejen teragih
-- **Integrasi**: Integrasi aliran kerja perusahaan
+- **Penskalaan**: Sistem ejen teragih
+- **Penyepaduan**: Penyepaduan aliran kerja perusahaan
 
 ## Menyumbang
 
-Lihat garis panduan repositori utama untuk arahan sumbangan.
+Rujuk panduan repositori utama untuk arahan menyumbang.
 
 ## Lesen
 
-Contoh ini mengikuti lesen yang sama seperti projek Microsoft Foundry Local.
+Sampel ini menggunakan lesen yang sama seperti projek Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,74 +1,76 @@
-# Bab 03: Menerapkan Small Language Models (SLMs)
+# Bab 03: Menerapkan Model Bahasa Kecil (SLM)
 
-Bab ini secara komprehensif membahas siklus hidup lengkap penerapan Small Language Models (SLMs), mencakup dasar teori, strategi implementasi praktis, dan solusi containerized siap produksi. Bab ini disusun dalam tiga bagian progresif yang membawa pembaca dari konsep dasar hingga skenario penerapan tingkat lanjut.
+Bab komprehensif ini mengulas siklus hidup lengkap Model Bahasa Kecil (SLM) mulai dari penerapan, mencakup dasar teoretis, strategi implementasi praktis, dan solusi dalam kontainer yang siap produksi. Bab ini disusun dalam tiga bagian bertahap yang membawa pembaca dari konsep dasar hingga skenario penerapan tingkat lanjut.
 
 ## Struktur Bab dan Perjalanan Pembelajaran
 
 ### **[Bagian 1: Pembelajaran Lanjutan SLM - Dasar dan Optimasi](./01.SLMAdvancedLearning.md)**
-Bagian pembuka ini membangun dasar teori untuk memahami Small Language Models dan pentingnya strategi mereka dalam penerapan AI di edge. Bagian ini mencakup:
+Bagian pembuka ini menetapkan landasan teoretis untuk memahami Model Bahasa Kecil dan kepentingan strategisnya dalam penerapan AI edge. Bagian ini mencakup:
 
-- **Kerangka Klasifikasi Parameter**: Eksplorasi mendalam kategori SLM dari Micro SLMs (100M-1.4B parameter) hingga Medium SLMs (14B-30B parameter), dengan fokus khusus pada model seperti Phi-4-mini-3.8B, seri Qwen3, dan Google Gemma3, termasuk analisis kebutuhan perangkat keras dan jejak memori untuk setiap tingkatan model
-- **Teknik Optimasi Lanjutan**: Pembahasan komprehensif metode kuantisasi menggunakan kerangka kerja Llama.cpp, Microsoft Olive, dan Apple MLX, termasuk kuantisasi BitNET 1-bit terbaru dengan contoh kode praktis yang menunjukkan pipeline kuantisasi dan hasil benchmarking
-- **Strategi Akuisisi Model**: Analisis mendalam ekosistem Hugging Face dan Azure AI Foundry Model Catalog untuk penerapan SLM tingkat perusahaan, dengan contoh kode untuk pengunduhan model secara programatik, validasi, dan konversi format
-- **API Pengembang**: Contoh kode dalam Python, C++, dan C# yang menunjukkan cara memuat model, melakukan inferensi, dan mengintegrasikan dengan kerangka kerja populer seperti PyTorch, TensorFlow, dan ONNX Runtime
+- **Kerangka Klasifikasi Parameter**: Pembahasan terperinci tentang kategori SLM, dari SLM Mikro (100 juta-1,4 miliar parameter) hingga SLM Sedang (14-30 miliar parameter), dengan fokus khusus pada model seperti Phi-4-mini-3.8B, seri Qwen3, dan Google Gemma3, termasuk persyaratan perangkat keras dan analisis jejak memori untuk setiap tingkatan model
+- **Teknik Optimasi Tingkat Lanjut**: Cakupan menyeluruh metode kuantisasi menggunakan kerangka kerja Llama.cpp, Microsoft Olive, dan Apple MLX, termasuk kuantisasi BitNET 1-bit mutakhir dengan contoh kode praktis yang menunjukkan alur kerja kuantisasi dan hasil benchmarking
+- **Strategi Akuisisi Model**: Analisis mendalam tentang ekosistem Hugging Face dan Katalog Model Azure AI Foundry untuk penerapan SLM tingkat perusahaan, dengan contoh kode untuk mengunduh model secara terprogram, memvalidasi, dan mengonversi formatnya
+- **API Pengembang**: Contoh kode dalam Python, C++, dan C# yang menunjukkan cara memuat model, melakukan inferensi, dan mengintegrasikannya dengan kerangka kerja populer seperti PyTorch, TensorFlow, dan ONNX Runtime
 
-Bagian dasar ini menekankan keseimbangan antara efisiensi operasional, fleksibilitas penerapan, dan efektivitas biaya yang membuat SLM ideal untuk skenario komputasi edge, dengan contoh kode praktis yang dapat langsung diterapkan oleh pengembang dalam proyek mereka.
+Bagian dasar ini menekankan keseimbangan antara efisiensi operasional, fleksibilitas penerapan, dan efektivitas biaya yang menjadikan SLM ideal untuk skenario komputasi edge, dengan contoh kode praktis yang dapat langsung diterapkan pengembang dalam proyek mereka.
 
-### **[Bagian 2: Penerapan Lingkungan Lokal - Solusi Berbasis Privasi](./02.DeployingSLMinLocalEnv.md)**
-Bagian kedua beralih dari teori ke implementasi praktis, berfokus pada strategi penerapan lokal yang memprioritaskan kedaulatan data dan independensi operasional. Area utama meliputi:
+### **[Bagian 2: Penerapan di Lingkungan Lokal - Solusi yang Mengutamakan Privasi](./02.DeployingSLMinLocalEnv.md)**
+Bagian kedua beralih dari teori ke implementasi praktis, dengan fokus pada strategi penerapan lokal yang mengutamakan kedaulatan data dan kemandirian operasional. Area utama meliputi:
 
-- **Platform Universal Ollama**: Eksplorasi komprehensif penerapan lintas platform dengan penekanan pada alur kerja yang ramah pengembang, manajemen siklus hidup model, dan kustomisasi melalui Modelfiles, termasuk contoh integrasi REST API lengkap dan skrip otomatisasi CLI
-- **Microsoft Foundry Local**: Solusi penerapan tingkat perusahaan dengan optimasi berbasis ONNX, integrasi Windows ML, dan fitur keamanan yang komprehensif, dengan contoh kode C# dan Python untuk integrasi aplikasi native
-- **Analisis Perbandingan**: Perbandingan kerangka kerja yang mendetail mencakup arsitektur teknis, karakteristik kinerja, dan panduan optimasi kasus penggunaan, dengan kode benchmark untuk mengevaluasi kecepatan inferensi dan penggunaan memori pada perangkat keras yang berbeda
-- **Integrasi API**: Aplikasi contoh yang menunjukkan cara membangun layanan web, aplikasi chat, dan pipeline pemrosesan data menggunakan penerapan SLM lokal, dengan contoh kode dalam Node.js, Python Flask/FastAPI, dan ASP.NET Core
-- **Kerangka Pengujian**: Pendekatan pengujian otomatis untuk jaminan kualitas model, termasuk contoh pengujian unit dan integrasi untuk implementasi SLM
+- **Platform Universal Ollama**: Pembahasan menyeluruh tentang penerapan lintas platform dengan penekanan pada alur kerja yang ramah pengembang, pengelolaan siklus hidup model, dan penyesuaian melalui Modelfile, termasuk contoh lengkap integrasi REST API dan skrip otomatisasi CLI
+- **Microsoft Foundry Local**: Solusi penerapan tingkat perusahaan dengan optimasi berbasis ONNX, integrasi Windows ML, dan fitur keamanan menyeluruh, dengan contoh kode C# dan Python untuk integrasi aplikasi native
+- **Analisis Perbandingan**: Perbandingan kerangka kerja terperinci yang mencakup arsitektur teknis, karakteristik kinerja, dan panduan optimasi kasus penggunaan, dengan kode benchmark untuk mengevaluasi kecepatan inferensi dan penggunaan memori pada berbagai perangkat keras
+- **Integrasi API**: Contoh aplikasi yang menunjukkan cara membangun layanan web, aplikasi obrolan, dan alur pemrosesan data menggunakan penerapan SLM lokal, dengan contoh kode dalam Node.js, Python Flask/FastAPI, dan ASP.NET Core
+- **Kerangka Kerja Pengujian**: Pendekatan pengujian otomatis untuk jaminan kualitas model, termasuk contoh pengujian unit dan integrasi untuk implementasi SLM
 
-Bagian ini memberikan panduan praktis bagi organisasi yang ingin menerapkan solusi AI berbasis privasi sambil mempertahankan kontrol penuh atas lingkungan penerapan mereka, dengan contoh kode siap pakai yang dapat disesuaikan oleh pengembang sesuai kebutuhan spesifik mereka.
+Bagian ini memberikan panduan praktis bagi organisasi yang ingin menerapkan solusi AI yang menjaga privasi sekaligus mempertahankan kendali penuh atas lingkungan penerapannya, dengan contoh kode siap pakai yang dapat disesuaikan pengembang sesuai kebutuhan mereka.
 
-### **[Bagian 3: Penerapan Cloud Berbasis Container - Solusi Skala Produksi](./03.DeployingSLMinCloud.md)**
-Bagian terakhir ini berfokus pada strategi penerapan berbasis container tingkat lanjut, dengan studi kasus utama Microsoft Phi-4-mini-instruct. Bagian ini mencakup:
+### **[Bagian 3: Penerapan Cloud dalam Kontainer - Solusi Skala Produksi](./03.DeployingSLMinCloud.md)**
+Bagian terakhir memuncak pada strategi penerapan dalam kontainer tingkat lanjut, dengan Phi-4-mini-instruct dari Microsoft sebagai studi kasus utama. Bagian ini mencakup:
 
-- **Penerapan vLLM**: Optimasi inferensi berkinerja tinggi dengan API yang kompatibel dengan OpenAI, akselerasi GPU tingkat lanjut, dan konfigurasi siap produksi, termasuk Dockerfiles lengkap, manifest Kubernetes, dan parameter penyetelan kinerja
-- **Orkestrasi Container Ollama**: Alur kerja penerapan yang disederhanakan dengan Docker Compose, varian optimasi model, dan integrasi UI web, dengan contoh pipeline CI/CD untuk penerapan dan pengujian otomatis
-- **Implementasi ONNX Runtime**: Penerapan yang dioptimalkan untuk edge dengan konversi model yang komprehensif, strategi kuantisasi, dan kompatibilitas lintas platform, termasuk contoh kode mendetail untuk optimasi dan penerapan model
-- **Pemantauan & Observabilitas**: Implementasi dashboard Prometheus/Grafana dengan metrik khusus untuk pemantauan kinerja SLM, termasuk konfigurasi peringatan dan agregasi log
-- **Load Balancing & Scaling**: Contoh praktis strategi penskalaan horizontal dan vertikal dengan konfigurasi autoscaling berdasarkan penggunaan CPU/GPU dan pola permintaan
-- **Penguatan Keamanan**: Praktik terbaik keamanan container termasuk pengurangan hak istimewa, kebijakan jaringan, dan manajemen rahasia untuk kunci API dan kredensial akses model
+- **Penerapan vLLM**: Optimasi inferensi berkinerja tinggi dengan API yang kompatibel dengan OpenAI, akselerasi GPU tingkat lanjut, dan konfigurasi kelas produksi, termasuk Dockerfile lengkap, manifes Kubernetes, dan parameter penyetelan kinerja
+- **Orkestrasi Kontainer Ollama**: Alur kerja penerapan yang disederhanakan dengan Docker Compose, varian optimasi model, dan integrasi UI web, dengan contoh CI/CD untuk penerapan dan pengujian otomatis
+- **Implementasi ONNX Runtime**: Penerapan yang dioptimalkan untuk edge dengan konversi model yang menyeluruh, strategi kuantisasi, dan kompatibilitas lintas platform, termasuk contoh kode terperinci untuk optimasi dan penerapan model
+- **Pemantauan & Observabilitas**: Implementasi Prometheus/dasbor Grafana dengan metrik khusus untuk memantau kinerja SLM, termasuk konfigurasi pemberitahuan dan agregasi log
+- **Penyeimbangan Beban & Penskalaan**: Contoh praktis strategi penskalaan horizontal dan vertikal dengan konfigurasi penskalaan otomatis berdasarkan CPU/pemanfaatan GPU dan pola permintaan
+- **Pengerasan Keamanan**: Praktik terbaik keamanan kontainer, termasuk pengurangan hak istimewa, kebijakan jaringan, dan pengelolaan rahasia untuk kunci API serta kredensial akses model
 
-Setiap pendekatan penerapan disajikan dengan contoh konfigurasi lengkap, prosedur pengujian, daftar periksa kesiapan produksi, dan template infrastruktur sebagai kode yang dapat langsung diterapkan oleh pengembang ke alur kerja penerapan mereka.
+Setiap pendekatan penerapan disajikan dengan contoh konfigurasi lengkap, prosedur pengujian, daftar periksa kesiapan produksi, dan templat infrastruktur sebagai kode yang dapat langsung diterapkan pengembang dalam alur kerja penerapan mereka.
 
-## Hasil Pembelajaran Utama
+## Capaian Pembelajaran Utama
 
-Dengan menyelesaikan bab ini, pembaca akan menguasai:
+Setelah menyelesaikan bab ini, pembaca akan menguasai:
 
-1. **Pemilihan Model Strategis**: Memahami batas parameter dan memilih SLM yang sesuai berdasarkan keterbatasan sumber daya dan kebutuhan kinerja
-2. **Penguasaan Optimasi**: Menerapkan teknik kuantisasi lanjutan di berbagai kerangka kerja untuk mencapai keseimbangan kinerja-efisiensi yang optimal
-3. **Fleksibilitas Penerapan**: Memilih antara solusi berbasis privasi lokal dan penerapan berbasis container yang dapat diskalakan sesuai kebutuhan organisasi
-4. **Kesiapan Produksi**: Mengonfigurasi sistem pemantauan, keamanan, dan penskalaan untuk penerapan SLM tingkat perusahaan
+1. **Pemilihan Model Strategis**: Memahami batas parameter dan memilih SLM yang sesuai berdasarkan keterbatasan sumber daya dan persyaratan kinerja
+2. **Penguasaan Optimasi**: Menerapkan teknik kuantisasi tingkat lanjut di berbagai kerangka kerja untuk mencapai keseimbangan optimal antara kinerja dan efisiensi
+3. **Fleksibilitas Penerapan**: Memilih antara solusi lokal yang berfokus pada privasi dan penerapan dalam kontainer yang dapat diskalakan, berdasarkan kebutuhan organisasi
+4. **Kesiapan Produksi**: Mengonfigurasi sistem pemantauan, keamanan, dan penskalaan untuk penerapan SLM kelas perusahaan
 
-## Fokus Praktis dan Aplikasi Dunia Nyata
+## Fokus Praktis dan Penerapan di Dunia Nyata
 
-Bab ini mempertahankan orientasi praktis yang kuat sepanjang pembahasan, menampilkan:
+Bab ini secara konsisten berorientasi praktis, dengan menyajikan:
 
-- **Contoh Langsung**: File konfigurasi lengkap, prosedur pengujian API, dan skrip penerapan
-- **Benchmarking Kinerja**: Perbandingan mendetail kecepatan inferensi, penggunaan memori, dan kebutuhan sumber daya
-- **Pertimbangan Keamanan**: Praktik keamanan tingkat perusahaan, kerangka kerja kepatuhan, dan strategi perlindungan data
-- **Praktik Terbaik**: Panduan yang telah terbukti untuk pemantauan, penskalaan, dan pemeliharaan
+- **Contoh Praktis**: Berkas konfigurasi lengkap, prosedur pengujian API, dan skrip penerapan
+- **Benchmarking Kinerja**: Perbandingan terperinci mengenai kecepatan inferensi, penggunaan memori, dan persyaratan sumber daya
+- **Pertimbangan Keamanan**: Praktik keamanan kelas perusahaan, kerangka kerja kepatuhan, dan strategi perlindungan data
+- **Praktik Terbaik**: Panduan teruji di lingkungan produksi untuk pemantauan, penskalaan, dan pemeliharaan
 
-## Perspektif Masa Depan
+## Perspektif Siap Menghadapi Masa Depan
 
-Bab ini diakhiri dengan wawasan ke depan tentang tren yang sedang berkembang, termasuk:
+Bab ini diakhiri dengan wawasan berorientasi masa depan tentang tren yang sedang berkembang, termasuk:
 
-- Arsitektur model yang lebih canggih dengan rasio efisiensi yang lebih baik
-- Integrasi perangkat keras yang lebih dalam dengan akselerator AI khusus
-- Evolusi ekosistem menuju standarisasi dan interoperabilitas
-- Pola adopsi perusahaan yang didorong oleh privasi dan persyaratan kepatuhan
+- Arsitektur model tingkat lanjut dengan rasio efisiensi yang lebih baik
+- Integrasi perangkat keras yang lebih mendalam dengan akselerator AI khusus
+- Perkembangan ekosistem menuju standardisasi dan interoperabilitas
+- Pola adopsi perusahaan yang didorong oleh persyaratan privasi dan kepatuhan
 
-Pendekatan komprehensif ini memastikan pembaca siap menghadapi tantangan penerapan SLM saat ini maupun perkembangan teknologi di masa depan, membuat keputusan yang tepat sesuai dengan kebutuhan dan keterbatasan organisasi mereka.
+Pendekatan komprehensif ini memastikan pembaca siap menghadapi tantangan penerapan SLM saat ini maupun perkembangan teknologi di masa mendatang, serta mengambil keputusan yang selaras dengan persyaratan dan keterbatasan spesifik organisasi mereka.
 
-Bab ini berfungsi sebagai panduan praktis untuk implementasi langsung dan sumber daya strategis untuk perencanaan penerapan AI jangka panjang, menekankan keseimbangan kritis antara kemampuan, efisiensi, dan keunggulan operasional yang mendefinisikan keberhasilan penerapan SLM.
+Bab ini berfungsi sebagai panduan praktis untuk implementasi segera sekaligus sumber strategis bagi perencanaan penerapan AI jangka panjang, dengan menekankan keseimbangan penting antara kapabilitas, efisiensi, dan keunggulan operasional yang menjadi ciri keberhasilan penerapan SLM.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,34 +1,34 @@
 # Buku Nota Bengkel
 
-> **Jupyter Notebooks Interaktif untuk Pembelajaran AI Tepi Secara Praktikal**
+> **Buku Nota Jupyter Interaktif untuk Pembelajaran AI Tepi Secara Amali**
 >
-> Tutorial progresif dan kendiri yang bermula dari penyelesaian asas perbualan hingga sistem multi-agen canggih menggunakan Microsoft Foundry Local dan Model Bahasa Kecil.
+> Tutorial kendiri progresif yang bermula daripada pelengkapan sembang asas hingga sistem berbilang ejen lanjutan menggunakan Microsoft Foundry Local dan Small Language Models.
 
 ---
 
 ## 📖 Pengenalan
 
-Selamat datang ke koleksi **Buku Nota Bengkel EdgeAI untuk Pemula**. Buku nota Jupyter interaktif ini menyediakan pengalaman pembelajaran secara praktikal di mana anda akan menulis, melaksanakan, dan bereksperimen dengan kod AI Tepi secara langsung.
+Selamat datang ke koleksi **Buku Nota Bengkel EdgeAI untuk Pemula** . Buku nota Jupyter interaktif ini menyediakan pengalaman pembelajaran amali yang membolehkan anda menulis, melaksanakan dan mencuba kod Edge AI secara langsung.
 
-### Mengapa Jupyter Notebooks?
+### Mengapa Buku Nota Jupyter?
 
-Berbeza dengan tutorial tradisional, buku nota ini menawarkan:
+Tidak seperti tutorial tradisional, buku nota ini menawarkan:
 
-- **Pembelajaran Interaktif**: Jalankan sel kod dan lihat hasilnya dengan segera
-- **Eksperimen**: Ubah parameter dan perhatikan perubahan secara langsung
-- **Dokumentasi**: Penjelasan dalam talian dan sel markdown membimbing anda melalui konsep
-- **Kebolehulangan**: Contoh kerja lengkap yang boleh anda rujuk dan gunakan semula
-- **Visualisasi**: Lihat metrik prestasi, embedding, dan hasil secara langsung
+- **Pembelajaran Interaktif**: Jalankan sel kod dan lihat hasilnya serta-merta
+- **Eksperimentasi**: Ubah suai parameter dan perhatikan perubahan secara langsung
+- **Dokumentasi**: Penerangan sebaris dan sel markdown membimbing anda memahami konsep
+- **Kebolehulangan**: Contoh lengkap yang berfungsi untuk dirujuk dan digunakan semula
+- **Visualisasi**: Lihat metrik prestasi, embedding dan hasil secara sebaris
 
-### Apa yang Membuat Buku Nota Ini Istimewa?
+### Keistimewaan Buku Nota Ini
 
-Setiap buku nota direka mengikut **amalan terbaik sedia pengeluaran**:
+Setiap buku nota direka berdasarkan amalan terbaik yang **sedia untuk produksi**:
 
-✅ **Pengendalian Ralat Komprehensif** - Penurunan yang lancar dan mesej ralat yang informatif  
-✅ **Petunjuk Jenis & Dokumentasi** - Tandatangan fungsi yang jelas dan docstrings  
+✅ **Pengendalian Ralat Menyeluruh** - Pengurangan fungsi secara terkawal dan mesej ralat bermaklumat  
+✅ **Petunjuk Jenis dan Dokumentasi** - Tandatangan fungsi dan docstring yang jelas  
 ✅ **Pemantauan Prestasi** - Penjejakan penggunaan token dan pengukuran kependaman  
-✅ **Reka Bentuk Modular** - Corak boleh guna semula yang boleh anda sesuaikan dengan projek anda  
-✅ **Kerumitan Progresif** - Membangun dari sesi sebelumnya secara sistematik  
+✅ **Reka Bentuk Modular** - Corak boleh guna semula yang boleh disesuaikan dengan projek anda  
+✅ **Kerumitan Progresif** - Dibina secara sistematik berdasarkan sesi sebelumnya
 
 ---
 
@@ -36,62 +36,62 @@ Setiap buku nota direka mengikut **amalan terbaik sedia pengeluaran**:
 
 ### Kemahiran Teras yang Akan Anda Kuasai
 
-Dengan bekerja melalui buku nota ini, anda akan menguasai:
+Dengan mengikuti buku nota ini, anda akan menguasai:
 
-1. **Pengurusan Perkhidmatan AI Tempatan**
-   - Konfigurasi dan pengurusan perkhidmatan Microsoft Foundry Local
+1. **Pengurusan Perkhidmatan AI Setempat**
+   - Konfigurasikan dan urus perkhidmatan Microsoft Foundry Local
    - Pilih dan muatkan model yang sesuai untuk perkakasan anda
-   - Pantau penggunaan sumber dan optimalkan prestasi
-   - Tangani penemuan perkhidmatan dan pemeriksaan kesihatan
+   - Pantau penggunaan sumber dan optimumkan prestasi
+   - Kendalikan penemuan perkhidmatan dan pemeriksaan kesihatan
 
 2. **Pembangunan Aplikasi AI**
-   - Laksanakan penyelesaian perbualan yang serasi dengan OpenAI secara tempatan
+   - Laksanakan pelengkapan sembang serasi OpenAI secara setempat
    - Bina antara muka penstriman untuk pengalaman pengguna yang lebih baik
-   - Reka bentuk arahan yang berkesan untuk Model Bahasa Kecil
-   - Integrasi model tempatan ke dalam aplikasi
+   - Reka prompt yang berkesan untuk Small Language Models
+   - Sepadukan model setempat ke dalam aplikasi
 
-3. **Generasi Augmentasi Pengambilan (RAG)**
-   - Cipta carian semantik dengan embedding vektor
-   - Asaskan respons LLM dalam dokumen khusus domain
-   - Nilai kualiti RAG dengan metrik RAGAS
-   - Skala dari prototaip ke pengeluaran
+3. **Penjanaan Terimbuh Carian (RAG)**
+   - Cipta carian semantik menggunakan embedding vektor
+   - Sandarkan respons LLM pada dokumen khusus domain
+   - Nilai kualiti RAG menggunakan metrik RAGAS
+   - Kembangkan daripada prototaip kepada produksi
 
 4. **Pengoptimuman Prestasi**
-   - Penanda aras pelbagai model secara sistematik
-   - Ukur kependaman, throughput, dan masa token pertama
-   - Bandingkan Model Bahasa Kecil vs Model Bahasa Besar
-   - Pilih model yang optimum berdasarkan kompromi prestasi/kualiti
+   - Tanda aras berbilang model secara sistematik
+   - Ukur kependaman, daya pemprosesan dan masa token pertama
+   - Bandingkan Small Language Models dengan Large Language Models
+   - Pilih model optimum berdasarkan prestasi/pertukaran kualiti
 
-5. **Orkestrasi Multi-Agen**
-   - Reka bentuk agen khusus untuk tugas yang berbeza
-   - Laksanakan memori agen dan pengurusan konteks
-   - Koordinasi pelbagai agen dalam aliran kerja yang kompleks
-   - Bina corak penyelaras untuk kerjasama agen
+5. **Orkestrasi Berbilang Ejen**
+   - Reka ejen khusus untuk tugasan berlainan
+   - Laksanakan memori ejen dan pengurusan konteks
+   - Selaraskan berbilang ejen dalam aliran kerja yang kompleks
+   - Bina corak penyelaras untuk kerjasama ejen
 
 6. **Penghalaan Model Pintar**
    - Laksanakan pengesanan niat dan padanan corak
-   - Hala pertanyaan ke model yang sesuai secara automatik
-   - Bina saluran berbilang langkah (rancang → laksanakan → perbaiki)
-   - Reka bentuk seni bina model-sebagai-alat yang boleh diskalakan
+   - Halakan pertanyaan secara automatik kepada model yang sesuai
+   - Bina saluran paip berbilang langkah (rancang → laksanakan → perhalus)
+   - Reka seni bina model-sebagai-alat yang boleh diskalakan
 
 ---
 
 ## 🎓 Hasil Pembelajaran
 
-### Apa yang Akan Anda Bina
+### Perkara yang Akan Anda Bina
 
-| Buku Nota | Hasil | Kemahiran Ditunjukkan | Kesukaran |
-|-----------|-------|-----------------------|-----------|
-| **Sesi 01** | Aplikasi sembang dengan penstriman | Persediaan perkhidmatan, penyelesaian asas, UX penstriman | ⭐ Pemula |
-| **Sesi 02 (RAG)** | Saluran RAG dengan penilaian | Embedding, carian semantik, metrik kualiti | ⭐⭐ Pertengahan |
+| Buku Nota | Hasil Kerja | Kemahiran yang Ditunjukkan | Tahap Kesukaran |
+|----------|-------------|---------------------|------------|
+| **Sesi 01** | Aplikasi sembang dengan penstriman | Persediaan perkhidmatan, pelengkapan asas, pengalaman pengguna penstriman | ⭐ Pemula |
+| **Sesi 02 (RAG)** | Saluran paip RAG dengan penilaian | Embedding, carian semantik, metrik kualiti | ⭐⭐ Pertengahan |
 | **Sesi 02 (Penilaian)** | Penilai kualiti RAG | Metrik RAGAS, penilaian sistematik | ⭐⭐ Pertengahan |
-| **Sesi 03** | Penanda aras multi-model | Pengukuran prestasi, perbandingan model | ⭐⭐ Pertengahan |
-| **Sesi 04** | Perbandingan SLM vs LLM | Analisis kompromi, strategi pengoptimuman | ⭐⭐⭐ Lanjutan |
-| **Sesi 05** | Orkestrator multi-agen | Reka bentuk agen, memori, koordinasi | ⭐⭐⭐ Lanjutan |
-| **Sesi 06 (Penghala)** | Sistem penghala pintar | Pengesanan niat, pemilihan model | ⭐⭐⭐ Lanjutan |
-| **Sesi 06 (Saluran)** | Saluran berbilang langkah | Aliran kerja rancang/laksanakan/perbaiki | ⭐⭐⭐ Lanjutan |
+| **Sesi 03** | Tanda aras berbilang model | Pengukuran prestasi, perbandingan model | ⭐⭐ Pertengahan |
+| **Sesi 04** | Pembanding SLM dengan LLM | Analisis pertukaran, strategi pengoptimuman | ⭐⭐⭐ Lanjutan |
+| **Sesi 05** | Pengorkestra berbilang ejen | Reka bentuk ejen, memori, penyelarasan | ⭐⭐⭐ Lanjutan |
+| **Sesi 06 (Penghala)** | Sistem penghalaan pintar | Pengesanan niat, pemilihan model | ⭐⭐⭐ Lanjutan |
+| **Sesi 06 (Saluran paip)** | Saluran paip berbilang langkah | Rancang/laksanakan/perhalus aliran kerja | ⭐⭐⭐ Lanjutan |
 
-### Perkembangan Kompetensi
+### Perkembangan Kecekapan
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -111,37 +111,37 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Sesuai untuk: Sesi latihan pasukan, hackathon, bengkel persidangan**
 
 | Masa | Tempoh | Sesi | Topik | Aktiviti |
-|------|--------|------|-------|----------|
-| **0:00** | 30 min | Persediaan & Pengenalan | Persediaan persekitaran, pemasangan Foundry Local | Pasang kebergantungan, sahkan persediaan |
-| **0:30** | 30 min | Sesi 01 | Penyelesaian perbualan asas, penstriman | Jalankan buku nota, ubah arahan |
-| **1:00** | 45 min | Sesi 02 | Saluran RAG, embedding, penilaian | Bina sistem RAG, uji pertanyaan |
-| **1:45** | 15 min | Rehat | ☕ Kopi & soalan | — |
-| **2:00** | 30 min | Sesi 03 | Penanda aras multi-model | Bandingkan 3+ model |
-| **2:30** | 30 min | Sesi 04 | Kompromi SLM vs LLM | Analisis prestasi/kualiti |
-| **3:00** | 30 min | Sesi 05-06 | Sistem multi-agen & penghalaan | Terokai corak lanjutan |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 min | Persediaan dan Pengenalan | Persediaan persekitaran, pemasangan Foundry Local | Pasang kebergantungan, sahkan persediaan |
+| **0:30** | 30 min | Sesi 01 | Pelengkapan sembang asas, penstriman | Jalankan buku nota, ubah suai prompt |
+| **1:00** | 45 min | Sesi 02 | Saluran paip RAG, embedding, penilaian | Bina sistem RAG, uji pertanyaan |
+| **1:45** | 15 min | Rehat | ☕ Kopi dan soalan | — |
+| **2:00** | 30 min | Sesi 03 | Penandaarasan berbilang model | Bandingkan 3+ model |
+| **2:30** | 30 min | Sesi 04 | Pertukaran SLM dengan LLM | Analisis prestasi/kualiti |
+| **3:00** | 30 min | Sesi 05-06 | Sistem berbilang ejen dan penghalaan | Terokai corak lanjutan |
 
-**Hasil**: Peserta meninggalkan bengkel dengan 6 aplikasi AI Tepi yang berfungsi dan corak kod sedia pengeluaran.
+**Hasil**: Peserta pulang dengan 6 aplikasi Edge AI yang berfungsi dan corak kod sedia untuk produksi.
 
 ---
 
 ### 🎓 Bengkel Sehari Penuh (6 jam)
 
-**Sesuai untuk: Latihan mendalam, bootcamp, kursus universiti**
+**Sesuai untuk: Latihan mendalam, kem intensif, kursus universiti**
 
 | Masa | Tempoh | Sesi | Topik | Aktiviti |
-|------|--------|------|-------|----------|
-| **0:00** | 45 min | Persediaan & Teori | Persediaan persekitaran, asas AI Tepi | Pasang, sahkan, bincangkan kes penggunaan |
-| **0:45** | 45 min | Sesi 01 | Penyelaman mendalam penyelesaian perbualan | Laksanakan sembang asas & penstriman |
-| **1:30** | 30 min | Rehat | ☕ Kopi & jaringan | — |
-| **2:00** | 60 min | Sesi 02 (Kedua-duanya) | Saluran RAG + Penilaian RAGAS | Bina sistem RAG lengkap |
-| **3:00** | 30 min | Makmal Praktikal 1 | RAG tersuai untuk domain anda | Terapkan pada dokumen sendiri |
-| **3:30** | 30 min | Makan Tengah Hari | 🍽️ | — |
-| **4:00** | 45 min | Sesi 03 | Metodologi penanda aras | Perbandingan model secara sistematik |
-| **4:45** | 45 min | Sesi 04 | Strategi pengoptimuman | Analisis SLM vs LLM |
-| **5:30** | 60 min | Sesi 05-06 | Orkestrasi lanjutan | Sistem multi-agen, penghalaan |
-| **6:30** | 30 min | Makmal Praktikal 2 | Bina sistem agen tersuai | Reka penyelaras anda sendiri |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 min | Persediaan dan Teori | Persediaan persekitaran, asas Edge AI | Pasang, sahkan, bincangkan kes penggunaan |
+| **0:45** | 45 min | Sesi 01 | Penerokaan mendalam pelengkapan sembang | Laksanakan sembang asas dan penstriman |
+| **1:30** | 30 min | Rehat | ☕ Kopi dan jaringan | — |
+| **2:00** | 60 min | Sesi 02 (Kedua-duanya) | Saluran paip RAG + penilaian RAGAS | Bina sistem RAG lengkap |
+| **3:00** | 30 min | Makmal Amali 1 | RAG tersuai untuk domain anda | Gunakan dokumen sendiri |
+| **3:30** | 30 min | Makan tengah hari | 🍽️ | — |
+| **4:00** | 45 min | Sesi 03 | Metodologi penandaarasan | Perbandingan model secara sistematik |
+| **4:45** | 45 min | Sesi 04 | Strategi pengoptimuman | Analisis SLM dengan LLM |
+| **5:30** | 60 min | Sesi 05-06 | Orkestrasi lanjutan | Sistem berbilang ejen, penghalaan |
+| **6:30** | 30 min | Makmal Amali 2 | Bina sistem ejen tersuai | Reka pengorkestra anda sendiri |
 
-**Hasil**: Pemahaman mendalam tentang corak AI Tepi serta 2 projek tersuai.
+**Hasil**: Pemahaman mendalam tentang corak Edge AI serta 2 projek tersuai.
 
 ---
 
@@ -152,22 +152,22 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 #### Minggu 1: Asas (6 jam)
 
 | Hari | Fokus | Tempoh | Buku Nota | Kerja Rumah |
-|------|-------|--------|-----------|-------------|
-| **Isnin** | Persediaan & Asas | 1.5 jam | Sesi 01 | Ubah arahan, uji penstriman |
-| **Rabu** | Asas RAG | 2 jam | Sesi 02 (kedua-duanya) | Tambah dokumen anda sendiri |
-| **Jumaat** | Penanda Aras | 1.5 jam | Sesi 03 | Bandingkan model tambahan |
-| **Sabtu** | Ulasan & Latihan | 1 jam | Semua Minggu 1 | Lengkapkan latihan, nyahpepijat |
+|-----|-------|----------|-----------|----------|
+| **Isnin** | Persediaan dan Asas | 1.5 jam | Sesi 01 | Ubah suai prompt, uji penstriman |
+| **Rabu** | Asas RAG | 2 jam | Sesi 02 (kedua-duanya) | Tambah dokumen sendiri |
+| **Jumaat** | Penandaarasan | 1.5 jam | Sesi 03 | Bandingkan model tambahan |
+| **Sabtu** | Ulang Kaji dan Latihan | 1 jam | Semua Minggu 1 | Selesaikan latihan, nyahpepijat |
 
 #### Minggu 2: Lanjutan (5 jam)
 
 | Hari | Fokus | Tempoh | Buku Nota | Kerja Rumah |
-|------|-------|--------|-----------|-------------|
-| **Isnin** | Pengoptimuman | 1.5 jam | Sesi 04 | Dokumentasikan kompromi |
-| **Rabu** | Sistem Multi-Agen | 2 jam | Sesi 05 | Reka agen tersuai |
+|-----|-------|----------|-----------|----------|
+| **Isnin** | Pengoptimuman | 1.5 jam | Sesi 04 | Dokumentasikan pertukaran |
+| **Rabu** | Sistem Berbilang Ejen | 2 jam | Sesi 05 | Reka ejen tersuai |
 | **Jumaat** | Penghalaan Pintar | 1.5 jam | Sesi 06 (kedua-duanya) | Bina logik penghalaan |
-| **Sabtu** | Projek Akhir | 2 jam | Integrasi | Gabungkan pelbagai corak |
+| **Sabtu** | Projek Akhir | 2 jam | Penyepaduan | Gabungkan berbilang corak |
 
-**Hasil**: Penguasaan corak AI Tepi serta projek portfolio.
+**Hasil**: Penguasaan corak Edge AI serta projek portfolio.
 
 ---
 
@@ -177,113 +177,113 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Fail**: `session01_chat_bootstrap.ipynb`  
 **Tempoh**: 20-30 minit  
 **Prasyarat**: Tiada  
-**Kesukaran**: ⭐ Pemula
+**Tahap Kesukaran**: ⭐ Pemula
 
-**Apa yang Akan Anda Pelajari**:
-- Pasang dan konfigurasi SDK Python Foundry Local
+**Perkara yang Akan Dipelajari**:
+- Pasang dan konfigurasikan Foundry Local Python SDK
 - Gunakan `FoundryLocalManager` untuk penemuan perkhidmatan automatik
-- Laksanakan penyelesaian perbualan asas dengan API serasi OpenAI
+- Laksanakan pelengkapan sembang asas dengan API serasi OpenAI
 - Bina respons penstriman untuk pengalaman pengguna yang lebih baik
-- Tangani ralat dan ketidaktersediaan perkhidmatan dengan lancar
+- Kendalikan ralat dan ketidaktersediaan perkhidmatan dengan baik
 
-**Konsep Utama**: Pengurusan perkhidmatan, penyelesaian perbualan, penstriman, pengendalian ralat
+**Konsep Utama**: Pengurusan perkhidmatan, pelengkapan sembang, penstriman, pengendalian ralat
 
-**Apa yang Akan Anda Bina**: Aplikasi sembang interaktif dengan sokongan penstriman
+**Perkara yang Akan Dibina**: Aplikasi sembang interaktif dengan sokongan penstriman
 
 ---
 
-### 📗 Sesi 02: Saluran RAG
+### 📗 Sesi 02: Saluran Paip RAG
 **Fail**: `session02_rag_pipeline.ipynb`  
 **Tempoh**: 30-45 minit  
 **Prasyarat**: Sesi 01  
-**Kesukaran**: ⭐⭐ Pertengahan
+**Tahap Kesukaran**: ⭐⭐ Pertengahan
 
-**Apa yang Akan Anda Pelajari**:
-- Laksanakan corak Generasi Augmentasi Pengambilan (RAG)
-- Cipta embedding vektor dengan sentence-transformers
-- Bina carian semantik dengan kesamaan kosinus
-- Asaskan respons LLM dalam dokumen domain
-- Tangani kebergantungan pilihan dengan pengawal import
+**Perkara yang Akan Dipelajari**:
+- Laksanakan Penjanaan Terimbuh Carian (RAG) corak
+- Cipta embedding vektor menggunakan sentence-transformers
+- Bina carian semantik dengan keserupaan kosinus
+- Sandarkan respons LLM pada dokumen domain
+- Kendalikan kebergantungan pilihan dengan pengawal import
 
-**Konsep Utama**: Seni bina RAG, embedding, carian semantik, kesamaan vektor
+**Konsep Utama**: Seni bina RAG, embedding, carian semantik, keserupaan vektor
 
-**Apa yang Akan Anda Bina**: Sistem soal jawab berasaskan dokumen
+**Perkara yang Akan Dibina**: Sistem soal jawab berasaskan dokumen
 
 ---
 
 ### 📗 Sesi 02: Penilaian RAG dengan RAGAS
 **Fail**: `session02_rag_eval_ragas.ipynb`  
 **Tempoh**: 30-45 minit  
-**Prasyarat**: Saluran RAG Sesi 02  
-**Kesukaran**: ⭐⭐ Pertengahan
+**Prasyarat**: Sesi 02 Saluran Paip RAG  
+**Tahap Kesukaran**: ⭐⭐ Pertengahan
 
-**Apa yang Akan Anda Pelajari**:
-- Nilai kualiti RAG dengan metrik standard industri
-- Ukur relevansi konteks, relevansi jawapan, kesetiaan
+**Perkara yang Akan Dipelajari**:
+- Nilai kualiti RAG menggunakan metrik piawai industri
+- Ukur kerelevanan konteks, kerelevanan jawapan, kesetiaan
 - Gunakan rangka kerja RAGAS untuk penilaian sistematik
-- Kenal pasti dan perbaiki isu kualiti RAG
+- Kenal pasti dan baiki isu kualiti RAG
 - Bina set data penilaian untuk domain anda
 
-**Konsep Utama**: Penilaian RAG, metrik RAGAS, pengukuran kualiti, ujian sistematik
+**Konsep Utama**: Penilaian RAG, metrik RAGAS, pengukuran kualiti, pengujian sistematik
 
-**Apa yang Akan Anda Bina**: Rangka kerja penilaian kualiti RAG
+**Perkara yang Akan Dibina**: Rangka kerja penilaian kualiti RAG
 
 ---
 
-### 📙 Sesi 03: Penanda Aras Model OSS
+### 📙 Sesi 03: Penandaarasan Model OSS
 **Fail**: `session03_benchmark_oss_models.ipynb`  
 **Tempoh**: 30-45 minit  
 **Prasyarat**: Sesi 01  
-**Kesukaran**: ⭐⭐ Pertengahan
+**Tahap Kesukaran**: ⭐⭐ Pertengahan
 
-**Apa yang Akan Anda Pelajari**:
-- Penanda aras pelbagai model secara sistematik
-- Ukur kependaman, throughput, masa token pertama
-- Laksanakan penurunan yang lancar untuk kegagalan model
-- Bandingkan prestasi merentasi keluarga model
-- Visualisasi dan analisis hasil penanda aras
+**Perkara yang Akan Dipelajari**:
+- Tanda aras berbilang model secara sistematik
+- Ukur kependaman, daya pemprosesan, masa token pertama
+- Laksanakan pengurangan fungsi secara terkawal apabila model gagal
+- Bandingkan prestasi merentas keluarga model
+- Visualisasikan dan analisis hasil penandaarasan
 
-**Konsep Utama**: Penanda aras prestasi, pengukuran kependaman, perbandingan model, analisis statistik
+**Konsep Utama**: Penandaarasan prestasi, pengukuran kependaman, perbandingan model, analisis statistik
 
-**Apa yang Akan Anda Bina**: Suite penanda aras multi-model
+**Perkara yang Akan Dibina**: Suite penandaarasan berbilang model
 
 ---
 
-### 📙 Sesi 04: Perbandingan Model (SLM vs LLM)
+### 📙 Sesi 04: Perbandingan Model (SLM dengan LLM)
 **Fail**: `session04_model_compare.ipynb`  
 **Tempoh**: 30-45 minit  
 **Prasyarat**: Sesi 01, 03  
-**Kesukaran**: ⭐⭐⭐ Lanjutan
+**Tahap Kesukaran**: ⭐⭐⭐ Lanjutan
 
-**Apa yang Akan Anda Pelajari**:
-- Bandingkan Model Bahasa Kecil vs Model Bahasa Besar
-- Analisis kompromi prestasi vs kualiti
-- Ukur metrik kesesuaian tepi
-- Pilih model yang optimum untuk kekangan pengeluaran
+**Perkara yang Akan Dipelajari**:
+- Bandingkan Small Language Models dengan Large Language Models
+- Analisis pertukaran antara prestasi dengan kualiti
+- Ukur metrik kesesuaian untuk peranti tepi
+- Pilih model optimum mengikut kekangan penggunaan
 - Dokumentasikan kriteria keputusan untuk pemilihan model
 
-**Konsep Utama**: Pemilihan model, analisis kompromi, strategi pengoptimuman, perancangan pengeluaran
+**Konsep Utama**: Pemilihan model, analisis pertukaran, strategi pengoptimuman, perancangan penggunaan
 
-**Apa yang Akan Anda Bina**: Rangka kerja perbandingan SLM vs LLM
+**Perkara yang Akan Dibina**: Rangka kerja perbandingan SLM dengan LLM
 
 ---
 
-### 📕 Sesi 05: Orkestrator Multi-Agen
+### 📕 Sesi 05: Pengorkestra Berbilang Ejen
 **Fail**: `session05_agents_orchestrator.ipynb`  
 **Tempoh**: 45-60 minit  
 **Prasyarat**: Sesi 01-02  
-**Kesukaran**: ⭐⭐⭐ Lanjutan
+**Tahap Kesukaran**: ⭐⭐⭐ Lanjutan
 
-**Apa yang Akan Anda Pelajari**:
-- Reka bentuk agen khusus untuk tugas yang berbeza
-- Laksanakan memori agen dan pengurusan konteks
-- Bina corak penyelaras untuk kerjasama agen
-- Tangani komunikasi dan penyerahan agen
-- Pantau prestasi sistem multi-agen
+**Perkara yang Akan Dipelajari**:
+- Reka ejen khusus untuk tugasan berlainan
+- Laksanakan memori ejen dan pengurusan konteks
+- Bina corak penyelaras untuk kerjasama ejen
+- Kendalikan komunikasi dan penyerahan tugas antara ejen
+- Pantau prestasi sistem berbilang ejen
 
-**Konsep Utama**: Seni bina agen, corak penyelaras, pengurusan memori, orkestrasi agen
+**Konsep Utama**: Seni bina ejen, corak penyelaras, pengurusan memori, orkestrasi ejen
 
-**Apa yang Akan Anda Bina**: Sistem multi-agen dengan penyelaras dan pakar
+**Perkara yang Akan Dibina**: Sistem berbilang ejen dengan penyelaras dan ejen khusus
 
 ---
 
@@ -291,54 +291,54 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Fail**: `session06_models_router.ipynb`  
 **Tempoh**: 30-45 minit  
 **Prasyarat**: Sesi 01, 03  
-**Kesukaran**: ⭐⭐⭐ Lanjutan
+**Tahap Kesukaran**: ⭐⭐⭐ Lanjutan
 
-**Apa yang Akan Anda Pelajari**:
+**Perkara yang Akan Dipelajari**:
 - Laksanakan pengesanan niat dan padanan corak
 - Bina penghalaan model berasaskan kata kunci
-- Hala pertanyaan ke model yang sesuai secara automatik
-- Konfigurasi daftar model berbilang
+- Halakan pertanyaan secara automatik kepada model yang sesuai
+- Konfigurasikan daftar berbilang model
 - Pantau keputusan penghalaan dan prestasi
 
 **Konsep Utama**: Pengesanan niat, penghalaan model, padanan corak, pemilihan pintar
 
-**Apa yang Akan Anda Bina**: Sistem penghalaan model pintar
+**Perkara yang Akan Dibina**: Sistem penghalaan model pintar
 
 ---
 
-### 📕 Sesi 06: Saluran Berbilang Langkah
+### 📕 Sesi 06: Saluran Paip Berbilang Langkah
 **Fail**: `session06_models_pipeline.ipynb`  
 **Tempoh**: 30-45 minit  
 **Prasyarat**: Sesi 01, Penghala Sesi 06  
-**Kesukaran**: ⭐⭐⭐ Lanjutan
+**Tahap Kesukaran**: ⭐⭐⭐ Lanjutan
 
-**Apa yang Akan Anda Pelajari**:
-- Bina saluran AI berbilang langkah (rancang → laksanakan → perbaiki)
-- Integrasi penghala untuk pemilihan model pintar
-- Laksanakan pengendalian ralat saluran dan pemulihan
-- Pantau prestasi dan peringkat saluran
-- Reka bentuk seni bina model-sebagai-alat yang boleh diskalakan
+**Perkara yang Akan Dipelajari**:
+- Bina saluran paip AI berbilang langkah (rancang → laksanakan → perhalus)
+- Sepadukan penghala untuk pemilihan model pintar
+- Laksanakan pengendalian dan pemulihan ralat saluran paip
+- Pantau prestasi dan peringkat saluran paip
+- Reka seni bina model-sebagai-alat yang boleh diskalakan
 
-**Konsep Utama**: Seni bina saluran, pemprosesan berbilang peringkat, pemulihan ralat, corak penskalaan
+**Konsep Utama**: Seni bina saluran paip, pemprosesan berbilang peringkat, pemulihan ralat, corak kebolehskalaan
 
-**Anda Akan Bina**: Saluran pintar berbilang langkah dengan penghalaan
+**Perkara yang Akan Dibina**: Saluran paip pintar berbilang langkah dengan penghalaan
 
 ---
 
-## 🚀 Memulakan
+## 🚀 Bermula
 
 ### Prasyarat
 
 **Keperluan Sistem**:
-- **OS**: Windows 10/11, macOS 11+, atau Linux (Ubuntu 20.04+)
-- **RAM**: Minimum 8GB, disyorkan 16GB+
+- **Sistem operasi**: Windows 10/11, macOS 11+, atau Linux (Ubuntu 20.04+)
+- **RAM**: minimum 8GB, disyorkan 16GB+
 - **Storan**: Ruang kosong 10GB+ untuk model
-- **Perkakasan**: CPU dengan AVX2; GPU (CUDA, Qualcomm NPU) adalah pilihan
+- **Perkakasan**: CPU dengan AVX2; GPU (CUDA, Qualcomm NPU) pilihan
 
 **Keperluan Perisian**:
-- **Python 3.8+** dengan pip
+- **Python 3.11+** dengan pip
 - **Jupyter Notebook** atau **VS Code** dengan sambungan Jupyter
-- **Microsoft Foundry Local** dipasang dan dikonfigurasi
+- **Microsoft Foundry Local** dipasang dan dikonfigurasikan
 - **Git** (untuk mengklon repositori)
 
 ### Langkah Pemasangan
@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Lancarkan Jupyter
@@ -405,28 +405,41 @@ code notebooks/
 Jalankan ini dalam sel Python untuk mengesahkan persediaan:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Output Dijangka**: Sambutan ucapan dari model tempatan.
+**Output Dijangka**: Respons sapaan daripada model setempat.
 
 ---
 
@@ -435,47 +448,47 @@ print(response.choices[0].message.content)
 ### Untuk Pengajar
 
 **Sebelum Bengkel**:
-- ✅ Hantar arahan pemasangan 1 minggu lebih awal
-- ✅ Uji semua notebook pada perkakasan sasaran
-- ✅ Sediakan panduan penyelesaian masalah untuk isu biasa
+- ✅ Hantar arahan pemasangan seminggu lebih awal
+- ✅ Uji semua buku nota pada perkakasan sasaran
+- ✅ Sediakan panduan penyelesaian masalah untuk isu lazim
 - ✅ Sediakan model sandaran (phi-3.5-mini jika phi-4-mini gagal)
-- ✅ Sediakan saluran sembang bersama untuk soalan
+- ✅ Sediakan saluran sembang bersama untuk pertanyaan
 
 **Semasa Bengkel**:
 - ✅ Mulakan dengan pemeriksaan persekitaran pantas (5 minit)
-- ✅ Kongsi sumber penyelesaian masalah dengan segera
-- ✅ Galakkan eksperimen dan pengubahsuaian
-- ✅ Gunakan rehat secara strategik (selepas setiap 2 sesi)
-- ✅ Sediakan TA untuk bantuan satu-satu
+- ✅ Kongsikan sumber penyelesaian masalah dengan segera
+- ✅ Galakkan percubaan dan pengubahsuaian
+- ✅ Gunakan waktu rehat secara strategik (selepas setiap 2 sesi)
+- ✅ Sediakan pembantu pengajar untuk bantuan individu
 
 **Selepas Bengkel**:
-- ✅ Kongsi notebook kerja lengkap dan penyelesaian
-- ✅ Sediakan pautan ke sumber tambahan
-- ✅ Buat tinjauan maklum balas untuk penambahbaikan
-- ✅ Tawarkan waktu pejabat untuk soalan susulan
+- ✅ Kongsikan buku nota dan penyelesaian lengkap yang berfungsi
+- ✅ Berikan pautan kepada sumber tambahan
+- ✅ Sediakan tinjauan maklum balas untuk penambahbaikan
+- ✅ Tawarkan waktu konsultasi untuk pertanyaan susulan
 
 ### Untuk Peserta
 
 **Maksimumkan Pembelajaran Anda**:
 - ✅ Lengkapkan persediaan sebelum bengkel bermula
-- ✅ Jalankan setiap sel kod sendiri (jangan hanya membaca)
-- ✅ Bereksperimen dengan parameter dan arahan
-- ✅ Catatkan pandangan dan perkara penting
-- ✅ Tanyakan soalan apabila tersekat (kemungkinan orang lain juga ada soalan yang sama)
+- ✅ Jalankan setiap sel kod sendiri (jangan sekadar membaca)
+- ✅ Cuba parameter dan gesaan
+- ✅ Catat pandangan dan perkara penting
+- ✅ Ajukan soalan apabila tersekat (orang lain mungkin mempunyai soalan yang sama)
 
-**Kesilapan Biasa yang Perlu Dielakkan**:
-- ❌ Melangkau urutan pelaksanaan sel (jalankan secara berurutan)
+**Perangkap Lazim yang Perlu Dielakkan**:
+- ❌ Melangkau turutan pelaksanaan sel (jalankan mengikut turutan)
 - ❌ Tidak membaca mesej ralat dengan teliti
 - ❌ Terburu-buru tanpa memahami
-- ❌ Mengabaikan penjelasan dalam markdown
-- ❌ Tidak menyimpan notebook yang telah diubah suai
+- ❌ Mengabaikan penjelasan markdown
+- ❌ Tidak menyimpan buku nota yang telah diubah suai
 
-**Petua Penyelesaian Masalah**:
-1. **Perkhidmatan Tidak Berjalan**: Periksa `foundry service status`
-2. **Ralat Import**: Sahkan persekitaran maya diaktifkan
-3. **Model Tidak Ditemui**: Jalankan `foundry model ls` untuk menyenaraikan model yang dimuatkan
+**Petua Penyahpepijatan**:
+1. **Perkhidmatan Tidak Berjalan**: Periksa `foundry server status`
+2. **Ralat Import**: Pastikan persekitaran maya diaktifkan
+3. **Model Tidak Ditemui**: Jalankan `foundry model list` untuk menyenaraikan model yang dimuatkan
 4. **Prestasi Perlahan**: Periksa penggunaan RAM, tutup aplikasi lain
-5. **Hasil Tidak Dijangka**: Mulakan semula kernel dan jalankan semua sel dari atas
+5. **Hasil Tidak Dijangka**: Mulakan semula kernel dan jalankan semua sel dari awal
 
 ---
 
@@ -484,23 +497,23 @@ print(response.choices[0].message.content)
 ### Bahan Bengkel
 
 - **[Panduan Utama Bengkel](../Readme.md)** - Gambaran keseluruhan, objektif pembelajaran, hasil kerjaya
-- **[Contoh Python](../../../../Workshop/samples)** - Skrip Python yang sepadan untuk setiap sesi
+- **[Contoh Python](../../../../Workshop/samples)** - Skrip Python yang sepadan bagi setiap sesi
 - **[Panduan Sesi](../../../../Workshop)** - Panduan markdown terperinci (Session01-06)
-- **[Skrip](../../../../Workshop/scripts)** - Utiliti pengesahan dan ujian
-- **[Penyelesaian Masalah](./TROUBLESHOOTING.md)** - Isu biasa dan penyelesaian
-- **[Panduan Permulaan Cepat](./quickstart.md)** - Panduan memulakan dengan cepat
+- **[Skrip](../../../../Workshop/scripts)** - Utiliti pengesahan dan pengujian
+- **[Penyelesaian Masalah](./TROUBLESHOOTING.md)** - Isu lazim dan penyelesaian
+- **[Mula Pantas](./quickstart.md)** - Panduan pantas untuk bermula
 
 ### Dokumentasi
 
-- **[Dokumentasi Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Dokumentasi rasmi Microsoft
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Rujukan SDK OpenAI
-- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentasi model embedding
-- **[Kerangka RAGAS](https://docs.ragas.io/)** - Metrik penilaian RAG
+- **[Dokumen Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Dokumentasi rasmi Microsoft
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Rujukan OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentasi model pembenaman
+- **[Rangka Kerja RAGAS](https://docs.ragas.io/)** - Metrik penilaian RAG
 
 ### Komuniti
 
-- **[Perbincangan GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Tanyakan soalan, kongsi projek
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Sokongan komuniti masa nyata
+- **[Perbincangan GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Ajukan soalan, kongsikan projek
+- **[Discord Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Sokongan komuniti masa nyata
 - **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Soal Jawab teknikal
 
 ---
@@ -509,11 +522,11 @@ print(response.choices[0].message.content)
 
 ### Laluan Pemula (Mulakan Di Sini)
 
-1. **Sesi 01** - Chat Bootstrap
-2. **Sesi 02** - RAG Pipeline
-3. **Sesi 03** - Benchmark Models
+1. **Sesi 01** - Permulaan Sembang
+2. **Sesi 02** - Saluran Paip RAG
+3. **Sesi 03** - Tanda Aras Model
 
-**Masa**: ~2 jam | **Fokus**: Corak asas
+**Tempoh**: ~2 jam | **Fokus**: Corak asas
 
 ---
 
@@ -523,18 +536,18 @@ print(response.choices[0].message.content)
 2. **Sesi 02** - Penilaian RAG
 3. **Sesi 04** - Perbandingan Model
 
-**Masa**: ~4 jam | **Fokus**: Kualiti dan pengoptimuman
+**Tempoh**: ~4 jam | **Fokus**: Kualiti dan pengoptimuman
 
 ---
 
 ### Laluan Lanjutan (Bengkel Penuh)
 
 1. Lengkapkan Laluan Pertengahan
-2. **Sesi 05** - Orkestrator Multi-Ejen
+2. **Sesi 05** - Orkestrator Berbilang Ejen
 3. **Sesi 06** - Penghala Model
-4. **Sesi 06** - Saluran Berbilang Langkah
+4. **Sesi 06** - Saluran Paip Berbilang Langkah
 
-**Masa**: ~6 jam | **Fokus**: Corak pengeluaran
+**Tempoh**: ~6 jam | **Fokus**: Corak pengeluaran
 
 ---
 
@@ -545,51 +558,53 @@ print(response.choices[0].message.content)
    - **Membina aplikasi RAG?** → Penilaian Sesi 02
    - **Mengoptimumkan prestasi?** → Perbandingan Sesi 04
    - **Aliran kerja kompleks?** → Orkestrator Sesi 05
-   - **Seni bina yang boleh diskalakan?** → Penghala + Saluran Sesi 06
+   - **Seni bina boleh skala?** → Penghala + Saluran Paip Sesi 06
 
-**Masa**: ~3 jam | **Fokus**: Kemahiran khusus projek
+**Tempoh**: ~3 jam | **Fokus**: Kemahiran khusus projek
 
 ---
 
 ## 📊 Metrik Kejayaan
 
-Jejak kemajuan anda dengan pencapaian ini:
+Jejaki kemajuan anda dengan pencapaian ini:
 
 - [ ] **Persediaan Selesai** - Foundry Local berjalan, semua kebergantungan dipasang
-- [ ] **Chat Pertama** - Sesi 01 selesai, chat streaming berfungsi
-- [ ] **RAG Dibina** - Sesi 02 selesai, sistem QA dokumen berfungsi
-- [ ] **Model Dinilai** - Sesi 03 selesai, data prestasi dikumpulkan
-- [ ] **Analisis Trade-off** - Sesi 04 selesai, kriteria pemilihan model didokumentasikan
-- [ ] **Ejen Diorkestrasi** - Sesi 05 selesai, sistem multi-ejen berfungsi
+- [ ] **Sembang Pertama** - Sesi 01 selesai, sembang penstriman berfungsi
+- [ ] **RAG Dibina** - Sesi 02 selesai, sistem soal jawab dokumen berfungsi
+- [ ] **Model Ditanda Aras** - Sesi 03 selesai, data prestasi dikumpulkan
+- [ ] **Pertukaran Dianalisis** - Sesi 04 selesai, kriteria pemilihan model didokumenkan
+- [ ] **Ejen Diorkestrasikan** - Sesi 05 selesai, sistem berbilang ejen berfungsi
 - [ ] **Penghalaan Dilaksanakan** - Sesi 06 selesai, pemilihan model pintar berfungsi
-- [ ] **Projek Tersuai** - Terapkan corak bengkel kepada kes penggunaan anda sendiri
+- [ ] **Projek Tersuai** - Gunakan corak bengkel dalam kes penggunaan anda sendiri
 
 ---
 
 ## 🤝 Menyumbang
 
-Menemui isu atau ada cadangan? Kami mengalu-alukan sumbangan anda!
+Menemui isu atau mempunyai cadangan? Kami mengalu-alukan sumbangan!
 
-- **Laporkan Isu**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Laporkan Isu**: [Isu GitHub](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **Cadangkan Penambahbaikan**: [Perbincangan GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Hantar PR**: Ikuti [Garis Panduan Penyumbangan](../../AGENTS.md)
+- **Hantar PR**: Ikuti [Garis Panduan Sumbangan](../../AGENTS.md)
 
 ---
 
 ## 📄 Lesen
 
-Bengkel ini adalah sebahagian daripada repositori [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) dan dilesenkan di bawah [Lesen MIT](../../../../LICENSE).
+Bengkel ini merupakan sebahagian daripada repositori [EdgeAI untuk Pemula](https://github.com/microsoft/edgeai-for-beginners) dan dilesenkan di bawah [Lesen MIT](../../../../LICENSE).
 
 ---
 
 **Bersedia untuk membina aplikasi Edge AI yang sedia untuk pengeluaran?**  
-**Mulakan dengan [Sesi 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Mulakan dengan [Sesi 01: Permulaan Sembang](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Dikemas kini pada: 8 Oktober 2025 | Versi Bengkel: 2.0*
+*Kemas Kini Terakhir: 8 Oktober 2025 | Versi Bengkel: 2.0*
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

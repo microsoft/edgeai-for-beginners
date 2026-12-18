@@ -1,40 +1,40 @@
 # Skrip Bengkel
 
-Direktori ini mengandungi skrip automasi dan sokongan yang digunakan untuk mengekalkan kualiti dan konsistensi bahan Bengkel.
+Direktori ini mengandungi skrip automasi dan sokongan yang digunakan untuk mengekalkan kualiti dan konsistensi merentas bahan Bengkel.
 
 ## Kandungan
 
 | Fail | Tujuan |
 |------|---------|
-| `lint_markdown_cli.py` | Memeriksa blok kod markdown untuk corak arahan Foundry Local CLI yang telah usang. |
-| `export_benchmark_markdown.py` | Menjalankan penanda aras kependaman pelbagai model dan menghasilkan laporan dalam format Markdown + JSON. |
+| `lint_markdown_cli.py` | Memeriksa blok kod Markdown untuk menghalang corak arahan CLI Foundry Local yang telah lapuk. |
+| `export_benchmark_markdown.py` | Menjalankan penanda aras kependaman berbilang model dan menghasilkan laporan Markdown + JSON. |
 
-## 1. Pemeriksa Corak Markdown CLI
+## 1. Linter Corak CLI Markdown
 
-`lint_markdown_cli.py` mengimbas semua fail `.md` bukan terjemahan untuk corak Foundry Local CLI yang tidak dibenarkan **di dalam blok kod berpagar** (``` ... ```). Prosa maklumat masih boleh menyebut arahan yang telah usang untuk konteks sejarah.
+`lint_markdown_cli.py` mengimbas semua fail bukan terjemahan `.md` untuk mencari corak CLI Foundry Local yang tidak dibenarkan **di dalam blok kod berpagar** (``` ... ```). Teks penerangan masih boleh menyebut arahan yang telah lapuk untuk konteks sejarah.
 
-### Corak Usang (Disekat Dalam Blok Kod)
+### Corak Lapuk (Disekat Dalam Blok Kod)
 
-Pemeriksa ini menyekat corak CLI yang telah usang. Gunakan alternatif yang lebih moden.
+Linter menyekat corak CLI yang telah lapuk. Sebaliknya, gunakan alternatif moden.
 
-### Penggantian Diperlukan
-| Usang | Gunakan Sebaliknya |
-|-------|--------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
+### Penggantian yang Diperlukan
+| Lapuk | Gunakan Sebagai Ganti |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
 | `foundry model stats` | Skrip penanda aras + alat sistem (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Kod Keluar
 | Kod | Maksud |
-|-----|--------|
+|------|---------|
 | 0 | Tiada pelanggaran dikesan |
-| 1 | Satu atau lebih corak usang ditemui |
+| 1 | Satu atau lebih corak lapuk ditemui |
 
-### Menjalankan Secara Tempatan
-Dari akar repositori (disarankan):
+### Menjalankan Secara Setempat
+Dari akar repositori (disyorkan):
 
 Windows (PowerShell):
 ```powershell
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Cangkuk Pra-Komitan (Pilihan)
+### Cangkuk Prakomit (Pilihan)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Ini menyekat komitmen yang memperkenalkan corak usang.
+Ini menyekat komit yang memperkenalkan corak lapuk.
 
-### Integrasi CI
-Aliran kerja GitHub Action (`.github/workflows/markdown-cli-lint.yml`) menjalankan pemeriksa pada setiap push dan permintaan tarik ke cabang `main` dan `Reactor`. Tugas yang gagal mesti diperbaiki sebelum digabungkan.
+### Penyepaduan CI
+Aliran kerja GitHub Actions (`.github/workflows/markdown-cli-lint.yml`) menjalankan linter pada setiap tolakan dan permintaan tarik ke `main` dan `Reactor` cabang. Kerja yang gagal mesti dibaiki sebelum penggabungan.
 
-### Menambah Corak Usang Baru
+### Menambah Corak Lapuk Baharu
 1. Buka `lint_markdown_cli.py`.
-2. Tambahkan tuple `(regex, suggestion)` ke senarai `DEPRECATED`. Gunakan string mentah dan sertakan sempadan perkataan `\b` jika sesuai.
-3. Jalankan pemeriksa secara tempatan untuk mengesahkan pengesanan.
-4. Komit dan push; CI akan menguatkuasakan peraturan baru.
+2. Tambah satu tupel `(regex, suggestion)` pada `DEPRECATED` senarai. Gunakan rentetan mentah dan sertakan `\b` sempadan perkataan jika sesuai.
+3. Jalankan linter secara setempat untuk mengesahkan pengesanan.
+4. Komit dan tolak; CI akan menguatkuasakan peraturan baharu itu.
 
 Contoh penambahan:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Membenarkan Sebutan Penjelasan
-Oleh kerana hanya blok kod berpagar yang dikuatkuasakan, anda boleh menerangkan arahan yang telah usang dalam teks naratif dengan selamat. Jika anda *perlu* menunjukkannya di dalam blok berpagar untuk perbandingan, tambahkan blok berpagar **tanpa** tanda backtick tiga (contohnya, indentasi atau petikan) atau tulis semula dalam bentuk pseudo.
+### Membenarkan Sebutan Penerangan
+Oleh sebab hanya blok kod berpagar yang dikuatkuasakan, anda boleh menerangkan arahan yang telah lapuk dengan selamat dalam teks naratif. Jika anda *mesti* memaparkannya di dalam blok berpagar untuk perbandingan, tambahkan blok berpagar **tanpa** tiga tanda aksen grave (contohnya, dengan menginden atau memetik) atau tulis semula dalam bentuk pseudo.
 
 ### Melangkau Fail Tertentu (Lanjutan)
-Jika diperlukan, bungkus contoh warisan dalam fail berasingan di luar repositori atau tukar nama dengan sambungan yang berbeza semasa draf. Langkauan yang disengajakan untuk salinan terjemahan adalah automatik (laluan yang mengandungi `translations`).
+Jika perlu, letakkan contoh legasi dalam fail berasingan di luar repositori atau tukar sambungannya semasa penyediaan. Fail salinan terjemahan yang sengaja dilangkau akan dikesan secara automatik (laluan yang mengandungi `translations`).
 
 ### Penyelesaian Masalah
 | Isu | Punca | Penyelesaian |
-|-----|-------|--------------|
-| Pemeriksa menandakan baris yang anda kemas kini | Regex terlalu luas | Persempit corak dengan sempadan perkataan tambahan (`\b`) atau penanda |
-| CI gagal tetapi lulus secara tempatan | Versi Python berbeza atau perubahan tidak dikomit | Jalankan semula secara tempatan, pastikan pokok kerja bersih, periksa versi Python aliran kerja (3.11) |
-| Perlu memintas sementara | Pembetulan kecemasan | Lakukan pembetulan segera selepas itu; pertimbangkan menggunakan cabang sementara dan PR susulan (elakkan menambah suis pintasan) |
+|-------|-------|-----------|
+| Linter menandakan baris yang anda kemas kini | Ungkapan nalar terlalu luas | Kecilkan corak dengan menambahkan sempadan perkataan (`\b`) atau sauh |
+| CI gagal tetapi ujian setempat lulus | Versi Python berbeza atau perubahan belum dikomit | Jalankan semula secara setempat, pastikan pepohon kerja bersih dan semak versi Python aliran kerja (3.11) |
+| Perlu memintas buat sementara waktu | Pembaikan segera | Gunakan pembaikan dengan serta-merta selepas itu; pertimbangkan untuk menggunakan cabang sementara dan PR susulan (elakkan daripada menambah suis pintasan) |
 
 ### Rasional
-Menjaga dokumentasi sejajar dengan permukaan CLI stabil *semasa* mengelakkan geseran bengkel, mengelakkan kekeliruan peserta, dan memusatkan pengukuran prestasi melalui skrip Python yang dikekalkan daripada subkomando CLI yang berubah-ubah.
+Mengekalkan dokumentasi agar selaras dengan *permukaan CLI stabil semasa* mengelakkan gangguan dalam bengkel dan kekeliruan pelajar, serta memusatkan pengukuran prestasi melalui skrip Python yang diselenggara, bukannya subperintah CLI yang berubah-ubah.
 
 ---
-Diselenggara sebagai sebahagian daripada alat kualiti bengkel. Untuk penambahbaikan (contohnya, cadangan pembetulan automatik atau penjanaan laporan HTML), buka isu atau serahkan PR.
+Diselenggara sebagai sebahagian daripada rangkaian alat kualiti bengkel. Untuk penambahbaikan (cth., cadangan pembaikan automatik atau penjanaan laporan HTML), buka isu atau hantar PR.
 
-## 2. Skrip Pengesahan Contoh
+## 2. Skrip Pengesahan Sampel
 
-`validate_samples.py` mengesahkan semua fail contoh Python untuk kesahihan sintaks, import, dan pematuhan amalan terbaik.
+`validate_samples.py` mengesahkan sintaks, import dan pematuhan amalan terbaik bagi semua fail sampel Python.
 
 ### Penggunaan
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Apa yang diperiksa
-- ✅ Kesahihan sintaks Python
-- ✅ Import yang diperlukan ada
+### Perkara yang diperiksa
+- ✅ Kesahan sintaks Python
+- ✅ Import yang diperlukan tersedia
 - ✅ Pelaksanaan pengendalian ralat (mod verbose)
 - ✅ Penggunaan petunjuk jenis (mod verbose)
 - ✅ Docstring fungsi (mod verbose)
 - ✅ Pautan rujukan SDK (mod verbose)
 
-### Pembolehubah Persekitaran
+### Pemboleh Ubah Persekitaran
 - `SKIP_IMPORT_CHECK=1` - Langkau pengesahan import
 - `SKIP_SYNTAX_CHECK=1` - Langkau pengesahan sintaks
 
 ### Kod Keluar
-- `0` - Semua contoh lulus pengesahan
-- `1` - Satu atau lebih contoh gagal
+- `0` - Semua sampel lulus pengesahan
+- `1` - Satu atau lebih sampel gagal
 
-## 3. Pelari Ujian Contoh
+## 3. Pelaksana Ujian Sampel
 
-`test_samples.py` menjalankan ujian pantas pada semua contoh untuk mengesahkan ia dapat dijalankan tanpa ralat.
+`test_samples.py` menjalankan ujian asap pada semua sampel untuk mengesahkan bahawa sampel tersebut boleh dilaksanakan tanpa ralat.
 
 ### Penggunaan
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Prasyarat
-- Perkhidmatan Foundry Local berjalan: `foundry service start`
-- Model dimuatkan: `foundry model run phi-4-mini`
-- Kebergantungan dipasang: `pip install -r requirements.txt`
+- Perkhidmatan Foundry Local sedang berjalan: `foundry server start`
+- Model telah dimuatkan: `foundry run phi-4-mini`
+- Kebergantungan telah dipasang: `pip install -r requirements.txt`
 
-### Apa yang diuji
-- ✅ Contoh dapat dijalankan tanpa ralat masa jalan
-- ✅ Output yang diperlukan dihasilkan
-- ✅ Pengendalian ralat yang betul semasa kegagalan
+### Perkara yang diuji
+- ✅ Sampel boleh dilaksanakan tanpa ralat masa jalan
+- ✅ Output yang diperlukan dijana
+- ✅ Pengendalian ralat yang betul apabila berlaku kegagalan
 - ✅ Prestasi (masa pelaksanaan)
 
-### Pembolehubah Persekitaran
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model yang digunakan untuk ujian
-- `TEST_TIMEOUT=30` - Had masa setiap contoh dalam saat
+### Pemboleh Ubah Persekitaran
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model yang akan digunakan untuk ujian
+- `TEST_TIMEOUT=30` - Had masa bagi setiap sampel dalam saat
 
-### Kegagalan Dijangka
-Beberapa ujian mungkin gagal jika kebergantungan pilihan tidak dipasang (contohnya, `ragas`, `sentence-transformers`). Pasang dengan:
+### Kegagalan yang Dijangka
+Sesetengah ujian mungkin gagal jika kebergantungan pilihan tidak dipasang (cth., `ragas`, `sentence-transformers`). Pasang dengan:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Kod Keluar
 - `0` - Semua ujian lulus
 - `1` - Satu atau lebih ujian gagal
 
-## 4. Penjana Eksport Markdown Penanda Aras
+## 4. Pengeksport Markdown Penanda Aras
 
 Skrip: `export_benchmark_markdown.py`
 
-Menjana jadual prestasi yang boleh diulang untuk satu set model.
+Menjana jadual prestasi yang boleh dihasilkan semula untuk sekumpulan model.
 
 ### Penggunaan
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Output
 | Fail | Penerangan |
-|------|------------|
-| `benchmark_report.md` | Jadual Markdown (avg, p95, tokens/sec, token pertama pilihan) |
-| `benchmark_report.json` | Array metrik mentah untuk perbezaan & sejarah |
+|------|-------------|
+| `benchmark_report.md` | Jadual Markdown (purata, p95, token/saat, token pertama pilihan) |
+| `benchmark_report.json` | Tatasusunan metrik mentah untuk perbandingan perbezaan & sejarah |
 
 ### Pilihan
 | Bendera | Penerangan | Lalai |
-|---------|------------|-------|
+|------|-------------|---------|
 | `--models` | Alias model yang dipisahkan dengan koma | (diperlukan) |
-| `--prompt` | Prompt yang digunakan setiap pusingan | (diperlukan) |
-| `--rounds` | Pusingan setiap model | 3 |
+| `--prompt` | Gesaan yang digunakan setiap pusingan | (diperlukan) |
+| `--rounds` | Pusingan bagi setiap model | 3 |
 | `--output` | Fail output Markdown | `benchmark_report.md` |
 | `--json` | Fail output JSON | `benchmark_report.json` |
-| `--fail-on-empty` | Keluar bukan sifar jika semua penanda aras gagal | mati |
+| `--fail-on-empty` | Keluar dengan kod bukan sifar jika semua penanda aras gagal | tidak aktif |
 
-Pembolehubah persekitaran `BENCH_STREAM=1` menambah pengukuran kependaman token pertama.
+Pemboleh ubah persekitaran `BENCH_STREAM=1` menambah pengukuran kependaman token pertama.
 
 ### Nota
-- Menggunakan semula `workshop_utils` untuk bootstrap model & caching yang konsisten.
-- Jika dijalankan dari direktori kerja yang berbeza, skrip cuba laluan sandaran untuk mencari `workshop_utils`.
+- Menggunakan semula `workshop_utils` untuk penyediaan model dan caching yang konsisten.
+- Jika dijalankan dari direktori kerja yang berbeza, skrip akan mencuba laluan alternatif untuk mencari `workshop_utils`.
 - Untuk perbandingan GPU: jalankan sekali, aktifkan pecutan melalui konfigurasi CLI, jalankan semula dan bandingkan JSON.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

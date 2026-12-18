@@ -1,95 +1,95 @@
 # Mga Notebook ng Workshop
 
-> **Interactive Jupyter Notebooks para sa Praktikal na Pag-aaral ng Edge AI**
+> **Mga Interaktibong Jupyter Notebook para sa Praktikal na Pag-aaral ng Edge AI**
 >
-> Progresibo, self-paced na mga tutorial na nagsisimula sa mga pangunahing chat completions hanggang sa mga advanced na multi-agent systems gamit ang Microsoft Foundry Local at Small Language Models.
+> Mga sunod-sunod at sariling-bilis na tutorial mula sa mga pangunahing pagkumpleto ng chat hanggang sa mga advanced na multi-agent system gamit ang Microsoft Foundry Local at Small Language Models.
 
 ---
 
 ## 📖 Panimula
 
-Maligayang pagdating sa koleksyon ng **EdgeAI for Beginners Workshop Notebooks**. Ang mga interactive na Jupyter notebook na ito ay nagbibigay ng praktikal na karanasan sa pag-aaral kung saan ikaw ay magsusulat, magpapatakbo, at mag-eeksperimento sa Edge AI code nang real-time.
+Maligayang pagdating sa koleksiyon ng **Mga Notebook ng Workshop ng EdgeAI for Beginners** . Nagbibigay ang mga interaktibong Jupyter notebook na ito ng praktikal na karanasan sa pag-aaral kung saan magsusulat, magpapatakbo, at mag-eeksperimento ka ng Edge AI code nang real-time.
 
-### Bakit Jupyter Notebooks?
+### Bakit Jupyter Notebook?
 
-Hindi tulad ng mga tradisyunal na tutorial, ang mga notebook na ito ay nag-aalok ng:
+Di tulad ng mga tradisyonal na tutorial, iniaalok ng mga notebook na ito ang:
 
-- **Interactive na Pag-aaral**: Patakbuhin ang mga code cell at makita agad ang resulta  
-- **Eksperimentasyon**: Baguhin ang mga parameter at obserbahan ang mga pagbabago nang real-time  
-- **Dokumentasyon**: May mga paliwanag at markdown cells na gumagabay sa iyo sa mga konsepto  
-- **Reproducibility**: Kumpletong mga gumaganang halimbawa na maaari mong balikan at gamitin muli  
-- **Visualization**: Tingnan ang mga performance metrics, embeddings, at resulta nang direkta sa notebook  
+- **Interaktibong Pag-aaral**: Magpatakbo ng mga code cell at makita agad ang mga resulta
+- **Pag-eeksperimento**: Baguhin ang mga parameter at obserbahan ang mga pagbabago nang real-time
+- **Dokumentasyon**: Gagabayan ka ng mga paliwanag at Markdown cell na nakapaloob sa teksto sa mga konsepto
+- **Pagiging Reproducible**: Mga kumpletong gumaganang halimbawa na maaari mong sanggunian at gamitin muli
+- **Visualization**: Tingnan ang mga sukatan ng performance, embedding, at resulta sa mismong notebook
 
-### Ano ang Espesyal sa mga Notebook na Ito?
+### Ano ang Natatangi sa mga Notebook na Ito?
 
-Ang bawat notebook ay dinisenyo batay sa **mga best practices na handa para sa produksyon**:
+Dinisenyo ang bawat notebook alinsunod sa **mga pinakamahuhusay na kasanayang handa para sa produksyon**:
 
-✅ **Komprehensibong Error Handling** - Maayos na paghawak sa mga error at nagbibigay ng malinaw na mensahe ng error  
-✅ **Type Hints at Dokumentasyon** - Malinaw na mga pirma ng function at docstrings  
-✅ **Performance Monitoring** - Pagsubaybay sa paggamit ng token at pagsukat ng latency  
-✅ **Modular na Disenyo** - Mga reusable na pattern na maaari mong iakma sa iyong mga proyekto  
-✅ **Progresibong Komplikasyon** - Sistematikong bumubuo mula sa mga naunang sesyon  
+✅ **Komprehensibong Paghawak sa Error** - Maayos na pagharap sa mga problema at nagbibigay-kaalamang mensahe ng error  
+✅ **Mga Type Hint at Dokumentasyon** - Malinaw na lagda ng function at docstring  
+✅ **Pagsubaybay sa Performance** - Pagsubaybay sa paggamit ng token at pagsukat ng latency  
+✅ **Modular na Disenyo** - Mga pattern na magagamit muli at maiiaangkop sa iyong mga proyekto  
+✅ **Unti-unting Pagiging Masalimuot** - Sistematikong nagpapatuloy mula sa mga naunang sesyon
 
 ---
 
 ## 🎯 Mga Layunin sa Pag-aaral
 
-### Mga Pangunahing Kasanayan na Iyong Mabubuo
+### Mga Pangunahing Kasanayang Matututuhan Mo
 
-Sa pamamagitan ng pagdaan sa mga notebook na ito, matututuhan mo ang:
+Sa pagdaan sa mga notebook na ito, magiging bihasa ka sa:
 
-1. **Pamamahala ng Local AI Service**
-   - I-configure at pamahalaan ang mga serbisyo ng Microsoft Foundry Local  
-   - Pumili at mag-load ng angkop na mga modelo para sa iyong hardware  
-   - Subaybayan ang paggamit ng mga resources at i-optimize ang performance  
-   - Pangasiwaan ang service discovery at health checking  
+1. **Pamamahala ng Lokal na AI Service**
+   - I-configure at pamahalaan ang mga serbisyo ng Microsoft Foundry Local
+   - Pumili at mag-load ng mga angkop na modelo para sa iyong hardware
+   - Subaybayan ang paggamit ng mga resource at i-optimize ang performance
+   - Pangasiwaan ang pagtukoy sa serbisyo at pagsusuri sa kalusugan nito
 
 2. **Pagbuo ng AI Application**
-   - Magpatupad ng OpenAI-compatible na chat completions nang lokal  
-   - Gumawa ng mga streaming interface para sa mas magandang karanasan ng user  
-   - Magdisenyo ng epektibong mga prompt para sa Small Language Models  
-   - Isama ang mga lokal na modelo sa mga aplikasyon  
+   - Ipatupad nang lokal ang mga pagkumpleto ng chat na tugma sa OpenAI
+   - Bumuo ng mga streaming interface para sa mas mahusay na karanasan ng user
+   - Magdisenyo ng mabisang prompt para sa Small Language Models
+   - Isama ang mga lokal na modelo sa mga application
 
 3. **Retrieval Augmented Generation (RAG)**
-   - Gumawa ng semantic search gamit ang vector embeddings  
-   - I-ground ang mga sagot ng LLM sa mga dokumentong may kaugnayan sa domain  
-   - Suriin ang kalidad ng RAG gamit ang mga RAGAS metrics  
-   - Mag-scale mula prototype hanggang produksyon  
+   - Gumawa ng semantikong paghahanap gamit ang mga vector embedding
+   - Ibatay ang mga tugon ng LLM sa mga dokumentong partikular sa larangan
+   - Suriin ang kalidad ng RAG gamit ang mga sukatan ng RAGAS
+   - Palawakin mula prototype hanggang produksyon
 
 4. **Pag-optimize ng Performance**
-   - Sistematikong i-benchmark ang maraming modelo  
-   - Sukatin ang latency, throughput, at first-token time  
-   - Ihambing ang Small Language Models sa Large Language Models  
-   - Pumili ng pinakamainam na mga modelo batay sa trade-offs ng performance/quality  
+   - Sistematikong i-benchmark ang maraming modelo
+   - Sukatin ang latency, throughput, at oras bago ang unang token
+   - Ihambing ang Small Language Models at Large Language Models
+   - Pumili ng pinakamainam na modelo batay sa performance/at mga kompromiso sa kalidad
 
-5. **Multi-Agent Orchestration**
-   - Magdisenyo ng mga espesyal na agent para sa iba't ibang gawain  
-   - Magpatupad ng agent memory at context management  
-   - I-coordinate ang maraming agent sa mga kumplikadong workflow  
-   - Gumawa ng mga coordinator pattern para sa kolaborasyon ng mga agent  
+5. **Orkestra ng Multi-Agent**
+   - Magdisenyo ng mga espesyalisadong agent para sa iba't ibang gawain
+   - Magpatupad ng memorya ng agent at pamamahala ng konteksto
+   - Magtugma ng maraming agent sa mga masalimuot na workflow
+   - Bumuo ng mga pattern ng coordinator para sa pagtutulungan ng mga agent
 
-6. **Intelligent Model Routing**
-   - Magpatupad ng intent detection at pattern matching  
-   - I-route ang mga query sa angkop na mga modelo nang awtomatiko  
-   - Gumawa ng mga multi-step pipeline (plan → execute → refine)  
-   - Magdisenyo ng scalable na model-as-tools architectures  
+6. **Matalinong Pagruruta ng Modelo**
+   - Magpatupad ng pagtukoy sa layunin at pagtutugma ng pattern
+   - Awtomatikong iruta ang mga query sa mga angkop na modelo
+   - Bumuo ng mga pipeline na may maraming hakbang (magplano → magsagawa → magpahusay)
+   - Magdisenyo ng mga arkitekturang scalable na gumagamit ng modelo bilang mga tool
 
 ---
 
-## 🎓 Mga Layunin sa Pag-aaral
+## 🎓 Mga Kinalabasan ng Pag-aaral
 
-### Ano ang Iyong Mabubuo
+### Ano ang Bubuuin Mo
 
-| Notebook | Output | Mga Kasanayang Naipakita | Antas ng Hirap |
-|----------|--------|--------------------------|----------------|
-| **Session 01** | Chat app na may streaming | Setup ng serbisyo, basic completions, streaming UX | ⭐ Baguhan |
-| **Session 02 (RAG)** | RAG pipeline na may pagsusuri | Embeddings, semantic search, quality metrics | ⭐⭐ Intermediate |
-| **Session 02 (Eval)** | RAG quality evaluator | RAGAS metrics, systematic evaluation | ⭐⭐ Intermediate |
-| **Session 03** | Multi-model benchmark | Pagsukat ng performance, paghahambing ng modelo | ⭐⭐ Intermediate |
-| **Session 04** | SLM vs LLM comparator | Pagsusuri ng trade-offs, mga estratehiya sa pag-optimize | ⭐⭐⭐ Advanced |
-| **Session 05** | Multi-agent orchestrator | Disenyo ng agent, memorya, koordinasyon | ⭐⭐⭐ Advanced |
-| **Session 06 (Router)** | Intelligent routing system | Intent detection, pagpili ng modelo | ⭐⭐⭐ Advanced |
-| **Session 06 (Pipeline)** | Multi-step pipeline | Plan/execute/refine workflows | ⭐⭐⭐ Advanced |
+| Notebook | Output | Ipinakikitang mga Kasanayan | Antas ng Hirap |
+|----------|-------------|---------------------|------------|
+| **Sesyon 01** | Chat app na may streaming | Pagse-set up ng serbisyo, mga pangunahing completion, karanasan sa streaming | ⭐ Baguhan |
+| **Sesyon 02 (RAG)** | Pipeline ng RAG na may pagsusuri | Mga embedding, semantikong paghahanap, mga sukatan ng kalidad | ⭐⭐ Katamtaman |
+| **Sesyon 02 (Pagsusuri)** | Tagasuri ng kalidad ng RAG | Mga sukatan ng RAGAS, sistematikong pagsusuri | ⭐⭐ Katamtaman |
+| **Sesyon 03** | Benchmark ng maraming modelo | Pagsukat ng performance, paghahambing ng mga modelo | ⭐⭐ Katamtaman |
+| **Sesyon 04** | Panghambing ng SLM at LLM | Pagsusuri ng mga kompromiso, mga estratehiya sa pag-optimize | ⭐⭐⭐ Advanced |
+| **Sesyon 05** | Orkestra ng multi-agent | Disenyo ng agent, memorya, koordinasyon | ⭐⭐⭐ Advanced |
+| **Sesyon 06 (Router)** | Matalinong sistema ng pagruruta | Pagtukoy sa layunin, pagpili ng modelo | ⭐⭐⭐ Advanced |
+| **Sesyon 06 (Pipeline)** | Pipeline na may maraming hakbang | Magplano/magsagawa/magpahusay ng mga workflow | ⭐⭐⭐ Advanced |
 
 ### Pag-unlad ng Kakayahan
 
@@ -106,240 +106,240 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ## 📅 Iskedyul ng Workshop
 
-### 🚀 Half-Day Workshop (3.5 oras)
+### 🚀 Kalahating Araw na Workshop (3.5 oras)
 
-**Perpekto para sa: Team training sessions, hackathons, conference workshops**
+**Angkop para sa: Mga sesyon ng pagsasanay ng team, hackathon, workshop sa kumperensiya**
 
 | Oras | Tagal | Sesyon | Mga Paksa | Mga Aktibidad |
-|------|-------|--------|-----------|--------------|
-| **0:00** | 30 min | Setup & Intro | Setup ng environment, pag-install ng Foundry Local | Mag-install ng dependencies, i-verify ang setup |
-| **0:30** | 30 min | Session 01 | Basic chat completions, streaming | Patakbuhin ang notebook, baguhin ang mga prompt |
-| **1:00** | 45 min | Session 02 | RAG pipeline, embeddings, pagsusuri | Gumawa ng RAG system, subukan ang mga query |
-| **1:45** | 15 min | Break | ☕ Kape at mga tanong | — |
-| **2:00** | 30 min | Session 03 | Multi-model benchmarking | Ihambing ang 3+ na modelo |
-| **2:30** | 30 min | Session 04 | SLM vs LLM trade-offs | Suriin ang performance/quality |
-| **3:00** | 30 min | Session 05-06 | Multi-agent systems & routing | Tuklasin ang mga advanced na pattern |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 minuto | Pagse-setup at Panimula | Pagse-setup ng kapaligiran, pag-install ng Foundry Local | I-install ang mga dependency, tiyaking maayos ang setup |
+| **0:30** | 30 minuto | Sesyon 01 | Mga pangunahing pagkumpleto ng chat, streaming | Patakbuhin ang notebook, baguhin ang mga prompt |
+| **1:00** | 45 minuto | Sesyon 02 | Pipeline ng RAG, mga embedding, pagsusuri | Bumuo ng RAG system, subukan ang mga query |
+| **1:45** | 15 minuto | Pahinga | ☕ Kape at mga tanong | — |
+| **2:00** | 30 minuto | Sesyon 03 | Pag-benchmark ng maraming modelo | Ihambing ang 3 o higit pang modelo |
+| **2:30** | 30 minuto | Sesyon 04 | Mga kompromiso ng SLM at LLM | Suriin ang performance/kalidad |
+| **3:00** | 30 minuto | Sesyon 05-06 | Mga multi-agent system at pagruruta | Tuklasin ang mga advanced na pattern |
 
-**Output**: Ang mga kalahok ay aalis na may 6 na gumaganang Edge AI applications at mga production-ready code patterns.
+**Output**: Uuwi ang mga kalahok na may 6 na gumaganang Edge AI application at mga pattern ng code na handa para sa produksyon.
 
 ---
 
-### 🎓 Full-Day Workshop (6 oras)
+### 🎓 Buong Araw na Workshop (6 na oras)
 
-**Perpekto para sa: Mas malalim na pagsasanay, bootcamps, mga kurso sa unibersidad**
+**Angkop para sa: Masinsinang pagsasanay, bootcamp, kurso sa unibersidad**
 
 | Oras | Tagal | Sesyon | Mga Paksa | Mga Aktibidad |
-|------|-------|--------|-----------|--------------|
-| **0:00** | 45 min | Setup & Theory | Setup ng environment, mga pundasyon ng Edge AI | Mag-install, mag-verify, talakayin ang mga use case |
-| **0:45** | 45 min | Session 01 | Malalim na talakayan sa chat completions | Magpatupad ng basic at streaming chat |
-| **1:30** | 30 min | Break | ☕ Kape at networking | — |
-| **2:00** | 60 min | Session 02 (Pareho) | RAG pipeline + RAGAS evaluation | Gumawa ng kumpletong RAG system |
-| **3:00** | 30 min | Hands-On Lab 1 | Custom RAG para sa iyong domain | I-apply sa sariling mga dokumento |
-| **3:30** | 30 min | Tanghalian | 🍽️ | — |
-| **4:00** | 45 min | Session 03 | Pamamaraan ng benchmarking | Sistematikong paghahambing ng modelo |
-| **4:45** | 45 min | Session 04 | Mga estratehiya sa pag-optimize | SLM vs LLM analysis |
-| **5:30** | 60 min | Session 05-06 | Advanced na orkestrasyon | Multi-agent systems, routing |
-| **6:30** | 30 min | Hands-On Lab 2 | Gumawa ng custom na agent system | Disenyo ng sariling orchestrator |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 minuto | Pagse-setup at Teorya | Pagse-setup ng kapaligiran, mga batayan ng Edge AI | Mag-install, magsuri, talakayin ang mga gamit |
+| **0:45** | 45 minuto | Sesyon 01 | Mas malalim na pagtalakay sa mga pagkumpleto ng chat | Magpatupad ng basic at streaming na chat |
+| **1:30** | 30 minuto | Pahinga | ☕ Kape at pakikipagkilala | — |
+| **2:00** | 60 minuto | Sesyon 02 (Pareho) | Pipeline ng RAG at pagsusuri gamit ang RAGAS | Bumuo ng kumpletong RAG system |
+| **3:00** | 30 minuto | Praktikal na Gawaan 1 | Pasadyang RAG para sa iyong larangan | Ilapat sa sarili mong mga dokumento |
+| **3:30** | 30 minuto | Tanghalian | 🍽️ | — |
+| **4:00** | 45 minuto | Sesyon 03 | Pamamaraan ng pag-benchmark | Sistematikong paghahambing ng mga modelo |
+| **4:45** | 45 minuto | Sesyon 04 | Mga estratehiya sa pag-optimize | Pagsusuri sa SLM at LLM |
+| **5:30** | 60 minuto | Sesyon 05-06 | Advanced na orkestra | Mga multi-agent system, pagruruta |
+| **6:30** | 30 minuto | Praktikal na Gawaan 2 | Bumuo ng pasadyang agent system | Magdisenyo ng sarili mong orchestrator |
 
-**Output**: Malalim na pag-unawa sa mga pattern ng Edge AI kasama ang 2 custom na proyekto.
+**Output**: Malalim na pag-unawa sa mga pattern ng Edge AI at 2 pasadyang proyekto.
 
 ---
 
-### 📚 Self-Paced Learning (2 linggo)
+### 📚 Sariling-Bilis na Pag-aaral (2 linggo)
 
-**Perpekto para sa: Mga indibidwal na nag-aaral, online courses, self-study**
+**Angkop para sa: Mga indibidwal na nag-aaral, online na kurso, sariling pag-aaral**
 
-#### Linggo 1: Mga Pundasyon (6 oras)
+#### Linggo 1: Mga Saligan (6 na oras)
 
 | Araw | Pokus | Tagal | Mga Notebook | Takdang-Aralin |
-|------|-------|-------|--------------|----------------|
-| **Lunes** | Setup & Mga Pangunahing Kaalaman | 1.5 oras | Session 01 | Baguhin ang mga prompt, subukan ang streaming |
-| **Miyerkules** | Mga Pundasyon ng RAG | 2 oras | Session 02 (pareho) | Magdagdag ng sariling mga dokumento |
-| **Biyernes** | Benchmarking | 1.5 oras | Session 03 | Ihambing ang karagdagang mga modelo |
-| **Sabado** | Pagsusuri at Pagsasanay | 1 oras | Lahat ng Linggo 1 | Kumpletuhin ang mga ehersisyo, mag-debug |
+|-----|-------|----------|-----------|----------|
+| **Lun** | Pagse-setup at Mga Pangunahing Kaalaman | 1.5 oras | Sesyon 01 | Baguhin ang mga prompt, subukan ang streaming |
+| **Miy** | Mga Saligan ng RAG | 2 oras | Sesyon 02 (pareho) | Idagdag ang sarili mong mga dokumento |
+| **Biy** | Pag-benchmark | 1.5 oras | Sesyon 03 | Ihambing ang mga karagdagang modelo |
+| **Sab** | Pagbabalik-aral at Pagsasanay | 1 oras | Lahat ng Linggo 1 | Tapusin ang mga pagsasanay, maghanap at mag-ayos ng mga error |
 
 #### Linggo 2: Advanced (5 oras)
 
 | Araw | Pokus | Tagal | Mga Notebook | Takdang-Aralin |
-|------|-------|-------|--------------|----------------|
-| **Lunes** | Pag-optimize | 1.5 oras | Session 04 | Idokumento ang mga trade-offs |
-| **Miyerkules** | Multi-Agent Systems | 2 oras | Session 05 | Magdisenyo ng custom na mga agent |
-| **Biyernes** | Intelligent Routing | 1.5 oras | Session 06 (pareho) | Gumawa ng routing logic |
-| **Sabado** | Panghuling Proyekto | 2 oras | Integration | Pagsamahin ang maraming pattern |
+|-----|-------|----------|-----------|----------|
+| **Lun** | Pag-optimize | 1.5 oras | Sesyon 04 | Idokumento ang mga kompromiso |
+| **Miy** | Mga Multi-Agent System | 2 oras | Sesyon 05 | Magdisenyo ng mga pasadyang agent |
+| **Biy** | Matalinong Pagruruta | 1.5 oras | Sesyon 06 (pareho) | Bumuo ng lohika sa pagruruta |
+| **Sab** | Panghuling Proyekto | 2 oras | Integrasyon | Pagsamahin ang maraming pattern |
 
-**Output**: Mastery ng mga pattern ng Edge AI kasama ang portfolio project.
+**Output**: Kahusayan sa mga pattern ng Edge AI at proyektong maidaragdag sa portfolio.
 
 ---
 
-## 📔 Mga Deskripsyon ng Notebook
+## 📔 Mga Paglalarawan ng Notebook
 
-### 📘 Session 01: Chat Bootstrap
+### 📘 Sesyon 01: Paunang Pag-setup ng Chat
 **File**: `session01_chat_bootstrap.ipynb`  
 **Tagal**: 20-30 minuto  
-**Mga Kinakailangan**: Wala  
+**Mga Kailangang Kaalaman**: Wala  
 **Antas ng Hirap**: ⭐ Baguhan
 
-**Ano ang Iyong Matututuhan**:
-- Mag-install at mag-configure ng Foundry Local Python SDK  
-- Gamitin ang `FoundryLocalManager` para sa awtomatikong service discovery  
-- Magpatupad ng basic chat completions gamit ang OpenAI-compatible API  
-- Gumawa ng streaming responses para sa mas magandang karanasan ng user  
-- Maayos na pangasiwaan ang mga error at service unavailability  
+**Ano ang Matututuhan Mo**:
+- I-install at i-configure ang Foundry Local Python SDK
+- Gamitin ang `FoundryLocalManager` para sa awtomatikong pagtukoy sa serbisyo
+- Magpatupad ng mga pangunahing pagkumpleto ng chat gamit ang API na tugma sa OpenAI
+- Bumuo ng mga streaming response para sa mas mahusay na karanasan ng user
+- Maayos na pangasiwaan ang mga error at hindi pagiging available ng serbisyo
 
-**Pangunahing Konsepto**: Pamamahala ng serbisyo, chat completions, streaming, error handling  
+**Mahahalagang Konsepto**: Pamamahala ng serbisyo, mga pagkumpleto ng chat, streaming, paghawak sa error
 
-**Iyong Mabubuo**: Interactive na chat application na may streaming support  
+**Ang Bubuuin Mo**: Interaktibong chat application na may suporta sa streaming
 
 ---
 
-### 📗 Session 02: RAG Pipeline
+### 📗 Sesyon 02: Pipeline ng RAG
 **File**: `session02_rag_pipeline.ipynb`  
 **Tagal**: 30-45 minuto  
-**Mga Kinakailangan**: Session 01  
-**Antas ng Hirap**: ⭐⭐ Intermediate
+**Mga Kailangang Kaalaman**: Sesyon 01  
+**Antas ng Hirap**: ⭐⭐ Katamtaman
 
-**Ano ang Iyong Matututuhan**:
-- Magpatupad ng Retrieval Augmented Generation (RAG) pattern  
-- Gumawa ng vector embeddings gamit ang sentence-transformers  
-- Gumawa ng semantic search gamit ang cosine similarity  
-- I-ground ang mga sagot ng LLM sa mga dokumento ng domain  
-- Pangasiwaan ang mga optional dependencies gamit ang import guards  
+**Ano ang Matututuhan Mo**:
+- Magpatupad ng Retrieval Augmented Generation (RAG) pattern
+- Gumawa ng mga vector embedding gamit ang sentence-transformers
+- Bumuo ng semantikong paghahanap gamit ang cosine similarity
+- Ibatay ang mga tugon ng LLM sa mga dokumento ng iyong larangan
+- Pangasiwaan ang mga opsyonal na dependency gamit ang mga pananggalang sa import
 
-**Pangunahing Konsepto**: RAG architecture, embeddings, semantic search, vector similarity  
+**Mahahalagang Konsepto**: Arkitektura ng RAG, mga embedding, semantikong paghahanap, vector similarity
 
-**Iyong Mabubuo**: Document-grounded question-answering system  
+**Ang Bubuuin Mo**: Sistema ng pagsagot sa mga tanong batay sa mga dokumento
 
 ---
 
-### 📗 Session 02: RAG Evaluation with RAGAS
+### 📗 Sesyon 02: Pagsusuri ng RAG gamit ang RAGAS
 **File**: `session02_rag_eval_ragas.ipynb`  
 **Tagal**: 30-45 minuto  
-**Mga Kinakailangan**: Session 02 RAG Pipeline  
-**Antas ng Hirap**: ⭐⭐ Intermediate
+**Mga Kailangang Kaalaman**: Sesyon 02 Pipeline ng RAG  
+**Antas ng Hirap**: ⭐⭐ Katamtaman
 
-**Ano ang Iyong Matututuhan**:
-- Suriin ang kalidad ng RAG gamit ang mga industry-standard metrics  
-- Sukatin ang context relevance, answer relevance, faithfulness  
-- Gamitin ang RAGAS framework para sa sistematikong pagsusuri  
-- Tukuyin at ayusin ang mga isyu sa kalidad ng RAG  
-- Gumawa ng mga dataset para sa pagsusuri sa iyong domain  
+**Ano ang Matututuhan Mo**:
+- Suriin ang kalidad ng RAG gamit ang mga pamantayang sukatan ng industriya
+- Sukatin ang kaugnayan ng konteksto at sagot, at ang katapatan
+- Gamitin ang RAGAS framework para sa sistematikong pagsusuri
+- Tukuyin at ayusin ang mga problema sa kalidad ng RAG
+- Bumuo ng mga dataset para sa pagsusuri na angkop sa iyong larangan
 
-**Pangunahing Konsepto**: RAG evaluation, RAGAS metrics, quality measurement, systematic testing  
+**Mahahalagang Konsepto**: Pagsusuri ng RAG, mga sukatan ng RAGAS, pagsukat ng kalidad, sistematikong pagsubok
 
-**Iyong Mabubuo**: RAG quality evaluation framework  
+**Ang Bubuuin Mo**: Framework para sa pagsusuri ng kalidad ng RAG
 
 ---
 
-### 📙 Session 03: Benchmark OSS Models
+### 📙 Sesyon 03: Pag-benchmark ng mga OSS Model
 **File**: `session03_benchmark_oss_models.ipynb`  
 **Tagal**: 30-45 minuto  
-**Mga Kinakailangan**: Session 01  
-**Antas ng Hirap**: ⭐⭐ Intermediate
+**Mga Kailangang Kaalaman**: Sesyon 01  
+**Antas ng Hirap**: ⭐⭐ Katamtaman
 
-**Ano ang Iyong Matututuhan**:
-- Sistematikong i-benchmark ang maraming modelo  
-- Sukatin ang latency, throughput, first-token time  
-- Magpatupad ng maayos na paghawak sa mga pagkabigo ng modelo  
-- Ihambing ang performance sa iba't ibang pamilya ng modelo  
-- I-visualize at suriin ang mga resulta ng benchmark  
+**Ano ang Matututuhan Mo**:
+- Sistematikong i-benchmark ang maraming modelo
+- Sukatin ang latency, throughput, at oras bago ang unang token
+- Maayos na pangasiwaan ang pagpalya ng mga modelo
+- Ihambing ang performance sa iba't ibang pamilya ng modelo
+- I-visualize at suriin ang mga resulta ng benchmark
 
-**Pangunahing Konsepto**: Performance benchmarking, latency measurement, model comparison, statistical analysis  
+**Mahahalagang Konsepto**: Pag-benchmark ng performance, pagsukat ng latency, paghahambing ng modelo, pagsusuring estadistikal
 
-**Iyong Mabubuo**: Multi-model benchmarking suite  
+**Ang Bubuuin Mo**: Suite para sa pag-benchmark ng maraming modelo
 
 ---
 
-### 📙 Session 04: Model Comparison (SLM vs LLM)
+### 📙 Sesyon 04: Paghahambing ng Modelo (SLM at LLM)
 **File**: `session04_model_compare.ipynb`  
 **Tagal**: 30-45 minuto  
-**Mga Kinakailangan**: Sessions 01, 03  
+**Mga Kailangang Kaalaman**: Mga Sesyon 01, 03  
 **Antas ng Hirap**: ⭐⭐⭐ Advanced
 
-**Ano ang Iyong Matututuhan**:
-- Ihambing ang Small Language Models sa Large Language Models  
-- Suriin ang trade-offs ng performance vs quality  
-- Sukatin ang mga edge-suitability metrics  
-- Pumili ng pinakamainam na mga modelo para sa mga deployment constraints  
-- Idokumento ang mga pamantayan sa desisyon para sa pagpili ng modelo  
+**Ano ang Matututuhan Mo**:
+- Ihambing ang Small Language Models at Large Language Models
+- Suriin ang mga kompromiso sa pagitan ng performance at kalidad
+- Sukatin ang mga sukatan ng pagiging angkop sa edge
+- Pumili ng pinakamainam na modelo ayon sa mga limitasyon sa deployment
+- Idokumento ang mga pamantayan sa pagpili ng modelo
 
-**Pangunahing Konsepto**: Model selection, trade-off analysis, optimization strategies, deployment planning  
+**Mahahalagang Konsepto**: Pagpili ng modelo, pagsusuri ng mga kompromiso, mga estratehiya sa pag-optimize, pagpaplano ng deployment
 
-**Iyong Mabubuo**: SLM vs LLM comparison framework  
+**Ang Bubuuin Mo**: Framework ng paghahambing ng SLM at LLM
 
 ---
 
-### 📕 Session 05: Multi-Agent Orchestrator
+### 📕 Sesyon 05: Orchestrator ng Multi-Agent
 **File**: `session05_agents_orchestrator.ipynb`  
 **Tagal**: 45-60 minuto  
-**Mga Kinakailangan**: Sessions 01-02  
+**Mga Kailangang Kaalaman**: Mga Sesyon 01-02  
 **Antas ng Hirap**: ⭐⭐⭐ Advanced
 
-**Ano ang Iyong Matututuhan**:
-- Magdisenyo ng mga espesyal na agent para sa iba't ibang gawain  
-- Magpatupad ng agent memory at context management  
-- Gumawa ng mga coordinator pattern para sa kolaborasyon ng mga agent  
-- Pangasiwaan ang komunikasyon at handoffs ng agent  
-- Subaybayan ang performance ng multi-agent system  
+**Ano ang Matututuhan Mo**:
+- Magdisenyo ng mga espesyalisadong agent para sa iba't ibang gawain
+- Magpatupad ng memorya ng agent at pamamahala ng konteksto
+- Bumuo ng mga pattern ng coordinator para sa pagtutulungan ng mga agent
+- Pangasiwaan ang komunikasyon at pagpapasa ng gawain sa pagitan ng mga agent
+- Subaybayan ang performance ng multi-agent system
 
-**Pangunahing Konsepto**: Agent architecture, coordinator patterns, memory management, agent orchestration  
+**Mahahalagang Konsepto**: Arkitektura ng agent, mga pattern ng coordinator, pamamahala ng memorya, orkestra ng agent
 
-**Iyong Mabubuo**: Multi-agent system na may coordinator at mga espesyalista  
+**Ang Bubuuin Mo**: Multi-agent system na may coordinator at mga espesyalista
 
 ---
 
-### 📕 Session 06: Model Router
+### 📕 Sesyon 06: Router ng Modelo
 **File**: `session06_models_router.ipynb`  
 **Tagal**: 30-45 minuto  
-**Mga Kinakailangan**: Sessions 01, 03  
+**Mga Kailangang Kaalaman**: Mga Sesyon 01, 03  
 **Antas ng Hirap**: ⭐⭐⭐ Advanced
 
-**Ano ang Iyong Matututuhan**:
-- Magpatupad ng intent detection at pattern matching  
-- Gumawa ng keyword-based model routing  
-- I-route ang mga query sa angkop na mga modelo nang awtomatiko  
-- I-configure ang mga multi-model registries  
-- Subaybayan ang mga desisyon sa routing at performance  
+**Ano ang Matututuhan Mo**:
+- Magpatupad ng pagtukoy sa layunin at pagtutugma ng pattern
+- Bumuo ng pagruruta ng modelo batay sa mga keyword
+- Awtomatikong iruta ang mga query sa mga angkop na modelo
+- I-configure ang mga rehistro ng maraming modelo
+- Subaybayan ang mga desisyon sa pagruruta at performance
 
-**Pangunahing Konsepto**: Intent detection, model routing, pattern matching, intelligent selection  
+**Mahahalagang Konsepto**: Pagtukoy sa layunin, pagruruta ng modelo, pagtutugma ng pattern, matalinong pagpili
 
-**Iyong Mabubuo**: Intelligent model routing system  
+**Ang Bubuuin Mo**: Matalinong sistema ng pagruruta ng modelo
 
 ---
 
-### 📕 Session 06: Multi-Step Pipeline
+### 📕 Sesyon 06: Pipeline na May Maraming Hakbang
 **File**: `session06_models_pipeline.ipynb`  
 **Tagal**: 30-45 minuto  
-**Mga Kinakailangan**: Sessions 01, 06 Router  
+**Mga Kailangang Kaalaman**: Mga Sesyon 01, 06 Router  
 **Antas ng Hirap**: ⭐⭐⭐ Advanced
 
-**Ano ang Iyong Matututuhan**:
-- Gumawa ng multi-step AI pipelines (plan → execute → refine)  
-- Isama ang router para sa intelligent model selection  
-- Magpatupad ng error handling at recovery sa pipeline  
-- Subaybayan ang performance at mga yugto ng pipeline  
-- Disenyo ng scalable na arkitektura para sa model-as-tools
+**Ano ang Matututuhan Mo**:
+- Bumuo ng mga AI pipeline na may maraming hakbang (magplano → magsagawa → magpahusay)
+- Isama ang router para sa matalinong pagpili ng modelo
+- Magpatupad ng paghawak at pagbawi mula sa mga error sa pipeline
+- Subaybayan ang performance at mga yugto ng pipeline
+- Magdisenyo ng mga arkitekturang scalable na gumagamit ng modelo bilang mga tool
 
-**Mga Pangunahing Konsepto**: Arkitektura ng pipeline, multi-stage na pagproseso, pag-recover ng error, mga pattern ng scalability
+**Mahahalagang Konsepto**: Arkitektura ng pipeline, pagproseso sa maraming yugto, pagbawi mula sa error, mga pattern para sa scalability
 
-**Gagawin Mo**: Multi-step na intelligent pipeline na may routing
+**Ang Bubuuin Mo**: Matalinong pipeline na may maraming hakbang at pagruruta
 
 ---
 
-## 🚀 Pagsisimula
+## 🚀 Magsimula
 
-### Mga Kinakailangan
+### Mga Kailangang Kaalaman
 
-**Mga Kinakailangan sa Sistema**:
+**Mga Kinakailangan ng System**:
 - **OS**: Windows 10/11, macOS 11+, o Linux (Ubuntu 20.04+)
-- **RAM**: Minimum na 8GB, inirerekomenda ang 16GB+
-- **Storage**: 10GB+ na libreng espasyo para sa mga modelo
+- **RAM**: 8GB minimum, inirerekomenda ang 16GB+
+- **Imbakan**: 10GB+ na bakanteng espasyo para sa mga modelo
 - **Hardware**: CPU na may AVX2; GPU (CUDA, Qualcomm NPU) opsyonal
 
 **Mga Kinakailangan sa Software**:
-- **Python 3.8+** na may pip
+- **Python 3.11+** na may pip
 - **Jupyter Notebook** o **VS Code** na may Jupyter extension
-- **Microsoft Foundry Local** na naka-install at naka-configure
-- **Git** (para sa pag-clone ng repository)
+- **Microsoft Foundry Local** naka-install at naka-configure
+- **Git** (para i-clone ang repository)
 
 ### Mga Hakbang sa Pag-install
 
@@ -356,7 +356,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**I-verify ang Pag-install**:
+**Tiyakin ang Pag-install**:
 ```bash
 foundry --version
 ```
@@ -384,13 +384,13 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-#### 4. I-launch ang Jupyter
+#### 4. Buksan ang Jupyter
 
 ```bash
 # Start Jupyter Notebook
@@ -400,154 +400,167 @@ jupyter notebook notebooks/
 code notebooks/
 ```
 
-### Mabilis na Pag-verify
+### Mabilisang Pagsusuri
 
-Patakbuhin ito sa isang Python cell upang i-verify ang setup:
+Patakbuhin ito sa isang Python cell para tiyakin ang setup:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Inaasahang Output**: Isang greeting response mula sa lokal na modelo.
+**Inaasahang Output**: Isang pagbating tugon mula sa lokal na modelo.
 
 ---
 
-## 📝 Mga Pinakamahusay na Praktika sa Workshop
+## 📝 Mga Pinakamahusay na Kasanayan sa Workshop
 
 ### Para sa mga Instruktor
 
 **Bago ang Workshop**:
-- ✅ Magpadala ng mga tagubilin sa pag-install 1 linggo bago magsimula
+- ✅ Ipadala ang mga tagubilin sa pag-install 1 linggo bago ang workshop
 - ✅ Subukan ang lahat ng notebook sa target na hardware
 - ✅ Maghanda ng gabay sa pag-troubleshoot para sa mga karaniwang isyu
-- ✅ Magkaroon ng backup na mga modelo (phi-3.5-mini kung sakaling mag-fail ang phi-4-mini)
-- ✅ Mag-set up ng shared chat channel para sa mga tanong
+- ✅ Maghanda ng mga backup na modelo (phi-3.5-mini kung pumalya ang phi-4-mini)
+- ✅ Mag-set up ng pinagsasaluhang chat channel para sa mga tanong
 
-**Habang Nasa Workshop**:
-- ✅ Magsimula sa mabilis na pag-check ng environment (5 minuto)
-- ✅ Agad na ibahagi ang mga resource para sa troubleshooting
-- ✅ Hikayatin ang eksperimento at mga pagbabago
-- ✅ Gumamit ng mga break nang maayos (pagkatapos ng bawat 2 session)
-- ✅ Magkaroon ng mga TA para sa 1-on-1 na tulong
+**Habang Isinasagawa ang Workshop**:
+- ✅ Magsimula sa mabilisang pagsusuri ng environment (5 minuto)
+- ✅ Ibahagi agad ang mga mapagkukunan sa pag-troubleshoot
+- ✅ Hikayatin ang pag-eeksperimento at pagbabago
+- ✅ Planuhin nang wasto ang mga pahinga (pagkatapos ng bawat 2 session)
+- ✅ Maglaan ng mga TA para sa indibidwal na tulong
 
 **Pagkatapos ng Workshop**:
-- ✅ Ibahagi ang kumpletong working notebooks at mga solusyon
-- ✅ Magbigay ng mga link sa karagdagang resources
-- ✅ Gumawa ng feedback survey para sa pagpapabuti
-- ✅ Mag-alok ng office hours para sa mga follow-up na tanong
+- ✅ Ibahagi ang kumpleto at gumaganang mga notebook at solusyon
+- ✅ Magbigay ng mga link sa karagdagang mapagkukunan
+- ✅ Gumawa ng survey para sa puna at pagpapahusay
+- ✅ Mag-alok ng oras para sa konsultasyon kaugnay ng mga susunod na tanong
 
-### Para sa mga Nag-aaral
+### Para sa mga Mag-aaral
 
 **Sulitin ang Iyong Pag-aaral**:
 - ✅ Kumpletuhin ang setup bago magsimula ang workshop
-- ✅ Patakbuhin ang bawat code cell nang sarili (huwag lang basahin)
+- ✅ Patakbuhin mismo ang bawat code cell (huwag lang basahin)
 - ✅ Mag-eksperimento sa mga parameter at prompt
-- ✅ Magtala ng mga insight at mga natutunan
-- ✅ Magtanong kapag nahihirapan (malamang may parehong tanong ang iba)
+- ✅ Magtala ng mga natutuhan at dapat tandaan
+- ✅ Magtanong kapag nahihirapan (malamang ay iyon din ang tanong ng iba)
 
-**Mga Karaniwang Pagkakamali na Dapat Iwasan**:
-- ❌ Pag-skip sa pagkakasunod-sunod ng cell execution (patakbuhin nang sunod-sunod)
-- ❌ Hindi maingat na pagbabasa ng mga error message
-- ❌ Pagmamadali nang hindi nauunawaan
-- ❌ Pagwawalang-bahala sa mga paliwanag sa markdown
-- ❌ Hindi pag-save ng mga binagong notebook
+**Mga Karaniwang Pagkakamaling Dapat Iwasan**:
+- ❌ Paglaktaw sa pagkakasunod-sunod ng pagpapatakbo ng mga cell (patakbuhin nang sunud-sunod)
+- ❌ Hindi maingat na pagbasa sa mga mensahe ng error
+- ❌ Pagmamadali nang hindi inuunawa ang ginagawa
+- ❌ Pagbalewala sa mga paliwanag sa Markdown
+- ❌ Hindi pag-save sa mga binagong notebook
 
 **Mga Tip sa Pag-debug**:
-1. **Hindi Tumatakbo ang Serbisyo**: I-check ang `foundry service status`
-2. **Import Errors**: Siguraduhing naka-activate ang virtual environment
-3. **Model Not Found**: Patakbuhin ang `foundry model ls` upang makita ang mga loaded na modelo
-4. **Mabagal na Performance**: I-check ang RAM usage, isara ang ibang mga application
-5. **Hindi Inaasahang Resulta**: I-restart ang kernel at patakbuhin ang lahat ng cell mula sa simula
+1. **Hindi Gumagana ang Serbisyo**: Tingnan kung `foundry server status`
+2. **Mga Error sa Pag-import**: Tiyaking naka-activate ang virtual environment
+3. **Hindi Nahanap ang Modelo**: Patakbuhin ang `foundry model list` para ilista ang mga na-load na modelo
+4. **Mabagal ang Pagganap**: Tingnan ang paggamit ng RAM at isara ang iba pang application
+5. **Hindi Inaasahang mga Resulta**: I-restart ang kernel at patakbuhin ang lahat ng cell mula sa simula
 
 ---
 
-## 🔗 Karagdagang Resources
+## 🔗 Karagdagang Mapagkukunan
 
-### Mga Materyales sa Workshop
+### Mga Materyal ng Workshop
 
-- **[Workshop Main Guide](../Readme.md)** - Overview, mga layunin sa pag-aaral, mga resulta sa karera
-- **[Python Samples](../../../../Workshop/samples)** - Mga kaukulang Python script para sa bawat session
-- **[Session Guides](../../../../Workshop)** - Detalyadong markdown guides (Session01-06)
-- **[Scripts](../../../../Workshop/scripts)** - Mga utility para sa validation at testing
-- **[Troubleshooting](./TROUBLESHOOTING.md)** - Mga karaniwang isyu at solusyon
-- **[Quick Start](./quickstart.md)** - Gabay para sa mabilis na pagsisimula
+- **[Pangunahing Gabay sa Workshop](../Readme.md)** - Pangkalahatang-ideya, mga layunin sa pag-aaral, mga resulta sa karera
+- **[Mga Halimbawa sa Python](../../../../Workshop/samples)** - Mga katumbas na Python script para sa bawat session
+- **[Mga Gabay sa Session](../../../../Workshop)** - Mga detalyadong gabay sa Markdown (Session01-06)
+- **[Mga Script](../../../../Workshop/scripts)** - Mga utility para sa pagpapatunay at pagsubok
+- **[Pag-troubleshoot](./TROUBLESHOOTING.md)** - Mga karaniwang isyu at solusyon
+- **[Mabilisang Pagsisimula](./quickstart.md)** - Gabay para mabilis na makapagsimula
 
 ### Dokumentasyon
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Opisyal na dokumentasyon ng Microsoft
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Reference para sa OpenAI SDK
-- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentasyon ng embedding models
-- **[RAGAS Framework](https://docs.ragas.io/)** - Mga sukatan para sa RAG evaluation
+- **[Dokumentasyon ng Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Opisyal na dokumentasyon ng Microsoft
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Sanggunian para sa OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentasyon ng mga embedding model
+- **[RAGAS Framework](https://docs.ragas.io/)** - Mga sukatan sa pagsusuri ng RAG
 
 ### Komunidad
 
-- **[GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Magtanong, magbahagi ng mga proyekto
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Real-time na suporta mula sa komunidad
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Mga teknikal na Q&A
+- **[Mga Talakayan sa GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Magtanong at magbahagi ng mga proyekto
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Suporta mula sa komunidad nang real time
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Mga tanong at sagot tungkol sa teknikal na paksa
 
 ---
 
-## 🎯 Mga Rekomendasyon sa Learning Path
+## 🎯 Mga Rekomendasyon sa Landas ng Pag-aaral
 
-### Beginner Track (Simulan Dito)
+### Landas para sa Nagsisimula (Magsimula Dito)
 
-1. **Session 01** - Chat Bootstrap
+1. **Session 01** - Pag-set up ng Chat
 2. **Session 02** - RAG Pipeline
-3. **Session 03** - Benchmark Models
+3. **Session 03** - Pag-benchmark sa mga Modelo
 
-**Oras**: ~2 oras | **Pokos**: Mga pundasyong pattern
-
----
-
-### Intermediate Track
-
-1. Kumpletuhin ang Beginner Track
-2. **Session 02** - RAG Evaluation
-3. **Session 04** - Model Comparison
-
-**Oras**: ~4 oras | **Pokos**: Kalidad at optimisasyon
+**Tagal**: ~2 oras | **Pokus**: Mga pundamental na pattern
 
 ---
 
-### Advanced Track (Buong Workshop)
+### Landas para sa Nasa Gitna na ang Kaalaman
 
-1. Kumpletuhin ang Intermediate Track
+1. Kumpletuhin ang Landas para sa Nagsisimula
+2. **Session 02** - Pagsusuri ng RAG
+3. **Session 04** - Paghahambing ng Modelo
+
+**Tagal**: ~4 na oras | **Pokus**: Kalidad at pag-optimize
+
+---
+
+### Mas Abanteng Landas (Buong Workshop)
+
+1. Kumpletuhin ang Landas para sa Nasa Gitna na ang Kaalaman
 2. **Session 05** - Multi-Agent Orchestrator
 3. **Session 06** - Model Router
 4. **Session 06** - Multi-Step Pipeline
 
-**Oras**: ~6 oras | **Pokos**: Mga pattern para sa produksyon
+**Tagal**: ~6 na oras | **Pokus**: Mga pattern para sa production
 
 ---
 
-### Custom Project Track
+### Landas para sa Sariling Proyekto
 
-1. Kumpletuhin ang Beginner Track (Sessions 01-03)
-2. Pumili ng ISA pang advanced session batay sa iyong layunin:
-   - **Gumagawa ng RAG app?** → Session 02 Evaluation
-   - **Nag-o-optimize ng performance?** → Session 04 Comparison
-   - **Mga complex na workflow?** → Session 05 Orchestrator
-   - **Scalable na arkitektura?** → Session 06 Router + Pipeline
+1. Kumpletuhin ang Landas para sa Nagsisimula (Sessions 01-03)
+2. Pumili ng ISANG abanteng session batay sa iyong layunin:
+   - **Pagbuo ng RAG app?** → Pagsusuri sa Session 02
+   - **Pag-optimize ng performance?** → Paghahambing sa Session 04
+   - **Mga kumplikadong workflow?** → Orchestrator sa Session 05
+   - **Nasusukat na arkitektura?** → Router + Pipeline sa Session 06
 
-**Oras**: ~3 oras | **Pokos**: Mga kasanayan para sa proyekto
+**Tagal**: ~3 oras | **Pokus**: Mga kasanayang partikular sa proyekto
 
 ---
 
@@ -555,35 +568,35 @@ print(response.choices[0].message.content)
 
 Subaybayan ang iyong progreso gamit ang mga milestone na ito:
 
-- [ ] **Setup Kumpleto** - Foundry Local tumatakbo, lahat ng dependencies naka-install
-- [ ] **Unang Chat** - Session 01 kumpleto, streaming chat gumagana
-- [ ] **RAG Naitayo** - Session 02 kumpleto, document QA system functional
-- [ ] **Mga Modelo Na-benchmark** - Session 03 kumpleto, performance data nakolekta
-- [ ] **Mga Trade-off Nasuri** - Session 04 kumpleto, pamantayan sa pagpili ng modelo na-dokumentado
-- [ ] **Mga Agent Na-orchestrate** - Session 05 kumpleto, multi-agent system gumagana
-- [ ] **Routing Naipatupad** - Session 06 kumpleto, intelligent model selection functional
-- [ ] **Custom Project** - Na-apply ang mga pattern ng workshop sa iyong sariling use case
+- [ ] **Kumpleto na ang Setup** - Gumagana ang Foundry Local at naka-install ang lahat ng dependency
+- [ ] **Unang Chat** - Nakumpleto ang Session 01 at gumagana ang streaming chat
+- [ ] **Nabuo na ang RAG** - Nakumpleto ang Session 02 at gumagana ang sistema para sa pagtatanong tungkol sa mga dokumento
+- [ ] **Na-benchmark na ang mga Modelo** - Nakumpleto ang Session 03 at nakalap na ang datos ng performance
+- [ ] **Nasuri na ang mga Trade-off** - Nakumpleto ang Session 04 at naidokumento na ang pamantayan sa pagpili ng modelo
+- [ ] **Na-orchestrate na ang mga Agent** - Nakumpleto ang Session 05 at gumagana ang multi-agent system
+- [ ] **Naipatupad na ang Routing** - Nakumpleto ang Session 06 at gumagana ang matalinong pagpili ng modelo
+- [ ] **Sariling Proyekto** - Inilapat ang mga pattern ng workshop sa sarili mong kaso ng paggamit
 
 ---
 
 ## 🤝 Pag-aambag
 
-May nakita kang isyu o may mungkahi? Malugod naming tinatanggap ang mga kontribusyon!
+May napansin kang isyu o may mungkahi ka? Tinatanggap namin ang mga kontribusyon!
 
-- **Mag-report ng mga Isyu**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Magmungkahi ng Pagpapabuti**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Mag-submit ng PRs**: Sundin ang [Contributing Guidelines](../../AGENTS.md)
+- **Mag-ulat ng mga Isyu**: [Mga Isyu sa GitHub](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Magmungkahi ng mga Pagpapahusay**: [Mga Talakayan sa GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Magsumite ng mga PR**: Sundin ang [Mga Alituntunin sa Pag-aambag](../../AGENTS.md)
 
 ---
 
 ## 📄 Lisensya
 
-Ang workshop na ito ay bahagi ng [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository at lisensyado sa ilalim ng [MIT License](../../../../LICENSE).
+Bahagi ang workshop na ito ng repository na [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) at lisensyado ito sa ilalim ng [MIT License](../../../../LICENSE).
 
 ---
 
-**Handa ka na bang gumawa ng production-ready na Edge AI applications?**  
-**Simulan sa [Session 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Handa ka na bang bumuo ng mga Edge AI application na handa para sa production?**  
+**Magsimula sa [Session 01: Pag-set up ng Chat](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
@@ -591,5 +604,7 @@ Ang workshop na ito ay bahagi ng [EdgeAI for Beginners](https://github.com/micro
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
